@@ -116,6 +116,45 @@
         "candidataMissio": true,
         "validadaMissio": false
       }
+    },
+    {
+      "id": "monstre-menja",
+      "nom": "EL MONSTRE QUE MENJA LLIBRES",
+      "familia": "lectura",
+      "ubicacio": {
+        "sala": "biblioteca",
+        "hotspot": "monster"
+      },
+      "entrada": {
+        "tipus": "hotspot",
+        "place": "library",
+        "hotspotId": "monster"
+      },
+      "nivells": {
+        "font": "monstre-menja",
+        "comptador": 4,
+        "rondesPerNivell": 3,
+        "opcionsPerNivell": { "1": 3, "2": 4, "3": 5, "4": 6 }
+      },
+      "disponible": true,
+      "legacyRecordKey": "jocs-monstre-menja",
+      "finalitzacio": {
+        "tipus": "condicio",
+        "condicio": "nivell_4_completat",
+        "puntUnic": "darrera_ronda_nivell_4",
+        "ambit": "nivell"
+      },
+      "recompensaAventuraCompleta": {
+        "condicio": "nivell_4_completat",
+        "legacyRecordKey": "jocs-monstre-menja"
+      },
+      "granAventura": {
+        "candidataMissio": true,
+        "validadaMissio": true,
+        "objectiuEncerts": 4,
+        "senseLimitIntents": true,
+        "nivellForcat": 1
+      }
     }
   ]
 }

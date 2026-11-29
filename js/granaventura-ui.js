@@ -53,7 +53,7 @@ function granAventuraUiEmissorMeta(id){
 
 function granAventuraUiActivitatLabel(plantillaId){
   const def=typeof missionsById==='function'?missionsById(plantillaId):null;
-  const map={cartes:'CARTES',ombres:'OMBRES',diferencies:'DIFERÈNCIES'};
+  const map={cartes:'CARTES',ombres:'OMBRES',diferencies:'DIFERÈNCIES','monstre-menja':'MONSTRET'};
   return map[def?.activitatId]||'MISSIÓ'
 }
 
@@ -134,6 +134,13 @@ function granAventuraUiIniciaMissio(instanciaId){
       resetDiferencies();
       jocs.diferencies.sessionId=sid;
       go('jocsDiferencies');
+    });
+    return;
+  }
+  if(act==='monstre-menja'){
+    ensureMonstreMenja(()=>{
+      if(typeof mmStartMission==='function')mmStartMission({missioId:instanciaId,returnPlace:'granAventura',sessionId:sid,objectiuEncerts:4});
+      go('jocsMonstreMenja');
     });
     return;
   }

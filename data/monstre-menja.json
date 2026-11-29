@@ -1,0 +1,1709 @@
+{
+  "versio": 1,
+  "estat": "APROVAT",
+  "activitatId": "monstre-menja",
+  "variant": "dona-menjar",
+  "faseContingut": "borrador-30",
+  "objectiuDemandes": 30,
+  "distribucioFinalProposada": {
+    "1": 8,
+    "2": 8,
+    "3": 7,
+    "4": 7
+  },
+  "rondesPerNivell": 3,
+  "nivells": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "opcionsPerNivell": {
+    "1": 3,
+    "2": 4,
+    "3": 5,
+    "4": 6
+  },
+  "granAventura": {
+    "objectiuEncerts": 4,
+    "nivellForcat": 1,
+    "senseLimitIntents": true
+  },
+  "reglesProposades": {
+    "menjaParaulesMagiques": true,
+    "mostrarImatgeAbansTria": false,
+    "revelarImatgeDespresTria": true,
+    "mateixaDemandaDespresError": true,
+    "mateixesOpcionsIMateixesPosicionsDespresError": true,
+    "decrementarEncertsEnError": false,
+    "pistaTextualUsosPerDemanda": 1,
+    "ajudaVisualActiva": false,
+    "reaccioIndependentDelResultat": true,
+    "bloquejarNovaTriaDurantReaccio": true
+  },
+  "pool": {
+    "font": "inventari-adjunt-i-art-local-ja-lliurat",
+    "minimParaules": 35,
+    "entrades": [
+      {
+        "id": "gat",
+        "paraula": "GAT",
+        "img": "imagenes/personatges/personatge-gat.webp",
+        "etiquetaMenjar": "animal",
+        "origen": "inventari-base",
+        "estat": "EN PRUEBA",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "drac",
+        "paraula": "DRAC",
+        "img": "imagenes/personatges/personatge-drac-mapa.webp",
+        "etiquetaMenjar": "criatura_fantastica",
+        "origen": "inventari-base",
+        "estat": "EN PRUEBA",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "bolet",
+        "paraula": "BOLET",
+        "img": "imagenes/personatges/personatge-seta.webp",
+        "etiquetaMenjar": "natura",
+        "origen": "inventari-base",
+        "estat": "EN PRUEBA",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "mussol",
+        "paraula": "MUSSOL",
+        "img": "imagenes/personatges/personatge-buho.webp",
+        "etiquetaMenjar": "animal",
+        "origen": "inventari-base",
+        "estat": "EN PRUEBA",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "olla",
+        "paraula": "OLLA",
+        "img": "imagenes/univers-assets/obj-olla-fum.webp",
+        "etiquetaMenjar": "cuina",
+        "origen": "inventari-base",
+        "estat": "EN PRUEBA",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "mapa",
+        "paraula": "MAPA",
+        "img": "imagenes/univers-assets/obj-mapa-enrotllat.webp",
+        "etiquetaMenjar": "objecte",
+        "origen": "inventari-base",
+        "estat": "EN PRUEBA",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "fulla",
+        "paraula": "FULLA",
+        "img": "imagenes/univers-assets/obj-fulla-verda.webp",
+        "etiquetaMenjar": "natura",
+        "origen": "inventari-base",
+        "estat": "EN PRUEBA",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "tassa",
+        "paraula": "TASSA",
+        "img": "imagenes/univers-assets/obj-tassa-orelles.webp",
+        "etiquetaMenjar": "cuina",
+        "origen": "inventari-base",
+        "estat": "EN PRUEBA",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "ploma",
+        "paraula": "PLOMA",
+        "img": "imagenes/univers-assets/obj-ploma-colors.webp",
+        "etiquetaMenjar": "objecte",
+        "origen": "inventari-base",
+        "estat": "EN PRUEBA",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "corona",
+        "paraula": "CORONA",
+        "img": "imagenes/univers-assets/obj-corona-paper.webp",
+        "etiquetaMenjar": "objecte",
+        "origen": "inventari-base",
+        "estat": "EN PRUEBA",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "sabata",
+        "paraula": "SABATA",
+        "img": "imagenes/univers-assets/obj-sabata-petita.webp",
+        "etiquetaMenjar": "roba",
+        "origen": "inventari-base",
+        "estat": "EN PRUEBA",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "pilota",
+        "paraula": "PILOTA",
+        "img": "imagenes/univers-assets/obj-pilota-colors.webp",
+        "etiquetaMenjar": "joguina",
+        "origen": "inventari-base",
+        "estat": "EN PRUEBA",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "taronja",
+        "paraula": "TARONJA",
+        "img": "imagenes/univers-assets/obj-taronja.webp",
+        "etiquetaMenjar": "fruita",
+        "origen": "inventari-base",
+        "estat": "EN PRUEBA",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "cullera",
+        "paraula": "CULLERA",
+        "img": "imagenes/univers-assets/obj-cullera-daurada.webp",
+        "etiquetaMenjar": "cuina",
+        "origen": "inventari-base",
+        "estat": "EN PRUEBA",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "bombeta",
+        "paraula": "BOMBETA",
+        "img": "imagenes/univers-assets/obj-bombeta-llum.webp",
+        "etiquetaMenjar": "objecte",
+        "origen": "inventari-base",
+        "estat": "EN PRUEBA",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "estrella",
+        "paraula": "ESTRELLA",
+        "img": "imagenes/univers-assets/obj-estrella-fil.webp",
+        "etiquetaMenjar": "cel",
+        "origen": "inventari-base",
+        "estat": "EN PRUEBA",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "pastanaga",
+        "paraula": "PASTANAGA",
+        "img": "imagenes/univers-assets/obj-pastanaga.webp",
+        "etiquetaMenjar": "verdura",
+        "origen": "inventari-base",
+        "estat": "EN PRUEBA",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "aneguet-de-goma",
+        "paraula": "ANEGUET DE GOMA",
+        "img": "imagenes/univers-assets/obj-aneguet-goma.webp",
+        "etiquetaMenjar": "joguina",
+        "origen": "inventari-candidat",
+        "estat": "EN PRUEBA",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "candelabre",
+        "paraula": "CANDELABRE",
+        "img": "imagenes/univers-assets/obj-candelabre-estel.webp",
+        "etiquetaMenjar": "objecte",
+        "origen": "inventari-candidat",
+        "estat": "EN PRUEBA",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "clauer",
+        "paraula": "CLAUER",
+        "img": "imagenes/univers-assets/obj-clauer-misterios.webp",
+        "etiquetaMenjar": "objecte",
+        "origen": "inventari-candidat",
+        "estat": "EN PRUEBA",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "llac",
+        "paraula": "LLAÇ",
+        "img": "imagenes/jocs-diferencies/dif-biblioteca-llac-llibre.webp",
+        "etiquetaMenjar": "objecte",
+        "origen": "inventari-candidat",
+        "estat": "EN PRUEBA",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "magdalena",
+        "paraula": "MAGDALENA",
+        "img": "imagenes/univers-assets/obj-magdalena.webp",
+        "etiquetaMenjar": "dolc",
+        "origen": "inventari-candidat",
+        "estat": "EN PRUEBA",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "mitjo",
+        "paraula": "MITJÓ",
+        "img": "imagenes/jocs-diferencies/dif-biblioteca-mitjo.webp",
+        "etiquetaMenjar": "roba",
+        "origen": "inventari-candidat",
+        "estat": "EN PRUEBA",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "pastisset",
+        "paraula": "PASTISSET",
+        "img": "imagenes/univers-assets/obj-pastisset.webp",
+        "etiquetaMenjar": "dolc",
+        "origen": "inventari-candidat",
+        "estat": "EN PRUEBA",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "conill",
+        "paraula": "CONILL",
+        "img": "imagenes/personatges/personatge-conill.webp",
+        "etiquetaMenjar": "animal",
+        "origen": "inventari-candidat",
+        "estat": "EN PRUEBA",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "cervol",
+        "paraula": "CÉRVOL",
+        "img": "imagenes/personatges/personatge-cervol.webp",
+        "etiquetaMenjar": "animal",
+        "origen": "inventari-candidat",
+        "estat": "EN PRUEBA",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "llibre",
+        "paraula": "LLIBRE",
+        "img": "imagenes/jocs-monstre/monstret-dec-llibre-mossegat.webp",
+        "etiquetaMenjar": "objecte",
+        "origen": "art-local-ja-lliurat",
+        "estat": "EN PRUEBA",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "paper",
+        "paraula": "PAPER",
+        "img": "imagenes/jocs-monstre/monstret-dec-paper-volant-01.webp",
+        "etiquetaMenjar": "objecte",
+        "origen": "art-local-ja-lliurat",
+        "estat": "EN PRUEBA",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "fanalet",
+        "paraula": "FANALET",
+        "img": "imagenes/jocs-monstre/monstret-dec-llumeta.webp",
+        "etiquetaMenjar": "objecte",
+        "origen": "art-local-ja-lliurat",
+        "estat": "EN PRUEBA",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "niu",
+        "paraula": "NIU",
+        "img": "imagenes/jocs-monstre/monstret-dec-niu-paraules.webp",
+        "etiquetaMenjar": "objecte",
+        "origen": "art-local-ja-lliurat",
+        "estat": "EN PRUEBA",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "tapis",
+        "paraula": "TAPÍS",
+        "img": "imagenes/jocs-monstre/monstret-dec-tapisseria.webp",
+        "etiquetaMenjar": "objecte",
+        "origen": "art-local-ja-lliurat",
+        "estat": "EN PRUEBA",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "llimona",
+        "paraula": "LLIMONA",
+        "img": "imagenes/jocs-monstre/monstret-acc-cara-llimona.webp",
+        "etiquetaMenjar": "fruita",
+        "origen": "art-local-ja-lliurat",
+        "estat": "EN PRUEBA",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "bombolla",
+        "paraula": "BOMBOLLA",
+        "img": "imagenes/jocs-monstre/monstret-fx-bombolla-01.webp",
+        "etiquetaMenjar": "efecte",
+        "origen": "art-local-ja-lliurat",
+        "estat": "EN PRUEBA",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "confeti",
+        "paraula": "CONFETI",
+        "img": "imagenes/jocs-monstre/monstret-fx-confeti-01.webp",
+        "etiquetaMenjar": "efecte",
+        "origen": "art-local-ja-lliurat",
+        "estat": "EN PRUEBA",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "fum",
+        "paraula": "FUM",
+        "img": "imagenes/jocs-monstre/monstret-fx-fum-suau.webp",
+        "etiquetaMenjar": "efecte",
+        "origen": "art-local-ja-lliurat",
+        "estat": "EN PRUEBA",
+        "validarFitxerVisual": true
+      }
+    ]
+  },
+  "demandes": [
+    {
+      "id": "menja-01",
+      "nivell": 1,
+      "text": "VULL UN ANIMAL!",
+      "correcte": "gat",
+      "tipus": "triarUn",
+      "criteri": "categoria",
+      "opcions": [
+        "gat",
+        "mapa",
+        "olla"
+      ],
+      "pista": "FA MIAU!"
+    },
+    {
+      "id": "menja-02",
+      "nivell": 1,
+      "text": "VULL UN ANIMAL QUE TREU FOC!",
+      "correcte": "drac",
+      "tipus": "triarUn",
+      "criteri": "endevinalla",
+      "opcions": [
+        "fulla",
+        "drac",
+        "tassa"
+      ],
+      "pista": "TÉ ALES I SURT ALS CONTES."
+    },
+    {
+      "id": "menja-03",
+      "nivell": 1,
+      "text": "VULL TROBAR EL CAMÍ!",
+      "correcte": "mapa",
+      "tipus": "triarUn",
+      "criteri": "us",
+      "opcions": [
+        "llac",
+        "gat",
+        "mapa"
+      ],
+      "pista": "MOSTRA PER ON HEM D’ANAR."
+    },
+    {
+      "id": "menja-04",
+      "nivell": 2,
+      "text": "VULL UNA JOGUINA QUE REBOTI!",
+      "correcte": "pilota",
+      "tipus": "triarUn",
+      "criteri": "us",
+      "opcions": [
+        "corona",
+        "pilota",
+        "ploma",
+        "mapa"
+      ],
+      "pista": "ÉS RODONA."
+    },
+    {
+      "id": "menja-05",
+      "nivell": 2,
+      "text": "VULL UNA COSA PER CALÇAR-ME!",
+      "correcte": "sabata",
+      "tipus": "triarUn",
+      "criteri": "us",
+      "opcions": [
+        "olla",
+        "corona",
+        "sabata",
+        "ploma"
+      ],
+      "pista": "LA DUC PER CAMINAR."
+    },
+    {
+      "id": "menja-06",
+      "nivell": 2,
+      "text": "VULL UNA COSA QUE ELS OCELLS TENEN AL COS!",
+      "correcte": "ploma",
+      "tipus": "triarUn",
+      "criteri": "atribut",
+      "opcions": [
+        "ploma",
+        "fulla",
+        "llac",
+        "paper"
+      ],
+      "pista": "COMENÇA PER P I ACABA EN A."
+    },
+    {
+      "id": "menja-07",
+      "nivell": 3,
+      "text": "QUÈ DU UN REI DAMUNT EL CAP?",
+      "correcte": "corona",
+      "tipus": "triarUn",
+      "criteri": "endevinalla",
+      "opcions": [
+        "tapis",
+        "mitjo",
+        "corona",
+        "cullera",
+        "bombeta"
+      ],
+      "pista": "COMENÇA PER CO."
+    },
+    {
+      "id": "menja-08",
+      "nivell": 3,
+      "text": "SOM UNA FRUITA GROGA I MOLT ÀCIDA. QUÈ SOM?",
+      "correcte": "llimona",
+      "tipus": "triarUn",
+      "criteri": "endevinalla",
+      "opcions": [
+        "magdalena",
+        "pastisset",
+        "pastanaga",
+        "bombeta",
+        "llimona"
+      ],
+      "pista": "COMENÇA PER LL."
+    },
+    {
+      "id": "menja-09",
+      "nivell": 4,
+      "text": "VULL UNA COSA DEL CEL QUE COMENCI PER E!",
+      "correcte": "estrella",
+      "tipus": "triarUn",
+      "criteri": "doble_condicio",
+      "opcions": [
+        "fanalet",
+        "estrella",
+        "bombeta",
+        "confeti",
+        "bombolla",
+        "candelabre"
+      ],
+      "pista": "BRILLA DE NIT."
+    },
+    {
+      "id": "menja-10",
+      "nivell": 4,
+      "text": "VULL UNA COSA QUE ES POSA AL PEU I ACABA EN Ó!",
+      "correcte": "mitjo",
+      "tipus": "triarUn",
+      "criteri": "doble_condicio",
+      "opcions": [
+        "tapis",
+        "sabata",
+        "cullera",
+        "candelabre",
+        "mitjo",
+        "pastisset"
+      ],
+      "pista": "COMENÇA PER M."
+    },
+    {
+      "id": "D-011",
+      "nivell": 1,
+      "text": "VULL FER SOPA!",
+      "correcte": "olla",
+      "tipus": "triarUn",
+      "criteri": "us",
+      "opcions": [
+        "mapa",
+        "olla",
+        "llac"
+      ],
+      "pista": "HI POSAM AIGUA PER CUINAR."
+    },
+    {
+      "id": "D-012",
+      "nivell": 1,
+      "text": "QUÈ CAU DELS ARBRES A LA TARDOR?",
+      "correcte": "fulla",
+      "tipus": "triarUn",
+      "criteri": "endevinalla",
+      "opcions": [
+        "fulla",
+        "tassa",
+        "gat"
+      ],
+      "pista": "ÉS UNA PART DE L’ARBRE."
+    },
+    {
+      "id": "D-013",
+      "nivell": 1,
+      "text": "VULL BEURE AIGUA!",
+      "correcte": "tassa",
+      "tipus": "triarUn",
+      "criteri": "us",
+      "opcions": [
+        "drac",
+        "llac",
+        "tassa"
+      ],
+      "pista": "HI PUC POSAR AIGUA."
+    },
+    {
+      "id": "D-014",
+      "nivell": 1,
+      "text": "VULL UNA CASA PER A UN OCELL!",
+      "correcte": "niu",
+      "tipus": "triarUn",
+      "criteri": "us",
+      "opcions": [
+        "niu",
+        "mapa",
+        "fum"
+      ],
+      "pista": "ELS OCELLS HI PONEN ELS OUS."
+    },
+    {
+      "id": "D-015",
+      "nivell": 1,
+      "text": "VULL UNA COSA QUE CREIX AL BOSC!",
+      "correcte": "bolet",
+      "tipus": "triarUn",
+      "criteri": "categoria",
+      "opcions": [
+        "paper",
+        "bolet",
+        "olla"
+      ],
+      "pista": "TÉ UN BARRET."
+    },
+    {
+      "id": "D-016",
+      "nivell": 2,
+      "text": "VULL UNA FRUITA QUE COMENCI PER T!",
+      "correcte": "taronja",
+      "tipus": "triarUn",
+      "criteri": "atribut",
+      "opcions": [
+        "tassa",
+        "llimona",
+        "mapa",
+        "taronja"
+      ],
+      "pista": "EN PODEM FER SUC."
+    },
+    {
+      "id": "D-017",
+      "nivell": 2,
+      "text": "AMB QUÈ MENJAM SOPA?",
+      "correcte": "cullera",
+      "tipus": "triarUn",
+      "criteri": "us",
+      "opcions": [
+        "cullera",
+        "corona",
+        "ploma",
+        "pilota"
+      ],
+      "pista": "LA PUC AGAFAR PEL MÀNEC."
+    },
+    {
+      "id": "D-018",
+      "nivell": 2,
+      "text": "VULL UN ANIMAL AMB ORELLES LLARGUES!",
+      "correcte": "conill",
+      "tipus": "triarUn",
+      "criteri": "atribut",
+      "opcions": [
+        "mussol",
+        "conill",
+        "gat",
+        "fulla"
+      ],
+      "pista": "FA BOTS."
+    },
+    {
+      "id": "D-019",
+      "nivell": 2,
+      "text": "VULL UN FULL PER DIBUIXAR!",
+      "correcte": "paper",
+      "tipus": "triarUn",
+      "criteri": "us",
+      "opcions": [
+        "ploma",
+        "llac",
+        "paper",
+        "tassa"
+      ],
+      "pista": "HI PUC FER UN DIBUIX."
+    },
+    {
+      "id": "D-020",
+      "nivell": 2,
+      "text": "VULL UNA COSA AMB PÀGINES PER LLEGIR!",
+      "correcte": "llibre",
+      "tipus": "triarUn",
+      "criteri": "us",
+      "opcions": [
+        "llibre",
+        "mapa",
+        "mitjo",
+        "corona"
+      ],
+      "pista": "HI HA CONTES A DINS."
+    },
+    {
+      "id": "D-021",
+      "nivell": 3,
+      "text": "SOM UN OCELL QUE SOL SORTIR DE NIT. QUÈ SOM?",
+      "correcte": "mussol",
+      "tipus": "triarUn",
+      "criteri": "endevinalla",
+      "opcions": [
+        "conill",
+        "drac",
+        "mussol",
+        "gat",
+        "cervol"
+      ],
+      "pista": "TENC UNS ULLS BEN GROSSOS."
+    },
+    {
+      "id": "D-022",
+      "nivell": 3,
+      "text": "CRESC DAVALL TERRA I SOM DE COLOR TARONJA. QUÈ SOM?",
+      "correcte": "pastanaga",
+      "tipus": "triarUn",
+      "criteri": "endevinalla",
+      "opcions": [
+        "pastanaga",
+        "taronja",
+        "llimona",
+        "bolet",
+        "fulla"
+      ],
+      "pista": "ELS CONILLS EN MENGEN."
+    },
+    {
+      "id": "D-023",
+      "nivell": 3,
+      "text": "EM POTS ENROSCAR I FAIG LLUM. QUÈ SOM?",
+      "correcte": "bombeta",
+      "tipus": "triarUn",
+      "criteri": "endevinalla",
+      "opcions": [
+        "fanalet",
+        "estrella",
+        "mapa",
+        "bombeta",
+        "bombolla"
+      ],
+      "pista": "COMENÇA PER BOM."
+    },
+    {
+      "id": "D-024",
+      "nivell": 3,
+      "text": "SOM DOLÇA I DUC UN VESTIT DE PAPER. QUÈ SOM?",
+      "correcte": "magdalena",
+      "tipus": "triarUn",
+      "criteri": "endevinalla",
+      "opcions": [
+        "pastisset",
+        "magdalena",
+        "taronja",
+        "pastanaga",
+        "llimona"
+      ],
+      "pista": "COMENÇA PER M."
+    },
+    {
+      "id": "D-025",
+      "nivell": 3,
+      "text": "TENC BANYES QUE SEMBLEN BRANQUES. QUÈ SOM?",
+      "correcte": "cervol",
+      "tipus": "triarUn",
+      "criteri": "endevinalla",
+      "opcions": [
+        "gat",
+        "conill",
+        "mussol",
+        "drac",
+        "cervol"
+      ],
+      "pista": "SOM UN ANIMAL DEL BOSC."
+    },
+    {
+      "id": "D-026",
+      "nivell": 4,
+      "text": "VULL UNA COSA PER POSAR-HI CANDELES QUE COMENCI PER C!",
+      "correcte": "candelabre",
+      "tipus": "triarUn",
+      "criteri": "doble_condicio",
+      "opcions": [
+        "candelabre",
+        "corona",
+        "clauer",
+        "fanalet",
+        "bombeta",
+        "cullera"
+      ],
+      "pista": "SERVEIX PER FER LLUM AMB FLAMES."
+    },
+    {
+      "id": "D-027",
+      "nivell": 4,
+      "text": "VULL DUR LES CLAUS JUNTES. QUINA PARAULA ACABA EN ER?",
+      "correcte": "clauer",
+      "tipus": "triarUn",
+      "criteri": "doble_condicio",
+      "opcions": [
+        "paper",
+        "llibre",
+        "clauer",
+        "corona",
+        "candelabre",
+        "mapa"
+      ],
+      "pista": "COMENÇA PER CLA."
+    },
+    {
+      "id": "D-028",
+      "nivell": 4,
+      "text": "VULL UNA JOGUINA QUE SURI A L’AIGUA I TENGUI UN NOM DE TRES PARAULES!",
+      "correcte": "aneguet-de-goma",
+      "tipus": "triarUn",
+      "criteri": "doble_condicio",
+      "opcions": [
+        "pilota",
+        "bombolla",
+        "tassa",
+        "niu",
+        "aneguet-de-goma",
+        "llibre"
+      ],
+      "pista": "SEMBLA UN ANEGUET, PERÒ ÉS UNA JOGUINA."
+    },
+    {
+      "id": "D-029",
+      "nivell": 4,
+      "text": "VULL UN DOLÇ QUE COMENCI PER P I ACABI EN ET!",
+      "correcte": "pastisset",
+      "tipus": "triarUn",
+      "criteri": "doble_condicio",
+      "opcions": [
+        "pastanaga",
+        "pastisset",
+        "magdalena",
+        "paper",
+        "taronja",
+        "llimona"
+      ],
+      "pista": "ÉS UN PASTÍS PETIT."
+    },
+    {
+      "id": "D-030",
+      "nivell": 4,
+      "text": "VULL UNA COSA DE FESTA QUE COMENCI PER C I CAIGUI COM LA PLUJA!",
+      "correcte": "confeti",
+      "tipus": "triarUn",
+      "criteri": "doble_condicio",
+      "opcions": [
+        "corona",
+        "tapis",
+        "candelabre",
+        "llac",
+        "bombolla",
+        "confeti"
+      ],
+      "pista": "SÓN TROSSETS DE PAPER DE COLORS."
+    }
+  ],
+  "reaccionsGlobal": {
+    "espera": {
+      "postura": "famolenc",
+      "text": "",
+      "accessoris": [],
+      "movimentProposat": "cap"
+    },
+    "mastega": {
+      "postura": "menjant",
+      "text": "",
+      "accessoris": [],
+      "movimentProposat": "cap"
+    },
+    "encert": {
+      "textFeedback": "MOLT BÉ!",
+      "comptarEncert": true
+    },
+    "error": {
+      "textFeedback": "PROVA UNA ALTRA PARAULA!",
+      "comptarEncert": false,
+      "mantenirDemandaIOpcions": true
+    },
+    "fallback": {
+      "postura": "sorpres",
+      "text": "QUINA PARAULA MÉS CURIOSA!",
+      "accessoris": [],
+      "movimentProposat": "cap"
+    }
+  },
+  "reaccionsPerParaula": {
+    "gat": {
+      "encert": {
+        "postura": "content",
+        "text": "MIAU! ARA TENC BIGOTIS!",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/jocs-monstre/monstret-acc-bigotis.webp",
+            "mode": "overlay",
+            "ancoratgePct": {
+              "x": 50,
+              "y": 34
+            }
+          }
+        ],
+        "movimentProposat": "wiggle"
+      },
+      "error": {
+        "postura": "content",
+        "text": "MIAU! ARA TENC BIGOTIS!",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/jocs-monstre/monstret-acc-bigotis.webp",
+            "mode": "overlay",
+            "ancoratgePct": {
+              "x": 50,
+              "y": 34
+            }
+          }
+        ],
+        "movimentProposat": "wiggle"
+      }
+    },
+    "drac": {
+      "encert": {
+        "postura": "sorpres",
+        "text": "UF! QUINA CALOR!",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/jocs-monstre/monstret-acc-fum-nasal.webp",
+            "mode": "overlay",
+            "ancoratgePct": {
+              "x": 55,
+              "y": 30
+            }
+          }
+        ],
+        "movimentProposat": "wiggle"
+      },
+      "error": {
+        "postura": "sorpres",
+        "text": "UF! QUINA CALOR!",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/jocs-monstre/monstret-acc-fum-nasal.webp",
+            "mode": "overlay",
+            "ancoratgePct": {
+              "x": 55,
+              "y": 30
+            }
+          }
+        ],
+        "movimentProposat": "wiggle"
+      }
+    },
+    "bolet": {
+      "encert": {
+        "postura": "sorpres",
+        "text": "OH! UN BARRET DE BOSC!",
+        "accessoris": [],
+        "movimentProposat": "cap"
+      },
+      "error": {
+        "postura": "sorpres",
+        "text": "OH! UN BARRET DE BOSC!",
+        "accessoris": [],
+        "movimentProposat": "cap"
+      }
+    },
+    "mussol": {
+      "encert": {
+        "postura": "content",
+        "text": "UH-UH! JA ÉS DE NIT?",
+        "accessoris": [],
+        "movimentProposat": "cap"
+      },
+      "error": {
+        "postura": "content",
+        "text": "UH-UH! JA ÉS DE NIT?",
+        "accessoris": [],
+        "movimentProposat": "cap"
+      }
+    },
+    "olla": {
+      "encert": {
+        "postura": "sorpres",
+        "text": "XUP-XUP! LA PANXA EM BULL!",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/jocs-monstre/monstret-fx-fum-suau.webp",
+            "mode": "al-costat",
+            "ancoratgePct": {
+              "x": 65,
+              "y": 30
+            }
+          }
+        ],
+        "movimentProposat": "wiggle"
+      },
+      "error": {
+        "postura": "sorpres",
+        "text": "XUP-XUP! LA PANXA EM BULL!",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/jocs-monstre/monstret-fx-fum-suau.webp",
+            "mode": "al-costat",
+            "ancoratgePct": {
+              "x": 65,
+              "y": 30
+            }
+          }
+        ],
+        "movimentProposat": "wiggle"
+      }
+    },
+    "mapa": {
+      "encert": {
+        "postura": "sorpres",
+        "text": "ON ÉS LA SORTIDA? DINS LA MEVA PANXA?",
+        "accessoris": [],
+        "movimentProposat": "wiggle"
+      },
+      "error": {
+        "postura": "sorpres",
+        "text": "ON ÉS LA SORTIDA? DINS LA MEVA PANXA?",
+        "accessoris": [],
+        "movimentProposat": "wiggle"
+      }
+    },
+    "fulla": {
+      "encert": {
+        "postura": "content",
+        "text": "CRIC-CRAC! QUINA FULLA MÉS CRUIXENT!",
+        "accessoris": [],
+        "movimentProposat": "cap"
+      },
+      "error": {
+        "postura": "content",
+        "text": "CRIC-CRAC! QUINA FULLA MÉS CRUIXENT!",
+        "accessoris": [],
+        "movimentProposat": "cap"
+      }
+    },
+    "tassa": {
+      "encert": {
+        "postura": "content",
+        "text": "UN GLOPET DE LLET IMAGINÀRIA!",
+        "accessoris": [],
+        "movimentProposat": "cap"
+      },
+      "error": {
+        "postura": "content",
+        "text": "UN GLOPET DE LLET IMAGINÀRIA!",
+        "accessoris": [],
+        "movimentProposat": "cap"
+      }
+    },
+    "ploma": {
+      "encert": {
+        "postura": "sorpres",
+        "text": "ATXÍS! QUINES PESSIGOLLES!",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/jocs-monstre/monstret-acc-ploma-01.webp",
+            "mode": "volant",
+            "ancoratgePct": {
+              "x": 60,
+              "y": 42
+            }
+          }
+        ],
+        "movimentProposat": "shake"
+      },
+      "error": {
+        "postura": "sorpres",
+        "text": "ATXÍS! QUINES PESSIGOLLES!",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/jocs-monstre/monstret-acc-ploma-01.webp",
+            "mode": "volant",
+            "ancoratgePct": {
+              "x": 60,
+              "y": 42
+            }
+          }
+        ],
+        "movimentProposat": "shake"
+      }
+    },
+    "corona": {
+      "encert": {
+        "postura": "content",
+        "text": "SOM EL REI DELS LLIBRES!",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/jocs-monstre/monstret-acc-corona.webp",
+            "mode": "overlay",
+            "ancoratgePct": {
+              "x": 50,
+              "y": 12
+            }
+          }
+        ],
+        "movimentProposat": "bounce"
+      },
+      "error": {
+        "postura": "content",
+        "text": "SOM EL REI DELS LLIBRES!",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/jocs-monstre/monstret-acc-corona.webp",
+            "mode": "overlay",
+            "ancoratgePct": {
+              "x": 50,
+              "y": 12
+            }
+          }
+        ],
+        "movimentProposat": "bounce"
+      }
+    },
+    "sabata": {
+      "encert": {
+        "postura": "fastic",
+        "text": "PUAF! QUINA PUDOR DE PEUS!",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/jocs-monstre/monstret-acc-nuvolet-olor.webp",
+            "mode": "overlay",
+            "ancoratgePct": {
+              "x": 64,
+              "y": 26
+            }
+          }
+        ],
+        "movimentProposat": "shake"
+      },
+      "error": {
+        "postura": "fastic",
+        "text": "PUAF! QUINA PUDOR DE PEUS!",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/jocs-monstre/monstret-acc-nuvolet-olor.webp",
+            "mode": "overlay",
+            "ancoratgePct": {
+              "x": 64,
+              "y": 26
+            }
+          }
+        ],
+        "movimentProposat": "shake"
+      }
+    },
+    "pilota": {
+      "encert": {
+        "postura": "content",
+        "text": "BOING! BOING!",
+        "accessoris": [],
+        "movimentProposat": "bounce"
+      },
+      "error": {
+        "postura": "content",
+        "text": "BOING! BOING!",
+        "accessoris": [],
+        "movimentProposat": "bounce"
+      }
+    },
+    "taronja": {
+      "encert": {
+        "postura": "content",
+        "text": "NYAM! UN SOL DINS LA PANXA!",
+        "accessoris": [],
+        "movimentProposat": "cap"
+      },
+      "error": {
+        "postura": "content",
+        "text": "NYAM! UN SOL DINS LA PANXA!",
+        "accessoris": [],
+        "movimentProposat": "cap"
+      }
+    },
+    "cullera": {
+      "encert": {
+        "postura": "sorpres",
+        "text": "CLINC! LA PANXA FA MÚSICA!",
+        "accessoris": [],
+        "movimentProposat": "cap"
+      },
+      "error": {
+        "postura": "sorpres",
+        "text": "CLINC! LA PANXA FA MÚSICA!",
+        "accessoris": [],
+        "movimentProposat": "cap"
+      }
+    },
+    "bombeta": {
+      "encert": {
+        "postura": "sorpres",
+        "text": "CLIC! JA TENC UNA IDEA!",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/jocs-monstre/monstret-fx-estrella-02.webp",
+            "mode": "overlay",
+            "ancoratgePct": {
+              "x": 50,
+              "y": 15
+            }
+          }
+        ],
+        "movimentProposat": "cap"
+      },
+      "error": {
+        "postura": "sorpres",
+        "text": "CLIC! JA TENC UNA IDEA!",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/jocs-monstre/monstret-fx-estrella-02.webp",
+            "mode": "overlay",
+            "ancoratgePct": {
+              "x": 50,
+              "y": 15
+            }
+          }
+        ],
+        "movimentProposat": "cap"
+      }
+    },
+    "estrella": {
+      "encert": {
+        "postura": "content",
+        "text": "ARA BRILL COM EL CEL!",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/jocs-monstre/monstret-acc-glow-estrella.webp",
+            "mode": "overlay",
+            "ancoratgePct": {
+              "x": 50,
+              "y": 20
+            }
+          }
+        ],
+        "movimentProposat": "glow"
+      },
+      "error": {
+        "postura": "content",
+        "text": "ARA BRILL COM EL CEL!",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/jocs-monstre/monstret-acc-glow-estrella.webp",
+            "mode": "overlay",
+            "ancoratgePct": {
+              "x": 50,
+              "y": 20
+            }
+          }
+        ],
+        "movimentProposat": "glow"
+      }
+    },
+    "pastanaga": {
+      "encert": {
+        "postura": "content",
+        "text": "CRIC-CRAC! SEMBLA QUE TENC DENTS DE CONILL!",
+        "accessoris": [],
+        "movimentProposat": "cap"
+      },
+      "error": {
+        "postura": "content",
+        "text": "CRIC-CRAC! SEMBLA QUE TENC DENTS DE CONILL!",
+        "accessoris": [],
+        "movimentProposat": "cap"
+      }
+    },
+    "aneguet-de-goma": {
+      "encert": {
+        "postura": "sorpres",
+        "text": "QUAC! QUAC! LA MEVA PANXA FA RENOU!",
+        "accessoris": [],
+        "movimentProposat": "cap"
+      },
+      "error": {
+        "postura": "sorpres",
+        "text": "QUAC! QUAC! LA MEVA PANXA FA RENOU!",
+        "accessoris": [],
+        "movimentProposat": "cap"
+      }
+    },
+    "candelabre": {
+      "encert": {
+        "postura": "content",
+        "text": "QUANTA LLUM!",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/jocs-monstre/monstret-fx-estrella-02.webp",
+            "mode": "overlay",
+            "ancoratgePct": {
+              "x": 50,
+              "y": 18
+            }
+          }
+        ],
+        "movimentProposat": "glow"
+      },
+      "error": {
+        "postura": "content",
+        "text": "QUANTA LLUM!",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/jocs-monstre/monstret-fx-estrella-02.webp",
+            "mode": "overlay",
+            "ancoratgePct": {
+              "x": 50,
+              "y": 18
+            }
+          }
+        ],
+        "movimentProposat": "glow"
+      }
+    },
+    "clauer": {
+      "encert": {
+        "postura": "sorpres",
+        "text": "CLINC-CLINC! QUÈ OBRE AQUESTA CLAU?",
+        "accessoris": [],
+        "movimentProposat": "cap"
+      },
+      "error": {
+        "postura": "sorpres",
+        "text": "CLINC-CLINC! QUÈ OBRE AQUESTA CLAU?",
+        "accessoris": [],
+        "movimentProposat": "cap"
+      }
+    },
+    "llac": {
+      "encert": {
+        "postura": "content",
+        "text": "MIRA! SOM UN REGAL!",
+        "accessoris": [],
+        "movimentProposat": "cap"
+      },
+      "error": {
+        "postura": "content",
+        "text": "MIRA! SOM UN REGAL!",
+        "accessoris": [],
+        "movimentProposat": "cap"
+      }
+    },
+    "magdalena": {
+      "encert": {
+        "postura": "content",
+        "text": "NYAM! QUINA OLOR MÉS BONA!",
+        "accessoris": [],
+        "movimentProposat": "cap"
+      },
+      "error": {
+        "postura": "content",
+        "text": "NYAM! QUINA OLOR MÉS BONA!",
+        "accessoris": [],
+        "movimentProposat": "cap"
+      }
+    },
+    "mitjo": {
+      "encert": {
+        "postura": "fastic",
+        "text": "PUAF! UN MITJÓ SENSE RENTAR!",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/jocs-monstre/monstret-acc-nuvolet-olor.webp",
+            "mode": "overlay",
+            "ancoratgePct": {
+              "x": 64,
+              "y": 26
+            }
+          }
+        ],
+        "movimentProposat": "shake"
+      },
+      "error": {
+        "postura": "fastic",
+        "text": "PUAF! UN MITJÓ SENSE RENTAR!",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/jocs-monstre/monstret-acc-nuvolet-olor.webp",
+            "mode": "overlay",
+            "ancoratgePct": {
+              "x": 64,
+              "y": 26
+            }
+          }
+        ],
+        "movimentProposat": "shake"
+      }
+    },
+    "pastisset": {
+      "encert": {
+        "postura": "content",
+        "text": "MMMM! EN VULL UN ALTRE!",
+        "accessoris": [],
+        "movimentProposat": "cap"
+      },
+      "error": {
+        "postura": "content",
+        "text": "MMMM! EN VULL UN ALTRE!",
+        "accessoris": [],
+        "movimentProposat": "cap"
+      }
+    },
+    "conill": {
+      "encert": {
+        "postura": "content",
+        "text": "BOT, BOT! ARA FAIG BOTETS!",
+        "accessoris": [],
+        "movimentProposat": "bounce"
+      },
+      "error": {
+        "postura": "content",
+        "text": "BOT, BOT! ARA FAIG BOTETS!",
+        "accessoris": [],
+        "movimentProposat": "bounce"
+      }
+    },
+    "cervol": {
+      "encert": {
+        "postura": "sorpres",
+        "text": "OH! JA TENC BANYES!",
+        "accessoris": [],
+        "movimentProposat": "cap"
+      },
+      "error": {
+        "postura": "sorpres",
+        "text": "OH! JA TENC BANYES!",
+        "accessoris": [],
+        "movimentProposat": "cap"
+      }
+    },
+    "llibre": {
+      "encert": {
+        "postura": "content",
+        "text": "NYAM! EL MEU MENJAR PREFERIT!",
+        "accessoris": [],
+        "movimentProposat": "cap"
+      },
+      "error": {
+        "postura": "content",
+        "text": "NYAM! EL MEU MENJAR PREFERIT!",
+        "accessoris": [],
+        "movimentProposat": "cap"
+      }
+    },
+    "paper": {
+      "encert": {
+        "postura": "sorpres",
+        "text": "FRU-FRU! QUIN RENOU!",
+        "accessoris": [],
+        "movimentProposat": "wiggle"
+      },
+      "error": {
+        "postura": "sorpres",
+        "text": "FRU-FRU! QUIN RENOU!",
+        "accessoris": [],
+        "movimentProposat": "wiggle"
+      }
+    },
+    "fanalet": {
+      "encert": {
+        "postura": "content",
+        "text": "QUINA LLUM MÉS MÀGICA!",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/jocs-monstre/monstret-fx-estrella-01.webp",
+            "mode": "overlay",
+            "ancoratgePct": {
+              "x": 50,
+              "y": 18
+            }
+          }
+        ],
+        "movimentProposat": "glow"
+      },
+      "error": {
+        "postura": "content",
+        "text": "QUINA LLUM MÉS MÀGICA!",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/jocs-monstre/monstret-fx-estrella-01.webp",
+            "mode": "overlay",
+            "ancoratgePct": {
+              "x": 50,
+              "y": 18
+            }
+          }
+        ],
+        "movimentProposat": "glow"
+      }
+    },
+    "niu": {
+      "encert": {
+        "postura": "sorpres",
+        "text": "XIU-XIU! HI HA OCELLETS A PROP?",
+        "accessoris": [],
+        "movimentProposat": "cap"
+      },
+      "error": {
+        "postura": "sorpres",
+        "text": "XIU-XIU! HI HA OCELLETS A PROP?",
+        "accessoris": [],
+        "movimentProposat": "cap"
+      }
+    },
+    "tapis": {
+      "encert": {
+        "postura": "sorpres",
+        "text": "OH! UNA CATIFA A LA PARET?",
+        "accessoris": [],
+        "movimentProposat": "cap"
+      },
+      "error": {
+        "postura": "sorpres",
+        "text": "OH! UNA CATIFA A LA PARET?",
+        "accessoris": [],
+        "movimentProposat": "cap"
+      }
+    },
+    "llimona": {
+      "encert": {
+        "postura": "fastic",
+        "text": "AI, AI! QUINA ACIDOR!",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/jocs-monstre/monstret-acc-cara-llimona.webp",
+            "mode": "al-costat",
+            "ancoratgePct": {
+              "x": 72,
+              "y": 40
+            }
+          }
+        ],
+        "movimentProposat": "shake"
+      },
+      "error": {
+        "postura": "fastic",
+        "text": "AI, AI! QUINA ACIDOR!",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/jocs-monstre/monstret-acc-cara-llimona.webp",
+            "mode": "al-costat",
+            "ancoratgePct": {
+              "x": 72,
+              "y": 40
+            }
+          }
+        ],
+        "movimentProposat": "shake"
+      }
+    },
+    "bombolla": {
+      "encert": {
+        "postura": "sorpres",
+        "text": "PLOP! PLOP!",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/jocs-monstre/monstret-fx-bombolla-01.webp",
+            "mode": "volant",
+            "ancoratgePct": {
+              "x": 70,
+              "y": 30
+            }
+          }
+        ],
+        "movimentProposat": "cap"
+      },
+      "error": {
+        "postura": "sorpres",
+        "text": "PLOP! PLOP!",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/jocs-monstre/monstret-fx-bombolla-01.webp",
+            "mode": "volant",
+            "ancoratgePct": {
+              "x": 70,
+              "y": 30
+            }
+          }
+        ],
+        "movimentProposat": "cap"
+      }
+    },
+    "confeti": {
+      "encert": {
+        "postura": "content",
+        "text": "FESTA A LA BIBLIOTECA!",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/jocs-monstre/monstret-fx-confeti-01.webp",
+            "mode": "particules",
+            "ancoratgePct": {
+              "x": 50,
+              "y": 20
+            }
+          }
+        ],
+        "movimentProposat": "bounce"
+      },
+      "error": {
+        "postura": "content",
+        "text": "FESTA A LA BIBLIOTECA!",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/jocs-monstre/monstret-fx-confeti-01.webp",
+            "mode": "particules",
+            "ancoratgePct": {
+              "x": 50,
+              "y": 20
+            }
+          }
+        ],
+        "movimentProposat": "bounce"
+      }
+    },
+    "fum": {
+      "encert": {
+        "postura": "sorpres",
+        "text": "PUF! ON M’HE FICAT?",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/jocs-monstre/monstret-fx-fum-suau.webp",
+            "mode": "al-costat",
+            "ancoratgePct": {
+              "x": 65,
+              "y": 30
+            }
+          }
+        ],
+        "movimentProposat": "wiggle"
+      },
+      "error": {
+        "postura": "sorpres",
+        "text": "PUF! ON M’HE FICAT?",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/jocs-monstre/monstret-fx-fum-suau.webp",
+            "mode": "al-costat",
+            "ancoratgePct": {
+              "x": 65,
+              "y": 30
+            }
+          }
+        ],
+        "movimentProposat": "wiggle"
+      }
+    }
+  },
+  "notesValidacio": [
+    "Esborrany complet de 30 demandes, pendent de validació final de Jose.",
+    "Els 35 ids són candidats, no 35 entrades aprovades. 17 base + 9 candidats inventari + 9 recursos locals lliurats.",
+    "BOLET substitueix SETA com a etiqueta candidata; PASTISSET sense accent. No modificar el catàleg original.",
+    "No incloure NENA, GUINEU/ROSSET, MOIX (sinònim de GAT), PELUT ni SABATA GEGANT en aquest pool.",
+    "Els paths del nou art són proposats; Cursor ha de comprovar ubicacions i correspondència visual. La icona LLIMONA és la cara de llimona existent, no una màscara.",
+    "Les posicions dels accessoris són orientatives; calibrar-les amb els sprites.",
+    "El resultat pedagògic és independent de la postura. En error, conservar petició i opcions, inclòs l’ordre.",
+    "El nivell 1 té 8 demandes diferents; permet 4 encerts diferents a GA. No activar missió ni publicar abans de validar.",
+    "Es mantenen intactes les 10 demandes inicials i els seus ids menja-01…menja-10; les 20 noves usen els ids D-011…D-030 indicats a l’encàrrec.",
+    "PASTISSET, sense accent, és la forma del DIEC; mantenim BOLET com a etiqueta catalana i els accents de MITJÓ, CÉRVOL i TAPÍS. No es modifica cap fitxer del catàleg original.",
+    "Es mantenen les 9 entrades d’art local (LLIBRE, PAPER, FANALET, NIU, TAPÍS, LLIMONA, BOMBOLLA, CONFETI, FUM) com a candidates, amb comprovació visual i paths pendents d’integració.",
+    "ANEGUET DE GOMA i CANDELABRE es reserven per al nivell 4. Les paraules de nivell 1 tenen un màxim de 5 lletres.",
+    "Les 35 entrades tenen reaccions; les demandes tenen 30 solucions diferents. Les altres 5 poden aparèixer com a distractors."
+  ],
+  "escenari": {
+    "fons": "imagenes/jocs-monstre/monstret-escenari-fons.webp",
+    "notaFons": "Generat des de preview 1024px (store); cal validar tablet amb art final 2400x1350 si arriba."
+  },
+  "postures": {
+    "famolenc": "imagenes/jocs-monstre/monstret-famolenc.webp",
+    "menjant": "imagenes/jocs-monstre/monstret-menjant.webp",
+    "content": "imagenes/jocs-monstre/monstret-content.webp",
+    "sorpres": "imagenes/jocs-monstre/monstret-sorpres.webp",
+    "fastic": "imagenes/jocs-monstre/monstret-fastic.webp"
+  },
+  "dropZone": {
+    "xPct": 48,
+    "yPct": 38,
+    "wPct": 18,
+    "hPct": 12
+  },
+  "decorAnimable": [
+    {
+      "id": "tapisseria",
+      "fitxer": "imagenes/jocs-monstre/monstret-dec-tapisseria.webp",
+      "x": 12,
+      "y": 28,
+      "w": 18,
+      "anim": "sway"
+    },
+    {
+      "id": "niu",
+      "fitxer": "imagenes/jocs-monstre/monstret-dec-niu-paraules.webp",
+      "x": 18,
+      "y": 48,
+      "w": 22,
+      "anim": "pulse"
+    },
+    {
+      "id": "llibre",
+      "fitxer": "imagenes/jocs-monstre/monstret-dec-llibre-mossegat.webp",
+      "x": 22,
+      "y": 82,
+      "w": 12,
+      "anim": "nudge"
+    },
+    {
+      "id": "llumeta",
+      "fitxer": "imagenes/jocs-monstre/monstret-dec-llumeta.webp",
+      "x": 14,
+      "y": 18,
+      "w": 8,
+      "anim": "glow"
+    },
+    {
+      "id": "paper1",
+      "fitxer": "imagenes/jocs-monstre/monstret-dec-paper-volant-01.webp",
+      "x": 55,
+      "y": 35,
+      "w": 6,
+      "anim": "float"
+    },
+    {
+      "id": "paper2",
+      "fitxer": "imagenes/jocs-monstre/monstret-dec-paper-volant-02.webp",
+      "x": 72,
+      "y": 22,
+      "w": 5,
+      "anim": "float2"
+    }
+  ],
+  "nivellNoms": {
+    "1": "EXPLORADORA",
+    "2": "AVENTURERA",
+    "3": "INVESTIGADORA",
+    "4": "MESTRA DE LA MÀGIA"
+  }
+}

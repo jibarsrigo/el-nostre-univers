@@ -32,6 +32,17 @@
       },
       "modeRequerit": "missio",
       "descripcio": "Troba les 7 diferències a la biblioteca en una ronda de missió."
+    },
+    {
+      "id": "ga-monstre-menjar-4",
+      "activitatId": "monstre-menja",
+      "objectiu": {
+        "condicio": "encerts_objectiu",
+        "encerts": 4,
+        "nivell": 0
+      },
+      "modeRequerit": "missio",
+      "descripcio": "Dona al monstret 4 menjars correctes (nivell Exploradora), sense límit d'intents."
     }
   ]
 }
