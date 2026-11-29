@@ -300,6 +300,9 @@ function jocsOmbresScene(){
  const sceneHtml=ombresF2Scene(head,stage,'',actions,prep||compactDone);
  return inGa?sceneHtml.replace('f2-scene--ombres','f2-scene--ombres f2-scene--gran-missio'):sceneHtml;
 }
+const JOCS_TOWER_TRAIL=new Set(['jocsLupa','jocsOmbres','jocsDiferencies','jocs','jocsCount','jocsPuzle','jocsPocio','pairs','words']);
+function trimHistoryBeforeTower(){while(state.history.length&&JOCS_TOWER_TRAIL.has(state.history[state.history.length-1]))state.history.pop();if(state.history[state.history.length-1]==='tower')state.history.pop()}
+function jocsReturnToTower(){trimHistoryBeforeTower();nav('tower')}
 Object.assign(SCENES,{jocs:jocsMenuScene,jocsCount:jocsCountScene,jocsPuzle:jocsPuzleScene,jocsPocio:jocsPocioScene,jocsOmbres:jocsOmbresScene,jocsLupa:jocsLupaMenuScene,jocsDiferencies:jocsDiferenciesScene});
 const hotspotJocs=hotspot;
 hotspot=function(id){if(state.place==='workshop'&&id==='search'){go('jocs');return}if(state.place==='tower'&&id==='lupa'){go('jocsLupa');return}return hotspotJocs(id)};
@@ -316,7 +319,7 @@ case'end-jocs-count':notify('HAS COMPTAT MOLT BÉ!');remember('jocs-count');nav(
 case'end-jocs-puzle':notify('PUZZLE FET!');remember('jocs-puzle');nav('workshop');return;
 case'reset-jocs-count':setupJocsCount();jocsPuzleSel=null;render();return;
 case'reset-jocs-puzle':setupJocsPuzle();jocsPuzleSel=null;render();return;
-case'end-jocs-ombres':ombresClearAuto();ombresEnsureSession();ombresSaveSession();if(!ombresActivitatsRuntimeOn()&&f2.ombresSession.levelsCompleted?.includes(3)&&!state.unlocked['jocs-ombres']){notify(strip(ombresMissions().completedTitle||'TRES ESTRELLES!'));remember('jocs-ombres')}nav('tower');return;
+case'end-jocs-ombres':ombresClearAuto();ombresEnsureSession();ombresSaveSession();if(!ombresActivitatsRuntimeOn()&&f2.ombresSession.levelsCompleted?.includes(3)&&!state.unlocked['jocs-ombres']){notify(strip(ombresMissions().completedTitle||'TRES ESTRELLES!'));remember('jocs-ombres')}jocsReturnToTower();return;
 case'ombres-begin-search':ombresClearAuto();if(!jocs.ombres.activeSecrets.length)ombresPrepMission('searching');else{jocs.ombres.phase='searching';ombresResetLight()}render();return;
 case'ombres-nova-aventura':ombresNovaAventura();render();return;
 case'ombres-next-mission':ombresClearAuto();jocs.ombres.starPop=false;ombresAdvanceMission();render();return;
@@ -331,8 +334,8 @@ case'ombres-play-level-3':ombresStartLevel(3);render();return;
 case'reset-jocs-ombres':resetOmbres();render();return;
 case'jocs-lupa-ombres':resetOmbres();ensureOmbres(()=>go('jocsOmbres'));return;
 case'jocs-lupa-diferencies':ensureDiferencies(()=>{difPrepareFreeSession();resetDiferencies();go('jocsDiferencies')});return;
-case'end-jocs-lupa':nav('tower');return;
-case'end-jocs-diferencies':difClearAuto();if(jocs.diferencies.context?.returnPlace==='granAventura'){if(typeof granAventuraUiReturnHub==='function'){granAventuraUiReturnHub();return}}if(!difActivitatsRuntimeOn()&&jocs.diferencies.stars>=difRoundsGoal()&&!state.unlocked['jocs-diferencies']){notify(strip(difCfg().completedTitle||'QUATRE ESTRELLES MÀGIQUES!'));remember('jocs-diferencies')}nav('tower');return;
+case'end-jocs-lupa':jocsReturnToTower();return;
+case'end-jocs-diferencies':difClearAuto();if(jocs.diferencies.context?.returnPlace==='granAventura'){if(typeof granAventuraUiReturnHub==='function'){granAventuraUiReturnHub();return}}if(!difActivitatsRuntimeOn()&&jocs.diferencies.stars>=difRoundsGoal()&&!state.unlocked['jocs-diferencies']){notify(strip(difCfg().completedTitle||'QUATRE ESTRELLES MÀGIQUES!'));remember('jocs-diferencies')}jocsReturnToTower();return;
 case'dif-start-round':if(!jocs.diferencies.assetsReady)return;difClearAuto();jocs.diferencies.phase='searching';render();return;
 case'dif-next':if(!jocs.diferencies.assetsReady)return;difClearAuto();{const pr=jocs.diferencies.pendingRound;if(pr){jocs.diferencies.active=pr.active;jocs.diferencies.decoys=pr.decoys;jocs.diferencies.pendingRound=null;jocs.diferencies.found=new Set();jocs.diferencies.phase='searching';render();return}}difAdvanceRound();render();return;
 case'dif-replay-session':difClearAuto();difPrepareFreeSession();resetDiferencies();render();return;

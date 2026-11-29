@@ -58,6 +58,12 @@ run(`go('jocsLupa');action('jocs-lupa-ombres');render()`);assert(root.innerHTML.
 run(`action('end-jocs-ombres');nav('tower')`);
 run(`go('jocsLupa');action('jocs-lupa-ombres');render()`);assert(root.innerHTML.includes('OMBRES'));
 run(`action('end-jocs-ombres')`);
+run(`state.history=['map','tower','jocsLupa','jocsOmbres'];trimHistoryBeforeTower();nav('tower')`);
+assert.deepEqual(run('state.history'),['map'],'torre: historial sense jocs');
+run('back()');assert.equal(run('state.place'),'map','torre TORNAR → mapa');
+run(`state.history=['map','tower','jocsLupa'];action('end-jocs-lupa')`);assert.equal(run('state.place'),'tower');assert.deepEqual(run('state.history'),['map'],'end-jocs-lupa neteja historial');
+run(`state.history=['map','tower','jocsLupa','jocsDiferencies'];action('end-jocs-diferencies')`);assert.equal(run('state.place'),'tower');assert.deepEqual(run('state.history'),['map'],'end-jocs-diferencies neteja historial');
+run(`state.history=['map','tower','pairs'];action('end-pairs')`);assert.equal(run('state.place'),'tower');assert.deepEqual(run('state.history'),['map'],'end-pairs neteja historial');
 const pj=JSON.parse(fs.readFileSync('data/personatges.json','utf8'));
 assert.equal(pj.nivells.length,4,'cartes quatre nivells');
 const pool=pj.personatges.filter(p=>p.enabled!==false&&String(p.img||'').trim());
