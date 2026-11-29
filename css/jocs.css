@@ -11,13 +11,13 @@
 .f2-scene--ombres-prep .f2-actions--ombres .ombres-level-btn--secondary,.f2-scene.jocs-diferencies--prep .f2-actions .ombres-level-btn--secondary,.f2-scene.f2-pairs--prep .f2-actions .ombres-level-btn--secondary{width:min(100%,340px);max-width:340px}
 .dif-ready--cartes-entry .dif-ready-card{gap:clamp(8px,1.6vh,14px);padding:clamp(14px,2.8vw,22px) clamp(12px,2.6vw,18px);width:min(96%,480px)}
 .dif-ready--cartes-entry .dif-ready-title{margin:0;font-size:clamp(17px,2.7vw,24px);line-height:1.1}
-.dif-ready--cartes-entry .cartes-prep-wrap{width:min(100%,300px);margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:clamp(4px,.7vh,6px)}
-.dif-ready--cartes-entry .cartes-prep-demo{display:grid;grid-template-columns:repeat(2,minmax(88px,1fr));justify-items:center;align-items:center;gap:clamp(10px,2.2vw,16px);width:100%;perspective:1000px;padding:2px 0 4px}
-.dif-ready--cartes-entry .f2-card--prep{position:relative;width:100%;max-width:clamp(100px,28vw,136px);aspect-ratio:5/4;min-height:clamp(80px,20vw,108px);pointer-events:none;touch-action:none;justify-self:center;overflow:hidden;border-radius:clamp(10px,1.6vw,14px);transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
+.dif-ready--cartes-entry .cartes-prep-wrap{width:min(100%,220px);margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:clamp(4px,.7vh,6px)}
+.dif-ready--cartes-entry .cartes-prep-demo{display:flex;justify-content:center;align-items:center;width:100%;perspective:1000px;padding:2px 0 6px}
+.dif-ready--cartes-entry .f2-card--prep{position:relative;width:clamp(140px,36vw,196px);max-width:100%;aspect-ratio:5/4;min-height:clamp(112px,28vw,156px);pointer-events:none;touch-action:none;overflow:hidden;border-radius:clamp(10px,1.6vw,14px);transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
 .dif-ready--cartes-entry .cartes-prep-demo .f2-card--prep .f2-card-inner{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
 .dif-ready--cartes-entry .cartes-prep-demo .f2-card--prep .f2-card-face{box-sizing:border-box}
-.dif-ready--cartes-entry .f2-card--prep.f2-card--prep-hint:not(.revealed),.dif-ready--cartes-entry .f2-card--prep.f2-card--prep-hint-b:not(.revealed){filter:drop-shadow(0 0 12px rgba(255,216,106,.32))}
-@media(prefers-reduced-motion:no-preference){.dif-ready--cartes-entry .f2-card--prep-hint:not(.revealed) .f2-card-inner,.dif-ready--cartes-entry .f2-card--prep-hint-b:not(.revealed) .f2-card-inner{animation:cartes-prep-flip-hint 4.2s ease-in-out infinite;-webkit-animation:cartes-prep-flip-hint 4.2s ease-in-out infinite}.dif-ready--cartes-entry .f2-card--prep-hint-b:not(.revealed) .f2-card-inner{animation-delay:2.1s;-webkit-animation-delay:2.1s}}
+.dif-ready--cartes-entry .f2-card--prep.f2-card--prep-hint:not(.revealed){filter:drop-shadow(0 0 12px rgba(255,216,106,.32))}
+@media(prefers-reduced-motion:no-preference){.dif-ready--cartes-entry .f2-card--prep-hint:not(.revealed) .f2-card-inner{animation:cartes-prep-flip-hint 4.2s ease-in-out infinite;-webkit-animation:cartes-prep-flip-hint 4.2s ease-in-out infinite}}
 @keyframes cartes-prep-flip-hint{0%,72%,100%{-webkit-transform:rotateY(0);transform:rotateY(0)}14%,26%{-webkit-transform:rotateY(180deg);transform:rotateY(180deg)}}
 .dif-ready--cartes-entry .ombres-prep-guide--entry{width:100%;max-width:min(100%,300px);margin:0 auto}
 .dif-ready--cartes-entry .ombres-prep-guide--entry .ombres-prep-friend{width:clamp(48px,9vw,64px)}
