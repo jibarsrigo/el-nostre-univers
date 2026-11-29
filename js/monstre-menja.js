@@ -149,10 +149,22 @@ function mmFigureHtml(){
   return `<div class="monstre-menja-figure-wrap"><div class="monstre-menja-figure${mov}" data-mm-figure><div class="monstre-menja-postures">${layers}</div>${acc}<div class="monstre-menja-drop" data-mm-drop style="left:${dz.xPct||48}%;top:${dz.yPct||38}%;width:${dz.wPct||18}%;height:${dz.hPct||12}%;" aria-hidden="true"></div></div></div>`;
 }
 
+function mmCardImgBlurClass(){
+  const pl=mmPlayingLevel();
+  if(pl<=0)return'';
+  const byPl=['','monstre-menja-card-img--blur-2','monstre-menja-card-img--blur-3','monstre-menja-card-img--blur-4'];
+  return byPl[pl]||'';
+}
 function mmCardHtml(id,idx){
-  const ent=mmPoolMap()[id],word=strip(ent?.paraula||id.toUpperCase()),rev=jocs.monstreMenja.revealed[id];
-  const img=rev&&ent?.img?`<img class="monstre-menja-card-img" src="${strip(ent.img)}" alt="" draggable="false">`:'';
-  return `<button type="button" class="monstre-menja-card ${rev?'monstre-menja-card--revealed':''}" data-mm-card="${strip(id)}" data-mm-slot="${idx}" ${jocs.monstreMenja.blockInput?'disabled':''}><span class="monstre-menja-card-word">${word}</span>${img}</button>`;
+  const mm=jocs.monstreMenja;
+  const ent=mmPoolMap()[id],word=strip(ent?.paraula||id.toUpperCase()),rev=mm.revealed[id];
+  const d=mm.demanda;
+  let imgCls='monstre-menja-card-img';
+  const blurCls=mmCardImgBlurClass();
+  if(blurCls)imgCls+=` ${blurCls}`;
+  if(rev&&d&&id===d.correcte)imgCls+=' monstre-menja-card-img--sharp';
+  const img=ent?.img?`<img class="${imgCls}" src="${strip(ent.img)}" alt="" draggable="false">`:'';
+  return `<button type="button" class="monstre-menja-card ${rev?'monstre-menja-card--revealed':''}" data-mm-card="${strip(id)}" data-mm-slot="${idx}" ${mm.blockInput?'disabled':''}><span class="monstre-menja-card-word">${word}</span>${img}</button>`;
 }
 
 function mmCardsHtml(){

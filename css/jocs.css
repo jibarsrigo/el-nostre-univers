@@ -529,8 +529,12 @@
 .monstre-menja-cards--n6{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto)}
 .monstre-menja-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:clamp(52px,10vmin,84px);padding:8px 12px;border-radius:14px;border:2px solid #e8c860;background:rgba(18,10,32,.86);color:#fff6e8;font-size:clamp(15px,2.3vw,22px);font-weight:800;letter-spacing:.03em;cursor:pointer;touch-action:none}
 .monstre-menja-card:disabled{opacity:.55;cursor:default}
-.monstre-menja-card-word{display:block;text-align:center}
+.monstre-menja-card-word{display:block;text-align:center;filter:none}
 .monstre-menja-card-img{width:clamp(48px,12vmin,88px);height:auto;object-fit:contain;border-radius:10px}
+.monstre-menja-card-img--blur-2{filter:blur(4px)}
+.monstre-menja-card-img--blur-3{filter:blur(8px)}
+.monstre-menja-card-img--blur-4{filter:blur(12px)}
+.monstre-menja-card-img--sharp{filter:none!important}
 .monstre-menja-card--revealed{border-color:#b8f0a8;background:rgba(28,32,18,.9)}
 .monstre-menja-hud{position:absolute;right:4%;top:6%;z-index:32;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .monstre-menja-stars{display:flex;gap:6px}
@@ -539,4 +543,4 @@
 .f2-scene--monstre-menja .f2-actions:empty{display:none}
 @media(orientation:landscape) and (min-width:768px){.f2-illustrated--monstre-menja{min-height:min(78dvh,720px)}}
 @media(max-width:700px){.monstre-menja-figure-wrap{left:18%;width:min(40%,200px)}.monstre-menja-cards{width:50%}.monstre-menja-bubble{max-width:48%;font-size:clamp(12px,3vw,16px)}}
-@media(prefers-reduced-motion:reduce){.monstre-menja-dec--sway,.monstre-menja-dec--float,.monstre-menja-dec--float2,.monstre-menja-dec--glow,.monstre-menja-dec--nudge,.monstre-menja-dec--pulse,.monstre-menja-acc--volant,.monstre-menja-acc--particules,.monstre-menja-figure--wiggle,.monstre-menja-figure--shake,.monstre-menja-figure--bounce{animation:none!important}.monstre-menja-posture{transition:none}}
+@media(prefers-reduced-motion:reduce){.monstre-menja-dec--sway,.monstre-menja-dec--float,.monstre-menja-dec--float2,.monstre-menja-dec--glow,.monstre-menja-dec--nudge,.monstre-menja-dec--pulse,.monstre-menja-acc--volant,.monstre-menja-acc--particules,.monstre-menja-figure--wiggle,.monstre-menja-figure--shake,.monstre-menja-figure--bounce{animation:none!important}.monstre-menja-posture{transition:none}.monstre-menja-card-img--blur-3{filter:blur(6px)}.monstre-menja-card-img--blur-4{filter:blur(8px)}}
