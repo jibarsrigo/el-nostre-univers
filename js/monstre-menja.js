@@ -334,9 +334,7 @@ function mmBind(){
 
 const hotspotMonster=hotspot;
 hotspot=function(id){
-  if(state.place==='library'&&id==='monster'){
-    if(typeof mmHubUnlocked==='function'&&mmHubUnlocked()){go('monsterHub');return}
-  }
+  if(state.place==='library'&&id==='monster'){f2.pieces.clear();go('monsterHub');return}
   return hotspotMonster(id);
 };
 

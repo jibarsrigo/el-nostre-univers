@@ -6,11 +6,11 @@ const f2Pics={monster:['monstret.svg','monstret-2.svg','monstret-3.svg'],rabbit:
 const names2={school:'L’ESCOLA DE LA LLUM',monster:'EL MONSTRET MENJAPÀGINES',rabbit:'EL CONILL VALENT',nest:'EL NIU DEL BOSC',pairs:'LES PARELLES MÀGIQUES',words:'PARAULES SECRETES',search:'EL BOSC AMAGAT',spell:'LA SALA DELS ENCANTERIS',quest:'LA LLUM DEL BOSC',finale:'LA FESTA DE LES ESTRELLES'};
 const actionOld=actionF1, hotspotOld=hotspotF1;
 // Entrades noves col·locades sobre elements visibles de la il·lustració original.
-hotspots.library.push(['monster','LLIBRES MOSSEGATS','rect',[305,698,495,855]],['rabbit','EL CONILL QUE DORM','rect',[55,755,285,932]]);
+hotspots.library.push(['monster','LLIBRES MOSSEGATS AL TERRA','rect',[120,705,455,925]],['rabbit','EL CONILL QUE DORM','rect',[55,755,285,932]]);
 hotspots.tower.push(['nest','LA FINESTRA DEL BOSC','rect',[308,50,630,228]],['pairs','ELS OBJECTES MÀGICS','rect',[900,570,1065,805]],['words','ELS LLIBRES DE PARAULES','rect',[8,24,220,420]],['lupa','LA LUPA MÀGICA','rect',[680,600,870,780]]);
 hotspots.workshop.push(['search','LA CAPSA DE JOCS','rect',[1235,310,1455,445]]);
 // El mussol de la torre condueix a l'escola (la carta antiga és a la biblioteca).
-function hotspot(id){if(state.place==='library'&&['monster','rabbit'].includes(id)){if(id==='monster')f2.pieces.clear();return go(id)};if(state.place==='tower'&&['school','nest','pairs','words'].includes(id))return go(id);if(state.place==='workshop'&&id==='search')return go(id);if(state.place==='tower'&&id==='owl')return go('school');return hotspotOld(id)}
+function hotspot(id){if(state.place==='library'&&id==='monster'){f2.pieces.clear();go('monsterHub');return}if(state.place==='library'&&id==='rabbit')return go('rabbit');if(state.place==='tower'&&['school','nest','pairs','words'].includes(id))return go(id);if(state.place==='workshop'&&id==='search')return go(id);if(state.place==='tower'&&id==='owl')return go('school');return hotspotOld(id)}
 function goF2(place){go(place)}
 function art2(file,alt='',cls='story-illustration'){return `<img class="${cls}" src="imagenes/${file}" alt="${esc2(alt)}">`}
 function f2Scene(title,artHTML,caption,actions,bg='biblioteca',cls=''){const background=IMG(bg);return `<div class="f2-scene ${cls}" style="background-image:linear-gradient(90deg,#1d1536c4,#1d1536b8),url('${background}')">${topbar(state.place)}<div class="f2-window"><div class="f2-heading"><span class="f2-kicker">✦ EL NOSTRE UNIVERS ✦</span><h2>${title}</h2></div><div class="f2-illustrated">${artHTML}</div><div class="f2-story" aria-live="polite">${caption}</div><div class="f2-actions">${actions}</div></div></div>`}

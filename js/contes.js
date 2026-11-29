@@ -266,7 +266,7 @@ const renderContesPrev=render;
 render=function(){
  if(state.place==='contes'||state.place==='lector'){document.body?.classList.toggle('welcome-open',false);renderContes();return}
  renderContesPrev();
- if(state.place==='library'){const foot=app.querySelector('.footer');if(foot)foot.textContent='🦊 LLEGIM! · ELS LLIBRES DE DALT SÓN ELS CONTES VIUS'}
+ if(state.place==='library'){const foot=app.querySelector('.footer');if(foot)foot.textContent='🦊 LLEGIM! · CONTES A DAMUNT · LLIBRES MOSSEGATS AL TERRA'}
 };
 document.addEventListener('keydown',e=>{
  if(state.place!=='lector')return;
