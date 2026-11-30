@@ -422,7 +422,8 @@ function mmLmBuildPlayHtml() {
     if (a.mode === 'al-costat') cls += ' mmpt-acc--costat';
     if (a.mode === 'volant' || a.mode === 'particules') cls += ' mmpt-acc--volant';
     if (a.variant === 'error') cls += ' mmpt-acc--error';
-    return `<img class="${cls}" src="${mmLmRepoUrl(a.fitxer)}" alt="" style="left:${x}%;top:${y}%" draggable="false">`;
+    const postureAttr = mmLmState.posture ? ` data-posture="${mmLmState.posture}"` : '';
+    return `<img class="${cls}"${postureAttr} src="${mmLmRepoUrl(a.fitxer)}" alt="" style="left:${x}%;top:${y}%" draggable="false">`;
   }).join('');
 
   let movCls = '';

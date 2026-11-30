@@ -867,7 +867,7 @@
             "mode": "overlay",
             "ancoratgePct": {
               "x": 50,
-              "y": 42
+              "y": 52
             },
             "clau": "bigotis"
           }
@@ -884,8 +884,8 @@
             "clau": "bigotis",
             "variant": "error",
             "ancoratgePct": {
-              "x": 47,
-              "y": 44
+              "x": 51,
+              "y": 47
             }
           }
         ],
