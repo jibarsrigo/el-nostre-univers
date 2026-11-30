@@ -110,10 +110,25 @@
 .mmpt-stage--reaction .mmpt-figure--shake { animation: mmpt-shake-strong 0.45s ease-in-out 2; }
 .mmpt-stage--reaction .mmpt-figure--wiggle { animation: mmpt-wiggle-strong 0.42s ease-in-out 3; }
 .mmpt-stage--verdict-error.mmpt-stage--posture-fastic .mmpt-figure { filter: saturate(0.88); }
-.mmpt-acc--bigotis { max-width: 22%; }
-.mmpt-stage--verdict-error .mmpt-acc--bigotis.mmpt-acc--error {
-  max-width: 22%;
-  transform: translate(-50%, -50%) rotate(-6deg);
+/* Bigotis (GAT): mida/rotació per postura — ancoratge % al JSON */
+.mmpt-acc--bigotis { max-width: 28%; }
+.mmpt-stage--posture-content .mmpt-acc--bigotis[data-posture="content"] {
+  max-width: 36%;
+  transform: translate(-50%, -52%);
+}
+.mmpt-stage--posture-fastic .mmpt-acc--bigotis[data-posture="fastic"] {
+  max-width: 38%;
+  transform: translate(-50%, -58%) rotate(-4deg);
+}
+.mmpt-stage--posture-menjant .mmpt-acc--bigotis[data-posture="menjant"] {
+  max-width: 34%;
+  transform: translate(-50%, -40%);
+}
+.mmpt-stage--verdict-error.mmpt-stage--posture-fastic .mmpt-acc--bigotis.mmpt-acc--error[data-posture="fastic"] {
+  max-width: 38%;
+  opacity: 0.85;
+  filter: grayscale(0.35) brightness(0.95);
+  transform: translate(-50%, -58%) rotate(-6deg);
 }
 .mmpt-acc--catalog-mini { max-width: 30%; }
 /* Error: variant error + .mmpt-stage--verdict-error atenuen FX; catalog-mini ~30% */
@@ -196,7 +211,7 @@
   filter: grayscale(0.55) brightness(0.92);
   opacity: 0.72;
 }
-.mmpt-stage--verdict-error .mmpt-acc--overlay.mmpt-acc--error {
+.mmpt-stage--verdict-error .mmpt-acc--overlay.mmpt-acc--error:not(.mmpt-acc--bigotis) {
   opacity: 0.45;
   transform: translate(-50%, -50%) scale(0.92) rotate(-4deg);
 }
