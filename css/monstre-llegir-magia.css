@@ -1,3 +1,13 @@
+/* Variables del prototip v2 (abans a mm-ui-prototype.css :root) */
+.f2-illustrated--monstre-lm,
+.mmpt-prod-host,
+.mmpt-stage-wrap {
+  --mmpt-ref-w: 2400;
+  --mmpt-ref-h: 1350;
+  --mmpt-ink: #2a1838;
+  --mmpt-gold: #e8c060;
+  --mmpt-cream: #fffef9;
+}
 
 /* Stage 16:9 */
 .mmpt-stage-wrap {
