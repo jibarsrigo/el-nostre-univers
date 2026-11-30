@@ -6,3 +6,9 @@
 .raco-check input{margin-top:0.25rem;transform:scale(1.35)}
 .raco-msg{min-height:1.5em;text-align:center}
 .raco-panel .f2-actions{flex-wrap:wrap;justify-content:center}
+.raco-estrella{max-width:36rem;margin:0.75rem auto 1rem;padding:0.85rem 1rem;border-radius:16px;border:2px solid #c9a84a66;background:#25183899;text-align:center}
+.raco-estrella-title{margin:0 0 0.35rem;font-size:1rem;color:#ffe8a8}
+.raco-estrella-hint{margin:0 0 0.65rem;font-size:0.82rem;opacity:0.9}
+.raco-estrella-msg{min-height:1.4em;margin:0.35rem 0;font-size:0.9rem}
+.raco-estrella-actions{display:flex;flex-wrap:wrap;gap:0.5rem;justify-content:center}
+.raco-estrella-file{display:none}
