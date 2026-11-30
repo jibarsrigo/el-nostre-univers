@@ -13,9 +13,9 @@ function mmLmRepoUrl(rel){
   return s;
 }
 
-const FLY_MS = 460;
-const CHEW_MS = 620;
-const REACTION_MS = 3200;
+const FLY_MS = 300;
+const CHEW_MS = 350;
+const REACTION_MS = 650;
 let mmLmGameTimers = [];
 function clearGameTimers() {
   mmLmGameTimers.forEach((t) => clearTimeout(t));
