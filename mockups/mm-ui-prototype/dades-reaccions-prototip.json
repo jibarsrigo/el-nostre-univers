@@ -1,0 +1,171 @@
+{
+  "nota": "Només prototip mm-ui-prototype. Fusionat a l'inici amb data/monstre-menja.json → reaccionsPerParaula. Paths i camps d'entrega existents.",
+  "reaccionsPerParaula": {
+    "bolet": {
+      "encert": { "movimentProposat": "wiggle" },
+      "error": { "movimentProposat": "wiggle" }
+    },
+    "mussol": {
+      "encert": { "movimentProposat": "wiggle" },
+      "error": { "movimentProposat": "wiggle" }
+    },
+    "fulla": {
+      "encert": { "movimentProposat": "shake" },
+      "error": { "movimentProposat": "shake" }
+    },
+    "tassa": {
+      "encert": { "movimentProposat": "bounce" },
+      "error": { "movimentProposat": "bounce" }
+    },
+    "taronja": {
+      "encert": { "movimentProposat": "glow" },
+      "error": { "movimentProposat": "glow" }
+    },
+    "cullera": {
+      "encert": { "movimentProposat": "shake" },
+      "error": { "movimentProposat": "shake" }
+    },
+    "pastanaga": {
+      "encert": { "movimentProposat": "wiggle" },
+      "error": { "movimentProposat": "wiggle" }
+    },
+    "aneguet-de-goma": {
+      "encert": {
+        "movimentProposat": "bounce",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/jocs-monstre/monstret-fx-bombolla-01.webp",
+            "mode": "volant",
+            "ancoratgePct": { "x": 62, "y": 38 }
+          }
+        ]
+      },
+      "error": {
+        "movimentProposat": "bounce",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/jocs-monstre/monstret-fx-bombolla-01.webp",
+            "mode": "volant",
+            "ancoratgePct": { "x": 62, "y": 38 }
+          }
+        ]
+      }
+    },
+    "clauer": {
+      "encert": { "movimentProposat": "shake" },
+      "error": { "movimentProposat": "shake" }
+    },
+    "llac": {
+      "encert": { "movimentProposat": "glow" },
+      "error": { "movimentProposat": "glow" }
+    },
+    "magdalena": {
+      "encert": { "movimentProposat": "wiggle" },
+      "error": { "movimentProposat": "wiggle" }
+    },
+    "pastisset": {
+      "encert": { "movimentProposat": "bounce" },
+      "error": { "movimentProposat": "bounce" }
+    },
+    "cervol": {
+      "encert": { "movimentProposat": "wiggle" },
+      "error": { "movimentProposat": "wiggle" }
+    },
+    "llibre": {
+      "encert": {
+        "movimentProposat": "wiggle",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/jocs-monstre/monstret-dec-llibre-mossegat.webp",
+            "mode": "al-costat",
+            "ancoratgePct": { "x": 78, "y": 55 }
+          }
+        ]
+      },
+      "error": {
+        "movimentProposat": "wiggle",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/jocs-monstre/monstret-dec-llibre-mossegat.webp",
+            "mode": "al-costat",
+            "ancoratgePct": { "x": 78, "y": 55 }
+          }
+        ]
+      }
+    },
+    "niu": {
+      "encert": { "movimentProposat": "wiggle" },
+      "error": { "movimentProposat": "wiggle" }
+    },
+    "tapis": {
+      "encert": { "movimentProposat": "shake" },
+      "error": { "movimentProposat": "shake" }
+    },
+    "bombolla": {
+      "encert": { "movimentProposat": "bounce" },
+      "error": { "movimentProposat": "bounce" }
+    },
+    "bombeta": {
+      "encert": { "movimentProposat": "glow" },
+      "error": { "movimentProposat": "glow" }
+    },
+    "mapa": {
+      "encert": { "movimentProposat": "shake" },
+      "error": { "movimentProposat": "shake" }
+    },
+    "pilota": {
+      "encert": {
+        "movimentProposat": "bounce",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/jocs-monstre/monstret-fx-bombolla-01.webp",
+            "mode": "volant",
+            "ancoratgePct": { "x": 68, "y": 45 }
+          }
+        ]
+      },
+      "error": {
+        "movimentProposat": "bounce",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/jocs-monstre/monstret-fx-bombolla-01.webp",
+            "mode": "volant",
+            "ancoratgePct": { "x": 68, "y": 45 }
+          }
+        ]
+      }
+    },
+    "gat": {
+      "encert": { "movimentProposat": "wiggle" },
+      "error": { "movimentProposat": "wiggle" }
+    },
+    "drac": {
+      "encert": { "movimentProposat": "wiggle" },
+      "error": { "movimentProposat": "wiggle" }
+    },
+    "sabata": {
+      "encert": { "movimentProposat": "shake" },
+      "error": { "movimentProposat": "shake" }
+    },
+    "corona": {
+      "encert": { "movimentProposat": "bounce" },
+      "error": { "movimentProposat": "bounce" }
+    },
+    "estrella": {
+      "encert": { "movimentProposat": "glow" },
+      "error": { "movimentProposat": "glow" }
+    },
+    "ploma": {
+      "encert": { "movimentProposat": "shake" },
+      "error": { "movimentProposat": "shake" }
+    },
+    "llimona": {
+      "encert": { "movimentProposat": "shake" },
+      "error": { "movimentProposat": "shake" }
+    },
+    "conill": {
+      "encert": { "movimentProposat": "bounce" },
+      "error": { "movimentProposat": "bounce" }
+    }
+  }
+}

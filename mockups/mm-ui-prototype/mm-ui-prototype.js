@@ -1,9 +1,10 @@
 'use strict';
 
 /** Versió visible a Jose (canvia URL ?v= igual) */
-const PROTOTYPE_VERSION = '2026-11-30-prot-a7-gameplay';
+const PROTOTYPE_VERSION = '2026-11-30-prot-a7b';
 
 const DATA_URL = new URL('../../data/monstre-menja.json', import.meta.url).href;
+const REACTIONS_PROTO_URL = new URL('./dades-reaccions-prototip.json', import.meta.url).href;
 const LAYOUT_URL = new URL('./layout-proposta.json', import.meta.url).href;
 const ASSET = (name) => new URL(`./assets/${name}`, import.meta.url).href;
 
@@ -18,36 +19,49 @@ function repoUrl(rel) {
 /** Seqüència jugabilitat (ms) — veure auditoria prot-a7 */
 const FLY_MS = 460;
 const CHEW_MS = 620;
-const REACT_MS_BASE = 2000;
-const REACT_MS_PER_CHAR = 28;
-const REACT_MS_MIN = 1850;
-const REACT_MS_MAX = 2650;
+const REACT_READ_BASE_MS = 2800;
+const REACT_READ_PER_CHAR = 38;
+const REACT_READ_MIN_MS = 3200;
+const REACT_READ_MAX_MS = 5600;
 const CELEB_HOLD_MS = 820;
 const ROUND_GAP_MS = 60;
 
-/**
- * Només prototip: enriqueix reaccions amb camps que ja existeixen al JSON/art
- * (moviment/accessoris), sense canviar regles de demanda.
- */
-const PROTOTYPE_REACTION_PATCH = {
-  'bolet': { movimentProposat: 'wiggle' },
-  'mussol': { movimentProposat: 'wiggle' },
-  'fulla': { movimentProposat: 'shake' },
-  'tassa': { movimentProposat: 'bounce' },
-  'taronja': { movimentProposat: 'glow' },
-  'cullera': { movimentProposat: 'shake' },
-  'pastanaga': { movimentProposat: 'wiggle' },
-  'aneguet-de-goma': { movimentProposat: 'bounce' },
-  'clauer': { movimentProposat: 'shake' },
-  'llac': { movimentProposat: 'bounce' },
-  'magdalena': { movimentProposat: 'bounce' },
-  'pastisset': { movimentProposat: 'bounce' },
-  'cervol': { movimentProposat: 'wiggle' },
-  'llibre': { movimentProposat: 'wiggle' },
-  'niu': { movimentProposat: 'wiggle' },
-  'tapis': { movimentProposat: 'shake' },
-  'bombolla': { movimentProposat: 'bounce' }
-};
+let reactionReadTimer = null;
+
+function clearReactionTimers() {
+  if (reactionReadTimer) {
+    clearTimeout(reactionReadTimer);
+    reactionReadTimer = null;
+  }
+}
+
+/** Fusiona branca de reacció: prototip omple buits (cap sense accessoris). */
+function mergeReactionBranch(base, patch) {
+  const out = { ...(base || {}) };
+  if (!patch) return out;
+  if (patch.postura) out.postura = patch.postura;
+  if (patch.text) out.text = patch.text;
+  if (patch.movimentProposat && (!out.movimentProposat || out.movimentProposat === 'cap')) {
+    out.movimentProposat = patch.movimentProposat;
+  }
+  if (Array.isArray(patch.accessoris) && patch.accessoris.length && !(out.accessoris?.length)) {
+    out.accessoris = patch.accessoris;
+  }
+  if (!out.accessoris) out.accessoris = [];
+  if (!out.movimentProposat) out.movimentProposat = 'cap';
+  return out;
+}
+
+function mergePrototypeReactions(official, proto) {
+  const merged = JSON.parse(JSON.stringify(official?.reaccionsPerParaula || {}));
+  for (const [id, branches] of Object.entries(proto?.reaccionsPerParaula || {})) {
+    merged[id] = merged[id] || {};
+    for (const branch of ['encert', 'error']) {
+      merged[id][branch] = mergeReactionBranch(merged[id][branch], branches[branch]);
+    }
+  }
+  return merged;
+}
 const LEVEL_NAMES = ['EXPLORADORA', 'AVENTURERA', 'INVESTIGADORA', 'MESTRA DE LA MÀGIA'];
 const CARD_SKINS = {
   default: 'assets/monstret-ui-card-frame.svg',
@@ -82,7 +96,9 @@ const state = {
   chewPhase: false,
   reactionPhase: false,
   eatenCardId: null,
-  lastVerdictOk: null
+  lastVerdictOk: null,
+  reactionCanContinue: false,
+  pendingReactionOk: null
 };
 
 const root = document.getElementById('mmpt-root');
@@ -141,21 +157,32 @@ function pickDemanda() {
 function reactionFor(wordId, ok) {
   const rx = state.data?.reaccionsPerParaula?.[wordId];
   const branch = rx?.[ok ? 'encert' : 'error'] || rx?.encert;
-  const base = branch || { postura: 'sorpres', text: 'QUINA PARAULA MÉS CURIOSA!', accessoris: [], movimentProposat: 'cap' };
-  const patch = PROTOTYPE_REACTION_PATCH[wordId];
-  if (!patch) return base;
-  return {
-    ...base,
-    movimentProposat: base.movimentProposat === 'cap' && patch.movimentProposat
-      ? patch.movimentProposat
-      : base.movimentProposat,
-    accessoris: (base.accessoris?.length ? base.accessoris : patch.accessoris) || []
-  };
+  return branch || { postura: 'sorpres', text: 'QUINA PARAULA MÉS CURIOSA!', accessoris: [], movimentProposat: 'cap' };
 }
 
-function reactDurationMs(text) {
+/** Temps mínim de lectura abans de mostrar CONTINUAR (sense salts automàtics). */
+function reactionReadDelayMs(text) {
   const len = String(text || '').length;
-  return Math.min(REACT_MS_MAX, Math.max(REACT_MS_MIN, REACT_MS_BASE + len * REACT_MS_PER_CHAR));
+  return Math.min(REACT_READ_MAX_MS, Math.max(REACT_READ_MIN_MS, REACT_READ_BASE_MS + len * REACT_READ_PER_CHAR));
+}
+
+function beginReactionWait(ok) {
+  state.pendingReactionOk = ok;
+  state.reactionCanContinue = false;
+  clearReactionTimers();
+  reactionReadTimer = setTimeout(() => {
+    state.reactionCanContinue = true;
+    render();
+  }, reactionReadDelayMs(state.reactionText));
+}
+
+function dismissReaction() {
+  if (!state.reactionPhase || !state.reactionCanContinue) return;
+  clearReactionTimers();
+  const ok = state.pendingReactionOk;
+  state.pendingReactionOk = null;
+  state.reactionCanContinue = false;
+  afterReaction(ok);
 }
 
 function postureSrc(name) {
@@ -190,6 +217,9 @@ function setupRound() {
   state.reactionPhase = false;
   state.eatenCardId = null;
   state.lastVerdictOk = null;
+  state.reactionCanContinue = false;
+  state.pendingReactionOk = null;
+  clearReactionTimers();
   return true;
 }
 
@@ -336,6 +366,13 @@ function renderPlay() {
   const reaction = state.reactionText
     ? `<div class="mmpt-reaction-box mmpt-layer--interactive" style="${boxStyle(L.reaction)}"><p class="mmpt-reaction-text">${state.reactionText}</p></div>` : '';
 
+  const reactionUi = state.reactionPhase
+    ? (!state.reactionCanContinue
+      ? '<div class="mmpt-reaction-scrim mmpt-reaction-scrim--read" aria-hidden="true"></div>'
+      : '<div class="mmpt-reaction-scrim" data-reaction-continue role="button" tabindex="0" aria-label="Toca per continuar"></div>'
+        + '<button type="button" class="mmpt-reaction-continue" data-reaction-continue>CONTINUAR</button>')
+    : '';
+
   const roundStars = [0, 1, 2].map((i) =>
     `<span class="mmpt-star ${i < state.roundStars ? 'mmpt-star--on' : 'mmpt-star--off'}" aria-hidden="true"></span>`
   ).join('');
@@ -358,6 +395,8 @@ function renderPlay() {
 
   const stageCls = [
     state.reactionPhase ? 'mmpt-stage--reaction' : '',
+    state.reactionPhase && !state.reactionCanContinue ? 'mmpt-stage--reaction-wait' : '',
+    state.reactionPhase && state.reactionCanContinue ? 'mmpt-stage--reaction-ready' : '',
     state.chewPhase ? 'mmpt-stage--chew' : ''
   ].filter(Boolean).join(' ');
 
@@ -387,6 +426,7 @@ function renderPlay() {
           <img src="${ASSET('monstret-ui-icon-ajuda-llibre.webp')}" alt="" width="84" height="84">
         </button>
         ${reaction}
+        ${reactionUi}
         ${cards}
         <img class="mmpt-celebration" data-celeb src="${repoUrl('imagenes/jocs-monstre/monstret-celebracio-burst.webp')}" alt="">
         ${helpOverlay}
@@ -407,7 +447,7 @@ function scheduleDecorPulse() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const decs = () => [...(root.querySelector('[data-stage]')?.querySelectorAll('.mmpt-dec') || [])];
   const tick = () => {
-    if (state.screen !== 'play' || state.reactionPhase || state.chewPhase) {
+    if (state.screen !== 'play' || state.reactionPhase || state.chewPhase || state.focusCard || state.drag) {
       setTimeout(tick, 4000 + Math.random() * 5000);
       return;
     }
@@ -458,9 +498,12 @@ function flyCard(btn, onDone) {
 }
 
 function afterReaction(ok) {
+  clearReactionTimers();
   state.blockInput = false;
   state.reactionText = '';
   state.reactionPhase = false;
+  state.reactionCanContinue = false;
+  state.pendingReactionOk = null;
   state.chewPhase = false;
   state.accessories = [];
   state.moviment = '';
@@ -490,7 +533,7 @@ function afterReaction(ok) {
 }
 
 function confirmChoice(wordId, btn) {
-  if (state.blockInput || !state.demanda) return;
+  if (state.blockInput || state.reactionPhase || !state.demanda) return;
   state.blockInput = true;
   state.focusCard = null;
 
@@ -511,9 +554,8 @@ function confirmChoice(wordId, btn) {
       state.accessories = Array.isArray(react.accessoris) ? react.accessoris : [];
       state.moviment = react.movimentProposat || '';
       state.reactionPhase = true;
-      const reactMs = reactDurationMs(state.reactionText);
       render();
-      setTimeout(() => afterReaction(ok), reactMs);
+      beginReactionWait(ok);
     }, CHEW_MS);
   };
 
@@ -556,10 +598,22 @@ function bindPlay() {
     render();
   });
 
+  stage.querySelectorAll('[data-reaction-continue]').forEach((el) => {
+    const go = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      dismissReaction();
+    };
+    el.addEventListener('click', go);
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') go(e);
+    });
+  });
+
   stage.querySelectorAll('[data-card]').forEach((btn) => {
     const id = btn.getAttribute('data-card');
     btn.addEventListener('click', (e) => {
-      if (state.blockInput || btn.dataset.dragged === '1') {
+      if (state.reactionPhase || state.blockInput || btn.dataset.dragged === '1') {
         btn.dataset.dragged = '';
         return;
       }
@@ -634,9 +688,13 @@ async function init() {
   const verEl2 = document.getElementById('mmpt-version');
   if (verEl2) verEl2.textContent = `v ${PROTOTYPE_VERSION}`;
   try {
-    const [data, layout] = await Promise.all([
+    const [data, protoRx, layout] = await Promise.all([
       fetch(DATA_URL).then((r) => {
         if (!r.ok) throw new Error(`data ${r.status}`);
+        return r.json();
+      }),
+      fetch(REACTIONS_PROTO_URL).then((r) => {
+        if (!r.ok) throw new Error(`reaccions prototip ${r.status}`);
         return r.json();
       }),
       fetch(LAYOUT_URL).then((r) => {
@@ -644,6 +702,7 @@ async function init() {
         return r.json();
       })
     ]);
+    data.reaccionsPerParaula = mergePrototypeReactions(data, protoRx);
     state.data = data;
     state.layout = layout;
     await verifyResources(data);

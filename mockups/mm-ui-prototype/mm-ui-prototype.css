@@ -231,8 +231,7 @@
   pointer-events: none;
   width: 10.8%;
   height: auto;
-  /* Apropa el crema a la ombra morada del globus (#513048 / #765175) sense canviar SVG */
-  filter: drop-shadow(0 2px 0 rgba(81, 48, 72, 0.22)) sepia(0.06) hue-rotate(278deg) saturate(1.05);
+  filter: drop-shadow(0 1px 0 rgba(81, 48, 72, 0.18));
   z-index: 12;
 }
 
@@ -335,6 +334,49 @@
   font-size: clamp(15px, 1.45vw, 19px);
   line-height: 1.2;
   text-align: center;
+}
+.mmpt-reaction-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 38;
+  background: transparent;
+  pointer-events: none;
+}
+.mmpt-reaction-scrim--read {
+  pointer-events: auto;
+  cursor: wait;
+}
+.mmpt-stage--reaction-wait .mmpt-reaction-scrim--read {
+  pointer-events: auto;
+}
+.mmpt-stage--reaction-ready .mmpt-reaction-scrim {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.mmpt-reaction-continue {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(8px, 2.5%, 18px);
+  transform: translateX(-50%);
+  z-index: 55;
+  font: inherit;
+  font-weight: 800;
+  font-size: clamp(14px, 1.35vw, 18px);
+  letter-spacing: 0.06em;
+  padding: 12px 22px;
+  border-radius: 14px;
+  border: 2px solid #986a39;
+  background: linear-gradient(180deg, #fffef9, #f3e3bc);
+  color: var(--mmpt-ink);
+  box-shadow: 0 3px 10px rgba(42, 24, 56, 0.22);
+  touch-action: manipulation;
+}
+.mmpt-reaction-continue:focus-visible {
+  outline: 3px solid var(--mmpt-gold);
+  outline-offset: 2px;
+}
+.mmpt-stage--reaction .mmpt-card {
+  pointer-events: none !important;
 }
 .mmpt-reaction-icon {
   position: absolute;
