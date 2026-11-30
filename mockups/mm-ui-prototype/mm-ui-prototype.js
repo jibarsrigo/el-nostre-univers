@@ -1,7 +1,7 @@
 'use strict';
 
 /** Versió visible a Jose (canvia URL ?v= igual) */
-const PROTOTYPE_VERSION = '2026-11-30-prot-a7b';
+const PROTOTYPE_VERSION = '2026-11-30-prot-a7c';
 
 const DATA_URL = new URL('../../data/monstre-menja.json', import.meta.url).href;
 const REACTIONS_PROTO_URL = new URL('./dades-reaccions-prototip.json', import.meta.url).href;
@@ -93,6 +93,7 @@ const state = {
   focusCard: null,
   drag: null,
   showHelp: false,
+  devNavOpen: false,
   chewPhase: false,
   reactionPhase: false,
   eatenCardId: null,
@@ -233,15 +234,23 @@ function startLevel(idx) {
 }
 
 function renderNav() {
-  nav.innerHTML = `
+  const extra = state.devNavOpen
+    ? `
     <button type="button" data-nav="menu">MENÚ PROVA</button>
     <button type="button" data-nav="gallery">35 PARAULES</button>
     <button type="button" data-nav="0">NIVELL 1</button>
     <button type="button" data-nav="1">NIVELL 2</button>
     <button type="button" data-nav="2">NIVELL 3</button>
-    <button type="button" data-nav="3">NIVELL 4</button>
+    <button type="button" data-nav="3">NIVELL 4</button>`
+  : '';
+  nav.innerHTML = `
+    <button type="button" data-nav="toggle-dev" aria-expanded="${state.devNavOpen}">PROVA</button>${extra}
   `;
-  nav.querySelectorAll('button').forEach((btn) => {
+  nav.querySelector('[data-nav="toggle-dev"]')?.addEventListener('click', () => {
+    state.devNavOpen = !state.devNavOpen;
+    renderNav();
+  });
+  nav.querySelectorAll('button[data-nav]:not([data-nav="toggle-dev"])').forEach((btn) => {
     btn.addEventListener('click', () => {
       const v = btn.getAttribute('data-nav');
       if (v === 'menu') { state.screen = 'menu'; render(); return; }
@@ -462,6 +471,18 @@ function scheduleDecorPulse() {
   setTimeout(tick, 3200);
 }
 
+/** Actualitza focus de targetes sense re-render (evita trencar pointer/touch). */
+function syncCardFocusVisual(stage, activeBtn) {
+  if (!stage) return;
+  const activeId = activeBtn?.getAttribute?.('data-card') || state.focusCard;
+  stage.querySelectorAll('[data-card]').forEach((c) => {
+    const isDrag = state.drag?.id === c.getAttribute('data-card');
+    const isFocus = !isDrag && activeId === c.getAttribute('data-card');
+    c.classList.toggle('mmpt-card--drag', isDrag);
+    c.classList.toggle('mmpt-card--focus', isFocus);
+  });
+}
+
 function inDropZone(clientX, clientY) {
   const el = root.querySelector('[data-drop]');
   if (!el) return false;
@@ -612,6 +633,15 @@ function bindPlay() {
 
   stage.querySelectorAll('[data-card]').forEach((btn) => {
     const id = btn.getAttribute('data-card');
+    const TAP_SLOP_PX = 14;
+
+    const tryConfirmFromGesture = () => {
+      if (state.reactionPhase || state.blockInput) return false;
+      btn.dataset.dragged = '1';
+      confirmChoice(id, btn);
+      return true;
+    };
+
     btn.addEventListener('click', (e) => {
       if (state.reactionPhase || state.blockInput || btn.dataset.dragged === '1') {
         btn.dataset.dragged = '';
@@ -620,34 +650,48 @@ function bindPlay() {
       confirmChoice(id, btn);
     });
     btn.addEventListener('pointerdown', (e) => {
-      if (state.blockInput) return;
+      if (state.blockInput || state.reactionPhase) return;
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
       state.focusCard = id;
       state.drag = { id, x: e.clientX, y: e.clientY, el: btn, moved: false };
-      btn.classList.add('mmpt-card--drag');
       try { btn.setPointerCapture(e.pointerId); } catch { /* */ }
-      render();
+      syncCardFocusVisual(stage, btn);
     });
     btn.addEventListener('pointermove', (e) => {
       if (!state.drag || state.drag.el !== btn) return;
-      if (Math.hypot(e.clientX - state.drag.x, e.clientY - state.drag.y) > 8) state.drag.moved = true;
+      if (Math.hypot(e.clientX - state.drag.x, e.clientY - state.drag.y) > TAP_SLOP_PX) {
+        state.drag.moved = true;
+        syncCardFocusVisual(stage, btn);
+      }
     });
     btn.addEventListener('pointerup', (e) => {
       if (!state.drag || state.drag.el !== btn) return;
-      const moved = state.drag.moved || Math.hypot(e.clientX - state.drag.x, e.clientY - state.drag.y) > 12;
+      const moved = state.drag.moved || Math.hypot(e.clientX - state.drag.x, e.clientY - state.drag.y) > TAP_SLOP_PX;
+      try { btn.releasePointerCapture(e.pointerId); } catch { /* */ }
       state.drag = null;
       state.focusCard = null;
+      syncCardFocusVisual(stage, null);
       if (moved && inDropZone(e.clientX, e.clientY)) {
-        btn.dataset.dragged = '1';
-        confirmChoice(id, btn);
-      } else render();
+        tryConfirmFromGesture();
+      } else if (!moved) {
+        tryConfirmFromGesture();
+      }
     });
     btn.addEventListener('pointercancel', () => {
       state.drag = null;
       state.focusCard = null;
-      render();
+      syncCardFocusVisual(stage, null);
     });
-    btn.addEventListener('focus', () => { state.focusCard = id; if (!state.drag) render(); });
-    btn.addEventListener('blur', () => { if (state.focusCard === id) { state.focusCard = null; render(); } });
+    btn.addEventListener('focus', () => {
+      state.focusCard = id;
+      if (!state.drag) syncCardFocusVisual(stage, btn);
+    });
+    btn.addEventListener('blur', () => {
+      if (state.focusCard === id && !state.drag) {
+        state.focusCard = null;
+        syncCardFocusVisual(stage, null);
+      }
+    });
   });
 }
 
@@ -706,8 +750,8 @@ async function init() {
     state.data = data;
     state.layout = layout;
     await verifyResources(data);
-    state.screen = 'menu';
-    render();
+    state.screen = 'play';
+    startLevel(0);
   } catch (e) {
     console.error(e);
     root.innerHTML = '<p class="mmpt-top-note">Error carregant dades o layout. Comprova la consola.</p>';
