@@ -1,7 +1,20 @@
 'use strict';
 
-const DATA_URL = '../../data/monstre-menja.json';
-const LAYOUT_URL = 'layout-proposta.json';
+/** Versió visible a Jose (canvia URL ?v= igual) */
+const PROTOTYPE_VERSION = '2026-11-30-prot-a2';
+
+const DATA_URL = new URL('../../data/monstre-menja.json', import.meta.url).href;
+const LAYOUT_URL = new URL('./layout-proposta.json', import.meta.url).href;
+const ASSET = (name) => new URL(`./assets/${name}`, import.meta.url).href;
+
+/** Paths del JSON (imagenes/…) → des de mockups/mm-ui-prototype/ */
+function repoUrl(rel) {
+  if (!rel) return '';
+  const s = String(rel).replace(/^\//, '');
+  if (/^https?:\/\//i.test(s)) return s;
+  if (s.startsWith('../')) return new URL(s, import.meta.url).href;
+  return new URL(`../../${s}`, import.meta.url).href;
+}
 const REACT_MS = 2600;
 const CHEW_MS = 700;
 const LEVEL_NAMES = ['EXPLORADORA', 'AVENTURERA', 'INVESTIGADORA', 'MESTRA DE LA MÀGIA'];
@@ -50,9 +63,18 @@ function pctBox(box, refW, refH) {
   };
 }
 
-function longWordClass(word) {
+function cardWordClass(word) {
   const t = String(word || '');
-  return t.length > 9 || t.includes(' ') ? ' mmpt-card-word--long' : '';
+  if (t.includes(' ')) return ' mmpt-card-word--multiline';
+  if (t.length >= 10) return ' mmpt-card-word--wide';
+  return '';
+}
+
+/** Només salt de línia entre paraules (mai dins PASTANAGA / CANDELABRE). */
+function formatCardWord(word) {
+  const t = String(word || '').trim().toUpperCase();
+  if (!t.includes(' ')) return t;
+  return t.replace(/ +/g, '\n');
 }
 
 function poolMap() {
@@ -85,7 +107,8 @@ function reactionFor(wordId, ok) {
 }
 
 function postureSrc(name) {
-  return state.data?.postures?.[name] || `../../imagenes/jocs-monstre/monstret-${name}.webp`;
+  const p = state.data?.postures?.[name];
+  return repoUrl(p || `imagenes/jocs-monstre/monstret-${name}.webp`);
 }
 
 function optCount() {
@@ -165,7 +188,7 @@ function renderGallery() {
     <div class="mmpt-gallery">
       <h2>35 paraules — lectura en targeta (majúscules, fins 2 línies)</h2>
       <div class="mmpt-gallery-grid">
-        ${entries.map((e) => `<div class="mmpt-gallery-item${longWordClass(e.paraula)}">${e.paraula}</div>`).join('')}
+        ${entries.map((e) => `<div class="mmpt-gallery-item${cardWordClass(e.paraula)}">${formatCardWord(e.paraula)}</div>`).join('')}
       </div>
     </div>
   `;
@@ -206,7 +229,7 @@ function renderPlay() {
   const L = state.layout;
   const refW = L.stage[0];
   const refH = L.stage[1];
-  const bg = state.data?.escenari?.fons || '../../imagenes/jocs-monstre/monstret-escenari-fons.webp';
+  const bg = repoUrl(state.data?.escenari?.fons || 'imagenes/jocs-monstre/monstret-escenari-fons.webp');
   const dz = state.data?.dropZone || { xPct: 48, yPct: 38, wPct: 18, hPct: 12 };
   const slots = layoutSlots();
   const pmap = poolMap();
@@ -214,7 +237,7 @@ function renderPlay() {
   const tailP = pctBox([demandTail[0], demandTail[1], demandTail[2], demandTail[3]], refW, refH);
 
   const decors = (state.data?.decorAnimable || []).map((d) =>
-    `<img class="mmpt-dec mmpt-dec--${d.anim || 'none'}" src="../../${d.fitxer}" alt="" style="left:${d.x}%;top:${d.y}%;width:${d.w}%" draggable="false">`
+    `<img class="mmpt-dec mmpt-dec--${d.anim || 'none'}" src="${repoUrl(d.fitxer)}" alt="" style="left:${d.x}%;top:${d.y}%;width:${d.w}%" draggable="false">`
   ).join('');
 
   const postures = ['famolenc', 'menjant', 'content', 'sorpres', 'fastic'];
@@ -226,22 +249,23 @@ function renderPlay() {
     const x = a.ancoratgePct?.x ?? 50;
     const y = a.ancoratgePct?.y ?? 50;
     const cls = a.mode === 'al-costat' ? 'mmpt-acc mmpt-acc--costat' : 'mmpt-acc';
-    return `<img class="${cls}" src="../../${a.fitxer}" alt="" style="left:${x}%;top:${y}%" draggable="false">`;
+    return `<img class="${cls}" src="${repoUrl(a.fitxer)}" alt="" style="left:${x}%;top:${y}%" draggable="false">`;
   }).join('');
 
   const movCls = state.moviment && state.moviment !== 'cap' ? ` mmpt-figure--${state.moviment}` : '';
 
   const cards = state.slotIds.map((id, idx) => {
     const ent = pmap[id];
-    const word = ent?.paraula || id.toUpperCase();
+    const wordRaw = ent?.paraula || id.toUpperCase();
+    const word = formatCardWord(wordRaw);
     const rev = state.revealed[id];
     const box = slots[idx] || slots[slots.length - 1];
     let extra = '';
     if (state.focusCard === id) extra = ' mmpt-card--focus';
     if (state.drag?.id === id) extra = ' mmpt-card--drag';
     if (rev) extra = ' mmpt-card--revealed';
-    const img = rev && ent?.img ? `<img class="mmpt-card-img" src="../../${ent.img}" alt="" draggable="false">` : '';
-    return `<button type="button" class="mmpt-card${extra}" data-card="${id}" style="${boxStyle(box)}" ${state.blockInput ? 'disabled' : ''}><span class="mmpt-card-word${longWordClass(word)}">${word}</span>${img}</button>`;
+    const img = rev && ent?.img ? `<img class="mmpt-card-img" src="${repoUrl(ent.img)}" alt="" draggable="false">` : '';
+    return `<button type="button" class="mmpt-card${extra}" data-card="${id}" style="${boxStyle(box)}" ${state.blockInput ? 'disabled' : ''}><span class="mmpt-card-word${cardWordClass(wordRaw)}">${word}</span>${img}</button>`;
   }).join('');
 
   const pista = state.pistaUsed && state.demanda?.pista
@@ -272,19 +296,20 @@ function renderPlay() {
 
   root.innerHTML = `
     <div class="mmpt-stage-wrap">
-      <div class="mmpt-stage" data-stage style="background-image:url('${bg}')">
+      <div class="mmpt-stage" data-stage>
+        <img class="mmpt-bg" src="${bg}" alt="" draggable="false" decoding="async">
         ${decors}
         <div class="mmpt-figure-wrap" style="${boxStyle(L.figure)}">
           <div class="mmpt-figure${movCls}" data-figure>
             <div class="mmpt-postures">${postureLayers}</div>
             ${accHtml}
-            <div class="mmpt-drop" style="left:${dz.xPct}%;top:${dz.yPct}%;width:${dz.wPct}%;height:${dz.hPct}%" data-drop></div>
+            <div class="mmpt-drop" style="left:${dz.xPct}%;top:${dz.yPct}%;width:${dz.wPct}%;height:${dz.hPct}%" data-drop aria-hidden="true"></div>
           </div>
         </div>
         <div class="mmpt-demand-box mmpt-layer--interactive" style="${boxStyle(L.demand)}">
           <p class="mmpt-demand-text">${state.demanda?.text || ''}</p>${pista}
         </div>
-        <img class="mmpt-tail-demand mmpt-layer" src="assets/monstret-ui-globus-cua-demand.svg" alt="" style="left:${tailP.left}%;top:${tailP.top}%;width:${tailP.width}%" draggable="false">
+        <img class="mmpt-tail-demand mmpt-layer" src="${ASSET('monstret-ui-globus-cua-demand.svg')}" alt="" style="left:${tailP.left}%;top:${tailP.top}%;width:${tailP.width}%" draggable="false">
         <div class="mmpt-hud mmpt-layer--interactive" style="${boxStyle(L.hud)}">
           <span class="mmpt-hud-label">RONDA</span>${roundStars}
           <span class="mmpt-hud-label">NIVELL</span>
@@ -292,11 +317,11 @@ function renderPlay() {
         </div>
         <button type="button" class="mmpt-btn-pista mmpt-layer--interactive" style="${hintStyle}" ${state.pistaUsed || state.blockInput ? 'disabled' : ''} data-pista>UNA PISTA</button>
         <button type="button" class="mmpt-help mmpt-layer--interactive" style="${helpStyle}" aria-label="Ajuda" data-help>
-          <img src="assets/monstret-ui-icon-ajuda-llibre.webp" alt="" width="84" height="84">
+          <img src="${ASSET('monstret-ui-icon-ajuda-llibre.webp')}" alt="" width="84" height="84">
         </button>
         ${reaction}
         ${cards}
-        <img class="mmpt-celebration" data-celeb src="../../imagenes/jocs-monstre/monstret-celebracio-burst.webp" alt="">
+        <img class="mmpt-celebration" data-celeb src="${repoUrl('imagenes/jocs-monstre/monstret-celebracio-burst.webp')}" alt="">
         ${helpOverlay}
       </div>
     </div>
@@ -477,18 +502,49 @@ function render() {
   else renderPlay();
 }
 
+async function verifyResources(data) {
+  const must = [
+    repoUrl(data?.escenari?.fons),
+    repoUrl(data?.postures?.famolenc),
+    ASSET('monstret-ui-card-frame.svg'),
+    ASSET('monstret-ui-btn-pista.webp')
+  ];
+  const bad = [];
+  await Promise.all(must.map(async (url) => {
+    try {
+      const r = await fetch(url, { method: 'HEAD' });
+      if (!r.ok) bad.push(url);
+    } catch {
+      bad.push(url);
+    }
+  }));
+  if (bad.length) console.error('[mm-ui-prototype] recursos fallits:', bad);
+  return bad;
+}
+
 async function init() {
+  const verEl = document.querySelector('.mmpt-version');
+  const verEl2 = document.getElementById('mmpt-version');
+  if (verEl2) verEl2.textContent = `v ${PROTOTYPE_VERSION}`;
   try {
     const [data, layout] = await Promise.all([
-      fetch(DATA_URL).then((r) => r.json()),
-      fetch(LAYOUT_URL).then((r) => r.json())
+      fetch(DATA_URL).then((r) => {
+        if (!r.ok) throw new Error(`data ${r.status}`);
+        return r.json();
+      }),
+      fetch(LAYOUT_URL).then((r) => {
+        if (!r.ok) throw new Error(`layout ${r.status}`);
+        return r.json();
+      })
     ]);
     state.data = data;
     state.layout = layout;
+    await verifyResources(data);
     state.screen = 'menu';
     render();
   } catch (e) {
-    root.innerHTML = '<p class="mmpt-top-note">Error carregant dades. Cal servir des del repo (http).</p>';
+    console.error(e);
+    root.innerHTML = '<p class="mmpt-top-note">Error carregant dades o layout. Comprova la consola.</p>';
   }
 }
 

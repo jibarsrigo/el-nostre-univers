@@ -57,18 +57,27 @@
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: #0a0614 center / cover no-repeat;
+  background: #0a0614;
   --mmpt-pad-x: 7.3%;
   --mmpt-pad-y: 1.85%;
 }
-.mmpt-layer { position: absolute; pointer-events: none; }
+.mmpt-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+.mmpt-layer { position: absolute; pointer-events: none; z-index: 2; }
 .mmpt-layer--interactive { pointer-events: auto; }
 
 /* Decor */
 .mmpt-dec { position: absolute; height: auto; pointer-events: none; }
 
 /* Figure */
-.mmpt-figure-wrap { position: absolute; }
+.mmpt-figure-wrap { position: absolute; z-index: 12; }
 .mmpt-figure {
   position: relative;
   width: 100%;
@@ -110,7 +119,8 @@
 .mmpt-drop {
   position: absolute;
   border-radius: 50%;
-  border: 2px dashed rgba(232, 192, 96, 0.35);
+  border: none;
+  opacity: 0;
   pointer-events: none;
 }
 .mmpt-acc {
@@ -160,6 +170,11 @@
   gap: clamp(6px, 1vw, 12px);
   padding: 8px 14px;
   color: var(--mmpt-ink);
+  z-index: 14;
+  background: linear-gradient(180deg, rgba(247, 238, 216, 0.92), rgba(237, 217, 176, 0.88));
+  border: 2px solid #b89250;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(43, 24, 56, 0.2);
 }
 .mmpt-hud-label {
   font-size: clamp(11px, 1.1vw, 15px);
@@ -190,9 +205,15 @@
   color: var(--mmpt-ink);
   background: url("assets/monstret-ui-btn-pista.webp") center / 100% 100% no-repeat;
   touch-action: manipulation;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 14;
+  padding: 0;
 }
 .mmpt-btn-pista:focus-visible { outline: 3px solid var(--mmpt-gold); }
 .mmpt-help {
+  z-index: 14;
   min-width: 48px;
   min-height: 48px;
   padding: 0;
@@ -243,11 +264,12 @@
   border: none;
   cursor: grab;
   touch-action: none;
-  display: grid;
-  grid-template-rows: auto 1fr;
-  align-content: start;
-  justify-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 4px;
+  z-index: 10;
   color: var(--mmpt-ink);
   font-weight: 700;
   font-size: clamp(16px, 1.55vw, 19px);
@@ -264,8 +286,23 @@
 .mmpt-card--revealed { background-image: url("assets/monstret-ui-card-revelada.svg"); padding-top: clamp(8px, 1%, 14px); }
 .mmpt-card--correct { background-image: url("assets/monstret-ui-card-correcte.svg"); }
 .mmpt-card--wrong { background-image: url("assets/monstret-ui-card-incorrecte.svg"); }
-.mmpt-card-word { max-width: 100%; word-break: normal; overflow-wrap: anywhere; hyphens: none; }
-.mmpt-card-word--long { font-size: clamp(15px, 1.45vw, 18px); line-height: 1.12; }
+.mmpt-card-word {
+  max-width: 100%;
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: none;
+  white-space: nowrap;
+  text-align: center;
+}
+.mmpt-card-word--multiline {
+  white-space: pre-line;
+  line-height: 1.1;
+}
+.mmpt-card-word--wide {
+  font-size: clamp(15px, 1.45vw, 18px);
+  white-space: nowrap;
+}
+.mmpt-demand-box { z-index: 13; }
 .mmpt-card-img {
   max-width: 72%;
   max-height: min(36%, 52px);
@@ -343,4 +380,13 @@
   text-transform: uppercase;
   background: url("assets/monstret-ui-card-frame.svg") center / 100% 100% no-repeat;
   line-height: 1.15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  word-break: normal;
+  overflow-wrap: normal;
+  white-space: nowrap;
 }
+.mmpt-gallery-item.mmpt-card-word--multiline { white-space: pre-line; }
+.mmpt-gallery-item.mmpt-card-word--wide { font-size: clamp(14px, 2.2vw, 18px); }
