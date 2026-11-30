@@ -62,11 +62,8 @@ function mmStartLevel(idx,sessionIdOpt){
   mm.levelVictoryRecorded=false;
   mm.phase='playing';
   if(typeof mmLmStartLevel==='function'){
-    if(typeof state!=='undefined'){
-      state.gaMode=mmGaActive();
-      state.gaEncerts=mm.encerts;
-    }
     mmLmStartLevel(lvl);
+    render();
     return;
   }
 }
@@ -120,7 +117,12 @@ function monsterHubScene(){
 
 function jocsMonstreMenjaScene(){
   const mm=jocs.monstreMenja;
-  if(typeof mmLmEnsureData==='function'&&typeof state!=='undefined'&&(!state.data||!state.layout)){
+  if(typeof mmLmEnsureData==='function'){
+    if(typeof mmLmHasData==='function'?!mmLmHasData():!mm.data){
+      ensureMonstreMenja(()=>{if(state.place==='jocsMonstreMenja')render()});
+      return mmF2Wrap('<p class="conte-wait">CARREGANT...</p>',f2back(),true);
+    }
+  }else if(!mm.data){
     ensureMonstreMenja(()=>{if(state.place==='jocsMonstreMenja')render()});
     return mmF2Wrap('<p class="conte-wait">CARREGANT...</p>',f2back(),true);
   }
