@@ -344,7 +344,10 @@
 }
 .mmpt-reaction-scrim--read {
   pointer-events: auto;
-  cursor: wait;
+  cursor: default;
+}
+.mmpt-stage--reaction-wait {
+  cursor: default;
 }
 .mmpt-stage--reaction-wait .mmpt-reaction-scrim--read {
   pointer-events: auto;

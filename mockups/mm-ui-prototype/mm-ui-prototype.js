@@ -1,7 +1,7 @@
 'use strict';
 
 /** Versió visible a Jose (canvia URL ?v= igual) */
-const PROTOTYPE_VERSION = '2026-11-30-prot-a7d';
+const PROTOTYPE_VERSION = '2026-11-30-prot-a7e';
 
 const DATA_URL = new URL('../../data/monstre-menja.json', import.meta.url).href;
 const REACTIONS_PROTO_URL = new URL('./dades-reaccions-prototip.json', import.meta.url).href;
@@ -157,8 +157,11 @@ function pickDemanda() {
 
 function reactionFor(wordId, ok) {
   const rx = state.data?.reaccionsPerParaula?.[wordId];
-  const branch = rx?.[ok ? 'encert' : 'error'] || rx?.encert;
-  return branch || { postura: 'sorpres', text: 'QUINA PARAULA MÉS CURIOSA!', accessoris: [], movimentProposat: 'cap' };
+  const branch = rx?.[ok ? 'encert' : 'error'] || (ok ? rx?.encert : null);
+  if (branch) return branch;
+  return ok
+    ? { postura: 'sorpres', text: 'QUINA PARAULA MÉS CURIOSA!', accessoris: [], movimentProposat: 'cap' }
+    : { postura: 'confos', text: 'AIXÒ NO ÉS EL QUE DEMANAVA… PROVA UNA ALTRA PARAULA!', accessoris: [], movimentProposat: 'cap' };
 }
 
 /** Temps mínim de lectura abans de mostrar CONTINUAR (sense salts automàtics). */
@@ -172,13 +175,21 @@ function beginReactionWait(ok) {
   state.reactionCanContinue = false;
   clearReactionTimers();
   reactionReadTimer = setTimeout(() => {
-    state.reactionCanContinue = true;
-    render();
+    if (ok) {
+      state.reactionCanContinue = true;
+      render();
+      return;
+    }
+    const eatenId = state.eatenCardId;
+    if (eatenId) delete state.revealed[eatenId];
+    state.eatenCardId = null;
+    state.lastVerdictOk = null;
+    afterReaction(false);
   }, reactionReadDelayMs(state.reactionText));
 }
 
 function dismissReaction() {
-  if (!state.reactionPhase || !state.reactionCanContinue) return;
+  if (!state.reactionPhase || !state.reactionCanContinue || !state.pendingReactionOk) return;
   clearReactionTimers();
   const ok = state.pendingReactionOk;
   state.pendingReactionOk = null;
@@ -375,11 +386,14 @@ function renderPlay() {
   const reaction = state.reactionText
     ? `<div class="mmpt-reaction-box mmpt-layer--interactive" style="${boxStyle(L.reaction)}"><p class="mmpt-reaction-text">${state.reactionText}</p></div>` : '';
 
+  const reactionOk = state.pendingReactionOk === true;
   const reactionUi = state.reactionPhase
     ? (!state.reactionCanContinue
       ? '<div class="mmpt-reaction-scrim mmpt-reaction-scrim--read" aria-hidden="true"></div>'
-      : '<div class="mmpt-reaction-scrim" data-reaction-continue role="button" tabindex="0" aria-label="Toca per continuar"></div>'
-        + '<button type="button" class="mmpt-reaction-continue" data-reaction-continue>CONTINUAR</button>')
+      : reactionOk
+        ? '<div class="mmpt-reaction-scrim" data-reaction-continue role="button" tabindex="0" aria-label="Toca per continuar"></div>'
+          + '<button type="button" class="mmpt-reaction-continue" data-reaction-continue>CONTINUAR</button>'
+        : '')
     : '';
 
   const roundStars = [0, 1, 2].map((i) =>
@@ -405,7 +419,7 @@ function renderPlay() {
   const stageCls = [
     state.reactionPhase ? 'mmpt-stage--reaction' : '',
     state.reactionPhase && !state.reactionCanContinue ? 'mmpt-stage--reaction-wait' : '',
-    state.reactionPhase && state.reactionCanContinue ? 'mmpt-stage--reaction-ready' : '',
+    state.reactionPhase && state.reactionCanContinue && state.pendingReactionOk ? 'mmpt-stage--reaction-ready' : '',
     state.chewPhase ? 'mmpt-stage--chew' : ''
   ].filter(Boolean).join(' ');
 
@@ -557,6 +571,7 @@ function confirmChoice(wordId, btn) {
   if (state.blockInput || state.reactionPhase || !state.demanda) return;
   state.blockInput = true;
   state.focusCard = null;
+  state.drag = null;
 
   const run = () => {
     state.chewPhase = true;
@@ -570,10 +585,15 @@ function confirmChoice(wordId, btn) {
     setTimeout(() => {
       state.chewPhase = false;
       const react = reactionFor(wordId, ok);
-      state.posture = react.postura || 'content';
+      state.posture = react.postura || (ok ? 'content' : 'confos');
       state.reactionText = react.text || '';
       state.accessories = Array.isArray(react.accessoris) ? react.accessoris : [];
       state.moviment = react.movimentProposat || '';
+      if (!ok) {
+        delete state.revealed[wordId];
+        state.eatenCardId = null;
+        state.lastVerdictOk = null;
+      }
       state.reactionPhase = true;
       render();
       beginReactionWait(ok);
@@ -668,6 +688,7 @@ function bindPlay() {
       if (!state.drag || state.drag.el !== btn) return;
       const moved = state.drag.moved || Math.hypot(e.clientX - state.drag.x, e.clientY - state.drag.y) > TAP_SLOP_PX;
       try { btn.releasePointerCapture(e.pointerId); } catch { /* */ }
+      btn.classList.remove('mmpt-card--drag');
       state.drag = null;
       state.focusCard = null;
       syncCardFocusVisual(stage, null);
@@ -677,7 +698,9 @@ function bindPlay() {
         tryConfirmFromGesture();
       }
     });
-    btn.addEventListener('pointercancel', () => {
+    btn.addEventListener('pointercancel', (e) => {
+      try { btn.releasePointerCapture(e.pointerId); } catch { /* */ }
+      btn.classList.remove('mmpt-card--drag');
       state.drag = null;
       state.focusCard = null;
       syncCardFocusVisual(stage, null);
