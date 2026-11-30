@@ -1,7 +1,32 @@
 'use strict';
 
 /** Versió visible a Jose (canvia URL ?v= igual) */
-const PROTOTYPE_VERSION = '2026-11-30-prot-a2';
+const PROTOTYPE_VERSION = '2026-11-30-prot-a5-homogeneitat';
+
+const MMPT_STAR_SVG = '<svg class="mmpt-star-svg" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5 39 25 61 27 45 42 51 63 32 52 13 63 19 42 3 27 25 25Z"/></svg>';
+
+function starHtml(on) {
+  return `<span class="mmpt-star ${on ? 'mmpt-star--on' : 'mmpt-star--off'}">${MMPT_STAR_SVG}</span>`;
+}
+
+/** Ajustos només prototip (sense tocar monstre-menja.json). */
+function accessoryAnchor(a) {
+  let x = a.ancoratgePct?.x ?? 50;
+  let y = a.ancoratgePct?.y ?? 50;
+  const file = String(a.fitxer || '');
+  if (a.mode === 'al-costat' && /llimona/i.test(file)) {
+    x = 88;
+    y = 34;
+  }
+  return { x, y };
+}
+
+const LONGEST_DEMAND_PER_LEVEL = {
+  1: 'D-012',
+  2: 'menja-06',
+  3: 'D-022',
+  4: 'D-028'
+};
 
 const DATA_URL = new URL('../../data/monstre-menja.json', import.meta.url).href;
 const LAYOUT_URL = new URL('./layout-proposta.json', import.meta.url).href;
@@ -70,6 +95,31 @@ function cardWordClass(word) {
   return '';
 }
 
+/** Classes demanda llarga al globus (només tipografia; sense trencar paraules). */
+function demandTextClass(text) {
+  const len = String(text || '').length;
+  if (len >= 55) return ' mmpt-demand-text--xlong';
+  if (len >= 38) return ' mmpt-demand-text--long';
+  return '';
+}
+
+function fitScale() {
+  const refW = state.layout?.stage?.[0] || 2400;
+  const refH = state.layout?.stage?.[1] || 1350;
+  const inPlay = state.screen === 'play' || state.screen === 'levelDone';
+  const margin = inPlay ? 0.02 : 0.04;
+  const s = Math.min(
+    (window.innerWidth * (1 - margin)) / refW,
+    (window.innerHeight * (1 - margin)) / refH
+  );
+  document.documentElement.style.setProperty('--mmpt-scale', String(s));
+}
+
+function forcedDemandaId() {
+  const p = new URLSearchParams(location.search);
+  return p.get('demandId') || p.get('demand');
+}
+
 /** Només salt de línia entre paraules (mai dins PASTANAGA / CANDELABRE). */
 function formatCardWord(word) {
   const t = String(word || '').trim().toUpperCase();
@@ -89,6 +139,11 @@ function demandesNivell(n) {
 
 function pickDemanda() {
   const lvl = state.level + 1;
+  const force = forcedDemandaId() || (state.captureLongest ? LONGEST_DEMAND_PER_LEVEL[lvl] : '');
+  if (force) {
+    const hit = (state.data?.demandes || []).find((d) => d.id === force && d.nivell === lvl);
+    if (hit) return hit;
+  }
   const pool = demandesNivell(lvl);
   let cand = pool.filter((d) => !state.usedDemandes.includes(d.id));
   if (!cand.length) {
@@ -172,9 +227,9 @@ function renderMenu() {
         <h2>DONA MENJAR AL MONSTRET — prova UI</h2>
         <p>Comprova els 4 nivells, llegibilitat, drag/dit, masticació, reaccions, pistes i celebracions. Adaptació 16∶9 tablet.</p>
         <div class="mmpt-panel-btns">
-          ${[0, 1, 2, 3].map((i) => `<button type="button" data-lvl="${i}">NIVELL ${i + 1} · ${LEVEL_NAMES[i]}</button>`).join('')}
+          ${[0, 1, 2, 3].map((i) => `<button type="button" class="mmpt-btn--primary" data-lvl="${i}">NIVELL ${i + 1} · ${LEVEL_NAMES[i]}</button>`).join('')}
         </div>
-        <p style="margin-top:14px"><button type="button" data-go="gallery">GALERIA 35 PARAULES</button></p>
+        <p style="margin-top:14px"><button type="button" class="mmpt-btn--secondary" data-go="gallery">GALERIA 35 PARAULES</button></p>
       </div>
     </div>
   `;
@@ -202,12 +257,12 @@ function renderLevelDone() {
         <div class="mmpt-panel">
           <h2>${lvl === 3 ? 'HAS SUPERAT TOTS ELS NIVELLS!' : `NIVELL ${lvl + 1} SUPERAT!`}</h2>
           <div class="mmpt-session-stars" aria-label="Nivells">
-            ${[0, 1, 2, 3].map((i) => `<span class="mmpt-star ${i <= lvl ? 'mmpt-star--on' : 'mmpt-star--off'}"></span>`).join('')}
+            ${[0, 1, 2, 3].map((i) => starHtml(i <= lvl)).join('')}
           </div>
           <div class="mmpt-panel-btns" style="margin-top:16px">
-            ${lvl < 3 ? `<button type="button" data-next="1">SEGÜENT NIVELL</button>` : ''}
-            <button type="button" data-next="menu">TORNA AL MENÚ</button>
-            <button type="button" data-next="replay">REPETIR NIVELL</button>
+            ${lvl < 3 ? `<button type="button" class="mmpt-btn--primary" data-next="1">SEGÜENT NIVELL</button>` : ''}
+            <button type="button" class="mmpt-btn--secondary" data-next="menu">TORNA AL MENÚ</button>
+            <button type="button" class="mmpt-btn--secondary" data-next="replay">REPETIR NIVELL</button>
           </div>
         </div>
       </div>
@@ -246,13 +301,16 @@ function renderPlay() {
   ).join('');
 
   const accHtml = state.accessories.map((a) => {
-    const x = a.ancoratgePct?.x ?? 50;
-    const y = a.ancoratgePct?.y ?? 50;
+    const { x, y } = accessoryAnchor(a);
     const cls = a.mode === 'al-costat' ? 'mmpt-acc mmpt-acc--costat' : 'mmpt-acc';
     return `<img class="${cls}" src="${repoUrl(a.fitxer)}" alt="" style="left:${x}%;top:${y}%" draggable="false">`;
   }).join('');
 
   const movCls = state.moviment && state.moviment !== 'cap' ? ` mmpt-figure--${state.moviment}` : '';
+
+  const cardDense = state.slotIds.some((id) => (pmap[id]?.paraula?.length || 0) >= 10);
+  const demandCls = demandTextClass(state.demanda?.text);
+  const demandDisplay = state.demanda?.text || '';
 
   const cards = state.slotIds.map((id, idx) => {
     const ent = pmap[id];
@@ -274,13 +332,9 @@ function renderPlay() {
   const reaction = state.reactionText
     ? `<div class="mmpt-reaction-box mmpt-layer--interactive" style="${boxStyle(L.reaction)}"><p class="mmpt-reaction-text">${state.reactionText}</p></div>` : '';
 
-  const roundStars = [0, 1, 2].map((i) =>
-    `<span class="mmpt-star ${i < state.roundStars ? 'mmpt-star--on' : 'mmpt-star--off'}" aria-hidden="true"></span>`
-  ).join('');
+  const roundStars = [0, 1, 2].map((i) => starHtml(i < state.roundStars)).join('');
 
-  const sessStars = [0, 1, 2, 3].map((i) =>
-    `<span class="mmpt-star ${state.sessionCompleted.includes(i) ? 'mmpt-star--on' : 'mmpt-star--off'}"></span>`
-  ).join('');
+  const sessStars = [0, 1, 2, 3].map((i) => starHtml(state.sessionCompleted.includes(i))).join('');
 
   const hintStyle = boxStyle(L.hint);
   const helpStyle = boxStyle(L.help);
@@ -290,15 +344,16 @@ function renderPlay() {
       <div class="mmpt-panel">
         <h2>COM JUGAR (prova)</h2>
         <p>Arrossega una paraula cap a la boca o toca-la. Les paraules llargues poden fer dues línies. Una pista per demanda. HUD fora de la finestra.</p>
-        <button type="button" data-close-help-btn>TANCA</button>
+        <button type="button" class="mmpt-btn--secondary" data-close-help-btn>TANCA</button>
       </div>
     </div>` : '';
 
   root.innerHTML = `
-    <div class="mmpt-stage-wrap">
-      <div class="mmpt-stage" data-stage>
+    <div class="mmpt-viewport">
+      <div class="mmpt-stage${cardDense ? ' mmpt-stage--cards-dense' : ''}${state.reactionText ? ' mmpt-stage--reaction' : ''}" data-stage>
         <img class="mmpt-bg" src="${bg}" alt="" draggable="false" decoding="async">
         ${decors}
+        <button type="button" class="mmpt-btn-menu mmpt-layer--interactive" data-nav-menu>MENÚ</button>
         <div class="mmpt-figure-wrap" style="${boxStyle(L.figure)}">
           <div class="mmpt-figure${movCls}" data-figure>
             <div class="mmpt-postures">${postureLayers}</div>
@@ -307,13 +362,18 @@ function renderPlay() {
           </div>
         </div>
         <div class="mmpt-demand-box mmpt-layer--interactive" style="${boxStyle(L.demand)}">
-          <p class="mmpt-demand-text">${state.demanda?.text || ''}</p>${pista}
+          <p class="mmpt-demand-text${demandCls}">${demandDisplay}</p>${pista}
         </div>
         <img class="mmpt-tail-demand mmpt-layer" src="${ASSET('monstret-ui-globus-cua-demand.svg')}" alt="" style="left:${tailP.left}%;top:${tailP.top}%;width:${tailP.width}%" draggable="false">
         <div class="mmpt-hud mmpt-layer--interactive" style="${boxStyle(L.hud)}">
-          <span class="mmpt-hud-label">RONDA</span>${roundStars}
-          <span class="mmpt-hud-label">NIVELL</span>
-          <div class="mmpt-session-stars">${sessStars}</div>
+          <div class="mmpt-hud-row">
+            <span class="mmpt-hud-label">RONDA</span>
+            <div class="mmpt-hud-stars" aria-label="Estrelles ronda">${roundStars}</div>
+          </div>
+          <div class="mmpt-hud-row">
+            <span class="mmpt-hud-label">NIVELL</span>
+            <div class="mmpt-session-stars" aria-label="Nivells superats">${sessStars}</div>
+          </div>
         </div>
         <button type="button" class="mmpt-btn-pista mmpt-layer--interactive" style="${hintStyle}" ${state.pistaUsed || state.blockInput ? 'disabled' : ''} data-pista>UNA PISTA</button>
         <button type="button" class="mmpt-help mmpt-layer--interactive" style="${helpStyle}" aria-label="Ajuda" data-help>
@@ -328,6 +388,7 @@ function renderPlay() {
   `;
 
   bindPlay();
+  fitScale();
 }
 
 function inDropZone(clientX, clientY) {
@@ -427,6 +488,11 @@ function bindPlay() {
   if (!stage || stage.dataset.bound) return;
   stage.dataset.bound = '1';
 
+  stage.querySelector('[data-nav-menu]')?.addEventListener('click', () => {
+    state.screen = 'menu';
+    render();
+  });
+
   stage.querySelector('[data-pista]')?.addEventListener('click', () => {
     if (!state.pistaUsed && !state.blockInput) {
       state.pistaUsed = true;
@@ -462,9 +528,8 @@ function bindPlay() {
       if (state.blockInput) return;
       state.focusCard = id;
       state.drag = { id, x: e.clientX, y: e.clientY, el: btn, moved: false };
-      btn.classList.add('mmpt-card--drag');
+      btn.classList.add('mmpt-card--drag', 'mmpt-card--focus');
       try { btn.setPointerCapture(e.pointerId); } catch { /* */ }
-      render();
     });
     btn.addEventListener('pointermove', (e) => {
       if (!state.drag || state.drag.el !== btn) return;
@@ -475,22 +540,29 @@ function bindPlay() {
       const moved = state.drag.moved || Math.hypot(e.clientX - state.drag.x, e.clientY - state.drag.y) > 12;
       state.drag = null;
       state.focusCard = null;
+      btn.classList.remove('mmpt-card--drag', 'mmpt-card--focus');
       if (moved && inDropZone(e.clientX, e.clientY)) {
         btn.dataset.dragged = '1';
         confirmChoice(id, btn);
-      } else render();
+      }
     });
     btn.addEventListener('pointercancel', () => {
       state.drag = null;
       state.focusCard = null;
-      render();
+      btn.classList.remove('mmpt-card--drag', 'mmpt-card--focus');
     });
-    btn.addEventListener('focus', () => { state.focusCard = id; if (!state.drag) render(); });
-    btn.addEventListener('blur', () => { if (state.focusCard === id) { state.focusCard = null; render(); } });
+    btn.addEventListener('focus', () => { state.focusCard = id; if (!state.drag) btn.classList.add('mmpt-card--focus'); });
+    btn.addEventListener('blur', () => {
+      if (state.focusCard === id) state.focusCard = null;
+      btn.classList.remove('mmpt-card--focus');
+    });
   });
 }
 
 function render() {
+  const inPlay = state.screen === 'play' || state.screen === 'levelDone';
+  document.body.classList.toggle('mmpt-body--play', inPlay);
+  document.querySelector('.mmpt-chrome')?.classList.toggle('mmpt-chrome--play', inPlay);
   renderNav();
   if (!state.data || !state.layout) {
     root.innerHTML = '<p class="mmpt-top-note">Carregant…</p>';
@@ -500,6 +572,7 @@ function render() {
   else if (state.screen === 'gallery') renderGallery();
   else if (state.screen === 'levelDone') renderLevelDone();
   else renderPlay();
+  fitScale();
 }
 
 async function verifyResources(data) {
@@ -507,7 +580,7 @@ async function verifyResources(data) {
     repoUrl(data?.escenari?.fons),
     repoUrl(data?.postures?.famolenc),
     ASSET('monstret-ui-card-frame.svg'),
-    ASSET('monstret-ui-btn-pista.webp')
+    ASSET('monstret-ui-globus-demand.svg')
   ];
   const bad = [];
   await Promise.all(must.map(async (url) => {
@@ -526,6 +599,9 @@ async function init() {
   const verEl = document.querySelector('.mmpt-version');
   const verEl2 = document.getElementById('mmpt-version');
   if (verEl2) verEl2.textContent = `v ${PROTOTYPE_VERSION}`;
+  const params = new URLSearchParams(location.search);
+  state.captureLongest = params.get('longest') === '1';
+  window.addEventListener('resize', fitScale);
   try {
     const [data, layout] = await Promise.all([
       fetch(DATA_URL).then((r) => {
