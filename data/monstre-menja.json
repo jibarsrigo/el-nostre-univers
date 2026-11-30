@@ -860,42 +860,31 @@
     "gat": {
       "encert": {
         "postura": "content",
-        "text": "MIAU! ARA TENC BIGOTIS!",
+        "movimentProposat": "wiggle",
         "accessoris": [
           {
             "fitxer": "imagenes/jocs-monstre/monstret-acc-bigotis.webp",
             "mode": "overlay",
-            "clau": "bigotis",
             "ancoratgePct": {
               "x": 50,
               "y": 42
-            }
+            },
+            "clau": "bigotis"
           }
         ],
-        "movimentProposat": "wiggle"
+        "text": "MIAU! ARA TENC BIGOTIS!"
       },
       "error": {
-        "postura": "sorpres",
-        "text": "MIAU! ARA TENC BIGOTIS!",
-        "accessoris": [
-          {
-            "fitxer": "imagenes/jocs-monstre/monstret-acc-bigotis.webp",
-            "mode": "overlay",
-            "clau": "bigotis",
-            "ancoratgePct": {
-              "x": 48,
-              "y": 40
-            },
-            "variant": "error"
-          }
-        ],
-        "movimentProposat": "wiggle"
+        "postura": "fastic",
+        "movimentProposat": "shake",
+        "accessoris": [],
+        "text": "MIAU! ARA TENC BIGOTIS!"
       }
     },
     "drac": {
       "encert": {
         "postura": "sorpres",
-        "text": "UF! QUINA CALOR!",
+        "movimentProposat": "wiggle",
         "accessoris": [
           {
             "fitxer": "imagenes/jocs-monstre/monstret-acc-fum-nasal.webp",
@@ -906,11 +895,11 @@
             }
           }
         ],
-        "movimentProposat": "wiggle"
+        "text": "UF! QUINA CALOR!"
       },
       "error": {
-        "postura": "sorpres",
-        "text": "UF! QUINA CALOR!",
+        "postura": "fastic",
+        "movimentProposat": "shake",
         "accessoris": [
           {
             "fitxer": "imagenes/jocs-monstre/monstret-acc-fum-nasal.webp",
@@ -922,41 +911,59 @@
             "variant": "error"
           }
         ],
-        "movimentProposat": "wiggle"
+        "text": "UF! QUINA CALOR!"
       }
     },
     "bolet": {
       "encert": {
         "postura": "sorpres",
-        "text": "OH! UN BARRET DE BOSC!",
-        "accessoris": [],
-        "movimentProposat": "wiggle"
+        "movimentProposat": "wiggle",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/jocs-monstre/monstret-acc-bolet-barret.webp",
+            "mode": "overlay",
+            "ancoratgePct": {
+              "x": 50,
+              "y": 18
+            }
+          }
+        ],
+        "text": "OH! UN BARRET DE BOSC!"
       },
       "error": {
         "postura": "sorpres",
-        "text": "OH! UN BARRET DE BOSC!",
+        "movimentProposat": "shake",
         "accessoris": [],
-        "movimentProposat": "wiggle"
+        "text": "OH! UN BARRET DE BOSC!"
       }
     },
     "mussol": {
       "encert": {
         "postura": "content",
-        "text": "UH-UH! JA ÉS DE NIT?",
-        "accessoris": [],
-        "movimentProposat": "wiggle"
+        "movimentProposat": "wiggle",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/jocs-monstre/monstret-acc-ulls-mussol.webp",
+            "mode": "overlay",
+            "ancoratgePct": {
+              "x": 50,
+              "y": 32
+            }
+          }
+        ],
+        "text": "UH-UH! JA ÉS DE NIT?"
       },
       "error": {
         "postura": "sorpres",
-        "text": "UH-UH! JA ÉS DE NIT?",
+        "movimentProposat": "shake",
         "accessoris": [],
-        "movimentProposat": "wiggle"
+        "text": "UH-UH! JA ÉS DE NIT?"
       }
     },
     "olla": {
       "encert": {
         "postura": "sorpres",
-        "text": "XUP-XUP! LA PANXA EM BULL!",
+        "movimentProposat": "wiggle",
         "accessoris": [
           {
             "fitxer": "imagenes/jocs-monstre/monstret-fx-fum-suau.webp",
@@ -967,69 +974,59 @@
             }
           }
         ],
-        "movimentProposat": "wiggle"
+        "text": "XUP-XUP! LA PANXA EM BULL!"
       },
       "error": {
         "postura": "sorpres",
-        "text": "XUP-XUP! LA PANXA EM BULL!",
-        "accessoris": [
-          {
-            "fitxer": "imagenes/jocs-monstre/monstret-fx-fum-suau.webp",
-            "mode": "al-costat",
-            "ancoratgePct": {
-              "x": 58,
-              "y": 28
-            },
-            "variant": "error"
-          }
-        ],
-        "movimentProposat": "shake"
+        "movimentProposat": "shake",
+        "accessoris": [],
+        "text": "XUP-XUP! LA PANXA EM BULL!"
       }
     },
     "mapa": {
       "encert": {
         "postura": "sorpres",
-        "text": "ON ÉS LA SORTIDA? DINS LA MEVA PANXA?",
+        "movimentProposat": "wiggle",
         "accessoris": [
           {
             "fitxer": "imagenes/univers-assets/obj-mapa-enrotllat.webp",
             "mode": "al-costat",
-            "clau": "catalog-mini",
             "ancoratgePct": {
-              "x": 68,
-              "y": 52
-            }
+              "x": 70,
+              "y": 55
+            },
+            "clau": "catalog-mini"
           }
         ],
-        "movimentProposat": "wiggle"
+        "text": "ON ÉS LA SORTIDA? DINS LA MEVA PANXA?"
       },
       "error": {
-        "postura": "content",
-        "text": "ON ÉS LA SORTIDA? DINS LA MEVA PANXA?",
+        "postura": "sorpres",
+        "movimentProposat": "shake",
         "accessoris": [],
-        "movimentProposat": "shake"
+        "text": "ON ÉS LA SORTIDA? DINS LA MEVA PANXA?"
       }
     },
     "fulla": {
       "encert": {
         "postura": "content",
-        "text": "CRIC-CRAC! QUINA FULLA MÉS CRUIXENT!",
+        "movimentProposat": "shake",
         "accessoris": [
           {
             "fitxer": "imagenes/univers-assets/obj-fulla-verda.webp",
             "mode": "volant",
-            "clau": "catalog-mini",
             "ancoratgePct": {
-              "x": 56,
-              "y": 42
-            }
+              "x": 55,
+              "y": 40
+            },
+            "clau": "catalog-mini"
           }
         ],
-        "movimentProposat": "shake"
+        "text": "CRIC-CRAC! QUINA FULLA MÉS CRUIXENT!"
       },
       "error": {
         "postura": "sorpres",
-        "text": "CRIC-CRAC! QUINA FULLA MÉS CRUIXENT!",
+        "movimentProposat": "wiggle",
         "accessoris": [
           {
             "fitxer": "imagenes/jocs-monstre/monstret-dec-paper-volant-02.webp",
@@ -1037,41 +1034,40 @@
             "ancoratgePct": {
               "x": 54,
               "y": 36
-            },
-            "variant": "error"
+            }
           }
         ],
-        "movimentProposat": "wiggle"
+        "text": "CRIC-CRAC! QUINA FULLA MÉS CRUIXENT!"
       }
     },
     "tassa": {
       "encert": {
         "postura": "content",
-        "text": "UN GLOPET DE LLET IMAGINÀRIA!",
+        "movimentProposat": "bounce",
         "accessoris": [
           {
             "fitxer": "imagenes/univers-assets/obj-tassa-orelles.webp",
             "mode": "al-costat",
-            "clau": "catalog-mini",
             "ancoratgePct": {
               "x": 62,
-              "y": 46
-            }
+              "y": 48
+            },
+            "clau": "catalog-mini"
           }
         ],
-        "movimentProposat": "bounce"
+        "text": "UN GLOPET DE LLET IMAGINÀRIA!"
       },
       "error": {
-        "postura": "sorpres",
-        "text": "UN GLOPET DE LLET IMAGINÀRIA!",
+        "postura": "fastic",
+        "movimentProposat": "shake",
         "accessoris": [],
-        "movimentProposat": "wiggle"
+        "text": "UN GLOPET DE LLET IMAGINÀRIA!"
       }
     },
     "ploma": {
       "encert": {
         "postura": "sorpres",
-        "text": "ATXÍS! QUINES PESSIGOLLES!",
+        "movimentProposat": "shake",
         "accessoris": [
           {
             "fitxer": "imagenes/jocs-monstre/monstret-acc-ploma-01.webp",
@@ -1082,28 +1078,28 @@
             }
           }
         ],
-        "movimentProposat": "shake"
+        "text": "ATXÍS! QUINES PESSIGOLLES!"
       },
       "error": {
-        "postura": "sorpres",
-        "text": "ATXÍS! QUINES PESSIGOLLES!",
+        "postura": "fastic",
+        "movimentProposat": "shake",
         "accessoris": [
           {
-            "fitxer": "imagenes/jocs-monstre/monstret-acc-ploma-03.webp",
+            "fitxer": "imagenes/jocs-monstre/monstret-acc-ploma-02.webp",
             "mode": "volant",
             "ancoratgePct": {
-              "x": 54,
-              "y": 34
+              "x": 56,
+              "y": 36
             }
           }
         ],
-        "movimentProposat": "shake"
+        "text": "ATXÍS! QUINES PESSIGOLLES!"
       }
     },
     "corona": {
       "encert": {
         "postura": "content",
-        "text": "SOM EL REI DELS LLIBRES!",
+        "movimentProposat": "bounce",
         "accessoris": [
           {
             "fitxer": "imagenes/jocs-monstre/monstret-acc-corona.webp",
@@ -1114,19 +1110,19 @@
             }
           }
         ],
-        "movimentProposat": "bounce"
+        "text": "SOM EL REI DELS LLIBRES!"
       },
       "error": {
         "postura": "sorpres",
-        "text": "SOM EL REI DELS LLIBRES!",
+        "movimentProposat": "shake",
         "accessoris": [],
-        "movimentProposat": "wiggle"
+        "text": "SOM EL REI DELS LLIBRES!"
       }
     },
     "sabata": {
       "encert": {
         "postura": "fastic",
-        "text": "PUAF! QUINA PUDOR DE PEUS!",
+        "movimentProposat": "shake",
         "accessoris": [
           {
             "fitxer": "imagenes/jocs-monstre/monstret-acc-nuvolet-olor.webp",
@@ -1137,71 +1133,81 @@
             }
           }
         ],
-        "movimentProposat": "shake"
+        "text": "PUAF! QUINA PUDOR DE PEUS!"
       },
       "error": {
-        "postura": "sorpres",
-        "text": "PUAF! QUINA PUDOR DE PEUS!",
+        "postura": "fastic",
+        "movimentProposat": "shake",
         "accessoris": [],
-        "movimentProposat": "shake"
+        "text": "PUAF! QUINA PUDOR DE PEUS!"
       }
     },
     "pilota": {
       "encert": {
         "postura": "content",
-        "text": "BOING! BOING!",
-        "accessoris": [],
-        "movimentProposat": "bounce"
+        "movimentProposat": "bounce",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/univers-assets/obj-pilota-colors.webp",
+            "mode": "al-costat",
+            "ancoratgePct": {
+              "x": 65,
+              "y": 55
+            },
+            "clau": "catalog-mini"
+          }
+        ],
+        "text": "BOING! BOING!"
       },
       "error": {
         "postura": "sorpres",
-        "text": "BOING! BOING!",
-        "accessoris": [
-          {
-            "fitxer": "imagenes/jocs-monstre/monstret-fx-bombolla-02.webp",
-            "mode": "volant",
-            "ancoratgePct": {
-              "x": 64,
-              "y": 36
-            },
-            "variant": "error"
-          }
-        ],
-        "movimentProposat": "bounce"
+        "movimentProposat": "shake",
+        "accessoris": [],
+        "text": "BOING! BOING!"
       }
     },
     "taronja": {
       "encert": {
         "postura": "content",
-        "text": "NYAM! UN SOL DINS LA PANXA!",
+        "movimentProposat": "glow",
         "accessoris": [],
-        "movimentProposat": "glow"
+        "text": "NYAM! UN SOL DINS LA PANXA!"
       },
       "error": {
         "postura": "sorpres",
-        "text": "NYAM! UN SOL DINS LA PANXA!",
+        "movimentProposat": "shake",
         "accessoris": [],
-        "movimentProposat": "wiggle"
+        "text": "NYAM! UN SOL DINS LA PANXA!"
       }
     },
     "cullera": {
       "encert": {
         "postura": "sorpres",
-        "text": "CLINC! LA PANXA FA MÚSICA!",
-        "accessoris": [],
-        "movimentProposat": "shake"
+        "movimentProposat": "shake",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/univers-assets/obj-cullera-daurada.webp",
+            "mode": "al-costat",
+            "ancoratgePct": {
+              "x": 58,
+              "y": 50
+            },
+            "clau": "catalog-mini"
+          }
+        ],
+        "text": "CLINC! LA PANXA FA MÚSICA!"
       },
       "error": {
-        "postura": "content",
-        "text": "CLINC! LA PANXA FA MÚSICA!",
+        "postura": "fastic",
+        "movimentProposat": "shake",
         "accessoris": [],
-        "movimentProposat": "shake"
+        "text": "CLINC! LA PANXA FA MÚSICA!"
       }
     },
     "bombeta": {
       "encert": {
         "postura": "sorpres",
-        "text": "CLIC! JA TENC UNA IDEA!",
+        "movimentProposat": "cap",
         "accessoris": [
           {
             "fitxer": "imagenes/jocs-monstre/monstret-fx-estrella-02.webp",
@@ -1212,29 +1218,19 @@
             }
           }
         ],
-        "movimentProposat": "cap"
+        "text": "CLIC! JA TENC UNA IDEA!"
       },
       "error": {
         "postura": "sorpres",
-        "text": "CLIC! JA TENC UNA IDEA!",
-        "accessoris": [
-          {
-            "fitxer": "imagenes/jocs-monstre/monstret-fx-estrella-04.webp",
-            "mode": "overlay",
-            "ancoratgePct": {
-              "x": 50,
-              "y": 16
-            },
-            "variant": "error"
-          }
-        ],
-        "movimentProposat": "wiggle"
+        "movimentProposat": "shake",
+        "accessoris": [],
+        "text": "CLIC! JA TENC UNA IDEA!"
       }
     },
     "estrella": {
       "encert": {
         "postura": "content",
-        "text": "ARA BRILL COM EL CEL!",
+        "movimentProposat": "glow",
         "accessoris": [
           {
             "fitxer": "imagenes/jocs-monstre/monstret-acc-glow-estrella.webp",
@@ -1245,43 +1241,43 @@
             }
           }
         ],
-        "movimentProposat": "glow"
+        "text": "ARA BRILL COM EL CEL!"
       },
       "error": {
-        "postura": "sorpres",
-        "text": "ARA BRILL COM EL CEL!",
-        "accessoris": [
-          {
-            "fitxer": "imagenes/jocs-monstre/monstret-fx-estrella-03.webp",
-            "mode": "overlay",
-            "ancoratgePct": {
-              "x": 50,
-              "y": 20
-            },
-            "variant": "error"
-          }
-        ],
-        "movimentProposat": "wiggle"
+        "postura": "fastic",
+        "movimentProposat": "shake",
+        "accessoris": [],
+        "text": "ARA BRILL COM EL CEL!"
       }
     },
     "pastanaga": {
       "encert": {
         "postura": "content",
-        "text": "CRIC-CRAC! SEMBLA QUE TENC DENTS DE CONILL!",
-        "accessoris": [],
-        "movimentProposat": "wiggle"
+        "movimentProposat": "wiggle",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/univers-assets/obj-pastanaga.webp",
+            "mode": "al-costat",
+            "ancoratgePct": {
+              "x": 55,
+              "y": 45
+            },
+            "clau": "catalog-mini"
+          }
+        ],
+        "text": "CRIC-CRAC! SEMBLA QUE TENC DENTS DE CONILL!"
       },
       "error": {
-        "postura": "sorpres",
-        "text": "CRIC-CRAC! SEMBLA QUE TENC DENTS DE CONILL!",
+        "postura": "fastic",
+        "movimentProposat": "shake",
         "accessoris": [],
-        "movimentProposat": "wiggle"
+        "text": "CRIC-CRAC! SEMBLA QUE TENC DENTS DE CONILL!"
       }
     },
     "aneguet-de-goma": {
       "encert": {
         "postura": "sorpres",
-        "text": "QUAC! QUAC! LA MEVA PANXA FA RENOU!",
+        "movimentProposat": "bounce",
         "accessoris": [
           {
             "fitxer": "imagenes/jocs-monstre/monstret-fx-bombolla-01.webp",
@@ -1292,29 +1288,19 @@
             }
           }
         ],
-        "movimentProposat": "bounce"
+        "text": "QUAC! QUAC! LA MEVA PANXA FA RENOU!"
       },
       "error": {
         "postura": "sorpres",
-        "text": "QUAC! QUAC! LA MEVA PANXA FA RENOU!",
-        "accessoris": [
-          {
-            "fitxer": "imagenes/jocs-monstre/monstret-fx-bombolla-02.webp",
-            "mode": "volant",
-            "ancoratgePct": {
-              "x": 60,
-              "y": 40
-            },
-            "variant": "error"
-          }
-        ],
-        "movimentProposat": "bounce"
+        "movimentProposat": "shake",
+        "accessoris": [],
+        "text": "QUAC! QUAC! LA MEVA PANXA FA RENOU!"
       }
     },
     "candelabre": {
       "encert": {
         "postura": "content",
-        "text": "QUANTA LLUM!",
+        "movimentProposat": "glow",
         "accessoris": [
           {
             "fitxer": "imagenes/jocs-monstre/monstret-fx-estrella-02.webp",
@@ -1325,81 +1311,91 @@
             }
           }
         ],
-        "movimentProposat": "glow"
+        "text": "QUANTA LLUM!"
       },
       "error": {
         "postura": "sorpres",
-        "text": "QUANTA LLUM!",
-        "accessoris": [
-          {
-            "fitxer": "imagenes/jocs-monstre/monstret-fx-estrella-03.webp",
-            "mode": "overlay",
-            "ancoratgePct": {
-              "x": 48,
-              "y": 18
-            },
-            "variant": "error"
-          }
-        ],
-        "movimentProposat": "wiggle"
+        "movimentProposat": "shake",
+        "accessoris": [],
+        "text": "QUANTA LLUM!"
       }
     },
     "clauer": {
       "encert": {
         "postura": "sorpres",
-        "text": "CLINC-CLINC! QUÈ OBRE AQUESTA CLAU?",
-        "accessoris": [],
-        "movimentProposat": "shake"
+        "movimentProposat": "shake",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/univers-assets/obj-clauer-misterios.webp",
+            "mode": "al-costat",
+            "ancoratgePct": {
+              "x": 72,
+              "y": 48
+            },
+            "clau": "catalog-mini"
+          }
+        ],
+        "text": "CLINC-CLINC! QUÈ OBRE AQUESTA CLAU?"
       },
       "error": {
         "postura": "sorpres",
-        "text": "CLINC-CLINC! QUÈ OBRE AQUESTA CLAU?",
+        "movimentProposat": "shake",
         "accessoris": [],
-        "movimentProposat": "shake"
+        "text": "CLINC-CLINC! QUÈ OBRE AQUESTA CLAU?"
       }
     },
     "llac": {
       "encert": {
         "postura": "content",
-        "text": "MIRA! SOM UN REGAL!",
+        "movimentProposat": "bounce",
         "accessoris": [
           {
             "fitxer": "imagenes/jocs-diferencies/dif-biblioteca-llac-llibre.webp",
             "mode": "al-costat",
-            "clau": "catalog-mini",
             "ancoratgePct": {
-              "x": 52,
-              "y": 48
-            }
+              "x": 50,
+              "y": 45
+            },
+            "clau": "catalog-mini"
           }
         ],
-        "movimentProposat": "bounce"
+        "text": "MIRA! SOM UN REGAL!"
       },
       "error": {
         "postura": "sorpres",
-        "text": "MIRA! SOM UN REGAL!",
+        "movimentProposat": "shake",
         "accessoris": [],
-        "movimentProposat": "wiggle"
+        "text": "MIRA! SOM UN REGAL!"
       }
     },
     "magdalena": {
       "encert": {
         "postura": "content",
-        "text": "NYAM! QUINA OLOR MÉS BONA!",
-        "accessoris": [],
-        "movimentProposat": "wiggle"
+        "movimentProposat": "wiggle",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/univers-assets/obj-magdalena.webp",
+            "mode": "al-costat",
+            "ancoratgePct": {
+              "x": 60,
+              "y": 50
+            },
+            "clau": "catalog-mini"
+          }
+        ],
+        "text": "NYAM! QUINA OLOR MÉS BONA!"
       },
       "error": {
         "postura": "sorpres",
-        "text": "NYAM! QUINA OLOR MÉS BONA!",
+        "movimentProposat": "shake",
         "accessoris": [],
-        "movimentProposat": "wiggle"
+        "text": "NYAM! QUINA OLOR MÉS BONA!"
       }
     },
     "mitjo": {
       "encert": {
         "postura": "fastic",
-        "text": "PUAF! UN MITJÓ SENSE RENTAR!",
+        "movimentProposat": "shake",
         "accessoris": [
           {
             "fitxer": "imagenes/jocs-monstre/monstret-acc-nuvolet-olor.webp",
@@ -1410,71 +1406,80 @@
             }
           }
         ],
-        "movimentProposat": "shake"
+        "text": "PUAF! UN MITJÓ SENSE RENTAR!"
       },
       "error": {
-        "postura": "content",
-        "text": "PUAF! UN MITJÓ SENSE RENTAR!",
-        "accessoris": [
-          {
-            "fitxer": "imagenes/jocs-monstre/monstret-acc-nuvolet-olor.webp",
-            "mode": "overlay",
-            "ancoratgePct": {
-              "x": 60,
-              "y": 24
-            },
-            "variant": "error"
-          }
-        ],
-        "movimentProposat": "shake"
+        "postura": "fastic",
+        "movimentProposat": "shake",
+        "accessoris": [],
+        "text": "PUAF! UN MITJÓ SENSE RENTAR!"
       }
     },
     "pastisset": {
       "encert": {
         "postura": "content",
-        "text": "MMMM! EN VULL UN ALTRE!",
-        "accessoris": [],
-        "movimentProposat": "bounce"
+        "movimentProposat": "bounce",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/univers-assets/obj-pastisset.webp",
+            "mode": "al-costat",
+            "ancoratgePct": {
+              "x": 62,
+              "y": 48
+            },
+            "clau": "catalog-mini"
+          }
+        ],
+        "text": "MMMM! EN VULL UN ALTRE!"
       },
       "error": {
         "postura": "sorpres",
-        "text": "MMMM! EN VULL UN ALTRE!",
+        "movimentProposat": "shake",
         "accessoris": [],
-        "movimentProposat": "bounce"
+        "text": "MMMM! EN VULL UN ALTRE!"
       }
     },
     "conill": {
       "encert": {
         "postura": "content",
-        "text": "BOT, BOT! ARA FAIG BOTETS!",
-        "accessoris": [],
-        "movimentProposat": "bounce"
+        "movimentProposat": "bounce",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/jocs-monstre/monstret-acc-orelles-conill.webp",
+            "mode": "overlay",
+            "ancoratgePct": {
+              "x": 50,
+              "y": 22
+            }
+          }
+        ],
+        "text": "BOT, BOT! ARA FAIG BOTETS!"
       },
       "error": {
         "postura": "sorpres",
-        "text": "BOT, BOT! ARA FAIG BOTETS!",
+        "movimentProposat": "shake",
         "accessoris": [],
-        "movimentProposat": "bounce"
+        "text": "BOT, BOT! ARA FAIG BOTETS!"
       }
     },
     "cervol": {
       "encert": {
         "postura": "sorpres",
-        "text": "OH! JA TENC BANYES!",
+        "movimentProposat": "wiggle",
         "accessoris": [],
-        "movimentProposat": "wiggle"
+        "text": "OH! JA TENC BANYES!"
       },
       "error": {
         "postura": "sorpres",
-        "text": "OH! JA TENC BANYES!",
+        "movimentProposat": "shake",
         "accessoris": [],
-        "movimentProposat": "wiggle"
+        "text": "OH! JA TENC BANYES!"
       }
     },
     "llibre": {
       "encert": {
         "postura": "content",
-        "text": "NYAM! EL MEU MENJAR PREFERIT!",
+        "movimentProposat": "wiggle",
         "accessoris": [
           {
             "fitxer": "imagenes/jocs-monstre/monstret-dec-llibre-mossegat.webp",
@@ -1485,29 +1490,19 @@
             }
           }
         ],
-        "movimentProposat": "wiggle"
+        "text": "NYAM! EL MEU MENJAR PREFERIT!"
       },
       "error": {
-        "postura": "content",
-        "text": "NYAM! EL MEU MENJAR PREFERIT!",
-        "accessoris": [
-          {
-            "fitxer": "imagenes/jocs-monstre/monstret-dec-paper-volant-01.webp",
-            "mode": "volant",
-            "ancoratgePct": {
-              "x": 50,
-              "y": 30
-            },
-            "variant": "error"
-          }
-        ],
-        "movimentProposat": "wiggle"
+        "postura": "sorpres",
+        "movimentProposat": "shake",
+        "accessoris": [],
+        "text": "NYAM! EL MEU MENJAR PREFERIT!"
       }
     },
     "paper": {
       "encert": {
         "postura": "sorpres",
-        "text": "FRU-FRU! QUIN RENOU!",
+        "movimentProposat": "wiggle",
         "accessoris": [
           {
             "fitxer": "imagenes/jocs-monstre/monstret-dec-paper-volant-02.webp",
@@ -1518,29 +1513,19 @@
             }
           }
         ],
-        "movimentProposat": "wiggle"
+        "text": "FRU-FRU! QUIN RENOU!"
       },
       "error": {
-        "postura": "sorpres",
-        "text": "FRU-FRU! QUIN RENOU!",
-        "accessoris": [
-          {
-            "fitxer": "imagenes/jocs-monstre/monstret-dec-paper-volant-01.webp",
-            "mode": "volant",
-            "ancoratgePct": {
-              "x": 48,
-              "y": 32
-            },
-            "variant": "error"
-          }
-        ],
-        "movimentProposat": "wiggle"
+        "postura": "fastic",
+        "movimentProposat": "wiggle",
+        "accessoris": [],
+        "text": "FRU-FRU! QUIN RENOU!"
       }
     },
     "fanalet": {
       "encert": {
         "postura": "content",
-        "text": "QUINA LLUM MÉS MÀGICA!",
+        "movimentProposat": "glow",
         "accessoris": [
           {
             "fitxer": "imagenes/jocs-monstre/monstret-fx-estrella-01.webp",
@@ -1551,57 +1536,56 @@
             }
           }
         ],
-        "movimentProposat": "glow"
+        "text": "QUINA LLUM MÉS MÀGICA!"
       },
       "error": {
         "postura": "sorpres",
-        "text": "QUINA LLUM MÉS MÀGICA!",
-        "accessoris": [
-          {
-            "fitxer": "imagenes/jocs-monstre/monstret-fx-estrella-01.webp",
-            "mode": "overlay",
-            "ancoratgePct": {
-              "x": 50,
-              "y": 20
-            },
-            "variant": "error"
-          }
-        ],
-        "movimentProposat": "wiggle"
+        "movimentProposat": "shake",
+        "accessoris": [],
+        "text": "QUINA LLUM MÉS MÀGICA!"
       }
     },
     "niu": {
       "encert": {
         "postura": "sorpres",
-        "text": "XIU-XIU! HI HA OCELLETS A PROP?",
-        "accessoris": [],
-        "movimentProposat": "cap"
+        "movimentProposat": "wiggle",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/jocs-monstre/monstret-dec-niu-paraules.webp",
+            "mode": "al-costat",
+            "ancoratgePct": {
+              "x": 65,
+              "y": 50
+            }
+          }
+        ],
+        "text": "XIU-XIU! HI HA OCELLETS A PROP?"
       },
       "error": {
         "postura": "sorpres",
-        "text": "XIU-XIU! HI HA OCELLETS A PROP?",
+        "movimentProposat": "shake",
         "accessoris": [],
-        "movimentProposat": "wiggle"
+        "text": "XIU-XIU! HI HA OCELLETS A PROP?"
       }
     },
     "tapis": {
       "encert": {
         "postura": "sorpres",
-        "text": "OH! UNA CATIFA A LA PARET?",
+        "movimentProposat": "wiggle",
         "accessoris": [],
-        "movimentProposat": "cap"
+        "text": "OH! UNA CATIFA A LA PARET?"
       },
       "error": {
         "postura": "sorpres",
-        "text": "OH! UNA CATIFA A LA PARET?",
+        "movimentProposat": "shake",
         "accessoris": [],
-        "movimentProposat": "shake"
+        "text": "OH! UNA CATIFA A LA PARET?"
       }
     },
     "llimona": {
       "encert": {
         "postura": "fastic",
-        "text": "AI, AI! QUINA ACIDOR!",
+        "movimentProposat": "shake",
         "accessoris": [
           {
             "fitxer": "imagenes/jocs-monstre/monstret-acc-cara-llimona.webp",
@@ -1612,11 +1596,11 @@
             }
           }
         ],
-        "movimentProposat": "shake"
+        "text": "AI, AI! QUINA ACIDOR!"
       },
       "error": {
-        "postura": "sorpres",
-        "text": "AI, AI! QUINA ACIDOR!",
+        "postura": "fastic",
+        "movimentProposat": "shake",
         "accessoris": [
           {
             "fitxer": "imagenes/jocs-monstre/monstret-acc-cara-llimona.webp",
@@ -1628,13 +1612,13 @@
             "variant": "error"
           }
         ],
-        "movimentProposat": "shake"
+        "text": "AI, AI! QUINA ACIDOR!"
       }
     },
     "bombolla": {
       "encert": {
         "postura": "sorpres",
-        "text": "PLOP! PLOP!",
+        "movimentProposat": "cap",
         "accessoris": [
           {
             "fitxer": "imagenes/jocs-monstre/monstret-fx-bombolla-01.webp",
@@ -1645,29 +1629,19 @@
             }
           }
         ],
-        "movimentProposat": "cap"
+        "text": "PLOP! PLOP!"
       },
       "error": {
         "postura": "sorpres",
-        "text": "PLOP! PLOP!",
-        "accessoris": [
-          {
-            "fitxer": "imagenes/jocs-monstre/monstret-fx-bombolla-03.webp",
-            "mode": "volant",
-            "ancoratgePct": {
-              "x": 66,
-              "y": 32
-            },
-            "variant": "error"
-          }
-        ],
-        "movimentProposat": "wiggle"
+        "movimentProposat": "shake",
+        "accessoris": [],
+        "text": "PLOP! PLOP!"
       }
     },
     "confeti": {
       "encert": {
         "postura": "content",
-        "text": "FESTA A LA BIBLIOTECA!",
+        "movimentProposat": "bounce",
         "accessoris": [
           {
             "fitxer": "imagenes/jocs-monstre/monstret-fx-confeti-01.webp",
@@ -1678,29 +1652,19 @@
             }
           }
         ],
-        "movimentProposat": "bounce"
+        "text": "FESTA A LA BIBLIOTECA!"
       },
       "error": {
         "postura": "sorpres",
-        "text": "FESTA A LA BIBLIOTECA!",
-        "accessoris": [
-          {
-            "fitxer": "imagenes/jocs-monstre/monstret-fx-confeti-02.webp",
-            "mode": "particules",
-            "ancoratgePct": {
-              "x": 50,
-              "y": 18
-            },
-            "variant": "error"
-          }
-        ],
-        "movimentProposat": "shake"
+        "movimentProposat": "shake",
+        "accessoris": [],
+        "text": "FESTA A LA BIBLIOTECA!"
       }
     },
     "fum": {
       "encert": {
         "postura": "sorpres",
-        "text": "PUF! ON M’HE FICAT?",
+        "movimentProposat": "wiggle",
         "accessoris": [
           {
             "fitxer": "imagenes/jocs-monstre/monstret-fx-fum-suau.webp",
@@ -1711,23 +1675,13 @@
             }
           }
         ],
-        "movimentProposat": "wiggle"
+        "text": "PUF! ON M’HE FICAT?"
       },
       "error": {
         "postura": "sorpres",
-        "text": "PUF! ON M’HE FICAT?",
-        "accessoris": [
-          {
-            "fitxer": "imagenes/jocs-monstre/monstret-fx-fum-suau.webp",
-            "mode": "al-costat",
-            "ancoratgePct": {
-              "x": 58,
-              "y": 28
-            },
-            "variant": "error"
-          }
-        ],
-        "movimentProposat": "wiggle"
+        "movimentProposat": "shake",
+        "accessoris": [],
+        "text": "PUF! ON M’HE FICAT?"
       }
     }
   },

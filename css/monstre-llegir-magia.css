@@ -116,6 +116,8 @@
   transform: translate(-50%, -50%) rotate(-6deg);
 }
 .mmpt-acc--catalog-mini { max-width: 30%; }
+/* JSON refs art pendent ChatGPT (404 OK fins llaurat): monstret-acc-bolet-barret,
+   monstret-acc-orelles-conill, monstret-acc-ulls-mussol — ancores 50,18 / 50,22 / 50,32 */
 @keyframes mmpt-chew {
   0%, 100% { transform: scale(1) translateY(0); }
   35% { transform: scale(1.02, 0.98) translateY(2px); }

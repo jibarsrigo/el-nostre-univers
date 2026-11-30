@@ -96,6 +96,12 @@ SCENARIOS = [
         "ok": False,
         "override_correcte": None,
     },
+    {"name": "conill-encert", "demand_id": "D-018", "card": "conill", "ok": True, "override_correcte": None},
+    {"name": "conill-error", "demand_id": "D-025", "card": "conill", "ok": False, "override_correcte": None},
+    {"name": "llimona-encert", "demand_id": "menja-08", "card": "llimona", "ok": True, "override_correcte": None},
+    {"name": "pilota-encert", "demand_id": "menja-04", "card": "pilota", "ok": True, "override_correcte": None},
+    {"name": "bolet-encert", "demand_id": "D-015", "card": "bolet", "ok": True, "override_correcte": None},
+    {"name": "cullera-error", "demand_id": "menja-07", "card": "cullera", "ok": False, "override_correcte": None},
 ]
 
 
@@ -122,7 +128,15 @@ def run_scenario(page, base_url, sc):
     )
     page.wait_for_selector('[data-action="mm-open-joc"]', timeout=15000)
     page.locator('[data-action="mm-open-joc"]').click()
-    page.locator('[data-action="mm-play-level-0"]').click()
+    demand = demand_by_id(did)
+    lvl_idx = max(0, min(3, int(demand["nivell"]) - 1))
+    page.evaluate(
+        """() => {
+      f2.monstreSession = { levelUnlocked: 3, levelsCompleted: [0, 1, 2, 3] };
+      if (typeof mmSaveSession === 'function') mmSaveSession();
+    }"""
+    )
+    page.locator(f'[data-action="mm-play-level-{lvl_idx}"]').click()
     page.wait_for_function(
         "typeof mmLmHasData === 'function' && mmLmHasData()",
         timeout=20000,
