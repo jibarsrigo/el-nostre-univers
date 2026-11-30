@@ -476,7 +476,7 @@ function syncCardFocusVisual(stage, activeBtn) {
   if (!stage) return;
   const activeId = activeBtn?.getAttribute?.('data-card') || state.focusCard;
   stage.querySelectorAll('[data-card]').forEach((c) => {
-    const isDrag = state.drag?.id === c.getAttribute('data-card');
+    const isDrag = state.drag?.id === c.getAttribute('data-card') && state.drag.moved;
     const isFocus = !isDrag && activeId === c.getAttribute('data-card');
     c.classList.toggle('mmpt-card--drag', isDrag);
     c.classList.toggle('mmpt-card--focus', isFocus);
