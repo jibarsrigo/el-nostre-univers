@@ -675,7 +675,7 @@ function successOverlayHtml() {
   }
   const levelDone = mmLmState.overlay === 'level';
   const headline = levelDone ? 'NIVELL SUPERAT!' : 'MOLT BÉ!';
-  const sub = levelDone ? '' : 'EL MONSTRET HA MENJAT:';
+  const sub = levelDone ? '' : 'EL MONSTRET HA MENJAT LA PARAULA:';
   const starsLit = levelDone ? 3 : mmLmState.roundStars;
   return `
     <div class="mmpt-lm-done mmpt-layer--interactive" role="dialog" aria-labelledby="mmpt-lm-title">
