@@ -3,18 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Prova UI — El Monstre que menja llibres</title>
+  <title>Prova UI — LLEGIR FA MÀGIA</title>
   <link rel="stylesheet" href="mm-ui-prototype.css?v=2026-11-30-prot-a7e">
+  <link rel="stylesheet" href="mm-llegir-magia.css?v=2026-11-30-llegir-magia-v2" id="mmpt-lm-css" media="all">
 </head>
 <body class="mmpt-body">
   <div class="mmpt-chrome">
     <header class="mmpt-top">
-      <h1 class="mmpt-top-title">PROVA UI · MONSTRET</h1>
+      <h1 class="mmpt-top-title">PROVA UI · LLEGIR FA MÀGIA</h1>
       <p class="mmpt-top-note">Aïllada — no és el joc publicat · <span class="mmpt-version" id="mmpt-version">v …</span></p>
     </header>
     <nav class="mmpt-nav" id="mmpt-nav"></nav>
     <main class="mmpt-main" id="mmpt-root" aria-live="polite"></main>
   </div>
-  <script src="mm-ui-prototype.js?v=2026-11-30-prot-a7e" type="module"></script>
+  <script type="module">
+    const LM_V2 = '2026-11-30-llegir-magia-v2';
+    const LEGACY_PROT = '2026-11-30-prot-a7e';
+    const q = new URLSearchParams(location.search);
+    const v = q.get('v') || LM_V2;
+    if (v === LEGACY_PROT) {
+      document.title = 'Prova UI — El Monstre que menja llibres';
+      document.getElementById('mmpt-lm-css')?.remove();
+      import(`./mm-ui-prototype.js?v=${LEGACY_PROT}`);
+    } else {
+      if (v !== LM_V2) {
+        console.warn('[mm-ui-prototype] versió «' + v + '» no és la prova activa; carregant «' + LM_V2 + '»');
+      }
+      import(`./mm-llegir-magia.js?v=${LM_V2}`);
+    }
+  </script>
 </body>
 </html>
