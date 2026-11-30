@@ -1,0 +1,346 @@
+/* Prototip funcional UI — aïllat, no afecta jocs.css */
+:root {
+  --mmpt-ref-w: 2400;
+  --mmpt-ref-h: 1350;
+  --mmpt-ink: #2a1838;
+  --mmpt-gold: #e8c060;
+  --mmpt-cream: #fffef9;
+}
+* { box-sizing: border-box; }
+.mmpt-body {
+  margin: 0;
+  min-height: 100dvh;
+  background: #1a1028;
+  color: var(--mmpt-cream);
+  font-family: "Trebuchet MS", Verdana, system-ui, sans-serif;
+}
+.mmpt-chrome {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 8px 16px;
+}
+.mmpt-top { text-align: center; margin: 0 0 6px; }
+.mmpt-top-title { margin: 0; font-size: clamp(14px, 2vw, 18px); color: var(--mmpt-gold); letter-spacing: 0.04em; }
+.mmpt-top-note { margin: 4px 0 0; font-size: 12px; opacity: 0.75; }
+.mmpt-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  max-width: 1200px;
+  margin-bottom: 10px;
+}
+.mmpt-nav button {
+  font: inherit;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 10px 14px;
+  border: 2px solid var(--mmpt-gold);
+  border-radius: 12px;
+  background: #3d2850;
+  color: var(--mmpt-cream);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.mmpt-nav button:focus-visible { outline: 3px solid #ffe4a8; outline-offset: 2px; }
+.mmpt-main { width: 100%; display: flex; justify-content: center; align-items: flex-start; }
+
+/* Stage 16:9 */
+.mmpt-stage-wrap {
+  width: min(96vw, calc(96dvh * 16 / 9));
+  max-height: 96dvh;
+}
+.mmpt-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0a0614 center / cover no-repeat;
+  --mmpt-pad-x: 7.3%;
+  --mmpt-pad-y: 1.85%;
+}
+.mmpt-layer { position: absolute; pointer-events: none; }
+.mmpt-layer--interactive { pointer-events: auto; }
+
+/* Decor */
+.mmpt-dec { position: absolute; height: auto; pointer-events: none; }
+
+/* Figure */
+.mmpt-figure-wrap { position: absolute; }
+.mmpt-figure {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  animation: mmpt-breathe 4.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mmpt-figure { animation: none; }
+}
+@keyframes mmpt-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.012); }
+}
+.mmpt-figure--shake { animation: mmpt-shake 0.45s ease-in-out; }
+.mmpt-figure--bounce { animation: mmpt-bounce 0.55s ease-out; }
+@keyframes mmpt-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+@keyframes mmpt-bounce {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-6px); }
+}
+.mmpt-postures { position: absolute; inset: 0; }
+.mmpt-posture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.mmpt-posture.is-on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .mmpt-posture { transition: none; }
+}
+.mmpt-drop {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px dashed rgba(232, 192, 96, 0.35);
+  pointer-events: none;
+}
+.mmpt-acc {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  height: auto;
+  max-width: 45%;
+  pointer-events: none;
+}
+.mmpt-acc--costat { z-index: 6; }
+
+/* Globus demanda */
+.mmpt-demand-box {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(10px, 2.5%, 18px) clamp(14px, 3.6%, 44px);
+  background: url("assets/monstret-ui-globus-demand.svg") center / 100% 100% no-repeat;
+  color: var(--mmpt-ink);
+}
+.mmpt-demand-text {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(18px, 1.75vw, 21px);
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+.mmpt-pista-text {
+  margin: 6px 0 0;
+  font-size: clamp(14px, 1.4vw, 17px);
+  font-weight: 700;
+  color: #4a3558;
+}
+.mmpt-tail-demand {
+  position: absolute;
+  pointer-events: none;
+  width: 10.8%;
+  height: auto;
+}
+
+/* HUD */
+.mmpt-hud {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 1vw, 12px);
+  padding: 8px 14px;
+  color: var(--mmpt-ink);
+}
+.mmpt-hud-label {
+  font-size: clamp(11px, 1.1vw, 15px);
+  font-weight: 700;
+  color: #b89250;
+  letter-spacing: 0.06em;
+}
+.mmpt-star {
+  width: clamp(28px, 2.6vw, 36px);
+  height: clamp(28px, 2.6vw, 36px);
+  background: center / contain no-repeat;
+}
+.mmpt-star--off { background-image: url("assets/monstret-ui-estrella-off.webp"); }
+.mmpt-star--on { background-image: url("assets/monstret-ui-estrella-on.webp"); }
+.mmpt-session-stars { display: flex; gap: 4px; }
+.mmpt-controls {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mmpt-btn-pista {
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  font-size: clamp(14px, 1.3vw, 19px);
+  color: var(--mmpt-ink);
+  background: url("assets/monstret-ui-btn-pista.webp") center / 100% 100% no-repeat;
+  touch-action: manipulation;
+}
+.mmpt-btn-pista:focus-visible { outline: 3px solid var(--mmpt-gold); }
+.mmpt-help {
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.mmpt-help img {
+  width: clamp(36px, 3.5vw, 42px);
+  height: auto;
+  pointer-events: none;
+}
+.mmpt-help:focus-visible { outline: 3px solid var(--mmpt-gold); border-radius: 8px; }
+
+/* Reaction */
+.mmpt-reaction-box {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  background: url("assets/monstret-ui-globus-reaction.svg") center / 100% 100% no-repeat;
+  color: var(--mmpt-ink);
+  z-index: 40;
+}
+.mmpt-reaction-text {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(15px, 1.45vw, 19px);
+  line-height: 1.2;
+  text-align: center;
+}
+.mmpt-reaction-icon {
+  position: absolute;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 35;
+}
+
+/* Cards */
+.mmpt-card {
+  position: absolute;
+  margin: 0;
+  padding: clamp(12px, 1.85%, 25px) clamp(12px, 1.75%, 24px);
+  border: none;
+  cursor: grab;
+  touch-action: none;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  align-content: start;
+  justify-items: center;
+  gap: 4px;
+  color: var(--mmpt-ink);
+  font-weight: 700;
+  font-size: clamp(16px, 1.55vw, 19px);
+  line-height: 1.15;
+  text-transform: uppercase;
+  text-align: center;
+  background: url("assets/monstret-ui-card-frame.svg") center / 100% 100% no-repeat;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.mmpt-card:disabled { cursor: default; filter: saturate(0.65); opacity: 0.92; }
+.mmpt-card:focus-visible { outline: 3px solid var(--mmpt-gold); outline-offset: 2px; }
+.mmpt-card--focus { background-image: url("assets/monstret-ui-card-focus.svg"); }
+.mmpt-card--drag { background-image: url("assets/monstret-ui-card-drag.svg"); transform: scale(1.04); z-index: 50; cursor: grabbing; }
+.mmpt-card--revealed { background-image: url("assets/monstret-ui-card-revelada.svg"); padding-top: clamp(8px, 1%, 14px); }
+.mmpt-card--correct { background-image: url("assets/monstret-ui-card-correcte.svg"); }
+.mmpt-card--wrong { background-image: url("assets/monstret-ui-card-incorrecte.svg"); }
+.mmpt-card-word { max-width: 100%; word-break: normal; overflow-wrap: anywhere; hyphens: none; }
+.mmpt-card-word--long { font-size: clamp(15px, 1.45vw, 18px); line-height: 1.12; }
+.mmpt-card-img {
+  max-width: 72%;
+  max-height: min(36%, 52px);
+  object-fit: contain;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mmpt-card { transition: none; }
+}
+
+/* Overlays */
+.mmpt-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(16, 8, 28, 0.82);
+  z-index: 80;
+  padding: 16px;
+}
+.mmpt-panel {
+  max-width: 520px;
+  background: linear-gradient(180deg, #f7eed8, #edd9b0);
+  color: var(--mmpt-ink);
+  border: 3px solid #b89250;
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+}
+.mmpt-panel h2 { margin: 0 0 12px; font-size: 1.25rem; }
+.mmpt-panel p { margin: 0 0 16px; font-size: 0.95rem; line-height: 1.35; }
+.mmpt-panel-btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.mmpt-panel-btns button {
+  font: inherit;
+  font-weight: 700;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 2px solid #986a39;
+  background: #fffef9;
+  cursor: pointer;
+}
+.mmpt-celebration {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  object-fit: contain;
+  opacity: 0;
+  z-index: 70;
+}
+.mmpt-celebration.is-on { animation: mmpt-celeb 1.2s ease forwards; }
+@keyframes mmpt-celeb {
+  0% { opacity: 0; transform: scale(0.85); }
+  30% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.05); }
+}
+
+/* Word gallery */
+.mmpt-gallery {
+  width: min(96vw, 1100px);
+  padding: 12px;
+}
+.mmpt-gallery h2 { font-size: 1rem; color: var(--mmpt-gold); margin: 0 0 12px; text-align: center; }
+.mmpt-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+.mmpt-gallery-item {
+  min-height: 88px;
+  padding: 14px 10px;
+  border: none;
+  color: var(--mmpt-ink);
+  font-weight: 700;
+  font-size: clamp(15px, 2.4vw, 19px);
+  text-transform: uppercase;
+  background: url("assets/monstret-ui-card-frame.svg") center / 100% 100% no-repeat;
+  line-height: 1.15;
+}
