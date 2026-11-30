@@ -1,34 +1,10 @@
 'use strict';
 
 /** Versió visible a Jose (canvia URL ?v= igual) */
-const PROTOTYPE_VERSION = '2026-11-30-prot-a6';
-
-const MMPT_STAR_SVG = '<svg class="mmpt-star-svg" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5 39 25 61 27 45 42 51 63 32 52 13 63 19 42 3 27 25 25Z"/></svg>';
-
-function starHtml(on) {
-  return `<span class="mmpt-star ${on ? 'mmpt-star--on' : 'mmpt-star--off'}">${MMPT_STAR_SVG}</span>`;
-}
-
-/** Ajustos només prototip (sense tocar monstre-menja.json). */
-function accessoryAnchor(a) {
-  let x = a.ancoratgePct?.x ?? 50;
-  let y = a.ancoratgePct?.y ?? 50;
-  const file = String(a.fitxer || '');
-  if (a.mode === 'al-costat' && /llimona/i.test(file)) {
-    x = 88;
-    y = 34;
-  }
-  return { x, y };
-}
-
-const LONGEST_DEMAND_PER_LEVEL = {
-  1: 'D-012',
-  2: 'menja-06',
-  3: 'D-022',
-  4: 'D-028'
-};
+const PROTOTYPE_VERSION = '2026-11-30-prot-a7b';
 
 const DATA_URL = new URL('../../data/monstre-menja.json', import.meta.url).href;
+const REACTIONS_PROTO_URL = new URL('./dades-reaccions-prototip.json', import.meta.url).href;
 const LAYOUT_URL = new URL('./layout-proposta.json', import.meta.url).href;
 const ASSET = (name) => new URL(`./assets/${name}`, import.meta.url).href;
 
@@ -40,9 +16,62 @@ function repoUrl(rel) {
   if (s.startsWith('../')) return new URL(s, import.meta.url).href;
   return new URL(`../../${s}`, import.meta.url).href;
 }
-const REACT_MS = 2600;
-const CHEW_MS = 700;
+/** Seqüència jugabilitat (ms) — veure auditoria prot-a7 */
+const FLY_MS = 460;
+const CHEW_MS = 620;
+const REACT_READ_BASE_MS = 2800;
+const REACT_READ_PER_CHAR = 38;
+const REACT_READ_MIN_MS = 3200;
+const REACT_READ_MAX_MS = 5600;
+const CELEB_HOLD_MS = 820;
+const ROUND_GAP_MS = 60;
+
+let reactionReadTimer = null;
+
+function clearReactionTimers() {
+  if (reactionReadTimer) {
+    clearTimeout(reactionReadTimer);
+    reactionReadTimer = null;
+  }
+}
+
+/** Fusiona branca de reacció: prototip omple buits (cap sense accessoris). */
+function mergeReactionBranch(base, patch) {
+  const out = { ...(base || {}) };
+  if (!patch) return out;
+  if (patch.postura) out.postura = patch.postura;
+  if (patch.text) out.text = patch.text;
+  if (patch.movimentProposat && (!out.movimentProposat || out.movimentProposat === 'cap')) {
+    out.movimentProposat = patch.movimentProposat;
+  }
+  if (Array.isArray(patch.accessoris) && patch.accessoris.length && !(out.accessoris?.length)) {
+    out.accessoris = patch.accessoris;
+  }
+  if (!out.accessoris) out.accessoris = [];
+  if (!out.movimentProposat) out.movimentProposat = 'cap';
+  return out;
+}
+
+function mergePrototypeReactions(official, proto) {
+  const merged = JSON.parse(JSON.stringify(official?.reaccionsPerParaula || {}));
+  for (const [id, branches] of Object.entries(proto?.reaccionsPerParaula || {})) {
+    merged[id] = merged[id] || {};
+    for (const branch of ['encert', 'error']) {
+      merged[id][branch] = mergeReactionBranch(merged[id][branch], branches[branch]);
+    }
+  }
+  return merged;
+}
 const LEVEL_NAMES = ['EXPLORADORA', 'AVENTURERA', 'INVESTIGADORA', 'MESTRA DE LA MÀGIA'];
+const CARD_SKINS = {
+  default: 'assets/monstret-ui-card-frame.svg',
+  focus: 'assets/monstret-ui-card-focus.svg',
+  drag: 'assets/monstret-ui-card-drag.svg',
+  correcte: 'assets/monstret-ui-card-correcte.svg',
+  incorrecte: 'assets/monstret-ui-card-incorrecte.svg',
+  revelada: 'assets/monstret-ui-card-revelada.svg'
+};
+
 const state = {
   data: null,
   layout: null,
@@ -63,7 +92,13 @@ const state = {
   usedDemandes: [],
   focusCard: null,
   drag: null,
-  showHelp: false
+  showHelp: false,
+  chewPhase: false,
+  reactionPhase: false,
+  eatenCardId: null,
+  lastVerdictOk: null,
+  reactionCanContinue: false,
+  pendingReactionOk: null
 };
 
 const root = document.getElementById('mmpt-root');
@@ -86,36 +121,14 @@ function cardWordClass(word) {
   return '';
 }
 
-/** Classes demanda llarga al globus (només tipografia; sense trencar paraules). */
-function demandTextClass(text) {
-  const len = String(text || '').length;
-  if (len >= 55) return ' mmpt-demand-text--xlong';
-  if (len >= 38) return ' mmpt-demand-text--long';
-  return '';
-}
-
-function fitScale() {
-  const refW = state.layout?.stage?.[0] || 2400;
-  const refH = state.layout?.stage?.[1] || 1350;
-  const inPlay = state.screen === 'play' || state.screen === 'levelDone';
-  const margin = inPlay ? 0.02 : 0.04;
-  const s = Math.min(
-    (window.innerWidth * (1 - margin)) / refW,
-    (window.innerHeight * (1 - margin)) / refH
-  );
-  document.documentElement.style.setProperty('--mmpt-scale', String(s));
-}
-
-function forcedDemandaId() {
-  const p = new URLSearchParams(location.search);
-  return p.get('demandId') || p.get('demand');
-}
-
-/** Només salt de línia entre paraules (mai dins PASTANAGA / CANDELABRE). */
+/** Màxim 2 línies: salt només entre paraules (mai partir lletres). */
 function formatCardWord(word) {
   const t = String(word || '').trim().toUpperCase();
   if (!t.includes(' ')) return t;
-  return t.replace(/ +/g, '\n');
+  const parts = t.split(/ +/).filter(Boolean);
+  if (parts.length <= 2) return parts.join('\n');
+  const mid = Math.ceil(parts.length / 2);
+  return `${parts.slice(0, mid).join(' ')}\n${parts.slice(mid).join(' ')}`;
 }
 
 function poolMap() {
@@ -130,11 +143,6 @@ function demandesNivell(n) {
 
 function pickDemanda() {
   const lvl = state.level + 1;
-  const force = forcedDemandaId() || (state.captureLongest ? LONGEST_DEMAND_PER_LEVEL[lvl] : '');
-  if (force) {
-    const hit = (state.data?.demandes || []).find((d) => d.id === force && d.nivell === lvl);
-    if (hit) return hit;
-  }
   const pool = demandesNivell(lvl);
   let cand = pool.filter((d) => !state.usedDemandes.includes(d.id));
   if (!cand.length) {
@@ -150,6 +158,31 @@ function reactionFor(wordId, ok) {
   const rx = state.data?.reaccionsPerParaula?.[wordId];
   const branch = rx?.[ok ? 'encert' : 'error'] || rx?.encert;
   return branch || { postura: 'sorpres', text: 'QUINA PARAULA MÉS CURIOSA!', accessoris: [], movimentProposat: 'cap' };
+}
+
+/** Temps mínim de lectura abans de mostrar CONTINUAR (sense salts automàtics). */
+function reactionReadDelayMs(text) {
+  const len = String(text || '').length;
+  return Math.min(REACT_READ_MAX_MS, Math.max(REACT_READ_MIN_MS, REACT_READ_BASE_MS + len * REACT_READ_PER_CHAR));
+}
+
+function beginReactionWait(ok) {
+  state.pendingReactionOk = ok;
+  state.reactionCanContinue = false;
+  clearReactionTimers();
+  reactionReadTimer = setTimeout(() => {
+    state.reactionCanContinue = true;
+    render();
+  }, reactionReadDelayMs(state.reactionText));
+}
+
+function dismissReaction() {
+  if (!state.reactionPhase || !state.reactionCanContinue) return;
+  clearReactionTimers();
+  const ok = state.pendingReactionOk;
+  state.pendingReactionOk = null;
+  state.reactionCanContinue = false;
+  afterReaction(ok);
 }
 
 function postureSrc(name) {
@@ -180,6 +213,13 @@ function setupRound() {
   state.accessories = [];
   state.moviment = '';
   state.focusCard = null;
+  state.chewPhase = false;
+  state.reactionPhase = false;
+  state.eatenCardId = null;
+  state.lastVerdictOk = null;
+  state.reactionCanContinue = false;
+  state.pendingReactionOk = null;
+  clearReactionTimers();
   return true;
 }
 
@@ -218,9 +258,9 @@ function renderMenu() {
         <h2>DONA MENJAR AL MONSTRET — prova UI</h2>
         <p>Comprova els 4 nivells, llegibilitat, drag/dit, masticació, reaccions, pistes i celebracions. Adaptació 16∶9 tablet.</p>
         <div class="mmpt-panel-btns">
-          ${[0, 1, 2, 3].map((i) => `<button type="button" class="mmpt-btn--primary" data-lvl="${i}">NIVELL ${i + 1} · ${LEVEL_NAMES[i]}</button>`).join('')}
+          ${[0, 1, 2, 3].map((i) => `<button type="button" data-lvl="${i}">NIVELL ${i + 1} · ${LEVEL_NAMES[i]}</button>`).join('')}
         </div>
-        <p style="margin-top:14px"><button type="button" class="mmpt-btn--secondary" data-go="gallery">GALERIA 35 PARAULES</button></p>
+        <p style="margin-top:14px"><button type="button" data-go="gallery">GALERIA 35 PARAULES</button></p>
       </div>
     </div>
   `;
@@ -248,12 +288,12 @@ function renderLevelDone() {
         <div class="mmpt-panel">
           <h2>${lvl === 3 ? 'HAS SUPERAT TOTS ELS NIVELLS!' : `NIVELL ${lvl + 1} SUPERAT!`}</h2>
           <div class="mmpt-session-stars" aria-label="Nivells">
-            ${[0, 1, 2, 3].map((i) => starHtml(i <= lvl)).join('')}
+            ${[0, 1, 2, 3].map((i) => `<span class="mmpt-star ${i <= lvl ? 'mmpt-star--on' : 'mmpt-star--off'}"></span>`).join('')}
           </div>
           <div class="mmpt-panel-btns" style="margin-top:16px">
-            ${lvl < 3 ? `<button type="button" class="mmpt-btn--primary" data-next="1">SEGÜENT NIVELL</button>` : ''}
-            <button type="button" class="mmpt-btn--secondary" data-next="menu">TORNA AL MENÚ</button>
-            <button type="button" class="mmpt-btn--secondary" data-next="replay">REPETIR NIVELL</button>
+            ${lvl < 3 ? `<button type="button" data-next="1">SEGÜENT NIVELL</button>` : ''}
+            <button type="button" data-next="menu">TORNA AL MENÚ</button>
+            <button type="button" data-next="replay">REPETIR NIVELL</button>
           </div>
         </div>
       </div>
@@ -282,8 +322,8 @@ function renderPlay() {
   const demandTail = L.demandTail;
   const tailP = pctBox([demandTail[0], demandTail[1], demandTail[2], demandTail[3]], refW, refH);
 
-  const decors = (state.data?.decorAnimable || []).map((d) =>
-    `<img class="mmpt-dec mmpt-dec--${d.anim || 'none'}" src="${repoUrl(d.fitxer)}" alt="" style="left:${d.x}%;top:${d.y}%;width:${d.w}%" draggable="false">`
+  const decors = (state.data?.decorAnimable || []).map((d, i) =>
+    `<img class="mmpt-dec mmpt-dec--${d.anim || 'none'}" src="${repoUrl(d.fitxer)}" alt="" style="left:${d.x}%;top:${d.y}%;width:${d.w}%;--mmpt-dec-delay:${(i * 0.32).toFixed(2)}s" draggable="false">`
   ).join('');
 
   const postures = ['famolenc', 'menjant', 'content', 'sorpres', 'fastic'];
@@ -292,16 +332,17 @@ function renderPlay() {
   ).join('');
 
   const accHtml = state.accessories.map((a) => {
-    const { x, y } = accessoryAnchor(a);
-    const cls = a.mode === 'al-costat' ? 'mmpt-acc mmpt-acc--costat' : 'mmpt-acc';
+    const x = a.ancoratgePct?.x ?? 50;
+    const y = a.ancoratgePct?.y ?? 50;
+    let cls = 'mmpt-acc';
+    if (a.mode === 'al-costat') cls += ' mmpt-acc--costat';
+    if (a.mode === 'volant' || a.mode === 'particules') cls += ' mmpt-acc--volant';
     return `<img class="${cls}" src="${repoUrl(a.fitxer)}" alt="" style="left:${x}%;top:${y}%" draggable="false">`;
   }).join('');
 
-  const movCls = state.moviment && state.moviment !== 'cap' ? ` mmpt-figure--${state.moviment}` : '';
-
-  const cardDense = state.slotIds.some((id) => (pmap[id]?.paraula?.length || 0) >= 10);
-  const demandCls = demandTextClass(state.demanda?.text);
-  const demandDisplay = state.demanda?.text || '';
+  let movCls = '';
+  if (state.chewPhase) movCls = ' mmpt-figure--chew';
+  else if (state.moviment && state.moviment !== 'cap') movCls = ` mmpt-figure--${state.moviment}`;
 
   const cards = state.slotIds.map((id, idx) => {
     const ent = pmap[id];
@@ -313,6 +354,8 @@ function renderPlay() {
     if (state.focusCard === id) extra = ' mmpt-card--focus';
     if (state.drag?.id === id) extra = ' mmpt-card--drag';
     if (rev) extra = ' mmpt-card--revealed';
+    if (state.eatenCardId === id && state.lastVerdictOk === true) extra += ' mmpt-card--correct';
+    if (state.eatenCardId === id && state.lastVerdictOk === false) extra += ' mmpt-card--wrong';
     const img = rev && ent?.img ? `<img class="mmpt-card-img" src="${repoUrl(ent.img)}" alt="" draggable="false">` : '';
     return `<button type="button" class="mmpt-card${extra}" data-card="${id}" style="${boxStyle(box)}" ${state.blockInput ? 'disabled' : ''}><span class="mmpt-card-word${cardWordClass(wordRaw)}">${word}</span>${img}</button>`;
   }).join('');
@@ -323,9 +366,20 @@ function renderPlay() {
   const reaction = state.reactionText
     ? `<div class="mmpt-reaction-box mmpt-layer--interactive" style="${boxStyle(L.reaction)}"><p class="mmpt-reaction-text">${state.reactionText}</p></div>` : '';
 
-  const roundStars = [0, 1, 2].map((i) => starHtml(i < state.roundStars)).join('');
+  const reactionUi = state.reactionPhase
+    ? (!state.reactionCanContinue
+      ? '<div class="mmpt-reaction-scrim mmpt-reaction-scrim--read" aria-hidden="true"></div>'
+      : '<div class="mmpt-reaction-scrim" data-reaction-continue role="button" tabindex="0" aria-label="Toca per continuar"></div>'
+        + '<button type="button" class="mmpt-reaction-continue" data-reaction-continue>CONTINUAR</button>')
+    : '';
 
-  const sessStars = [0, 1, 2, 3].map((i) => starHtml(state.sessionCompleted.includes(i))).join('');
+  const roundStars = [0, 1, 2].map((i) =>
+    `<span class="mmpt-star ${i < state.roundStars ? 'mmpt-star--on' : 'mmpt-star--off'}" aria-hidden="true"></span>`
+  ).join('');
+
+  const sessStars = [0, 1, 2, 3].map((i) =>
+    `<span class="mmpt-star ${state.sessionCompleted.includes(i) ? 'mmpt-star--on' : 'mmpt-star--off'}"></span>`
+  ).join('');
 
   const hintStyle = boxStyle(L.hint);
   const helpStyle = boxStyle(L.help);
@@ -335,16 +389,22 @@ function renderPlay() {
       <div class="mmpt-panel">
         <h2>COM JUGAR (prova)</h2>
         <p>Arrossega una paraula cap a la boca o toca-la. Les paraules llargues poden fer dues línies. Una pista per demanda. HUD fora de la finestra.</p>
-        <button type="button" class="mmpt-btn--secondary" data-close-help-btn>TANCA</button>
+        <button type="button" data-close-help-btn>TANCA</button>
       </div>
     </div>` : '';
 
+  const stageCls = [
+    state.reactionPhase ? 'mmpt-stage--reaction' : '',
+    state.reactionPhase && !state.reactionCanContinue ? 'mmpt-stage--reaction-wait' : '',
+    state.reactionPhase && state.reactionCanContinue ? 'mmpt-stage--reaction-ready' : '',
+    state.chewPhase ? 'mmpt-stage--chew' : ''
+  ].filter(Boolean).join(' ');
+
   root.innerHTML = `
-    <div class="mmpt-viewport">
-      <div class="mmpt-stage${cardDense ? ' mmpt-stage--cards-dense' : ''}${state.reactionText ? ' mmpt-stage--reaction' : ''}" data-stage>
+    <div class="mmpt-stage-wrap">
+      <div class="mmpt-stage${stageCls ? ` ${stageCls}` : ''}" data-stage>
         <img class="mmpt-bg" src="${bg}" alt="" draggable="false" decoding="async">
         ${decors}
-        <button type="button" class="mmpt-btn-menu mmpt-layer--interactive" data-nav-menu>MENÚ</button>
         <div class="mmpt-figure-wrap" style="${boxStyle(L.figure)}">
           <div class="mmpt-figure${movCls}" data-figure>
             <div class="mmpt-postures">${postureLayers}</div>
@@ -353,24 +413,20 @@ function renderPlay() {
           </div>
         </div>
         <div class="mmpt-demand-box mmpt-layer--interactive" style="${boxStyle(L.demand)}">
-          <p class="mmpt-demand-text${demandCls}">${demandDisplay}</p>${pista}
+          <p class="mmpt-demand-text">${state.demanda?.text || ''}</p>${pista}
         </div>
         <img class="mmpt-tail-demand mmpt-layer" src="${ASSET('monstret-ui-globus-cua-demand.svg')}" alt="" style="left:${tailP.left}%;top:${tailP.top}%;width:${tailP.width}%" draggable="false">
         <div class="mmpt-hud mmpt-layer--interactive" style="${boxStyle(L.hud)}">
-          <div class="mmpt-hud-row">
-            <span class="mmpt-hud-label">RONDA</span>
-            <div class="mmpt-hud-stars" aria-label="Estrelles ronda">${roundStars}</div>
-          </div>
-          <div class="mmpt-hud-row">
-            <span class="mmpt-hud-label">NIVELL</span>
-            <div class="mmpt-session-stars" aria-label="Nivells superats">${sessStars}</div>
-          </div>
+          <span class="mmpt-hud-label">RONDA</span>${roundStars}
+          <span class="mmpt-hud-label">NIVELL</span>
+          <div class="mmpt-session-stars">${sessStars}</div>
         </div>
         <button type="button" class="mmpt-btn-pista mmpt-layer--interactive" style="${hintStyle}" ${state.pistaUsed || state.blockInput ? 'disabled' : ''} data-pista>UNA PISTA</button>
         <button type="button" class="mmpt-help mmpt-layer--interactive" style="${helpStyle}" aria-label="Ajuda" data-help>
           <img src="${ASSET('monstret-ui-icon-ajuda-llibre.webp')}" alt="" width="84" height="84">
         </button>
         ${reaction}
+        ${reactionUi}
         ${cards}
         <img class="mmpt-celebration" data-celeb src="${repoUrl('imagenes/jocs-monstre/monstret-celebracio-burst.webp')}" alt="">
         ${helpOverlay}
@@ -379,7 +435,31 @@ function renderPlay() {
   `;
 
   bindPlay();
-  fitScale();
+  scheduleDecorPulse();
+}
+
+let decorPulseLoopStarted = false;
+
+/** Decor ocasional sense distreure (només prototip). */
+function scheduleDecorPulse() {
+  if (decorPulseLoopStarted) return;
+  decorPulseLoopStarted = true;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const decs = () => [...(root.querySelector('[data-stage]')?.querySelectorAll('.mmpt-dec') || [])];
+  const tick = () => {
+    if (state.screen !== 'play' || state.reactionPhase || state.chewPhase || state.focusCard || state.drag) {
+      setTimeout(tick, 4000 + Math.random() * 5000);
+      return;
+    }
+    const list = decs();
+    if (list.length) {
+      const el = list[Math.floor(Math.random() * list.length)];
+      el.classList.add('mmpt-dec--pulse-once');
+      setTimeout(() => el.classList.remove('mmpt-dec--pulse-once'), 1400);
+    }
+    setTimeout(tick, 5500 + Math.random() * 6500);
+  };
+  setTimeout(tick, 3200);
 }
 
 function inDropZone(clientX, clientY) {
@@ -412,16 +492,23 @@ function flyCard(btn, onDone) {
       { transform: 'translate(0, 0) scale(1)', opacity: 1 },
       { transform: `translate(${dx}px, ${dy}px) scale(0.72)`, opacity: 0.92 }
     ],
-    { duration: 520, easing: 'cubic-bezier(0.2, 0.85, 0.25, 1)', fill: 'forwards' }
+    { duration: FLY_MS, easing: 'cubic-bezier(0.2, 0.88, 0.22, 1)', fill: 'forwards' }
   );
   anim.onfinish = onDone;
 }
 
 function afterReaction(ok) {
+  clearReactionTimers();
   state.blockInput = false;
   state.reactionText = '';
+  state.reactionPhase = false;
+  state.reactionCanContinue = false;
+  state.pendingReactionOk = null;
+  state.chewPhase = false;
   state.accessories = [];
   state.moviment = '';
+  state.eatenCardId = null;
+  state.lastVerdictOk = null;
   if (ok) {
     state.roundStars++;
     state.roundIndex++;
@@ -431,34 +518,44 @@ function afterReaction(ok) {
       setTimeout(() => {
         state.screen = 'levelDone';
         render();
-      }, 900);
+      }, CELEB_HOLD_MS);
       return;
     }
-    setupRound();
-  } else {
-    state.posture = 'famolenc';
+    render();
+    setTimeout(() => {
+      setupRound();
+      render();
+    }, ROUND_GAP_MS);
+    return;
   }
+  state.posture = 'famolenc';
   render();
 }
 
 function confirmChoice(wordId, btn) {
-  if (state.blockInput || !state.demanda) return;
+  if (state.blockInput || state.reactionPhase || !state.demanda) return;
   state.blockInput = true;
   state.focusCard = null;
 
   const run = () => {
+    state.chewPhase = true;
+    state.reactionPhase = false;
     state.posture = 'menjant';
     state.revealed[wordId] = true;
+    state.eatenCardId = wordId;
     render();
     const ok = wordId === state.demanda.correcte;
+    state.lastVerdictOk = ok;
     setTimeout(() => {
+      state.chewPhase = false;
       const react = reactionFor(wordId, ok);
       state.posture = react.postura || 'content';
       state.reactionText = react.text || '';
       state.accessories = Array.isArray(react.accessoris) ? react.accessoris : [];
       state.moviment = react.movimentProposat || '';
+      state.reactionPhase = true;
       render();
-      setTimeout(() => afterReaction(ok), REACT_MS);
+      beginReactionWait(ok);
     }, CHEW_MS);
   };
 
@@ -478,11 +575,6 @@ function bindPlay() {
   const stage = root.querySelector('[data-stage]');
   if (!stage || stage.dataset.bound) return;
   stage.dataset.bound = '1';
-
-  stage.querySelector('[data-nav-menu]')?.addEventListener('click', () => {
-    state.screen = 'menu';
-    render();
-  });
 
   stage.querySelector('[data-pista]')?.addEventListener('click', () => {
     if (!state.pistaUsed && !state.blockInput) {
@@ -506,10 +598,22 @@ function bindPlay() {
     render();
   });
 
+  stage.querySelectorAll('[data-reaction-continue]').forEach((el) => {
+    const go = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      dismissReaction();
+    };
+    el.addEventListener('click', go);
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') go(e);
+    });
+  });
+
   stage.querySelectorAll('[data-card]').forEach((btn) => {
     const id = btn.getAttribute('data-card');
     btn.addEventListener('click', (e) => {
-      if (state.blockInput || btn.dataset.dragged === '1') {
+      if (state.reactionPhase || state.blockInput || btn.dataset.dragged === '1') {
         btn.dataset.dragged = '';
         return;
       }
@@ -519,8 +623,9 @@ function bindPlay() {
       if (state.blockInput) return;
       state.focusCard = id;
       state.drag = { id, x: e.clientX, y: e.clientY, el: btn, moved: false };
-      btn.classList.add('mmpt-card--drag', 'mmpt-card--focus');
+      btn.classList.add('mmpt-card--drag');
       try { btn.setPointerCapture(e.pointerId); } catch { /* */ }
+      render();
     });
     btn.addEventListener('pointermove', (e) => {
       if (!state.drag || state.drag.el !== btn) return;
@@ -531,29 +636,22 @@ function bindPlay() {
       const moved = state.drag.moved || Math.hypot(e.clientX - state.drag.x, e.clientY - state.drag.y) > 12;
       state.drag = null;
       state.focusCard = null;
-      btn.classList.remove('mmpt-card--drag', 'mmpt-card--focus');
       if (moved && inDropZone(e.clientX, e.clientY)) {
         btn.dataset.dragged = '1';
         confirmChoice(id, btn);
-      }
+      } else render();
     });
     btn.addEventListener('pointercancel', () => {
       state.drag = null;
       state.focusCard = null;
-      btn.classList.remove('mmpt-card--drag', 'mmpt-card--focus');
+      render();
     });
-    btn.addEventListener('focus', () => { state.focusCard = id; if (!state.drag) btn.classList.add('mmpt-card--focus'); });
-    btn.addEventListener('blur', () => {
-      if (state.focusCard === id) state.focusCard = null;
-      btn.classList.remove('mmpt-card--focus');
-    });
+    btn.addEventListener('focus', () => { state.focusCard = id; if (!state.drag) render(); });
+    btn.addEventListener('blur', () => { if (state.focusCard === id) { state.focusCard = null; render(); } });
   });
 }
 
 function render() {
-  const inPlay = state.screen === 'play' || state.screen === 'levelDone';
-  document.body.classList.toggle('mmpt-body--play', inPlay);
-  document.querySelector('.mmpt-chrome')?.classList.toggle('mmpt-chrome--play', inPlay);
   renderNav();
   if (!state.data || !state.layout) {
     root.innerHTML = '<p class="mmpt-top-note">Carregant…</p>';
@@ -563,15 +661,14 @@ function render() {
   else if (state.screen === 'gallery') renderGallery();
   else if (state.screen === 'levelDone') renderLevelDone();
   else renderPlay();
-  fitScale();
 }
 
 async function verifyResources(data) {
   const must = [
     repoUrl(data?.escenari?.fons),
     repoUrl(data?.postures?.famolenc),
-    ASSET('monstret-ui-globus-cua-demand.svg'),
-    ASSET('monstret-ui-icon-ajuda-llibre.webp')
+    ASSET('monstret-ui-card-frame.svg'),
+    ASSET('monstret-ui-btn-pista.webp')
   ];
   const bad = [];
   await Promise.all(must.map(async (url) => {
@@ -590,13 +687,14 @@ async function init() {
   const verEl = document.querySelector('.mmpt-version');
   const verEl2 = document.getElementById('mmpt-version');
   if (verEl2) verEl2.textContent = `v ${PROTOTYPE_VERSION}`;
-  const params = new URLSearchParams(location.search);
-  state.captureLongest = params.get('longest') === '1';
-  window.addEventListener('resize', fitScale);
   try {
-    const [data, layout] = await Promise.all([
+    const [data, protoRx, layout] = await Promise.all([
       fetch(DATA_URL).then((r) => {
         if (!r.ok) throw new Error(`data ${r.status}`);
+        return r.json();
+      }),
+      fetch(REACTIONS_PROTO_URL).then((r) => {
+        if (!r.ok) throw new Error(`reaccions prototip ${r.status}`);
         return r.json();
       }),
       fetch(LAYOUT_URL).then((r) => {
@@ -604,6 +702,7 @@ async function init() {
         return r.json();
       })
     ]);
+    data.reaccionsPerParaula = mergePrototypeReactions(data, protoRx);
     state.data = data;
     state.layout = layout;
     await verifyResources(data);
