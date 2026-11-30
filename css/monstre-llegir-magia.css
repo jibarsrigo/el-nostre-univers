@@ -129,19 +129,19 @@
 }
 .mmpt-stage--posture-content .mmpt-acc--bigotis[data-posture="content"] {
   max-width: 32%;
-  transform: translate(-50%, calc(-58% - 30px));
+  transform: translate(calc(-50% + 10px), calc(-58% - 30px));
 }
 .mmpt-stage--posture-fastic .mmpt-acc--bigotis[data-posture="fastic"] {
   max-width: 33%;
-  transform: translate(-50%, calc(-62% - 15px)) rotate(-3deg);
+  transform: translate(calc(-50% + 10px), calc(-62% - 15px)) rotate(-3deg);
 }
 .mmpt-stage--posture-menjant .mmpt-acc--bigotis[data-posture="menjant"] {
   max-width: 32%;
-  transform: translate(-50%, -50%);
+  transform: translate(calc(-50% + 10px), -50%);
 }
 .mmpt-stage--verdict-error.mmpt-stage--posture-fastic .mmpt-acc--bigotis.mmpt-acc--error[data-posture="fastic"] {
   max-width: 34%;
-  transform: translate(-50%, calc(-62% - 15px)) rotate(-5deg);
+  transform: translate(calc(-50% + 10px), calc(-62% - 15px)) rotate(-5deg);
 }
 .mmpt-acc--catalog-mini { max-width: 30%; }
 /* Error: variant error + .mmpt-stage--verdict-error atenuen FX; catalog-mini ~30% */
