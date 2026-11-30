@@ -417,6 +417,8 @@ function mmLmBuildPlayHtml() {
     const y = a.ancoratgePct?.y ?? 50;
     let cls = 'mmpt-acc';
     if (a.mode === 'overlay') cls += ' mmpt-acc--overlay';
+    if (a.clau === 'bigotis') cls += ' mmpt-acc--bigotis';
+    if (a.clau === 'catalog-mini') cls += ' mmpt-acc--catalog-mini';
     if (a.mode === 'al-costat') cls += ' mmpt-acc--costat';
     if (a.mode === 'volant' || a.mode === 'particules') cls += ' mmpt-acc--volant';
     if (a.variant === 'error') cls += ' mmpt-acc--error';
@@ -457,6 +459,7 @@ function mmLmBuildPlayHtml() {
     'mmpt-stage--llegir',
     mmLmState.reactionPhase ? 'mmpt-stage--reaction' : '',
     mmLmState.reactionPhase && mmLmState.reactionVerdictOk === false ? 'mmpt-stage--verdict-error' : '',
+    mmLmState.reactionPhase && mmLmState.posture ? `mmpt-stage--posture-${mmLmState.posture}` : '',
     mmLmState.chewPhase ? 'mmpt-stage--chew' : '',
     mmLmState.overlay ? 'mmpt-stage--overlay' : ''
   ].filter(Boolean).join(' ');

@@ -109,7 +109,13 @@
 .mmpt-figure--glow { animation: mmpt-fig-glow 0.9s ease-in-out 2; }
 .mmpt-stage--reaction .mmpt-figure--shake { animation: mmpt-shake-strong 0.45s ease-in-out 2; }
 .mmpt-stage--reaction .mmpt-figure--wiggle { animation: mmpt-wiggle-strong 0.42s ease-in-out 3; }
-.mmpt-stage--verdict-error .mmpt-figure { filter: saturate(0.88); }
+.mmpt-stage--verdict-error.mmpt-stage--posture-fastic .mmpt-figure { filter: saturate(0.88); }
+.mmpt-acc--bigotis { max-width: 22%; }
+.mmpt-stage--verdict-error .mmpt-acc--bigotis.mmpt-acc--error {
+  max-width: 22%;
+  transform: translate(-50%, -50%) rotate(-6deg);
+}
+.mmpt-acc--catalog-mini { max-width: 30%; }
 @keyframes mmpt-chew {
   0%, 100% { transform: scale(1) translateY(0); }
   35% { transform: scale(1.02, 0.98) translateY(2px); }
