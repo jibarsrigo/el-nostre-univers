@@ -73,8 +73,47 @@
 .mmpt-layer { position: absolute; pointer-events: none; z-index: 2; }
 .mmpt-layer--interactive { pointer-events: auto; }
 
-/* Decor */
-.mmpt-dec { position: absolute; height: auto; pointer-events: none; }
+/* Decor viu (escenari JSON decorAnimable) */
+.mmpt-dec {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+  will-change: transform;
+}
+.mmpt-dec--sway { animation: mmpt-dec-sway 7s ease-in-out infinite; animation-delay: var(--mmpt-dec-delay, 0s); }
+.mmpt-dec--pulse { animation: mmpt-dec-pulse 5s ease-in-out infinite; animation-delay: var(--mmpt-dec-delay, 0.4s); }
+.mmpt-dec--nudge { animation: mmpt-dec-nudge 6.5s ease-in-out infinite; animation-delay: var(--mmpt-dec-delay, 0.8s); }
+.mmpt-dec--glow { animation: mmpt-dec-glow 4.5s ease-in-out infinite; animation-delay: var(--mmpt-dec-delay, 0.2s); }
+.mmpt-dec--float { animation: mmpt-dec-float 8s ease-in-out infinite; animation-delay: var(--mmpt-dec-delay, 1s); }
+.mmpt-dec--float2 { animation: mmpt-dec-float 9.5s ease-in-out infinite reverse; animation-delay: var(--mmpt-dec-delay, 1.6s); }
+.mmpt-dec--pulse-once { animation: mmpt-dec-spark 1.25s ease-out 1 !important; }
+@keyframes mmpt-dec-sway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(0.6deg); }
+}
+@keyframes mmpt-dec-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.02); opacity: 0.96; }
+}
+@keyframes mmpt-dec-nudge {
+  0%, 92%, 100% { transform: translate(0, 0); }
+  94% { transform: translate(1px, -1px); }
+  96% { transform: translate(-1px, 0); }
+}
+@keyframes mmpt-dec-glow {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.08); }
+}
+@keyframes mmpt-dec-float {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  33% { transform: translate(3px, -5px) rotate(1deg); }
+  66% { transform: translate(-2px, -3px) rotate(-0.8deg); }
+}
+@keyframes mmpt-dec-spark {
+  0% { transform: scale(1); filter: brightness(1); }
+  35% { transform: scale(1.04); filter: brightness(1.12); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
 
 /* Figure */
 .mmpt-figure-wrap { position: absolute; z-index: 12; }
@@ -85,14 +124,41 @@
   animation: mmpt-breathe 4.2s ease-in-out infinite;
 }
 @media (prefers-reduced-motion: reduce) {
-  .mmpt-figure { animation: none; }
+  .mmpt-figure,
+  .mmpt-figure--chew,
+  .mmpt-figure--shake,
+  .mmpt-figure--bounce,
+  .mmpt-figure--wiggle,
+  .mmpt-figure--glow,
+  .mmpt-dec,
+  .mmpt-card--focus,
+  .mmpt-acc--volant { animation: none !important; }
+  .mmpt-stage--reaction .mmpt-btn-pista,
+  .mmpt-stage--reaction .mmpt-help { opacity: 0.35; visibility: visible; }
 }
 @keyframes mmpt-breathe {
   0%, 100% { transform: scale(1); }
   50% { transform: scale(1.012); }
 }
+.mmpt-figure--chew { animation: mmpt-chew 0.55s ease-in-out infinite; }
 .mmpt-figure--shake { animation: mmpt-shake 0.45s ease-in-out; }
 .mmpt-figure--bounce { animation: mmpt-bounce 0.55s ease-out; }
+.mmpt-figure--wiggle { animation: mmpt-wiggle 0.5s ease-in-out 2; }
+.mmpt-figure--glow { animation: mmpt-fig-glow 0.9s ease-in-out 2; }
+@keyframes mmpt-chew {
+  0%, 100% { transform: scale(1) translateY(0); }
+  35% { transform: scale(1.02, 0.98) translateY(2px); }
+  65% { transform: scale(0.99, 1.02) translateY(-1px); }
+}
+@keyframes mmpt-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-2.5deg); }
+  75% { transform: rotate(2.5deg); }
+}
+@keyframes mmpt-fig-glow {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.1) drop-shadow(0 0 6px rgba(232, 192, 96, 0.35)); }
+}
 @keyframes mmpt-shake {
   0%, 100% { transform: translateX(0); }
   25% { transform: translateX(-4px); }
@@ -131,6 +197,11 @@
   pointer-events: none;
 }
 .mmpt-acc--costat { z-index: 6; }
+.mmpt-acc--volant { animation: mmpt-acc-volant 1.6s ease-in-out infinite; z-index: 7; }
+@keyframes mmpt-acc-volant {
+  0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+  50% { transform: translate(-50%, -58%) translateY(-6px); }
+}
 
 /* Globus demanda */
 .mmpt-demand-box {
@@ -160,6 +231,9 @@
   pointer-events: none;
   width: 10.8%;
   height: auto;
+  /* Apropa el crema a la ombra morada del globus (#513048 / #765175) sense canviar SVG */
+  filter: drop-shadow(0 2px 0 rgba(81, 48, 72, 0.22)) sepia(0.06) hue-rotate(278deg) saturate(1.05);
+  z-index: 12;
 }
 
 /* HUD */
@@ -212,6 +286,19 @@
   padding: 0;
 }
 .mmpt-btn-pista:focus-visible { outline: 3px solid var(--mmpt-gold); }
+.mmpt-stage--reaction .mmpt-btn-pista,
+.mmpt-stage--reaction .mmpt-help {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+.mmpt-stage:not(.mmpt-stage--reaction) .mmpt-btn-pista:not(:disabled),
+.mmpt-stage:not(.mmpt-stage--reaction) .mmpt-help {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
 .mmpt-help {
   z-index: 14;
   min-width: 48px;
@@ -281,7 +368,14 @@
 }
 .mmpt-card:disabled { cursor: default; filter: saturate(0.65); opacity: 0.92; }
 .mmpt-card:focus-visible { outline: 3px solid var(--mmpt-gold); outline-offset: 2px; }
-.mmpt-card--focus { background-image: url("assets/monstret-ui-card-focus.svg"); }
+.mmpt-card--focus {
+  background-image: url("assets/monstret-ui-card-focus.svg");
+  animation: mmpt-card-anticipate 0.85s ease-in-out infinite;
+}
+@keyframes mmpt-card-anticipate {
+  0%, 100% { transform: scale(1.02); filter: brightness(1); }
+  50% { transform: scale(1.045); filter: brightness(1.04); }
+}
 .mmpt-card--drag { background-image: url("assets/monstret-ui-card-drag.svg"); transform: scale(1.04); z-index: 50; cursor: grabbing; }
 .mmpt-card--revealed { background-image: url("assets/monstret-ui-card-revelada.svg"); padding-top: clamp(8px, 1%, 14px); }
 .mmpt-card--correct { background-image: url("assets/monstret-ui-card-correcte.svg"); }

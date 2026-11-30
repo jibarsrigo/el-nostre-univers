@@ -1,7 +1,7 @@
 'use strict';
 
 /** Versió visible a Jose (canvia URL ?v= igual) */
-const PROTOTYPE_VERSION = '2026-11-30-prot-a2';
+const PROTOTYPE_VERSION = '2026-11-30-prot-a7-gameplay';
 
 const DATA_URL = new URL('../../data/monstre-menja.json', import.meta.url).href;
 const LAYOUT_URL = new URL('./layout-proposta.json', import.meta.url).href;
@@ -15,8 +15,39 @@ function repoUrl(rel) {
   if (s.startsWith('../')) return new URL(s, import.meta.url).href;
   return new URL(`../../${s}`, import.meta.url).href;
 }
-const REACT_MS = 2600;
-const CHEW_MS = 700;
+/** Seqüència jugabilitat (ms) — veure auditoria prot-a7 */
+const FLY_MS = 460;
+const CHEW_MS = 620;
+const REACT_MS_BASE = 2000;
+const REACT_MS_PER_CHAR = 28;
+const REACT_MS_MIN = 1850;
+const REACT_MS_MAX = 2650;
+const CELEB_HOLD_MS = 820;
+const ROUND_GAP_MS = 60;
+
+/**
+ * Només prototip: enriqueix reaccions amb camps que ja existeixen al JSON/art
+ * (moviment/accessoris), sense canviar regles de demanda.
+ */
+const PROTOTYPE_REACTION_PATCH = {
+  'bolet': { movimentProposat: 'wiggle' },
+  'mussol': { movimentProposat: 'wiggle' },
+  'fulla': { movimentProposat: 'shake' },
+  'tassa': { movimentProposat: 'bounce' },
+  'taronja': { movimentProposat: 'glow' },
+  'cullera': { movimentProposat: 'shake' },
+  'pastanaga': { movimentProposat: 'wiggle' },
+  'aneguet-de-goma': { movimentProposat: 'bounce' },
+  'clauer': { movimentProposat: 'shake' },
+  'llac': { movimentProposat: 'bounce' },
+  'magdalena': { movimentProposat: 'bounce' },
+  'pastisset': { movimentProposat: 'bounce' },
+  'cervol': { movimentProposat: 'wiggle' },
+  'llibre': { movimentProposat: 'wiggle' },
+  'niu': { movimentProposat: 'wiggle' },
+  'tapis': { movimentProposat: 'shake' },
+  'bombolla': { movimentProposat: 'bounce' }
+};
 const LEVEL_NAMES = ['EXPLORADORA', 'AVENTURERA', 'INVESTIGADORA', 'MESTRA DE LA MÀGIA'];
 const CARD_SKINS = {
   default: 'assets/monstret-ui-card-frame.svg',
@@ -47,7 +78,11 @@ const state = {
   usedDemandes: [],
   focusCard: null,
   drag: null,
-  showHelp: false
+  showHelp: false,
+  chewPhase: false,
+  reactionPhase: false,
+  eatenCardId: null,
+  lastVerdictOk: null
 };
 
 const root = document.getElementById('mmpt-root');
@@ -70,11 +105,14 @@ function cardWordClass(word) {
   return '';
 }
 
-/** Només salt de línia entre paraules (mai dins PASTANAGA / CANDELABRE). */
+/** Màxim 2 línies: salt només entre paraules (mai partir lletres). */
 function formatCardWord(word) {
   const t = String(word || '').trim().toUpperCase();
   if (!t.includes(' ')) return t;
-  return t.replace(/ +/g, '\n');
+  const parts = t.split(/ +/).filter(Boolean);
+  if (parts.length <= 2) return parts.join('\n');
+  const mid = Math.ceil(parts.length / 2);
+  return `${parts.slice(0, mid).join(' ')}\n${parts.slice(mid).join(' ')}`;
 }
 
 function poolMap() {
@@ -103,7 +141,21 @@ function pickDemanda() {
 function reactionFor(wordId, ok) {
   const rx = state.data?.reaccionsPerParaula?.[wordId];
   const branch = rx?.[ok ? 'encert' : 'error'] || rx?.encert;
-  return branch || { postura: 'sorpres', text: 'QUINA PARAULA MÉS CURIOSA!', accessoris: [], movimentProposat: 'cap' };
+  const base = branch || { postura: 'sorpres', text: 'QUINA PARAULA MÉS CURIOSA!', accessoris: [], movimentProposat: 'cap' };
+  const patch = PROTOTYPE_REACTION_PATCH[wordId];
+  if (!patch) return base;
+  return {
+    ...base,
+    movimentProposat: base.movimentProposat === 'cap' && patch.movimentProposat
+      ? patch.movimentProposat
+      : base.movimentProposat,
+    accessoris: (base.accessoris?.length ? base.accessoris : patch.accessoris) || []
+  };
+}
+
+function reactDurationMs(text) {
+  const len = String(text || '').length;
+  return Math.min(REACT_MS_MAX, Math.max(REACT_MS_MIN, REACT_MS_BASE + len * REACT_MS_PER_CHAR));
 }
 
 function postureSrc(name) {
@@ -134,6 +186,10 @@ function setupRound() {
   state.accessories = [];
   state.moviment = '';
   state.focusCard = null;
+  state.chewPhase = false;
+  state.reactionPhase = false;
+  state.eatenCardId = null;
+  state.lastVerdictOk = null;
   return true;
 }
 
@@ -236,8 +292,8 @@ function renderPlay() {
   const demandTail = L.demandTail;
   const tailP = pctBox([demandTail[0], demandTail[1], demandTail[2], demandTail[3]], refW, refH);
 
-  const decors = (state.data?.decorAnimable || []).map((d) =>
-    `<img class="mmpt-dec mmpt-dec--${d.anim || 'none'}" src="${repoUrl(d.fitxer)}" alt="" style="left:${d.x}%;top:${d.y}%;width:${d.w}%" draggable="false">`
+  const decors = (state.data?.decorAnimable || []).map((d, i) =>
+    `<img class="mmpt-dec mmpt-dec--${d.anim || 'none'}" src="${repoUrl(d.fitxer)}" alt="" style="left:${d.x}%;top:${d.y}%;width:${d.w}%;--mmpt-dec-delay:${(i * 0.32).toFixed(2)}s" draggable="false">`
   ).join('');
 
   const postures = ['famolenc', 'menjant', 'content', 'sorpres', 'fastic'];
@@ -248,11 +304,15 @@ function renderPlay() {
   const accHtml = state.accessories.map((a) => {
     const x = a.ancoratgePct?.x ?? 50;
     const y = a.ancoratgePct?.y ?? 50;
-    const cls = a.mode === 'al-costat' ? 'mmpt-acc mmpt-acc--costat' : 'mmpt-acc';
+    let cls = 'mmpt-acc';
+    if (a.mode === 'al-costat') cls += ' mmpt-acc--costat';
+    if (a.mode === 'volant' || a.mode === 'particules') cls += ' mmpt-acc--volant';
     return `<img class="${cls}" src="${repoUrl(a.fitxer)}" alt="" style="left:${x}%;top:${y}%" draggable="false">`;
   }).join('');
 
-  const movCls = state.moviment && state.moviment !== 'cap' ? ` mmpt-figure--${state.moviment}` : '';
+  let movCls = '';
+  if (state.chewPhase) movCls = ' mmpt-figure--chew';
+  else if (state.moviment && state.moviment !== 'cap') movCls = ` mmpt-figure--${state.moviment}`;
 
   const cards = state.slotIds.map((id, idx) => {
     const ent = pmap[id];
@@ -264,6 +324,8 @@ function renderPlay() {
     if (state.focusCard === id) extra = ' mmpt-card--focus';
     if (state.drag?.id === id) extra = ' mmpt-card--drag';
     if (rev) extra = ' mmpt-card--revealed';
+    if (state.eatenCardId === id && state.lastVerdictOk === true) extra += ' mmpt-card--correct';
+    if (state.eatenCardId === id && state.lastVerdictOk === false) extra += ' mmpt-card--wrong';
     const img = rev && ent?.img ? `<img class="mmpt-card-img" src="${repoUrl(ent.img)}" alt="" draggable="false">` : '';
     return `<button type="button" class="mmpt-card${extra}" data-card="${id}" style="${boxStyle(box)}" ${state.blockInput ? 'disabled' : ''}><span class="mmpt-card-word${cardWordClass(wordRaw)}">${word}</span>${img}</button>`;
   }).join('');
@@ -294,9 +356,14 @@ function renderPlay() {
       </div>
     </div>` : '';
 
+  const stageCls = [
+    state.reactionPhase ? 'mmpt-stage--reaction' : '',
+    state.chewPhase ? 'mmpt-stage--chew' : ''
+  ].filter(Boolean).join(' ');
+
   root.innerHTML = `
     <div class="mmpt-stage-wrap">
-      <div class="mmpt-stage" data-stage>
+      <div class="mmpt-stage${stageCls ? ` ${stageCls}` : ''}" data-stage>
         <img class="mmpt-bg" src="${bg}" alt="" draggable="false" decoding="async">
         ${decors}
         <div class="mmpt-figure-wrap" style="${boxStyle(L.figure)}">
@@ -328,6 +395,31 @@ function renderPlay() {
   `;
 
   bindPlay();
+  scheduleDecorPulse();
+}
+
+let decorPulseLoopStarted = false;
+
+/** Decor ocasional sense distreure (només prototip). */
+function scheduleDecorPulse() {
+  if (decorPulseLoopStarted) return;
+  decorPulseLoopStarted = true;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const decs = () => [...(root.querySelector('[data-stage]')?.querySelectorAll('.mmpt-dec') || [])];
+  const tick = () => {
+    if (state.screen !== 'play' || state.reactionPhase || state.chewPhase) {
+      setTimeout(tick, 4000 + Math.random() * 5000);
+      return;
+    }
+    const list = decs();
+    if (list.length) {
+      const el = list[Math.floor(Math.random() * list.length)];
+      el.classList.add('mmpt-dec--pulse-once');
+      setTimeout(() => el.classList.remove('mmpt-dec--pulse-once'), 1400);
+    }
+    setTimeout(tick, 5500 + Math.random() * 6500);
+  };
+  setTimeout(tick, 3200);
 }
 
 function inDropZone(clientX, clientY) {
@@ -360,7 +452,7 @@ function flyCard(btn, onDone) {
       { transform: 'translate(0, 0) scale(1)', opacity: 1 },
       { transform: `translate(${dx}px, ${dy}px) scale(0.72)`, opacity: 0.92 }
     ],
-    { duration: 520, easing: 'cubic-bezier(0.2, 0.85, 0.25, 1)', fill: 'forwards' }
+    { duration: FLY_MS, easing: 'cubic-bezier(0.2, 0.88, 0.22, 1)', fill: 'forwards' }
   );
   anim.onfinish = onDone;
 }
@@ -368,8 +460,12 @@ function flyCard(btn, onDone) {
 function afterReaction(ok) {
   state.blockInput = false;
   state.reactionText = '';
+  state.reactionPhase = false;
+  state.chewPhase = false;
   state.accessories = [];
   state.moviment = '';
+  state.eatenCardId = null;
+  state.lastVerdictOk = null;
   if (ok) {
     state.roundStars++;
     state.roundIndex++;
@@ -379,13 +475,17 @@ function afterReaction(ok) {
       setTimeout(() => {
         state.screen = 'levelDone';
         render();
-      }, 900);
+      }, CELEB_HOLD_MS);
       return;
     }
-    setupRound();
-  } else {
-    state.posture = 'famolenc';
+    render();
+    setTimeout(() => {
+      setupRound();
+      render();
+    }, ROUND_GAP_MS);
+    return;
   }
+  state.posture = 'famolenc';
   render();
 }
 
@@ -395,18 +495,25 @@ function confirmChoice(wordId, btn) {
   state.focusCard = null;
 
   const run = () => {
+    state.chewPhase = true;
+    state.reactionPhase = false;
     state.posture = 'menjant';
     state.revealed[wordId] = true;
+    state.eatenCardId = wordId;
     render();
     const ok = wordId === state.demanda.correcte;
+    state.lastVerdictOk = ok;
     setTimeout(() => {
+      state.chewPhase = false;
       const react = reactionFor(wordId, ok);
       state.posture = react.postura || 'content';
       state.reactionText = react.text || '';
       state.accessories = Array.isArray(react.accessoris) ? react.accessoris : [];
       state.moviment = react.movimentProposat || '';
+      state.reactionPhase = true;
+      const reactMs = reactDurationMs(state.reactionText);
       render();
-      setTimeout(() => afterReaction(ok), REACT_MS);
+      setTimeout(() => afterReaction(ok), reactMs);
     }, CHEW_MS);
   };
 
