@@ -8,7 +8,8 @@
   --mmpt-gold-bright: #ffd86a;
   --mmpt-gold-border: #c99a4a;
   --mmpt-cream: #fffef9;
-  --mmpt-cream-text: #ffe4a1;
+  --mmpt-cream-text: #f5f0e8;
+  --mmpt-cream-on-lila: #fffef9;
   --mmpt-lila-deep: #362052;
   --mmpt-lila-mid: #73429e;
   --mmpt-lila-btn: #3d2858;
@@ -220,13 +221,14 @@
   flex-direction: column;
   justify-content: center;
   padding: calc(18px / var(--mmpt-scale)) calc(44px / var(--mmpt-scale));
-  background:
-    linear-gradient(180deg, rgba(255, 251, 241, 0.94), rgba(247, 235, 210, 0.9)),
-    url("assets/monstret-ui-globus-demand.svg") center / 100% 100% no-repeat;
-  color: var(--mmpt-ink);
+  background: linear-gradient(180deg, rgba(74, 48, 112, 0.9), rgba(42, 24, 64, 0.88));
+  color: var(--mmpt-cream-on-lila);
   z-index: 13;
+  border: calc(3px / var(--mmpt-scale)) solid var(--mmpt-gold-border);
   border-radius: calc(18px / var(--mmpt-scale));
-  box-shadow: 0 calc(3px / var(--mmpt-scale)) 0 rgba(184, 146, 80, 0.35);
+  box-shadow:
+    0 calc(3px / var(--mmpt-scale)) calc(10px / var(--mmpt-scale)) rgba(16, 8, 28, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 .mmpt-demand-text {
   margin: 0;
@@ -234,7 +236,8 @@
   font-size: calc(21px / var(--mmpt-scale));
   line-height: 1.25;
   text-transform: uppercase;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+  color: var(--mmpt-cream-on-lila);
+  text-shadow: 0 1px 2px rgba(16, 8, 28, 0.45);
 }
 .mmpt-demand-text--long {
   font-size: calc(19px / var(--mmpt-scale));
@@ -248,7 +251,8 @@
   margin: calc(6px / var(--mmpt-scale)) 0 0;
   font-size: calc(17px / var(--mmpt-scale));
   font-weight: 700;
-  color: #4a3558;
+  color: var(--mmpt-cream-text);
+  text-shadow: 0 1px 2px rgba(16, 8, 28, 0.35);
 }
 .mmpt-tail-demand {
   position: absolute;
@@ -390,12 +394,14 @@
   align-items: center;
   justify-content: center;
   padding: calc(12px / var(--mmpt-scale)) calc(20px / var(--mmpt-scale));
-  background:
-    linear-gradient(180deg, rgba(255, 251, 241, 0.95), rgba(247, 235, 210, 0.92)),
-    url("assets/monstret-ui-globus-reaction.svg") center / 100% 100% no-repeat;
-  color: var(--mmpt-ink);
+  background: linear-gradient(180deg, rgba(74, 48, 112, 0.92), rgba(42, 24, 64, 0.9));
+  color: var(--mmpt-cream-on-lila);
   z-index: 40;
+  border: calc(3px / var(--mmpt-scale)) solid var(--mmpt-gold-border);
   border-radius: calc(16px / var(--mmpt-scale));
+  box-shadow:
+    0 calc(3px / var(--mmpt-scale)) calc(10px / var(--mmpt-scale)) rgba(16, 8, 28, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
   animation: mmpt-reaction-in 0.32s ease-out;
 }
 .mmpt-reaction-text {
@@ -405,7 +411,8 @@
   line-height: 1.2;
   text-align: center;
   text-transform: uppercase;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+  color: var(--mmpt-cream-on-lila);
+  text-shadow: 0 1px 2px rgba(16, 8, 28, 0.45);
 }
 @keyframes mmpt-reaction-in {
   from { opacity: 0; transform: scale(0.96); }
@@ -436,7 +443,7 @@
   justify-content: center;
   gap: calc(4px / var(--mmpt-scale));
   z-index: 10;
-  color: var(--mmpt-cream-text);
+  color: var(--mmpt-cream-on-lila);
   font-weight: 900;
   font-size: calc(19px / var(--mmpt-scale));
   line-height: 1.15;
@@ -445,16 +452,19 @@
   background:
     linear-gradient(155deg, rgba(115, 66, 158, 0.94), rgba(54, 32, 82, 0.96));
   box-shadow:
-    0 calc(7px / var(--mmpt-scale)) 0 var(--mmpt-shadow-plate),
-    inset 0 0 calc(18px / var(--mmpt-scale)) rgba(0, 0, 0, 0.16);
-  text-shadow: 0 1px 3px rgba(16, 8, 28, 0.55);
+    0 calc(4px / var(--mmpt-scale)) calc(8px / var(--mmpt-scale)) rgba(30, 17, 52, 0.45),
+    0 calc(2px / var(--mmpt-scale)) 0 rgba(30, 17, 52, 0.55),
+    inset 0 0 calc(12px / var(--mmpt-scale)) rgba(0, 0, 0, 0.12);
+  text-shadow: 0 1px 2px rgba(16, 8, 28, 0.5);
   transition: transform 0.18s cubic-bezier(0.22, 0.82, 0.24, 1), filter 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
 .mmpt-card:disabled { cursor: default; filter: saturate(0.65); opacity: 0.92; }
 .mmpt-card:focus-visible { outline: 3px solid var(--mmpt-gold-bright); outline-offset: 2px; }
 .mmpt-card--focus {
   border-color: #ffe08a;
-  box-shadow: 0 calc(7px / var(--mmpt-scale)) 0 var(--mmpt-shadow-plate), 0 0 calc(14px / var(--mmpt-scale)) rgba(255, 220, 130, 0.35);
+  box-shadow:
+    0 calc(3px / var(--mmpt-scale)) calc(10px / var(--mmpt-scale)) rgba(30, 17, 52, 0.4),
+    0 0 calc(12px / var(--mmpt-scale)) rgba(255, 220, 130, 0.28);
 }
 .mmpt-card--drag {
   transform: scale(1.045);
@@ -464,19 +474,24 @@
   filter: brightness(1.06);
 }
 .mmpt-card--revealed {
-  color: #4a2a12;
-  background: radial-gradient(ellipse at 50% 40%, #fff8e6, #f3dfb4 85%);
+  color: #3d2818;
+  background: radial-gradient(ellipse at 50% 38%, #fffef9, #f5f0e8 82%);
   border-color: var(--mmpt-gold-border);
-  padding: calc(10px / var(--mmpt-scale)) calc(14px / var(--mmpt-scale)) calc(12px / var(--mmpt-scale));
+  padding: calc(6px / var(--mmpt-scale)) calc(10px / var(--mmpt-scale)) calc(8px / var(--mmpt-scale));
   text-shadow: none;
 }
 .mmpt-card--correct {
   border-color: #ffd86a;
-  box-shadow: 0 0 0 calc(3px / var(--mmpt-scale)) #ffe9a0, 0 0 calc(20px / var(--mmpt-scale)) #ffd86a, 0 calc(5px / var(--mmpt-scale)) 0 var(--mmpt-shadow-plate);
+  box-shadow:
+    0 0 0 calc(2px / var(--mmpt-scale)) #ffe9a0,
+    0 0 calc(14px / var(--mmpt-scale)) rgba(255, 216, 106, 0.45),
+    0 calc(3px / var(--mmpt-scale)) calc(8px / var(--mmpt-scale)) rgba(30, 17, 52, 0.35);
 }
 .mmpt-card--wrong {
   border-color: #c45a6a;
-  box-shadow: 0 0 calc(12px / var(--mmpt-scale)) rgba(196, 90, 106, 0.45), 0 calc(5px / var(--mmpt-scale)) 0 var(--mmpt-shadow-plate);
+  box-shadow:
+    0 0 calc(10px / var(--mmpt-scale)) rgba(196, 90, 106, 0.38),
+    0 calc(3px / var(--mmpt-scale)) calc(6px / var(--mmpt-scale)) rgba(30, 17, 52, 0.35);
 }
 .mmpt-card-word {
   max-width: 100%;
@@ -495,8 +510,8 @@
   white-space: nowrap;
 }
 .mmpt-card-img {
-  max-width: 86%;
-  max-height: calc(72px / var(--mmpt-scale));
+  max-width: 94%;
+  max-height: calc(98px / var(--mmpt-scale));
   flex: 1 1 auto;
   min-height: 0;
   object-fit: contain;
@@ -578,12 +593,12 @@
   padding: 14px 10px;
   border: 3px solid var(--mmpt-gold-border);
   border-radius: 18px;
-  color: var(--mmpt-cream-text);
+  color: var(--mmpt-cream-on-lila);
   font-weight: 900;
   font-size: clamp(15px, 2.4vw, 19px);
   text-transform: uppercase;
   background: linear-gradient(155deg, rgba(115, 66, 158, 0.94), rgba(54, 32, 82, 0.96));
-  box-shadow: 0 5px 0 var(--mmpt-shadow-plate);
+  box-shadow: 0 3px 8px rgba(30, 17, 52, 0.4);
   line-height: 1.15;
   display: flex;
   align-items: center;

@@ -1,7 +1,7 @@
 'use strict';
 
 /** Versió visible a Jose (canvia URL ?v= igual) */
-const PROTOTYPE_VERSION = '2026-11-30-prot-a5-homogeneitat';
+const PROTOTYPE_VERSION = '2026-11-30-prot-a6';
 
 const MMPT_STAR_SVG = '<svg class="mmpt-star-svg" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5 39 25 61 27 45 42 51 63 32 52 13 63 19 42 3 27 25 25Z"/></svg>';
 
@@ -43,15 +43,6 @@ function repoUrl(rel) {
 const REACT_MS = 2600;
 const CHEW_MS = 700;
 const LEVEL_NAMES = ['EXPLORADORA', 'AVENTURERA', 'INVESTIGADORA', 'MESTRA DE LA MÀGIA'];
-const CARD_SKINS = {
-  default: 'assets/monstret-ui-card-frame.svg',
-  focus: 'assets/monstret-ui-card-focus.svg',
-  drag: 'assets/monstret-ui-card-drag.svg',
-  correcte: 'assets/monstret-ui-card-correcte.svg',
-  incorrecte: 'assets/monstret-ui-card-incorrecte.svg',
-  revelada: 'assets/monstret-ui-card-revelada.svg'
-};
-
 const state = {
   data: null,
   layout: null,
@@ -579,8 +570,8 @@ async function verifyResources(data) {
   const must = [
     repoUrl(data?.escenari?.fons),
     repoUrl(data?.postures?.famolenc),
-    ASSET('monstret-ui-card-frame.svg'),
-    ASSET('monstret-ui-globus-demand.svg')
+    ASSET('monstret-ui-globus-cua-demand.svg'),
+    ASSET('monstret-ui-icon-ajuda-llibre.webp')
   ];
   const bad = [];
   await Promise.all(must.map(async (url) => {
