@@ -1,6 +1,7 @@
 'use strict';
-/* L'ESTRELLA DE SA PADRINA — afecte al mapa; retrat només localStorage (Racó de PAPA). */
+/* L'ESTRELLA DE SA PADRINA — afecte al mapa; retrat públic + opció localStorage (Racó de PAPA). */
 const ESTRELLA_RETRAT_LS='nostre-estrella-padrina-retrat-v1';
+const ESTRELLA_RETRAT_DEFAULT='imagenes/univers-assets/estrella-padrina-retrat.webp';
 const ESTRELLA_MAX_BYTES=2621440;
 let estrellaModalOpen=false;
 
@@ -20,7 +21,7 @@ function estrellaRetratClear(){return estrellaRetratSave('')}
 function racopapaEstrellaSectionHtml(){
   const has=!!estrellaRetratRead();
   const uploadLbl=has?'SUBSTITUIR RETRAT':'PUJAR RETRAT';
-  return `<section class="raco-estrella" aria-labelledby="raco-estrella-h"><h3 id="raco-estrella-h" class="raco-estrella-title">✦ L'ESTRELLA DE SA PADRINA</h3><p class="raco-estrella-hint">El retrat es guarda només en aquest dispositiu. No es puja a internet.</p><input type="file" id="raco-estrella-file" class="raco-estrella-file" accept="image/jpeg,image/png,image/webp" hidden><p id="raco-estrella-msg" class="raco-estrella-msg" role="status"></p><div class="raco-estrella-actions">${f2btn('🖼 '+uploadLbl,'raco-estrella-pick')}${has?f2btn('ELIMINAR RETRAT','raco-estrella-clear'):''}</div></section>`;
+  return `<section class="raco-estrella" aria-labelledby="raco-estrella-h"><h3 id="raco-estrella-h" class="raco-estrella-title">✦ L'ESTRELLA DE SA PADRINA</h3><p class="raco-estrella-hint">La web mostra el retrat per defecte. Opcionalment pots posar-ne un només en aquest dispositiu (no el puja a internet).</p><input type="file" id="raco-estrella-file" class="raco-estrella-file" accept="image/jpeg,image/png,image/webp" hidden><p id="raco-estrella-msg" class="raco-estrella-msg" role="status"></p><div class="raco-estrella-actions">${f2btn('🖼 '+uploadLbl,'raco-estrella-pick')}${has?f2btn('TREURE RETRAT D’AQUEST DISPOSITIU','raco-estrella-clear'):''}</div></section>`;
 }
 
 function estrellaRacoSetMsg(t){const el=app.querySelector('#raco-estrella-msg');if(el)el.textContent=String(t||'')}
@@ -48,7 +49,7 @@ function estrellaRacoOnFile(file){
 function estrellaRacoClear(){
   if(typeof window.confirm==='function'&&!window.confirm('ELIMINAR EL RETRAT D’AQUEST DISPOSITIU?'))return;
   estrellaRetratClear();
-  estrellaRacoSetMsg('RETRAT ELIMINAT.');
+  estrellaRacoSetMsg('RETRAT LOCAL ELIMINAT. ES MOSTRA EL PER DEFECTE.');
   render();
 }
 
@@ -61,10 +62,14 @@ function estrellaBindRacoPanel(){
   }
 }
 
+function estrellaPortraitSrc(){
+  const local=estrellaRetratRead();
+  return local||ESTRELLA_RETRAT_DEFAULT;
+}
+
 function estrellaPortraitHtml(){
-  const src=estrellaRetratRead();
-  if(src)return `<img class="estrella-portrait-img" src="${strip(src)}" alt="" draggable="false">`;
-  return `<div class="estrella-portrait-silhouette" aria-hidden="true"><span>✦</span></div>`;
+  const src=estrellaPortraitSrc();
+  return `<img class="estrella-portrait-img" src="${strip(src)}" alt="Sa padrina" draggable="false">`;
 }
 
 function estrellaModalHtml(){
