@@ -73,7 +73,7 @@ function estrellaPortraitHtml(){
 }
 
 function estrellaModalHtml(){
-  return `<div class="estrella-overlay" role="dialog" aria-modal="true" aria-labelledby="estrella-title"><button type="button" class="estrella-overlay-backdrop" data-action="estrella-close" aria-label="Tancar"></button><div class="estrella-card"><button type="button" class="estrella-close" data-action="estrella-close" aria-label="Tancar">✕</button><div class="estrella-portrait-wrap">${estrellaPortraitHtml()}<span class="estrella-heart" aria-hidden="true">♥</span></div><h2 id="estrella-title" class="estrella-title">L'ESTRELLA DE SA PADRINA</h2><p class="estrella-msg">T'ESTIM MOLT, PETITA!</p></div></div>`;
+  return `<div class="estrella-overlay" role="dialog" aria-modal="true" aria-labelledby="estrella-msg"><button type="button" class="estrella-overlay-backdrop" data-action="estrella-close" aria-label="Tancar"></button><div class="estrella-card estrella-card--text"><button type="button" class="estrella-close" data-action="estrella-close" aria-label="Tancar">✕</button><p id="estrella-msg" class="estrella-msg estrella-msg--full">L'estrella de sa padrina te diu: Hola bitxet     com estas?</p></div></div>`;
 }
 
 function estrellaMapBtnHtml(){
