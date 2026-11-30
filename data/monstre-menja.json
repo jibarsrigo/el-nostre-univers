@@ -1686,16 +1686,16 @@
     {
       "id": "paper1",
       "fitxer": "imagenes/jocs-monstre/monstret-dec-paper-volant-01.webp",
-      "x": 55,
-      "y": 35,
+      "x": 38,
+      "y": 78,
       "w": 6,
       "anim": "float"
     },
     {
       "id": "paper2",
       "fitxer": "imagenes/jocs-monstre/monstret-dec-paper-volant-02.webp",
-      "x": 72,
-      "y": 22,
+      "x": 8,
+      "y": 88,
       "w": 5,
       "anim": "float2"
     }
