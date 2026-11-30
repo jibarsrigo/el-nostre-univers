@@ -94,6 +94,7 @@ const mmLmState = {
   eatenCardId: null,
   lastVerdictOk: null,
   reactionCanContinue: false,
+  reactionVerdictOk: null,
   pendingReactionOk: null,
   overlay: null,
   demandHadError: false,
@@ -187,6 +188,7 @@ function clearReactionVisual() {
   mmLmState.reactionText = '';
   mmLmState.accessories = [];
   mmLmState.moviment = '';
+  mmLmState.reactionVerdictOk = null;
 }
 
 function dismissSuccessOverlay() {
@@ -405,7 +407,7 @@ function mmLmBuildPlayHtml() {
     `<img class="mmpt-dec mmpt-dec--${d.anim || 'none'}" src="${mmLmRepoUrl(d.fitxer)}" alt="" style="left:${d.x}%;top:${d.y}%;width:${d.w}%;--mmpt-dec-delay:${(i * 0.32).toFixed(2)}s" draggable="false">`
   ).join('');
 
-  const postures = ['famolenc', 'menjant', 'content', 'sorpres', 'fastic', 'confos'];
+  const postures = ['famolenc', 'menjant', 'content', 'sorpres', 'fastic'];
   const postureLayers = postures.map((p) =>
     `<img class="mmpt-posture ${p === mmLmState.posture ? 'is-on' : ''}" data-posture="${p}" src="${postureSrc(p)}" alt="" draggable="false">`
   ).join('');
@@ -414,8 +416,10 @@ function mmLmBuildPlayHtml() {
     const x = a.ancoratgePct?.x ?? 50;
     const y = a.ancoratgePct?.y ?? 50;
     let cls = 'mmpt-acc';
+    if (a.mode === 'overlay') cls += ' mmpt-acc--overlay';
     if (a.mode === 'al-costat') cls += ' mmpt-acc--costat';
     if (a.mode === 'volant' || a.mode === 'particules') cls += ' mmpt-acc--volant';
+    if (a.variant === 'error') cls += ' mmpt-acc--error';
     return `<img class="${cls}" src="${mmLmRepoUrl(a.fitxer)}" alt="" style="left:${x}%;top:${y}%" draggable="false">`;
   }).join('');
 
@@ -452,6 +456,7 @@ function mmLmBuildPlayHtml() {
   const stageCls = [
     'mmpt-stage--llegir',
     mmLmState.reactionPhase ? 'mmpt-stage--reaction' : '',
+    mmLmState.reactionPhase && mmLmState.reactionVerdictOk === false ? 'mmpt-stage--verdict-error' : '',
     mmLmState.chewPhase ? 'mmpt-stage--chew' : '',
     mmLmState.overlay ? 'mmpt-stage--overlay' : ''
   ].filter(Boolean).join(' ');
@@ -629,6 +634,7 @@ function confirmChoice(wordId, btn) {
     mmLmState.lastVerdictOk = null;
     const react = reactionFor(wordId, ok);
     applyReactionVisual(react);
+    mmLmState.reactionVerdictOk = ok;
     mmLmState.reactionPhase = true;
     mmLmRequestRender();
     scheduleGame(REACTION_MS, () => {

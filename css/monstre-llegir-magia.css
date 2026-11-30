@@ -107,6 +107,9 @@
 .mmpt-figure--bounce { animation: mmpt-bounce 0.55s ease-out; }
 .mmpt-figure--wiggle { animation: mmpt-wiggle 0.5s ease-in-out 2; }
 .mmpt-figure--glow { animation: mmpt-fig-glow 0.9s ease-in-out 2; }
+.mmpt-stage--reaction .mmpt-figure--shake { animation: mmpt-shake-strong 0.45s ease-in-out 2; }
+.mmpt-stage--reaction .mmpt-figure--wiggle { animation: mmpt-wiggle-strong 0.42s ease-in-out 3; }
+.mmpt-stage--verdict-error .mmpt-figure { filter: saturate(0.88); }
 @keyframes mmpt-chew {
   0%, 100% { transform: scale(1) translateY(0); }
   35% { transform: scale(1.02, 0.98) translateY(2px); }
@@ -125,6 +128,18 @@
   0%, 100% { transform: translateX(0); }
   25% { transform: translateX(-4px); }
   75% { transform: translateX(4px); }
+}
+@keyframes mmpt-shake-strong {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  20% { transform: translateX(-7px) rotate(-1deg); }
+  40% { transform: translateX(7px) rotate(1deg); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+@keyframes mmpt-wiggle-strong {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-4deg); }
+  75% { transform: rotate(4deg); }
 }
 @keyframes mmpt-bounce {
   0%, 100% { transform: translateY(0); }
@@ -158,8 +173,30 @@
   max-width: 45%;
   pointer-events: none;
 }
+.mmpt-acc--overlay {
+  max-width: 55%;
+  z-index: 5;
+  animation: mmpt-acc-overlay-glow 0.65s ease 1;
+}
 .mmpt-acc--costat { z-index: 6; }
 .mmpt-acc--volant { animation: mmpt-acc-volant 1.6s ease-in-out infinite; z-index: 7; }
+.mmpt-stage--reaction.mmpt-stage--verdict-error .mmpt-acc--volant {
+  animation-duration: 0.85s;
+  opacity: 0.55;
+}
+.mmpt-acc--error,
+.mmpt-stage--verdict-error .mmpt-acc--overlay {
+  filter: grayscale(0.55) brightness(0.92);
+  opacity: 0.72;
+}
+.mmpt-stage--verdict-error .mmpt-acc--overlay.mmpt-acc--error {
+  opacity: 0.45;
+  transform: translate(-50%, -50%) scale(0.92) rotate(-4deg);
+}
+@keyframes mmpt-acc-overlay-glow {
+  0%, 100% { filter: brightness(1); opacity: 1; }
+  45% { filter: brightness(1.12) drop-shadow(0 0 8px rgba(232, 192, 96, 0.45)); }
+}
 @keyframes mmpt-acc-volant {
   0%, 100% { transform: translate(-50%, -50%) translateY(0); }
   50% { transform: translate(-50%, -58%) translateY(-6px); }
