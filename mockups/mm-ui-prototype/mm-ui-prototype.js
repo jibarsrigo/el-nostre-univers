@@ -1,7 +1,14 @@
 'use strict';
 
 /** Versió visible a Jose (canvia URL ?v= igual) */
-const PROTOTYPE_VERSION = '2026-11-30-prot-a2';
+const PROTOTYPE_VERSION = '2026-11-30-prot-a4';
+
+const LONGEST_DEMAND_PER_LEVEL = {
+  1: 'D-012',
+  2: 'menja-06',
+  3: 'D-022',
+  4: 'D-028'
+};
 
 const DATA_URL = new URL('../../data/monstre-menja.json', import.meta.url).href;
 const LAYOUT_URL = new URL('./layout-proposta.json', import.meta.url).href;
@@ -70,6 +77,31 @@ function cardWordClass(word) {
   return '';
 }
 
+/** Classes demanda llarga al globus (només tipografia; sense trencar paraules). */
+function demandTextClass(text) {
+  const len = String(text || '').length;
+  if (len >= 55) return ' mmpt-demand-text--xlong';
+  if (len >= 38) return ' mmpt-demand-text--long';
+  return '';
+}
+
+function fitScale() {
+  const refW = state.layout?.stage?.[0] || 2400;
+  const refH = state.layout?.stage?.[1] || 1350;
+  const inPlay = state.screen === 'play' || state.screen === 'levelDone';
+  const margin = inPlay ? 0.02 : 0.04;
+  const s = Math.min(
+    (window.innerWidth * (1 - margin)) / refW,
+    (window.innerHeight * (1 - margin)) / refH
+  );
+  document.documentElement.style.setProperty('--mmpt-scale', String(s));
+}
+
+function forcedDemandaId() {
+  const p = new URLSearchParams(location.search);
+  return p.get('demandId') || p.get('demand');
+}
+
 /** Només salt de línia entre paraules (mai dins PASTANAGA / CANDELABRE). */
 function formatCardWord(word) {
   const t = String(word || '').trim().toUpperCase();
@@ -89,6 +121,11 @@ function demandesNivell(n) {
 
 function pickDemanda() {
   const lvl = state.level + 1;
+  const force = forcedDemandaId() || (state.captureLongest ? LONGEST_DEMAND_PER_LEVEL[lvl] : '');
+  if (force) {
+    const hit = (state.data?.demandes || []).find((d) => d.id === force && d.nivell === lvl);
+    if (hit) return hit;
+  }
   const pool = demandesNivell(lvl);
   let cand = pool.filter((d) => !state.usedDemandes.includes(d.id));
   if (!cand.length) {
@@ -254,6 +291,10 @@ function renderPlay() {
 
   const movCls = state.moviment && state.moviment !== 'cap' ? ` mmpt-figure--${state.moviment}` : '';
 
+  const cardDense = state.slotIds.some((id) => (pmap[id]?.paraula?.length || 0) >= 10);
+  const demandCls = demandTextClass(state.demanda?.text);
+  const demandDisplay = state.demanda?.text || '';
+
   const cards = state.slotIds.map((id, idx) => {
     const ent = pmap[id];
     const wordRaw = ent?.paraula || id.toUpperCase();
@@ -295,10 +336,11 @@ function renderPlay() {
     </div>` : '';
 
   root.innerHTML = `
-    <div class="mmpt-stage-wrap">
-      <div class="mmpt-stage" data-stage>
+    <div class="mmpt-viewport">
+      <div class="mmpt-stage${cardDense ? ' mmpt-stage--cards-dense' : ''}" data-stage>
         <img class="mmpt-bg" src="${bg}" alt="" draggable="false" decoding="async">
         ${decors}
+        <button type="button" class="mmpt-btn-menu mmpt-layer--interactive" data-nav-menu>MENÚ</button>
         <div class="mmpt-figure-wrap" style="${boxStyle(L.figure)}">
           <div class="mmpt-figure${movCls}" data-figure>
             <div class="mmpt-postures">${postureLayers}</div>
@@ -307,13 +349,18 @@ function renderPlay() {
           </div>
         </div>
         <div class="mmpt-demand-box mmpt-layer--interactive" style="${boxStyle(L.demand)}">
-          <p class="mmpt-demand-text">${state.demanda?.text || ''}</p>${pista}
+          <p class="mmpt-demand-text${demandCls}">${demandDisplay}</p>${pista}
         </div>
         <img class="mmpt-tail-demand mmpt-layer" src="${ASSET('monstret-ui-globus-cua-demand.svg')}" alt="" style="left:${tailP.left}%;top:${tailP.top}%;width:${tailP.width}%" draggable="false">
         <div class="mmpt-hud mmpt-layer--interactive" style="${boxStyle(L.hud)}">
-          <span class="mmpt-hud-label">RONDA</span>${roundStars}
-          <span class="mmpt-hud-label">NIVELL</span>
-          <div class="mmpt-session-stars">${sessStars}</div>
+          <div class="mmpt-hud-row">
+            <span class="mmpt-hud-label">RONDA</span>
+            <div class="mmpt-hud-stars" aria-label="Estrelles ronda">${roundStars}</div>
+          </div>
+          <div class="mmpt-hud-row">
+            <span class="mmpt-hud-label">NIVELL</span>
+            <div class="mmpt-session-stars" aria-label="Nivells superats">${sessStars}</div>
+          </div>
         </div>
         <button type="button" class="mmpt-btn-pista mmpt-layer--interactive" style="${hintStyle}" ${state.pistaUsed || state.blockInput ? 'disabled' : ''} data-pista>UNA PISTA</button>
         <button type="button" class="mmpt-help mmpt-layer--interactive" style="${helpStyle}" aria-label="Ajuda" data-help>
@@ -328,6 +375,7 @@ function renderPlay() {
   `;
 
   bindPlay();
+  fitScale();
 }
 
 function inDropZone(clientX, clientY) {
@@ -427,6 +475,11 @@ function bindPlay() {
   if (!stage || stage.dataset.bound) return;
   stage.dataset.bound = '1';
 
+  stage.querySelector('[data-nav-menu]')?.addEventListener('click', () => {
+    state.screen = 'menu';
+    render();
+  });
+
   stage.querySelector('[data-pista]')?.addEventListener('click', () => {
     if (!state.pistaUsed && !state.blockInput) {
       state.pistaUsed = true;
@@ -462,9 +515,8 @@ function bindPlay() {
       if (state.blockInput) return;
       state.focusCard = id;
       state.drag = { id, x: e.clientX, y: e.clientY, el: btn, moved: false };
-      btn.classList.add('mmpt-card--drag');
+      btn.classList.add('mmpt-card--drag', 'mmpt-card--focus');
       try { btn.setPointerCapture(e.pointerId); } catch { /* */ }
-      render();
     });
     btn.addEventListener('pointermove', (e) => {
       if (!state.drag || state.drag.el !== btn) return;
@@ -475,22 +527,29 @@ function bindPlay() {
       const moved = state.drag.moved || Math.hypot(e.clientX - state.drag.x, e.clientY - state.drag.y) > 12;
       state.drag = null;
       state.focusCard = null;
+      btn.classList.remove('mmpt-card--drag', 'mmpt-card--focus');
       if (moved && inDropZone(e.clientX, e.clientY)) {
         btn.dataset.dragged = '1';
         confirmChoice(id, btn);
-      } else render();
+      }
     });
     btn.addEventListener('pointercancel', () => {
       state.drag = null;
       state.focusCard = null;
-      render();
+      btn.classList.remove('mmpt-card--drag', 'mmpt-card--focus');
     });
-    btn.addEventListener('focus', () => { state.focusCard = id; if (!state.drag) render(); });
-    btn.addEventListener('blur', () => { if (state.focusCard === id) { state.focusCard = null; render(); } });
+    btn.addEventListener('focus', () => { state.focusCard = id; if (!state.drag) btn.classList.add('mmpt-card--focus'); });
+    btn.addEventListener('blur', () => {
+      if (state.focusCard === id) state.focusCard = null;
+      btn.classList.remove('mmpt-card--focus');
+    });
   });
 }
 
 function render() {
+  const inPlay = state.screen === 'play' || state.screen === 'levelDone';
+  document.body.classList.toggle('mmpt-body--play', inPlay);
+  document.querySelector('.mmpt-chrome')?.classList.toggle('mmpt-chrome--play', inPlay);
   renderNav();
   if (!state.data || !state.layout) {
     root.innerHTML = '<p class="mmpt-top-note">Carregant…</p>';
@@ -500,6 +559,7 @@ function render() {
   else if (state.screen === 'gallery') renderGallery();
   else if (state.screen === 'levelDone') renderLevelDone();
   else renderPlay();
+  fitScale();
 }
 
 async function verifyResources(data) {
@@ -526,6 +586,9 @@ async function init() {
   const verEl = document.querySelector('.mmpt-version');
   const verEl2 = document.getElementById('mmpt-version');
   if (verEl2) verEl2.textContent = `v ${PROTOTYPE_VERSION}`;
+  const params = new URLSearchParams(location.search);
+  state.captureLongest = params.get('longest') === '1';
+  window.addEventListener('resize', fitScale);
   try {
     const [data, layout] = await Promise.all([
       fetch(DATA_URL).then((r) => {
