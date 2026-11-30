@@ -110,25 +110,38 @@
 .mmpt-stage--reaction .mmpt-figure--shake { animation: mmpt-shake-strong 0.45s ease-in-out 2; }
 .mmpt-stage--reaction .mmpt-figure--wiggle { animation: mmpt-wiggle-strong 0.42s ease-in-out 3; }
 .mmpt-stage--verdict-error.mmpt-stage--posture-fastic .mmpt-figure { filter: saturate(0.88); }
-/* Bigotis (GAT): mida/rotació per postura — ancoratge % al JSON */
-.mmpt-acc--bigotis { max-width: 28%; }
+/* Bigotis (GAT): marron fosc al pèl, per postura — ancoratge % al JSON */
+.mmpt-acc--bigotis {
+  max-width: 28%;
+  opacity: 0.93;
+  mix-blend-mode: multiply;
+  filter: sepia(1) hue-rotate(8deg) brightness(0.24) saturate(0.65) contrast(1.3)
+    drop-shadow(0 1px 2px rgba(22, 12, 8, 0.5));
+}
+.mmpt-acc--bigotis.mmpt-acc--overlay {
+  animation: none !important;
+}
+.mmpt-acc--error.mmpt-acc--bigotis,
+.mmpt-stage--verdict-error .mmpt-acc--overlay.mmpt-acc--bigotis {
+  opacity: 0.9;
+  filter: sepia(1) hue-rotate(5deg) brightness(0.3) saturate(0.45) contrast(1.22)
+    drop-shadow(0 1px 2px rgba(22, 12, 8, 0.42));
+}
 .mmpt-stage--posture-content .mmpt-acc--bigotis[data-posture="content"] {
-  max-width: 36%;
-  transform: translate(-50%, -52%);
+  max-width: 32%;
+  transform: translate(-50%, -58%);
 }
 .mmpt-stage--posture-fastic .mmpt-acc--bigotis[data-posture="fastic"] {
-  max-width: 38%;
-  transform: translate(-50%, -58%) rotate(-4deg);
+  max-width: 33%;
+  transform: translate(-50%, -62%) rotate(-3deg);
 }
 .mmpt-stage--posture-menjant .mmpt-acc--bigotis[data-posture="menjant"] {
-  max-width: 34%;
-  transform: translate(-50%, -40%);
+  max-width: 32%;
+  transform: translate(-50%, -50%);
 }
 .mmpt-stage--verdict-error.mmpt-stage--posture-fastic .mmpt-acc--bigotis.mmpt-acc--error[data-posture="fastic"] {
-  max-width: 38%;
-  opacity: 0.85;
-  filter: grayscale(0.35) brightness(0.95);
-  transform: translate(-50%, -58%) rotate(-6deg);
+  max-width: 34%;
+  transform: translate(-50%, -62%) rotate(-5deg);
 }
 .mmpt-acc--catalog-mini { max-width: 30%; }
 /* Error: variant error + .mmpt-stage--verdict-error atenuen FX; catalog-mini ~30% */
