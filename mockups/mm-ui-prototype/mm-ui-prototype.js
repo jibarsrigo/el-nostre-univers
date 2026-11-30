@@ -1,7 +1,7 @@
 'use strict';
 
 /** Versió visible a Jose (canvia URL ?v= igual) */
-const PROTOTYPE_VERSION = '2026-11-30-prot-a7c';
+const PROTOTYPE_VERSION = '2026-11-30-prot-a7d';
 
 const DATA_URL = new URL('../../data/monstre-menja.json', import.meta.url).href;
 const REACTIONS_PROTO_URL = new URL('./dades-reaccions-prototip.json', import.meta.url).href;
@@ -361,7 +361,7 @@ function renderPlay() {
     const box = slots[idx] || slots[slots.length - 1];
     let extra = '';
     if (state.focusCard === id) extra = ' mmpt-card--focus';
-    if (state.drag?.id === id) extra = ' mmpt-card--drag';
+    if (state.drag?.moved && state.drag?.id === id) extra = ' mmpt-card--drag';
     if (rev) extra = ' mmpt-card--revealed';
     if (state.eatenCardId === id && state.lastVerdictOk === true) extra += ' mmpt-card--correct';
     if (state.eatenCardId === id && state.lastVerdictOk === false) extra += ' mmpt-card--wrong';
