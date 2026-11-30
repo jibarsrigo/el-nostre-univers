@@ -1,7 +1,25 @@
 'use strict';
 
 /** Versió visible a Jose (canvia URL ?v= igual) */
-const PROTOTYPE_VERSION = '2026-11-30-prot-a4';
+const PROTOTYPE_VERSION = '2026-11-30-prot-a6';
+
+const MMPT_STAR_SVG = '<svg class="mmpt-star-svg" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5 39 25 61 27 45 42 51 63 32 52 13 63 19 42 3 27 25 25Z"/></svg>';
+
+function starHtml(on) {
+  return `<span class="mmpt-star ${on ? 'mmpt-star--on' : 'mmpt-star--off'}">${MMPT_STAR_SVG}</span>`;
+}
+
+/** Ajustos només prototip (sense tocar monstre-menja.json). */
+function accessoryAnchor(a) {
+  let x = a.ancoratgePct?.x ?? 50;
+  let y = a.ancoratgePct?.y ?? 50;
+  const file = String(a.fitxer || '');
+  if (a.mode === 'al-costat' && /llimona/i.test(file)) {
+    x = 88;
+    y = 34;
+  }
+  return { x, y };
+}
 
 const LONGEST_DEMAND_PER_LEVEL = {
   1: 'D-012',
@@ -25,15 +43,6 @@ function repoUrl(rel) {
 const REACT_MS = 2600;
 const CHEW_MS = 700;
 const LEVEL_NAMES = ['EXPLORADORA', 'AVENTURERA', 'INVESTIGADORA', 'MESTRA DE LA MÀGIA'];
-const CARD_SKINS = {
-  default: 'assets/monstret-ui-card-frame.svg',
-  focus: 'assets/monstret-ui-card-focus.svg',
-  drag: 'assets/monstret-ui-card-drag.svg',
-  correcte: 'assets/monstret-ui-card-correcte.svg',
-  incorrecte: 'assets/monstret-ui-card-incorrecte.svg',
-  revelada: 'assets/monstret-ui-card-revelada.svg'
-};
-
 const state = {
   data: null,
   layout: null,
@@ -209,9 +218,9 @@ function renderMenu() {
         <h2>DONA MENJAR AL MONSTRET — prova UI</h2>
         <p>Comprova els 4 nivells, llegibilitat, drag/dit, masticació, reaccions, pistes i celebracions. Adaptació 16∶9 tablet.</p>
         <div class="mmpt-panel-btns">
-          ${[0, 1, 2, 3].map((i) => `<button type="button" data-lvl="${i}">NIVELL ${i + 1} · ${LEVEL_NAMES[i]}</button>`).join('')}
+          ${[0, 1, 2, 3].map((i) => `<button type="button" class="mmpt-btn--primary" data-lvl="${i}">NIVELL ${i + 1} · ${LEVEL_NAMES[i]}</button>`).join('')}
         </div>
-        <p style="margin-top:14px"><button type="button" data-go="gallery">GALERIA 35 PARAULES</button></p>
+        <p style="margin-top:14px"><button type="button" class="mmpt-btn--secondary" data-go="gallery">GALERIA 35 PARAULES</button></p>
       </div>
     </div>
   `;
@@ -239,12 +248,12 @@ function renderLevelDone() {
         <div class="mmpt-panel">
           <h2>${lvl === 3 ? 'HAS SUPERAT TOTS ELS NIVELLS!' : `NIVELL ${lvl + 1} SUPERAT!`}</h2>
           <div class="mmpt-session-stars" aria-label="Nivells">
-            ${[0, 1, 2, 3].map((i) => `<span class="mmpt-star ${i <= lvl ? 'mmpt-star--on' : 'mmpt-star--off'}"></span>`).join('')}
+            ${[0, 1, 2, 3].map((i) => starHtml(i <= lvl)).join('')}
           </div>
           <div class="mmpt-panel-btns" style="margin-top:16px">
-            ${lvl < 3 ? `<button type="button" data-next="1">SEGÜENT NIVELL</button>` : ''}
-            <button type="button" data-next="menu">TORNA AL MENÚ</button>
-            <button type="button" data-next="replay">REPETIR NIVELL</button>
+            ${lvl < 3 ? `<button type="button" class="mmpt-btn--primary" data-next="1">SEGÜENT NIVELL</button>` : ''}
+            <button type="button" class="mmpt-btn--secondary" data-next="menu">TORNA AL MENÚ</button>
+            <button type="button" class="mmpt-btn--secondary" data-next="replay">REPETIR NIVELL</button>
           </div>
         </div>
       </div>
@@ -283,8 +292,7 @@ function renderPlay() {
   ).join('');
 
   const accHtml = state.accessories.map((a) => {
-    const x = a.ancoratgePct?.x ?? 50;
-    const y = a.ancoratgePct?.y ?? 50;
+    const { x, y } = accessoryAnchor(a);
     const cls = a.mode === 'al-costat' ? 'mmpt-acc mmpt-acc--costat' : 'mmpt-acc';
     return `<img class="${cls}" src="${repoUrl(a.fitxer)}" alt="" style="left:${x}%;top:${y}%" draggable="false">`;
   }).join('');
@@ -315,13 +323,9 @@ function renderPlay() {
   const reaction = state.reactionText
     ? `<div class="mmpt-reaction-box mmpt-layer--interactive" style="${boxStyle(L.reaction)}"><p class="mmpt-reaction-text">${state.reactionText}</p></div>` : '';
 
-  const roundStars = [0, 1, 2].map((i) =>
-    `<span class="mmpt-star ${i < state.roundStars ? 'mmpt-star--on' : 'mmpt-star--off'}" aria-hidden="true"></span>`
-  ).join('');
+  const roundStars = [0, 1, 2].map((i) => starHtml(i < state.roundStars)).join('');
 
-  const sessStars = [0, 1, 2, 3].map((i) =>
-    `<span class="mmpt-star ${state.sessionCompleted.includes(i) ? 'mmpt-star--on' : 'mmpt-star--off'}"></span>`
-  ).join('');
+  const sessStars = [0, 1, 2, 3].map((i) => starHtml(state.sessionCompleted.includes(i))).join('');
 
   const hintStyle = boxStyle(L.hint);
   const helpStyle = boxStyle(L.help);
@@ -331,13 +335,13 @@ function renderPlay() {
       <div class="mmpt-panel">
         <h2>COM JUGAR (prova)</h2>
         <p>Arrossega una paraula cap a la boca o toca-la. Les paraules llargues poden fer dues línies. Una pista per demanda. HUD fora de la finestra.</p>
-        <button type="button" data-close-help-btn>TANCA</button>
+        <button type="button" class="mmpt-btn--secondary" data-close-help-btn>TANCA</button>
       </div>
     </div>` : '';
 
   root.innerHTML = `
     <div class="mmpt-viewport">
-      <div class="mmpt-stage${cardDense ? ' mmpt-stage--cards-dense' : ''}" data-stage>
+      <div class="mmpt-stage${cardDense ? ' mmpt-stage--cards-dense' : ''}${state.reactionText ? ' mmpt-stage--reaction' : ''}" data-stage>
         <img class="mmpt-bg" src="${bg}" alt="" draggable="false" decoding="async">
         ${decors}
         <button type="button" class="mmpt-btn-menu mmpt-layer--interactive" data-nav-menu>MENÚ</button>
@@ -566,8 +570,8 @@ async function verifyResources(data) {
   const must = [
     repoUrl(data?.escenari?.fons),
     repoUrl(data?.postures?.famolenc),
-    ASSET('monstret-ui-card-frame.svg'),
-    ASSET('monstret-ui-btn-pista.webp')
+    ASSET('monstret-ui-globus-cua-demand.svg'),
+    ASSET('monstret-ui-icon-ajuda-llibre.webp')
   ];
   const bad = [];
   await Promise.all(must.map(async (url) => {
