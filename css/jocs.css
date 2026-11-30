@@ -544,3 +544,11 @@
 @media(orientation:landscape) and (min-width:768px){.f2-illustrated--monstre-menja{min-height:min(78dvh,720px)}}
 @media(max-width:700px){.monstre-menja-figure-wrap{left:18%;width:min(40%,200px)}.monstre-menja-cards{width:50%}.monstre-menja-bubble{max-width:48%;font-size:clamp(12px,3vw,16px)}}
 @media(prefers-reduced-motion:reduce){.monstre-menja-dec--sway,.monstre-menja-dec--float,.monstre-menja-dec--float2,.monstre-menja-dec--glow,.monstre-menja-dec--nudge,.monstre-menja-dec--pulse,.monstre-menja-acc--volant,.monstre-menja-acc--particules,.monstre-menja-figure--wiggle,.monstre-menja-figure--shake,.monstre-menja-figure--bounce{animation:none!important}.monstre-menja-posture{transition:none}.monstre-menja-card-img--blur-3{filter:blur(6px)}.monstre-menja-card-img--blur-4{filter:blur(8px)}}
+
+/* LLEGIR FA MÀGIA v2 — escenari dins biblioteca (sense scroll) */
+.f2-scene--monstre-lm{align-items:center;overflow:hidden;padding:44px 6px 4px}
+.f2-scene--monstre-lm .f2-window--monstre-menja{max-height:calc(100dvh - 52px);overflow:hidden}
+.f2-illustrated--monstre-lm{min-height:0!important;flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;width:100%;max-height:calc(100dvh - 130px)}
+.mmpt-prod-host{width:100%;display:flex;justify-content:center;align-items:center}
+.f2-illustrated--monstre-lm .mmpt-stage-wrap--prod{width:min(100%,calc((100dvh - 148px) * 16 / 9));max-height:calc(100dvh - 148px)}
+.f2-illustrated--monstre-lm .mmpt-stage-wrap--prod .mmpt-stage{max-height:100%}

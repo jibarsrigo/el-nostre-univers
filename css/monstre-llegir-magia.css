@@ -1,0 +1,662 @@
+
+/* Stage 16:9 */
+.mmpt-stage-wrap {
+  width: min(96vw, calc(96dvh * 16 / 9));
+  max-height: 96dvh;
+}
+.mmpt-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0a0614;
+  --mmpt-pad-x: 7.3%;
+  --mmpt-pad-y: 1.85%;
+}
+.mmpt-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+.mmpt-layer { position: absolute; pointer-events: none; z-index: 2; }
+.mmpt-layer--interactive { pointer-events: auto; }
+
+/* Decor viu (escenari JSON decorAnimable) */
+.mmpt-dec {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+  will-change: transform;
+}
+.mmpt-dec--sway { animation: mmpt-dec-sway 7s ease-in-out infinite; animation-delay: var(--mmpt-dec-delay, 0s); }
+.mmpt-dec--pulse { animation: mmpt-dec-pulse 5s ease-in-out infinite; animation-delay: var(--mmpt-dec-delay, 0.4s); }
+.mmpt-dec--nudge { animation: mmpt-dec-nudge 6.5s ease-in-out infinite; animation-delay: var(--mmpt-dec-delay, 0.8s); }
+.mmpt-dec--glow { animation: mmpt-dec-glow 4.5s ease-in-out infinite; animation-delay: var(--mmpt-dec-delay, 0.2s); }
+.mmpt-dec--float { animation: mmpt-dec-float 8s ease-in-out infinite; animation-delay: var(--mmpt-dec-delay, 1s); }
+.mmpt-dec--float2 { animation: mmpt-dec-float 9.5s ease-in-out infinite reverse; animation-delay: var(--mmpt-dec-delay, 1.6s); }
+.mmpt-dec--pulse-once { animation: mmpt-dec-spark 1.25s ease-out 1 !important; }
+@keyframes mmpt-dec-sway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(0.6deg); }
+}
+@keyframes mmpt-dec-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.02); opacity: 0.96; }
+}
+@keyframes mmpt-dec-nudge {
+  0%, 92%, 100% { transform: translate(0, 0); }
+  94% { transform: translate(1px, -1px); }
+  96% { transform: translate(-1px, 0); }
+}
+@keyframes mmpt-dec-glow {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.08); }
+}
+@keyframes mmpt-dec-float {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  33% { transform: translate(3px, -5px) rotate(1deg); }
+  66% { transform: translate(-2px, -3px) rotate(-0.8deg); }
+}
+@keyframes mmpt-dec-spark {
+  0% { transform: scale(1); filter: brightness(1); }
+  35% { transform: scale(1.04); filter: brightness(1.12); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+
+/* Figure */
+.mmpt-figure-wrap { position: absolute; z-index: 12; }
+.mmpt-figure {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  animation: mmpt-breathe 4.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mmpt-figure,
+  .mmpt-figure--chew,
+  .mmpt-figure--shake,
+  .mmpt-figure--bounce,
+  .mmpt-figure--wiggle,
+  .mmpt-figure--glow,
+  .mmpt-dec,
+  .mmpt-card--focus,
+  .mmpt-acc--volant { animation: none !important; }
+  .mmpt-stage--reaction .mmpt-btn-pista,
+  .mmpt-stage--reaction .mmpt-help { opacity: 0.35; visibility: visible; }
+}
+@keyframes mmpt-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.012); }
+}
+.mmpt-figure--chew { animation: mmpt-chew 0.55s ease-in-out infinite; }
+.mmpt-figure--shake { animation: mmpt-shake 0.45s ease-in-out; }
+.mmpt-figure--bounce { animation: mmpt-bounce 0.55s ease-out; }
+.mmpt-figure--wiggle { animation: mmpt-wiggle 0.5s ease-in-out 2; }
+.mmpt-figure--glow { animation: mmpt-fig-glow 0.9s ease-in-out 2; }
+@keyframes mmpt-chew {
+  0%, 100% { transform: scale(1) translateY(0); }
+  35% { transform: scale(1.02, 0.98) translateY(2px); }
+  65% { transform: scale(0.99, 1.02) translateY(-1px); }
+}
+@keyframes mmpt-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-2.5deg); }
+  75% { transform: rotate(2.5deg); }
+}
+@keyframes mmpt-fig-glow {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.1) drop-shadow(0 0 6px rgba(232, 192, 96, 0.35)); }
+}
+@keyframes mmpt-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+@keyframes mmpt-bounce {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-6px); }
+}
+.mmpt-postures { position: absolute; inset: 0; }
+.mmpt-posture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.mmpt-posture.is-on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .mmpt-posture { transition: none; }
+}
+.mmpt-drop {
+  position: absolute;
+  border-radius: 50%;
+  border: none;
+  opacity: 0;
+  pointer-events: none;
+}
+.mmpt-acc {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  height: auto;
+  max-width: 45%;
+  pointer-events: none;
+}
+.mmpt-acc--costat { z-index: 6; }
+.mmpt-acc--volant { animation: mmpt-acc-volant 1.6s ease-in-out infinite; z-index: 7; }
+@keyframes mmpt-acc-volant {
+  0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+  50% { transform: translate(-50%, -58%) translateY(-6px); }
+}
+
+/* Globus demanda */
+.mmpt-demand-box {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(10px, 2.5%, 18px) clamp(14px, 3.6%, 44px);
+  background: url("../imagenes/jocs-monstre/ui/monstret-ui-globus-demand.svg") center / 100% 100% no-repeat;
+  color: var(--mmpt-ink);
+}
+.mmpt-demand-text {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(18px, 1.75vw, 21px);
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+.mmpt-pista-text {
+  margin: 6px 0 0;
+  font-size: clamp(14px, 1.4vw, 17px);
+  font-weight: 700;
+  color: #4a3558;
+}
+.mmpt-tail-demand {
+  position: absolute;
+  pointer-events: none;
+  width: 10.8%;
+  height: auto;
+  filter: drop-shadow(0 1px 0 rgba(81, 48, 72, 0.18));
+  z-index: 12;
+}
+
+/* HUD */
+.mmpt-hud {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 1vw, 12px);
+  padding: 8px 14px;
+  color: var(--mmpt-ink);
+  z-index: 14;
+  background: linear-gradient(180deg, rgba(247, 238, 216, 0.92), rgba(237, 217, 176, 0.88));
+  border: 2px solid #b89250;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(43, 24, 56, 0.2);
+}
+.mmpt-hud-label {
+  font-size: clamp(11px, 1.1vw, 15px);
+  font-weight: 700;
+  color: #b89250;
+  letter-spacing: 0.06em;
+}
+.mmpt-star {
+  width: clamp(28px, 2.6vw, 36px);
+  height: clamp(28px, 2.6vw, 36px);
+  background: center / contain no-repeat;
+}
+.mmpt-star--off { background-image: url("../imagenes/jocs-monstre/ui/monstret-ui-estrella-off.webp"); }
+.mmpt-star--on { background-image: url("../imagenes/jocs-monstre/ui/monstret-ui-estrella-on.webp"); }
+.mmpt-session-stars { display: flex; gap: 4px; }
+.mmpt-controls {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mmpt-btn-pista {
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  font-size: clamp(14px, 1.3vw, 19px);
+  color: var(--mmpt-ink);
+  background: url("../imagenes/jocs-monstre/ui/monstret-ui-btn-pista.webp") center / 100% 100% no-repeat;
+  touch-action: manipulation;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 14;
+  padding: 0;
+}
+.mmpt-btn-pista:focus-visible { outline: 3px solid var(--mmpt-gold); }
+.mmpt-stage--reaction .mmpt-btn-pista,
+.mmpt-stage--reaction .mmpt-help {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+.mmpt-stage:not(.mmpt-stage--reaction) .mmpt-btn-pista:not(:disabled),
+.mmpt-stage:not(.mmpt-stage--reaction) .mmpt-help {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.mmpt-help {
+  z-index: 14;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.mmpt-help img {
+  width: clamp(36px, 3.5vw, 42px);
+  height: auto;
+  pointer-events: none;
+}
+.mmpt-help:focus-visible { outline: 3px solid var(--mmpt-gold); border-radius: 8px; }
+
+/* Reaction */
+.mmpt-reaction-box {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  background: url("../imagenes/jocs-monstre/ui/monstret-ui-globus-reaction.svg") center / 100% 100% no-repeat;
+  color: var(--mmpt-ink);
+  z-index: 40;
+}
+.mmpt-reaction-text {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(15px, 1.45vw, 19px);
+  line-height: 1.2;
+  text-align: center;
+}
+.mmpt-reaction-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 38;
+  background: transparent;
+  pointer-events: none;
+}
+.mmpt-reaction-scrim--read {
+  pointer-events: auto;
+  cursor: default;
+}
+.mmpt-stage--reaction-wait {
+  cursor: default;
+}
+.mmpt-stage--reaction-wait .mmpt-reaction-scrim--read {
+  pointer-events: auto;
+}
+.mmpt-stage--reaction-ready .mmpt-reaction-scrim {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.mmpt-reaction-continue {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(8px, 2.5%, 18px);
+  transform: translateX(-50%);
+  z-index: 55;
+  font: inherit;
+  font-weight: 800;
+  font-size: clamp(14px, 1.35vw, 18px);
+  letter-spacing: 0.06em;
+  padding: 12px 22px;
+  border-radius: 14px;
+  border: 2px solid #986a39;
+  background: linear-gradient(180deg, #fffef9, #f3e3bc);
+  color: var(--mmpt-ink);
+  box-shadow: 0 3px 10px rgba(42, 24, 56, 0.22);
+  touch-action: manipulation;
+}
+.mmpt-reaction-continue:focus-visible {
+  outline: 3px solid var(--mmpt-gold);
+  outline-offset: 2px;
+}
+.mmpt-stage--reaction .mmpt-card {
+  pointer-events: none !important;
+}
+.mmpt-reaction-icon {
+  position: absolute;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 35;
+}
+
+/* Cards */
+.mmpt-card {
+  position: absolute;
+  margin: 0;
+  padding: clamp(12px, 1.85%, 25px) clamp(12px, 1.75%, 24px);
+  border: none;
+  cursor: grab;
+  touch-action: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  z-index: 10;
+  color: var(--mmpt-ink);
+  font-weight: 700;
+  font-size: clamp(16px, 1.55vw, 19px);
+  line-height: 1.15;
+  text-transform: uppercase;
+  text-align: center;
+  background: url("../imagenes/jocs-monstre/ui/monstret-ui-card-frame.svg") center / 100% 100% no-repeat;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.mmpt-card:disabled { cursor: default; filter: saturate(0.65); opacity: 0.92; }
+.mmpt-card:focus-visible { outline: 3px solid var(--mmpt-gold); outline-offset: 2px; }
+.mmpt-card--focus {
+  background-image: url("../imagenes/jocs-monstre/ui/monstret-ui-card-focus.svg");
+  animation: mmpt-card-anticipate 0.85s ease-in-out infinite;
+}
+@keyframes mmpt-card-anticipate {
+  0%, 100% { transform: scale(1.02); filter: brightness(1); }
+  50% { transform: scale(1.045); filter: brightness(1.04); }
+}
+.mmpt-card--drag { background-image: url("../imagenes/jocs-monstre/ui/monstret-ui-card-drag.svg"); transform: scale(1.04); z-index: 50; cursor: grabbing; }
+.mmpt-card--revealed { background-image: url("../imagenes/jocs-monstre/ui/monstret-ui-card-revelada.svg"); padding-top: clamp(8px, 1%, 14px); }
+.mmpt-card--correct { background-image: url("../imagenes/jocs-monstre/ui/monstret-ui-card-correcte.svg"); }
+.mmpt-card--wrong { background-image: url("../imagenes/jocs-monstre/ui/monstret-ui-card-incorrecte.svg"); }
+.mmpt-card-word {
+  max-width: 100%;
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: none;
+  white-space: nowrap;
+  text-align: center;
+}
+.mmpt-card-word--multiline {
+  white-space: pre-line;
+  line-height: 1.1;
+}
+.mmpt-card-word--wide {
+  font-size: clamp(15px, 1.45vw, 18px);
+  white-space: nowrap;
+}
+.mmpt-demand-box { z-index: 13; }
+.mmpt-card-img {
+  max-width: 72%;
+  max-height: min(36%, 52px);
+  object-fit: contain;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mmpt-card { transition: none; }
+}
+
+/* Overlays */
+.mmpt-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(16, 8, 28, 0.82);
+  z-index: 80;
+  padding: 16px;
+}
+.mmpt-panel {
+  max-width: 520px;
+  background: linear-gradient(180deg, #f7eed8, #edd9b0);
+  color: var(--mmpt-ink);
+  border: 3px solid #b89250;
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+}
+.mmpt-panel h2 { margin: 0 0 12px; font-size: 1.25rem; }
+.mmpt-panel p { margin: 0 0 16px; font-size: 0.95rem; line-height: 1.35; }
+.mmpt-panel-btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.mmpt-panel-btns button {
+  font: inherit;
+  font-weight: 700;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 2px solid #986a39;
+  background: #fffef9;
+  cursor: pointer;
+}
+.mmpt-celebration {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  object-fit: contain;
+  opacity: 0;
+  z-index: 70;
+}
+.mmpt-celebration.is-on { animation: mmpt-celeb 1.2s ease forwards; }
+@keyframes mmpt-celeb {
+  0% { opacity: 0; transform: scale(0.85); }
+  30% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.05); }
+}
+
+/* Word gallery */
+.mmpt-gallery {
+  width: min(96vw, 1100px);
+  padding: 12px;
+}
+.mmpt-gallery h2 { font-size: 1rem; color: var(--mmpt-gold); margin: 0 0 12px; text-align: center; }
+.mmpt-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+.mmpt-gallery-item {
+  min-height: 88px;
+  padding: 14px 10px;
+  border: none;
+  color: var(--mmpt-ink);
+  font-weight: 700;
+  font-size: clamp(15px, 2.4vw, 19px);
+  text-transform: uppercase;
+  background: url("../imagenes/jocs-monstre/ui/monstret-ui-card-frame.svg") center / 100% 100% no-repeat;
+  line-height: 1.15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  word-break: normal;
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
+.mmpt-gallery-item.mmpt-card-word--multiline { white-space: pre-line; }
+.mmpt-gallery-item.mmpt-card-word--wide { font-size: clamp(14px, 2.2vw, 18px); }
+/* LLEGIR FA MÀGIA — suplement del prototip aïllat (no jocs.css) */
+
+.mmpt-stage--llegir .mmpt-card--llegir {
+  background-image: url("../imagenes/jocs-monstre/ui/monstret-ui-card-frame.svg");
+  padding: clamp(10px, 2%, 18px);
+}
+.mmpt-stage--llegir .mmpt-card--llegir.mmpt-card--eaten {
+  opacity: 0.25;
+  pointer-events: none;
+}
+.mmpt-card-word--llegir {
+  font-size: clamp(22px, 4.2vw, 36px);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+}
+
+.mmpt-stage--llegir .mmpt-demand-box {
+  pointer-events: none;
+}
+.mmpt-stage--llegir .mmpt-btn-pista {
+  z-index: 48;
+}
+.mmpt-btn-pista--ocult {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.mmpt-hud--min {
+  pointer-events: none;
+  opacity: 0.85;
+  font-size: clamp(12px, 1.6vw, 15px);
+}
+.mmpt-hud-ga {
+  font-weight: 800;
+  color: var(--mmpt-gold);
+  letter-spacing: 0.04em;
+}
+
+.mmpt-lm-err-banner {
+  position: absolute;
+  left: 50%;
+  bottom: 5.5%;
+  transform: translateX(-50%);
+  z-index: 45;
+  margin: 0;
+  padding: clamp(10px, 1.6vh, 14px) clamp(18px, 3vw, 28px);
+  border-radius: 14px;
+  border: 3px solid #ffe4a8;
+  background: rgba(42, 24, 56, 0.94);
+  color: #fff4d8;
+  font-size: clamp(16px, 2.4vw, 22px);
+  font-weight: 900;
+  text-align: center;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  animation: mmpt-lm-banner-in 0.35s ease-out;
+}
+@keyframes mmpt-lm-banner-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(8px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+.mmpt-reaction-box--curt .mmpt-reaction-text {
+  font-size: clamp(20px, 3vw, 28px);
+  font-weight: 900;
+}
+
+.mmpt-stage--overlay .mmpt-card,
+.mmpt-stage--overlay .mmpt-btn-pista {
+  pointer-events: none;
+}
+
+/* Pantalla encert (estil Ombres / dif-done adaptat) */
+.mmpt-lm-done {
+  position: absolute;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(8px, 1.6vw, 14px);
+  background: linear-gradient(rgba(10, 5, 20, 0.72), rgba(8, 4, 16, 0.86));
+  box-sizing: border-box;
+}
+.mmpt-lm-done-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 2vh, 18px);
+  width: min(94%, 620px);
+  max-height: calc(100% - 8px);
+  padding: clamp(16px, 3.2vw, 28px) clamp(14px, 2.8vw, 26px);
+  border-radius: 18px;
+  border: 3px solid #ffe4a8;
+  background: radial-gradient(ellipse at 50% 22%, #3a2456, #140a24 78%);
+  box-shadow: 0 0 36px rgba(255, 220, 130, 0.32), 0 10px 32px rgba(0, 0, 0, 0.55);
+  text-align: center;
+  overflow: auto;
+}
+.mmpt-lm-headline {
+  margin: 0;
+  font-size: clamp(22px, 3.6vw, 34px);
+  color: #ffe4a8;
+  font-weight: 900;
+  line-height: 1.12;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7);
+  max-width: 20ch;
+}
+.mmpt-lm-sub {
+  margin: 0;
+  font-size: clamp(14px, 2vw, 18px);
+  color: #e8c860;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.mmpt-lm-tower {
+  width: min(72%, 320px);
+  max-height: min(22vh, 200px);
+  object-fit: contain;
+  border-radius: 12px;
+  filter: drop-shadow(0 0 28px rgba(255, 220, 140, 0.75)) brightness(1.08);
+}
+.mmpt-lm-word {
+  margin: 0;
+  font-size: clamp(26px, 4vw, 40px);
+  color: #fff4d8;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+.mmpt-lm-stars {
+  display: flex;
+  justify-content: center;
+  gap: clamp(16px, 3.8vw, 28px);
+  margin: 2px 0 4px;
+}
+.mmpt-lm-star {
+  display: inline-block;
+  width: clamp(44px, 10vmin, 60px);
+  height: clamp(44px, 10vmin, 60px);
+  background: url("../imagenes/jocs-monstre/ui/monstret-ui-estrella-off.webp") center / contain no-repeat;
+  opacity: 0.55;
+}
+.mmpt-lm-star--on {
+  background-image: url("../imagenes/jocs-monstre/ui/monstret-ui-estrella-on.webp");
+  opacity: 1;
+}
+.mmpt-lm-star--sess {
+  width: clamp(40px, 9vmin, 52px);
+  height: clamp(40px, 9vmin, 52px);
+}
+.mmpt-lm-btns {
+  width: 100%;
+  margin-top: clamp(4px, 1vh, 10px);
+}
+.mmpt-lm-btns button {
+  font: inherit;
+  font-weight: 800;
+  font-size: clamp(15px, 2.2vw, 20px);
+  padding: 14px 22px;
+  min-height: 48px;
+  border: 2px solid #ffe4a8;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #5c3d7a, #3d2850);
+  color: #fffef9;
+  cursor: pointer;
+  touch-action: manipulation;
+  width: min(100%, 280px);
+}
+.mmpt-lm-btns button:focus-visible {
+  outline: 3px solid #ffe4a8;
+  outline-offset: 2px;
+}
+.mmpt-lm-done--ga .mmpt-lm-headline {
+  max-width: 24ch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mmpt-lm-err-banner { animation: none; }
+}

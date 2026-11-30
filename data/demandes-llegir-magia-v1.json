@@ -1,0 +1,482 @@
+{
+  "variant": "llegir-magia",
+  "versio": "2026-11-30-v1",
+  "opcionsPerNivell": {
+    "1": 3,
+    "2": 3,
+    "3": 4,
+    "4": 4
+  },
+  "rondesPerNivell": 3,
+  "granAventura": {
+    "objectiuEncerts": 4,
+    "nivellForcat": 1,
+    "senseLimitIntents": true
+  },
+  "demandes": [
+    {
+      "id": "menja-01",
+      "nivell": 1,
+      "text": "VULL UN ANIMAL!",
+      "correcte": "gat",
+      "tipus": "triarUn",
+      "criteri": "categoria",
+      "opcions": [
+        "gat",
+        "mapa",
+        "olla"
+      ],
+      "pista": "FA MIAU!",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "menja-02",
+      "nivell": 1,
+      "text": "QUI TREU FOC PER LA BOCA?",
+      "correcte": "drac",
+      "tipus": "triarUn",
+      "criteri": "endevinalla",
+      "opcions": [
+        "drac",
+        "fulla",
+        "tassa"
+      ],
+      "pista": "TÉ ALES I SURT ALS CONTES.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "menja-03",
+      "nivell": 1,
+      "text": "QUÈ M'AJUDA A TROBAR EL CAMÍ?",
+      "correcte": "mapa",
+      "tipus": "triarUn",
+      "criteri": "us",
+      "opcions": [
+        "mapa",
+        "llac",
+        "gat"
+      ],
+      "pista": "MOSTRA PER ON HEM D’ANAR.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "D-011",
+      "nivell": 1,
+      "text": "VULL FER SOPA!",
+      "correcte": "olla",
+      "tipus": "triarUn",
+      "criteri": "us",
+      "opcions": [
+        "olla",
+        "mapa",
+        "llac"
+      ],
+      "pista": "HI POSAM AIGUA PER CUINAR.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "D-012",
+      "nivell": 1,
+      "text": "QUÈ CAU DELS ARBRES?",
+      "correcte": "fulla",
+      "tipus": "triarUn",
+      "criteri": "endevinalla",
+      "opcions": [
+        "fulla",
+        "tassa",
+        "gat"
+      ],
+      "pista": "ÉS UNA PART DE L’ARBRE.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "D-013",
+      "nivell": 1,
+      "text": "VULL BEURE!",
+      "correcte": "tassa",
+      "tipus": "triarUn",
+      "criteri": "us",
+      "opcions": [
+        "tassa",
+        "drac",
+        "llac"
+      ],
+      "pista": "HI PUC POSAR AIGUA.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "D-014",
+      "nivell": 1,
+      "text": "ON PONEN ELS OCELLS?",
+      "correcte": "niu",
+      "tipus": "triarUn",
+      "criteri": "us",
+      "opcions": [
+        "niu",
+        "mapa",
+        "fum"
+      ],
+      "pista": "ELS OCELLS HI PONEN ELS OUS.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "D-015",
+      "nivell": 1,
+      "text": "QUÈ CREIX AL BOSC?",
+      "correcte": "bolet",
+      "tipus": "triarUn",
+      "criteri": "categoria",
+      "opcions": [
+        "bolet",
+        "paper",
+        "olla"
+      ],
+      "pista": "TÉ UN BARRET.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "menja-04",
+      "nivell": 2,
+      "text": "VULL UNA PILOTA!",
+      "correcte": "pilota",
+      "tipus": "triarUn",
+      "criteri": "us",
+      "opcions": [
+        "pilota",
+        "corona",
+        "ploma"
+      ],
+      "pista": "ÉS RODONA.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "menja-05",
+      "nivell": 2,
+      "text": "VULL UNA SABATA!",
+      "correcte": "sabata",
+      "tipus": "triarUn",
+      "criteri": "us",
+      "opcions": [
+        "sabata",
+        "olla",
+        "corona"
+      ],
+      "pista": "LA DUC PER CAMINAR.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "menja-06",
+      "nivell": 2,
+      "text": "VULL UNA PLOMA!",
+      "correcte": "ploma",
+      "tipus": "triarUn",
+      "criteri": "atribut",
+      "opcions": [
+        "ploma",
+        "fulla",
+        "llac"
+      ],
+      "pista": "COMENÇA PER P I ACABA EN A.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "D-016",
+      "nivell": 2,
+      "text": "VULL UNA TARONJA!",
+      "correcte": "taronja",
+      "tipus": "triarUn",
+      "criteri": "atribut",
+      "opcions": [
+        "taronja",
+        "tassa",
+        "llimona"
+      ],
+      "pista": "EN PODEM FER SUC.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "D-017",
+      "nivell": 2,
+      "text": "VULL UNA CULLERA!",
+      "correcte": "cullera",
+      "tipus": "triarUn",
+      "criteri": "us",
+      "opcions": [
+        "cullera",
+        "corona",
+        "ploma"
+      ],
+      "pista": "LA PUC AGAFAR PEL MÀNEC.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "D-018",
+      "nivell": 2,
+      "text": "VULL UN CONILL!",
+      "correcte": "conill",
+      "tipus": "triarUn",
+      "criteri": "atribut",
+      "opcions": [
+        "conill",
+        "mussol",
+        "gat"
+      ],
+      "pista": "FA BOTS.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "D-019",
+      "nivell": 2,
+      "text": "VULL UN PAPER!",
+      "correcte": "paper",
+      "tipus": "triarUn",
+      "criteri": "us",
+      "opcions": [
+        "paper",
+        "ploma",
+        "llac"
+      ],
+      "pista": "HI PUC FER UN DIBUIX.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "D-020",
+      "nivell": 2,
+      "text": "VULL UN LLIBRE!",
+      "correcte": "llibre",
+      "tipus": "triarUn",
+      "criteri": "us",
+      "opcions": [
+        "llibre",
+        "mapa",
+        "mitjo"
+      ],
+      "pista": "HI HA CONTES A DINS.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "menja-07",
+      "nivell": 3,
+      "text": "QUÈ DU UN REI DAMUNT EL CAP?",
+      "correcte": "corona",
+      "tipus": "triarUn",
+      "criteri": "endevinalla",
+      "opcions": [
+        "corona",
+        "tapis",
+        "mitjo",
+        "cullera"
+      ],
+      "pista": "COMENÇA PER CO.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "menja-08",
+      "nivell": 3,
+      "text": "SOM UNA FRUITA GROGA I MOLT ÀCIDA. QUÈ SOM?",
+      "correcte": "llimona",
+      "tipus": "triarUn",
+      "criteri": "endevinalla",
+      "opcions": [
+        "llimona",
+        "magdalena",
+        "pastisset",
+        "pastanaga"
+      ],
+      "pista": "COMENÇA PER LL.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "D-021",
+      "nivell": 3,
+      "text": "SOM UN OCELL QUE SOL SORTIR DE NIT. QUÈ SOM?",
+      "correcte": "mussol",
+      "tipus": "triarUn",
+      "criteri": "endevinalla",
+      "opcions": [
+        "mussol",
+        "conill",
+        "drac",
+        "gat"
+      ],
+      "pista": "TENC UNS ULLS BEN GROSSOS.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "D-022",
+      "nivell": 3,
+      "text": "CRESC DAVALL TERRA I SOM DE COLOR TARONJA. QUÈ SOM?",
+      "correcte": "pastanaga",
+      "tipus": "triarUn",
+      "criteri": "endevinalla",
+      "opcions": [
+        "pastanaga",
+        "taronja",
+        "llimona",
+        "bolet"
+      ],
+      "pista": "ELS CONILLS EN MENGEN.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "D-023",
+      "nivell": 3,
+      "text": "EM POTS ENROSCAR I FAIG LLUM. QUÈ SOM?",
+      "correcte": "bombeta",
+      "tipus": "triarUn",
+      "criteri": "endevinalla",
+      "opcions": [
+        "bombeta",
+        "fanalet",
+        "estrella",
+        "mapa"
+      ],
+      "pista": "COMENÇA PER BOM.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "D-024",
+      "nivell": 3,
+      "text": "SOM DOLÇA I DUC UN VESTIT DE PAPER. QUÈ SOM?",
+      "correcte": "magdalena",
+      "tipus": "triarUn",
+      "criteri": "endevinalla",
+      "opcions": [
+        "magdalena",
+        "pastisset",
+        "taronja",
+        "pastanaga"
+      ],
+      "pista": "COMENÇA PER M.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "D-025",
+      "nivell": 3,
+      "text": "TENC BANYES QUE SEMBLEN BRANQUES. QUÈ SOM?",
+      "correcte": "cervol",
+      "tipus": "triarUn",
+      "criteri": "endevinalla",
+      "opcions": [
+        "cervol",
+        "gat",
+        "conill",
+        "mussol"
+      ],
+      "pista": "SOM UN ANIMAL DEL BOSC.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "menja-09",
+      "nivell": 4,
+      "text": "VULL UNA COSA DEL CEL QUE COMENCI PER E!",
+      "correcte": "estrella",
+      "tipus": "triarUn",
+      "criteri": "doble_condicio",
+      "opcions": [
+        "estrella",
+        "fanalet",
+        "bombeta",
+        "confeti"
+      ],
+      "pista": "BRILLA DE NIT.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "menja-10",
+      "nivell": 4,
+      "text": "VULL UNA COSA QUE ES POSA AL PEU I ACABA EN Ó!",
+      "correcte": "mitjo",
+      "tipus": "triarUn",
+      "criteri": "doble_condicio",
+      "opcions": [
+        "mitjo",
+        "tapis",
+        "sabata",
+        "cullera"
+      ],
+      "pista": "COMENÇA PER M.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "D-026",
+      "nivell": 4,
+      "text": "VULL UNA COSA PER POSAR-HI CANDELES QUE COMENCI PER C!",
+      "correcte": "candelabre",
+      "tipus": "triarUn",
+      "criteri": "doble_condicio",
+      "opcions": [
+        "candelabre",
+        "corona",
+        "clauer",
+        "fanalet"
+      ],
+      "pista": "SERVEIX PER FER LLUM AMB FLAMES.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "D-027",
+      "nivell": 4,
+      "text": "VULL DUR LES CLAUS JUNTES. QUINA PARAULA ACABA EN ER?",
+      "correcte": "clauer",
+      "tipus": "triarUn",
+      "criteri": "doble_condicio",
+      "opcions": [
+        "clauer",
+        "paper",
+        "llibre",
+        "corona"
+      ],
+      "pista": "COMENÇA PER CLA.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "D-028",
+      "nivell": 4,
+      "text": "VULL UNA JOGUINA QUE SURI A L’AIGUA I TENGUI UN NOM DE TRES PARAULES!",
+      "correcte": "aneguet-de-goma",
+      "tipus": "triarUn",
+      "criteri": "doble_condicio",
+      "opcions": [
+        "aneguet-de-goma",
+        "pilota",
+        "bombolla",
+        "tassa"
+      ],
+      "pista": "SEMBLA UN ANEGUET, PERÒ ÉS UNA JOGUINA.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "D-029",
+      "nivell": 4,
+      "text": "VULL UN DOLÇ QUE COMENCI PER P I ACABI EN ET!",
+      "correcte": "pastisset",
+      "tipus": "triarUn",
+      "criteri": "doble_condicio",
+      "opcions": [
+        "pastisset",
+        "pastanaga",
+        "magdalena",
+        "paper"
+      ],
+      "pista": "ÉS UN PASTÍS PETIT.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "D-030",
+      "nivell": 4,
+      "text": "VULL UNA COSA DE FESTA QUE COMENCI PER C I CAIGUI COM LA PLUJA!",
+      "correcte": "confeti",
+      "tipus": "triarUn",
+      "criteri": "doble_condicio",
+      "opcions": [
+        "confeti",
+        "corona",
+        "tapis",
+        "candelabre"
+      ],
+      "pista": "SÓN TROSSETS DE PAPER DE COLORS.",
+      "variant": "llegir-magia"
+    }
+  ]
+}
