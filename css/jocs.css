@@ -506,6 +506,7 @@
 .dif-ready--traductor-entry .ombres-prep-guide--entry .ombres-prep-friend{width:clamp(48px,9vw,64px)}
 .dif-ready--traductor-entry .ombres-prep-guide--entry .ombres-prep-friend figcaption{display:none}
 .dif-ready--traductor-entry .ombres-prep-guide--entry .ombres-prep-bubble{margin:0;padding:clamp(6px,1.4vw,9px) clamp(8px,1.8vw,11px);font-size:clamp(12px,1.75vw,14px);line-height:1.2;text-align:left;max-width:none}
+.f2-scene--traductor-acces{background-size:cover!important;background-position:center!important}
 .f2-window--monstre-menja{width:min(100%,1100px);gap:6px;padding:4px 8px 8px;border:none;background:transparent;box-shadow:none}
 .f2-illustrated--monstre-menja{min-height:min(72dvh,680px);width:100%}
 .monstre-menja-title{margin:0 0 4px;font-size:clamp(15px,2vw,20px);color:#ffe4a8;text-align:center;font-family:Georgia,serif}

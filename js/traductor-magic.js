@@ -272,6 +272,23 @@
 
     let clearTrace = function () {};
 
+    function applyTraductorSceneBg(sceneEl, phase) {
+      if (!sceneEl) return;
+      if (phase === "p1") {
+        const bib =
+          typeof global.IMG === "function"
+            ? global.IMG("biblioteca")
+            : "imagenes/escenarios/escenari-biblioteca.webp";
+        sceneEl.style.background = "";
+        sceneEl.style.backgroundImage = `linear-gradient(90deg,#1d1536c4,#1d1536b8),url('${bib}')`;
+        sceneEl.style.backgroundSize = "cover";
+        sceneEl.style.backgroundPosition = "center";
+      } else {
+        sceneEl.style.backgroundImage = "";
+        sceneEl.style.background = "#0a0614";
+      }
+    }
+
     function setScreen(name) {
       screen = name;
       const acces = name === "p1" || name === "p2";
@@ -280,7 +297,10 @@
       screenP3.classList.toggle("is-active", name === "p3");
       if (p5Bar) p5Bar.classList.remove("is-visible");
       const scene = root.closest(".f2-scene--traductor");
-      if (scene) scene.classList.toggle("f2-scene--traductor-acces", acces);
+      if (scene) {
+        scene.classList.toggle("f2-scene--traductor-acces", acces);
+        applyTraductorSceneBg(scene, name);
+      }
       stageWrap.classList.toggle("tm-stage-wrap--acces", acces);
     }
 
@@ -583,9 +603,6 @@
     function buildP1() {
       const el = document.createElement("div");
       el.className = "tm-screen tm-p1 tm-p1--access";
-      const bgSrc = resolveAsset(
-        "assets/jocs-traductor/traductor-hub-vinyeta.webp"
-      );
       const thumbSrc = resolveAsset(
         "assets/jocs-traductor/traductor-hub-vinyeta.webp"
       );
@@ -593,10 +610,6 @@
         "imagenes/personatges/personatge-guineu.webp"
       );
       el.innerHTML =
-        '<img class="tm-p1-bg" src="' +
-        bgSrc +
-        '" alt="" decoding="async" draggable="false">' +
-        '<div class="tm-p1-overlay" aria-hidden="true"></div>' +
         '<div class="dif-ready dif-ready--traductor-entry" role="region" aria-labelledby="tm-prep-title">' +
         '<div class="dif-ready-card">' +
         '<p id="tm-prep-title" class="dif-ready-title">EL TRADUCTOR MÀGIC</p>' +
@@ -623,7 +636,7 @@
       const el = document.createElement("div");
       el.className = "tm-screen tm-p2 tm-p2--access";
       const bgSrc = resolveAsset(
-        "assets/jocs-traductor/traductor-hub-vinyeta.webp"
+        "assets/jocs-traductor/traductor-escenari-base.webp"
       );
       el.innerHTML =
         '<img class="tm-p2-bg" src="' +

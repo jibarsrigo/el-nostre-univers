@@ -13,10 +13,9 @@ function ensureTraductor(cb){
   t.load=fetch(TRADUCTOR_BANC_URL).then(r=>r.json()).then(d=>{t.data=d;cb()}).catch(()=>{notify('NO PUC CARREGAR EL TRADUCTOR');cb()});
 }
 
-const TM_HUB_BG='assets/jocs-traductor/traductor-hub-vinyeta.webp';
 function tmF2Wrap(stage,actions){
-  const bg=`background-image:linear-gradient(90deg,#1d1536c4,#1d1536b8),url('${TM_HUB_BG}');background-size:cover;background-position:center`;
-  return `<div class="f2-scene f2-scene--traductor" style="${bg}">${topbar(state.place)}<div class="f2-window f2-window--traductor"><div class="f2-illustrated f2-illustrated--traductor">${stage}</div><div class="f2-actions f2-actions--traductor">${actions}</div></div></div>`;
+  const bib=`background-image:linear-gradient(90deg,#1d1536c4,#1d1536b8),url('${IMG('biblioteca')}');background-size:cover;background-position:center`;
+  return `<div class="f2-scene f2-scene--traductor" style="${bib}">${topbar(state.place)}<div class="f2-window f2-window--traductor"><div class="f2-illustrated f2-illustrated--traductor">${stage}</div><div class="f2-actions f2-actions--traductor">${actions}</div></div></div>`;
 }
 
 function jocsTraductorMagicScene(){
