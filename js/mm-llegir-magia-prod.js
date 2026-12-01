@@ -101,7 +101,8 @@ const mmLmState = {
   gaMode: false,
   gaEncerts: 0,
   lastSuccessWordId: null,
-  errorBanner: false
+  errorBanner: false,
+  wrongPickCardId: null
 };
 
 function mmLmRoot(){return app.querySelector('[data-mm-lm-host]');}
@@ -269,6 +270,7 @@ function setupRound() {
   mmLmState.demandHadError = false;
   mmLmState.overlay = null;
   mmLmState.errorBanner = false;
+  mmLmState.wrongPickCardId = null;
   mmLmState.lastSuccessWordId = null;
   clearGameTimers();
   return true;
@@ -440,14 +442,12 @@ function mmLmBuildPlayHtml() {
     if (mmLmState.focusCard === id) extra += ' mmpt-card--focus';
     if (mmLmState.drag?.moved && mmLmState.drag?.id === id) extra += ' mmpt-card--drag';
     if (mmLmState.eatenCardId === id) extra += ' mmpt-card--eaten';
+    if (mmLmState.wrongPickCardId === id) extra += ' mmpt-card--wrong-pick';
     return `<button type="button" class="mmpt-card${extra}" data-card="${id}" style="${boxStyle(box)}" ${mmLmState.blockInput || mmLmState.overlay ? 'disabled' : ''}><span class="mmpt-card-word mmpt-card-word--llegir${cardWordClass(wordRaw)}">${word}</span></button>`;
   }).join('');
 
   const pista = mmLmState.pistaUsed && mmLmState.demanda?.pista
     ? `<p class="mmpt-pista-text">${mmLmState.demanda.pista}</p>` : '';
-
-  const errBanner = mmLmState.errorBanner
-    ? '<p class="mmpt-lm-err-banner" role="alert">PROVA UNA ALTRA PARAULA!</p>' : '';
 
   const hudStars = mmLmState.gaMode
     ? `<span class="mmpt-hud-ga">ENCERTS: ${mmLmState.gaEncerts} / ${mmLmState.protoGa?.objectiuEncerts || 4}</span>`
@@ -483,7 +483,6 @@ function mmLmBuildPlayHtml() {
         <img class="mmpt-tail-demand mmpt-layer" src="${mmLmAsset('monstret-ui-globus-cua-demand.svg')}" alt="" style="left:${tailP.left}%;top:${tailP.top}%;width:${tailP.width}%" draggable="false">
         <div class="mmpt-hud mmpt-hud--min mmpt-layer" style="${boxStyle(L.hud)}">${hudStars}</div>
         <button type="button" class="${pistaCls}" style="${hintStyle}" ${mmLmState.pistaUsed || mmLmState.blockInput || pistaHidden ? 'disabled' : ''} data-pista>UNA PISTA</button>
-        ${errBanner}
         ${cards}
         ${successOverlayHtml()}
       </div>
@@ -619,6 +618,7 @@ function confirmChoice(wordId, btn) {
   if (mmLmState.blockInput || mmLmState.reactionPhase || mmLmState.overlay || !mmLmState.demanda) return;
   clearGameTimers();
   mmLmState.errorBanner = false;
+  mmLmState.wrongPickCardId = null;
   mmLmState.blockInput = true;
   mmLmState.focusCard = null;
   mmLmState.drag = null;
@@ -656,7 +656,8 @@ function confirmChoice(wordId, btn) {
         return;
       }
       mmLmState.demandHadError = true;
-      mmLmState.errorBanner = true;
+      mmLmState.errorBanner = false;
+      mmLmState.wrongPickCardId = wordId;
       mmLmState.posture = 'famolenc';
       mmLmState.blockInput = false;
       mmLmRequestRender();

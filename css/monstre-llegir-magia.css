@@ -567,7 +567,8 @@
 
 .mmpt-stage--llegir .mmpt-card--llegir {
   background-image: url("../imagenes/jocs-monstre/ui/monstret-ui-card-frame.svg");
-  padding: clamp(10px, 2%, 18px);
+  padding: clamp(12px, 2.2%, 20px) clamp(8px, 1.6%, 14px);
+  overflow: hidden;
 }
 .mmpt-stage--llegir .mmpt-card--llegir.mmpt-card--eaten {
   opacity: 0.25;
