@@ -355,6 +355,24 @@
       traceCol.classList.toggle("is-trace-ready", !!on);
     }
 
+    function selectOrigen() {
+      state.origenSelected = true;
+      origenBtn.classList.add("is-selected");
+      state.lastOrigTap = Date.now();
+      resetIdleTimer();
+    }
+
+    function pointerInMural(evt) {
+      if (!muralCol) return false;
+      const r = muralCol.getBoundingClientRect();
+      return (
+        evt.clientX >= r.left &&
+        evt.clientX <= r.right &&
+        evt.clientY >= r.top &&
+        evt.clientY <= r.bottom
+      );
+    }
+
     function beginRound() {
       hideP5Ui();
       resetRoundUi();
@@ -445,7 +463,7 @@
       clearTrace();
       state.origenSelected = false;
       origenBtn.classList.remove("is-selected");
-      setTraceReady(false);
+      setTraceReady(true);
 
       const dur = reducedMotion() ? 200 : 600;
       setTimeout(() => setBookState("neutral"), dur);
@@ -715,12 +733,7 @@
 
       origenBtn.addEventListener("click", () => {
         if (state.inputLocked) return;
-        const now = Date.now();
-        state.origenSelected = true;
-        origenBtn.classList.add("is-selected");
-        setTraceReady(true);
-        state.lastOrigTap = now;
-        resetIdleTimer();
+        selectOrigen();
       });
 
       svg.addEventListener("pointerdown", onPointerDown);
@@ -750,7 +763,11 @@
       }
 
       function onPointerDown(evt) {
-        if (state.inputLocked || !state.origenSelected) return;
+        if (state.inputLocked) return;
+        if (!state.origenSelected) {
+          if (!pointerInMural(evt)) return;
+          selectOrigen();
+        }
         state.drawing = true;
         state.tracePoints = [svgPoint(evt)];
         path.setAttribute("d", pointPath(state.tracePoints));
