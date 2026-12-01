@@ -341,7 +341,6 @@
     let traceCol;
     let tilesCol;
     let muralCol;
-    let sorpresaSlot;
 
     function hideP5Ui() {
       if (p5Bar) p5Bar.classList.remove("is-visible");
@@ -411,12 +410,6 @@
       });
 
       setBookState("neutral");
-      sorpresaEl.className = "tm-sorpresa";
-      sorpresaEl.innerHTML = "";
-      if (sorpresaSlot) {
-        sorpresaSlot.classList.remove("tm-wall-sorpresa--activa");
-        sorpresaSlot.classList.add("tm-wall-sorpresa--idle");
-      }
       resetIdleTimer();
     }
 
@@ -464,25 +457,6 @@
       clearIdleTimer();
       setBookState("content");
 
-      const img = document.createElement("img");
-      img.src = catalegImagePath(round.catalegId, resolveAsset);
-      img.alt = "";
-      img.onerror = () => {
-        img.src =
-          "data:image/svg+xml," +
-          encodeURIComponent(
-            '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect fill="#f5e6c8" width="100%" height="100%"/><text x="50%" y="50%" text-anchor="middle" font-size="14">?</text></svg>'
-          );
-      };
-      sorpresaEl.innerHTML = "";
-      sorpresaEl.appendChild(img);
-      const tipus = round.sorpresa && round.sorpresa.tipus ? round.sorpresa.tipus : "brillantor";
-      sorpresaEl.className = "tm-sorpresa tm-sorpresa--" + tipus + " is-visible";
-      if (sorpresaSlot) {
-        sorpresaSlot.classList.remove("tm-wall-sorpresa--idle");
-        sorpresaSlot.classList.add("tm-wall-sorpresa--activa");
-      }
-
       const nvKey = String(state.nivell);
       const stars = Math.min(
         4,
@@ -520,8 +494,6 @@
       state.inputLocked = true;
       clearIdleTimer();
       setBookState("content");
-      sorpresaEl.className = "tm-sorpresa";
-      sorpresaEl.innerHTML = "";
       tilesCol.classList.add("tm-play-hidden");
       origenBtn.classList.add("tm-play-hidden");
       traceCol.classList.add("tm-play-hidden");
@@ -693,13 +665,6 @@
       origenBtn.className = "tm-origen";
       wallGap.appendChild(origenBtn);
 
-      sorpresaSlot = document.createElement("div");
-      sorpresaSlot.className = "tm-wall-sorpresa tm-wall-sorpresa--idle";
-      const sorpresaInner = document.createElement("div");
-      sorpresaInner.className = "tm-sorpresa";
-      sorpresaSlot.appendChild(sorpresaInner);
-      wallGap.appendChild(sorpresaSlot);
-
       tilesCol = document.createElement("div");
       tilesCol.className = "tm-right";
       layout.appendChild(tilesCol);
@@ -861,7 +826,6 @@
     const bookWrap = screenP3.querySelector(".tm-book-wrap");
     const bookImg = screenP3.querySelector(".tm-book-img");
     const tilesStack = screenP3.querySelector(".tm-tiles-stack");
-    const sorpresaEl = screenP3.querySelector(".tm-sorpresa");
     const confettiLayer = screenP3.querySelector(".tm-confetti-layer");
     p5Bar = screenP3.querySelector(".tm-p5-bar");
     const p5Title = p5Bar.querySelector(".tm-p5-label");

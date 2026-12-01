@@ -376,8 +376,8 @@
   position: relative;
   display: flex;
   justify-content: center;
-  align-items: flex-start;
-  padding: calc(var(--tm-hud-band) + 0.35rem) 0.35rem 1rem;
+  align-items: center;
+  padding: var(--tm-hud-band) 0.35rem calc(var(--tm-tile-min) + 1.25rem);
   z-index: 3;
 }
 
@@ -385,10 +385,11 @@
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 0.65rem;
+  justify-content: center;
+  gap: 0;
   width: min(100%, 252px);
-  height: calc(100% - 0.25rem);
-  max-height: 468px;
+  /* Centrat verticalment amb la fitxa del mig (tm-right) */
+  transform: translateY(calc((var(--tm-tile-h) + 0.65rem) / 2));
 }
 
 .tm-origen {
