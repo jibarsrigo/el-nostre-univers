@@ -50,6 +50,13 @@ const actionTraductor=action;
 action=function(id){
   switch(id){
   case'traductor-library':
+    if(typeof TraductorMagic!=='undefined'&&TraductorMagic.loadPersist){
+      const tmPersist=TraductorMagic.loadPersist();
+      if(tmPersist.partida){
+        tmPersist.partida=null;
+        TraductorMagic.savePersist(tmPersist);
+      }
+    }
     jocs.traductor.mountGen+=1;
     nav('library');
     return;
