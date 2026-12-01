@@ -374,22 +374,28 @@
 
 .tm-mural-col {
   position: relative;
-  display: flex;
-  justify-content: center;
+  display: grid;
   align-items: center;
+  justify-items: center;
+  grid-template-rows:
+    minmax(0, 1fr)
+    var(--tm-tile-h)
+    0.65rem
+    var(--tm-tile-h)
+    0.65rem
+    var(--tm-tile-h)
+    minmax(0, 1fr);
   padding: var(--tm-hud-band) 0.35rem calc(var(--tm-tile-min) + 1.25rem);
   z-index: 3;
 }
 
 .tm-wall-gap {
+  grid-row: 4;
+  align-self: center;
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  justify-content: center;
-  gap: 0;
   width: min(100%, 252px);
-  /* Centrat verticalment amb la fitxa del mig (tm-right) */
-  transform: translateY(calc((var(--tm-tile-h) + 0.65rem) / 2));
 }
 
 .tm-origen {
@@ -549,21 +555,37 @@
 
 .tm-right {
   position: relative;
-  display: flex;
-  flex-direction: column;
+  display: grid;
   align-items: center;
-  justify-content: center;
-  gap: 0.65rem;
+  justify-items: center;
+  grid-template-rows:
+    minmax(0, 1fr)
+    var(--tm-tile-h)
+    0.65rem
+    var(--tm-tile-h)
+    0.65rem
+    var(--tm-tile-h)
+    minmax(0, 1fr);
   padding: var(--tm-hud-band) 0.75rem calc(var(--tm-tile-min) + 1.25rem);
 }
 
 .tm-tiles-stack {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.65rem;
-  width: 100%;
+  display: contents;
+}
+
+.tm-tiles-stack .tm-tile:nth-child(1) {
+  grid-row: 2;
+  justify-self: center;
+}
+
+.tm-tiles-stack .tm-tile:nth-child(2) {
+  grid-row: 4;
+  justify-self: center;
+}
+
+.tm-tiles-stack .tm-tile:nth-child(3) {
+  grid-row: 6;
+  justify-self: center;
 }
 
 .tm-tile {
