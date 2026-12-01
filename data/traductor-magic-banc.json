@@ -1,0 +1,1441 @@
+{
+  "versio": "2.2",
+  "data": "2026-12-01",
+  "descripcio": "Banc Traductor Màgic — 72 rondes (aprovació Jose 01/12/2026). Store; no cablejat al repo.",
+  "meta": {
+    "rondesPerNivellBanc": 20,
+    "rondesPerPartida": 4,
+    "reglesSeleccio": [
+      "Escollir 4 ids del banc del nivell actiu sense repetir catalegId en la mateixa partida si és possible",
+      "Barrejar dificultat (barreja d'índexs / tipus de distractor) dins les 4 rondes",
+      "Barrejar posicions de opcions només a l'inici de cada ronda; mai en error"
+    ],
+    "duradaSorpresaMs": 2000,
+    "revisioManual": "01/12/2026 APROVAT Jose: 72 rondes (20/13/20/19). Retirades: seta, laia, bosc N2, saba, con, pelu, ross, n4-b07. Edits: n3-b02 glob BON SUC!; n4-b13 LA LLUM BRILLA; n4-b19 distractor l'estrella brillen.",
+    "comptatgePerNivell": {
+      "1": 20,
+      "2": 13,
+      "3": 20,
+      "4": 19
+    },
+    "aprovacio": {
+      "data": "2026-12-01",
+      "responsable": "Jose",
+      "rondesTotals": 72,
+      "comptatge": "20/13/20/19"
+    }
+  },
+  "nivells": [
+    {
+      "nivell": 1,
+      "nom": "LLETRES MÀGIQUES",
+      "rondes": [
+        {
+          "id": "n1-b01-a",
+          "nivell": 1,
+          "origen": "A",
+          "opcions": [
+            "a",
+            "o",
+            "e"
+          ],
+          "correcta": "a",
+          "catalegId": "aneguet-goma",
+          "sorpresa": {
+            "tipus": "salta",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "A D'ANEGUET!"
+          }
+        },
+        {
+          "id": "n1-b02-b",
+          "nivell": 1,
+          "origen": "B",
+          "opcions": [
+            "b",
+            "d",
+            "p"
+          ],
+          "correcta": "b",
+          "catalegId": "bombeta-llum",
+          "sorpresa": {
+            "tipus": "brillantor",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "B DE BOMBETA!"
+          }
+        },
+        {
+          "id": "n1-b03-c",
+          "nivell": 1,
+          "origen": "C",
+          "opcions": [
+            "c",
+            "e",
+            "o"
+          ],
+          "correcta": "c",
+          "catalegId": "corona-paper",
+          "sorpresa": {
+            "tipus": "confeti",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "C DE CORONA!"
+          }
+        },
+        {
+          "id": "n1-b04-d",
+          "nivell": 1,
+          "origen": "D",
+          "opcions": [
+            "d",
+            "b",
+            "p"
+          ],
+          "correcta": "d",
+          "catalegId": "drac",
+          "sorpresa": {
+            "tipus": "salta",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "D DE DRAC!"
+          }
+        },
+        {
+          "id": "n1-b05-e",
+          "nivell": 1,
+          "origen": "E",
+          "opcions": [
+            "e",
+            "a",
+            "o"
+          ],
+          "correcta": "e",
+          "catalegId": "estrella-fil",
+          "sorpresa": {
+            "tipus": "brillantor",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "E D'ESTRELLA!"
+          }
+        },
+        {
+          "id": "n1-b06-f",
+          "nivell": 1,
+          "origen": "F",
+          "opcions": [
+            "f",
+            "t",
+            "p"
+          ],
+          "correcta": "f",
+          "catalegId": "fulla-verda",
+          "sorpresa": {
+            "tipus": "brunzit",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "F DE FULLA!"
+          }
+        },
+        {
+          "id": "n1-b07-g",
+          "nivell": 1,
+          "origen": "G",
+          "opcions": [
+            "g",
+            "q",
+            "j"
+          ],
+          "correcta": "g",
+          "catalegId": "gat",
+          "sorpresa": {
+            "tipus": "miol",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "G DE GAT!"
+          }
+        },
+        {
+          "id": "n1-b08-ó-mitjo",
+          "nivell": 1,
+          "origen": "Ó",
+          "opcions": [
+            "ó",
+            "ò",
+            "o"
+          ],
+          "correcta": "ó",
+          "catalegId": "mitjo",
+          "sorpresa": {
+            "tipus": "salta",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "MITJÓ ACABA EN Ó!"
+          }
+        },
+        {
+          "id": "n1-b09-b-barret",
+          "nivell": 1,
+          "origen": "B",
+          "opcions": [
+            "b",
+            "d",
+            "p"
+          ],
+          "correcta": "b",
+          "catalegId": "barret-drac",
+          "sorpresa": {
+            "tipus": "salta",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "B DE BARRET!"
+          }
+        },
+        {
+          "id": "n1-b10-p-ploma",
+          "nivell": 1,
+          "origen": "P",
+          "opcions": [
+            "p",
+            "b",
+            "q"
+          ],
+          "correcta": "p",
+          "catalegId": "ploma-colors",
+          "sorpresa": {
+            "tipus": "brunzit",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "P DE PLOMA!"
+          }
+        },
+        {
+          "id": "n1-b11-l",
+          "nivell": 1,
+          "origen": "L",
+          "opcions": [
+            "l",
+            "i",
+            "t"
+          ],
+          "correcta": "l",
+          "catalegId": "llac-llibre",
+          "sorpresa": {
+            "tipus": "brillantor",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "L DE LLAÇ!"
+          }
+        },
+        {
+          "id": "n1-b12-m",
+          "nivell": 1,
+          "origen": "M",
+          "opcions": [
+            "m",
+            "n",
+            "w"
+          ],
+          "correcta": "m",
+          "catalegId": "magdalena",
+          "sorpresa": {
+            "tipus": "confeti",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "MMM… DOLÇA!"
+          }
+        },
+        {
+          "id": "n1-b13-n",
+          "nivell": 1,
+          "origen": "N",
+          "opcions": [
+            "n",
+            "m",
+            "u"
+          ],
+          "correcta": "n",
+          "catalegId": "nena",
+          "sorpresa": {
+            "tipus": "salta",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "N DE NENA!"
+          }
+        },
+        {
+          "id": "n1-b14-o",
+          "nivell": 1,
+          "origen": "O",
+          "opcions": [
+            "o",
+            "a",
+            "e"
+          ],
+          "correcta": "o",
+          "catalegId": "olla-fum",
+          "sorpresa": {
+            "tipus": "splash",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "O D'OLLA!"
+          }
+        },
+        {
+          "id": "n1-b15-p",
+          "nivell": 1,
+          "origen": "P",
+          "opcions": [
+            "p",
+            "b",
+            "q"
+          ],
+          "correcta": "p",
+          "catalegId": "pastisset",
+          "sorpresa": {
+            "tipus": "salta",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "P DE PASTÍS!"
+          }
+        },
+        {
+          "id": "n1-b16-c-cullera",
+          "nivell": 1,
+          "origen": "C",
+          "opcions": [
+            "c",
+            "e",
+            "o"
+          ],
+          "correcta": "c",
+          "catalegId": "cullera-daurada",
+          "sorpresa": {
+            "tipus": "brillantor",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "C DE CULLERA!"
+          }
+        },
+        {
+          "id": "n1-b17-r",
+          "nivell": 1,
+          "origen": "R",
+          "opcions": [
+            "r",
+            "n",
+            "v"
+          ],
+          "correcta": "r",
+          "catalegId": "guineu",
+          "sorpresa": {
+            "tipus": "salta",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "R DE ROSSET!"
+          }
+        },
+        {
+          "id": "n1-b18-s-sabata",
+          "nivell": 1,
+          "origen": "S",
+          "opcions": [
+            "s",
+            "z",
+            "c"
+          ],
+          "correcta": "s",
+          "catalegId": "sabata-petita",
+          "sorpresa": {
+            "tipus": "brunzit",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "S DE SABATA!"
+          }
+        },
+        {
+          "id": "n1-b19-t",
+          "nivell": 1,
+          "origen": "T",
+          "opcions": [
+            "t",
+            "f",
+            "l"
+          ],
+          "correcta": "t",
+          "catalegId": "taronja",
+          "sorpresa": {
+            "tipus": "splash",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "T DE TARONJA!"
+          }
+        },
+        {
+          "id": "n1-b20-m-moix",
+          "nivell": 1,
+          "origen": "M",
+          "opcions": [
+            "m",
+            "n",
+            "w"
+          ],
+          "correcta": "m",
+          "catalegId": "moix",
+          "sorpresa": {
+            "tipus": "miol",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "M DE MOIX!"
+          }
+        }
+      ]
+    },
+    {
+      "nivell": 2,
+      "nom": "PARAULES CURTES",
+      "rondes": [
+        {
+          "id": "n2-b01-gat",
+          "nivell": 2,
+          "origen": "GAT",
+          "opcions": [
+            "gat",
+            "got",
+            "git"
+          ],
+          "correcta": "gat",
+          "catalegId": "gat",
+          "sorpresa": {
+            "tipus": "miol",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "MIAU SUAU!"
+          }
+        },
+        {
+          "id": "n2-b03-drac",
+          "nivell": 2,
+          "origen": "DRAC",
+          "opcions": [
+            "drac",
+            "trac",
+            "grac"
+          ],
+          "correcta": "drac",
+          "catalegId": "drac",
+          "sorpresa": {
+            "tipus": "salta",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "ÉS AMIC!"
+          }
+        },
+        {
+          "id": "n2-b04-moix",
+          "nivell": 2,
+          "origen": "MOIX",
+          "opcions": [
+            "moix",
+            "maix",
+            "meix"
+          ],
+          "correcta": "moix",
+          "catalegId": "moix",
+          "sorpresa": {
+            "tipus": "miol",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "MIAU!"
+          }
+        },
+        {
+          "id": "n2-b05-nena",
+          "nivell": 2,
+          "origen": "NENA",
+          "opcions": [
+            "nena",
+            "nino",
+            "nuna"
+          ],
+          "correcta": "nena",
+          "catalegId": "nena",
+          "sorpresa": {
+            "tipus": "salta",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "HOLA!"
+          }
+        },
+        {
+          "id": "n2-b06-llaç",
+          "nivell": 2,
+          "origen": "LLAÇ",
+          "opcions": [
+            "llaç",
+            "llac",
+            "llec"
+          ],
+          "correcta": "llaç",
+          "catalegId": "llac-llibre",
+          "sorpresa": {
+            "tipus": "confeti",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "DAURAT!"
+          }
+        },
+        {
+          "id": "n2-b07-pipa",
+          "nivell": 2,
+          "origen": "PIPA",
+          "opcions": [
+            "pipa",
+            "pipo",
+            "pepa"
+          ],
+          "correcta": "pipa",
+          "catalegId": "pipa",
+          "sorpresa": {
+            "tipus": "brunzit",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "BUF!"
+          }
+        },
+        {
+          "id": "n2-b09-troc",
+          "nivell": 2,
+          "origen": "TROC",
+          "opcions": [
+            "troc",
+            "trac",
+            "truc"
+          ],
+          "correcta": "troc",
+          "catalegId": "troc",
+          "sorpresa": {
+            "tipus": "salta",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "TAC!"
+          }
+        },
+        {
+          "id": "n2-b10-nus",
+          "nivell": 2,
+          "origen": "NUS",
+          "opcions": [
+            "nus",
+            "nas",
+            "nes"
+          ],
+          "correcta": "nus",
+          "catalegId": "nus",
+          "sorpresa": {
+            "tipus": "confeti",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "ENLAÇ!"
+          }
+        },
+        {
+          "id": "n2-b11-olla",
+          "nivell": 2,
+          "origen": "OLLA",
+          "opcions": [
+            "olla",
+            "ala",
+            "ollo"
+          ],
+          "correcta": "olla",
+          "catalegId": "olla-fum",
+          "sorpresa": {
+            "tipus": "splash",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "BOLBOR!"
+          }
+        },
+        {
+          "id": "n2-b12-llum",
+          "nivell": 2,
+          "origen": "LLUM",
+          "opcions": [
+            "llum",
+            "llom",
+            "lam"
+          ],
+          "correcta": "llum",
+          "catalegId": "bombeta-llum",
+          "sorpresa": {
+            "tipus": "brillantor",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "CLAR!"
+          }
+        },
+        {
+          "id": "n2-b13-mapa",
+          "nivell": 2,
+          "origen": "MAPA",
+          "opcions": [
+            "mapa",
+            "mopa",
+            "mipa"
+          ],
+          "correcta": "mapa",
+          "catalegId": "mapa-enrotllat",
+          "sorpresa": {
+            "tipus": "brillantor",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "ON ANEM?"
+          }
+        },
+        {
+          "id": "n2-b16-clau",
+          "nivell": 2,
+          "origen": "CLAU",
+          "opcions": [
+            "clau",
+            "clou",
+            "clai"
+          ],
+          "correcta": "clau",
+          "catalegId": "clauer-misterios",
+          "sorpresa": {
+            "tipus": "brillantor",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "OBRE!"
+          }
+        },
+        {
+          "id": "n2-b18-fum",
+          "nivell": 2,
+          "origen": "FUM",
+          "opcions": [
+            "fum",
+            "fam",
+            "fem"
+          ],
+          "correcta": "fum",
+          "catalegId": "olla-fum",
+          "sorpresa": {
+            "tipus": "splash",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "PUF!"
+          }
+        }
+      ]
+    },
+    {
+      "nivell": 3,
+      "nom": "PARAULES LLARGUES",
+      "rondes": [
+        {
+          "id": "n3-b01-mitjo",
+          "nivell": 3,
+          "origen": "MITJÓ",
+          "opcions": [
+            "mitjó",
+            "mutjó",
+            "mitjo"
+          ],
+          "correcta": "mitjó",
+          "catalegId": "mitjo",
+          "sorpresa": {
+            "tipus": "salta",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "CALENT!"
+          }
+        },
+        {
+          "id": "n3-b02-taronj",
+          "nivell": 3,
+          "origen": "TARONJA",
+          "opcions": [
+            "taronja",
+            "taronga",
+            "taronxa"
+          ],
+          "correcta": "taronja",
+          "catalegId": "taronja",
+          "sorpresa": {
+            "tipus": "splash",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "BON SUC!"
+          }
+        },
+        {
+          "id": "n3-b03-conill",
+          "nivell": 3,
+          "origen": "CONILL",
+          "opcions": [
+            "conill",
+            "conil",
+            "canill"
+          ],
+          "correcta": "conill",
+          "catalegId": "conill",
+          "sorpresa": {
+            "tipus": "salta",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "BUF!"
+          }
+        },
+        {
+          "id": "n3-b04-guineu",
+          "nivell": 3,
+          "origen": "GUINEU",
+          "opcions": [
+            "guineu",
+            "gueneu",
+            "guineo"
+          ],
+          "correcta": "guineu",
+          "catalegId": "guineu",
+          "sorpresa": {
+            "tipus": "salta",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "RÀPID!"
+          }
+        },
+        {
+          "id": "n3-b05-cérvol",
+          "nivell": 3,
+          "origen": "CÉRVOL",
+          "opcions": [
+            "cérvol",
+            "cervol",
+            "cervel"
+          ],
+          "correcta": "cérvol",
+          "catalegId": "cervol",
+          "sorpresa": {
+            "tipus": "salta",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "SALT!"
+          }
+        },
+        {
+          "id": "n3-b06-aneguet",
+          "nivell": 3,
+          "origen": "ANEGUET",
+          "opcions": [
+            "aneguet",
+            "anegu",
+            "aneguets"
+          ],
+          "correcta": "aneguet",
+          "catalegId": "aneguet-goma",
+          "sorpresa": {
+            "tipus": "brunzit",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "SALT!"
+          }
+        },
+        {
+          "id": "n3-b07-estrel",
+          "nivell": 3,
+          "origen": "ESTRELLA",
+          "opcions": [
+            "estrella",
+            "estela",
+            "estalla"
+          ],
+          "correcta": "estrella",
+          "catalegId": "estrella-fil",
+          "sorpresa": {
+            "tipus": "brillantor",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "BRILLA!"
+          }
+        },
+        {
+          "id": "n3-b08-boira",
+          "nivell": 3,
+          "origen": "BOIRA",
+          "opcions": [
+            "boira",
+            "boiro",
+            "barba"
+          ],
+          "correcta": "boira",
+          "catalegId": "boira",
+          "sorpresa": {
+            "tipus": "salta",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "SUAU…"
+          }
+        },
+        {
+          "id": "n3-b09-clauer",
+          "nivell": 3,
+          "origen": "CLAUER",
+          "opcions": [
+            "clauer",
+            "claver",
+            "claues"
+          ],
+          "correcta": "clauer",
+          "catalegId": "clauer-misterios",
+          "sorpresa": {
+            "tipus": "brillantor",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "CLIC!"
+          }
+        },
+        {
+          "id": "n3-b10-corona",
+          "nivell": 3,
+          "origen": "CORONA",
+          "opcions": [
+            "corona",
+            "carona",
+            "coruna"
+          ],
+          "correcta": "corona",
+          "catalegId": "corona-paper",
+          "sorpresa": {
+            "tipus": "confeti",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "REIAL!"
+          }
+        },
+        {
+          "id": "n3-b11-culler",
+          "nivell": 3,
+          "origen": "CULLERA",
+          "opcions": [
+            "cullera",
+            "callera",
+            "cullira"
+          ],
+          "correcta": "cullera",
+          "catalegId": "cullera-daurada",
+          "sorpresa": {
+            "tipus": "brillantor",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "OR!"
+          }
+        },
+        {
+          "id": "n3-b12-mussol",
+          "nivell": 3,
+          "origen": "MUSSOL",
+          "opcions": [
+            "mussol",
+            "musol",
+            "missol"
+          ],
+          "correcta": "mussol",
+          "catalegId": "buho",
+          "sorpresa": {
+            "tipus": "salta",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "UUU!"
+          }
+        },
+        {
+          "id": "n3-b13-bolet",
+          "nivell": 3,
+          "origen": "BOLET",
+          "opcions": [
+            "bolet",
+            "boler",
+            "boles"
+          ],
+          "correcta": "bolet",
+          "catalegId": "seta",
+          "sorpresa": {
+            "tipus": "brunzit",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "AL BOSC!"
+          }
+        },
+        {
+          "id": "n3-b14-pilota",
+          "nivell": 3,
+          "origen": "PILOTA",
+          "opcions": [
+            "pilota",
+            "palota",
+            "pulota"
+          ],
+          "correcta": "pilota",
+          "catalegId": "pilota-colors",
+          "sorpresa": {
+            "tipus": "salta",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "BOT!"
+          }
+        },
+        {
+          "id": "n3-b15-fulla",
+          "nivell": 3,
+          "origen": "FULLA",
+          "opcions": [
+            "fulla",
+            "falla",
+            "filla"
+          ],
+          "correcta": "fulla",
+          "catalegId": "fulla-verda",
+          "sorpresa": {
+            "tipus": "brunzit",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "VERDA!"
+          }
+        },
+        {
+          "id": "n3-b16-bruna",
+          "nivell": 3,
+          "origen": "BRUNA",
+          "opcions": [
+            "bruna",
+            "brana",
+            "brina"
+          ],
+          "correcta": "bruna",
+          "catalegId": "bruna",
+          "sorpresa": {
+            "tipus": "salta",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "HOLA!"
+          }
+        },
+        {
+          "id": "n3-b17-monstr",
+          "nivell": 3,
+          "origen": "MONSTRE",
+          "opcions": [
+            "monstre",
+            "monstra",
+            "monstru"
+          ],
+          "correcta": "monstre",
+          "catalegId": "monstret",
+          "sorpresa": {
+            "tipus": "salta",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "GUAU!"
+          }
+        },
+        {
+          "id": "n3-b18-nàcar",
+          "nivell": 3,
+          "origen": "NÀCAR",
+          "opcions": [
+            "nàcar",
+            "nacar",
+            "nàger"
+          ],
+          "correcta": "nàcar",
+          "catalegId": "nacar",
+          "sorpresa": {
+            "tipus": "brillantor",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "BRILLA!"
+          }
+        },
+        {
+          "id": "n3-b19-barret",
+          "nivell": 3,
+          "origen": "BARRET",
+          "opcions": [
+            "barret",
+            "borret",
+            "berret"
+          ],
+          "correcta": "barret",
+          "catalegId": "barret-drac",
+          "sorpresa": {
+            "tipus": "salta",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "DRAC!"
+          }
+        },
+        {
+          "id": "n3-b20-bombet",
+          "nivell": 3,
+          "origen": "BOMBETA",
+          "opcions": [
+            "bombeta",
+            "bambeta",
+            "bimbeta"
+          ],
+          "correcta": "bombeta",
+          "catalegId": "bombeta-llum",
+          "sorpresa": {
+            "tipus": "brillantor",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "LLUM!"
+          }
+        }
+      ]
+    },
+    {
+      "nivell": 4,
+      "nom": "FRASES ENCANTADES",
+      "rondes": [
+        {
+          "id": "n4-b01-1",
+          "nivell": 4,
+          "origen": "EL GAT DORM",
+          "opcions": [
+            "el gat dorm",
+            "el got dorm",
+            "la gat dorm"
+          ],
+          "correcta": "el gat dorm",
+          "catalegId": "gat",
+          "sorpresa": {
+            "tipus": "miol",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "SSH…"
+          },
+          "nota": "transformació íntegra majúscules → minúscules (frase completa)"
+        },
+        {
+          "id": "n4-b02-2",
+          "nivell": 4,
+          "origen": "EL DRAC VOL",
+          "opcions": [
+            "el drac vol",
+            "el drac val",
+            "la drac vol"
+          ],
+          "correcta": "el drac vol",
+          "catalegId": "drac",
+          "sorpresa": {
+            "tipus": "salta",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "UP!"
+          },
+          "nota": "transformació íntegra majúscules → minúscules (frase completa)"
+        },
+        {
+          "id": "n4-b03-3",
+          "nivell": 4,
+          "origen": "EL CONILL SALTA",
+          "opcions": [
+            "el conill salta",
+            "el conill solta",
+            "el conil salta"
+          ],
+          "correcta": "el conill salta",
+          "catalegId": "conill",
+          "sorpresa": {
+            "tipus": "salta",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "BUF!"
+          },
+          "nota": "transformació íntegra majúscules → minúscules (frase completa)"
+        },
+        {
+          "id": "n4-b04-4",
+          "nivell": 4,
+          "origen": "LA NENA RIU",
+          "opcions": [
+            "la nena riu",
+            "la nena ru",
+            "el nena riu"
+          ],
+          "correcta": "la nena riu",
+          "catalegId": "nena",
+          "sorpresa": {
+            "tipus": "salta",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "HA HA!"
+          },
+          "nota": "transformació íntegra majúscules → minúscules (frase completa)"
+        },
+        {
+          "id": "n4-b05-5",
+          "nivell": 4,
+          "origen": "EL MOIX FA MIAU",
+          "opcions": [
+            "el moix fa miau",
+            "el moix miau",
+            "la moix fa miau"
+          ],
+          "correcta": "el moix fa miau",
+          "catalegId": "moix",
+          "sorpresa": {
+            "tipus": "miol",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "MIAU!"
+          },
+          "nota": "transformació íntegra majúscules → minúscules (frase completa)"
+        },
+        {
+          "id": "n4-b06-bolet",
+          "nivell": 4,
+          "origen": "EL BOLET SURT",
+          "opcions": [
+            "el bolet surt",
+            "el bolet sort",
+            "la bolet surt"
+          ],
+          "correcta": "el bolet surt",
+          "catalegId": "seta",
+          "sorpresa": {
+            "tipus": "brunzit",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "AMUNT!"
+          },
+          "nota": "transformació íntegra majúscules → minúscules (frase completa)"
+        },
+        {
+          "id": "n4-b08-8",
+          "nivell": 4,
+          "origen": "LA BOIRA ARRIBA",
+          "opcions": [
+            "la boira arriba",
+            "la boira arrib",
+            "el boira arriba"
+          ],
+          "correcta": "la boira arriba",
+          "catalegId": "boira",
+          "sorpresa": {
+            "tipus": "splash",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "SUAU…"
+          },
+          "nota": "transformació íntegra majúscules → minúscules (frase completa)"
+        },
+        {
+          "id": "n4-b09-mussol",
+          "nivell": 4,
+          "origen": "EL MUSSOL FA UUU",
+          "opcions": [
+            "el mussol fa uuu",
+            "el mussol uuu",
+            "el mussol fa uu"
+          ],
+          "correcta": "el mussol fa uuu",
+          "catalegId": "buho",
+          "sorpresa": {
+            "tipus": "salta",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "NIT!"
+          },
+          "nota": "transformació íntegra majúscules → minúscules (frase completa)"
+        },
+        {
+          "id": "n4-b10-10",
+          "nivell": 4,
+          "origen": "LA CORONA BRILLA",
+          "opcions": [
+            "la corona brilla",
+            "la corona brila",
+            "el corona brilla"
+          ],
+          "correcta": "la corona brilla",
+          "catalegId": "corona-paper",
+          "sorpresa": {
+            "tipus": "confeti",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "REIAL!"
+          },
+          "nota": "transformació íntegra majúscules → minúscules (frase completa)"
+        },
+        {
+          "id": "n4-b11-11",
+          "nivell": 4,
+          "origen": "EL LLAÇ BRILLA",
+          "opcions": [
+            "el llaç brilla",
+            "el llac brilla",
+            "la llaç brilla"
+          ],
+          "correcta": "el llaç brilla",
+          "catalegId": "llac-llibre",
+          "sorpresa": {
+            "tipus": "brillantor",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "OR!"
+          },
+          "nota": "transformació íntegra majúscules → minúscules (frase completa)"
+        },
+        {
+          "id": "n4-b12-12",
+          "nivell": 4,
+          "origen": "L'OLLA FUMEGA",
+          "opcions": [
+            "l'olla fumega",
+            "la olla fumega",
+            "l'olla fumiga"
+          ],
+          "correcta": "l'olla fumega",
+          "catalegId": "olla-fum",
+          "sorpresa": {
+            "tipus": "splash",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "PUF!"
+          },
+          "nota": "transformació íntegra majúscules → minúscules (frase completa)"
+        },
+        {
+          "id": "n4-b13-13",
+          "nivell": 4,
+          "origen": "LA LLUM BRILLA",
+          "opcions": [
+            "la llum brilla",
+            "la llum brillen",
+            "la llum brila"
+          ],
+          "correcta": "la llum brilla",
+          "catalegId": "bombeta-llum",
+          "sorpresa": {
+            "tipus": "brillantor",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "CLAR!"
+          },
+          "nota": "transformació íntegra majúscules → minúscules (frase completa)"
+        },
+        {
+          "id": "n4-b14-14",
+          "nivell": 4,
+          "origen": "LA PILOTA RODA",
+          "opcions": [
+            "la pilota roda",
+            "la pilota ruda",
+            "el pilota roda"
+          ],
+          "correcta": "la pilota roda",
+          "catalegId": "pilota-colors",
+          "sorpresa": {
+            "tipus": "salta",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "BOT!"
+          },
+          "nota": "transformació íntegra majúscules → minúscules (frase completa)"
+        },
+        {
+          "id": "n4-b15-15",
+          "nivell": 4,
+          "origen": "EL CÉRVOL SALTA",
+          "opcions": [
+            "el cérvol salta",
+            "el cervol salta",
+            "la cérvol salta"
+          ],
+          "correcta": "el cérvol salta",
+          "catalegId": "cervol",
+          "sorpresa": {
+            "tipus": "salta",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "U!"
+          },
+          "nota": "transformació íntegra majúscules → minúscules (frase completa)"
+        },
+        {
+          "id": "n4-b16-16",
+          "nivell": 4,
+          "origen": "LA BRUNA DORM",
+          "opcions": [
+            "la bruna dorm",
+            "la bruna dron",
+            "el bruna dorm"
+          ],
+          "correcta": "la bruna dorm",
+          "catalegId": "bruna",
+          "sorpresa": {
+            "tipus": "salta",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "SSH…"
+          },
+          "nota": "transformació íntegra majúscules → minúscules (frase completa)"
+        },
+        {
+          "id": "n4-b17-17",
+          "nivell": 4,
+          "origen": "EL DRAC RIU",
+          "opcions": [
+            "el drac riu",
+            "el drac ri",
+            "la drac riu"
+          ],
+          "correcta": "el drac riu",
+          "catalegId": "drac",
+          "sorpresa": {
+            "tipus": "salta",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "HA HA!"
+          },
+          "nota": "transformació íntegra majúscules → minúscules (frase completa)"
+        },
+        {
+          "id": "n4-b18-18",
+          "nivell": 4,
+          "origen": "LA FULLA CAU",
+          "opcions": [
+            "la fulla cau",
+            "la fulla cou",
+            "el fulla cau"
+          ],
+          "correcta": "la fulla cau",
+          "catalegId": "fulla-verda",
+          "sorpresa": {
+            "tipus": "brunzit",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "TAC!"
+          },
+          "nota": "transformació íntegra majúscules → minúscules (frase completa)"
+        },
+        {
+          "id": "n4-b19-estrella",
+          "nivell": 4,
+          "origen": "L'ESTRELLA BRILLA",
+          "opcions": [
+            "l'estrella brilla",
+            "l'estrella brillen",
+            "la estrella brilla"
+          ],
+          "correcta": "l'estrella brilla",
+          "catalegId": "estrella-fil",
+          "sorpresa": {
+            "tipus": "brillantor",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "LLUENT!"
+          },
+          "nota": "transformació íntegra majúscules → minúscules (frase completa)"
+        },
+        {
+          "id": "n4-b20-20",
+          "nivell": 4,
+          "origen": "LA MAGDALENA DESAPAREIX",
+          "opcions": [
+            "la magdalena desapareix",
+            "la magdalena desaparex",
+            "el magdalena desapareix"
+          ],
+          "correcta": "la magdalena desapareix",
+          "catalegId": "magdalena",
+          "sorpresa": {
+            "tipus": "confeti",
+            "durada": 2000
+          },
+          "llibre": {
+            "glob": "OPS!"
+          },
+          "nota": "transformació íntegra majúscules → minúscules (frase completa)"
+        }
+      ]
+    }
+  ]
+}
