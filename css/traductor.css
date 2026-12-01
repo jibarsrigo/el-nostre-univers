@@ -97,7 +97,7 @@
   position: relative;
   border-radius: 8px;
   overflow: hidden;
-  background: url("assets/jocs-traductor/traductor-hub-vinyeta.webp") center/cover no-repeat;
+  background: url("../assets/jocs-traductor/traductor-hub-vinyeta.webp") center/cover no-repeat;
 }
 
 .tm-acces-title {
@@ -576,7 +576,7 @@
   height: var(--tm-tile-h);
   padding: 0.55rem 1.5rem;
   border: none;
-  background: url("assets/jocs-traductor/traductor-fitxa-marc.webp") center/100% 100% no-repeat;
+  background: url("../assets/jocs-traductor/traductor-fitxa-marc.webp") center/100% 100% no-repeat;
   font-size: clamp(1.05rem, 2.8vw, 1.5rem);
   font-weight: 700;
   line-height: 1.2;

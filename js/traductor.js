@@ -31,7 +31,7 @@ function tmMount(){
   const root=app.querySelector('#tm-mount');
   if(!root||root.dataset.tmReady==='1')return;
   root.dataset.tmReady='1';
-  TraductorMagic.init(root,jocs.traductor.data,{resolveAsset:p=>strip(p)});
+  TraductorMagic.init(root,jocs.traductor.data,{resolveAsset:p=>p});
 }
 
 const hotspotTraductor=hotspot;
