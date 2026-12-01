@@ -394,7 +394,8 @@
 
       setOrigenButton(origenBtn, round.origen, state.nivell);
       origenBtn.classList.remove("is-selected");
-      setTraceReady(false);
+      state.origenSelected = false;
+      setTraceReady(true);
       screenP3.classList.toggle("tm-p3--n4", isNivell4(state.nivell));
       globEl.textContent = round.llibre && round.llibre.glob ? round.llibre.glob : "";
       globEl.classList.remove("is-visible");
