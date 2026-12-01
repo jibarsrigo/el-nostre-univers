@@ -95,9 +95,7 @@
 .tm-p1,
 .tm-p2 {
   position: relative;
-  border-radius: 8px;
   overflow: hidden;
-  background: #140a24;
 }
 
 .tm-p1-bg,
@@ -107,6 +105,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   pointer-events: none;
   z-index: 0;
 }
@@ -141,6 +140,65 @@
 
 .tm-p2--access .tm-acces-veil {
   background: rgba(24, 12, 38, 0.42);
+}
+
+.f2-scene--traductor-acces {
+  align-items: stretch;
+  padding: 52px 0 8px;
+  overflow: hidden;
+}
+
+.f2-scene--traductor-acces .f2-window--traductor {
+  width: 100%;
+  max-width: none;
+  flex: 1;
+  min-height: 0;
+  padding: 0;
+  gap: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.f2-scene--traductor-acces .f2-illustrated--traductor {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  align-items: stretch;
+  justify-content: stretch;
+}
+
+.f2-scene--traductor-acces .tm-app {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  padding: 0;
+  justify-content: stretch;
+}
+
+.tm-stage-wrap--acces {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  aspect-ratio: unset;
+  flex: 1;
+  min-height: calc(100dvh - 118px);
+}
+
+.tm-stage-wrap--acces .tm-p1,
+.tm-stage-wrap--acces .tm-p2 {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+
+.tm-stage-wrap--acces .tm-p1 .tm-acces-title,
+.tm-stage-wrap--acces .tm-p2 .tm-acces-title,
+.tm-stage-wrap--acces .tm-btn-comencar,
+.tm-stage-wrap--acces .tm-level-grid,
+.tm-stage-wrap--acces .tm-acces-back,
+.tm-stage-wrap--acces .tm-acces-veil,
+.tm-stage-wrap--acces .dif-ready {
+  z-index: 5;
 }
 
 .tm-acces-title {

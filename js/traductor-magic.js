@@ -274,10 +274,14 @@
 
     function setScreen(name) {
       screen = name;
+      const acces = name === "p1" || name === "p2";
       screenP1.classList.toggle("is-active", name === "p1");
       screenP2.classList.toggle("is-active", name === "p2");
       screenP3.classList.toggle("is-active", name === "p3");
       if (p5Bar) p5Bar.classList.remove("is-visible");
+      const scene = root.closest(".f2-scene--traductor");
+      if (scene) scene.classList.toggle("f2-scene--traductor-acces", acces);
+      stageWrap.classList.toggle("tm-stage-wrap--acces", acces);
     }
 
     function levelName(n) {
@@ -580,7 +584,7 @@
       const el = document.createElement("div");
       el.className = "tm-screen tm-p1 tm-p1--access";
       const bgSrc = resolveAsset(
-        "assets/jocs-traductor/traductor-escenari-base.webp"
+        "assets/jocs-traductor/traductor-hub-vinyeta.webp"
       );
       const thumbSrc = resolveAsset(
         "assets/jocs-traductor/traductor-hub-vinyeta.webp"
@@ -619,7 +623,7 @@
       const el = document.createElement("div");
       el.className = "tm-screen tm-p2 tm-p2--access";
       const bgSrc = resolveAsset(
-        "assets/jocs-traductor/traductor-escenari-base.webp"
+        "assets/jocs-traductor/traductor-hub-vinyeta.webp"
       );
       el.innerHTML =
         '<img class="tm-p2-bg" src="' +

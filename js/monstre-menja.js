@@ -126,7 +126,8 @@ function mmF2Wrap(stage,actions,prep){
   const prepCls=prep?' f2-scene--monstre-menja-prep':'';
   const title=prep?'':mmGaActive()?'MONSTRET · LA GRAN AVENTURA':'EL MONSTRE QUE MENJA LLIBRES';
   const titleHtml=title?`<h2 class="monstre-menja-title">${title}</h2>`:'';
-  return `<div class="f2-scene f2-scene--monstre-menja f2-scene--monstre-lm${prepCls}" style="background:#0a0614">${topbar(state.place)}<div class="f2-window f2-window--monstre-menja">${titleHtml}<div class="f2-illustrated f2-illustrated--monstre-menja f2-illustrated--monstre-lm">${stage}</div><div class="f2-actions f2-actions--monstre-menja">${actions}</div></div></div>`;
+  const bg=prep?`background-image:linear-gradient(90deg,#1d1536c4,#1d1536b8),url('${IMG('biblioteca')}');background-size:cover;background-position:center`:'background:#0a0614';
+  return `<div class="f2-scene f2-scene--monstre-menja f2-scene--monstre-lm${prepCls}" style="${bg}">${topbar(state.place)}<div class="f2-window f2-window--monstre-menja">${titleHtml}<div class="f2-illustrated f2-illustrated--monstre-menja f2-illustrated--monstre-lm">${stage}</div><div class="f2-actions f2-actions--monstre-menja">${actions}</div></div></div>`;
 }
 
 function mmHubThumbHtml(){
