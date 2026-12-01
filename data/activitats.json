@@ -119,7 +119,7 @@
     },
     {
       "id": "monstre-menja",
-      "nom": "EL MONSTRE QUE MENJA LLIBRES",
+      "nom": "EL MONSTRE QUE MENJA PARAULES",
       "familia": "lectura",
       "ubicacio": {
         "sala": "biblioteca",

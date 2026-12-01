@@ -476,7 +476,7 @@
 @media(max-height:540px){.dif-done-card{gap:10px;padding:12px 16px}.dif-done-msg{font-size:clamp(18px,3.2vw,26px)}.dif-done-stars .ombres-star{width:clamp(40px,10vmin,56px);height:clamp(40px,10vmin,56px)}.dif-done-obj,.dif-done-objs-row--3 .dif-done-obj{max-width:clamp(68px,14vmin,96px)}.dif-done-objs--row{gap:clamp(2px,.5vw,5px)}.dif-done-objs--row .dif-done-obj{padding:clamp(2px,.45vw,4px);border-radius:8px}.dif-done-btns .ombres-level-btn--primary{min-height:46px}.dif-done-btns .ombres-level-btn--secondary{min-height:42px}}
 @media(max-width:700px){.f2-scene.jocs-diferencies .f2-illustrated{min-height:min(58dvh,520px)}.dif-stage{flex-direction:column}}
 
-/* —— EL MONSTRE QUE MENJA LLIBRES —— */
+/* —— EL MONSTRE QUE MENJA PARAULES —— */
 .f2-scene--monstre-menja:not(.f2-scene--monstre-menja-prep){align-items:stretch;padding:48px 6px 6px;background:#0a0614!important}
 .f2-scene--monstre-menja-prep{align-items:center;padding:52px 10px 14px;background-size:cover!important;background-position:center!important}
 .f2-scene--monstre-menja-prep .f2-window--monstre-menja{width:min(560px,94%);max-height:fit-content;flex:0 0 auto;padding:0;gap:0;overflow:visible;border:none;background:transparent;box-shadow:none;border-radius:0}
