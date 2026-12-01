@@ -6,7 +6,7 @@ const f2Pics={monster:['monstret.svg','monstret-2.svg','monstret-3.svg'],rabbit:
 const names2={school:'L’ESCOLA DE LA LLUM',monster:'EL MONSTRET MENJAPÀGINES',rabbit:'EL CONILL VALENT',nest:'EL NIU DEL BOSC',pairs:'LES PARELLES MÀGIQUES',words:'PARAULES SECRETES',search:'EL BOSC AMAGAT',spell:'LA SALA DELS ENCANTERIS',quest:'LA LLUM DEL BOSC',finale:'LA FESTA DE LES ESTRELLES'};
 const actionOld=actionF1, hotspotOld=hotspotF1;
 // Entrades noves col·locades sobre elements visibles de la il·lustració original.
-hotspots.library.push(['monster','LLIBRES MOSSEGATS AL TERRA','rect',[120,705,455,925]],['rabbit','EL CONILL QUE DORM','rect',[55,755,285,932]]);
+hotspots.library.push(['monster','LLIBRES MOSSEGATS AL TERRA','rect',[298,712,492,868]],['rabbit','EL CONILL QUE DORM','rect',[55,755,285,932]]);
 hotspots.tower.push(['nest','LA FINESTRA DEL BOSC','rect',[308,50,630,228]],['pairs','ELS OBJECTES MÀGICS','rect',[900,570,1065,805]],['words','ELS LLIBRES DE PARAULES','rect',[8,24,220,420]],['lupa','LA LUPA MÀGICA','rect',[680,600,870,780]]);
 hotspots.workshop.push(['search','LA CAPSA DE JOCS','rect',[1235,310,1455,445]]);
 // El mussol de la torre condueix a l'escola (la carta antiga és a la biblioteca).
