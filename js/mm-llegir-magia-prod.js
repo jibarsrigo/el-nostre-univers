@@ -122,6 +122,7 @@ function cardWordClass(word) {
   const t = String(word || '');
   if (t.includes(' ')) return ' mmpt-card-word--multiline';
   if (t.length >= 10) return ' mmpt-card-word--wide';
+  if (t.length >= 7) return ' mmpt-card-word--med';
   return '';
 }
 
