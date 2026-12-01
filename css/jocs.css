@@ -482,8 +482,6 @@
 .f2-window--monstre-menja{width:min(100%,1100px);gap:6px;padding:4px 8px 8px;border:none;background:transparent;box-shadow:none}
 .f2-illustrated--monstre-menja{min-height:min(72dvh,680px);width:100%}
 .monstre-menja-title{margin:0 0 4px;font-size:clamp(15px,2vw,20px);color:#ffe4a8;text-align:center;font-family:Georgia,serif}
-.monstre-menja-hub{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(12px,3vw,24px);padding:8px}
-.monstre-menja-hub-btns{display:flex;flex-direction:column;gap:12px;min-width:min(100%,320px)}
 .monstre-menja-stage{position:relative;width:100%;aspect-ratio:16/9;max-height:min(72dvh,680px);background:var(--mm-bg) center/cover no-repeat;border-radius:16px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,220,150,.12)}
 .monstre-menja-dec{position:absolute;transform:translate(-50%,-50%);height:auto;pointer-events:none;object-fit:contain}
 .monstre-menja-dec--sway{animation:mm-dec-sway 6s ease-in-out infinite}

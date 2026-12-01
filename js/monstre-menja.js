@@ -109,10 +109,13 @@ function mmF2Wrap(stage,actions,prep){
   return `<div class="f2-scene f2-scene--monstre-menja f2-scene--monstre-lm${prepCls}" style="background:#0a0614">${topbar(state.place)}<div class="f2-window f2-window--monstre-menja"><h2 class="monstre-menja-title">${title}</h2><div class="f2-illustrated f2-illustrated--monstre-menja f2-illustrated--monstre-lm">${stage}</div><div class="f2-actions f2-actions--monstre-menja">${actions}</div></div></div>`;
 }
 
+const MM_HUB_THUMB='imagenes/jocs-monstre/monstret-famolenc.webp';
+function mmHubThumbHtml(){
+  return `<span class="jocs-lupa-card-thumb" aria-hidden="true"><img class="jocs-lupa-card-bg" src="${MM_HUB_THUMB}" alt="" decoding="async" draggable="false"></span>`;
+}
 function monsterHubScene(){
-  const art=art2('personatges/personatge-monstret.webp','El monstret de la biblioteca','f2-character');
-  const body=`<div class="monstre-menja-hub"><div class="monstre-menja-hub-art">${art}</div><div class="monstre-menja-hub-btns"><button type="button" class="f2-btn f2-btn--cartes-primary" data-action="mm-open-joc">DONA MENJAR AL MONSTRET</button><button type="button" class="f2-btn" data-action="monster-open-story">LA HISTÒRIA DEL LLIBRE MOSSEGAT</button></div></div>`;
-  return f2Scene('LLIBRES MOSSEGATS',body,'<p>EL MONSTRET TÉ FAM DE PARAULES!</p>',f2btn('← BIBLIOTECA','monster-hub-library'),'biblioteca','f2-monster-hub');
+  const menu=`<div class="jocs-lupa-menu">${jocsLupaCard('mm-open-joc','DONA MENJAR AL MONSTRET',mmHubThumbHtml())}</div>`;
+  return f2Scene('LLIBRES MOSSEGATS',menu,'<p>EL MONSTRET TÉ FAM DE PARAULES!</p>',f2btn('← BIBLIOTECA','monster-hub-library'),'biblioteca','jocs-lupa');
 }
 
 function jocsMonstreMenjaScene(){
@@ -162,7 +165,6 @@ action=function(id){
   case'monster-skip-story':mmHubUnlock();state.step=0;go('monsterHub');return;
   case'monster-hub-go':go('monsterHub');return;
   case'monster-hub-library':nav('library');return;
-  case'monster-open-story':state.step=0;go('monster');return;
   case'mm-open-joc':ensureMonstreMenja(()=>{jocs.monstreMenja.context={mode:'lliure'};jocs.monstreMenja.phase='pickLevel';go('jocsMonstreMenja')});return;
   case'mm-play-level-0':case'mm-play-level-1':case'mm-play-level-2':case'mm-play-level-3':{
     const n=Number(id.slice(-1));
