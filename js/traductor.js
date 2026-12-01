@@ -29,10 +29,8 @@ function jocsTraductorMagicScene(){
 function tmMount(){
   if(state.place!=='jocsTraductorMagic'||!jocs.traductor.data||typeof TraductorMagic==='undefined')return;
   const root=app.querySelector('#tm-mount');
-  if(!root)return;
-  const gen=String(root.dataset.tmGen!=null?root.dataset.tmGen:jocs.traductor.mountGen);
-  if(root.dataset.tmMounted===gen)return;
-  root.dataset.tmMounted=gen;
+  if(!root||root.dataset.tmReady==='1')return;
+  root.dataset.tmReady='1';
   TraductorMagic.init(root,jocs.traductor.data,{resolveAsset:p=>p});
 }
 

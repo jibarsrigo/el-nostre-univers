@@ -13,11 +13,6 @@
   const DOUBLE_TAP_MS = 900;
   const HIT_R = 40;
 
-  const TM_ESCENARI_SRC =
-    "assets/jocs-traductor/traductor-escenari-base.webp";
-  const TM_HUB_THUMB_SRC =
-    "assets/jocs-traductor/traductor-hub-vinyeta.webp";
-
   const BOOK_SRC = {
     neutral: "assets/jocs-traductor/llibre-encantat-neutral.webp",
     content: "assets/jocs-traductor/llibre-encantat-content.webp",
@@ -584,8 +579,12 @@
     function buildP1() {
       const el = document.createElement("div");
       el.className = "tm-screen tm-p1 tm-p1--access";
-      const bgSrc = resolveAsset(TM_ESCENARI_SRC);
-      const thumbSrc = resolveAsset(TM_HUB_THUMB_SRC);
+      const bgSrc = resolveAsset(
+        "assets/jocs-traductor/traductor-escenari-base.webp"
+      );
+      const thumbSrc = resolveAsset(
+        "assets/jocs-traductor/traductor-hub-vinyeta.webp"
+      );
       const foxSrc = resolveAsset(
         "imagenes/personatges/personatge-guineu.webp"
       );
@@ -619,7 +618,9 @@
     function buildP2() {
       const el = document.createElement("div");
       el.className = "tm-screen tm-p2 tm-p2--access";
-      const bgSrc = resolveAsset(TM_ESCENARI_SRC);
+      const bgSrc = resolveAsset(
+        "assets/jocs-traductor/traductor-escenari-base.webp"
+      );
       el.innerHTML =
         '<img class="tm-p2-bg" src="' +
         bgSrc +
@@ -656,7 +657,7 @@
     function buildP3() {
       const bg = document.createElement("img");
       bg.className = "tm-scene-bg";
-      bg.src = resolveAsset(TM_ESCENARI_SRC);
+      bg.src = resolveAsset("assets/jocs-traductor/traductor-escenari-base.webp");
       bg.alt = "";
       screenP3.appendChild(bg);
 
@@ -891,7 +892,6 @@
       state.indexActual = persist.partida.indexActual;
       state.seedsOpcions = Object.assign({}, persist.partida.seedsOpcions);
     }
-    /* Reprendre només des de p2 (tria nivell): mateix atril que menús, sense salt a p3 */
     setScreen("p1");
 
     const api = {
