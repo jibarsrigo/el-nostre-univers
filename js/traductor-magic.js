@@ -632,8 +632,10 @@
       hud.className = "tm-hud";
       hud.innerHTML =
         '<button type="button" class="tm-back-p2" aria-label="Nivells">←</button>' +
-        '<span class="tm-hud-round"></span>' +
+        '<div class="tm-hud-center">' +
         '<span class="tm-hud-level"></span>' +
+        '<span class="tm-hud-round"></span>' +
+        '</div>' +
         '<span class="tm-hud-stars"></span>';
       screenP3.appendChild(hud);
 

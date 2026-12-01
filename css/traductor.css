@@ -279,12 +279,22 @@
   top: 0.5rem;
   left: 0.5rem;
   right: 0.5rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 0.5rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.35rem;
   z-index: 5;
   pointer-events: none;
+}
+
+.tm-hud-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-self: center;
+  gap: 0.3rem;
+  max-width: min(72vw, 22rem);
+  text-align: center;
 }
 
 .tm-hud span {
@@ -294,6 +304,20 @@
   font-weight: 700;
   font-size: clamp(0.75rem, 2vw, 0.95rem);
   pointer-events: auto;
+}
+
+.tm-hud-level {
+  font-size: clamp(0.8rem, 2.1vw, 1.05rem);
+  letter-spacing: 0.04em;
+}
+
+.tm-hud-round {
+  font-size: clamp(0.72rem, 1.75vw, 0.9rem);
+  opacity: 0.95;
+}
+
+.tm-hud-stars {
+  justify-self: end;
 }
 
 .tm-back-p2 {
