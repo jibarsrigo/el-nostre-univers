@@ -479,13 +479,18 @@
 /* —— EL MONSTRE QUE MENJA LLIBRES —— */
 .f2-scene--monstre-menja{align-items:stretch;padding:48px 6px 6px;background:#0a0614!important}
 .f2-scene--monstre-menja-prep{align-items:center;padding:52px 10px 14px}
+.f2-scene--monstre-menja-prep .f2-window--monstre-menja{width:min(560px,94%);max-height:fit-content;flex:0 0 auto;padding:0;gap:0;overflow:visible;border:none;background:transparent;box-shadow:none;border-radius:0}
+.f2-scene--monstre-menja-prep .monstre-menja-title{display:none}
+.f2-scene--monstre-menja-prep .f2-illustrated--monstre-menja{flex:0 0 auto;min-height:auto;height:auto;width:100%;background:transparent;box-shadow:none}
+.f2-scene--monstre-menja-prep .f2-illustrated--monstre-menja:has(.dif-ready),.f2-scene--monstre-menja-prep .f2-illustrated--monstre-menja:has(.conte-wait){min-height:auto}
 .f2-scene--monstre-menja-prep .f2-actions--monstre-menja{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:4px;width:100%}
 .f2-scene--monstre-menja-prep .f2-actions--monstre-menja .ombres-level-btn--secondary{width:min(100%,340px);max-width:340px}
 .f2-scene--monstre-menja-prep .f2-illustrated:has(.dif-ready){min-height:auto}
 .f2-scene--monstre-menja-prep .dif-ready{min-height:auto;height:auto;padding:clamp(4px,1.2vw,10px)}
+@media(max-width:700px){.f2-scene--monstre-menja-prep{padding:48px 8px 12px}.f2-scene--monstre-menja-prep .f2-window--monstre-menja{width:min(560px,96%)}}
 .dif-ready--monstre-entry .dif-ready-card{gap:clamp(8px,1.6vh,14px);padding:clamp(14px,2.8vw,22px) clamp(12px,2.6vw,18px);width:min(96%,480px)}
 .dif-ready--monstre-entry .dif-ready-title{margin:0;font-size:clamp(17px,2.7vw,24px);line-height:1.1}
-.dif-ready--monstre-entry .mm-prep-thumb-wrap{width:min(100%,220px);margin:0 auto;display:flex;justify-content:center}
+.dif-ready--monstre-entry .mm-prep-thumb-wrap{width:min(100%,220px);margin:0 auto;display:flex;justify-content:center;align-items:center}
 .dif-ready--monstre-entry .mm-prep-thumb{max-height:min(16vh,142px);object-fit:contain;border-radius:12px;box-shadow:0 4px 22px rgba(0,0,0,.5),0 0 24px rgba(255,220,140,.2)}
 .dif-ready--monstre-entry .ombres-prep-guide--entry{width:100%;max-width:min(100%,300px);margin:0 auto}
 .dif-ready--monstre-entry .ombres-prep-guide--entry .ombres-prep-friend{width:clamp(48px,9vw,64px)}

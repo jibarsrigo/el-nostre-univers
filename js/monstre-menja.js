@@ -82,6 +82,8 @@ function mmStarsSessionHtml(lit){
   return typeof jocsSessionLevelStarsHtml==='function'?jocsSessionLevelStarsHtml(lit,false):'';
 }
 
+const MM_HUB_THUMB='imagenes/jocs-monstre/monstret-famolenc.webp';
+
 function mmPrepHubBtn(){
   return typeof ombresLevelBtn==='function'?ombresLevelBtn('↩ MENÚ MONSTRET','monster-hub-go','secondary'):f2back();
 }
@@ -90,13 +92,12 @@ function mmPrepGuideHtml(){
   return `<div class="ombres-prep-guide ombres-prep-guide--entry"><div class="ombres-prep-guide-row"><figure class="ombres-prep-friend f2-pairs-friend f2-pairs-friend--mid" aria-hidden="true"><img src="${img}" alt="" decoding="async" draggable="false"></figure><p class="ombres-prep-bubble" role="note">${msg}</p></div></div>`;
 }
 function mmPrepThumbHtml(){
-  const src='personatges/personatge-monstret.webp';
-  return `<div class="mm-prep-thumb-wrap" aria-hidden="true"><img class="dif-prep-scene mm-prep-thumb" src="${strip(src)}" alt="" decoding="async" draggable="false"></div>`;
+  return `<div class="mm-prep-thumb-wrap" aria-hidden="true"><img class="dif-prep-scene mm-prep-thumb" src="${MM_HUB_THUMB}" alt="" decoding="async" draggable="false"></div>`;
 }
 function mmPrepReadyHtml(){
   const titleId='mm-prep-title',head='LLEGIR FA MÀGIA',game='EL MONSTRE QUE MENJA LLIBRES';
   const primary=ombresLevelBtn('COMENÇAR','mm-prep-begin','primary');
-  return `<div class="dif-ready dif-ready--monstre-entry" role="region" aria-labelledby="${titleId}"><div class="dif-ready-card"><p id="${titleId}" class="dif-ready-title">${head}</p><span class="visually-hidden">${game}</span>${mmPrepThumbHtml()}${mmPrepGuideHtml()}<div class="dif-ready-btns ombres-level-btns ombres-level-btns--entry"><div class="ombres-level-btns-primary">${primary}</div></div></div></div>`;
+  return `<div class="dif-ready dif-ready--monstre-entry" role="region" aria-labelledby="${titleId}"><div class="dif-ready-card"><p class="dif-ready-game">${game}</p><p id="${titleId}" class="dif-ready-title">${head}</p>${mmPrepThumbHtml()}${mmPrepGuideHtml()}<div class="dif-ready-btns ombres-level-btns ombres-level-btns--entry"><div class="ombres-level-btns-primary">${primary}</div></div></div></div>`;
 }
 function mmNeedsPrep(){return !mmGaActive()&&!jocs.monstreMenja.accessSeen}
 function mmPickLevelHtml(){
@@ -123,11 +124,11 @@ function mmGaVictoryHtml(){
 
 function mmF2Wrap(stage,actions,prep){
   const prepCls=prep?' f2-scene--monstre-menja-prep':'';
-  const title=mmGaActive()?'MONSTRET · LA GRAN AVENTURA':'EL MONSTRE QUE MENJA LLIBRES';
-  return `<div class="f2-scene f2-scene--monstre-menja f2-scene--monstre-lm${prepCls}" style="background:#0a0614">${topbar(state.place)}<div class="f2-window f2-window--monstre-menja"><h2 class="monstre-menja-title">${title}</h2><div class="f2-illustrated f2-illustrated--monstre-menja f2-illustrated--monstre-lm">${stage}</div><div class="f2-actions f2-actions--monstre-menja">${actions}</div></div></div>`;
+  const title=prep?'':mmGaActive()?'MONSTRET · LA GRAN AVENTURA':'EL MONSTRE QUE MENJA LLIBRES';
+  const titleHtml=title?`<h2 class="monstre-menja-title">${title}</h2>`:'';
+  return `<div class="f2-scene f2-scene--monstre-menja f2-scene--monstre-lm${prepCls}" style="background:#0a0614">${topbar(state.place)}<div class="f2-window f2-window--monstre-menja">${titleHtml}<div class="f2-illustrated f2-illustrated--monstre-menja f2-illustrated--monstre-lm">${stage}</div><div class="f2-actions f2-actions--monstre-menja">${actions}</div></div></div>`;
 }
 
-const MM_HUB_THUMB='imagenes/jocs-monstre/monstret-famolenc.webp';
 function mmHubThumbHtml(){
   return `<span class="jocs-lupa-card-thumb" aria-hidden="true"><img class="jocs-lupa-card-bg" src="${MM_HUB_THUMB}" alt="" decoding="async" draggable="false"></span>`;
 }
