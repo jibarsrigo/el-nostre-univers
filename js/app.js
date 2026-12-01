@@ -45,7 +45,8 @@ const rooms={library:'📖 LLEGIM!',tower:'🔎 INVESTIGUEM!',workshop:'🎨 INV
 const strip=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 function nav(place){state.place=place;state.step=0;render()}
 function go(id){state.previous=state.place;state.history.push(state.place);nav(id)}
-function back(){nav(state.history.pop()||'map')}
+function trimHistoryForLibraryExit(){while(state.history.length&&state.history[state.history.length-1]!=='map')state.history.pop();if(state.history[state.history.length-1]==='map')state.history.pop()}
+function back(){if(state.place==='library'){trimHistoryForLibraryExit();return nav('map')}nav(state.history.pop()||'map')}
 function topbar(place){return `<div class="topbar"><div>${place!=='map'&&place!=='welcome'?`<button class="pill icon" data-action="back" aria-label="Tornar enrere">← TORNAR</button>`:''}<button class="pill" data-action="home">⌂ INICI</button></div><div><button class="pill icon" data-action="help" aria-label="Com es juga?">?</button><button class="pill icon" data-action="fullscreen" aria-label="Pantalla completa">${document.fullscreenElement?'⤢':'⛶'}</button></div></div>`}
 const FIREFLY={
 map:{library:[431,405],tower:[989,333],workshop:[1450,477],secret:[1254,712],bridge:[940,614]},

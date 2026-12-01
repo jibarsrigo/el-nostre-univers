@@ -34,6 +34,8 @@ for(const s of scenes)test(()=>{run(`state.place=${JSON.stringify(s)};state.step
 test(()=>{run(`state.history=[];nav('map');hotspot('library');hotspot('book')`);assert.equal(run('state.place'),'book')});
 test(()=>{run(`action('next')`);assert.equal(run('state.step'),1)});
 test(()=>{run(`action('back')`);assert.equal(run('state.place'),'library')});
+test(()=>{run(`state.history=['map','library','monsterHub'];nav('library');action('back')`);assert.equal(run('state.place'),'map');assert.deepEqual(get('state.history'),[]);});
+test(()=>{run(`state.history=['map','library','jocsTraductorMagic'];nav('library');action('back')`);assert.equal(run('state.place'),'map');assert.deepEqual(get('state.history'),[]);});
 test(()=>{run(`nav('tower');hotspot('owl')`);assert.equal(run('state.place'),'school')});
 test(()=>{run(`nav('workshop');hotspot('creature')`);assert.equal(run('state.place'),'f3creator')});
 test(()=>{run(`nav('workshop');hotspot('colors')`);assert.equal(run('state.place'),'f3draw')});
