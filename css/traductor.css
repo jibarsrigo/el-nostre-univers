@@ -127,14 +127,14 @@
   padding: clamp(8px, 2vw, 16px);
 }
 
-.tm-p1--access .tm-btn-comencar {
+.tm-p1--access .tm-btn-comencar.ombres-level-btn {
   position: static;
   transform: none;
   width: 100%;
   min-width: 0;
 }
 
-.tm-p1--access .tm-btn-comencar:active {
+.tm-p1--access .tm-btn-comencar.ombres-level-btn:active {
   transform: translateY(2px);
 }
 
@@ -225,7 +225,7 @@
   opacity: 0.92;
 }
 
-.tm-btn-comencar {
+.tm-btn-comencar:not(.ombres-level-btn) {
   position: absolute;
   left: 50%;
   bottom: 42px;
@@ -250,7 +250,7 @@
     0 4px 0 #b89558;
 }
 
-.tm-btn-comencar:active {
+.tm-btn-comencar:not(.ombres-level-btn):active {
   transform: translateX(-50%) translateY(2px);
   box-shadow:
     0 0 12px rgba(255, 216, 106, 0.35),
