@@ -524,8 +524,9 @@
 .tm-trace-col {
   position: absolute;
   inset: 0;
-  z-index: 5;
+  z-index: 1;
   pointer-events: none;
+  visibility: hidden;
 }
 
 .tm-trace-svg {
@@ -555,6 +556,7 @@
 
 .tm-right {
   position: relative;
+  z-index: 8;
   display: grid;
   align-items: center;
   justify-items: center;

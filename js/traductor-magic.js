@@ -395,7 +395,7 @@
       setOrigenButton(origenBtn, round.origen, state.nivell);
       origenBtn.classList.remove("is-selected");
       state.origenSelected = false;
-      setTraceReady(true);
+      setTraceReady(false);
       screenP3.classList.toggle("tm-p3--n4", isNivell4(state.nivell));
       globEl.textContent = round.llibre && round.llibre.glob ? round.llibre.glob : "";
       globEl.classList.remove("is-visible");
@@ -424,7 +424,7 @@
         btn.dataset.value = round.opcions[idx];
         btn.dataset.idx = String(vis);
         btn.innerHTML = formatTileLabel(round.opcions[idx], state.nivell);
-        btn.addEventListener("click", () => onTileTap(btn, round, "A"));
+        btn.addEventListener("click", () => onTileTap(btn, round));
         tilesStack.appendChild(btn);
       });
 
@@ -437,16 +437,9 @@
       return findRound(bank, id);
     }
 
-    function onTileTap(btn, round, via) {
+    function onTileTap(btn, round) {
       if (state.inputLocked) return;
-      if (via === "A") {
-        const dt =
-          state.origenSelected &&
-          state.lastOrigTap &&
-          Date.now() - state.lastOrigTap < DOUBLE_TAP_MS;
-        via = dt ? "C" : "A";
-      }
-      state.lastVia = via || "A";
+      state.lastVia = "A";
       const val = (btn.dataset.value || "").toLowerCase();
       const ok = val === round.correcta.toLowerCase();
       if (ok) {
@@ -464,7 +457,7 @@
       clearTrace();
       state.origenSelected = false;
       origenBtn.classList.remove("is-selected");
-      setTraceReady(true);
+      setTraceReady(false);
 
       const dur = reducedMotion() ? 200 : 600;
       setTimeout(() => setBookState("neutral"), dur);
@@ -734,13 +727,8 @@
 
       origenBtn.addEventListener("click", () => {
         if (state.inputLocked) return;
-        selectOrigen();
+        resetIdleTimer();
       });
-
-      svg.addEventListener("pointerdown", onPointerDown);
-      svg.addEventListener("pointermove", onPointerMove);
-      svg.addEventListener("pointerup", onPointerUp);
-      svg.addEventListener("pointercancel", onPointerUp);
 
       function savePartidaSnapshot() {
         if (state.nivell == null) return;
@@ -889,7 +877,7 @@
         const tiles = tilesStack.querySelectorAll(".tm-tile");
         for (const btn of tiles) {
           if ((btn.dataset.value || "").toLowerCase() === round.correcta.toLowerCase()) {
-            onTileTap(btn, round, "A");
+            onTileTap(btn, round);
             return true;
           }
         }
