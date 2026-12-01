@@ -241,7 +241,7 @@
       };
 
     const persist = loadPersist();
-    let screen = persist.partida ? "p3" : "p1";
+    let screen = "p1";
 
     const state = {
       persist,
@@ -578,10 +578,37 @@
     /* --- DOM builders --- */
     function buildP1() {
       const el = document.createElement("div");
-      el.className = "tm-screen tm-p1";
+      el.className = "tm-screen tm-p1 tm-p1--access";
+      const bgSrc = resolveAsset(
+        "assets/jocs-traductor/traductor-escenari-base.webp"
+      );
+      const thumbSrc = resolveAsset(
+        "assets/jocs-traductor/traductor-hub-vinyeta.webp"
+      );
+      const foxSrc = resolveAsset(
+        "imagenes/personatges/personatge-guineu.webp"
+      );
       el.innerHTML =
-        '<p class="tm-acces-title">EL TRADUCTOR MÀGIC</p>' +
-        '<button type="button" class="tm-btn-comencar">COMENÇAR</button>';
+        '<img class="tm-p1-bg" src="' +
+        bgSrc +
+        '" alt="" decoding="async" draggable="false">' +
+        '<div class="tm-p1-overlay" aria-hidden="true"></div>' +
+        '<div class="dif-ready dif-ready--traductor-entry" role="region" aria-labelledby="tm-prep-title">' +
+        '<div class="dif-ready-card">' +
+        '<p id="tm-prep-title" class="dif-ready-title">EL TRADUCTOR MÀGIC</p>' +
+        '<div class="tm-prep-thumb-wrap" aria-hidden="true"><img class="dif-prep-scene tm-prep-thumb" src="' +
+        thumbSrc +
+        '" alt="" decoding="async" draggable="false"></div>' +
+        '<div class="ombres-prep-guide ombres-prep-guide--entry"><div class="ombres-prep-guide-row">' +
+        '<figure class="ombres-prep-friend f2-pairs-friend f2-pairs-friend--mid" aria-hidden="true">' +
+        '<img src="' +
+        foxSrc +
+        '" alt="" decoding="async" draggable="false"></figure>' +
+        '<p class="ombres-prep-bubble" role="note">UNEIX LES LLETRES AL PERGAMÍ!</p></div></div>' +
+        '<div class="dif-ready-btns ombres-level-btns ombres-level-btns--entry">' +
+        '<div class="ombres-level-btns-primary">' +
+        '<button type="button" class="f2-btn ombres-level-btn ombres-level-btn--primary tm-btn-comencar">COMENÇAR</button>' +
+        "</div></div></div></div>";
       el.querySelector(".tm-btn-comencar").addEventListener("click", () => {
         setScreen("p2");
       });
@@ -590,11 +617,17 @@
 
     function buildP2() {
       const el = document.createElement("div");
-      el.className = "tm-screen tm-p2";
+      el.className = "tm-screen tm-p2 tm-p2--access";
+      const bgSrc = resolveAsset(
+        "assets/jocs-traductor/traductor-escenari-base.webp"
+      );
       el.innerHTML =
+        '<img class="tm-p2-bg" src="' +
+        bgSrc +
+        '" alt="" decoding="async" draggable="false">' +
         '<div class="tm-acces-veil" aria-hidden="true"></div>' +
         '<button type="button" class="tm-acces-back" aria-label="Enrere">←</button>' +
-        '<p class="tm-acces-title">EL TRADUCTOR MÀGIC</p>' +
+        '<p class="tm-acces-title">TRIA EL TEU NIVELL</p>' +
         '<div class="tm-level-grid"></div>';
       el.querySelector(".tm-acces-back").addEventListener("click", () => {
         setScreen("p1");
@@ -858,11 +891,8 @@
       state.ordreRondes = persist.partida.ordreRondes.slice();
       state.indexActual = persist.partida.indexActual;
       state.seedsOpcions = Object.assign({}, persist.partida.seedsOpcions);
-      setScreen("p3");
-      beginRound();
-    } else {
-      setScreen("p1");
     }
+    setScreen("p1");
 
     const api = {
       storageKey: STORAGE_KEY,

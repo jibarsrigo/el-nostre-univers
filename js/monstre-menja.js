@@ -15,7 +15,8 @@ if(!jocs.monstreMenja){
     data:null,load:null,phase:'pickLevel',playingLevel:0,roundIndex:0,stars:0,encerts:0,
     demanda:null,slotIds:[],revealed:{},pistaUsed:false,posture:'famolenc',reactionText:'',
     reactionBusy:false,blockInput:false,accessories:[],moviment:'',sessionId:null,
-    context:{mode:'lliure'},usedDemandes:[],missionVictoryRecorded:false,levelVictoryRecorded:false
+    context:{mode:'lliure'},usedDemandes:[],missionVictoryRecorded:false,levelVictoryRecorded:false,
+    accessSeen:false
   };
 }
 
@@ -81,13 +82,30 @@ function mmStarsSessionHtml(lit){
   return typeof jocsSessionLevelStarsHtml==='function'?jocsSessionLevelStarsHtml(lit,false):'';
 }
 
+function mmPrepHubBtn(){
+  return typeof ombresLevelBtn==='function'?ombresLevelBtn('↩ MENÚ MONSTRET','monster-hub-go','secondary'):f2back();
+}
+function mmPrepGuideHtml(){
+  const img='imagenes/personatges/personatge-guineu.webp',msg='TRIA PARAULES I ALIMENTA EL MONSTRET!';
+  return `<div class="ombres-prep-guide ombres-prep-guide--entry"><div class="ombres-prep-guide-row"><figure class="ombres-prep-friend f2-pairs-friend f2-pairs-friend--mid" aria-hidden="true"><img src="${img}" alt="" decoding="async" draggable="false"></figure><p class="ombres-prep-bubble" role="note">${msg}</p></div></div>`;
+}
+function mmPrepThumbHtml(){
+  const src='personatges/personatge-monstret.webp';
+  return `<div class="mm-prep-thumb-wrap" aria-hidden="true"><img class="dif-prep-scene mm-prep-thumb" src="${strip(src)}" alt="" decoding="async" draggable="false"></div>`;
+}
+function mmPrepReadyHtml(){
+  const titleId='mm-prep-title',head='LLEGIR FA MÀGIA',game='EL MONSTRE QUE MENJA LLIBRES';
+  const primary=ombresLevelBtn('COMENÇAR','mm-prep-begin','primary');
+  return `<div class="dif-ready dif-ready--monstre-entry" role="region" aria-labelledby="${titleId}"><div class="dif-ready-card"><p id="${titleId}" class="dif-ready-title">${head}</p><span class="visually-hidden">${game}</span>${mmPrepThumbHtml()}${mmPrepGuideHtml()}<div class="dif-ready-btns ombres-level-btns ombres-level-btns--entry"><div class="ombres-level-btns-primary">${primary}</div></div></div></div>`;
+}
+function mmNeedsPrep(){return !mmGaActive()&&!jocs.monstreMenja.accessSeen}
 function mmPickLevelHtml(){
   mmEnsureSession();
   const max=f2.monstreSession?.levelUnlocked??0;
   let btns='';
   for(let i=0;i<=max;i++)btns+=ombresLevelBtn(`NIVELL ${i+1} · ${MM_LEVEL_NAMES[i]}`,`mm-play-level-${i}`,i===0&&!max?'primary':'secondary');
   const sessionStars=mmStarsSessionHtml(Math.min(4,(f2.monstreSession?.levelsCompleted||[]).length));
-  return `<div class="dif-ready monstre-menja-pick" role="region"><div class="dif-ready-card"><p class="dif-ready-game">EL MONSTRE QUE MENJA LLIBRES</p><p class="dif-ready-title">LLEGIR FA MÀGIA</p><div class="monstre-menja-session-stars" aria-label="Nivells completats">${sessionStars}</div><div class="dif-ready-btns ombres-level-btns"><div class="ombres-level-btns-primary"><div class="ombres-level-pick">${btns}</div></div></div></div></div>`;
+  return `<div class="dif-ready monstre-menja-pick" role="region"><div class="dif-ready-card"><p class="dif-ready-game">EL MONSTRE QUE MENJA LLIBRES</p><p class="dif-ready-title">TRIA EL TEU NIVELL</p><div class="monstre-menja-session-stars" aria-label="Nivells completats">${sessionStars}</div><div class="dif-ready-btns ombres-level-btns"><div class="ombres-level-btns-primary"><div class="ombres-level-pick">${btns}</div></div></div></div></div>`;
 }
 
 function mmLevelDoneHtml(){
@@ -131,8 +149,10 @@ function jocsMonstreMenjaScene(){
   }
   mmEnsureSession();
   const ph=mm.phase;
-  let stage='',actions='',prep=ph==='pickLevel';
-  if(ph==='pickLevel'){stage=mmPickLevelHtml();actions=prepTorreBtn?prepTorreBtn('monster-hub-go'):f2back()}
+  let stage='',actions='',prep=ph==='prep'||ph==='pickLevel';
+  if(mmNeedsPrep()&&ph==='pickLevel')mm.phase='prep';
+  if(ph==='prep'){stage=mmPrepReadyHtml();actions=mmPrepHubBtn()}
+  else if(ph==='pickLevel'){stage=mmPickLevelHtml();actions=mmPrepHubBtn()}
   else if(ph==='levelDone'){stage=mmLevelDoneHtml();actions=''}
   else if(ph==='gaVictory'){stage=mmGaVictoryHtml();actions=''}
   else stage=`<div class="mmpt-prod-host" data-mm-lm-host>${typeof mmLmBuildStageHtml==='function'?mmLmBuildStageHtml():''}</div>`;
@@ -165,7 +185,8 @@ action=function(id){
   case'monster-skip-story':mmHubUnlock();state.step=0;go('monsterHub');return;
   case'monster-hub-go':go('monsterHub');return;
   case'monster-hub-library':nav('library');return;
-  case'mm-open-joc':ensureMonstreMenja(()=>{jocs.monstreMenja.context={mode:'lliure'};jocs.monstreMenja.phase='pickLevel';go('jocsMonstreMenja')});return;
+  case'mm-prep-begin':jocs.monstreMenja.accessSeen=true;jocs.monstreMenja.phase='pickLevel';render();return;
+  case'mm-open-joc':ensureMonstreMenja(()=>{jocs.monstreMenja.context={mode:'lliure'};jocs.monstreMenja.accessSeen=false;jocs.monstreMenja.phase='prep';go('jocsMonstreMenja')});return;
   case'mm-play-level-0':case'mm-play-level-1':case'mm-play-level-2':case'mm-play-level-3':{
     const n=Number(id.slice(-1));
     mmEnsureSession();
