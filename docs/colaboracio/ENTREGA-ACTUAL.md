@@ -23,8 +23,8 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | *(actualitza-se després del push d’aquesta entrega)* |
-| **SHA curt** | *(vegeu commit «proposta pistes revisada 02/12»)* |
+| **SHA complet** | `2cf000151c1abdd216e04fa61c5c3e593c17e819` (proposta pistes revisada 02/12 D02–D04, D07, D09) |
+| **SHA curt** | `2cf0001` |
 | **Branca** | `desenvolupament` (aquesta entrega) · `main` alineada fins merge anterior |
 
 ## Estat actual
