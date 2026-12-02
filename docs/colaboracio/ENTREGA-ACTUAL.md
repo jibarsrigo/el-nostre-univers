@@ -6,8 +6,8 @@
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | _(actualitzar després del push — veure [commits desenvolupament](https://github.com/jibarsrigo/el-nostre-univers/commits/desenvolupament)_) |
-| **SHA curt** | _idem_ |
+| **SHA complet** | `706f60fc0b1ba4c1f03545e73441934fcc2b9c29` |
+| **SHA curt** | `706f60f` |
 | **Branca** | `desenvolupament` (no merge a `main`) |
 
 ## Estat actual
