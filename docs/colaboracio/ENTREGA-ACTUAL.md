@@ -23,7 +23,7 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | `f6dd6d546950d05e7ca41bed8d56d7f91c07f9a8` |
+| **SHA complet** | `6b69f39` |
 | **Branca** | `desenvolupament` (implementació lot pistes) · **sense merge** `main` en aquest lot |
 
 ## Estat actual
