@@ -14,7 +14,8 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Activitat / àmbit | Estat | Següent |
 |-------------------|--------|---------|
-| **EL PETIT DETECTIU** | **Lot proposta pistes implementat** a `desenvolupament` | Revisió ChatGPT/Jose amb captures regenerades; **pendent merge `main`** (Jose) |
+| **EL PETIT DETECTIU** | **Lot proposta pistes implementat** a `desenvolupament` (`6b69f39` i posteriors) | Revisió ChatGPT **EN PROVA**; captures regenerades; **pendent merge `main`** (Jose) |
+| **`main` / GitHub Pages** | Merge autoritzat **02/12** (1a onada: Petit Detectiu + poliment visual) | **No** publica el lot pedagògic/revisió pistes en revisió a `desenvolupament` |
 | **Hub documentació** | Flux universal + arrancada ChatGPT | Mantenir ENTREGA/SHA després de cada push |
 | **Cua implementació Cursor** | Buida (lot pistes tancat) | Nou feedback → INSTRUCCIONS |
 | **Altres jocs (Ombres, Dif, …)** | Estables a `main` | Només si nou CONTINUITAT-* i encàrrec explícit |
@@ -23,17 +24,17 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | `db33b80` (lot codi: `6b69f39`) |
+| **SHA complet** | `01cd44b` (lot codi pistes: àrea `6b69f39`) |
 | **Branca** | `desenvolupament` (implementació lot pistes) · **sense merge** `main` en aquest lot |
 
 ## Estat actual
 
 - **EL PETIT DETECTIU:** JSON D01–D11 segons [PROPOSTA-REVISIO-PISTES-PETIT-DETECTIU.md](PROPOSTA-REVISIO-PISTES-PETIT-DETECTIU.md) (sense retalls spoiler; D07 context pont + pistes textuals; D04 targeta amb fragments); D08/D10/D12 lògica intacta.
 - **Motor/UI:** `textOnly` + `.pd-clue--text-only`; D04 `pd-card-fragment`; D11 `listText`; poliment zones targetes i D12 placa.
-- **Estat publicació:** implementat `desenvolupament`, **pendent merge Jose** a `main` / Pages.
+- **Lot en revisió (ara):** codi a `desenvolupament` (àrea commit `6b69f39`); **pendent merge Jose**; veredicte ChatGPT **EN PROVA** — encara no és públic a Pages.
+- **`main` / GitHub Pages:** pot contenir un merge **anterior** del **02/12** (primera onada Petit Detectiu + lot de poliment visual); **no** inclou el lot pedagògic / revisió de pistes del commit `6b69f39` i següents.
 - **Captures:** D01–D12 regenerats (`docs/pd_all_cases_capture.py`); 24 PNG casos (2 viewports). Intro/flux sense canvi de codi → captures anteriors vàlides.
 - **Sense ZIP** entre xats; revisió via raw GitHub + PNG al repo.
-- **`main` / Pages** actualitzat després del merge autoritzat 02/12.
 
 ## Proves
 
