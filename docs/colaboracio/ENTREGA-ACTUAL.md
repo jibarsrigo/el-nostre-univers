@@ -23,8 +23,8 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | `99a8942cefa463f3a652a0855a150ae5c17dbd0d` |
-| **SHA curt** | `99a8942` |
+| **SHA complet** | `8d1e9ea` (codi poliment: `99a8942`) |
+| **SHA curt** | `8d1e9ea` |
 | **Branca** | `main` (Pages) + `desenvolupament` alineades |
 
 ## Estat actual
