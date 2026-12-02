@@ -4,7 +4,7 @@
 
 | Camp | Valor |
 |------|--------|
-| **Últim SHA consultat (ENTREGA)** | `8789bcc` — actualitza després de cada lectura/push |
+| **Últim SHA consultat (ENTREGA)** | `736bbc8` — actualitza després de cada lectura/push |
 | **Branca** | `desenvolupament` exclusivament (merge `main` només amb Jose) |
 
 Arrancada ChatGPT per Jose: [ARRANX-CHATGPT.md](ARRANX-CHATGPT.md) · Flux universal: [FLUX-JOSE-CHATGPT-CURSOR.md](FLUX-JOSE-CHATGPT-CURSOR.md) · Estat resum: [ESTAT-COLABORACIO.md](ESTAT-COLABORACIO.md)
