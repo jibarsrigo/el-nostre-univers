@@ -516,13 +516,17 @@
           "id": "detall",
           "text": "DUES PARTS",
           "tipus": "composicio",
-          "compVariant": "petjades-2",
+          "compVariant": "petjada-detall",
           "pieces": [
             {
-              "asset": "imagenes/jocs-detectiu/evidencies/petjades/pista-petjada-cervol.webp"
+              "asset": "imagenes/jocs-detectiu/evidencies/petjades/pista-petjada-cervol.webp",
+              "crop": "28% 58%",
+              "zoom": 3
             },
             {
-              "asset": "imagenes/jocs-detectiu/evidencies/petjades/pista-petjada-cervol.webp"
+              "asset": "imagenes/jocs-detectiu/evidencies/petjades/pista-petjada-cervol.webp",
+              "crop": "74% 58%",
+              "zoom": 3
             }
           ]
         }
@@ -642,7 +646,7 @@
           "id": "finestra",
           "text": "FINESTRA",
           "tipus": "composicio",
-          "compVariant": "petjades-2",
+          "compVariant": "petjades-xl",
           "pieces": [
             {
               "asset": "imagenes/jocs-detectiu/evidencies/petjades/pista-petjada-gat.webp"
@@ -656,7 +660,7 @@
           "id": "taula",
           "text": "TAULA",
           "tipus": "composicio",
-          "compVariant": "petjades-2",
+          "compVariant": "petjades-xl",
           "pieces": [
             {
               "asset": "imagenes/jocs-detectiu/evidencies/petjades/pista-petjada-cervol.webp"
@@ -878,6 +882,7 @@
           "id": "dalt",
           "text": "A DALT: LLUNA",
           "tipus": "text-simbol",
+          "verticalLayout": true,
           "simbols": [
             "lluna"
           ]
@@ -886,6 +891,7 @@
           "id": "baix",
           "text": "A BAIX: ESTRELLA",
           "tipus": "text-simbol",
+          "verticalLayout": true,
           "simbols": [
             "estrella"
           ]

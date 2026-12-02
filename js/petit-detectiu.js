@@ -38,15 +38,11 @@ function pdPrepGuideHtml() {
     pdCfg().prepBubble ||
       'DESCOBREIX LES PISTES I RESOL EL MISTERI!'
   );
-  return `<div class="ombres-prep-guide ombres-prep-guide--entry"><div class="ombres-prep-guide-row"><figure class="ombres-prep-friend f2-pairs-friend f2-pairs-friend--mid" aria-hidden="true"><img src="${strip(rosset)}" alt="" decoding="async" draggable="false"></figure><p class="ombres-prep-bubble" role="note">${msg}</p></div></div>`;
+  return `<div class="ombres-prep-guide ombres-prep-guide--entry"><div class="ombres-prep-guide-row"><figure class="ombres-prep-friend f2-pairs-friend f2-pairs-friend--sm" aria-hidden="true"><img src="${strip(rosset)}" alt="" decoding="async" draggable="false"></figure><p class="ombres-prep-bubble" role="note">${msg}</p></div></div>`;
 }
 function pdPrepStageHtml() {
   const thumb = pdThumbSrc();
-  const rosset = pdAssetPath(
-    'rosset-detectiu-investigant',
-    'imagenes/jocs-detectiu/rosset-detectiu-investigant.webp'
-  );
-  return `<div class="ombres-prep-core"><div class="ombres-prep-stage pd-prep-stage pd-prep-stage--thumb-rosset"><img class="dif-prep-scene pd-prep-thumb" src="${strip(thumb)}" alt="" decoding="async" draggable="false"><img class="pd-prep-rosset-overlay" src="${strip(rosset)}" alt="" decoding="async" draggable="false"></div></div>`;
+  return `<div class="ombres-prep-core"><div class="ombres-prep-stage pd-prep-stage"><img class="dif-prep-scene pd-prep-thumb" src="${strip(thumb)}" alt="" decoding="async" draggable="false"></div></div>`;
 }
 function pdPrepEntryHtml() {
   const titleId = 'pd-prep-title';
@@ -251,7 +247,12 @@ function pdClueMediaHtml(ev, caso) {
       else if (p.tipus === 'decor') parts.push(`<span class="pd-comp-decor pd-comp-decor--${strip(p.id)}" aria-hidden="true"></span>`);
       else {
         const ps = pdAssetPath(p.assetKey, p.asset, caso);
-        if (ps) parts.push(`<img class="pd-comp-piece" src="${strip(ps)}" alt="" decoding="async" draggable="false">`);
+        if (!ps) return;
+        if (p.crop || p.zoom) {
+          parts.push(`<span class="pd-comp-crop">${pdRecorteHtml(ps, p)}</span>`);
+        } else {
+          parts.push(`<img class="pd-comp-piece" src="${strip(ps)}" alt="" decoding="async" draggable="false">`);
+        }
       }
     });
     const sym = (ev.simbols || []).map(pdSimbolHtml).join('');
@@ -259,6 +260,7 @@ function pdClueMediaHtml(ev, caso) {
   }
   if (t === 'text-simbol') {
     const sym = (ev.simbols || []).map(pdSimbolHtml).join('');
+    const vert = ev.verticalLayout ? ' pd-simbols--pista-vertical' : '';
     const mig = ev.decor === 'migues' ? '<span class="pd-migues" aria-hidden="true">···✦</span>' : '';
     const img = src ? `<img src="${strip(src)}" alt="" decoding="async" draggable="false" class="pd-clue-mini-obj">` : '';
     const deco =
@@ -275,7 +277,7 @@ function pdClueMediaHtml(ev, caso) {
                 : ev.decor === 'dos-llocs'
                   ? '<span class="pd-comp-decor pd-comp-decor--dos-llocs" aria-hidden="true"></span>'
                   : '';
-    return `<div class="pd-simbols">${img}${sym}${mig}${deco}</div>`;
+    return `<div class="pd-simbols${vert}">${img}${sym}${mig}${deco}</div>`;
   }
   if (src) {
     const illusCls = t === 'objecte' || ev.gran === true ? ' pd-clue-evidence-img' : '';
@@ -315,9 +317,14 @@ function pdAnswerBtnHtml(c, fb, pickId, solved) {
   }
   const src = pdAssetPath(c.assetKey, c.asset);
   const footSrc = c.petjadaAsset ? strip(c.petjadaAsset) : c.petjadaKey ? pdAssetPath(c.petjadaKey, '', caso) : '';
+  const placaCls = attrRow.includes('pd-answer-placa') ? ' pd-answer--placa' : '';
   const foot = c.mostraPetjada && footSrc ? `<img class="pd-answer-footprint" src="${footSrc}" alt="" decoding="async" draggable="false">` : '';
+  const portraitRow =
+    c.mostraPetjada && foot
+      ? `<span class="pd-answer-visual">${`<img class="pd-answer-portrait" src="${strip(src)}" alt="" decoding="async" draggable="false">`}${foot}</span>`
+      : `<img class="pd-answer-portrait" src="${strip(src)}" alt="" decoding="async" draggable="false">`;
   const dis = solved || jocs.detectiu.feedbackLock || jocs.detectiu.showWin;
-  return `<button type="button" class="${cls}${c.mostraPetjada ? ' pd-answer--footprint' : ''}" data-pd-answer="${strip(c.id)}" ${dis ? 'disabled' : ''}><img class="pd-answer-portrait" src="${strip(src)}" alt="" decoding="async" draggable="false">${foot}<span class="pd-answer-label">${strip(c.label)}</span>${attrRow}</button>`;
+  return `<button type="button" class="${cls}${c.mostraPetjada ? ' pd-answer--footprint' : ''}${placaCls}" data-pd-answer="${strip(c.id)}" ${dis ? 'disabled' : ''}>${portraitRow}<span class="pd-answer-label">${strip(c.label)}</span>${attrRow}</button>`;
 }
 function pdLeftColumnHtml(caso) {
   const det = pdCfg().detectiu || {};
@@ -372,6 +379,32 @@ function pdWrongBannerHtml() {
   if (!msg || jocs.detectiu.showWin) return '';
   return `<p class="pd-wrong-banner" role="status">${strip(msg)}</p>`;
 }
+function pdFinalStageHtml() {
+  const bg = pdFonsUrl();
+  const rosset = pdAssetPath(
+    'rosset-detectiu-celebrant',
+    'imagenes/jocs-detectiu/rosset-detectiu-celebrant.webp'
+  );
+  const badge = pdAssetPath(
+    'rosset-detectiu-badge-resolt',
+    'imagenes/jocs-monstre/monstret-fx-estrella-01.webp'
+  );
+  const colStyle = pdLayoutBox('leftColumn', { left: '1.5%', bottom: '0%', width: '39%', height: '94%' });
+  return `<div class="pd-stage pd-stage--final" data-pd-root>
+    <img class="pd-stage-bg" src="${strip(bg)}" alt="" decoding="async" draggable="false">
+    <div class="pd-final-celebration" role="status" aria-live="polite">
+      <div class="pd-final-card">
+        <p class="pd-final-badge" aria-hidden="true"><img src="${strip(badge)}" alt=""><span>MOLT BÉ!</span></p>
+        <p class="pd-final-title">HAS RESOLT TOTS ELS CASOS!</p>
+        <p class="pd-final-sub">ETS UNA GRAN DETECTIU!</p>
+        <div class="pd-win-sparkles pd-final-sparkles" aria-hidden="true"><span>✦</span><span>✦</span><span>✦</span></div>
+      </div>
+    </div>
+    <span class="pd-left-column pd-layer pd-left-column--rosset" style="${colStyle}">
+      <figure class="pd-rosset pd-rosset--final" aria-label="En Rosset"><img class="pd-rosset-portrait" src="${strip(rosset)}" alt="" decoding="async" draggable="false"></figure>
+    </span>
+  </div>`;
+}
 function pdStageHtml(caso) {
   const bg = pdFonsUrl();
   const clues = (caso.evidencies || []).slice(0, 3).map(ev => pdClueBtnHtml(caso, ev)).join('');
@@ -384,8 +417,8 @@ function pdStageHtml(caso) {
     : Array.from({ length: nAns }, () => pdAnswerLockedHtml()).join('');
   const shake = fb === 'wrong' ? ' pd-stage--shake' : '';
   const winCelebration = jocs.detectiu.showWin ? ' pd-stage--win' : '';
-  const cStyle = pdLayoutBox('clues', { left: '55%', top: '12%', width: '38%', height: '28%' });
-  const aStyle = pdLayoutBox('answers', { left: '54%', bottom: '9%', width: '42%', height: '31%' });
+  const cStyle = pdLayoutBox('clues', { left: '52%', top: '11%', width: '40%', height: '29%' });
+  const aStyle = pdLayoutBox('answers', { left: '51.5%', bottom: '10%', width: '43%', height: '30%' });
   return `<div class="pd-stage${shake}${winCelebration}" data-pd-root>
     <img class="pd-stage-bg" src="${bg}" alt="" decoding="async" draggable="false">
     ${pdLeftColumnHtml(caso)}
@@ -397,6 +430,7 @@ function pdStageHtml(caso) {
 }
 function pdFooterActions() {
   const back = f2btn('← TORNA A LA LUPA', 'pd-back-lupa');
+  if (jocs.detectiu.caseIndex >= pdCasosActius().length) return back;
   const caso = pdCasoActual();
   if (jocs.detectiu.showWin && caso) {
     const hasNext = jocs.detectiu.caseIndex < pdCasosActius().length - 1;
@@ -439,8 +473,7 @@ function jocsDetectiuScene() {
     return jocsDetectiuF2Scene('<p class="conte-wait">SENSE CASOS.</p>', '', '', false);
   }
   if (jocs.detectiu.caseIndex >= list.length) {
-    const msg = `<p class="pd-pregunta">HAS RESOLT TOTS ELS CASOS!</p>`;
-    return jocsDetectiuF2Scene(msg, 'MOLT BÉ, DETECTIU!', '', false);
+    return jocsDetectiuF2Scene(pdFinalStageHtml(), '', '', false);
   }
   const caso = pdCasoActual();
   const hint = pdCfg().subtile || 'TOCA LES PISTES I DESCOBREIX EL SECRET!';

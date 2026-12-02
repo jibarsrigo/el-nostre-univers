@@ -22,12 +22,46 @@ function collectPaths(obj, out) {
   }
 }
 
+function candMatchRules(caso, candId) {
+  const cand = (caso.candidats || []).find(x => x.id === candId);
+  if (!cand) return false;
+  const rules = caso.reglesDeduccio;
+  if (!Array.isArray(rules) || !rules.length) return candId === caso.correcteId;
+  const attrs = new Set(cand.atributs || []);
+  for (const r of rules) {
+    for (const a of r.requereixAtributs || []) {
+      if (!attrs.has(a)) return false;
+    }
+    for (const a of r.exclouAtributs || []) {
+      if (attrs.has(a)) return false;
+    }
+    const conj = r.interseccioConjunt;
+    if (Array.isArray(conj) && conj.length && !conj.includes(candId)) return false;
+  }
+  return candId === caso.correcteId;
+}
+
 const casos = JSON.parse(read('data/petit-detectiu-casos.json'));
 const assets = JSON.parse(read('data/petit-detectiu-assets.json'));
 const list = (casos.casos || []).filter(Boolean);
 assert.equal(list.length, 12, '12 casos actius');
 assert.ok(list.every(c => /^D\d{2}$/.test(c.id)), 'ids D01–D12');
-assert.ok(list.every(c => (c.evidencies || []).length >= 3 && (c.candidats || []).length >= 3), '3 pistes i 3 respostes');
+
+for (const caso of list) {
+  const evs = caso.evidencies || [];
+  const cands = caso.candidats || [];
+  assert.equal(evs.length, 3, caso.id + ' té 3 pistes');
+  assert.equal(cands.length, 3, caso.id + ' té 3 candidats');
+  const ids = cands.map(c => c.id);
+  assert.equal(new Set(ids).size, 3, caso.id + ' ids candidats diferents');
+  assert.equal(new Set(evs.map(e => e.id)).size, 3, caso.id + ' ids pistes diferents');
+  const rules = caso.reglesDeduccio;
+  if (Array.isArray(rules) && rules.length) {
+    const matching = cands.filter(c => candMatchRules(caso, c.id)).map(c => c.id);
+    assert.equal(matching.length, 1, caso.id + ' reglesDeduccio → un sol candidat');
+    assert.equal(matching[0], caso.correcteId, caso.id + ' regles coincideixen correcteId');
+  }
+}
 
 const paths = new Set();
 collectPaths(casos, paths);
@@ -41,6 +75,7 @@ const required = [
   'imagenes/jocs-detectiu/jocs-detectiu-thumb-lupa.webp',
   'imagenes/jocs-detectiu/jocs-detectiu-mesa-fons.webp',
   'imagenes/jocs-detectiu/rosset-detectiu-investigant.webp',
+  'imagenes/jocs-detectiu/rosset-detectiu-celebrant.webp',
   'imagenes/jocs-detectiu/rosset-detectiu.webp',
   'imagenes/jocs-ombres/jocs-ombres-lupa-prop.webp',
 ];
@@ -57,13 +92,19 @@ assert(jocs.includes('pd-comencar'), 'acció prep');
 const pd = read('js/petit-detectiu.js');
 assert(pd.includes('jocs-detectiu-thumb-lupa.webp'), 'thumb a motor');
 assert(pd.includes('dif-ready--detectiu-entry'), 'intro prep');
+assert(pd.includes('pdFinalStageHtml'), 'pantalla final agència');
+assert(!pd.includes('pd-prep-rosset-overlay'), 'sense overlay thumb');
 
 const html = read('index.html');
 assert(html.includes('petit-detectiu.js') && html.includes('petit-detectiu.css'), 'index enllaços');
 
 const d08 = list.find(c => c.id === 'D08');
 const drac = d08.candidats.find(c => c.id === 'drac');
-assert(drac && drac.asset.includes('drac-mapa'), 'D08 drac a color (no silueta personatge-drac.webp)');
+assert(drac && drac.asset.includes('drac-mapa'), 'D08 drac a color');
 assert.notEqual(drac.asset, 'imagenes/personatges/personatge-drac.webp');
 
-console.log('OK: petit detectiu — 12 casos, assets, thumb/fons/rosset, jocs.js, D08 drac color.');
+const d07 = list.find(c => c.id === 'D07');
+const det = d07.evidencies.find(e => e.id === 'detall');
+assert(det && det.pieces?.length === 2 && det.pieces[0].crop, 'D07 detall amb retalls');
+
+console.log('OK: petit detectiu — 12 casos, regles, assets, intro/final, D07/D08.');

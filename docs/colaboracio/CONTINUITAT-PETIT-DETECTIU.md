@@ -19,7 +19,8 @@ Còpia: `docs/media/petit-detectiu/` (+ `evidencies/`). ZIP local inclou fons, R
 
 - Fase `prep` abans del joc: `dif-ready--detectiu-entry dif-ready--ombres-entry` + classes **Ombres** (`dif-ready-card`, `ombres-prep-guide`, `ombres-level-btn`).
 - Títol **EL PETIT DETECTIU** · bombeta «DESCOBREIX LES PISTES I RESOL EL MISTERI!» · **COMENÇAR** (`pd-comencar`) · peu **TORNA A LA LUPA**.
-- Il·lustració: `jocs-detectiu-thumb-lupa.webp` **+ overlay** `rosset-detectiu-investigant.webp` a l’escenari; al costat del globus, Rosset **investigant** (mateix patró que Ombres Trapelles).
+- Il·lustració: `jocs-detectiu-thumb-lupa.webp` (Rosset ja al WebP; **sense overlay** duplicat).
+- Al costat del globus: Rosset **investigant** petit (`ombres-prep-friend`, patró Ombres Trapelles).
 
 ## Refinament UI (02/12)
 
@@ -39,8 +40,8 @@ Definits a `data/petit-detectiu-assets.json` → `layout`:
 |------|---------|--------|
 | `pregunta` | left 4.5%, top 5.5%, width 38% | ID, títol, pregunta, context |
 | `leftColumn` | left 1.5%, bottom 0%, width 39%, height 94% | Pregunta + Rosset (z-index 6; peus damunt moqueta) |
-| `clues` | 55% / 12% / 38% × 28% | 3 pistes centrades al suro (`max-width: 98%`) |
-| `answers` | 54% / 9% / 42% × 31% | 3 respostes centrades al taulell porpra |
+| `clues` | 52% / 11% / 40% × 29% | 3 pistes centrades al suro |
+| `answers` | 51.5% / 10% / 43% × 30% | 3 respostes al tapís lila (sense desbordament) |
 
 Escena: `.pd-stage` omple viewport fins **88dvh** (16:9, sense límit 560px/1080px). Fons **object-fit: contain**.
 
@@ -69,7 +70,11 @@ ZIP overlay: `docs/PETIT-DETECTIU-PROTOTIP-LOCAL.zip` (inclou `imagenes/jocs-det
 
 12 casos: `DECISIONS-12-MISTERIS-DETECTIU.md`, `INFORME-12-MISTERIS-PETIT-DETECTIU.md`, captures `media/petit-detectiu-12-casos/`.
 
-**Validació:** captures al repo `docs/colaboracio/captures/` (PNG max 1366px; prioritat D07, D09, D11, D12 + intro + D08 drac color). Checks: `node docs/checks_petit_detectiu.cjs`. Llista publicació: `docs/LLISTA-PUBLICACIO-PETIT-DETECTIU.md`.
+**Casos (poliment):** D07 detall petjada (crop); D08 decor ales/no-banyes; D09 petjades XL; D11 llista-3 gran; D12 pistes vertical lluna/estrella + placa candidats.
+
+**Final:** `pdFinalStageHtml` — HAS RESOLT TOTS ELS CASOS! / ETS UNA GRAN DETECTIU! + celebrant.
+
+**Validació:** `docs/colaboracio/captures/` 1366×768 i 1180×820. `node docs/checks_petit_detectiu.cjs`.
 
 ## Assets substituïts / pendents ChatGPT
 
