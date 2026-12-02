@@ -14,7 +14,7 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Activitat / àmbit | Estat | Següent |
 |-------------------|--------|---------|
-| **EL PETIT DETECTIU** | Poliment ChatGPT 02/12 aplicat + merge `main` | **Proposta pistes** pendent aprovació Jose — [PROPOSTA-REVISIO-PISTES-PETIT-DETECTIU.md](PROPOSTA-REVISIO-PISTES-PETIT-DETECTIU.md); informe pedagògic enllaçat |
+| **EL PETIT DETECTIU** | Poliment ChatGPT 02/12 aplicat + merge `main` | **Proposta pistes revisada** (D02–D04, D07, D09) — [PROPOSTA-REVISIO-PISTES-PETIT-DETECTIU.md](PROPOSTA-REVISIO-PISTES-PETIT-DETECTIU.md); **pendent aprovació final Jose** |
 | **Hub documentació** | Flux universal + arrancada ChatGPT | Mantenir ENTREGA/SHA després de cada push |
 | **Cua implementació Cursor** | Buida (lot visual tancat) | Nou feedback → INSTRUCCIONS |
 | **Altres jocs (Ombres, Dif, …)** | Estables a `main` | Només si nou CONTINUITAT-* i encàrrec explícit |
@@ -23,15 +23,15 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | `e7fe2480464507a66d75cc948fce14bebc8354aa` (proposta pistes; anàlisi pedagògic: `9b6723b`) |
-| **SHA curt** | `e7fe248` |
+| **SHA complet** | *(actualitza-se després del push d’aquesta entrega)* |
+| **SHA curt** | *(vegeu commit «proposta pistes revisada 02/12»)* |
 | **Branca** | `desenvolupament` (aquesta entrega) · `main` alineada fins merge anterior |
 
 ## Estat actual
 
 - **EL PETIT DETECTIU:** targetes pistes/respostes (2 línies, més ample), crops D01–D05, D11 etiquetes, pictogrames D06–D08, petjades D07/D09, intro i marc de joc alleugerits, peu tipus Ombres.
 - **Pedagògia pistes:** [INFORME-PISTES-PEDAGOGIA-PETIT-DETECTIU.md](INFORME-PISTES-PEDAGOGIA-PETIT-DETECTIU.md) — anàlisi post-tablet (D01).
-- **Proposta de revisió (contingut D01–D12):** [PROPOSTA-REVISIO-PISTES-PETIT-DETECTIU.md](PROPOSTA-REVISIO-PISTES-PETIT-DETECTIU.md) — **proposta pistes pendent aprovació Jose**; **no** marcada com a implementació feta; sense canvis css/js/data en aquest commit.
+- **Proposta de revisió (contingut D01–D12):** [PROPOSTA-REVISIO-PISTES-PETIT-DETECTIU.md](PROPOSTA-REVISIO-PISTES-PETIT-DETECTIU.md) — **proposta pistes revisada 02/12** (D02–D04, D07, D09: sense spoilers, pont, targeta AJUNTA, intersecció D09); **pendent aprovació final Jose**; **no** implementació css/js/data.
 - **Captures:** D10 afegit (`D10-tot-revelat-1366x768.png`, `D10-tot-revelat-1180x820.png`); checklist D01–D12 dual viewport completa.
 - **Sense ZIP** entre xats; revisió via raw GitHub + PNG al repo.
 - **`main` / Pages** actualitzat després del merge autoritzat 02/12.

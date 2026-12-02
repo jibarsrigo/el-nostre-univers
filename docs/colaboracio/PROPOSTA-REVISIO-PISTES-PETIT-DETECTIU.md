@@ -2,7 +2,7 @@
 
 **Data:** 2 desembre 2026 (Europe/Madrid)  
 **Branca objectiu:** `desenvolupament` (proposta; **sense** implementació fins aprovació Jose)  
-**Estat:** pendent aprovació Jose + validació ChatGPT  
+**Estat:** proposta revisada 02/12 (D02–D04, D07, D09 reforçats) — pendent aprovació final Jose + validació ChatGPT  
 
 **Referències obligatòries**
 
@@ -138,8 +138,8 @@ QUI DUU AQUESTES ULLERES?
 | # | Text | Imatge / tipus | Asset |
 |---|------|----------------|-------|
 | 1 | ULLERES RODONES | objecte | `imagenes/jocs-diferencies/dif-biblioteca-ulleres-moix.webp` |
-| 2 | LLAÇ VERMELL AL COLL | objecte | `imagenes/jocs-diferencies/dif-biblioteca-llac-llibre.webp` |
-| 3 | ÉS UN MOIX PELUT | text-simbol (decor felí / text curt) | sense imatge |
+| 2 | DUU UN LLAÇ VERMELL | objecte *(preferit)* o `text-simbol` | `imagenes/jocs-diferencies/dif-biblioteca-llac-llibre.webp` com a **objecte** (detall del llibre, no `recorte` de `personatge-moix.webp`) |
+| 3 | TÉ BIGOTIS | text-simbol (decor bigotis lleuger opcional) | sense imatge de personatge |
 
 ### Respostes
 
@@ -151,15 +151,26 @@ QUI DUU AQUESTES ULLERES?
 
 ### Passos cognitius
 
-1. **Observar** ulleres (objecte independent).  
-2. **Observar** llaç vermell (context biblioteca; no retall del moix).  
-3. **Llegir** «ÉS UN MOIX PELUT» i **deduir** moix (mussol té plomes; gat sense llaç en el relat de pistes).
+1. **Observar** ulleres rodones (evidència independent; encaixa moix/gat, no mussol).  
+2. **Observar** o **llegir** el llaç vermell (descarta mussol; diferencia moix del gat al relat de pistes).  
+3. **Llegir** «TÉ BIGOTIS» → **deduir** moix (mussol: bec, no bigotis felins; gat: possible però sense el llaç com a pista clau si cal prioritzar coherència biblioteca → moix).
+
+### Solució única (per què)
+
+| Candidat | Ulleres | Llaç vermell (pista) | Bigotis |
+|----------|---------|----------------------|---------|
+| Mussol | possible | no al relat | no (bec) |
+| Gat | possible | no destacat | sí |
+| **Moix** | sí (moix biblioteca) | **sí** | **sí** |
+
+Combinació **ulleres + llaç + bigotis** → només el moix encaixa tots els trets sense dir el nom a la pista 3.
 
 ### Canvis respecte actual
 
-- Eliminar `recorte` sobre `personatge-moix.webp` (llaç, coa).
+- Eliminar `recorte` sobre `personatge-moix.webp` (llaç, coa).  
+- **No** usar «ÉS UN MOIX PELUT» ni cap text que digui la resposta.  
+- Pista 3 només `text-simbol` «TÉ BIGOTIS».  
 - Mantenir ulleres com a evidència independent (criteri Jose/ChatGPT).
-- Pista 3 només text (+ decor lleuger), no crop de coa.
 
 ---
 
@@ -183,9 +194,9 @@ AL TAULER HI HA UN FORAT.
 
 | # | Text | Imatge / tipus | Asset |
 |---|------|----------------|-------|
-| 1 | LA FORMA ÉS DELGADA | silueta | `imagenes/univers-assets/obj-ploma-colors.webp` (silueta, `siluetaScale` ~0.55) |
-| 2 | ROSA I BLAU | text-simbol (dues motxilles de color + etiqueta) | sense imatge |
-| 3 | FA PUNTA PER ESCRIURE | text-simbol (decor punta / ploma abstracta) | sense imatge |
+| 1 | ÉS LLEUGERA | text-simbol (decor ploma abstracta / motxilla, **sense** làmina d’objecte) | sense imatge identificativa |
+| 2 | TÉ MOLTS COLORS | text-simbol (decor ratlles multicolor abstractes) | sense imatge |
+| 3 | TÉ UNA PUNTA FINA | text-simbol (decor punta / triangle fi) | sense imatge |
 
 ### Respostes
 
@@ -197,15 +208,25 @@ AL TAULER HI HA UN FORAT.
 
 ### Passos cognitius
 
-1. **Observar** silueta (descartar corona rodona, mapa enrotllat).  
-2. **Llegir** colors rosa i blau (discriminar mapa/corona).  
-3. **Combinar** amb «PUNTA» → ploma.
+1. **Llegir** «ÉS LLEUGERA» (mapa/corona paper pesen més al relat infantil; ploma és lleugera).  
+2. **Llegir** «TÉ MOLTS COLORS» (ploma de colors; mapa sol ser monocrom/beige; corona una sola peça).  
+3. **Combinar** amb «PUNTA FINA» → ploma (mapa enrotllat sense punta d’escriptura; corona tancada sense punta).
+
+### Solució única (per què)
+
+| Candidat | Lleugera | Molts colors | Punta fina |
+|----------|----------|--------------|------------|
+| Ploma | **sí** | **sí** | **sí** |
+| Mapa | no (enrotllat) | no | no |
+| Corona | parcial | no | no |
+
+Cap imatge de `obj-ploma-colors.webp` a les pistes (ni silueta ni retalls).
 
 ### Canvis respecte actual
 
-- Treure `recorte` zooms directes sobre `obj-ploma-colors.webp` (identificació massa ràpida sense llegir).
-- Reforçar `context` a la pregunta.
-- Colors via text-símbol en lloc de crop de càpsules de tinta.
+- Eliminar `silueta` i tots els `recorte` sobre `obj-ploma-colors.webp`.  
+- Mantenir `context`: `AL TAULER HI HA UN FORAT.` (visible a columna esquerra; veure secció Verificació).  
+- Tot `text-simbol` amb decor CSS abstracte si cal reforç visual.
 
 ---
 
@@ -223,15 +244,15 @@ DE QUI ÉS AQUESTA TARGETA?
 
 ### Context
 
-S’HA TRENCAT EN DOS TROSSOS.
+S’HA TRENCAT EN DOS TROSSOS. *(visible a `.pd-context`; opcional ampliar copy a «AJUNTA ELS TROSSOS!» només si no duplica la pista 3.)*
 
 ### Pistes
 
 | # | Text | Imatge / tipus | Asset |
 |---|------|----------------|-------|
-| 1 | UNA ESTRELLA | text-simbol | `estrella` (decor existent) |
-| 2 | UN TRIANGLE | text-simbol | `triangle` |
-| 3 | TARGETA ESQUEIXADA | composicio `targeta-rompuda` + **subtítol llegible** «TROS A + TROS B» | pieces estrella + gap + triangle *(sense art nou)* |
+| 1 | UNA ESTRELLA | text-simbol | símbol `estrella` (decor CSS existent) |
+| 2 | UN TRIANGLE | text-simbol | símbol `triangle` |
+| 3 | **AJUNTA ELS TROSSOS!** | composicio `targeta-rompuda` | `pieces`: `[{tipus:simbol,id:estrella},{tipus:decor,id:targeta-gap},{tipus:simbol,id:triangle}]` — **dos trossos reals** (estrella \| triangle) separats pel gap, sense art nou |
 
 ### Respostes
 
@@ -249,11 +270,23 @@ S’HA TRENCAT EN DOS TROSSOS.
 2. **Llegir** triangle → descarta drac (lluna+triangle).  
 3. **Deduir** intersecció **estrella ∩ triangle** → conill; composició ajuda a veure que els dos símbols són de la **mateixa** targeta.
 
+### Representació sense art nou (implementació futura)
+
+| Element | Motor actual | Proposta |
+|---------|--------------|----------|
+| Tros estrella | `pdSimbolHtml('estrella')` dins `composicio` | Peça esquerra de pista 3 (i coherència amb pista 1) |
+| Tros triangle | `pdSimbolHtml('triangle')` | Peça dreta de pista 3 (i pista 2) |
+| Gap central | `decor` `targeta-gap` (CSS `.pd-comp-decor--targeta-gap`) | `js/petit-detectiu.js` → `pdClueMediaHtml`, `tipus === 'composicio'` |
+| Copy pista 3 | `evidencies[2].text` | **AJUNTA ELS TROSSOS!** |
+| Rosset | `rossetFrase` | Opcional alinear amb «AJUNTA ELS TROSSOS!» |
+
+La pista 3 mostra que els símbols de 1–2 pertanyen a **la mateixa targeta esqueixada** (peça estrella + peça triangle + gap).
+
 ### Canvis respecte actual
 
-- Millorar copy de pista 3: text «TARGETA ESQUEIXADA» + línia auxiliar UI (no JSON nou): mostrar gap central més clar a CSS.
-- Assegurar que la placa de candidats es veu **al mateix moment** que els símbols (revisió layout; sense canvi `reglesDeduccio`).
-- **No** proposar art nou; si el gap no es llegeix en tablet → **requereix aprovació Jose** per làmina `targeta-gap` més grossa.
+- Text pista 3: `TARGETA ROMPUDA` → **AJUNTA ELS TROSSOS!** (`compVariant` `targeta-rompuda` sense canvi estructural).  
+- Millorar llegibilitat del gap a CSS si cal (sense art nou).  
+- **No** canviar `reglesDeduccio` ni atributs de candidats.
 
 ---
 
@@ -356,13 +389,19 @@ Al pont del bosc hi ha una petjada fresca. Cal comparar-la amb les mostres sota 
 
 QUI HA PASSAT PEL PONT?
 
-### Pistes
+### Context (cas)
+
+`HEM TROBAT UNA PETJADA AL PONT!` — camp JSON `context`; es mostra **sempre** a la columna esquerra (`.pd-context`), sense obrir pistes.
+
+### Pistes (3 fixos)
 
 | # | Text | Imatge / tipus | Asset |
 |---|------|----------------|-------|
-| 1 | AL PONT | text-simbol | `decor: pont` (existent) |
+| 1 | HEM TROBAT UNA PETJADA AL PONT! *(redundant amb `context` opcional)* | `text-simbol` + `decor: pont` | sense imatge; decor pont CSS (`.pd-comp-decor--pont`) |
 | 2 | PETJADA TROBADA | objecte `gran: true` | `imagenes/jocs-detectiu/evidencies/petjades/pista-petjada-cervol.webp` |
-| 3 | DUES PARTS RODONES | composicio `petjada-detall` | mateixa petjada cérvol (crops bucle/esquerre) |
+| 3 | TÉ DUES MARQUES<br>NO TÉ DITS | `text-simbol` **una targeta, dues línies** (o dos decor: marques + sense dits) | sense composicio `petjada-detall` |
+
+**Decisió copy UI:** Si `context` ja diu «HEM TROBAT…», la pista 1 pot quedar com **PONT** + decor gran (evita repetir text); si Jose vol el misteri només a pistes, deixar `context` buit i posar tot el relat a la pista 1.
 
 ### Respostes
 
@@ -370,15 +409,23 @@ QUI HA PASSAT PEL PONT?
 
 ### Passos cognitius
 
-1. **Llegir** «AL PONT» (situa la prova).  
-2. **Observar** petjada gran i comparar amb petjades sota fitxes.  
-3. **Observar** «DUES PARTES» (esquerra/dreta cérvol) per descartar conill/guineu.
+1. **Llegir** context / pista 1 → el pont és el lloc del misteri (no decor irrellevant).  
+2. **Observar** petjada gran (cérvol) i **comparar** amb `pd-answer-footprint` sota cada fitxa.  
+3. **Llegir** dues marques ∧ sense dits → encaixa cérvol (peülla clivellada); descarta conill (4 dits/potes petites segons relat) i guineu (empremtes diferents al material publicat).
+
+### Solució única (petjades)
+
+| Animal | Dues marques (clivell) | Sense dits | Coincideix pista 2 |
+|--------|------------------------|------------|---------------------|
+| Conill | no (4 petits tests) | — | no |
+| **Cérvol** | **sí** | **sí** | **sí** |
+| Guineu | no (ganxuda) | — | no |
 
 ### Canvis respecte actual
 
-- Augmentar mida visual pista 2 (`gran`, escala ~1.15) i reforçar decor pont a pista 1 (copy ja correcte; polir CSS).
-- Composició pista 3: crops més amplis (re-calibrar %, sense art nou).
-- `rossetFrase`: «MIRA EL PONT I LA PETJADA!»
+- Afegir `context` al cas (avui buit al JSON).  
+- Substituir pista 3 `petjada-detall` per text-simbol dual (trets textuals, no retalls de la mateixa làmina).  
+- `rossetFrase`: «MIRA EL PONT I LA PETJADA!» (o equivalent curt).
 
 ---
 
@@ -447,7 +494,7 @@ LA FINESTRA I LA TAULA.
 |---|------|----------------|-------|
 | 1 | FINESTRA | composicio `petjades-xl` | gat + guineu |
 | 2 | TAULA | composicio `petjades-xl` | cervol + gat |
-| 3 | ELS DOS LLOCS | text-simbol | `decor: dos-llocs` |
+| 3 | **QUINA PETJADA ES REPETEIX?** | text-simbol (pregunta orientació; decor `dos-llocs` opcional) | sense canvi d’assets |
 
 ### Respostes
 
@@ -455,15 +502,19 @@ LA FINESTRA I LA TAULA.
 
 ### Passos cognitius
 
-1. **Observar** petjades finestra (gat present).  
-2. **Observar** petjades taula (gat present).  
-3. **Deduir** intersecció → gat; text «ELS DOS LLOCS» recorda comparar **ambdós** escenes.
+1. **Observar** `petjades-xl` finestra: gat + guineu.  
+2. **Observar** `petjades-xl` taula: cérvol + gat.  
+3. **Llegir** «QUINA PETJADA ES REPETEIX?» i **deduir** intersecció → gat (única petjada als dos llocs).
+
+### Context visible
+
+`LA FINESTRA I LA TAULA.` — camp `context`; renderitzat a `.pd-context` sota `pregunta` mentre es juga el cas (motor: `pdLeftColumnHtml`).
 
 ### Canvis respecte actual
 
-- Augmentar mida petjades dins `petjades-xl` (CSS) per igualar llegibilitat D07.
-- Etiqueta pista 1/2 dins targeta (no només fora) en revisió CSS — veure annex.
-- Contingut JSON: **conservar**.
+- Només canvi de copy pista 3: `ELS DOS LLOCS` → **QUINA PETJADA ES REPETEIX?** (alineat amb `rossetFrase` actual del JSON).  
+- Conservar ambdues composicions `petjades-xl`.  
+- CSS: mida uniforme petjades (annex visual).
 
 ---
 
@@ -591,6 +642,78 @@ MIRA LES MARQUES DE L’ADREÇA.
 
 ---
 
+## Verificació — UI, assets i solució única
+
+### Camps JSON visibles a la pantalla del cas (`js/petit-detectiu.js`)
+
+| Camp | On es renderitza | Quan es veu |
+|------|------------------|-------------|
+| `titol` | `.pd-titol-cas` dins `.pd-question-block` (`pdLeftColumnHtml`) | Sempre (columna esquerra) |
+| `pregunta` | `.pd-pregunta` (#`pd-pregunta`) | Sempre |
+| `context` | `.pd-context` (paràgraf sota pregunta) | Sempre si el camp no és buit |
+| `rossetFrase` | `.pd-rosset-bubble` | Sempre |
+| `evidencies[].text` | `.pd-clue-label` | Quan la pista està revelada (després de clic) |
+| `evidencies[].tipus` + media | `.pd-clue-inner` | Revelada (via `pdClueMediaHtml`) |
+
+No hi ha camp `pdScene` al motor; l’escenari és `.pd-stage` amb fons `jocs-detectiu-mesa-fons.webp`.
+
+### D02 — LES ULLERES MISTERIOSES
+
+| Característica → asset / pantalla | Solució única |
+|-----------------------------------|---------------|
+| Ulleres → `dif-biblioteca-ulleres-moix.webp` (pista 1 `objecte`) | **Sí:** moix |
+| Llaç → `dif-biblioteca-llac-llibre.webp` (pista 2 `objecte`) | Mussol fora; gat sense llaç al relat |
+| Bigotis → text pista 3 `text-simbol` | Descarta mussol (bec) |
+| `context` | *(buit proposat)* — pregunta sola a `.pd-pregunta` |
+
+### D03 — EL FORAT BUIT
+
+| Característica → asset / pantalla | Solució única |
+|-----------------------------------|---------------|
+| Lleugera / molts colors / punta fina → tres `text-simbol` sense WebP ploma | **Sí:** ploma |
+| `context` → `AL TAULER HI HA UN FORAT.` → `.pd-context` | Mapa i corona no compleixen els tres trets |
+
+### D04 — LA TARGETA PERDUDA
+
+| Característica → asset / pantalla | Solució única |
+|-----------------------------------|---------------|
+| Estrella → símbol CSS pista 1 | **Sí:** conill (`estrella` ∩ `triangle`) |
+| Triangle → símbol pista 2 | Drac descartat (lluna+triangle) |
+| AJUNTA ELS TROSSOS! → `composicio` `targeta-rompuda` pista 3 | Gat queda amb cercle, no triangle |
+| `context` → `S’HA TRENCAT EN DOS TROSSOS.` → `.pd-context` | `reglesDeduccio` sense canvi |
+
+### D07 — PETJADES AL PONT
+
+| Característica → asset / pantalla | Solució única |
+|-----------------------------------|---------------|
+| Relat pont → `context` + opcional `decor: pont` pista 1 | **Sí:** cérvol |
+| Petjada → `pista-petjada-cervol.webp` pista 2 + footprints resposta | Conill/guineu no coincideixen |
+| Dues marques, sense dits → pista 3 `text-simbol` (2 línies) | Trets de peülla clivellada |
+| `context` → `HEM TROBAT UNA PETJADA AL PONT!` → `.pd-context` | Pont com a context de misteri |
+
+### D09 — DOS RASTRES MISTERIOSOS
+
+| Característica → asset / pantalla | Solució única |
+|-----------------------------------|---------------|
+| Finestra → `petjades-xl` (gat + guineu) | **Sí:** gat |
+| Taula → `petjades-xl` (cérvol + gat) | Intersecció `interseccioConjunt` |
+| QUINA PETJADA ES REPETEIX? → pista 3 text | Guineu/cérvol només en un lloc |
+| `context` → `LA FINESTRA I LA TAULA.` → `.pd-context` | Dos llocs ancorats a pantalla |
+
+### Resta (breu)
+
+| Cas | Solució única | Context visible |
+|-----|---------------|-----------------|
+| D01 | Sí (orelles + pastanaga + cua) | buit |
+| D05 | Sí (colors + botó) | buit |
+| D06 | Sí (rodó + multicolor + rodar) | `HEM TROBAT TRES PISTES.` |
+| D08 | Sí (ales ∧ ¬banyes) | `DUES PISTES DEL MISSATGER.` |
+| D10 | Sí (estrella ∩ cercle) | `ERA DINS UNA CAPSA MARCADA.` |
+| D11 | Sí (llista − vist) | `HI HAVIA TRES OBJECTES.` |
+| D12 | Sí (dalt/baix placa) | `MIRA LES MARQUES DE L’ADREÇA.` |
+
+---
+
 ## Annex A — Problemes visuals coneguts (web publicada + revisió ChatGPT 02/12)
 
 Font: captures `docs/colaboracio/captures/`, [ENTREGA-ACTUAL.md](ENTREGA-ACTUAL.md), poliment `99a8942`. Alguns punts són **especulatius** fins nova passada tablet.
@@ -598,7 +721,9 @@ Font: captures `docs/colaboracio/captures/`, [ENTREGA-ACTUAL.md](ENTREGA-ACTUAL.
 | Cas | Problema observat | Acció proposada (implementació futura) |
 |-----|-------------------|----------------------------------------|
 | D01–D05 | Retalls petits; etiqueta a vegades massa separada de la imatge | REPLANTEAR contingut + CSS `pd-clue-card` |
-| D02 | Ulleres llegibles; retalls moix redundants | Proposta elimina retalls |
+| D02 | Ulleres llegibles; retalls moix redundants; text «moix» a pista | Objecte ulleres + llaç + «TÉ BIGOTIS» |
+| D03 | Silueta ploma = spoiler | Només text-simbol + `context` forat |
+| D07 | Pont decoratiu; pista 3 massa visual | `context` pont + trets textuals peülla |
 | D04 | Targeta trencada: gap central poc llegible en alguns viewports | MILLORAR composició / CSS gap |
 | D06 | Pilota identificable sense llegir «RODOLAR» | Proposta elimina foto pilota |
 | D07 | Petjada correcta però context «pont» petit | MILLORAR decor `pont` + escala pista 2 |
