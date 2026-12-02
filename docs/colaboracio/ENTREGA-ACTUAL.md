@@ -14,7 +14,7 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Activitat / àmbit | Estat | Següent |
 |-------------------|--------|---------|
-| **EL PETIT DETECTIU** | Poliment ChatGPT 02/12 aplicat + merge `main` | Jose/ChatGPT: revisió visual post-Pages |
+| **EL PETIT DETECTIU** | Poliment ChatGPT 02/12 aplicat + merge `main` | **Anàlisi pedagògic pistes** (tablet D01) pendent revisió ChatGPT/Jose — veure informe nou |
 | **Hub documentació** | Flux universal + arrancada ChatGPT | Mantenir ENTREGA/SHA després de cada push |
 | **Cua implementació Cursor** | Buida (lot visual tancat) | Nou feedback → INSTRUCCIONS |
 | **Altres jocs (Ombres, Dif, …)** | Estables a `main` | Només si nou CONTINUITAT-* i encàrrec explícit |
@@ -23,13 +23,14 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | `8d1e9ea` (codi poliment: `99a8942`) |
-| **SHA curt** | `8d1e9ea` |
-| **Branca** | `main` (Pages) + `desenvolupament` alineades |
+| **SHA complet** | `bc1175369ad6e1c5d344b9c15f4ab6586fa5658e` (anàlisi pistes; codi poliment: `99a8942`) |
+| **SHA curt** | `bc11753` |
+| **Branca** | `desenvolupament` (aquesta entrega) · `main` alineada fins merge anterior |
 
 ## Estat actual
 
 - **EL PETIT DETECTIU:** targetes pistes/respostes (2 línies, més ample), crops D01–D05, D11 etiquetes, pictogrames D06–D08, petjades D07/D09, intro i marc de joc alleugerits, peu tipus Ombres.
+- **Pedagògia pistes:** [INFORME-PISTES-PEDAGOGIA-PETIT-DETECTIU.md](INFORME-PISTES-PEDAGOGIA-PETIT-DETECTIU.md) — anàlisi post-tablet (D01); **pendent revisió ChatGPT/Jose**; sense canvis de joc en aquest commit.
 - **Captures:** D10 afegit (`D10-tot-revelat-1366x768.png`, `D10-tot-revelat-1180x820.png`); checklist D01–D12 dual viewport completa.
 - **Sense ZIP** entre xats; revisió via raw GitHub + PNG al repo.
 - **`main` / Pages** actualitzat després del merge autoritzat 02/12.
@@ -101,6 +102,7 @@ Arxius sense sufix de viewport (`D07-tot-revelat.png`, etc.): còpies legacy 136
 | Instruccions ChatGPT | https://raw.githubusercontent.com/jibarsrigo/el-nostre-univers/desenvolupament/docs/colaboracio/INSTRUCCIONS-CHATGPT-PENDENTS.md |
 | Estat col·laboració | https://raw.githubusercontent.com/jibarsrigo/el-nostre-univers/desenvolupament/docs/colaboracio/ESTAT-COLABORACIO.md |
 | Continuïtat Detectiu | https://raw.githubusercontent.com/jibarsrigo/el-nostre-univers/desenvolupament/docs/colaboracio/CONTINUITAT-PETIT-DETECTIU.md |
+| **Informe pedagògic pistes** | https://raw.githubusercontent.com/jibarsrigo/el-nostre-univers/desenvolupament/docs/colaboracio/INFORME-PISTES-PEDAGOGIA-PETIT-DETECTIU.md |
 
 **Compare:** https://github.com/jibarsrigo/el-nostre-univers/compare/main...desenvolupament
 
