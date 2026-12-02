@@ -6,8 +6,8 @@
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | _(veure capçalera d’aquest lot després del push)_ |
-| **SHA curt** | _idem_ |
+| **SHA complet** | `dec5b3f686b6bae96b2eb0b60dd8e65e702397e9` |
+| **SHA curt** | `dec5b3f` |
 | **Branca** | `desenvolupament` (no merge a `main`) |
 
 ## Estat actual
