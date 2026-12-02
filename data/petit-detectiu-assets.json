@@ -27,8 +27,8 @@
   "layout": {
     "_nota": "Percentatges sobre .pd-stage (16:9). Ajustar si canvia l'art 2400×1350.",
     "leftColumn": { "left": "1.5%", "bottom": "0%", "width": "39%", "height": "94%" },
-    "clues": { "left": "52%", "top": "11%", "width": "40%", "height": "29%" },
-    "answers": { "left": "51.5%", "bottom": "10%", "width": "43%", "height": "30%" }
+    "clues": { "left": "51%", "top": "10%", "width": "42%", "height": "30%" },
+    "answers": { "left": "50.5%", "bottom": "9%", "width": "44%", "height": "31%" }
   },
   "placeholdersPendentChatGPT": {
     "case-result-success-sheet": "imagenes/jocs-detectiu/case-result-success-illustration.webp",

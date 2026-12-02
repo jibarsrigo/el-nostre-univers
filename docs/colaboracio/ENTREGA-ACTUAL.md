@@ -14,24 +14,25 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Activitat / àmbit | Estat | Següent |
 |-------------------|--------|---------|
-| **EL PETIT DETECTIU** | 12 casos + captures checklist ✅ a `desenvolupament` | Revisió Jose/ChatGPT; merge `main` quan autoritzi |
+| **EL PETIT DETECTIU** | Poliment ChatGPT 02/12 aplicat + merge `main` | Jose/ChatGPT: revisió visual post-Pages |
 | **Hub documentació** | Flux universal + arrancada ChatGPT | Mantenir ENTREGA/SHA després de cada push |
-| **Cua implementació Cursor** | Buida | Espera `INSTRUCCIONS-CURSOR-PENDENTS` |
+| **Cua implementació Cursor** | Buida (lot visual tancat) | Nou feedback → INSTRUCCIONS |
 | **Altres jocs (Ombres, Dif, …)** | Estables a `main` | Només si nou CONTINUITAT-* i encàrrec explícit |
 
 ## Commit
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | `736bbc8e737249bd4d05f3ca940ac9a53ff9a447` |
-| **SHA curt** | `736bbc8` |
-| **Branca** | `desenvolupament` (no merge a `main`) |
+| **SHA complet** | _(actualitzar després del push de merge)_ |
+| **SHA curt** | _(merge `main`)_ |
+| **Branca** | `main` (Pages) + `desenvolupament` alineades |
 
 ## Estat actual
 
-- **EL PETIT DETECTIU:** 12 casos, poliment final, documentació i **árbol de captures** complet per ChatGPT.
+- **EL PETIT DETECTIU:** targetes pistes/respostes (2 línies, més ample), crops D01–D05, D11 etiquetes, pictogrames D06–D08, petjades D07/D09, intro i marc de joc alleugerits, peu tipus Ombres.
+- **Captures:** D10 afegit (`D10-tot-revelat-1366x768.png`, `D10-tot-revelat-1180x820.png`); checklist D01–D12 dual viewport completa.
 - **Sense ZIP** entre xats; revisió via raw GitHub + PNG al repo.
-- **`main` / Pages** sense canvis.
+- **`main` / Pages** actualitzat després del merge autoritzat 02/12.
 
 ## Proves
 

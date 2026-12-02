@@ -46,3 +46,15 @@ Indicar únicamente:
 ## Prioridad
 Código sencillo, funcional, mantenible y reutilizable.
 Minimizar el consumo de tokens sin comprometer el funcionamiento.
+
+---
+
+## Resum per a Jose (02/12/2026 — poliment Petit Detectiu, ChatGPT)
+
+**Fitxers:** `css/petit-detectiu.css`, `js/petit-detectiu.js`, `data/petit-detectiu-casos.json`, `data/petit-detectiu-assets.json`, `docs/colaboracio/*` (INSTRUCCIONS, ENTREGA, captures D10), `docs/pd_d10_capture.py` (eina puntual).
+
+**Implementat:** targetes més amples amb noms de dues línies; crops coherents D01–D05; D11 llista més gran i pistes «EL MAPA»/«LA PLOMA»; pictogrames i petjades més llegibles D06–D09; intro amb Rosset petit; menys marc porpra al joc; botó tornar estil Ombres; captures D10 generades.
+
+**Proves:** `node docs/checks_petit_detectiu.cjs` i `node docs/checks_jocs.cjs` → exit 0.
+
+**Problemes:** cap bloquejant; la ruta CSS de la lupa segueix sent relativa (404 en servidor pla, ja conegut).

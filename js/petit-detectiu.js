@@ -297,7 +297,7 @@ function pdClueBtnHtml(caso, ev) {
 function pdAnswerLockedHtml() {
   return `<div class="pd-answer pd-answer--locked" aria-hidden="true"><span class="pd-answer-locked-mark" aria-hidden="true"></span></div>`;
 }
-function pdAnswerBtnHtml(c, fb, pickId, solved) {
+function pdAnswerBtnHtml(c, fb, pickId, solved, caso) {
   const ok = fb === 'ok' && pickId === c.id;
   const ko = fb === 'wrong' && pickId === c.id;
   const cls = ['pd-answer', ok ? 'pd-answer--ok' : '', ko ? 'pd-answer--ko' : ''].filter(Boolean).join(' ');
@@ -413,7 +413,7 @@ function pdStageHtml(caso) {
   const solved = jocs.detectiu.solved.has(caso.id);
   const nAns = (caso.candidats || []).length;
   const answers = pdAllCluesRevealed(caso)
-    ? (caso.candidats || []).map(c => pdAnswerBtnHtml(c, fb, pickId, solved)).join('')
+    ? (caso.candidats || []).map(c => pdAnswerBtnHtml(c, fb, pickId, solved, caso)).join('')
     : Array.from({ length: nAns }, () => pdAnswerLockedHtml()).join('');
   const shake = fb === 'wrong' ? ' pd-stage--shake' : '';
   const winCelebration = jocs.detectiu.showWin ? ' pd-stage--win' : '';
@@ -428,8 +428,13 @@ function pdStageHtml(caso) {
     ${pdWinOverlayHtml(caso)}
   </div>`;
 }
+function pdBackBtn() {
+  return typeof ombresLevelBtn === 'function'
+    ? ombresLevelBtn('← TORNA A LA LUPA', 'pd-back-lupa', 'secondary')
+    : f2btn('← TORNA A LA LUPA', 'pd-back-lupa');
+}
 function pdFooterActions() {
-  const back = f2btn('← TORNA A LA LUPA', 'pd-back-lupa');
+  const back = pdBackBtn();
   if (jocs.detectiu.caseIndex >= pdCasosActius().length) return back;
   const caso = pdCasoActual();
   if (jocs.detectiu.showWin && caso) {
