@@ -4,8 +4,8 @@
 
 | Camp | Valor |
 |------|--------|
-| **Últim SHA consultat (ENTREGA)** | `99a8942` |
-| **Branca** | `desenvolupament` / `main` alineades post-merge 02/12 |
+| **Últim SHA consultat (ENTREGA)** | `f6dd6d546950d05e7ca41bed8d56d7f91c07f9a8` |
+| **Branca** | `desenvolupament` (avant de merge `main`) |
 
 Arrancada ChatGPT per Jose: [ARRANX-CHATGPT.md](ARRANX-CHATGPT.md) · Flux universal: [FLUX-JOSE-CHATGPT-CURSOR.md](FLUX-JOSE-CHATGPT-CURSOR.md) · Estat resum: [ESTAT-COLABORACIO.md](ESTAT-COLABORACIO.md)
 
@@ -25,3 +25,4 @@ _(cap tasca numerada)_
 |---|-------|------------|
 | 1–8 | Lot visual ChatGPT 02/12 (targetes, crops, D11/D12, pictogrames, intro, D10 captures, merge `main`) | `99a8942` (2025-12-02) |
 | — | Hub flux + captures D01–D06, lupa, ombres intro | `22d74c6` (2025-12-02) |
+| 9 | **Lot proposta pistes D01–D12** (JSON + `textOnly` + D04 fragments + captures 24 PNG) | `f6dd6d546950d05e7ca41bed8d56d7f91c07f9a8` (2026-12-02) · `node docs/checks_petit_detectiu.cjs` + `checks_jocs.cjs` OK |

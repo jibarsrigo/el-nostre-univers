@@ -14,24 +14,24 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Activitat / àmbit | Estat | Següent |
 |-------------------|--------|---------|
-| **EL PETIT DETECTIU** | Poliment ChatGPT 02/12 aplicat + merge `main` | **Proposta pistes revisada** (D02–D04, D07, D09) — [PROPOSTA-REVISIO-PISTES-PETIT-DETECTIU.md](PROPOSTA-REVISIO-PISTES-PETIT-DETECTIU.md); **pendent aprovació final Jose** |
+| **EL PETIT DETECTIU** | **Lot proposta pistes implementat** a `desenvolupament` | Revisió ChatGPT/Jose amb captures regenerades; **pendent merge `main`** (Jose) |
 | **Hub documentació** | Flux universal + arrancada ChatGPT | Mantenir ENTREGA/SHA després de cada push |
-| **Cua implementació Cursor** | Buida (lot visual tancat) | Nou feedback → INSTRUCCIONS |
+| **Cua implementació Cursor** | Buida (lot pistes tancat) | Nou feedback → INSTRUCCIONS |
 | **Altres jocs (Ombres, Dif, …)** | Estables a `main` | Només si nou CONTINUITAT-* i encàrrec explícit |
 
 ## Commit
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | `2b03e5f8c0e8f8f5e8f8f5e8f8f5e8f8f5e8f8f5` — usar `git rev-parse HEAD` a remot; proposta: `2cf0001` |
-| **Branca** | `desenvolupament` (aquesta entrega) · `main` alineada fins merge anterior |
+| **SHA complet** | `f6dd6d546950d05e7ca41bed8d56d7f91c07f9a8` |
+| **Branca** | `desenvolupament` (implementació lot pistes) · **sense merge** `main` en aquest lot |
 
 ## Estat actual
 
-- **EL PETIT DETECTIU:** targetes pistes/respostes (2 línies, més ample), crops D01–D05, D11 etiquetes, pictogrames D06–D08, petjades D07/D09, intro i marc de joc alleugerits, peu tipus Ombres.
-- **Pedagògia pistes:** [INFORME-PISTES-PEDAGOGIA-PETIT-DETECTIU.md](INFORME-PISTES-PEDAGOGIA-PETIT-DETECTIU.md) — anàlisi post-tablet (D01).
-- **Proposta de revisió (contingut D01–D12):** [PROPOSTA-REVISIO-PISTES-PETIT-DETECTIU.md](PROPOSTA-REVISIO-PISTES-PETIT-DETECTIU.md) — **proposta pistes revisada 02/12** (D02–D04, D07, D09: sense spoilers, pont, targeta AJUNTA, intersecció D09); **pendent aprovació final Jose**; **no** implementació css/js/data.
-- **Captures:** D10 afegit (`D10-tot-revelat-1366x768.png`, `D10-tot-revelat-1180x820.png`); checklist D01–D12 dual viewport completa.
+- **EL PETIT DETECTIU:** JSON D01–D11 segons [PROPOSTA-REVISIO-PISTES-PETIT-DETECTIU.md](PROPOSTA-REVISIO-PISTES-PETIT-DETECTIU.md) (sense retalls spoiler; D07 context pont + pistes textuals; D04 targeta amb fragments); D08/D10/D12 lògica intacta.
+- **Motor/UI:** `textOnly` + `.pd-clue--text-only`; D04 `pd-card-fragment`; D11 `listText`; poliment zones targetes i D12 placa.
+- **Estat publicació:** implementat `desenvolupament`, **pendent merge Jose** a `main` / Pages.
+- **Captures:** D01–D12 regenerats (`docs/pd_all_cases_capture.py`); 24 PNG casos (2 viewports). Intro/flux sense canvi de codi → captures anteriors vàlides.
 - **Sense ZIP** entre xats; revisió via raw GitHub + PNG al repo.
 - **`main` / Pages** actualitzat després del merge autoritzat 02/12.
 

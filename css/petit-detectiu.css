@@ -49,14 +49,14 @@
 @keyframes pd-rosset-idle{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-1deg)}}
 .pd-rosset-bubble{margin:0 auto clamp(4px,.9vh,10px);padding:clamp(5px,.9vw,8px) clamp(8px,1.2vw,12px);border-radius:12px;background:rgba(25,14,42,.55);border:2px solid rgba(255,228,168,.45);font-size:clamp(10px,1.25vw,13px);font-weight:900;color:#ffe4a8;text-align:center;max-width:92%;line-height:1.15;backdrop-filter:blur(2px);position:relative;z-index:8;flex-shrink:0}
 
-.pd-clue-zone--board{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:0;padding:0 5% 0 4%}
-.pd-answer-zone--desk{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:0;padding:0 4% 2%}
+.pd-clue-zone--board{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:0;padding:0 3% 0 2%}
+.pd-answer-zone--desk{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:0;padding:0 3% 1%}
 .pd-clue-list,.pd-answer-list{display:flex;flex:0 1 auto;gap:clamp(5px,1vw,10px);align-items:stretch;justify-content:center;min-height:0;width:100%;max-width:100%;margin:0 auto}
 .pd-clue{flex:1 1 0;min-width:28%;max-width:34%;border:2px solid rgba(255,236,190,.85);border-radius:12px;background:rgba(255,248,235,.14);box-shadow:0 3px 8px rgba(0,0,0,.25);color:#ffe4a8;font:inherit;cursor:pointer;touch-action:manipulation;padding:clamp(3px,.8vw,6px) clamp(4px,.7vw,7px);display:flex;flex-direction:column;align-items:stretch;gap:clamp(2px,.35vh,4px);backdrop-filter:blur(1px);transition:transform .2s,border-color .2s;overflow:visible}
 .pd-answer{flex:1 1 0;min-width:28%;max-width:34%;border:3px solid rgba(210,170,255,.75);border-radius:14px;background:rgba(72,44,110,.28);box-shadow:0 4px 10px rgba(0,0,0,.3);color:#ffe4a8;font:inherit;cursor:pointer;touch-action:manipulation;padding:clamp(4px,.9vw,8px) clamp(5px,.8vw,9px);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:clamp(3px,.55vh,5px);min-height:clamp(72px,14vh,118px);max-height:none;backdrop-filter:blur(1px);transition:transform .2s,border-color .2s;overflow:visible}
 .pd-clue:hover,.pd-answer:hover{transform:scale(1.02);filter:brightness(1.05)}
 .pd-clue:focus-visible,.pd-answer:focus-visible{outline:3px solid #fff8dc;outline-offset:2px}
-.pd-clue-label{font-size:clamp(9px,1.22vw,12px);font-weight:900;line-height:1.14;text-align:center;opacity:.95;text-shadow:0 1px 4px rgba(0,0,0,.5);letter-spacing:.02em;width:100%;padding:0 1px;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-overflow:ellipsis;min-height:2.2em;flex-shrink:0}
+.pd-clue-label{font-size:clamp(9px,1.22vw,12px);font-weight:900;line-height:1.14;text-align:center;opacity:.95;text-shadow:0 1px 4px rgba(0,0,0,.5);letter-spacing:.02em;width:100%;padding:0 2px;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-overflow:ellipsis;min-height:2.2em;flex-shrink:0;box-sizing:border-box}
 .pd-answer-label{font-size:clamp(10px,1.32vw,14px);font-weight:900;line-height:1.12;text-align:center;text-shadow:0 1px 6px rgba(0,0,0,.45);width:100%;padding:0 2px;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-overflow:ellipsis;min-height:2.2em;flex-shrink:0;order:4}
 .pd-clue-media{width:100%;flex:1 1 auto;min-height:clamp(50px,10vh,76px);display:flex;align-items:center;justify-content:center;border-radius:8px;background:rgba(8,4,18,.22);overflow:hidden;position:relative}
 .pd-clue--revealed .pd-clue-media{overflow:visible}
@@ -86,7 +86,17 @@
 .pd-clue-composicio--petjada-detall{flex-wrap:nowrap;gap:clamp(8px,1.4vw,12px);width:100%}
 .pd-clue-composicio--petjada-detall .pd-comp-crop{width:44%;height:clamp(56px,14vh,96px);display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:8px;border:1px dashed rgba(255,228,168,.35)}
 .pd-clue-composicio--petjada-detall .pd-crop-frame{width:100%;height:100%}
-.pd-clue-composicio--targeta-rompuda{gap:10px}
+.pd-clue-composicio--targeta-rompuda{flex-wrap:nowrap;gap:clamp(4px,.8vw,8px);align-items:stretch;justify-content:center;width:100%;padding:clamp(2px,.4vw,4px)}
+.pd-clue-composicio--targeta-rompuda .pd-card-fragment{display:flex;align-items:center;justify-content:center;flex:1 1 0;min-width:28%;max-width:40%;min-height:clamp(52px,12vh,88px);padding:clamp(4px,.8vw,8px) clamp(6px,1vw,10px);border-radius:8px 4px 4px 8px;background:linear-gradient(165deg,rgba(255,246,218,.92),rgba(232,212,168,.88));border:2px solid rgba(201,168,90,.85);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 2px 6px rgba(0,0,0,.2)}
+.pd-clue-composicio--targeta-rompuda .pd-card-fragment:last-of-type{border-radius:4px 8px 8px 4px}
+.pd-clue-composicio--targeta-rompuda .pd-card-fragment .pd-simbol{width:clamp(30px,5vw,44px);height:clamp(30px,5vw,44px)}
+.pd-clue-composicio--targeta-rompuda .pd-comp-decor--targeta-gap{flex:0 0 auto;align-self:stretch;margin:0 clamp(2px,.4vw,4px)}
+.pd-clue--text-only .pd-clue-media{min-height:clamp(58px,13vh,92px);background:rgba(8,4,18,.28)}
+.pd-clue--text-only .pd-clue-label{display:none}
+.pd-clue-text-only{margin:0;padding:clamp(4px,.8vw,8px);font-size:clamp(10px,1.35vw,13px);font-weight:900;line-height:1.18;text-align:center;color:#ffe4a8;text-transform:uppercase;letter-spacing:.03em;width:100%;display:flex;align-items:center;justify-content:center;flex:1}
+.pd-llista-noms{margin:0 0 clamp(2px,.4vh,4px);padding:0;width:100%;font-size:clamp(10px,1.4vw,14px);font-weight:900;line-height:1.2;text-align:center;color:#ffe4a8;letter-spacing:.04em;flex:0 0 auto}
+.pd-clue-composicio--llista-3{flex-direction:column;align-items:stretch;gap:clamp(3px,.5vh,5px)}
+.pd-clue-composicio--llista-3 .pd-comp-piece{max-width:28%;max-height:clamp(56px,12vh,96px)}
 .pd-comp-piece{max-height:clamp(48px,11vh,92px);width:auto;max-width:46%;object-fit:contain}
 .pd-clue-composicio--petjades-2 .pd-comp-piece{max-width:44%;max-height:clamp(56px,13vh,100px)}
 .pd-comp-decor{display:block;flex:0 0 auto}
@@ -120,7 +130,9 @@
 .pd-answer-placa{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(2px,.4vh,4px);padding:clamp(2px,.4vw,4px) clamp(4px,.6vw,6px);border-radius:8px;border:1px dashed rgba(210,170,255,.6);width:100%;max-width:92%;margin-top:1px;background:rgba(20,10,35,.18)}
 .pd-answer-placa .pd-simbol{width:clamp(20px,3.2vw,28px);height:clamp(20px,3.2vw,28px)}
 .pd-answer--placa{gap:clamp(2px,.45vh,4px)}
-.pd-answer--placa .pd-answer-portrait{max-height:clamp(44px,9vh,58px)}
+.pd-answer--placa .pd-answer-portrait{max-height:clamp(40px,8.5vh,54px)}
+.pd-answer--placa .pd-answer-label{font-size:clamp(8px,1.1vw,11px);-webkit-line-clamp:2}
+.pd-answer-label{font-size:clamp(9px,1.2vw,12px);line-height:1.12;padding:0 2px;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 .pd-answer--placa .pd-answer-placa{flex-direction:column;margin-top:0;order:3}
 .pd-placa-mid{width:70%;height:2px;background:rgba(255,228,168,.35);border-radius:1px}
 .pd-simbol--buit{width:clamp(18px,2.8vw,26px);height:clamp(18px,2.8vw,26px);border:1px dashed rgba(255,228,168,.25);border-radius:4px;opacity:.4}

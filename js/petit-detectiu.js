@@ -219,7 +219,14 @@ function pdRecorteHtml(src, ev) {
 function pdEvAsset(ev, caso) {
   return pdAssetPath(ev.assetKey, ev.asset, caso);
 }
+function pdClueTextOnly(ev) {
+  return ev.textOnly === true;
+}
 function pdClueMediaHtml(ev, caso) {
+  if (pdClueTextOnly(ev)) {
+    const copy = strip(ev.text || '');
+    return copy ? `<p class="pd-clue-text-only">${copy}</p>` : '';
+  }
   const t = ev.tipus || 'objecte';
   const src = pdEvAsset(ev, caso);
   const extra = ev.styleExtra ? ` style="${strip(ev.styleExtra)}"` : '';
@@ -242,9 +249,18 @@ function pdClueMediaHtml(ev, caso) {
     const v = strip(ev.compVariant || '');
     const cls = v ? ` pd-clue-composicio--${v}` : '';
     const parts = [];
+    if (v === 'llista-3' && ev.listText) {
+      parts.push(`<p class="pd-llista-noms" aria-hidden="true">${strip(ev.listText)}</p>`);
+    }
     (ev.pieces || []).forEach(p => {
-      if (p.tipus === 'simbol') parts.push(pdSimbolHtml(p.id));
-      else if (p.tipus === 'decor') parts.push(`<span class="pd-comp-decor pd-comp-decor--${strip(p.id)}" aria-hidden="true"></span>`);
+      if (p.tipus === 'simbol') {
+        const sym = pdSimbolHtml(p.id);
+        parts.push(
+          v === 'targeta-rompuda'
+            ? `<span class="pd-card-fragment" aria-hidden="true">${sym}</span>`
+            : sym
+        );
+      } else if (p.tipus === 'decor') parts.push(`<span class="pd-comp-decor pd-comp-decor--${strip(p.id)}" aria-hidden="true"></span>`);
       else {
         const ps = pdAssetPath(p.assetKey, p.asset, caso);
         if (!ps) return;
@@ -289,10 +305,12 @@ function pdClueBtnHtml(caso, ev) {
   const rev = pdIsRevealed(caso.id, ev.id);
   const sealed = rev ? '' : ' pd-clue--sealed';
   const revCls = rev ? ' pd-clue--revealed' : '';
+  const textOnly = pdClueTextOnly(ev);
+  const textOnlyCls = textOnly ? ' pd-clue--text-only' : '';
   const inner = rev ? pdClueMediaHtml(ev, caso) : '';
-  const lbl = rev ? strip(ev.text || '') : '';
+  const lbl = rev && !textOnly ? strip(ev.text || '') : '';
   const lupaVar = rev ? '' : ` style="--pd-lupa:url('${strip(pdClueLupaUrl())}')"`;
-  return `<button type="button" class="pd-clue${sealed}${revCls}" data-pd-clue="${strip(ev.id)}" aria-expanded="${rev ? 'true' : 'false'}"${lupaVar}><span class="pd-clue-media"><span class="pd-clue-inner">${inner}</span></span>${lbl ? `<span class="pd-clue-label">${lbl}</span>` : `<span class="pd-clue-label pd-clue-label--pending" aria-hidden="true"></span>`}</button>`;
+  return `<button type="button" class="pd-clue${sealed}${revCls}${textOnlyCls}" data-pd-clue="${strip(ev.id)}" aria-expanded="${rev ? 'true' : 'false'}"${lupaVar}><span class="pd-clue-media"><span class="pd-clue-inner">${inner}</span></span>${lbl ? `<span class="pd-clue-label">${lbl}</span>` : `<span class="pd-clue-label pd-clue-label--pending" aria-hidden="true"></span>`}</button>`;
 }
 function pdAnswerLockedHtml() {
   return `<div class="pd-answer pd-answer--locked" aria-hidden="true"><span class="pd-answer-locked-mark" aria-hidden="true"></span></div>`;

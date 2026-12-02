@@ -88,7 +88,7 @@
       "tipus": "qui-es",
       "pregunta": "QUIN ANIMAL S'AMAGA?",
       "context": "",
-      "rossetFrase": "MIRA ELS DETALLS!",
+      "rossetFrase": "LLEGEIX I MIRA L'OBJECTE!",
       "correcteId": "conill",
       "revelacio": {
         "text": "ERA EL CONILL!",
@@ -114,30 +114,22 @@
       "evidencies": [
         {
           "id": "orelles",
-          "text": "ORELLES LLARGUES",
-          "tipus": "duo",
-          "asset": "imagenes/personatges/personatge-conill.webp",
-          "crop": "34% 6%",
-          "zoom": 2.4,
-          "asset2": "imagenes/personatges/personatge-conill.webp",
-          "crop2": "66% 6%",
-          "zoom2": 2.4
-        },
-        {
-          "id": "coa",
-          "text": "COA BLANCA",
-          "tipus": "recorte",
-          "asset": "imagenes/personatges/personatge-conill.webp",
-          "crop": "52% 92%",
-          "zoom": 2.65
+          "text": "ORELLES MOLT LLARGUES",
+          "tipus": "text-simbol",
+          "textOnly": true
         },
         {
           "id": "pastanaga",
-          "text": "PASTANAGA",
-          "tipus": "recorte",
-          "asset": "imagenes/personatges/personatge-conill.webp",
-          "crop": "38% 68%",
-          "zoom": 2.45
+          "text": "MENJA PASTANAGA",
+          "tipus": "objecte",
+          "gran": true,
+          "asset": "imagenes/univers-assets/obj-pastanaga.webp"
+        },
+        {
+          "id": "coa",
+          "text": "COA BLANCA I CURTA",
+          "tipus": "text-simbol",
+          "textOnly": true
         }
       ]
     },
@@ -176,23 +168,20 @@
           "id": "ulleres",
           "text": "ULLERES RODONES",
           "tipus": "objecte",
+          "gran": true,
           "asset": "imagenes/jocs-diferencies/dif-biblioteca-ulleres-moix.webp"
         },
         {
           "id": "llac",
-          "text": "LLAÇ VERMELL",
-          "tipus": "recorte",
-          "asset": "imagenes/personatges/personatge-moix.webp",
-          "crop": "48% 40%",
-          "zoom": 2.85
+          "text": "DUU UN LLAÇ VERMELL",
+          "tipus": "text-simbol",
+          "textOnly": true
         },
         {
-          "id": "coa",
-          "text": "COA ENROTLADA",
-          "tipus": "recorte",
-          "asset": "imagenes/personatges/personatge-moix.webp",
-          "crop": "70% 80%",
-          "zoom": 2.55
+          "id": "bigotis",
+          "text": "TÉ BIGOTIS",
+          "tipus": "text-simbol",
+          "textOnly": true
         }
       ]
     },
@@ -228,27 +217,22 @@
       ],
       "evidencies": [
         {
-          "id": "silueta",
-          "text": "LA FORMA",
-          "tipus": "silueta",
-          "asset": "imagenes/univers-assets/obj-ploma-colors.webp",
-          "siluetaScale": 0.62
+          "id": "lleugera",
+          "text": "ÉS LLEUGERA",
+          "tipus": "text-simbol",
+          "textOnly": true
         },
         {
           "id": "colors",
-          "text": "ROSA I BLAU",
-          "tipus": "recorte",
-          "asset": "imagenes/univers-assets/obj-ploma-colors.webp",
-          "crop": "30% 55%",
-          "zoom": 3.45
+          "text": "TÉ MOLTS COLORS",
+          "tipus": "text-simbol",
+          "textOnly": true
         },
         {
-          "id": "contorn",
-          "text": "PUNTA FINA",
-          "tipus": "recorte",
-          "asset": "imagenes/univers-assets/obj-ploma-colors.webp",
-          "crop": "84% 10%",
-          "zoom": 4.1
+          "id": "punta",
+          "text": "TÉ UNA PUNTA FINA",
+          "tipus": "text-simbol",
+          "textOnly": true
         }
       ]
     },
@@ -258,7 +242,7 @@
       "nivell": 2,
       "tipus": "de-qui-es",
       "pregunta": "DE QUI ÉS AQUESTA TARGETA?",
-      "context": "S'HA ROMPUT EN DOS TROSSOS.",
+      "context": "S'HA TRENCAT EN DOS TROSSOS.",
       "rossetFrase": "AJUNTA LES PISTES!",
       "correcteId": "conill",
       "revelacio": {
@@ -297,7 +281,7 @@
       "evidencies": [
         {
           "id": "estrella",
-          "text": "ESTRELLA",
+          "text": "UNA ESTRELLA",
           "tipus": "text-simbol",
           "simbols": [
             "estrella"
@@ -305,7 +289,7 @@
         },
         {
           "id": "triangle",
-          "text": "TRIANGLE",
+          "text": "UN TRIANGLE",
           "tipus": "text-simbol",
           "simbols": [
             "triangle"
@@ -313,7 +297,7 @@
         },
         {
           "id": "targeta",
-          "text": "TARGETA ROMPUDA",
+          "text": "AJUNTA ELS TROSSOS!",
           "tipus": "composicio",
           "compVariant": "targeta-rompuda",
           "pieces": [
@@ -380,27 +364,21 @@
       "evidencies": [
         {
           "id": "ales",
-          "text": "ALES ROSES",
-          "tipus": "recorte",
-          "asset": "imagenes/personatges/personatge-drac-inventem.webp",
-          "crop": "14% 28%",
-          "zoom": 2.55
+          "text": "ALES DE COLOR ROSA",
+          "tipus": "text-simbol",
+          "textOnly": true
         },
         {
           "id": "panxa",
           "text": "PANXA GROGA",
-          "tipus": "recorte",
-          "asset": "imagenes/personatges/personatge-drac-inventem.webp",
-          "crop": "50% 62%",
-          "zoom": 2.45
+          "tipus": "text-simbol",
+          "textOnly": true
         },
         {
           "id": "boto",
-          "text": "BOTÓ ROSA",
-          "tipus": "recorte",
-          "asset": "imagenes/personatges/personatge-drac-inventem.webp",
-          "crop": "46% 38%",
-          "zoom": 3.15
+          "text": "BOTÓ ROSA TROBAT",
+          "tipus": "text-simbol",
+          "textOnly": true
         }
       ]
     },
@@ -445,11 +423,9 @@
         },
         {
           "id": "colors",
-          "text": "MOLTS COLORS",
-          "tipus": "recorte",
-          "asset": "imagenes/univers-assets/obj-pilota-colors.webp",
-          "crop": "50% 50%",
-          "zoom": 2.2
+          "text": "TÉ RATLLES DE MOLTS COLORS",
+          "tipus": "text-simbol",
+          "textOnly": true
         },
         {
           "id": "rodar",
@@ -468,8 +444,8 @@
       "nivell": 3,
       "tipus": "qui-ha-passat",
       "pregunta": "QUI HA PASSAT PEL PONT?",
-      "context": "",
-      "rossetFrase": "COMPARA LES PETJADES!",
+      "context": "HEM TROBAT UNA PETJADA AL PONT!",
+      "rossetFrase": "MIRA EL PONT I LA PETJADA!",
       "correcteId": "cervol",
       "revelacio": {
         "text": "ERA EL CÉRVOL!",
@@ -500,36 +476,23 @@
       ],
       "evidencies": [
         {
-          "id": "pont",
-          "text": "AL PONT",
-          "tipus": "text-simbol",
-          "decor": "pont"
-        },
-        {
           "id": "petjada",
           "text": "PETJADA TROBADA",
           "tipus": "objecte",
           "gran": true,
-          "asset": "imagenes/jocs-detectiu/evidencies/petjades/pista-petjada-cervol.webp",
-          "styleExtra": "transform:scale(1.08)"
+          "asset": "imagenes/jocs-detectiu/evidencies/petjades/pista-petjada-cervol.webp"
         },
         {
-          "id": "detall",
-          "text": "DUES PARTS",
-          "tipus": "composicio",
-          "compVariant": "petjada-detall",
-          "pieces": [
-            {
-              "asset": "imagenes/jocs-detectiu/evidencies/petjades/pista-petjada-cervol.webp",
-              "crop": "28% 58%",
-              "zoom": 3
-            },
-            {
-              "asset": "imagenes/jocs-detectiu/evidencies/petjades/pista-petjada-cervol.webp",
-              "crop": "74% 58%",
-              "zoom": 3
-            }
-          ]
+          "id": "marques",
+          "text": "TÉ DUES MARQUES",
+          "tipus": "text-simbol",
+          "textOnly": true
+        },
+        {
+          "id": "dits",
+          "text": "NO TÉ DITS",
+          "tipus": "text-simbol",
+          "textOnly": true
         }
       ]
     },
@@ -612,7 +575,7 @@
       "nivell": 3,
       "tipus": "qui-ha-passat",
       "pregunta": "QUI HA PASSAT PELS DOS LLOCS?",
-      "context": "LA FINESTRA I LA TAULA.",
+      "context": "HEM TROBAT PETJADES A LA FINESTRA I A LA TAULA.",
       "rossetFrase": "QUINA PETJADA ES REPETEIX?",
       "correcteId": "gat",
       "revelacio": {
@@ -672,10 +635,10 @@
           ]
         },
         {
-          "id": "llocs",
-          "text": "ELS DOS LLOCS",
+          "id": "repeteix",
+          "text": "QUINA PETJADA ES REPETEIX?",
           "tipus": "text-simbol",
-          "decor": "dos-llocs"
+          "textOnly": true
         }
       ],
       "reglesDeduccio": [
@@ -805,9 +768,10 @@
       "evidencies": [
         {
           "id": "llista",
-          "text": "LA LLISTA",
+          "text": "LA LLISTA: MAPA, PLOMA, FANALET",
           "tipus": "composicio",
           "compVariant": "llista-3",
+          "listText": "MAPA · PLOMA · FANALET",
           "pieces": [
             {
               "asset": "imagenes/univers-assets/obj-mapa-enrotllat.webp"

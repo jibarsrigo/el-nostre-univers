@@ -104,7 +104,15 @@ assert(drac && drac.asset.includes('drac-mapa'), 'D08 drac a color');
 assert.notEqual(drac.asset, 'imagenes/personatges/personatge-drac.webp');
 
 const d07 = list.find(c => c.id === 'D07');
-const det = d07.evidencies.find(e => e.id === 'detall');
-assert(det && det.pieces?.length === 2 && det.pieces[0].crop, 'D07 detall amb retalls');
+assert.equal(d07.context, 'HEM TROBAT UNA PETJADA AL PONT!', 'D07 context pont');
+const d07obj = d07.evidencies.find(e => e.id === 'petjada');
+assert(d07obj && d07obj.tipus === 'objecte' && d07obj.gran, 'D07 petjada objecte gran');
+assert(
+  d07.evidencies.filter(e => e.textOnly).length >= 2,
+  'D07 pistes textuals peülla'
+);
 
-console.log('OK: petit detectiu — 12 casos, regles, assets, intro/final, D07/D08.');
+const d01 = list.find(c => c.id === 'D01');
+assert(!d01.evidencies.some(e => e.tipus === 'recorte' || e.tipus === 'duo'), 'D01 sense retalls');
+
+console.log('OK: petit detectiu — 12 casos, regles, assets, intro/final, D07/D08, proposta pistes.');
