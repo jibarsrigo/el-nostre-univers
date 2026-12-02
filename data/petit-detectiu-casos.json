@@ -1,0 +1,916 @@
+{
+  "title": "EL PETIT DETECTIU",
+  "subtile": "TOCA LES PISTES I DESCOBREIX EL SECRET!",
+  "prepBubble": "DESCOBREIX LES PISTES I RESOL EL MISTERI!",
+  "assetsRef": "data/petit-detectiu-assets.json",
+  "fonsAssetKey": "fons-escena-casos",
+  "fons": "imagenes/jocs-detectiu/jocs-detectiu-mesa-fons.webp",
+  "detectiu": {
+    "id": "rosset",
+    "nom": "EN ROSSET",
+    "portraitAssetKey": "rosset-detectiu-portrait",
+    "placaAssetKey": "rosset-detectiu-placa",
+    "frasePerDefecte": "SOM-HI, DETECTIU!"
+  },
+  "distribucioTipus": {
+    "qui-es": 4,
+    "de-qui-es": 3,
+    "que-falta": 3,
+    "qui-ha-passat": 2
+  },
+  "casosPlanificats": [
+    {
+      "id": "D01",
+      "tipus": "qui-es",
+      "estat": "actiu"
+    },
+    {
+      "id": "D02",
+      "tipus": "qui-es",
+      "estat": "actiu"
+    },
+    {
+      "id": "D03",
+      "tipus": "que-falta",
+      "estat": "actiu"
+    },
+    {
+      "id": "D04",
+      "tipus": "de-qui-es",
+      "estat": "actiu"
+    },
+    {
+      "id": "D05",
+      "tipus": "qui-es",
+      "estat": "actiu"
+    },
+    {
+      "id": "D06",
+      "tipus": "que-falta",
+      "estat": "actiu"
+    },
+    {
+      "id": "D07",
+      "tipus": "qui-ha-passat",
+      "estat": "actiu"
+    },
+    {
+      "id": "D08",
+      "tipus": "qui-es",
+      "estat": "actiu"
+    },
+    {
+      "id": "D09",
+      "tipus": "qui-ha-passat",
+      "estat": "actiu"
+    },
+    {
+      "id": "D10",
+      "tipus": "de-qui-es",
+      "estat": "actiu"
+    },
+    {
+      "id": "D11",
+      "tipus": "que-falta",
+      "estat": "actiu"
+    },
+    {
+      "id": "D12",
+      "tipus": "de-qui-es",
+      "estat": "actiu"
+    }
+  ],
+  "casos": [
+    {
+      "id": "D01",
+      "titol": "L'ANIMAL AMAGAT",
+      "nivell": 1,
+      "tipus": "qui-es",
+      "pregunta": "QUIN ANIMAL S'AMAGA?",
+      "context": "",
+      "rossetFrase": "MIRA ELS DETALLS!",
+      "correcteId": "conill",
+      "revelacio": {
+        "text": "ERA EL CONILL!",
+        "asset": "imagenes/personatges/personatge-conill.webp"
+      },
+      "candidats": [
+        {
+          "id": "gat",
+          "label": "EL GAT",
+          "asset": "imagenes/personatges/personatge-gat.webp"
+        },
+        {
+          "id": "conill",
+          "label": "EL CONILL",
+          "asset": "imagenes/personatges/personatge-conill.webp"
+        },
+        {
+          "id": "buho",
+          "label": "EL MUSSOL",
+          "asset": "imagenes/personatges/personatge-buho.webp"
+        }
+      ],
+      "evidencies": [
+        {
+          "id": "orelles",
+          "text": "ORELLES LLARGUES",
+          "tipus": "duo",
+          "asset": "imagenes/personatges/personatge-conill.webp",
+          "crop": "34% 6%",
+          "zoom": 2.4,
+          "asset2": "imagenes/personatges/personatge-conill.webp",
+          "crop2": "66% 6%",
+          "zoom2": 2.4
+        },
+        {
+          "id": "coa",
+          "text": "COA BLANCA",
+          "tipus": "recorte",
+          "asset": "imagenes/personatges/personatge-conill.webp",
+          "crop": "50% 88%",
+          "zoom": 2.8
+        },
+        {
+          "id": "pastanaga",
+          "text": "PASTANAGA",
+          "tipus": "recorte",
+          "asset": "imagenes/personatges/personatge-conill.webp",
+          "crop": "42% 72%",
+          "zoom": 2.5
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "titol": "LES ULLERES MISTERIOSES",
+      "nivell": 1,
+      "tipus": "qui-es",
+      "pregunta": "QUI DUU AQUESTES ULLERES?",
+      "context": "",
+      "rossetFrase": "COMPARA ELS DETALLS!",
+      "correcteId": "moix",
+      "revelacio": {
+        "text": "ERA EL MOIX!",
+        "asset": "imagenes/personatges/personatge-moix.webp"
+      },
+      "candidats": [
+        {
+          "id": "buho",
+          "label": "EL MUSSOL",
+          "asset": "imagenes/personatges/personatge-buho.webp"
+        },
+        {
+          "id": "gat",
+          "label": "EL GAT",
+          "asset": "imagenes/personatges/personatge-gat.webp"
+        },
+        {
+          "id": "moix",
+          "label": "EL MOIX",
+          "asset": "imagenes/personatges/personatge-moix.webp"
+        }
+      ],
+      "evidencies": [
+        {
+          "id": "ulleres",
+          "text": "ULLERES RODONES",
+          "tipus": "objecte",
+          "asset": "imagenes/jocs-diferencies/dif-biblioteca-ulleres-moix.webp"
+        },
+        {
+          "id": "llac",
+          "text": "LLAÇ VERMELL",
+          "tipus": "recorte",
+          "asset": "imagenes/personatges/personatge-moix.webp",
+          "crop": "50% 38%",
+          "zoom": 2.6
+        },
+        {
+          "id": "coa",
+          "text": "COA ENROTLADA",
+          "tipus": "recorte",
+          "asset": "imagenes/personatges/personatge-moix.webp",
+          "crop": "72% 78%",
+          "zoom": 2.5
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "titol": "EL FORAT BUIT",
+      "nivell": 1,
+      "tipus": "que-falta",
+      "pregunta": "QUIN OBJECTE HI FALTA?",
+      "context": "AL TAULER HI HA UN FORAT.",
+      "rossetFrase": "MIRA LA FORMA!",
+      "correcteId": "ploma",
+      "revelacio": {
+        "text": "FALTAVA LA PLOMA!",
+        "asset": "imagenes/univers-assets/obj-ploma-colors.webp"
+      },
+      "candidats": [
+        {
+          "id": "ploma",
+          "label": "LA PLOMA",
+          "asset": "imagenes/univers-assets/obj-ploma-colors.webp"
+        },
+        {
+          "id": "mapa",
+          "label": "EL MAPA",
+          "asset": "imagenes/univers-assets/obj-mapa-enrotllat.webp"
+        },
+        {
+          "id": "corona",
+          "label": "LA CORONA",
+          "asset": "imagenes/univers-assets/obj-corona-paper.webp"
+        }
+      ],
+      "evidencies": [
+        {
+          "id": "silueta",
+          "text": "LA FORMA",
+          "tipus": "silueta",
+          "asset": "imagenes/univers-assets/obj-ploma-colors.webp",
+          "siluetaScale": 0.62
+        },
+        {
+          "id": "colors",
+          "text": "ROSA I BLAU",
+          "tipus": "recorte",
+          "asset": "imagenes/univers-assets/obj-ploma-colors.webp",
+          "crop": "28% 58%",
+          "zoom": 3.6
+        },
+        {
+          "id": "contorn",
+          "text": "PUNTA FINA",
+          "tipus": "recorte",
+          "asset": "imagenes/univers-assets/obj-ploma-colors.webp",
+          "crop": "78% 12%",
+          "zoom": 3.8
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "titol": "LA TARGETA PERDUDA",
+      "nivell": 2,
+      "tipus": "de-qui-es",
+      "pregunta": "DE QUI ÉS AQUESTA TARGETA?",
+      "context": "S'HA ROMPUT EN DOS TROSSOS.",
+      "rossetFrase": "AJUNTA LES PISTES!",
+      "correcteId": "conill",
+      "revelacio": {
+        "text": "ÉS DEL CONILL!",
+        "asset": "imagenes/personatges/personatge-conill.webp"
+      },
+      "candidats": [
+        {
+          "id": "gat",
+          "label": "EL GAT",
+          "asset": "imagenes/personatges/personatge-gat.webp",
+          "atributs": [
+            "estrella",
+            "cercle"
+          ]
+        },
+        {
+          "id": "conill",
+          "label": "EL CONILL",
+          "asset": "imagenes/personatges/personatge-conill.webp",
+          "atributs": [
+            "estrella",
+            "triangle"
+          ]
+        },
+        {
+          "id": "drac-mapa",
+          "label": "EL DRAC",
+          "asset": "imagenes/personatges/personatge-drac-mapa.webp",
+          "atributs": [
+            "lluna",
+            "triangle"
+          ]
+        }
+      ],
+      "evidencies": [
+        {
+          "id": "estrella",
+          "text": "ESTRELLA",
+          "tipus": "text-simbol",
+          "simbols": [
+            "estrella"
+          ]
+        },
+        {
+          "id": "triangle",
+          "text": "TRIANGLE",
+          "tipus": "text-simbol",
+          "simbols": [
+            "triangle"
+          ]
+        },
+        {
+          "id": "targeta",
+          "text": "TARGETA ROMPUDA",
+          "tipus": "composicio",
+          "compVariant": "targeta-rompuda",
+          "pieces": [
+            {
+              "tipus": "simbol",
+              "id": "estrella"
+            },
+            {
+              "tipus": "decor",
+              "id": "targeta-gap"
+            },
+            {
+              "tipus": "simbol",
+              "id": "triangle"
+            }
+          ]
+        }
+      ],
+      "reglesDeduccio": [
+        {
+          "evidenciaId": "estrella",
+          "requereixAtributs": [
+            "estrella"
+          ]
+        },
+        {
+          "evidenciaId": "triangle",
+          "requereixAtributs": [
+            "triangle"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "titol": "EL BOTÓ MISTERIÓS",
+      "nivell": 2,
+      "tipus": "qui-es",
+      "pregunta": "QUINA CRIATURA S'AMAGA?",
+      "context": "",
+      "rossetFrase": "MIRA ELS COLORS!",
+      "correcteId": "drac-inventem",
+      "revelacio": {
+        "text": "ERA EL DRAC DE COLORS!",
+        "asset": "imagenes/personatges/personatge-drac-inventem.webp"
+      },
+      "candidats": [
+        {
+          "id": "drac-mapa",
+          "label": "EL DRAC LILA",
+          "asset": "imagenes/personatges/personatge-drac-mapa.webp"
+        },
+        {
+          "id": "boira",
+          "label": "NA BOIRA",
+          "asset": "imagenes/personatges/personatge-boira.webp"
+        },
+        {
+          "id": "drac-inventem",
+          "label": "EL DRAC DE COLORS",
+          "asset": "imagenes/personatges/personatge-drac-inventem.webp"
+        }
+      ],
+      "evidencies": [
+        {
+          "id": "ales",
+          "text": "ALES ROSES",
+          "tipus": "recorte",
+          "asset": "imagenes/personatges/personatge-drac-inventem.webp",
+          "crop": "18% 32%",
+          "zoom": 2.4
+        },
+        {
+          "id": "panxa",
+          "text": "PANXA GROGA",
+          "tipus": "recorte",
+          "asset": "imagenes/personatges/personatge-drac-inventem.webp",
+          "crop": "50% 58%",
+          "zoom": 2.5
+        },
+        {
+          "id": "boto",
+          "text": "BOTÓ ROSA",
+          "tipus": "recorte",
+          "asset": "imagenes/personatges/personatge-drac-inventem.webp",
+          "crop": "48% 44%",
+          "zoom": 3
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "titol": "L'OBJECTE DE COLORS",
+      "nivell": 2,
+      "tipus": "que-falta",
+      "pregunta": "QUIN OBJECTE HI FALTA?",
+      "context": "HEM TROBAT TRES PISTES.",
+      "rossetFrase": "FORMA I COLORS!",
+      "correcteId": "pilota",
+      "revelacio": {
+        "text": "ERA LA PILOTA!",
+        "asset": "imagenes/univers-assets/obj-pilota-colors.webp"
+      },
+      "candidats": [
+        {
+          "id": "taronja",
+          "label": "LA TARONJA",
+          "asset": "imagenes/univers-assets/obj-taronja.webp"
+        },
+        {
+          "id": "ploma",
+          "label": "LA PLOMA",
+          "asset": "imagenes/univers-assets/obj-ploma-colors.webp"
+        },
+        {
+          "id": "pilota",
+          "label": "LA PILOTA",
+          "asset": "imagenes/univers-assets/obj-pilota-colors.webp"
+        }
+      ],
+      "evidencies": [
+        {
+          "id": "rodó",
+          "text": "ÉS RODÓ",
+          "tipus": "text-simbol",
+          "simbols": [
+            "cercle"
+          ]
+        },
+        {
+          "id": "colors",
+          "text": "MOLTS COLORS",
+          "tipus": "recorte",
+          "asset": "imagenes/univers-assets/obj-pilota-colors.webp",
+          "crop": "50% 50%",
+          "zoom": 2.2
+        },
+        {
+          "id": "rodar",
+          "text": "POT RODOLAR",
+          "tipus": "text-simbol",
+          "simbols": [
+            "cercle"
+          ],
+          "decor": "rodar"
+        }
+      ]
+    },
+    {
+      "id": "D07",
+      "titol": "PETJADES AL PONT",
+      "nivell": 3,
+      "tipus": "qui-ha-passat",
+      "pregunta": "QUI HA PASSAT PEL PONT?",
+      "context": "",
+      "rossetFrase": "COMPARA LES PETJADES!",
+      "correcteId": "cervol",
+      "revelacio": {
+        "text": "ERA EL CÉRVOL!",
+        "asset": "imagenes/personatges/personatge-cervol.webp"
+      },
+      "candidats": [
+        {
+          "id": "conill",
+          "label": "EL CONILL",
+          "asset": "imagenes/personatges/personatge-conill.webp",
+          "mostraPetjada": true,
+          "petjadaAsset": "imagenes/jocs-detectiu/evidencies/petjades/pista-petjada-conill.webp"
+        },
+        {
+          "id": "cervol",
+          "label": "EL CÉRVOL",
+          "asset": "imagenes/personatges/personatge-cervol.webp",
+          "mostraPetjada": true,
+          "petjadaAsset": "imagenes/jocs-detectiu/evidencies/petjades/pista-petjada-cervol.webp"
+        },
+        {
+          "id": "guineu",
+          "label": "EN ROSSET",
+          "asset": "imagenes/personatges/personatge-guineu.webp",
+          "mostraPetjada": true,
+          "petjadaAsset": "imagenes/jocs-detectiu/evidencies/petjades/pista-petjada-guineu.webp"
+        }
+      ],
+      "evidencies": [
+        {
+          "id": "pont",
+          "text": "AL PONT",
+          "tipus": "text-simbol",
+          "decor": "pont"
+        },
+        {
+          "id": "petjada",
+          "text": "PETJADA TROBADA",
+          "tipus": "objecte",
+          "gran": true,
+          "asset": "imagenes/jocs-detectiu/evidencies/petjades/pista-petjada-cervol.webp"
+        },
+        {
+          "id": "detall",
+          "text": "DUES PARTS",
+          "tipus": "composicio",
+          "compVariant": "petjades-2",
+          "pieces": [
+            {
+              "asset": "imagenes/jocs-detectiu/evidencies/petjades/pista-petjada-cervol.webp"
+            },
+            {
+              "asset": "imagenes/jocs-detectiu/evidencies/petjades/pista-petjada-cervol.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D08",
+      "titol": "EL MISSATGER SECRET",
+      "nivell": 3,
+      "tipus": "qui-es",
+      "pregunta": "QUI HA DUIT LA CARTA?",
+      "context": "DUES PISTES DEL MISSATGER.",
+      "rossetFrase": "MIRA QUÈ TÉ I QUÈ NO TÉ!",
+      "correcteId": "buho",
+      "revelacio": {
+        "text": "ERA EL MUSSOL!",
+        "asset": "imagenes/personatges/personatge-buho.webp"
+      },
+      "candidats": [
+        {
+          "id": "drac",
+          "label": "EL DRAC",
+          "asset": "imagenes/personatges/personatge-drac.webp",
+          "atributs": [
+            "ales",
+            "banyes"
+          ]
+        },
+        {
+          "id": "gat",
+          "label": "EL GAT",
+          "asset": "imagenes/personatges/personatge-gat.webp",
+          "atributs": []
+        },
+        {
+          "id": "buho",
+          "label": "EL MUSSOL",
+          "asset": "imagenes/personatges/personatge-buho.webp",
+          "atributs": [
+            "ales"
+          ]
+        }
+      ],
+      "evidencies": [
+        {
+          "id": "ales",
+          "text": "TÉ ALES",
+          "tipus": "text-simbol",
+          "decor": "ales"
+        },
+        {
+          "id": "nobanyes",
+          "text": "NO TÉ BANYES",
+          "tipus": "text-simbol",
+          "decor": "no-banyes"
+        },
+        {
+          "id": "carta",
+          "text": "LA CARTA",
+          "tipus": "text-simbol",
+          "decor": "sobre"
+        }
+      ],
+      "reglesDeduccio": [
+        {
+          "evidenciaId": "ales",
+          "requereixAtributs": [
+            "ales"
+          ]
+        },
+        {
+          "evidenciaId": "nobanyes",
+          "exclouAtributs": [
+            "banyes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D09",
+      "titol": "DOS RASTRES MISTERIOSOS",
+      "nivell": 3,
+      "tipus": "qui-ha-passat",
+      "pregunta": "QUI HA PASSAT PELS DOS LLOCS?",
+      "context": "LA FINESTRA I LA TAULA.",
+      "rossetFrase": "QUINA PETJADA ES REPETEIX?",
+      "correcteId": "gat",
+      "revelacio": {
+        "text": "ERA EL GAT!",
+        "asset": "imagenes/personatges/personatge-gat.webp"
+      },
+      "candidats": [
+        {
+          "id": "guineu",
+          "label": "EN ROSSET",
+          "asset": "imagenes/personatges/personatge-guineu.webp",
+          "mostraPetjada": true,
+          "petjadaAsset": "imagenes/jocs-detectiu/evidencies/petjades/pista-petjada-guineu.webp"
+        },
+        {
+          "id": "cervol",
+          "label": "EL CÉRVOL",
+          "asset": "imagenes/personatges/personatge-cervol.webp",
+          "mostraPetjada": true,
+          "petjadaAsset": "imagenes/jocs-detectiu/evidencies/petjades/pista-petjada-cervol.webp"
+        },
+        {
+          "id": "gat",
+          "label": "EL GAT",
+          "asset": "imagenes/personatges/personatge-gat.webp",
+          "mostraPetjada": true,
+          "petjadaAsset": "imagenes/jocs-detectiu/evidencies/petjades/pista-petjada-gat.webp"
+        }
+      ],
+      "evidencies": [
+        {
+          "id": "finestra",
+          "text": "FINESTRA",
+          "tipus": "composicio",
+          "compVariant": "petjades-2",
+          "pieces": [
+            {
+              "asset": "imagenes/jocs-detectiu/evidencies/petjades/pista-petjada-gat.webp"
+            },
+            {
+              "asset": "imagenes/jocs-detectiu/evidencies/petjades/pista-petjada-guineu.webp"
+            }
+          ]
+        },
+        {
+          "id": "taula",
+          "text": "TAULA",
+          "tipus": "composicio",
+          "compVariant": "petjades-2",
+          "pieces": [
+            {
+              "asset": "imagenes/jocs-detectiu/evidencies/petjades/pista-petjada-cervol.webp"
+            },
+            {
+              "asset": "imagenes/jocs-detectiu/evidencies/petjades/pista-petjada-gat.webp"
+            }
+          ]
+        },
+        {
+          "id": "llocs",
+          "text": "ELS DOS LLOCS",
+          "tipus": "text-simbol",
+          "decor": "dos-llocs"
+        }
+      ],
+      "reglesDeduccio": [
+        {
+          "evidenciaId": "finestra",
+          "interseccioConjunt": [
+            "gat",
+            "guineu"
+          ]
+        },
+        {
+          "evidenciaId": "taula",
+          "interseccioConjunt": [
+            "gat",
+            "cervol"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D10",
+      "titol": "EL PASTISSET DESAPAREGUT",
+      "nivell": 4,
+      "tipus": "de-qui-es",
+      "pregunta": "QUI TENIA EL PASTISSET?",
+      "context": "ERA DINS UNA CAPSA MARCADA.",
+      "rossetFrase": "COMPARA LES MARQUES!",
+      "correcteId": "guineu",
+      "revelacio": {
+        "text": "ERA D'EN ROSSET!",
+        "asset": "imagenes/univers-assets/obj-pastisset.webp"
+      },
+      "candidats": [
+        {
+          "id": "guineu",
+          "label": "EN ROSSET",
+          "asset": "imagenes/personatges/personatge-guineu.webp",
+          "atributs": [
+            "estrella",
+            "cercle"
+          ]
+        },
+        {
+          "id": "conill",
+          "label": "EL CONILL",
+          "asset": "imagenes/personatges/personatge-conill.webp",
+          "atributs": [
+            "estrella",
+            "triangle"
+          ]
+        },
+        {
+          "id": "drac-mapa",
+          "label": "EL DRAC",
+          "asset": "imagenes/personatges/personatge-drac-mapa.webp",
+          "atributs": [
+            "lluna",
+            "cercle"
+          ]
+        }
+      ],
+      "evidencies": [
+        {
+          "id": "migues",
+          "text": "ETIQUETA",
+          "tipus": "objecte",
+          "asset": "imagenes/jocs-detectiu/evidencies/pista-d10-etiqueta-estrella-migues.webp"
+        },
+        {
+          "id": "rebut",
+          "text": "REBUT",
+          "tipus": "objecte",
+          "asset": "imagenes/jocs-detectiu/evidencies/pista-d10-rebut-cercle.webp"
+        },
+        {
+          "id": "capsa",
+          "text": "CAPSA BUIDA",
+          "tipus": "objecte",
+          "asset": "imagenes/jocs-detectiu/evidencies/pista-d10-capsa-buida.webp"
+        }
+      ],
+      "reglesDeduccio": [
+        {
+          "evidenciaId": "migues",
+          "requereixAtributs": [
+            "estrella"
+          ]
+        },
+        {
+          "evidenciaId": "rebut",
+          "requereixAtributs": [
+            "cercle"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D11",
+      "titol": "EL SECRET DEL COFRE",
+      "nivell": 4,
+      "tipus": "que-falta",
+      "pregunta": "QUIN OBJECTE HI FALTA?",
+      "context": "HI HAVIA TRES OBJECTES.",
+      "rossetFrase": "COMPARA LA LLISTA!",
+      "correcteId": "fanalet",
+      "revelacio": {
+        "text": "FALTAVA EL FANALET!",
+        "asset": "imagenes/jocs-monstre/monstret-dec-llumeta.webp"
+      },
+      "candidats": [
+        {
+          "id": "fanalet",
+          "label": "EL FANALET",
+          "asset": "imagenes/jocs-monstre/monstret-dec-llumeta.webp"
+        },
+        {
+          "id": "ploma",
+          "label": "LA PLOMA",
+          "asset": "imagenes/univers-assets/obj-ploma-colors.webp"
+        },
+        {
+          "id": "mapa",
+          "label": "EL MAPA",
+          "asset": "imagenes/univers-assets/obj-mapa-enrotllat.webp"
+        }
+      ],
+      "evidencies": [
+        {
+          "id": "llista",
+          "text": "LA LLISTA",
+          "tipus": "composicio",
+          "compVariant": "llista-3",
+          "pieces": [
+            {
+              "asset": "imagenes/univers-assets/obj-mapa-enrotllat.webp"
+            },
+            {
+              "asset": "imagenes/univers-assets/obj-ploma-colors.webp"
+            },
+            {
+              "asset": "imagenes/jocs-monstre/monstret-dec-llumeta.webp"
+            }
+          ]
+        },
+        {
+          "id": "mapa",
+          "text": "HEM TROBAT AIXÒ",
+          "tipus": "objecte",
+          "gran": true,
+          "asset": "imagenes/univers-assets/obj-mapa-enrotllat.webp"
+        },
+        {
+          "id": "ploma",
+          "text": "I AIXÒ!",
+          "tipus": "objecte",
+          "gran": true,
+          "asset": "imagenes/univers-assets/obj-ploma-colors.webp"
+        }
+      ]
+    },
+    {
+      "id": "D12",
+      "titol": "UNA CARTA SENSE NOM",
+      "nivell": 4,
+      "tipus": "de-qui-es",
+      "pregunta": "A QUI HEM DE DUR LA CARTA?",
+      "context": "MIRA LES MARQUES DE L'ADREÇA.",
+      "rossetFrase": "A DALT I A BAIX!",
+      "correcteId": "buho",
+      "revelacio": {
+        "text": "ÉS PER AL MUSSOL!",
+        "asset": "imagenes/personatges/personatge-buho.webp"
+      },
+      "candidats": [
+        {
+          "id": "conill",
+          "label": "EL CONILL",
+          "asset": "imagenes/personatges/personatge-conill.webp",
+          "atributs": [
+            "dalt-estrella",
+            "baix-lluna"
+          ]
+        },
+        {
+          "id": "buho",
+          "label": "EL MUSSOL",
+          "asset": "imagenes/personatges/personatge-buho.webp",
+          "atributs": [
+            "dalt-lluna",
+            "baix-estrella"
+          ]
+        },
+        {
+          "id": "drac-mapa",
+          "label": "EL DRAC",
+          "asset": "imagenes/personatges/personatge-drac-mapa.webp",
+          "atributs": [
+            "dalt-lluna",
+            "baix-cercle"
+          ]
+        }
+      ],
+      "evidencies": [
+        {
+          "id": "dalt",
+          "text": "A DALT: LLUNA",
+          "tipus": "text-simbol",
+          "simbols": [
+            "lluna"
+          ]
+        },
+        {
+          "id": "baix",
+          "text": "A BAIX: ESTRELLA",
+          "tipus": "text-simbol",
+          "simbols": [
+            "estrella"
+          ]
+        },
+        {
+          "id": "carta",
+          "text": "LA CARTA",
+          "tipus": "text-simbol",
+          "decor": "sobre"
+        }
+      ],
+      "reglesDeduccio": [
+        {
+          "evidenciaId": "dalt",
+          "requereixAtributs": [
+            "dalt-lluna"
+          ]
+        },
+        {
+          "evidenciaId": "baix",
+          "requereixAtributs": [
+            "baix-estrella"
+          ]
+        }
+      ]
+    }
+  ]
+}

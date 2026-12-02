@@ -1,0 +1,31 @@
+# Registre local / notes personals (PC Jose)
+REGISTRO*
+Info para Nuevo Chat/
+*REGISTRO*
+
+# Privat i stores d'agent
+*private*
+*Private*
+AgentStores/
+.cursor/
+
+# Entorns
+.env
+.env.*
+
+# Prototips ZIP (no distribuir)
+**/PETIT-DETECTIU-PROTOTIP-LOCAL.zip
+**/PETIT-DETECTIU-EVIDENCIES-CURSOR.zip
+**/*-CURSOR.zip
+
+# Qüestionaris i PDFs familiars (no al repo públic)
+**/questionari*/
+**/*questionari*
+**/*qüestionari*
+**/familia/**/*.pdf
+**/*familiar*.pdf
+
+# Captures gegants / validació local opcional
+**/petit-detectiu-validacio-final/
+**/petit-detectiu-12-casos/
+**/*-captures-local/

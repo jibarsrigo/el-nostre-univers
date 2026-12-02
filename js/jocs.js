@@ -162,7 +162,7 @@ function jocsLupaPosStyle(x,y,w){return `left:${x}%;top:${y}%;width:${w}%;transf
 function jocsLupaOmbresThumbHtml(){const shadows=JOCS_LUPA_OMBRES_SHADOWS.map(s=>`<img class="jocs-lupa-shadow" src="${s.src}" alt="" decoding="async" draggable="false" style="${jocsLupaPosStyle(s.x,s.y,s.w)}">`).join('');return `<span class="jocs-lupa-card-thumb" aria-hidden="true"><img class="jocs-lupa-card-bg" src="${JOCS_LUPA_OMBRES_WALL}" alt="" decoding="async" draggable="false">${shadows}</span>`}
 function jocsLupaDifThumbHtml(){const marks=JOCS_LUPA_DIF_MARKS.map(m=>`<span class="dif-mark jocs-lupa-dif-mark" style="${jocsLupaPosStyle(m.x,m.y,m.w)}" aria-hidden="true"></span>`).join('');return `<span class="jocs-lupa-card-thumb" aria-hidden="true"><img class="jocs-lupa-card-bg" src="${JOCS_LUPA_DIF_BASE}" alt="" decoding="async" draggable="false">${marks}</span>`}
 function jocsLupaCard(action,label,thumb){return `<button type="button" class="jocs-lupa-card" data-action="${action}">${thumb}<span class="jocs-lupa-card-label">${strip(label)}</span></button>`}
-function jocsLupaMenuScene(){const menu=`<div class="jocs-lupa-menu">${jocsLupaCard('jocs-lupa-ombres','LES OMBRES TRAPELLES',jocsLupaOmbresThumbHtml())}${jocsLupaCard('jocs-lupa-diferencies','TROBA LES 7 DIFERÈNCIES',jocsLupaDifThumbHtml())}</div>`;return f2Scene('LA LUPA MÀGICA',menu,'<p>TRIA UNA AVENTURA DE LA TORRE!</p>',f2btn('← TORNA A LA TORRE','end-jocs-lupa'),'torre','jocs-lupa')}
+function jocsLupaMenuScene(){const detThumb=typeof jocsLupaDetectiuThumbHtml==='function'?jocsLupaDetectiuThumbHtml():'';const detCard=detThumb?jocsLupaCard('jocs-lupa-detectiu','EL PETIT DETECTIU',detThumb):'';const menu=`<div class="jocs-lupa-menu">${jocsLupaCard('jocs-lupa-ombres','LES OMBRES TRAPELLES',jocsLupaOmbresThumbHtml())}${jocsLupaCard('jocs-lupa-diferencies','TROBA LES 7 DIFERÈNCIES',jocsLupaDifThumbHtml())}${detCard}</div>`;return f2Scene('LA LUPA MÀGICA',menu,'<p>TRIA UNA AVENTURA DE LA TORRE!</p>',f2btn('← TORNA A LA TORRE','end-jocs-lupa'),'torre','jocs-lupa')}
 function pocioKey(a,b){return [a,b].sort().join('|')}
 function ensurePocio(cb){
  if(jocs.pocio.data)return cb();
@@ -301,7 +301,7 @@ function jocsOmbresScene(){
  const sceneHtml=ombresF2Scene(head,stage,'',actions,prep||compactDone);
  return inGa?sceneHtml.replace('f2-scene--ombres','f2-scene--ombres f2-scene--gran-missio'):sceneHtml;
 }
-const JOCS_TOWER_TRAIL=new Set(['jocsLupa','jocsOmbres','jocsDiferencies','jocs','jocsCount','jocsPuzle','jocsPocio','pairs','words']);
+const JOCS_TOWER_TRAIL=new Set(['jocsLupa','jocsOmbres','jocsDiferencies','jocsDetectiu','jocs','jocsCount','jocsPuzle','jocsPocio','pairs','words']);
 function trimHistoryBeforeTower(){while(state.history.length&&JOCS_TOWER_TRAIL.has(state.history[state.history.length-1]))state.history.pop();if(state.history[state.history.length-1]==='tower')state.history.pop()}
 function jocsReturnToTower(){trimHistoryBeforeTower();nav('tower')}
 Object.assign(SCENES,{jocs:jocsMenuScene,jocsCount:jocsCountScene,jocsPuzle:jocsPuzleScene,jocsPocio:jocsPocioScene,jocsOmbres:jocsOmbresScene,jocsLupa:jocsLupaMenuScene,jocsDiferencies:jocsDiferenciesScene});
@@ -335,6 +335,10 @@ case'ombres-play-level-3':ombresStartLevel(3);render();return;
 case'reset-jocs-ombres':resetOmbres();render();return;
 case'jocs-lupa-ombres':resetOmbres();ensureOmbres(()=>go('jocsOmbres'));return;
 case'jocs-lupa-diferencies':ensureDiferencies(()=>{difPrepareFreeSession();resetDiferencies();go('jocsDiferencies')});return;
+case'jocs-lupa-detectiu':if(typeof resetDetectiu==='function')resetDetectiu();if(typeof ensureDetectiu==='function')ensureDetectiu(()=>go('jocsDetectiu'));else go('jocsDetectiu');return;
+case'pd-back-lupa':if(typeof pdLeaveScene==='function')pdLeaveScene();else go('jocsLupa');return;
+case'pd-comencar':if(typeof pdComencar==='function')pdComencar();return;
+case'pd-seguent-cas':if(typeof pdSeguentCas==='function')pdSeguentCas();return;
 case'end-jocs-lupa':jocsReturnToTower();return;
 case'end-jocs-diferencies':difClearAuto();if(jocs.diferencies.context?.returnPlace==='granAventura'){if(typeof granAventuraUiReturnHub==='function'){granAventuraUiReturnHub();return}}if(!difActivitatsRuntimeOn()&&jocs.diferencies.stars>=difRoundsGoal()&&!state.unlocked['jocs-diferencies']){notify(strip(difCfg().completedTitle||'QUATRE ESTRELLES MÀGIQUES!'));remember('jocs-diferencies')}jocsReturnToTower();return;
 case'dif-start-round':if(!jocs.diferencies.assetsReady)return;difClearAuto();jocs.diferencies.phase='searching';render();return;
@@ -343,7 +347,7 @@ case'dif-replay-session':difClearAuto();difPrepareFreeSession();resetDiferencies
 case'dif-replay':difClearAuto();resetDiferencies();render();return;
 }return actionJocs(id)};
 const renderJocs=render;
-render=function(){renderJocs();jocsBind()};
+render=function(){renderJocs();jocsBind();if(typeof pdBind==='function')pdBind()};
 let ombresRaf=0,ombresPtr=null;
 function jocsBind(){app.querySelectorAll('[data-jocs-count]').forEach(el=>el.addEventListener('click',()=>{jocs.count.touched.add(Number(el.dataset.jocsCount));render()}));app.querySelectorAll('[data-jocs-pick]').forEach(el=>el.addEventListener('click',()=>{if(jocs.count.touched.size<jocs.count.goal){notify('PRIMER TOCA TOTS ELS OBJECTES!');return}jocs.count.picked=Number(el.dataset.jocsPick);render()}));app.querySelectorAll('[data-jocs-puz]').forEach(el=>el.addEventListener('click',()=>jocsPuzleTap(Number(el.dataset.jocsPuz))));app.querySelectorAll('[data-pocio-ing]').forEach(el=>el.addEventListener('click',()=>pocioPick(el.dataset.pocioIng)));const wall=app.querySelector('[data-ombres-wall]');if(wall&&!wall.dataset.ombresBound){wall.dataset.ombresBound='1';const ombresWallOk=()=>jocs.ombres.phase==='searching';const flush=()=>{ombresRaf=0;if(ombresPtr){ombresMove(ombresPtr[0],ombresPtr[1]);ombresPtr=null}};const mv=e=>{if(!ombresWallOk())return;if(e.pointerType==='mouse'&&e.buttons===0)return;ombresPtr=[e.clientX,e.clientY];if(!ombresRaf)ombresRaf=requestAnimationFrame(flush)};let tap0=null;const dragOff=()=>wall.classList.remove('ombres-wall--drag');wall.addEventListener('pointerdown',e=>{if(!ombresWallOk())return;tap0=[e.clientX,e.clientY];wall.classList.add('ombres-wall--drag');wall.setPointerCapture(e.pointerId);ombresMove(e.clientX,e.clientY)});wall.addEventListener('pointermove',mv);wall.addEventListener('pointerup',e=>{dragOff();if(!ombresWallOk())return;const t=tap0;tap0=null;if(t&&Math.hypot(e.clientX-t[0],e.clientY-t[1])<14)ombresMove(e.clientX,e.clientY,true)});wall.addEventListener('pointercancel',dragOff);if(ombresWallOk())ombresPaintLight();if(jocs.ombres.starPop)setTimeout(()=>{jocs.ombres.starPop=false;const el=app.querySelector('.ombres-star--pop');if(el)el.classList.remove('ombres-star--pop')},700)}
 app.querySelectorAll('[data-dif-panel]').forEach(el=>{if(el.dataset.difBound)return;el.dataset.difBound='1';el.addEventListener('pointerdown',e=>{if(difTryTap(e.clientX,e.clientY,el)){render();if(jocs.diferencies.starPop)setTimeout(()=>{jocs.diferencies.starPop=false;render()},700)}})})}

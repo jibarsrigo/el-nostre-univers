@@ -1,0 +1,38 @@
+{
+  "_comentari": "Claus d'art intercanviables sense tocar el motor. Fons i Rosset aprovats Jose 02/12.",
+  "rossetPreloadKeys": [
+    "rosset-detectiu-portrait",
+    "rosset-detectiu-investigant",
+    "rosset-detectiu-pensatiu",
+    "rosset-detectiu-idea",
+    "rosset-detectiu-celebrant"
+  ],
+  "global": {
+    "rosset-detectiu-portrait": "imagenes/jocs-detectiu/rosset-detectiu.webp",
+    "rosset-detectiu-investigant": "imagenes/jocs-detectiu/rosset-detectiu-investigant.webp",
+    "rosset-detectiu-pensatiu": "imagenes/jocs-detectiu/rosset-detectiu-pensatiu.webp",
+    "rosset-detectiu-idea": "imagenes/jocs-detectiu/rosset-detectiu-idea.webp",
+    "rosset-detectiu-celebrant": "imagenes/jocs-detectiu/rosset-detectiu-celebrant.webp",
+    "pista-lupa-icon": "imagenes/jocs-ombres/jocs-ombres-lupa-prop.webp",
+    "rosset-detectiu-placa": "imagenes/univers-assets/obj-clauer-misterios.webp",
+    "rosset-detectiu-card-cover": "imagenes/jocs-detectiu/jocs-detectiu-mesa-fons.webp",
+    "rosset-detectiu-badge-resolt": "imagenes/jocs-monstre/monstret-fx-estrella-01.webp",
+    "fons-escena-casos": "imagenes/jocs-detectiu/jocs-detectiu-mesa-fons.webp",
+    "detectiu-menu-thumb": "imagenes/jocs-detectiu/jocs-detectiu-thumb-lupa.webp",
+    "lupa-menu-thumb-bg": "imagenes/jocs-detectiu/jocs-detectiu-mesa-fons.webp",
+    "clue-d10-etiqueta": "imagenes/jocs-detectiu/evidencies/pista-d10-etiqueta-estrella-migues.webp",
+    "clue-d10-rebut": "imagenes/jocs-detectiu/evidencies/pista-d10-rebut-cercle.webp",
+    "clue-d10-capsa": "imagenes/jocs-detectiu/evidencies/pista-d10-capsa-buida.webp"
+  },
+  "layout": {
+    "_nota": "Percentatges sobre .pd-stage (16:9). Ajustar si canvia l'art 2400×1350.",
+    "leftColumn": { "left": "1.5%", "bottom": "0%", "width": "39%", "height": "94%" },
+    "clues": { "left": "55%", "top": "12%", "width": "38%", "height": "28%" },
+    "answers": { "left": "54%", "bottom": "9%", "width": "42%", "height": "31%" }
+  },
+  "placeholdersPendentChatGPT": {
+    "case-result-success-sheet": "imagenes/jocs-detectiu/case-result-success-illustration.webp",
+    "pista-forat-ploma": "imagenes/jocs-detectiu/pista-forat-ploma.webp",
+    "pistes-fisiques-sheet": "imagenes/jocs-detectiu/pistes-fisiques-sheet.webp"
+  }
+}

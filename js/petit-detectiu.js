@@ -1,0 +1,559 @@
+'use strict';
+/* EL PETIT DETECTIU — motor JSON + escena integrada
+ * Assets: data/petit-detectiu-assets.json (claus rosset-*, fons, placeholders ChatGPT) */
+const DETECTIU_URL = 'data/petit-detectiu-casos.json';
+const DETECTIU_ASSETS_URL = 'data/petit-detectiu-assets.json';
+const PD_WRONG_MSGS = ['TORNA-HO A PROVAR!', 'PENSA UNA MIQUETA MÉS!'];
+const PD_FEEDBACK_KO_MS = 1600;
+
+if (!jocs.detectiu) {
+  jocs.detectiu = {
+    data: null,
+    assets: null,
+    load: null,
+    caseIndex: 0,
+    solved: new Set(),
+    revealed: new Set(),
+    feedback: null,
+    feedbackLock: false,
+    feedbackTimer: null,
+    showWin: false,
+    wrongMsg: '',
+    _lastPick: '',
+    phase: 'prep'
+  };
+}
+function pdThumbSrc() {
+  return pdAssetPath(
+    'detectiu-menu-thumb',
+    'imagenes/jocs-detectiu/jocs-detectiu-thumb-lupa.webp'
+  );
+}
+function pdPrepGuideHtml() {
+  const rosset = pdAssetPath(
+    'rosset-detectiu-investigant',
+    'imagenes/jocs-detectiu/rosset-detectiu-investigant.webp'
+  );
+  const msg = strip(
+    pdCfg().prepBubble ||
+      'DESCOBREIX LES PISTES I RESOL EL MISTERI!'
+  );
+  return `<div class="ombres-prep-guide ombres-prep-guide--entry"><div class="ombres-prep-guide-row"><figure class="ombres-prep-friend f2-pairs-friend f2-pairs-friend--mid" aria-hidden="true"><img src="${strip(rosset)}" alt="" decoding="async" draggable="false"></figure><p class="ombres-prep-bubble" role="note">${msg}</p></div></div>`;
+}
+function pdPrepStageHtml() {
+  const thumb = pdThumbSrc();
+  const rosset = pdAssetPath(
+    'rosset-detectiu-investigant',
+    'imagenes/jocs-detectiu/rosset-detectiu-investigant.webp'
+  );
+  return `<div class="ombres-prep-core"><div class="ombres-prep-stage pd-prep-stage pd-prep-stage--thumb-rosset"><img class="dif-prep-scene pd-prep-thumb" src="${strip(thumb)}" alt="" decoding="async" draggable="false"><img class="pd-prep-rosset-overlay" src="${strip(rosset)}" alt="" decoding="async" draggable="false"></div></div>`;
+}
+function pdPrepEntryHtml() {
+  const titleId = 'pd-prep-title';
+  const primary =
+    typeof ombresLevelBtn === 'function'
+      ? ombresLevelBtn('COMENÇAR', 'pd-comencar', 'primary')
+      : `<button type="button" class="f2-btn ombres-level-btn ombres-level-btn--primary" data-action="pd-comencar">COMENÇAR</button>`;
+  return `<div class="dif-ready dif-ready--detectiu-entry dif-ready--ombres-entry" role="region" aria-labelledby="${titleId}"><div class="dif-ready-card"><p id="${titleId}" class="dif-ready-title">EL PETIT DETECTIU</p><span class="visually-hidden">EL PETIT DETECTIU</span>${pdPrepStageHtml()}${pdPrepGuideHtml()}<div class="dif-ready-btns ombres-level-btns ombres-level-btns--entry"><div class="ombres-level-btns-primary">${primary}</div></div></div></div>`;
+}
+function pdComencar() {
+  jocs.detectiu.phase = 'play';
+  pdClearState();
+  render();
+}
+
+function pdCfg() {
+  return jocs.detectiu.data || {};
+}
+function pdAssetsGlobal() {
+  return jocs.detectiu.assets?.global || {};
+}
+function pdAssetPath(key, inline, caso) {
+  const k = strip(key);
+  if (!k) return strip(inline || '');
+  const fromCase = caso?.assets?.[k];
+  if (fromCase) return strip(fromCase);
+  const g = pdAssetsGlobal()[k];
+  if (g) return strip(g);
+  return strip(inline || '');
+}
+function pdFonsUrl() {
+  const cfg = pdCfg();
+  return pdAssetPath(cfg.fonsAssetKey || 'fons-escena-casos', cfg.fons || 'imagenes/jocs-detectiu/jocs-detectiu-mesa-fons.webp');
+}
+function pdLayout() {
+  return jocs.detectiu.assets?.layout || {};
+}
+function pdLayoutBox(name, fallbacks) {
+  const box = pdLayout()[name] || fallbacks || {};
+  const parts = [];
+  if (box.left != null) parts.push(`left:${box.left}`);
+  if (box.top != null) parts.push(`top:${box.top}`);
+  if (box.right != null) parts.push(`right:${box.right}`);
+  if (box.bottom != null) parts.push(`bottom:${box.bottom}`);
+  if (box.width != null) parts.push(`width:${box.width}`);
+  if (box.height != null) parts.push(`height:${box.height}`);
+  return parts.join(';');
+}
+function pdCasosActius() {
+  return (pdCfg().casos || []).filter(Boolean);
+}
+function pdCasoActual() {
+  const list = pdCasosActius();
+  const i = Math.max(0, Math.min(list.length - 1, jocs.detectiu.caseIndex || 0));
+  return list[i] || null;
+}
+function pdClueKey(caseId, clueId) {
+  return `${caseId}:${clueId}`;
+}
+function pdIsRevealed(caseId, clueId) {
+  return jocs.detectiu.revealed.has(pdClueKey(caseId, clueId));
+}
+function pdTotalClues(caso) {
+  return Math.min(3, (caso?.evidencies || []).length);
+}
+function pdRevealedCount(caso) {
+  return (caso?.evidencies || []).filter(ev => pdIsRevealed(caso.id, ev.id)).length;
+}
+function pdAllCluesRevealed(caso) {
+  return pdRevealedCount(caso) >= pdTotalClues(caso);
+}
+function pdRossetPoseKeys() {
+  const fromJson = jocs.detectiu.assets?.rossetPreloadKeys;
+  if (Array.isArray(fromJson) && fromJson.length) return fromJson;
+  return [
+    'rosset-detectiu-portrait',
+    'rosset-detectiu-investigant',
+    'rosset-detectiu-pensatiu',
+    'rosset-detectiu-idea',
+    'rosset-detectiu-celebrant'
+  ];
+}
+function pdPreloadRossetPoses() {
+  pdRossetPoseKeys().forEach(k => {
+    const url = pdAssetPath(k, '');
+    if (!url || jocs.detectiu._preloaded?.has(url)) return;
+    if (!jocs.detectiu._preloaded) jocs.detectiu._preloaded = new Set();
+    jocs.detectiu._preloaded.add(url);
+    const im = new Image();
+    im.decoding = 'async';
+    im.src = url;
+  });
+}
+function pdRossetPoseKey(caso) {
+  if (jocs.detectiu.showWin) return 'rosset-detectiu-celebrant';
+  if (jocs.detectiu.feedback === 'wrong') return 'rosset-detectiu-pensatiu';
+  if (pdAllCluesRevealed(caso)) return 'rosset-detectiu-idea';
+  if (pdRevealedCount(caso) > 0) return 'rosset-detectiu-investigant';
+  return 'rosset-detectiu-portrait';
+}
+function pdClueLupaUrl() {
+  return pdAssetPath(
+    'pista-lupa-icon',
+    'imagenes/jocs-ombres/jocs-ombres-lupa-prop.webp'
+  );
+}
+function pdClearFeedbackTimer() {
+  if (jocs.detectiu.feedbackTimer) {
+    clearTimeout(jocs.detectiu.feedbackTimer);
+    jocs.detectiu.feedbackTimer = null;
+  }
+}
+function pdClearState() {
+  pdClearFeedbackTimer();
+  jocs.detectiu.feedback = null;
+  jocs.detectiu.feedbackLock = false;
+  jocs.detectiu.showWin = false;
+  jocs.detectiu.wrongMsg = '';
+}
+function resetDetectiu() {
+  pdClearState();
+  jocs.detectiu.caseIndex = 0;
+  jocs.detectiu.solved = new Set();
+  jocs.detectiu.revealed = new Set();
+  jocs.detectiu._lastPick = '';
+  jocs.detectiu.phase = 'prep';
+}
+function ensureDetectiu(cb) {
+  if (jocs.detectiu.data) {
+    pdPreloadRossetPoses();
+    cb();
+    return;
+  }
+  if (jocs.detectiu.load) {
+    jocs.detectiu.load.then(cb);
+    return;
+  }
+  jocs.detectiu.load = Promise.all([
+    fetch(DETECTIU_URL).then(r => r.json()),
+    fetch(DETECTIU_ASSETS_URL)
+      .then(r => r.json())
+      .catch(() => ({ global: {} }))
+  ])
+    .then(([casos, assets]) => {
+      jocs.detectiu.data = casos;
+      jocs.detectiu.assets = assets;
+      pdPreloadRossetPoses();
+      cb();
+    })
+    .catch(() => {
+      notify('NO PUC CARREGAR EL DETECTIU');
+      cb();
+    });
+}
+
+function pdSimbolHtml(id) {
+  const k = strip(id);
+  if (!k) return '';
+  return `<span class="pd-simbol pd-simbol--${k}" aria-hidden="true"></span>`;
+}
+function pdCropStyle(crop) {
+  const c = strip(crop);
+  if (!c) return 'object-fit:cover;object-position:center;width:100%;height:100%;';
+  const parts = c.split('/').map(s => s.trim());
+  const pos = parts[0] || 'center';
+  return `object-fit:cover;object-position:${pos};width:100%;height:100%;`;
+}
+function pdRecorteHtml(src, ev) {
+  const st = pdCropStyle(ev.crop);
+  const z = Math.max(1, Number(ev.zoom) || 1);
+  const zStyle = z > 1 ? `transform:scale(${z});transform-origin:${strip(ev.crop || 'center').split('/')[0].trim() || 'center'}` : '';
+  return `<span class="pd-crop-frame" aria-hidden="true"><img class="pd-crop" src="${strip(src)}" alt="" decoding="async" draggable="false" style="${st}${zStyle ? `;${zStyle}` : ''}"></span>`;
+}
+function pdEvAsset(ev, caso) {
+  return pdAssetPath(ev.assetKey, ev.asset, caso);
+}
+function pdClueMediaHtml(ev, caso) {
+  const t = ev.tipus || 'objecte';
+  const src = pdEvAsset(ev, caso);
+  const extra = ev.styleExtra ? ` style="${strip(ev.styleExtra)}"` : '';
+  if (t === 'recorte') {
+    return pdRecorteHtml(src, ev);
+  }
+  if (t === 'duo') {
+    const a2 = pdAssetPath(ev.assetKey2, ev.asset2 || ev.asset, caso);
+    const ev2 = { crop: ev.crop2 || ev.crop, zoom: ev.zoom2 != null ? ev.zoom2 : ev.zoom };
+    return `<div class="pd-clue-duo" aria-hidden="true">${pdRecorteHtml(src, ev)}${pdRecorteHtml(a2, ev2)}</div>`;
+  }
+  if (t === 'silueta') {
+    const sc = Number(ev.siluetaScale) || 0.72;
+    return `<span class="pd-silueta-frame" aria-hidden="true"><img class="pd-silueta-img" src="${strip(src)}" alt="" decoding="async" draggable="false" style="transform:scale(${sc})"></span>`;
+  }
+  if (t === 'forat-silueta') {
+    return `<span class="pd-forat-silueta" aria-hidden="true"><span class="pd-forat-hole"></span><img class="pd-forat-ghost" src="${strip(src)}" alt="" decoding="async" draggable="false"></span>`;
+  }
+  if (t === 'composicio') {
+    const v = strip(ev.compVariant || '');
+    const cls = v ? ` pd-clue-composicio--${v}` : '';
+    const parts = [];
+    (ev.pieces || []).forEach(p => {
+      if (p.tipus === 'simbol') parts.push(pdSimbolHtml(p.id));
+      else if (p.tipus === 'decor') parts.push(`<span class="pd-comp-decor pd-comp-decor--${strip(p.id)}" aria-hidden="true"></span>`);
+      else {
+        const ps = pdAssetPath(p.assetKey, p.asset, caso);
+        if (ps) parts.push(`<img class="pd-comp-piece" src="${strip(ps)}" alt="" decoding="async" draggable="false">`);
+      }
+    });
+    const sym = (ev.simbols || []).map(pdSimbolHtml).join('');
+    return `<div class="pd-clue-composicio${cls}" aria-hidden="true">${parts.join('')}${sym}</div>`;
+  }
+  if (t === 'text-simbol') {
+    const sym = (ev.simbols || []).map(pdSimbolHtml).join('');
+    const mig = ev.decor === 'migues' ? '<span class="pd-migues" aria-hidden="true">···✦</span>' : '';
+    const img = src ? `<img src="${strip(src)}" alt="" decoding="async" draggable="false" class="pd-clue-mini-obj">` : '';
+    const deco =
+      ev.decor === 'rodar'
+        ? '<span class="pd-comp-decor pd-comp-decor--rodar" aria-hidden="true"></span>'
+        : ev.decor === 'pont'
+          ? '<span class="pd-comp-decor pd-comp-decor--pont" aria-hidden="true"></span>'
+          : ev.decor === 'sobre'
+            ? '<span class="pd-comp-decor pd-comp-decor--sobre" aria-hidden="true"></span>'
+            : ev.decor === 'ales'
+              ? '<span class="pd-comp-decor pd-comp-decor--ales" aria-hidden="true"></span>'
+              : ev.decor === 'no-banyes'
+                ? '<span class="pd-comp-decor pd-comp-decor--no-banyes" aria-hidden="true"></span>'
+                : ev.decor === 'dos-llocs'
+                  ? '<span class="pd-comp-decor pd-comp-decor--dos-llocs" aria-hidden="true"></span>'
+                  : '';
+    return `<div class="pd-simbols">${img}${sym}${mig}${deco}</div>`;
+  }
+  if (src) {
+    const illusCls = t === 'objecte' || ev.gran === true ? ' pd-clue-evidence-img' : '';
+    return `<img class="pd-clue-img${illusCls}" src="${strip(src)}" alt="" decoding="async" draggable="false"${extra}>`;
+  }
+  return '';
+}
+function pdClueBtnHtml(caso, ev) {
+  const rev = pdIsRevealed(caso.id, ev.id);
+  const sealed = rev ? '' : ' pd-clue--sealed';
+  const revCls = rev ? ' pd-clue--revealed' : '';
+  const inner = rev ? pdClueMediaHtml(ev, caso) : '';
+  const lbl = rev ? strip(ev.text || '') : '';
+  const lupaVar = rev ? '' : ` style="--pd-lupa:url('${strip(pdClueLupaUrl())}')"`;
+  return `<button type="button" class="pd-clue${sealed}${revCls}" data-pd-clue="${strip(ev.id)}" aria-expanded="${rev ? 'true' : 'false'}"${lupaVar}><span class="pd-clue-media"><span class="pd-clue-inner">${inner}</span></span>${lbl ? `<span class="pd-clue-label">${lbl}</span>` : `<span class="pd-clue-label pd-clue-label--pending" aria-hidden="true"></span>`}</button>`;
+}
+function pdAnswerLockedHtml() {
+  return `<div class="pd-answer pd-answer--locked" aria-hidden="true"><span class="pd-answer-locked-mark" aria-hidden="true"></span></div>`;
+}
+function pdAnswerBtnHtml(c, fb, pickId, solved) {
+  const ok = fb === 'ok' && pickId === c.id;
+  const ko = fb === 'wrong' && pickId === c.id;
+  const cls = ['pd-answer', ok ? 'pd-answer--ok' : '', ko ? 'pd-answer--ko' : ''].filter(Boolean).join(' ');
+  const atr = c.atributs || [];
+  const daltTok = atr.find(a => String(a).startsWith('dalt-'));
+  const baixTok = atr.find(a => String(a).startsWith('baix-'));
+  let attrRow = '';
+  if (daltTok || baixTok || c.marcaDalt || c.marcaBaix) {
+    const topId = c.marcaDalt || (daltTok ? daltTok.replace(/^dalt-/, '') : '');
+    const botId = c.marcaBaix || (baixTok ? baixTok.replace(/^baix-/, '') : '');
+    const top = topId ? pdSimbolHtml(topId) : '<span class="pd-simbol pd-simbol--buit" aria-hidden="true"></span>';
+    const bot = botId ? pdSimbolHtml(botId) : '<span class="pd-simbol pd-simbol--buit" aria-hidden="true"></span>';
+    attrRow = `<span class="pd-answer-placa">${top}<span class="pd-placa-mid" aria-hidden="true"></span>${bot}</span>`;
+  } else {
+    const attrs = atr.map(pdSimbolHtml).join('');
+    attrRow = attrs ? `<span class="pd-answer-atributs">${attrs}</span>` : '';
+  }
+  const src = pdAssetPath(c.assetKey, c.asset);
+  const footSrc = c.petjadaAsset ? strip(c.petjadaAsset) : c.petjadaKey ? pdAssetPath(c.petjadaKey, '', caso) : '';
+  const foot = c.mostraPetjada && footSrc ? `<img class="pd-answer-footprint" src="${footSrc}" alt="" decoding="async" draggable="false">` : '';
+  const dis = solved || jocs.detectiu.feedbackLock || jocs.detectiu.showWin;
+  return `<button type="button" class="${cls}${c.mostraPetjada ? ' pd-answer--footprint' : ''}" data-pd-answer="${strip(c.id)}" ${dis ? 'disabled' : ''}><img class="pd-answer-portrait" src="${strip(src)}" alt="" decoding="async" draggable="false">${foot}<span class="pd-answer-label">${strip(c.label)}</span>${attrRow}</button>`;
+}
+function pdLeftColumnHtml(caso) {
+  const det = pdCfg().detectiu || {};
+  const poseKey = pdRossetPoseKey(caso);
+  const portrait = pdAssetPath(
+    poseKey,
+    poseKey === 'rosset-detectiu-portrait'
+      ? pdAssetPath(det.portraitAssetKey || 'rosset-detectiu-portrait', 'imagenes/jocs-detectiu/rosset-detectiu.webp')
+      : ''
+  );
+  const idle =
+    (poseKey === 'rosset-detectiu-portrait' || poseKey === 'rosset-detectiu-investigant') &&
+    !jocs.detectiu.showWin
+      ? ' pd-rosset-portrait--idle'
+      : '';
+  const nom = strip(det.nom || 'EN ROSSET');
+  const frase = strip(caso?.rossetFrase || det.frasePerDefecte || 'SOM-HI, DETECTIU!');
+  const titol = strip(caso.titol || '');
+  const ctx = caso.context ? `<p class="pd-context">${strip(caso.context)}</p>` : '';
+  const style = pdLayoutBox('leftColumn', { left: '1.5%', bottom: '0%', width: '39%', height: '94%' });
+  return `<span class="pd-left-column pd-layer pd-left-column--rosset" style="${style}">
+    <motion class="pd-question-block" aria-labelledby="pd-pregunta">
+      ${titol ? `<h3 class="pd-titol-cas">${titol}</h3>` : ''}
+      <p class="pd-pregunta" id="pd-pregunta">${strip(caso.pregunta)}</p>
+      ${ctx}
+    </motion>
+    <figure class="pd-rosset" aria-label="${nom}"><img class="pd-rosset-portrait${idle}" src="${strip(portrait)}" alt="" decoding="async" draggable="false"><p class="pd-rosset-bubble" role="note">${frase}</p></figure>
+  </span>`.replaceAll('motion', 'div');
+}
+function pdRevelAsset(caso) {
+  const rev = caso.revelacio || {};
+  return pdAssetPath(rev.assetKey, rev.asset, caso);
+}
+function pdWinOverlayHtml(caso) {
+  if (!jocs.detectiu.showWin) return '';
+  const rev = caso.revelacio || {};
+  const txt = strip(rev.text || 'CAS RESOLT!');
+  const img = pdRevelAsset(caso);
+  const badge = pdAssetPath('rosset-detectiu-badge-resolt', 'imagenes/jocs-monstre/monstret-fx-estrella-01.webp');
+  return `<div class="pd-win" role="dialog" aria-modal="true" aria-live="polite">
+    <div class="pd-win-dim" aria-hidden="true"></div>
+    <div class="pd-win-card">
+      <p class="pd-win-badge" aria-hidden="true"><img src="${strip(badge)}" alt=""><span>CAS RESOLT!</span></p>
+      <img class="pd-win-hero" src="${strip(img)}" alt="" decoding="async" draggable="false">
+      <p class="pd-win-text">${txt}</p>
+      <div class="pd-win-sparkles" aria-hidden="true"><span>✦</span><span>✦</span><span>✦</span></div>
+    </div>
+  </div>`;
+}
+function pdWrongBannerHtml() {
+  const msg = jocs.detectiu.wrongMsg;
+  if (!msg || jocs.detectiu.showWin) return '';
+  return `<p class="pd-wrong-banner" role="status">${strip(msg)}</p>`;
+}
+function pdStageHtml(caso) {
+  const bg = pdFonsUrl();
+  const clues = (caso.evidencies || []).slice(0, 3).map(ev => pdClueBtnHtml(caso, ev)).join('');
+  const pickId = jocs.detectiu._lastPick || '';
+  const fb = jocs.detectiu.feedback;
+  const solved = jocs.detectiu.solved.has(caso.id);
+  const nAns = (caso.candidats || []).length;
+  const answers = pdAllCluesRevealed(caso)
+    ? (caso.candidats || []).map(c => pdAnswerBtnHtml(c, fb, pickId, solved)).join('')
+    : Array.from({ length: nAns }, () => pdAnswerLockedHtml()).join('');
+  const shake = fb === 'wrong' ? ' pd-stage--shake' : '';
+  const winCelebration = jocs.detectiu.showWin ? ' pd-stage--win' : '';
+  const cStyle = pdLayoutBox('clues', { left: '55%', top: '12%', width: '38%', height: '28%' });
+  const aStyle = pdLayoutBox('answers', { left: '54%', bottom: '9%', width: '42%', height: '31%' });
+  return `<div class="pd-stage${shake}${winCelebration}" data-pd-root>
+    <img class="pd-stage-bg" src="${bg}" alt="" decoding="async" draggable="false">
+    ${pdLeftColumnHtml(caso)}
+    <section class="pd-clue-zone pd-layer pd-clue-zone--board" style="${cStyle}" aria-label="PISTES"><div class="pd-clue-list">${clues}</div></section>
+    <section class="pd-answer-zone pd-layer pd-answer-zone--desk" style="${aStyle}" aria-label="RESPOSTES"><div class="pd-answer-list">${answers}</div></section>
+    ${pdWrongBannerHtml()}
+    ${pdWinOverlayHtml(caso)}
+  </div>`;
+}
+function pdFooterActions() {
+  const back = f2btn('← TORNA A LA LUPA', 'pd-back-lupa');
+  const caso = pdCasoActual();
+  if (jocs.detectiu.showWin && caso) {
+    const hasNext = jocs.detectiu.caseIndex < pdCasosActius().length - 1;
+    const lbl = hasNext ? 'SEGÜENT CAS →' : 'CONTINUAR';
+    return `${back}${f2btn(lbl, 'pd-seguent-cas')}`;
+  }
+  return back;
+}
+function pdDetectiuPrepActions() {
+  return typeof ombresLevelBtn === 'function'
+    ? ombresLevelBtn('TORNA A LA LUPA', 'pd-back-lupa', 'secondary')
+    : f2btn('← TORNA A LA LUPA', 'pd-back-lupa');
+}
+function jocsDetectiuF2Scene(stageHtml, hint, prog, prep) {
+  const prepCls = prep ? ' f2-scene--detectiu-prep' : '';
+  const sceneBg = prep
+    ? ` style="background-image:linear-gradient(90deg,#1d1536c4,#1d1536b8),url('${IMG('torre')}')"`
+    : '';
+  const progHtml = prog ? `<span class="pd-head-prog">${strip(prog)}</span>` : '';
+  const head = prep
+    ? ''
+    : `<div class="pd-head"><span class="pd-head-title">EL PETIT DETECTIU</span>${progHtml}</div>`;
+  const cap = prep || !hint ? '' : `<p>${strip(hint)}</p>`;
+  const actions = prep ? pdDetectiuPrepActions() : pdFooterActions();
+  const storyCls = prep ? ' f2-story--detectiu-prep' : '';
+  return `<div class="f2-scene f2-scene--detectiu jocs-detectiu${prepCls}"${sceneBg}>${topbar(state.place)}<div class="f2-window f2-window--detectiu">${head}<div class="f2-illustrated f2-illustrated--detectiu">${stageHtml}</div><div class="f2-story${storyCls}" aria-live="polite">${cap}</div><div class="f2-actions f2-actions--detectiu">${actions}</div></div></div>`;
+}
+function jocsDetectiuScene() {
+  if (!jocs.detectiu.data) {
+    ensureDetectiu(() => {
+      if (state.place === 'jocsDetectiu') render();
+    });
+    return jocsDetectiuF2Scene('<p class="conte-wait">CARREGANT...</p>', '', '', true);
+  }
+  if (jocs.detectiu.phase === 'prep') {
+    return jocsDetectiuF2Scene(pdPrepEntryHtml(), '', '', true);
+  }
+  const list = pdCasosActius();
+  if (!list.length) {
+    return jocsDetectiuF2Scene('<p class="conte-wait">SENSE CASOS.</p>', '', '', false);
+  }
+  if (jocs.detectiu.caseIndex >= list.length) {
+    const msg = `<p class="pd-pregunta">HAS RESOLT TOTS ELS CASOS!</p>`;
+    return jocsDetectiuF2Scene(msg, 'MOLT BÉ, DETECTIU!', '', false);
+  }
+  const caso = pdCasoActual();
+  const hint = pdCfg().subtile || 'TOCA LES PISTES I DESCOBREIX EL SECRET!';
+  const prog = `CAS ${jocs.detectiu.caseIndex + 1} DE ${list.length}`;
+  return jocsDetectiuF2Scene(pdStageHtml(caso), hint, prog, false);
+}
+
+function pdRevealClue(clueId) {
+  const caso = pdCasoActual();
+  if (!caso || jocs.detectiu.feedbackLock || jocs.detectiu.showWin) return;
+  jocs.detectiu.revealed.add(pdClueKey(caso.id, clueId));
+  render();
+}
+function pdCandMatchRules(caso, candId) {
+  const cand = (caso.candidats || []).find(x => x.id === candId);
+  if (!cand) return false;
+  const rules = caso.reglesDeduccio;
+  if (!Array.isArray(rules) || !rules.length) return candId === caso.correcteId;
+  const attrs = new Set(cand.atributs || []);
+  for (const r of rules) {
+    const need = r.requereixAtributs || [];
+    for (const a of need) {
+      if (!attrs.has(a)) return false;
+    }
+    const excl = r.exclouAtributs || [];
+    for (const a of excl) {
+      if (attrs.has(a)) return false;
+    }
+    const conj = r.interseccioConjunt;
+    if (Array.isArray(conj) && conj.length && !conj.includes(candId)) return false;
+  }
+  return candId === caso.correcteId;
+}
+function pdPickAnswer(id) {
+  const caso = pdCasoActual();
+  if (!caso || jocs.detectiu.feedbackLock || jocs.detectiu.showWin) return;
+  if (jocs.detectiu.solved.has(caso.id)) return;
+  if (!pdAllCluesRevealed(caso)) {
+    notify('DESCOBREIX LES 3 PISTES ABANS!');
+    return;
+  }
+  jocs.detectiu._lastPick = id;
+  pdClearFeedbackTimer();
+  const ok = pdCandMatchRules(caso, id);
+  if (ok) {
+    jocs.detectiu.feedback = 'ok';
+    jocs.detectiu.solved.add(caso.id);
+    jocs.detectiu.feedbackLock = true;
+    jocs.detectiu.showWin = true;
+    jocs.detectiu.wrongMsg = '';
+    render();
+    return;
+  }
+  jocs.detectiu.feedback = 'wrong';
+  jocs.detectiu.wrongMsg = PD_WRONG_MSGS[Math.floor(Math.random() * PD_WRONG_MSGS.length)];
+  jocs.detectiu.feedbackLock = true;
+  render();
+  jocs.detectiu.feedbackTimer = setTimeout(() => {
+    jocs.detectiu.feedbackTimer = null;
+    jocs.detectiu.feedback = null;
+    jocs.detectiu.feedbackLock = false;
+    jocs.detectiu.wrongMsg = '';
+    jocs.detectiu._lastPick = '';
+    render();
+  }, PD_FEEDBACK_KO_MS);
+}
+function pdSeguentCas() {
+  pdClearFeedbackTimer();
+  const list = pdCasosActius();
+  jocs.detectiu.showWin = false;
+  jocs.detectiu.feedback = null;
+  jocs.detectiu.feedbackLock = false;
+  jocs.detectiu._lastPick = '';
+  if (jocs.detectiu.caseIndex < list.length - 1) {
+    jocs.detectiu.caseIndex += 1;
+    render();
+    return;
+  }
+  jocs.detectiu.caseIndex = list.length;
+  render();
+}
+function pdLeaveScene() {
+  pdClearState();
+  jocs.detectiu.phase = 'prep';
+  go('jocsLupa');
+}
+
+/* Thumb menú lupa — portada Jose 640×440 */
+function jocsLupaDetectiuThumbHtml() {
+  const g = pdAssetsGlobal();
+  const src = strip(
+    g['detectiu-menu-thumb'] || 'imagenes/jocs-detectiu/jocs-detectiu-thumb-lupa.webp'
+  );
+  return `<span class="jocs-lupa-card-thumb jocs-lupa-card-thumb--detectiu" aria-hidden="true"><img class="jocs-lupa-card-bg jocs-lupa-card-bg--detectiu" src="${src}" alt="" decoding="async" draggable="false" style="object-fit:cover;object-position:center 42%"></span>`;
+}
+
+Object.assign(SCENES, { jocsDetectiu: jocsDetectiuScene });
+
+function pdBind() {
+  app.querySelectorAll('[data-pd-clue]').forEach(el => {
+    if (el.dataset.pdBound) return;
+    el.dataset.pdBound = '1';
+    el.addEventListener('click', () => pdRevealClue(el.dataset.pdClue));
+    el.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        pdRevealClue(el.dataset.pdClue);
+      }
+    });
+  });
+  app.querySelectorAll('[data-pd-answer]').forEach(el => {
+    if (el.dataset.pdBound) return;
+    el.dataset.pdBound = '1';
+    el.addEventListener('click', () => pdPickAnswer(el.dataset.pdAnswer));
+  });
+}
