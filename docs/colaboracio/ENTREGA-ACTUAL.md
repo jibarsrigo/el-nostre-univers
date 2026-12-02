@@ -6,58 +6,59 @@
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | `beba8f31840ac54ddd208537ce42983866ce1c7e` |
-| **SHA curt** | `beba8f3` |
+| **SHA complet** | _(actualitzar després del push — veure [commits desenvolupament](https://github.com/jibarsrigo/el-nostre-univers/commits/desenvolupament)_) |
+| **SHA curt** | _idem_ |
 | **Branca** | `desenvolupament` (no merge a `main`) |
 
 ## Estat actual
 
-- **EL PETIT DETECTIU** integrat a la torre (Lupa → targeta thumb + intro prep).
-- **12 casos** actius D01–D12 (`data/petit-detectiu-casos.json`).
-- Regressions visuals Jose (intro thumb + Rosset investigant, patró Ombres, lupa WebP, layout suro/taulell, Rosset sobre moqueta, context llegible).
-- **`main`** sense canvis · **GitHub Pages** no afectat (publica `main`).
+- **EL PETIT DETECTIU** — 12 casos D01–D12, regressions visuals + post-validació ChatGPT.
+- **Thumb** `jocs-detectiu-thumb-lupa.webp` aprovat Context (Rosset investigant).
+- **D08** distractor drac: `personatge-drac-mapa.webp` (color).
+- Captures de validació al repo (`docs/colaboracio/captures/`).
+- **`main`** sense canvis · **Pages** no actualitzat.
 
 ## Decisions adoptades
 
-Resum a [DECISIONS-12-MISTERIS-DETECTIU.md](DECISIONS-12-MISTERIS-DETECTIU.md): 12 casos lineals, sense selector de nivell; mecànica 3 pistes / 3 respostes / gate 3/3; tipus `composicio`, `exclouAtributs`, `interseccioConjunt`; art només inventari aprovat; D10 capsa sense símbols a la tercera pista.
+Veure [DECISIONS-12-MISTERIS-DETECTIU.md](DECISIONS-12-MISTERIS-DETECTIU.md) i [CONTINUITAT-PETIT-DETECTIU.md](CONTINUITAT-PETIT-DETECTIU.md).
 
-Detall continuïtat UI: [CONTINUITAT-PETIT-DETECTIU.md](CONTINUITAT-PETIT-DETECTIU.md).
+## Fitxers clau (darrer lot)
 
-## Fitxers d’aquest commit (27)
+| Àmbit | Fitxers |
+|-------|---------|
+| Codi | `data/petit-detectiu-casos.json`, `imagenes/jocs-detectiu/jocs-detectiu-thumb-lupa.webp` |
+| Proves | `docs/checks_petit_detectiu.cjs` |
+| Docs | `docs/colaboracio/ENTREGA-ACTUAL.md`, `CONTINUITAT-PETIT-DETECTIU.md` |
+| Captures | `docs/colaboracio/captures/**/*.png` |
 
-```
-.gitignore
-css/petit-detectiu.css
-data/petit-detectiu-assets.json
-data/petit-detectiu-casos.json
-docs/colaboracio/CONTINUITAT-PETIT-DETECTIU.md
-docs/colaboracio/DECISIONS-12-MISTERIS-DETECTIU.md
-docs/colaboracio/ENTREGA-ACTUAL.md
-docs/colaboracio/INFORME-12-MISTERIS-PETIT-DETECTIU.md
-docs/colaboracio/LLISTA-PUBLICACIO-PETIT-DETECTIU.md
-docs/colaboracio/VIABILITAT-BRANCA-DESENVOLUPAMENT-CHATGPT.md
-imagenes/jocs-detectiu/** (fons, thumb, 5 postures Rosset, D10 + petjades)
-index.html
-js/jocs.js
-js/petit-detectiu.js
-```
+## Captures (repo, sense adjunts)
 
-(No s’inclou `PETIT-DETECTIU-PROTOTIP-LOCAL.zip` — .gitignore.)
+Base: `docs/colaboracio/captures/` — viewport 1366×768, pistes + respostes revelades on aplica.
+
+| Prioritat | Ruta |
+|-----------|------|
+| Intro | `intro/00-intro-prep.png` |
+| **D07** | `casos/D07-tot-revelat.png`, `emfasi/D07-emfasi.png` |
+| **D08** (drac color) | `casos/D08-tot-revelat.png`, `emfasi/D08-emfasi.png` |
+| **D09** | `casos/D09-tot-revelat.png`, `emfasi/D09-emfasi.png` |
+| **D11** | `casos/D11-tot-revelat.png`, `emfasi/D11-emfasi.png` |
+| **D12** | `casos/D12-tot-revelat.png`, `emfasi/D12-emfasi.png` |
+| Flux | `flux/encert-D01.png`, `flux/error-D02.png`, `flux/final-12-casos.png` |
+
+Raw (exemple): `https://raw.githubusercontent.com/jibarsrigo/el-nostre-univers/desenvolupament/docs/colaboracio/captures/casos/D12-tot-revelat.png`
 
 ## Informes (raw GitHub)
-
-Substitueix `desenvolupament` si cal:
 
 | Document | Raw |
 |----------|-----|
 | Aquest fitxer | https://raw.githubusercontent.com/jibarsrigo/el-nostre-univers/desenvolupament/docs/colaboracio/ENTREGA-ACTUAL.md |
 | Continuïtat | https://raw.githubusercontent.com/jibarsrigo/el-nostre-univers/desenvolupament/docs/colaboracio/CONTINUITAT-PETIT-DETECTIU.md |
-| Informe 12 misteris | https://raw.githubusercontent.com/jibarsrigo/el-nostre-univers/desenvolupament/docs/colaboracio/INFORME-12-MISTERIS-PETIT-DETECTIU.md |
 | Decisions | https://raw.githubusercontent.com/jibarsrigo/el-nostre-univers/desenvolupament/docs/colaboracio/DECISIONS-12-MISTERIS-DETECTIU.md |
+| Informe 12 | https://raw.githubusercontent.com/jibarsrigo/el-nostre-univers/desenvolupament/docs/colaboracio/INFORME-12-MISTERIS-PETIT-DETECTIU.md |
 | Llista publicació | https://raw.githubusercontent.com/jibarsrigo/el-nostre-univers/desenvolupament/docs/colaboracio/LLISTA-PUBLICACIO-PETIT-DETECTIU.md |
 | Viabilitat branca | https://raw.githubusercontent.com/jibarsrigo/el-nostre-univers/desenvolupament/docs/colaboracio/VIABILITAT-BRANCA-DESENVOLUPAMENT-CHATGPT.md |
 
-**Compare** `main`…`desenvolupament`: https://github.com/jibarsrigo/el-nostre-univers/compare/main...desenvolupament
+**Compare:** https://github.com/jibarsrigo/el-nostre-univers/compare/main...desenvolupament
 
 ## Proves
 
@@ -65,21 +66,23 @@ Substitueix `desenvolupament` si cal:
 $ node docs/checks_jocs.cjs
 OK: jocs hub, comptar, puzle, poció, ombres, diferencies.
 (exit 0)
-```
 
-No hi ha encara un check automatitzat específic de Petit Detectiu al script; validació visual: captures agent store (no al repo).
+$ node docs/checks_petit_detectiu.cjs
+OK: petit detectiu — 12 casos, assets, thumb/fons/rosset, jocs.js, D08 drac color.
+(exit 0)
+```
 
 ## Problemes pendents
 
 | Tema | Nota |
 |------|------|
-| Tablet Jose | Cal reproduir en dispositiu real (1366×768 i landscape tablet). |
-| Merge `main` | Només amb autorització explícita de Jose. |
-| GitHub Pages | No publicar fins merge a `main`. |
-| Thumb definitiu | `jocs-detectiu-thumb-lupa.webp` provisional si arriba art Jose final. |
+| Tablet Jose | Prova real landscape. |
+| Merge `main` / Pages | Només amb autorització Jose. |
+| Placeholders art | `placeholdersPendentChatGPT` a assets.json (no al repo). |
+| D08 emfasi històric | `emfasi/D08-drac-respostes-color.png` pot ser pre-fix; confiar en `casos/D08-tot-revelat.png` post-fix. |
 
 ## Següent encàrrec
 
-1. Jose / ChatGPT revisen `desenvolupament` via enllaços raw.
-2. Prova torre → Lupa → Petit Detectiu (12 casos + flux final).
-3. Quan validat: merge autoritzat a `main` + publicació Pages (fora d’aquest push).
+1. ChatGPT/Jose revisen captures + raw JSON/casos.
+2. Tablet i merge quan Jose ho autoritzi.
+3. Opcional: check Playwright e2e Petit Detectiu al CI.

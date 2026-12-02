@@ -545,7 +545,7 @@
         {
           "id": "drac",
           "label": "EL DRAC",
-          "asset": "imagenes/personatges/personatge-drac.webp",
+          "asset": "imagenes/personatges/personatge-drac-mapa.webp",
           "atributs": [
             "ales",
             "banyes"

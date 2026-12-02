@@ -1,12 +1,12 @@
 # CONTINUITAT — EL PETIT DETECTIU
 
-**Estat:** Integrat sense commit · **12 casos actius** D01–D12 (Jose autoritzat 02/12) · Art Jose aprovat (fons + postures + thumb).
+**Estat:** Branca `desenvolupament` · **12 casos actius** D01–D12 · Art Jose aprovat (fons + postures + thumb Context).
 
 ## Art al repo (aprovat)
 
 | Fitxer | Mida |
 |--------|------|
-| `imagenes/jocs-detectiu/jocs-detectiu-thumb-lupa.webp` | 640×440 (portada menú + intro; substituir si arriba art Jose definitiu) |
+| `imagenes/jocs-detectiu/jocs-detectiu-thumb-lupa.webp` | **Aprovat Context** — Rosset investigant (menú lupa + prep) |
 | `imagenes/jocs-detectiu/jocs-detectiu-mesa-fons.webp` | 2400×1350 |
 | `imagenes/jocs-detectiu/rosset-detectiu.webp` | 1000×1000 RGBA (neutre) |
 | `rosset-detectiu-investigant/pensatiu/idea/celebrant.webp` | postures FSM |
@@ -28,6 +28,7 @@ Còpia: `docs/media/petit-detectiu/` (+ `evidencies/`). ZIP local inclou fons, R
 - Columna esquerra: pregunta **just sobre** Rosset (moqueta).
 - **D01:** orelles + cua + pastanaga (retalls conill).
 - **D03:** silueta + fragments; Rosset **MIRA LA FORMA!**
+- **D08:** distractor drac amb `personatge-drac-mapa.webp` (color; no silueta `personatge-drac.webp`).
 - **D10:** ETIQUETA + REBUT (deducció estrella/cercle); tercera pista **CAPSA BUIDA** només il·lustració (`objecte`, sense capa de símbols ni regla a `reglesDeduccio`). Revelació `obj-pastisset.webp`.
 
 ## Layout (percentatges sobre escena 16:9)
@@ -68,7 +69,7 @@ ZIP overlay: `docs/PETIT-DETECTIU-PROTOTIP-LOCAL.zip` (inclou `imagenes/jocs-det
 
 12 casos: `DECISIONS-12-MISTERIS-DETECTIU.md`, `INFORME-12-MISTERIS-PETIT-DETECTIU.md`, captures `media/petit-detectiu-12-casos/`.
 
-**Validació regressions (02/12 nit):** captures Playwright 1366×768 amb pistes+respostes revelades → `media/petit-detectiu-validacio-final/` (`intro/`, `casos/`, `emfasi/`, `flux/`). Llista publicació: `docs/LLISTA-PUBLICACIO-PETIT-DETECTIU.md`.
+**Validació:** captures al repo `docs/colaboracio/captures/` (PNG max 1366px; prioritat D07, D09, D11, D12 + intro + D08 drac color). Checks: `node docs/checks_petit_detectiu.cjs`. Llista publicació: `docs/LLISTA-PUBLICACIO-PETIT-DETECTIU.md`.
 
 ## Assets substituïts / pendents ChatGPT
 
