@@ -6,11 +6,9 @@
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | `859add3de93462aae320f9e77907879132f5782f` |
-| **SHA curt** | `859add3` |
+| **SHA complet** | `beba8f31840ac54ddd208537ce42983866ce1c7e` |
+| **SHA curt** | `beba8f3` |
 | **Branca** | `desenvolupament` (no merge a `main`) |
-
-> Si el SHA del fitxer i el de GitHub difereixen en 1 amend d’ENTREGA, preval el commit visible a [desenvolupament](https://github.com/jibarsrigo/el-nostre-univers/commits/desenvolupament).
 
 ## Estat actual
 
