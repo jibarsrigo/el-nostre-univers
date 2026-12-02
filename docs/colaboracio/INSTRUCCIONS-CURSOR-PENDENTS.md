@@ -1,20 +1,28 @@
 # Instruccions Cursor — pendents (branca `desenvolupament`)
 
-Jose indica a Cursor: **«treballa INSTRUCCIONS-CURSOR-PENDENTS»** i aquest fitxer és la font de tasques obertes.
+**Abans de codificar:** llegeix [ENTREGA-ACTUAL.md](ENTREGA-ACTUAL.md) (proves, captures, SHA). No repeteixis checks que ENTREGA marca com a fets.
 
-Flux general: [FLUX-JOSE-CHATGPT-CURSOR.md](FLUX-JOSE-CHATGPT-CURSOR.md) · Estat del projecte: [ENTREGA-ACTUAL.md](ENTREGA-ACTUAL.md).
+| Camp | Valor |
+|------|--------|
+| **Últim SHA consultat (ENTREGA)** | `8789bcc` — actualitza després de cada lectura/push |
+| **Branca** | `desenvolupament` exclusivament (merge `main` només amb Jose) |
+
+Arrancada ChatGPT per Jose: [ARRANX-CHATGPT.md](ARRANX-CHATGPT.md) · Flux universal: [FLUX-JOSE-CHATGPT-CURSOR.md](FLUX-JOSE-CHATGPT-CURSOR.md) · Estat resum: [ESTAT-COLABORACIO.md](ESTAT-COLABORACIO.md)
+
+Jose indica: **«treballa INSTRUCCIONS-CURSOR-PENDENTS»** → aquest fitxer mana.
 
 ## Obertes
 
-_(cap tasca numerada en aquest moment)_
+_(cap tasca numerada)_
 
 ## Com completar
 
-1. **ChatGPT** (o Jose) afegeix aquí encàrrecs **numerats** (`1.`, `2.`, …) amb fitxers/rutes concrets, o bé crea `REVISIO-CHATGPT-YYYY-MM-DD.md` i enllaça el número de punt.
-2. Cada punt ha de dir **què** canviar, **on** (path o cas D0X), i **com validar** (capture o check).
-3. Cursor, en tancar un punt: marca’l fet (esborrar o moure a una secció «Fetes» amb data i commit SHA) al mateix push que el codi.
-4. No obrir tasques a `main` ni regenerar ZIP sense ordre explícita de Jose.
+1. ChatGPT o Jose afegeix encàrrecs numerats (`què`, `on`, `com validar`).
+2. Si Jose autoritza text ChatGPT al repo, veure [INSTRUCCIONS-CHATGPT-PENDENTS.md](INSTRUCCIONS-CHATGPT-PENDENTS.md).
+3. En tancar un punt: mou a **Fetes** amb data + SHA; actualitza ENTREGA i ESTAT-COLABORACIO si cal.
 
 ## Fetes
 
-_(historial breu de punts tancats — opcional)_
+| # | Resum | SHA / data |
+|---|-------|------------|
+| — | Hub flux + captures D01–D06, lupa, ombres intro | `22d74c6` (2025-12-02) |

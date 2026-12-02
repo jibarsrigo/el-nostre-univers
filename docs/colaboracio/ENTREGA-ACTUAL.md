@@ -1,8 +1,23 @@
 # ENTREGA ACTUAL — branca `desenvolupament`
 
-**Punt d’entrada únic** · Repo: [jibarsrigo/el-nostre-univers](https://github.com/jibarsrigo/el-nostre-univers)
+**Hub col·laboració · tot El Nostre Univers** · Repo: [jibarsrigo/el-nostre-univers](https://github.com/jibarsrigo/el-nostre-univers)
 
-Flux Jose / ChatGPT / Cursor: [FLUX-JOSE-CHATGPT-CURSOR.md](FLUX-JOSE-CHATGPT-CURSOR.md) · Tasques obertes per Cursor: [INSTRUCCIONS-CURSOR-PENDENTS.md](INSTRUCCIONS-CURSOR-PENDENTS.md)
+## Instrucció fixa ChatGPT
+
+Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo/el-nostre-univers/desenvolupament/docs/colaboracio/ARRANX-CHATGPT.md) en xat nou o continuat (inclou lectura ENTREGA + instruccions + FLUX).
+
+## Flux universal
+
+[FLUX-JOSE-CHATGPT-CURSOR.md](FLUX-JOSE-CHATGPT-CURSOR.md) · Cursor: [INSTRUCCIONS-CURSOR-PENDENTS.md](INSTRUCCIONS-CURSOR-PENDENTS.md) · ChatGPT (repo, si autoritzat): [INSTRUCCIONS-CHATGPT-PENDENTS.md](INSTRUCCIONS-CHATGPT-PENDENTS.md) · Resum: [ESTAT-COLABORACIO.md](ESTAT-COLABORACIO.md)
+
+## estatTasques
+
+| Activitat / àmbit | Estat | Següent |
+|-------------------|--------|---------|
+| **EL PETIT DETECTIU** | 12 casos + captures checklist ✅ a `desenvolupament` | Revisió Jose/ChatGPT; merge `main` quan autoritzi |
+| **Hub documentació** | Flux universal + arrancada ChatGPT | Mantenir ENTREGA/SHA després de cada push |
+| **Cua implementació Cursor** | Buida | Espera `INSTRUCCIONS-CURSOR-PENDENTS` |
+| **Altres jocs (Ombres, Dif, …)** | Estables a `main` | Només si nou CONTINUITAT-* i encàrrec explícit |
 
 ## Commit
 
@@ -79,8 +94,11 @@ Arxius sense sufix de viewport (`D07-tot-revelat.png`, etc.): còpies legacy 136
 | Document | Raw |
 |----------|-----|
 | **ENTREGA (aquest)** | https://raw.githubusercontent.com/jibarsrigo/el-nostre-univers/desenvolupament/docs/colaboracio/ENTREGA-ACTUAL.md |
+| Arranx ChatGPT | https://raw.githubusercontent.com/jibarsrigo/el-nostre-univers/desenvolupament/docs/colaboracio/ARRANX-CHATGPT.md |
 | Flux Jose/ChatGPT/Cursor | https://raw.githubusercontent.com/jibarsrigo/el-nostre-univers/desenvolupament/docs/colaboracio/FLUX-JOSE-CHATGPT-CURSOR.md |
-| Instruccions pendents Cursor | https://raw.githubusercontent.com/jibarsrigo/el-nostre-univers/desenvolupament/docs/colaboracio/INSTRUCCIONS-CURSOR-PENDENTS.md |
+| Instruccions Cursor | https://raw.githubusercontent.com/jibarsrigo/el-nostre-univers/desenvolupament/docs/colaboracio/INSTRUCCIONS-CURSOR-PENDENTS.md |
+| Instruccions ChatGPT | https://raw.githubusercontent.com/jibarsrigo/el-nostre-univers/desenvolupament/docs/colaboracio/INSTRUCCIONS-CHATGPT-PENDENTS.md |
+| Estat col·laboració | https://raw.githubusercontent.com/jibarsrigo/el-nostre-univers/desenvolupament/docs/colaboracio/ESTAT-COLABORACIO.md |
 | Continuïtat Detectiu | https://raw.githubusercontent.com/jibarsrigo/el-nostre-univers/desenvolupament/docs/colaboracio/CONTINUITAT-PETIT-DETECTIU.md |
 
 **Compare:** https://github.com/jibarsrigo/el-nostre-univers/compare/main...desenvolupament
