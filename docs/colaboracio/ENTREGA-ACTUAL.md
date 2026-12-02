@@ -24,7 +24,7 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | `6fbda1b` (lot codi pistes: àrea `6b69f39`) |
+| **SHA complet** | `f09b21b` (lot codi pistes: àrea `6b69f39`) |
 | **Branca** | `desenvolupament` (implementació lot pistes) · **sense merge** `main` en aquest lot |
 
 ## Estat actual
