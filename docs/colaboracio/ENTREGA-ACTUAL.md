@@ -8,8 +8,8 @@ Flux Jose / ChatGPT / Cursor: [FLUX-JOSE-CHATGPT-CURSOR.md](FLUX-JOSE-CHATGPT-CU
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | _(actualitzar després del push d’aquest lot)_ |
-| **SHA curt** | _idem_ |
+| **SHA complet** | `22d74c6d693a39cea7907a1c9268b0fbcc0cf67a` |
+| **SHA curt** | `22d74c6` |
 | **Branca** | `desenvolupament` (no merge a `main`) |
 
 ## Estat actual
