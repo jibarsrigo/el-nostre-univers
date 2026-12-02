@@ -26,7 +26,7 @@ _(cap tasca numerada)_
 | 1–8 | Lot visual ChatGPT 02/12 (targetes, crops, D11/D12, pictogrames, intro, D10 captures, merge `main`) | `99a8942` (2025-12-02) |
 | — | Hub flux + captures D01–D06, lupa, ombres intro | `22d74c6` (2025-12-02) |
 | 9 | **Lot proposta pistes D01–D12** (JSON + `textOnly` + D04 fragments + captures 24 PNG) | `6b69f39` (2026-12-02) · `node docs/checks_petit_detectiu.cjs` + `checks_jocs.cjs` OK |
-| 10 | **Revisió ChatGPT post-lot 6b69f39** (llista numerada 02/12): D04 fragments targeta; D03 forat/ratlles/punta CSS; D05 botó rosa; D11 listText; D02 llaç objecte; D06 ratlles; D07 frase + etiquetes; D08 ales; D09 petjades-xl; etiquetes dins targeta + tablet; captures 24 PNG regenerades | `5d8427c` (2026-12-02) |
+| 10 | **Revisió ChatGPT post-lot 6b69f39** (llista numerada 02/12): D04 fragments targeta; D03 forat/ratlles/punta CSS; D05 botó rosa; D11 listText; D02 llaç objecte; D06 ratlles; D07 frase + etiquetes; D08 ales; D09 petjades-xl; etiquetes dins targeta + tablet; captures 24 PNG regenerades | `61c6871` + `f8f31a5` (2026-12-02) |
 
 ### Checklist revisió ChatGPT (ítems A–B)
 
