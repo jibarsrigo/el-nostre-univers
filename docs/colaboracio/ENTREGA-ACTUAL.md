@@ -14,24 +14,24 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Activitat / àmbit | Estat | Següent |
 |-------------------|--------|---------|
-| **EL PETIT DETECTIU** | **Lot proposta pistes implementat** a `desenvolupament` (`6b69f39` i posteriors) | Revisió ChatGPT **EN PROVA**; captures regenerades; **pendent merge `main`** (Jose) |
+| **EL PETIT DETECTIU** | **Lot revisió ChatGPT implementat** (`5d8427c`) | Captures regenerades; **pendent merge `main`** (Jose) |
 | **`main` / GitHub Pages** | Merge autoritzat **02/12** (1a onada: Petit Detectiu + poliment visual) | **No** publica el lot pedagògic/revisió pistes en revisió a `desenvolupament` |
 | **Hub documentació** | Flux universal + arrancada ChatGPT | Mantenir ENTREGA/SHA després de cada push |
-| **Cua implementació Cursor** | Buida (lot pistes tancat) | Nou feedback → INSTRUCCIONS |
+| **Cua implementació Cursor** | Buida (lot revisió ChatGPT tancat) | Nou feedback → INSTRUCCIONS |
 | **Altres jocs (Ombres, Dif, …)** | Estables a `main` | Només si nou CONTINUITAT-* i encàrrec explícit |
 
 ## Commit
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | `cdc994a` (lot codi pistes: àrea `6b69f39`) |
-| **Branca** | `desenvolupament` (implementació lot pistes) · **sense merge** `main` en aquest lot |
+| **SHA complet** | `5d8427c` |
+| **Branca** | `desenvolupament` · **sense merge** `main` en aquest lot |
 
 ## Estat actual
 
-- **EL PETIT DETECTIU:** JSON D01–D11 segons [PROPOSTA-REVISIO-PISTES-PETIT-DETECTIU.md](PROPOSTA-REVISIO-PISTES-PETIT-DETECTIU.md) (sense retalls spoiler; D07 context pont + pistes textuals; D04 targeta amb fragments); D08/D10/D12 lògica intacta.
-- **Motor/UI:** `textOnly` + `.pd-clue--text-only`; D04 `pd-card-fragment`; D11 `listText`; poliment zones targetes i D12 placa.
-- **Lot en revisió (ara):** codi a `desenvolupament` (àrea commit `6b69f39`); **pendent merge Jose**; veredicte ChatGPT **EN PROVA** — encara no és públic a Pages.
+- **EL PETIT DETECTIU:** lot revisió ChatGPT 02/12 (ítems A–B): D04 fragments targeta; decors CSS D03/D05/D06; D02 llaç objecte; D07/D08/D09 poliment; etiquetes dins targeta; D08/D10/D12 lògica intacta.
+- **Motor/UI:** `pdCompDecorHtml`; `pd-clue-label--in-card`; `data-pd-case` per estils per cas.
+- **Estat:** lot revisió implementat a `desenvolupament` (`5d8427c`); **pendent merge Jose** — encara no és públic a Pages.
 - **`main` / GitHub Pages:** pot contenir un merge **anterior** del **02/12** (primera onada Petit Detectiu + lot de poliment visual); **no** inclou el lot pedagògic / revisió de pistes del commit `6b69f39` i següents.
 - **Captures:** D01–D12 regenerats (`docs/pd_all_cases_capture.py`); 24 PNG casos (2 viewports). Intro/flux sense canvi de codi → captures anteriors vàlides.
 - **Sense ZIP** entre xats; revisió via raw GitHub + PNG al repo.

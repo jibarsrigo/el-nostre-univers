@@ -174,8 +174,9 @@
         {
           "id": "llac",
           "text": "DUU UN LLAÇ VERMELL",
-          "tipus": "text-simbol",
-          "textOnly": true
+          "tipus": "objecte",
+          "gran": true,
+          "asset": "imagenes/jocs-diferencies/dif-biblioteca-llac-llibre.webp"
         },
         {
           "id": "bigotis",
@@ -220,19 +221,22 @@
           "id": "lleugera",
           "text": "ÉS LLEUGERA",
           "tipus": "text-simbol",
-          "textOnly": true
+          "textOnly": true,
+          "decor": "forat-tauler"
         },
         {
           "id": "colors",
           "text": "TÉ MOLTS COLORS",
           "tipus": "text-simbol",
-          "textOnly": true
+          "textOnly": true,
+          "decor": "ratlles-colors"
         },
         {
           "id": "punta",
           "text": "TÉ UNA PUNTA FINA",
           "tipus": "text-simbol",
-          "textOnly": true
+          "textOnly": true,
+          "decor": "punta-fina"
         }
       ]
     },
@@ -378,7 +382,7 @@
           "id": "boto",
           "text": "BOTÓ ROSA TROBAT",
           "tipus": "text-simbol",
-          "textOnly": true
+          "decor": "boto-rosa"
         }
       ]
     },
@@ -425,7 +429,7 @@
           "id": "colors",
           "text": "TÉ RATLLES DE MOLTS COLORS",
           "tipus": "text-simbol",
-          "textOnly": true
+          "decor": "ratlles-colors"
         },
         {
           "id": "rodar",
@@ -445,7 +449,7 @@
       "tipus": "qui-ha-passat",
       "pregunta": "QUI HA PASSAT PEL PONT?",
       "context": "HEM TROBAT UNA PETJADA AL PONT!",
-      "rossetFrase": "MIRA EL PONT I LA PETJADA!",
+      "rossetFrase": "COMPARA LES PETJADES!",
       "correcteId": "cervol",
       "revelacio": {
         "text": "ERA EL CÉRVOL!",
@@ -771,7 +775,7 @@
           "text": "LA LLISTA: MAPA, PLOMA, FANALET",
           "tipus": "composicio",
           "compVariant": "llista-3",
-          "listText": "MAPA · PLOMA · FANALET",
+          "listText": "MAPA / PLOMA / FANALET",
           "pieces": [
             {
               "asset": "imagenes/univers-assets/obj-mapa-enrotllat.webp"

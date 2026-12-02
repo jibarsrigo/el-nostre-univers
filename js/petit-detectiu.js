@@ -222,10 +222,25 @@ function pdEvAsset(ev, caso) {
 function pdClueTextOnly(ev) {
   return ev.textOnly === true;
 }
+function pdCompDecorHtml(ev) {
+  const d = strip(ev.decor || '');
+  if (d === 'rodar') return '<span class="pd-comp-decor pd-comp-decor--rodar" aria-hidden="true"></span>';
+  if (d === 'pont') return '<span class="pd-comp-decor pd-comp-decor--pont" aria-hidden="true"></span>';
+  if (d === 'sobre') return '<span class="pd-comp-decor pd-comp-decor--sobre" aria-hidden="true"></span>';
+  if (d === 'ales') return '<span class="pd-comp-decor pd-comp-decor--ales" aria-hidden="true"></span>';
+  if (d === 'no-banyes') return '<span class="pd-comp-decor pd-comp-decor--no-banyes" aria-hidden="true"></span>';
+  if (d === 'dos-llocs') return '<span class="pd-comp-decor pd-comp-decor--dos-llocs" aria-hidden="true"></span>';
+  if (d === 'forat-tauler') return '<span class="pd-comp-decor pd-comp-decor--forat-tauler" aria-hidden="true"></span>';
+  if (d === 'ratlles-colors') return '<span class="pd-comp-decor pd-comp-decor--ratlles-colors" aria-hidden="true"></span>';
+  if (d === 'boto-rosa') return '<span class="pd-comp-decor pd-comp-decor--boto-rosa" aria-hidden="true"></span>';
+  if (d === 'punta-fina') return '<span class="pd-comp-decor pd-comp-decor--punta-fina" aria-hidden="true"></span>';
+  if (d === 'lleugera') return '<span class="pd-comp-decor pd-comp-decor--lleugera" aria-hidden="true"></span>';
+  return '';
+}
 function pdClueMediaHtml(ev, caso) {
   if (pdClueTextOnly(ev)) {
-    const copy = strip(ev.text || '');
-    return copy ? `<p class="pd-clue-text-only">${copy}</p>` : '';
+    const deco = pdCompDecorHtml(ev);
+    return deco ? `<div class="pd-clue-text-only-stack" aria-hidden="true">${deco}</div>` : '';
   }
   const t = ev.tipus || 'objecte';
   const src = pdEvAsset(ev, caso);
@@ -279,20 +294,7 @@ function pdClueMediaHtml(ev, caso) {
     const vert = ev.verticalLayout ? ' pd-simbols--pista-vertical' : '';
     const mig = ev.decor === 'migues' ? '<span class="pd-migues" aria-hidden="true">···✦</span>' : '';
     const img = src ? `<img src="${strip(src)}" alt="" decoding="async" draggable="false" class="pd-clue-mini-obj">` : '';
-    const deco =
-      ev.decor === 'rodar'
-        ? '<span class="pd-comp-decor pd-comp-decor--rodar" aria-hidden="true"></span>'
-        : ev.decor === 'pont'
-          ? '<span class="pd-comp-decor pd-comp-decor--pont" aria-hidden="true"></span>'
-          : ev.decor === 'sobre'
-            ? '<span class="pd-comp-decor pd-comp-decor--sobre" aria-hidden="true"></span>'
-            : ev.decor === 'ales'
-              ? '<span class="pd-comp-decor pd-comp-decor--ales" aria-hidden="true"></span>'
-              : ev.decor === 'no-banyes'
-                ? '<span class="pd-comp-decor pd-comp-decor--no-banyes" aria-hidden="true"></span>'
-                : ev.decor === 'dos-llocs'
-                  ? '<span class="pd-comp-decor pd-comp-decor--dos-llocs" aria-hidden="true"></span>'
-                  : '';
+    const deco = pdCompDecorHtml(ev);
     return `<div class="pd-simbols${vert}">${img}${sym}${mig}${deco}</div>`;
   }
   if (src) {
@@ -308,9 +310,12 @@ function pdClueBtnHtml(caso, ev) {
   const textOnly = pdClueTextOnly(ev);
   const textOnlyCls = textOnly ? ' pd-clue--text-only' : '';
   const inner = rev ? pdClueMediaHtml(ev, caso) : '';
-  const lbl = rev && !textOnly ? strip(ev.text || '') : '';
+  const lbl = rev ? strip(ev.text || '') : '';
+  const labelInCard = lbl
+    ? `<span class="pd-clue-label pd-clue-label--in-card">${lbl}</span>`
+    : `<span class="pd-clue-label pd-clue-label--pending" aria-hidden="true"></span>`;
   const lupaVar = rev ? '' : ` style="--pd-lupa:url('${strip(pdClueLupaUrl())}')"`;
-  return `<button type="button" class="pd-clue${sealed}${revCls}${textOnlyCls}" data-pd-clue="${strip(ev.id)}" aria-expanded="${rev ? 'true' : 'false'}"${lupaVar}><span class="pd-clue-media"><span class="pd-clue-inner">${inner}</span></span>${lbl ? `<span class="pd-clue-label">${lbl}</span>` : `<span class="pd-clue-label pd-clue-label--pending" aria-hidden="true"></span>`}</button>`;
+  return `<button type="button" class="pd-clue${sealed}${revCls}${textOnlyCls}" data-pd-clue="${strip(ev.id)}" aria-expanded="${rev ? 'true' : 'false'}"${lupaVar}><span class="pd-clue-media"><span class="pd-clue-inner">${inner}</span>${labelInCard}</span></button>`;
 }
 function pdAnswerLockedHtml() {
   return `<div class="pd-answer pd-answer--locked" aria-hidden="true"><span class="pd-answer-locked-mark" aria-hidden="true"></span></div>`;
@@ -437,7 +442,8 @@ function pdStageHtml(caso) {
   const winCelebration = jocs.detectiu.showWin ? ' pd-stage--win' : '';
   const cStyle = pdLayoutBox('clues', { left: '52%', top: '11%', width: '40%', height: '29%' });
   const aStyle = pdLayoutBox('answers', { left: '51.5%', bottom: '10%', width: '43%', height: '30%' });
-  return `<div class="pd-stage${shake}${winCelebration}" data-pd-root>
+  const caseAttr = strip(caso.id || '');
+  return `<div class="pd-stage${shake}${winCelebration}" data-pd-root data-pd-case="${caseAttr}">
     <img class="pd-stage-bg" src="${bg}" alt="" decoding="async" draggable="false">
     ${pdLeftColumnHtml(caso)}
     <section class="pd-clue-zone pd-layer pd-clue-zone--board" style="${cStyle}" aria-label="PISTES"><div class="pd-clue-list">${clues}</div></section>
