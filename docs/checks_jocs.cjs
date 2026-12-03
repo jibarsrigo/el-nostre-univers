@@ -50,19 +50,19 @@ run(`go('jocsOmbres');ombresStartLevel(3);jocs.ombres.phase='levelDone';jocs.omb
 assert((root.innerHTML.match(/dif-done-stars[\s\S]*?<\/div>/)[0].match(/ombres-star--on/g)||[]).length===4,'ombres final: 4 estrelles en fila');
 const inFrame=p=>p.x>=0&&p.x<=100&&p.y>=0&&p.y<=100;
 for(const id of run('difScenes().map(s=>s.id)')){run(`jocs.diferencies.sceneId='${id}'`);for(let t=0;t<8;t++){run('difStartRound()');const all=run('jocs.diferencies.active.concat(jocs.diferencies.decoys)');assert(all.every(inFrame),'objecte fora del dibuix a '+id);assert(run('difPlacementsOk('+JSON.stringify(all)+')'),'solapament a '+id)}}
-run(`go('jocsLupa');action('jocs-lupa-diferencies');render()`);assert(root.innerHTML.includes('DIFERÈNCIES'));
-run(`action('end-jocs-diferencies');nav('tower')`);
-run(`go('jocsLupa');action('jocs-lupa-diferencies');render()`);assert(root.innerHTML.includes('DIFERÈNCIES'));
-run(`action('end-jocs-diferencies')`);
-run(`go('jocsLupa');action('jocs-lupa-ombres');render()`);assert(root.innerHTML.includes('OMBRES'));
-run(`action('end-jocs-ombres');nav('tower')`);
-run(`go('jocsLupa');action('jocs-lupa-ombres');render()`);assert(root.innerHTML.includes('OMBRES'));
-run(`action('end-jocs-ombres')`);
+run(`go('jocsLupa');action('jocs-lupa-diferencies');render()`);assert(root.innerHTML.includes('DIFERÈNCIES')&&root.innerHTML.includes('↩ TORNA A LA LUPA'));
+run(`action('end-jocs-diferencies')`);assert.equal(run('state.place'),'jocsLupa','dif des de lupa → hub');
+run(`go('jocsLupa');action('jocs-lupa-diferencies');render()`);assert(root.innerHTML.includes('DIFERÈNCIES')&&root.innerHTML.includes('↩ TORNA A LA LUPA'));
+run(`action('end-jocs-diferencies')`);assert.equal(run('state.place'),'jocsLupa');
+run(`go('jocsLupa');action('jocs-lupa-ombres');render()`);assert(root.innerHTML.includes('OMBRES')&&root.innerHTML.includes('↩ TORNA A LA LUPA'));
+run(`action('end-jocs-ombres')`);assert.equal(run('state.place'),'jocsLupa','ombres des de lupa → hub');
+run(`go('jocsLupa');action('jocs-lupa-ombres');render()`);assert(root.innerHTML.includes('OMBRES')&&root.innerHTML.includes('↩ TORNA A LA LUPA'));
+run(`action('end-jocs-ombres')`);assert.equal(run('state.place'),'jocsLupa');
 run(`state.history=['map','tower','jocsLupa','jocsOmbres'];trimHistoryBeforeTower();nav('tower')`);
 assert.deepEqual(run('state.history'),['map'],'torre: historial sense jocs');
 run('back()');assert.equal(run('state.place'),'map','torre TORNAR → mapa');
 run(`state.history=['map','tower','jocsLupa'];action('end-jocs-lupa')`);assert.equal(run('state.place'),'tower');assert.deepEqual(run('state.history'),['map'],'end-jocs-lupa neteja historial');
-run(`state.history=['map','tower','jocsLupa','jocsDiferencies'];action('end-jocs-diferencies')`);assert.equal(run('state.place'),'tower');assert.deepEqual(run('state.history'),['map'],'end-jocs-diferencies neteja historial');
+run(`state.history=['map','tower','jocsLupa','jocsDiferencies'];action('end-jocs-diferencies')`);assert.equal(run('state.place'),'jocsLupa');assert.deepEqual(run('state.history'),['map','tower','jocsLupa'],'end-jocs-diferencies des de lupa → hub');
 run(`state.history=['map','tower','pairs'];action('end-pairs')`);assert.equal(run('state.place'),'tower');assert.deepEqual(run('state.history'),['map'],'end-pairs neteja historial');
 const pj=JSON.parse(fs.readFileSync('data/personatges.json','utf8'));
 assert.equal(pj.nivells.length,4,'cartes quatre nivells');

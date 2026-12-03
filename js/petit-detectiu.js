@@ -520,8 +520,8 @@ function pdStageHtml(caso) {
 }
 function pdBackBtn() {
   return typeof ombresLevelBtn === 'function'
-    ? ombresLevelBtn('← TORNA A LA LUPA', 'pd-back-lupa', 'secondary')
-    : f2btn('← TORNA A LA LUPA', 'pd-back-lupa');
+    ? ombresLevelBtn('↩ TORNA A LA LUPA', 'pd-back-lupa', 'secondary')
+    : f2btn('↩ TORNA A LA LUPA', 'pd-back-lupa');
 }
 function pdContinuaNousMisteris() {
   pdPickAventura('2');
@@ -555,8 +555,8 @@ function pdFooterActions() {
 }
 function pdDetectiuPrepActions() {
   return typeof ombresLevelBtn === 'function'
-    ? ombresLevelBtn('TORNA A LA LUPA', 'pd-back-lupa', 'secondary')
-    : f2btn('← TORNA A LA LUPA', 'pd-back-lupa');
+    ? ombresLevelBtn('↩ TORNA A LA LUPA', 'pd-back-lupa', 'secondary')
+    : f2btn('↩ TORNA A LA LUPA', 'pd-back-lupa');
 }
 function jocsDetectiuF2Scene(stageHtml, hint, prog, prep) {
   const access = prep === true || prep === 'access' || pdIsAccessPhase();
