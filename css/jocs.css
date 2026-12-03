@@ -519,8 +519,8 @@
 @media(max-width:700px){.f2-scene--monstre-menja-prep{padding:48px 8px 12px}.f2-scene--monstre-menja-prep .f2-window--monstre-menja{width:min(560px,96%)}}
 .dif-ready--monstre-entry .dif-ready-card{gap:clamp(8px,1.6vh,14px);padding:clamp(14px,2.8vw,22px) clamp(12px,2.6vw,18px);width:min(96%,480px)}
 .dif-ready--monstre-entry .dif-ready-title{margin:0;font-size:clamp(17px,2.7vw,24px);line-height:1.1}
-.dif-ready--monstre-entry .mm-prep-thumb-wrap{width:min(100%,220px);margin:0 auto;display:flex;justify-content:center;align-items:center}
-.dif-ready--monstre-entry .mm-prep-thumb{max-height:min(16vh,142px);object-fit:contain;border-radius:12px;box-shadow:0 4px 22px rgba(0,0,0,.5),0 0 24px rgba(255,220,140,.2)}
+.dif-ready--monstre-entry .mm-prep-thumb-wrap{position:relative;width:min(100%,280px);margin:0 auto;display:block;aspect-ratio:16/11;overflow:hidden;border-radius:12px;border:3px solid #e6bb7d;box-shadow:0 4px 22px rgba(0,0,0,.5),0 0 24px rgba(255,220,140,.2);background:#3d2858}
+.dif-ready--monstre-entry .mm-prep-thumb--scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;display:block}
 .dif-ready--monstre-entry .ombres-prep-guide--entry{width:100%;max-width:min(100%,300px);margin:0 auto}
 .dif-ready--monstre-entry .ombres-prep-guide--entry .ombres-prep-friend{width:clamp(48px,9vw,64px)}
 .dif-ready--monstre-entry .ombres-prep-guide--entry .ombres-prep-friend figcaption{display:none}

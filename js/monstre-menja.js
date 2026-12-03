@@ -82,8 +82,9 @@ function mmStarsSessionHtml(lit){
   return typeof jocsSessionLevelStarsHtml==='function'?jocsSessionLevelStarsHtml(lit,false):'';
 }
 
-const MM_HUB_THUMB='imagenes/jocs-monstre/monstret-menjant.webp';
-const MM_PREP_THUMB='imagenes/jocs-monstre/monstret-menjant.webp';
+const MM_HUB_SCENE='imagenes/jocs-monstre/monstret-hub-fons.webp';
+const MM_HUB_THUMB=MM_HUB_SCENE;
+const MM_PREP_THUMB=MM_HUB_SCENE;
 const MM_BIB_BG=`background-image:linear-gradient(90deg,#1d1536c4,#1d1536b8),url('${IMG('biblioteca')}');background-size:cover;background-position:center`;
 
 function mmPrepHubBtn(){
@@ -94,7 +95,7 @@ function mmPrepGuideHtml(){
   return `<div class="ombres-prep-guide ombres-prep-guide--entry"><div class="ombres-prep-guide-row"><figure class="ombres-prep-friend f2-pairs-friend f2-pairs-friend--mid" aria-hidden="true"><img src="${img}" alt="" decoding="async" draggable="false"></figure><p class="ombres-prep-bubble" role="note">${msg}</p></div></div>`;
 }
 function mmPrepThumbHtml(){
-  return `<div class="mm-prep-thumb-wrap" aria-hidden="true"><img class="dif-prep-scene mm-prep-thumb" src="${MM_PREP_THUMB}" alt="" decoding="async" draggable="false"></div>`;
+  return `<div class="mm-prep-thumb-wrap" aria-hidden="true"><img class="mm-prep-thumb mm-prep-thumb--scene" src="${MM_PREP_THUMB}" alt="" decoding="async" draggable="false"></div>`;
 }
 function mmPrepReadyHtml(){
   const titleId='mm-prep-title',head='LLEGIR FA MÀGIA',game='EL MONSTRET MENJA PARAULES';
@@ -133,7 +134,7 @@ function mmF2Wrap(stage,actions,prep){
 }
 
 function mmHubThumbHtml(){
-  return `<span class="jocs-lupa-card-thumb" aria-hidden="true"><img class="jocs-lupa-card-bg jocs-lupa-card-bg--monstre" src="${MM_HUB_THUMB}" alt="" decoding="async" draggable="false"></span>`;
+  return `<span class="jocs-lupa-card-thumb jocs-lupa-card-thumb--monstre" aria-hidden="true"><img class="jocs-lupa-card-bg jocs-lupa-card-bg--monstre" src="${MM_HUB_THUMB}" alt="" decoding="async" draggable="false"></span>`;
 }
 function monsterHubScene(){
   const menu=`<div class="jocs-lupa-menu">${jocsLupaCard('mm-open-joc','DONA MENJAR AL MONSTRET',mmHubThumbHtml())}</div>`;
