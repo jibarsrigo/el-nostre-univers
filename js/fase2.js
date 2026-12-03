@@ -3,7 +3,7 @@
 const f2={match:[],flipped:[],busy:false,attempts:0,word:'',letters:new Set(),find:new Set(),pieces:new Set(),starlit:new Set(),school:0,libraryKeySession:false,bibForestKey:false,bibForestHide:'forest',bibForestKeySpot:null,bibForestKeyAnchor:null,bibForestChestPrompt:false,rabbitCau:{found:false,wrong:null}};
 const BIB_LIBRARY_CTX=new Set(['library','attic','libraryChest','libraryChestHub','book','letter','window','libraryForest','bibForestCabin','bibForestBird','bibForestWater','monsterHub','rabbit','contes','lector','monster','jocsMonstreMenja','jocsMaquinaFrases','jocsTraductorMagic']);
 const BIB_FOREST_HIDES=['forest','cabin','bird','water','attic'];
-const BIB_FOREST_KEY_SPOTS=[[540,380,640,460],[620,400,720,480],[760,380,860,460],[820,420,920,500],[480,340,560,400],[200,320,280,380]];
+const BIB_FOREST_KEY_SPOTS=[[95,455,175,525],[155,395,235,465],[285,415,365,485],[350,250,430,320],[650,380,730,450],[820,400,900,470],[400,465,480,535]];
 function bibInLibraryContext(prev){if(BIB_LIBRARY_CTX.has(prev))return true;return prev==='jocsPuzle'&&(jocs.puzle.viaChestHub||state.history.includes('libraryChestHub'))}
 function bibHasLibraryKey(){return !!(f2.bibForestKey||f2.libraryKeySession)}
 // Pase Gran Aventura: desbloqueig persistent `library-ga-pass` (recompensa del cofre, library-chest-done). Gating d’entrada: granaventura-ui.js → open-gran-aventura.
@@ -67,10 +67,10 @@ const BIB_FOREST_HOTSPOTS=[['cabin','LA CABANA DE FUSTA',[130,200,270,390]],['bi
 const BIB_FOREST_PAR='xMidYMid slice';
 // Posicions clau % (art 2400×1350; escala ladder ~880×450 dins wrap)
 const BIB_KEY_ANCHOR_POOLS={
-  cabin:[{x:23,y:60},{x:72,y:58},{x:18,y:38},{x:48,y:72},{x:35,y:52}],
-  bird:[{x:85,y:51.5},{x:52,y:32},{x:28,y:45},{x:68,y:38},{x:75,y:62}],
-  water:[{x:42,y:62},{x:48,y:28},{x:28,y:52},{x:58,y:55},{x:75,y:48}],
-  attic:[{x:79.5,y:20},{x:62,y:38},{x:44,y:58},{x:71,y:52},{x:55,y:24}],
+  cabin:[{x:14,y:78},{x:22,y:62},{x:36,y:48},{x:55,y:38},{x:67,y:32},{x:82,y:55},{x:48,y:66}],
+  bird:[{x:18,y:58},{x:32,y:72},{x:45,y:62},{x:52,y:38},{x:68,y:45},{x:78,y:68},{x:58,y:78}],
+  water:[{x:38,y:72},{x:52,y:58},{x:28,y:48},{x:72,y:42},{x:48,y:32},{x:62,y:68},{x:35,y:62}],
+  attic:[{x:79.5,y:20},{x:62,y:38},{x:44,y:58},{x:71,y:52},{x:55,y:24},{x:35,y:42},{x:68,y:68}],
 };
 const BIB_FOREST_CHEST_MSG='Per fi has trobat les claus, anem a obrir el cofre';
 function bibForestChestPromptHtml(){if(!f2.bibForestChestPrompt||!f2.bibForestKey)return '';return `<div class="bib-forest-chest-prompt" role="region" aria-live="polite"><p>${BIB_FOREST_CHEST_MSG}</p>${f2btnPri('ANEM AL COFRE','bib-forest-go-chest')}</div>`}
