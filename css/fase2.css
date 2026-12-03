@@ -18,7 +18,7 @@
 .f2-ending{height:clamp(200px,33dvh,350px);width:100%;position:relative;overflow:hidden}.f2-ending img{width:100%;height:100%;object-fit:cover;object-position:center 45%;border-radius:18px}.f2-ending>div{position:absolute;z-index:2;left:50%;transform:translateX(-50%);font-size:30px;text-shadow:0 0 20px #ffe08a}.f2-ending>div:first-child{top:4px}.f2-ending>.f2-fox{bottom:0;font-size:49px}
 .f2-map-quest{background:linear-gradient(#ffe2a7,#d59d58);color:#432854;border:2px solid #fff9d2;border-radius:20px;min-height:38px;font-weight:900;padding:5px 13px;cursor:pointer}
 @media(max-width:700px){.f2-scene{padding:56px 5px 7px}.f2-window{padding:8px;gap:6px;border-width:3px}.f2-quest-board{gap:6px;padding:6px}.f2-quest-item{padding:6px;min-height:52px}.f2-illustrated svg{max-height:31dvh}.f2-actions{gap:5px}.f2-btn{min-height:43px;padding:7px 10px}.f2-cards{gap:8px;padding:7px}.f2-school-links{gap:5px}.f2-story small{font-size:12px}.footer{flex-wrap:wrap}}
-@media(prefers-reduced-motion:reduce){.f2-card{transition:none}}
+@media(prefers-reduced-motion:reduce){.f2-card{transition:none}.f2-stage-shake,.f2-pick-shake{animation:none}}
 .f2-pieces{position:absolute;left:7%;bottom:4%;z-index:3;display:flex;gap:6px}.f2-piece{border:2px solid #a77a52;background:#fff2d6;border-radius:12px;min-height:48px;min-width:48px;font-size:25px}.f2-piece:disabled{background:#b3dca3}.f2-progress{font-weight:900;color:#ffe5a2;font-size:clamp(16px,2vw,23px);padding:12px}.f2-spells{position:relative}.f2-star-buttons{position:absolute;inset:0;display:flex;justify-content:space-around;align-items:flex-start;padding-top:8px;pointer-events:none}.f2-star{pointer-events:auto;border:2px solid #ffe5ac;background:#32205fdd;border-radius:50%;color:#fff0a8;min-width:54px;min-height:54px;font-size:35px;box-shadow:0 0 20px #fce19c77}.f2-star.lit{background:#a3664d;box-shadow:0 0 35px #ffd966}
 .f2-hang{width:min(190px,38vw);height:min(18dvh,170px);display:flex;justify-content:center}.f2-hang svg{width:100%;height:100%;max-height:100%}
 
@@ -48,3 +48,9 @@
 .w-done-word img{width:clamp(70px,9vw,100px);aspect-ratio:1;object-fit:contain}
 .w-done-word figcaption{font-weight:900;font-size:clamp(16px,2vw,22px);color:#ffe9b4}
 @media(max-width:600px){.f2-key{min-width:42px;min-height:44px}.f2-word-game{padding:4px}.f2-keyboard{gap:4px}}
+
+/* Tremolor escena / elecció errada (compartit; àlies Petit Detectiu: .pd-stage--shake / .pd-answer--ko) */
+.f2-stage-shake{animation:f2-stage-shake .42s ease}
+@keyframes f2-stage-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.f2-pick-shake{animation:f2-pick-shake .45s ease}
+@keyframes f2-pick-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}

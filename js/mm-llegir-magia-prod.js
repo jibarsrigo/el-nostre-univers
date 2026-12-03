@@ -16,6 +16,7 @@ function mmLmRepoUrl(rel){
 const FLY_MS = 300;
 const CHEW_MS = 350;
 const REACTION_MS = 650;
+const WRONG_SHAKE_MS = 420;
 let mmLmGameTimers = [];
 function clearGameTimers() {
   mmLmGameTimers.forEach((t) => clearTimeout(t));
@@ -102,7 +103,8 @@ const mmLmState = {
   gaEncerts: 0,
   lastSuccessWordId: null,
   errorBanner: false,
-  wrongPickCardId: null
+  wrongPickCardId: null,
+  postWrongShake: false
 };
 
 function mmLmRoot(){return app.querySelector('[data-mm-lm-host]');}
@@ -442,7 +444,7 @@ function mmLmBuildPlayHtml() {
     if (mmLmState.focusCard === id) extra += ' mmpt-card--focus';
     if (mmLmState.drag?.moved && mmLmState.drag?.id === id) extra += ' mmpt-card--drag';
     if (mmLmState.eatenCardId === id) extra += ' mmpt-card--eaten';
-    if (mmLmState.wrongPickCardId === id) extra += ' mmpt-card--wrong-pick';
+    if (mmLmState.wrongPickCardId === id) extra += ' mmpt-card--wrong-pick f2-pick-shake';
     return `<button type="button" class="mmpt-card${extra}" data-card="${id}" style="${boxStyle(box)}" ${mmLmState.blockInput || mmLmState.overlay ? 'disabled' : ''}><span class="mmpt-card-word mmpt-card-word--llegir${cardWordClass(wordRaw)}">${word}</span></button>`;
   }).join('');
 
@@ -463,7 +465,10 @@ function mmLmBuildPlayHtml() {
     mmLmState.reactionPhase && mmLmState.reactionVerdictOk === false ? 'mmpt-stage--verdict-error' : '',
     mmLmState.reactionPhase && mmLmState.posture ? `mmpt-stage--posture-${mmLmState.posture}` : '',
     mmLmState.chewPhase ? 'mmpt-stage--chew' : '',
-    mmLmState.overlay ? 'mmpt-stage--overlay' : ''
+    mmLmState.overlay ? 'mmpt-stage--overlay' : '',
+    (mmLmState.reactionPhase && mmLmState.reactionVerdictOk === false) || mmLmState.postWrongShake
+      ? 'f2-stage-shake'
+      : ''
   ].filter(Boolean).join(' ');
 
   return `
@@ -619,6 +624,7 @@ function confirmChoice(wordId, btn) {
   clearGameTimers();
   mmLmState.errorBanner = false;
   mmLmState.wrongPickCardId = null;
+  mmLmState.postWrongShake = false;
   mmLmState.blockInput = true;
   mmLmState.focusCard = null;
   mmLmState.drag = null;
@@ -659,8 +665,21 @@ function confirmChoice(wordId, btn) {
       mmLmState.errorBanner = false;
       mmLmState.wrongPickCardId = wordId;
       mmLmState.posture = 'famolenc';
-      mmLmState.blockInput = false;
+      const reducedMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reducedMotion) {
+        mmLmState.postWrongShake = false;
+        mmLmState.blockInput = false;
+        mmLmRequestRender();
+        return;
+      }
+      mmLmState.postWrongShake = true;
+      mmLmState.blockInput = true;
       mmLmRequestRender();
+      scheduleGame(WRONG_SHAKE_MS, () => {
+        mmLmState.postWrongShake = false;
+        mmLmState.blockInput = false;
+        mmLmRequestRender();
+      });
     });
   });
 }

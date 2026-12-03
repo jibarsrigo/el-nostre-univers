@@ -1,5 +1,5 @@
 'use strict';
-/* EL MONSTRE QUE MENJA PARAULES — LLEGIR FA MÀGIA v2 (biblioteca) */
+/* EL MONSTRET MENJA PARAULES — LLEGIR FA MÀGIA v2 (biblioteca) */
 const MONSTRE_MENJA_URL='data/monstre-menja.json';
 const MONSTER_HUB_SS_KEY='nostre-monster-hub-v1';
 const MONSTRE_SS_KEY='nostre-monstre-menja-session-v1';
@@ -84,6 +84,7 @@ function mmStarsSessionHtml(lit){
 
 const MM_HUB_THUMB='imagenes/jocs-monstre/monstret-menjant.webp';
 const MM_PREP_THUMB='imagenes/jocs-monstre/monstret-menjant.webp';
+const MM_BIB_BG=`background-image:linear-gradient(90deg,#1d1536c4,#1d1536b8),url('${IMG('biblioteca')}');background-size:cover;background-position:center`;
 
 function mmPrepHubBtn(){
   return typeof ombresLevelBtn==='function'?ombresLevelBtn('↩ MENÚ MONSTRET','monster-hub-go','secondary'):f2back();
@@ -96,7 +97,7 @@ function mmPrepThumbHtml(){
   return `<div class="mm-prep-thumb-wrap" aria-hidden="true"><img class="dif-prep-scene mm-prep-thumb" src="${MM_PREP_THUMB}" alt="" decoding="async" draggable="false"></div>`;
 }
 function mmPrepReadyHtml(){
-  const titleId='mm-prep-title',head='LLEGIR FA MÀGIA',game='EL MONSTRE QUE MENJA PARAULES';
+  const titleId='mm-prep-title',head='LLEGIR FA MÀGIA',game='EL MONSTRET MENJA PARAULES';
   const primary=ombresLevelBtn('COMENÇAR','mm-prep-begin','primary');
   return `<div class="dif-ready dif-ready--monstre-entry" role="region" aria-labelledby="${titleId}"><div class="dif-ready-card"><p class="dif-ready-game">${game}</p><p id="${titleId}" class="dif-ready-title">${head}</p>${mmPrepThumbHtml()}${mmPrepGuideHtml()}<div class="dif-ready-btns ombres-level-btns ombres-level-btns--entry"><div class="ombres-level-btns-primary">${primary}</div></div></div></div>`;
 }
@@ -107,7 +108,7 @@ function mmPickLevelHtml(){
   let btns='';
   for(let i=0;i<=max;i++)btns+=ombresLevelBtn(`NIVELL ${i+1} · ${MM_LEVEL_NAMES[i]}`,`mm-play-level-${i}`,i===0&&!max?'primary':'secondary');
   const sessionStars=mmStarsSessionHtml(Math.min(4,(f2.monstreSession?.levelsCompleted||[]).length));
-  return `<div class="dif-ready monstre-menja-pick" role="region"><div class="dif-ready-card"><p class="dif-ready-game">EL MONSTRE QUE MENJA PARAULES</p><p class="dif-ready-title">TRIA EL TEU NIVELL</p><div class="monstre-menja-session-stars" aria-label="Nivells completats">${sessionStars}</div><div class="dif-ready-btns ombres-level-btns"><div class="ombres-level-btns-primary"><div class="ombres-level-pick">${btns}</div></div></div></div></div>`;
+  return `<div class="dif-ready monstre-menja-pick" role="region"><div class="dif-ready-card"><p class="dif-ready-game">EL MONSTRET MENJA PARAULES</p><p class="dif-ready-title">TRIA EL TEU NIVELL</p><div class="monstre-menja-session-stars" aria-label="Nivells completats">${sessionStars}</div><div class="dif-ready-btns ombres-level-btns"><div class="ombres-level-btns-primary"><div class="ombres-level-pick">${btns}</div></div></div></div></div>`;
 }
 
 function mmLevelDoneHtml(){
@@ -125,9 +126,9 @@ function mmGaVictoryHtml(){
 
 function mmF2Wrap(stage,actions,prep){
   const prepCls=prep?' f2-scene--monstre-menja-prep':'';
-  const title=prep?'':mmGaActive()?'MONSTRET · LA GRAN AVENTURA':'EL MONSTRE QUE MENJA PARAULES';
+  const title=prep?'':mmGaActive()?'MONSTRET · LA GRAN AVENTURA':'EL MONSTRET MENJA PARAULES';
   const titleHtml=title?`<h2 class="monstre-menja-title">${title}</h2>`:'';
-  const bg=prep?`background-image:linear-gradient(90deg,#1d1536c4,#1d1536b8),url('${IMG('biblioteca')}');background-size:cover;background-position:center`:'background:#0a0614';
+  const bg=MM_BIB_BG;
   return `<div class="f2-scene f2-scene--monstre-menja f2-scene--monstre-lm${prepCls}" style="${bg}">${topbar(state.place)}<div class="f2-window f2-window--monstre-menja">${titleHtml}<div class="f2-illustrated f2-illustrated--monstre-menja f2-illustrated--monstre-lm">${stage}</div><div class="f2-actions f2-actions--monstre-menja">${actions}</div></div></div>`;
 }
 
