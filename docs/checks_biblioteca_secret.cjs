@@ -54,6 +54,7 @@ assert.equal(run('state.place'),'chest','hotspot cofre torre intacte');
 run(`state.previous='map';f2.libraryKeySession=false;f2.bibForestKey=false;nav('library');hotspot('window');render()`);
 assert.equal(run('state.place'),'libraryForest','finestra → bosc');
 assert(root.innerHTML.includes('biblioteca-finestra-bosc.webp')&&root.innerHTML.includes('f2-scene--bib-forest')&&root.innerHTML.includes('f2-scene--bib-forest-full')&&root.innerHTML.includes('bib-forest-stage'),'escena bosc finestra full bleed');
+assert(root.innerHTML.includes('xMidYMid slice'),'SVG bosc amb escalat cover (slice)');
 run(`f2.bibForestHide='forest';f2.bibForestKey=false;action('bib-forest-take-key');render()`);
 assert(run('f2.bibForestKey'),'clau bosc sessió f2.bibForestKey');
 assert(!run(`state.unlocked['bibForestKey']`),'clau bosc no persistent');
