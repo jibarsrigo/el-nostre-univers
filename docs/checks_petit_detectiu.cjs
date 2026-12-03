@@ -116,7 +116,13 @@ assert(
 const guideFn = pd.match(/function pdPrepGuideHtml\(\) \{([\s\S]*?)\n\}/);
 assert(guideFn && guideFn[1].includes('f2-pairs-friend--mid'), 'Rosset mida mitjana');
 assert(guideFn && guideFn[1].includes('figcaption'), 'nom Rosset visible');
+assert(
+  /function jocsDetectiuF2Scene[\s\S]*access\s*\?\s*IMG\('torre'\)[\s\S]*IMG\('biblioteca'\)/.test(pd),
+  'fons torre prep i biblioteca play'
+);
 const pdCss = read('css/petit-detectiu.css');
+assert(!/\.f2-scene\.jocs-detectiu\{[^}]*background:#1a1028/.test(pdCss), 'escena sense fons pla lilà');
+assert(pdCss.includes('f2-scene--detectiu-prep .dif-ready{min-height:auto'), 'prep dif-ready sense alçada forçada');
 assert(pdCss.includes('pd-prep-thumb-wrap') && pdCss.includes('#e6bb7d'), 'marco daurat demo prep');
 assert(pdCss.includes('fit-content') && pdCss.includes('pd-prep-thumb-wrap'), 'marco prep ajustat a foto');
 const stageFn = pd.match(/function pdPrepStageHtml\(\) \{([\s\S]*?)\n\}/);

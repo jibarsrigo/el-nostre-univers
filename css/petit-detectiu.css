@@ -1,16 +1,21 @@
-/* EL PETIT DETECTIU — escena sobre art 16:9 (sense panells opacs) */
-.f2-scene.jocs-detectiu{padding:clamp(36px,6vh,52px) clamp(4px,1vw,10px) clamp(6px,1vh,10px);overflow:hidden;background:#1a1028}
-.f2-scene.jocs-detectiu:not(.f2-scene--detectiu-prep){padding-top:clamp(40px,6.5vh,48px)}
+/* EL PETIT DETECTIU — escena sobre art 16:9 (fons sala inline; sense pla #1a1028) */
+.f2-scene.jocs-detectiu{padding:clamp(28px,4.5vh,40px) clamp(4px,1vw,8px) clamp(4px,1vh,8px);overflow:hidden;background-size:cover!important;background-position:center!important}
+.f2-scene.jocs-detectiu:not(.f2-scene--detectiu-prep){padding-top:clamp(36px,5.5vh,44px);align-items:stretch}
 .f2-scene.jocs-detectiu .f2-illustrated.f2-illustrated--detectiu{align-items:center;justify-content:center;overflow:visible}
-.f2-scene.jocs-detectiu:not(.f2-scene--detectiu-prep) .f2-window.f2-window--detectiu{max-height:calc(100dvh - 58px);overflow:hidden;gap:4px;padding:clamp(6px,1vw,10px) clamp(6px,1vw,12px) clamp(10px,1.2vw,14px);border:5px solid #cba568;border-radius:30px;background:linear-gradient(135deg,#382456f2,#23193df7);box-shadow:0 15px 60px #000a}
+.f2-scene.jocs-detectiu:not(.f2-scene--detectiu-prep) .f2-window.f2-window--detectiu{width:min(100%,1240px);max-height:calc(100dvh - 50px);flex:1;display:flex;flex-direction:column;overflow:hidden;gap:3px;padding:clamp(4px,.8vw,8px) clamp(4px,.8vw,10px) clamp(6px,1vw,8px);border:5px solid #cba568;border-radius:30px;background:linear-gradient(135deg,#382456f2,#23193df7);box-shadow:0 15px 60px #000a}
 .f2-scene.jocs-detectiu .f2-illustrated.f2-illustrated--detectiu{flex:1 1 auto;min-height:0;max-height:none;background:transparent;box-shadow:none;border-radius:0;overflow:visible;padding:0}
+.f2-scene.jocs-detectiu:not(.f2-scene--detectiu-prep) .f2-illustrated.f2-illustrated--detectiu{flex:1 1 0;align-self:stretch;justify-content:center}
 .f2-scene.jocs-detectiu .f2-story{margin:0;min-height:0}
 .f2-scene.jocs-detectiu .f2-story p{font-size:clamp(12px,1.5vw,17px);margin:0;font-weight:800;color:#fff3da}
 .f2-actions--detectiu{gap:clamp(8px,1.5vw,12px);flex-direction:column;align-items:center;width:100%}
-.f2-scene.jocs-detectiu:not(.f2-scene--detectiu-prep) .f2-actions--detectiu .ombres-level-btn--secondary,.f2-scene.jocs-detectiu:not(.f2-scene--detectiu-prep) .f2-actions--detectiu .f2-btn{width:min(100%,340px);max-width:340px}
+.f2-scene.jocs-detectiu:not(.f2-scene--detectiu-prep) .f2-actions--detectiu{gap:6px;margin-top:2px;flex:0 0 auto}
+.f2-scene.jocs-detectiu:not(.f2-scene--detectiu-prep) .f2-actions--detectiu .ombres-level-btn--secondary{min-height:clamp(40px,8vmin,46px);padding:6px 14px;font-size:clamp(13px,1.9vw,17px)}
+.f2-scene.jocs-detectiu:not(.f2-scene--detectiu-prep) .f2-actions--detectiu .ombres-level-btn--secondary,.f2-scene.jocs-detectiu:not(.f2-scene--detectiu-prep) .f2-actions--detectiu .f2-btn:not(.ombres-level-btn--secondary){width:min(100%,340px);max-width:340px}
 .f2-scene--detectiu-prep{align-items:center;padding:52px 10px 14px}
 .f2-scene--detectiu-prep .f2-window--detectiu{width:min(560px,94%);max-height:fit-content;flex:0 0 auto;padding:0;gap:0;overflow:visible;border:none;background:transparent;box-shadow:none;border-radius:0}
-.f2-scene--detectiu-prep .f2-illustrated--detectiu{flex:0 0 auto;min-height:auto;height:auto;width:100%}
+.f2-scene--detectiu-prep .f2-illustrated--detectiu{flex:0 0 auto;min-height:auto;height:auto;width:100%;background:transparent;box-shadow:none;border-radius:0;overflow:visible}
+.f2-scene--detectiu-prep .f2-illustrated--detectiu:has(.dif-ready),.f2-scene--detectiu-prep .f2-illustrated--detectiu:has(.conte-wait){min-height:auto}
+.f2-scene--detectiu-prep .dif-ready{min-height:auto;height:auto;padding:clamp(4px,1.2vw,10px)}
 .f2-scene--detectiu-prep .f2-story--detectiu-prep:empty{display:none}
 .f2-scene--detectiu-prep .f2-actions--detectiu{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:4px;width:100%}
 .f2-scene--detectiu-prep .ombres-level-btn--secondary{width:min(100%,340px);max-width:340px}
@@ -36,7 +41,7 @@
 .pd-clue-media .pd-comp-decor--porta-tancada{width:clamp(58px,11vw,88px);height:clamp(76px,13vh,108px)}
 .jocs-lupa-card-bg--detectiu{object-position:center 40%!important}
 
-.pd-stage{position:relative;width:min(96vw,calc(88dvh * 16 / 9));max-width:100%;margin:0 auto;aspect-ratio:16/9;max-height:min(88dvh,calc(96vw * 9 / 16));border-radius:14px;overflow:visible;border:3px solid #e6bb7d;box-shadow:0 8px 22px rgba(0,0,0,.28);background:#1a1028}
+.pd-stage{position:relative;width:min(98vw,calc(94dvh * 16 / 9));max-width:100%;margin:0 auto;aspect-ratio:16/9;max-height:min(94dvh,calc(98vw * 9 / 16));border-radius:14px;overflow:visible;border:3px solid #e6bb7d;box-shadow:0 8px 22px rgba(0,0,0,.28);background:#1a1028}
 .pd-stage-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center center;display:block;pointer-events:none;z-index:0;background:#1a1028}
 .pd-layer{position:absolute;z-index:2;pointer-events:none}
 .pd-left-column--rosset{z-index:6}
@@ -213,12 +218,13 @@
 .pd-final-sparkles{margin-top:2px}
 .pd-stage--final .pd-rosset--final{width:100%;flex:1;justify-content:flex-end}
 .pd-stage--final .pd-rosset-portrait{max-height:min(78%,42vh)}
-.pd-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;width:100%;padding:0 2px 2px}
+.pd-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px;width:100%;padding:0 2px;margin:0 0 2px;flex:0 0 auto}
 .pd-head-title{font-size:clamp(13px,1.7vw,17px);font-weight:900;color:#e6bdf7;letter-spacing:.08em}
 .pd-head-prog{font-size:clamp(12px,1.45vw,15px);font-weight:900;color:#ffe4a8}
 .jocs-lupa-card-thumb--detectiu .pd-thumb-rosset{z-index:3}
 @media(max-width:720px){
-  .pd-stage{width:min(98vw,calc(82dvh * 16 / 9));max-height:min(82dvh,calc(98vw * 9 / 16))}
+  .f2-scene.jocs-detectiu:not(.f2-scene--detectiu-prep) .f2-actions--detectiu .ombres-level-btn--secondary{min-height:40px;padding:6px 10px;font-size:clamp(12px,1.85vw,16px)}
+  .pd-stage{width:min(98vw,calc(90dvh * 16 / 9));max-height:min(90dvh,calc(98vw * 9 / 16))}
   .pd-clue,.pd-answer{max-width:32%;min-width:30%}
   .pd-win{padding-left:38%}
 }

@@ -561,9 +561,9 @@ function pdDetectiuPrepActions() {
 function jocsDetectiuF2Scene(stageHtml, hint, prog, prep) {
   const access = prep === true || prep === 'access' || pdIsAccessPhase();
   const prepCls = access ? ' f2-scene--detectiu-prep' : '';
-  const sceneBg = access
-    ? ` style="background-image:linear-gradient(90deg,#1d1536c4,#1d1536b8),url('${IMG('torre')}')"`
-    : '';
+  const veil = 'linear-gradient(90deg,#1d1536c4,#1d1536b8)';
+  const sala = access ? IMG('torre') : IMG('biblioteca');
+  const sceneBg = ` style="background-image:${veil},url('${sala}');background-size:cover;background-position:center"`;
   const progHtml = prog ? `<span class="pd-head-prog">${strip(prog)}</span>` : '';
   const head = access
     ? ''
