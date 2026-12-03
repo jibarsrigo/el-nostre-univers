@@ -309,9 +309,9 @@
 
 .tm-p2--access .tm-level-grid {
   position: absolute;
-  top: clamp(72px, 15vh, 108px);
-  right: clamp(10px, 2.6vw, 30px);
-  bottom: clamp(16px, 3.5vh, 32px);
+  top: clamp(56px, 12vh, 92px);
+  right: clamp(96px, 17.5vw, 228px);
+  bottom: clamp(18px, 3.8vh, 34px);
   left: auto;
   z-index: 15;
   display: flex;
@@ -319,8 +319,8 @@
   justify-content: center;
   align-items: stretch;
   gap: clamp(8px, 1.35vh, 12px);
-  width: min(228px, 28vw);
-  max-width: 278px;
+  width: min(212px, 26vw);
+  max-width: 252px;
   pointer-events: none;
 }
 
