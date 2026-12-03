@@ -3,7 +3,7 @@
 const f2={match:[],flipped:[],busy:false,attempts:0,word:'',letters:new Set(),find:new Set(),pieces:new Set(),starlit:new Set(),school:0,libraryKeySession:false,bibForestKey:false,bibForestHide:'forest',bibForestKeySpot:null,bibForestKeyAnchor:null,bibForestChestPrompt:false,rabbitCau:{found:false,wrong:null}};
 const BIB_LIBRARY_CTX=new Set(['library','attic','libraryChest','libraryChestHub','book','letter','window','libraryForest','bibForestCabin','bibForestBird','bibForestWater','monsterHub','rabbit','contes','lector','monster','jocsMonstreMenja','jocsMaquinaFrases','jocsTraductorMagic']);
 const BIB_FOREST_HIDES=['forest','cabin','bird','water','attic'];
-const BIB_FOREST_KEY_SPOTS=[[95,455,175,525],[155,395,235,465],[285,415,365,485],[350,250,430,320],[650,380,730,450],[820,400,900,470],[400,465,480,535]];
+const BIB_FOREST_KEY_SPOTS=[[72,448,152,518],[128,358,208,428],[248,428,328,498],[388,448,468,518],[638,372,718,442],[692,488,772,558],[872,478,952,548]];
 function bibInLibraryContext(prev){if(BIB_LIBRARY_CTX.has(prev))return true;return prev==='jocsPuzle'&&(jocs.puzle.viaChestHub||state.history.includes('libraryChestHub'))}
 function bibHasLibraryKey(){return !!(f2.bibForestKey||f2.libraryKeySession)}
 // Pase Gran Aventura: desbloqueig persistent `library-ga-pass` (recompensa del cofre, library-chest-done). Gating d’entrada: granaventura-ui.js → open-gran-aventura.
@@ -64,20 +64,20 @@ const BIB_CABIN_IMG='imagenes/biblioteca-finestra-cabana.webp';
 const BIB_BIRD_IMG='imagenes/biblioteca-finestra-ocellera.webp';
 const BIB_WATER_IMG='imagenes/biblioteca-finestra-cascada.webp';
 const BIB_FOREST_SUB_FULL='f2-scene--bib-forest f2-scene--bib-forest-full f2-scene--bib-forest-sub-full';
-const BIB_FOREST_HOTSPOTS=[['cabin','LA CABANA DE FUSTA',[130,200,270,390]],['bird','L’OCELLERA',[730,50,940,210]],['water','LA CASCADA',[420,110,610,300]]];
+const BIB_FOREST_HOTSPOTS=[['cabin','LA CABANA DE FUSTA',[45,190,220,385,178,292]],['water','LA CASCADA',[385,75,645,335,558,218]],['bird','L’OCELLERA',[688,268,918,398,888,328]]];
 const BIB_FOREST_PAR='xMidYMid slice';
 // Posicions clau % (art 2400×1350; escala ladder ~880×450 dins wrap)
 const BIB_KEY_ANCHOR_POOLS={
-  cabin:[{x:14,y:78},{x:22,y:62},{x:36,y:48},{x:55,y:38},{x:67,y:32},{x:82,y:55},{x:48,y:66}],
-  bird:[{x:18,y:58},{x:32,y:72},{x:45,y:62},{x:52,y:38},{x:68,y:45},{x:78,y:68},{x:58,y:78}],
-  water:[{x:38,y:72},{x:52,y:58},{x:28,y:48},{x:72,y:42},{x:48,y:32},{x:62,y:68},{x:35,y:62}],
+  cabin:[{x:16,y:80},{x:21,y:64},{x:34,y:47},{x:52,y:41},{x:64,y:34},{x:81,y:56},{x:47,y:68}],
+  bird:[{x:20,y:56},{x:31,y:74},{x:43,y:61},{x:50,y:37},{x:70,y:44},{x:77,y:70},{x:57,y:77}],
+  water:[{x:37,y:71},{x:51,y:59},{x:27,y:49},{x:73,y:43},{x:49,y:33},{x:63,y:69},{x:34,y:63}],
   attic:[{x:79.5,y:20},{x:62,y:38},{x:44,y:58},{x:71,y:52},{x:55,y:24},{x:35,y:42},{x:68,y:68}],
 };
 const BIB_FOREST_CHEST_MSG='Per fi has trobat les claus, anem a obrir el cofre';
 function bibForestChestPromptHtml(){if(!f2.bibForestChestPrompt||!f2.bibForestKey)return '';return `<div class="bib-forest-chest-prompt" role="region" aria-live="polite"><p>${BIB_FOREST_CHEST_MSG}</p>${f2btnPri('ANEM AL COFRE','bib-forest-go-chest')}</div>`}
 function bibForestFirefly(cx,cy){return `<g class="firefly firefly--sm bib-forest-hit" aria-hidden="true"><circle cx="${cx}" cy="${cy}" r="12"></circle><circle cx="${cx}" cy="${cy}" r="5"></circle></g>`}
 function bibForestKeyG(){if(f2.bibForestHide!=='forest'||f2.bibForestKey||bibHasLibraryKey())return '';const s=f2.bibForestKeySpot||BIB_FOREST_KEY_SPOTS[0],cx=(s[0]+s[2])/2,cy=(s[1]+s[3])/2,w=52,h=52;return `<g class="bib-forest-key-g" data-bib-forest="key" tabindex="0" role="button" aria-label="Cercar la clau amagada"><rect class="hit bib-forest-key-hit" x="${s[0]}" y="${s[1]}" width="${s[2]-s[0]}" height="${s[3]-s[1]}" rx="8"/><image class="bib-forest-key-img" href="${BIB_KEY_ART}" x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}"/></g>`}
-function bibForestStage(hint=''){const zones=BIB_FOREST_HOTSPOTS.map(([id,label,p])=>{const x=p[0],y=p[1],w=p[2]-p[0],h=p[3]-p[1],cx=x+w/2,cy=y+h/2;return `<rect tabindex="0" role="button" aria-label="${strip(label)}" data-bib-forest="${id}" class="hit" x="${x}" y="${y}" width="${w}" height="${h}"><title>${strip(label)}</title></rect>${bibForestFirefly(cx,cy)}`}).join('');const al=hint?` aria-label="${strip(hint)}"`:'';return `<div class="bib-forest-stage"${al}><img class="bib-forest-bg" src="${BIB_FOREST_IMG}" alt="Bosc vist des de la finestra de la biblioteca" draggable="false"><svg class="bib-forest-hit-layer hit-layer" viewBox="0 0 1024 576" preserveAspectRatio="${BIB_FOREST_PAR}">${zones}${bibForestKeyG()}</svg>${bibForestChestPromptHtml()}</div>`}
+function bibForestStage(hint=''){const zones=BIB_FOREST_HOTSPOTS.map(([id,label,p])=>{const x=p[0],y=p[1],w=p[2]-p[0],h=p[3]-p[1],cx=p.length>=6?p[4]:x+w/2,cy=p.length>=6?p[5]:y+h/2;return `<rect tabindex="0" role="button" aria-label="${strip(label)}" data-bib-forest="${id}" class="hit" x="${x}" y="${y}" width="${w}" height="${h}"><title>${strip(label)}</title></rect>${bibForestFirefly(cx,cy)}`}).join('');const al=hint?` aria-label="${strip(hint)}"`:'';return `<div class="bib-forest-stage"${al}><img class="bib-forest-bg" src="${BIB_FOREST_IMG}" alt="Bosc vist des de la finestra de la biblioteca" draggable="false"><svg class="bib-forest-hit-layer hit-layer" viewBox="0 0 1024 576" preserveAspectRatio="${BIB_FOREST_PAR}">${zones}${bibForestKeyG()}</svg>${bibForestChestPromptHtml()}</div>`}
 function bibForestKeyInScene(kind){if(f2.bibForestHide!==kind||f2.bibForestKey||bibHasLibraryKey())return '';bibEnsureKeyAnchor();const a=f2.bibForestKeyAnchor;if(!a)return '';return `<button type="button" class="bib-forest-key-prop" data-bib-forest-key style="left:${a.x}%;top:${a.y}%" aria-label="Agafar la clau daurada"><span class="bib-forest-key-prop-spark" aria-hidden="true">✦</span><img src="${BIB_KEY_ART}" alt="" draggable="false"></button>`}
 function bibForestSubStage(img,alt,kind){return `<div class="bib-forest-stage bib-forest-sub-stage bib-forest-sub-stage--${kind}"><img class="bib-forest-bg" src="${img}" alt="${esc2(alt)}" draggable="false">${bibForestKeyInScene(kind)}${bibForestChestPromptHtml()}</div>`}
 function bibForestCabinStage(){return bibForestSubStage(BIB_CABIN_IMG,'Interior de la cabana de fusta','cabin')}

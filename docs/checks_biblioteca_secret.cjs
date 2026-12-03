@@ -69,7 +69,7 @@ run(`state.previous='map';f2.libraryKeySession=false;f2.bibForestKey=false;nav('
 assert.equal(run('state.place'),'libraryForest','finestra → bosc');
 assert(root.innerHTML.includes('biblioteca-finestra-bosc.webp')&&root.innerHTML.includes('f2-scene--bib-forest-full')&&root.innerHTML.includes('bib-forest-stage'),'escena bosc finestra full bleed');
 assert(root.innerHTML.includes('xMidYMid slice'),'SVG bosc amb escalat cover (slice)');
-assert(root.innerHTML.includes('data-bib-forest="cabin"')&&root.innerHTML.includes('x="130"')&&root.innerHTML.includes('data-bib-forest="water"')&&root.innerHTML.includes('x="420"')&&root.innerHTML.includes('data-bib-forest="bird"')&&root.innerHTML.includes('x="730"'),'hotspots bosc calibrats');
+assert(root.innerHTML.includes('data-bib-forest="cabin"')&&root.innerHTML.includes('x="45"')&&root.innerHTML.includes('data-bib-forest="water"')&&root.innerHTML.includes('x="385"')&&root.innerHTML.includes('data-bib-forest="bird"')&&root.innerHTML.includes('x="688"'),'hotspots bosc calibrats');
 assert(!root.innerHTML.includes('f2-btn--bib-back')&&!root.innerHTML.includes('EL BOSC DE LA FINESTRA AMaga LA CLAU'),'bosc sense peu ni BIBLIOTECA');
 run(`action('back')`);
 assert.equal(run('state.place'),'library','topbar tornar → biblioteca');
