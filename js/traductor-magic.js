@@ -272,21 +272,26 @@
 
     let clearTrace = function () {};
 
-    function applyTraductorSceneBg(sceneEl, phase) {
+    function bibliotecaSceneBgStyle() {
+      const bib =
+        typeof global.IMG === "function"
+          ? global.IMG("biblioteca")
+          : "imagenes/biblioteca.webp";
+      return {
+        background: "",
+        backgroundImage: `linear-gradient(90deg,#1d1536c4,#1d1536b8),url('${bib}')`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+      };
+    }
+
+    function applyTraductorSceneBg(sceneEl) {
       if (!sceneEl) return;
-      if (phase === "p1" || phase === "p2") {
-        const bib =
-          typeof global.IMG === "function"
-            ? global.IMG("biblioteca")
-            : "imagenes/biblioteca.webp";
-        sceneEl.style.background = "";
-        sceneEl.style.backgroundImage = `linear-gradient(90deg,#1d1536c4,#1d1536b8),url('${bib}')`;
-        sceneEl.style.backgroundSize = "cover";
-        sceneEl.style.backgroundPosition = "center";
-      } else {
-        sceneEl.style.backgroundImage = "";
-        sceneEl.style.background = "#0a0614";
-      }
+      const bg = bibliotecaSceneBgStyle();
+      sceneEl.style.background = bg.background;
+      sceneEl.style.backgroundImage = bg.backgroundImage;
+      sceneEl.style.backgroundSize = bg.backgroundSize;
+      sceneEl.style.backgroundPosition = bg.backgroundPosition;
     }
 
     function setScreen(name) {
@@ -299,7 +304,7 @@
       const scene = root.closest(".f2-scene--traductor");
       if (scene) {
         scene.classList.toggle("f2-scene--traductor-acces", acces);
-        applyTraductorSceneBg(scene, name);
+        applyTraductorSceneBg(scene);
       }
       stageWrap.classList.toggle("tm-stage-wrap--acces", acces);
     }

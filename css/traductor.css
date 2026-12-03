@@ -34,6 +34,8 @@
   font-family: "Segoe UI", system-ui, sans-serif;
   color: var(--tm-ink);
   overscroll-behavior: contain;
+  background-size: cover;
+  background-position: center;
 }
 
 .f2-scene--traductor .tm-app {
