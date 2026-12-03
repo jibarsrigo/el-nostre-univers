@@ -237,17 +237,17 @@
 }
 .mf-stage[data-mf-who='nus'] .mf-fx--onHead {
   left: 34%;
-  top: 4%;
+  top: 10%;
   width: clamp(38px, 13.5%, 70px);
 }
 .mf-stage[data-mf-who='troc'] .mf-fx--onHead {
   left: 34%;
-  top: 4%;
+  top: 8%;
   width: clamp(40px, 14%, 72px);
 }
 .mf-stage[data-mf-who='laia'] .mf-fx--onHead {
   left: 34%;
-  top: 4%;
+  top: 11%;
   width: clamp(38px, 13.5%, 70px);
 }
 .mf-fx--rain {
@@ -358,14 +358,14 @@
   }
   50% {
     opacity: 1;
-    transform: translate(-50%, 0) scale(1.05) rotate(-8deg);
+    transform: translate(-50%, 6px) scale(1.05) rotate(-8deg);
   }
   75% {
-    transform: translate(-50%, -4px) scale(1) rotate(6deg);
+    transform: translate(-50%, 8px) scale(1) rotate(6deg);
   }
   100% {
     opacity: 1;
-    transform: translate(-50%, 10px) scale(1) rotate(-4deg);
+    transform: translate(-50%, 24px) scale(1) rotate(-4deg);
   }
 }
 @keyframes mf-onhead-wobble {
@@ -409,7 +409,7 @@
 }
 .mf-stage--hold.mf-stage[data-mf-family='onHead'] .mf-fx--onHead {
   opacity: 1;
-  transform: translate(-50%, 10px) scale(1) rotate(-4deg);
+  transform: translate(-50%, 24px) scale(1) rotate(-4deg);
 }
 .mf-stage--hold.mf-stage[data-mf-family='rain'] .mf-fx--rain {
   opacity: 1;
@@ -431,7 +431,7 @@
   }
   .mf-stage--play.mf-stage[data-mf-family='onHead'] .mf-fx--onHead {
     opacity: 1;
-    transform: translate(-50%, 10px) scale(1) rotate(-4deg);
+    transform: translate(-50%, 24px) scale(1) rotate(-4deg);
   }
   .mf-stage--play.mf-stage[data-mf-family='rain'] .mf-fx--rain {
     opacity: 1;
