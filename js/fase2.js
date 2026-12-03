@@ -42,7 +42,7 @@ const f2btnSec=(txt,act)=>`<button type="button" class="f2-btn f2-btn--cartes-se
 const bibBackBtn=()=>`<button type="button" class="f2-btn f2-btn--cartes-secondary f2-btn--bib-back" data-action="back">← BIBLIOTECA</button>`;
 const BIB_KEY_ART='imagenes/univers-assets/obj-clauer-misterios.webp';
 const BIB_FOREST_IMG='imagenes/biblioteca-finestra-bosc.webp';
-const BIB_FOREST_HOTSPOTS=[['cabin','LA CABANA DE FUSTA',[130,200,270,390]],['bird','L’OCELLERA',[730,50,940,210]],['water','LA CASCADA',[420,110,610,300]]];
+const BIB_FOREST_HOTSPOTS=[['cabin','LA CABANA DE FUSTA',[195,215,295,285]],['bird','L’OCELLERA',[818,178,918,248]],['water','LA CASCADA',[468,175,568,265]]];
 const BIB_FOREST_PAR='xMidYMid slice';
 function bibForestFirefly(cx,cy){return `<g class="firefly firefly--sm bib-forest-hit" aria-hidden="true"><circle cx="${cx}" cy="${cy}" r="12"></circle><circle cx="${cx}" cy="${cy}" r="5"></circle></g>`}
 function bibForestKeyG(){if(f2.bibForestHide!=='forest'||f2.bibForestKey||bibHasLibraryKey())return '';const s=f2.bibForestKeySpot||BIB_FOREST_KEY_SPOTS[0],cx=(s[0]+s[2])/2,cy=(s[1]+s[3])/2,w=44,h=44;return `<g class="bib-forest-key-g" data-bib-forest="key" tabindex="0" role="button" aria-label="Cercar la clau amagada"><rect class="hit bib-forest-key-hit" x="${s[0]}" y="${s[1]}" width="${s[2]-s[0]}" height="${s[3]-s[1]}" rx="8"/><image class="bib-forest-key-img" href="${BIB_KEY_ART}" x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}"/></g>`}
