@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Capture all D01–D12 cases (1366×768 and 1180×820) with all clues revealed."""
+"""Capture all D01–D15 cases (1366×768 and 1180×820) with all clues revealed."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs/colaboracio/captures/casos"
 OUT.mkdir(parents=True, exist_ok=True)
 VIEWS = [(1366, 768, "1366x768"), (1180, 820, "1180x820")]
-CASE_IDS = [f"D{i:02d}" for i in range(1, 13)]
+CASE_IDS = [f"D{i:02d}" for i in range(1, 16)]
 
 
 def nav_to_detectiu(page):
