@@ -26,6 +26,14 @@
 .dif-ready--detectiu-entry .ombres-prep-guide--entry .f2-pairs-friend--sm img{max-height:clamp(44px,8.5vh,58px);object-fit:contain}
 .dif-ready--detectiu-entry .ombres-prep-guide--entry .ombres-prep-friend figcaption{display:none}
 .dif-ready--detectiu-entry .ombres-prep-guide--entry .ombres-prep-bubble{margin:0;padding:clamp(6px,1.4vw,9px) clamp(8px,1.8vw,11px);font-size:clamp(12px,1.75vw,14px);line-height:1.2;text-align:left;max-width:none}
+.pd-prep-aventures{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(8px,1.6vw,12px);width:100%;max-width:min(100%,420px);margin:0 auto}
+.pd-prep-aventures .pd-prep-aventura-card{flex:1 1 min(140px,46%);max-width:min(200px,100%);min-height:0;padding:0;font-size:inherit}
+.pd-prep-aventures .pd-prep-aventura-card--on{border-color:#fff8dc;box-shadow:0 6px 0 #1e1134,0 0 26px rgba(255,248,220,.45);filter:brightness(1.08)}
+.pd-prep-aventura-sub{display:block;padding:0 clamp(6px,1.2vw,10px) clamp(8px,1.4vw,12px);font-size:clamp(11px,1.6vw,13px);font-weight:800;line-height:1.15;color:#e8c860;opacity:.92}
+.pd-prep-pick-hint{margin:0;font-size:clamp(12px,1.7vw,14px);font-weight:800;color:#ffe4a8;line-height:1.2}
+.pd-comp-decor--porta-tancada{width:clamp(52px,10vw,78px);height:clamp(68px,12vh,96px);border:3px solid rgba(255,228,168,.88);border-radius:6px 6px 4px 4px;background:linear-gradient(180deg,#4a3560 0%,#2a1a42 100%);position:relative;box-shadow:inset 0 0 0 2px rgba(0,0,0,.35)}
+.pd-comp-decor--porta-tancada::before{content:'';position:absolute;left:50%;top:58%;width:clamp(10px,2vw,14px);height:clamp(10px,2vw,14px);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe4a8,#c9a85a);border:2px solid #fff8dc}
+.pd-clue-media .pd-comp-decor--porta-tancada{width:clamp(58px,11vw,88px);height:clamp(76px,13vh,108px)}
 .jocs-lupa-card-bg--detectiu{object-position:center 40%!important}
 
 .pd-stage{position:relative;width:min(96vw,calc(88dvh * 16 / 9));max-width:100%;margin:0 auto;aspect-ratio:16/9;max-height:min(88dvh,calc(96vw * 9 / 16));border-radius:14px;overflow:visible;border:3px solid #e6bb7d;box-shadow:0 8px 22px rgba(0,0,0,.28);background:#1a1028}

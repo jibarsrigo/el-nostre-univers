@@ -44,8 +44,13 @@ function candMatchRules(caso, candId) {
 const casos = JSON.parse(read('data/petit-detectiu-casos.json'));
 const assets = JSON.parse(read('data/petit-detectiu-assets.json'));
 const list = (casos.casos || []).filter(Boolean);
-assert.equal(list.length, 15, '15 casos actius');
-assert.ok(list.every(c => /^D\d{2}$/.test(c.id)), 'ids D01–D15');
+assert.equal(list.length, 24, '24 casos actius');
+assert.ok(list.every(c => /^D\d{2}$/.test(c.id)), 'ids D01–D24');
+const adv1 = list.filter(c => !c.aventura || String(c.aventura) === '1');
+const adv2 = list.filter(c => String(c.aventura) === '2');
+assert.equal(adv1.length, 15, 'aventura 1: 15 casos sense camp o camp "1"');
+assert.equal(adv2.length, 9, 'aventura 2: 9 casos D16–D24');
+assert.ok(Array.isArray(casos.aventures) && casos.aventures.length >= 2, 'config aventures');
 
 for (const caso of list) {
   const evs = caso.evidencies || [];
@@ -93,6 +98,8 @@ const pd = read('js/petit-detectiu.js');
 assert(pd.includes('jocs-detectiu-thumb-lupa.webp'), 'thumb a motor');
 assert(pd.includes('dif-ready--detectiu-entry'), 'intro prep');
 assert(pd.includes('pdFinalStageHtml'), 'pantalla final agència');
+assert(pd.includes('pdPickAventura'), 'selector aventura');
+assert(pd.includes('pd-prep-aventura-card'), 'cards prep aventura');
 assert(!pd.includes('pd-prep-rosset-overlay'), 'sense overlay thumb');
 
 const html = read('index.html');
@@ -115,4 +122,9 @@ assert(
 const d01 = list.find(c => c.id === 'D01');
 assert(!d01.evidencies.some(e => e.tipus === 'recorte' || e.tipus === 'duo'), 'D01 sense retalls');
 
-console.log('OK: petit detectiu — 15 casos, regles, assets, intro/final, D07/D08, proposta pistes.');
+const d24 = list.find(c => c.id === 'D24');
+const d24ok = (d24?.candidats || []).filter(c => candMatchRules(d24, c.id)).map(c => c.id);
+assert.equal(d24ok.length, 1, 'D24 solució única');
+assert.equal(d24ok[0], 'bruna', 'D24 → Na Bruna');
+
+console.log('OK: petit detectiu — 24 casos, 2 aventures, regles, assets, D07/D08/D24.');

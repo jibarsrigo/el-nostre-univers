@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""Smoke: dua aventures, comptadors i pantalla final."""
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+import threading
+import sys
+
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def main():
+    errors = []
+    server = ThreadingHTTPServer(
+        ("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=str(ROOT))
+    )
+    port = server.server_port
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(
+            headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"]
+        )
+        page = browser.new_page(viewport={"width": 1366, "height": 768})
+        page.goto(f"http://127.0.0.1:{port}/index.html", wait_until="networkidle")
+        page.locator('[data-action="start"]').click()
+        page.locator('[data-hotspot="tower"]').click(force=True)
+        page.locator('[data-hotspot="lupa"]').click(force=True)
+        page.locator('[data-action="jocs-lupa-detectiu"]').click(force=True)
+        page.wait_for_selector('[data-action="pd-pick-aventura-1"]')
+
+        for adv, n, label in [("1", 15, "CAS 1 DE 15"), ("2", 9, "CAS 1 DE 9")]:
+            page.locator(f'[data-action="pd-pick-aventura-{adv}"]').click()
+            page.locator('[data-action="pd-comencar"]').click()
+            page.wait_for_selector(".pd-head-prog")
+            prog = page.locator(".pd-head-prog").inner_text()
+            if label not in prog:
+                errors.append(f"aventura {adv}: progrés «{prog}» ≠ «{label}»")
+            page.evaluate(
+                """(n) => {
+          jocs.detectiu.caseIndex = n;
+          render();
+        }""",
+                n,
+            )
+            page.wait_for_timeout(300)
+            if not page.locator(".pd-final-title").count():
+                errors.append(f"aventura {adv}: no final després de {n} casos")
+            page.locator('[data-action="pd-back-lupa"]').click()
+            page.wait_for_selector('[data-action="jocs-lupa-detectiu"]', timeout=8000)
+            page.locator('[data-action="jocs-lupa-detectiu"]').click()
+            page.wait_for_selector('[data-action="pd-pick-aventura-1"]', timeout=8000)
+
+        browser.close()
+    server.shutdown()
+    if errors:
+        print("FAIL", *errors, sep="\n")
+        sys.exit(1)
+    print("OK: flux dues aventures, comptadors i finals")
+
+
+if __name__ == "__main__":
+    main()

@@ -49,6 +49,18 @@ Minimizar el consumo de tokens sin comprometer el funcionamiento.
 
 ---
 
+## Resum per a Jose (03/12/2026 — 24 misteris Petit Detectiu)
+
+**Fitxers:** `data/petit-detectiu-casos.json`, `js/petit-detectiu.js`, `js/jocs.js`, `css/petit-detectiu.css`, `docs/checks_petit_detectiu.cjs`, `docs/pd_all_cases_capture.py`, `docs/pd_capture_aventura2.py`, `docs/pd_flow_aventures_test.py`, `docs/colaboracio/ENTREGA-ACTUAL.md`, `docs/colaboracio/CONTINUITAT-PETIT-DETECTIU.md`, captures D16–D24 i prep aventures.
+
+**Implementat:** D16–D24 (`aventura: "2"`); selector prep **PRIMERS MISTERIS** / **NOUS MISTERIS**; filtre motor i finals per aventura; D01–D15 sense edició de contingut; decor `porta-tancada` (D22); D24 plaques Bruna/Boira/Troc + regla `exclou ales`.
+
+**Proves:** `node docs/checks_petit_detectiu.cjs`, `node docs/checks_jocs.cjs`, `python3 docs/pd_flow_aventures_test.py` → OK; captures D16–D24 dual viewport.
+
+**Problemes:** cap bloquejant; 404 ruta lupa CSS (conegut).
+
+---
+
 ## Resum per a Jose (02/12/2026 — poliment Petit Detectiu, ChatGPT)
 
 **Fitxers:** `css/petit-detectiu.css`, `js/petit-detectiu.js`, `data/petit-detectiu-casos.json`, `data/petit-detectiu-assets.json`, `docs/colaboracio/*` (INSTRUCCIONS, ENTREGA, captures D10), `docs/pd_d10_capture.py` (eina puntual).

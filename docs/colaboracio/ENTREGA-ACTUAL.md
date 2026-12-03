@@ -14,7 +14,7 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Activitat / àmbit | Estat | Següent |
 |-------------------|--------|---------|
-| **EL PETIT DETECTIU** | **15 casos** D01–D15 (lot D13–D15 ChatGPT 03/12) | Revisió ChatGPT; **pendent merge `main`** (Jose) |
+| **EL PETIT DETECTIU** | **24 casos** · aventures **PRIMERS MISTERIS** D01–D15 + **NOUS MISTERIS** D16–D24 | Revisió ChatGPT; **pendent merge `main`** (Jose) |
 | **`main` / GitHub Pages** | Merge autoritzat **02/12** (1a onada: Petit Detectiu + poliment visual) | **No** publica el lot pedagògic/revisió pistes en revisió a `desenvolupament` |
 | **Hub documentació** | Flux universal + arrancada ChatGPT | Mantenir ENTREGA/SHA després de cada push |
 | **Cua implementació Cursor** | Buida (lot revisió final ChatGPT tancat) | Nou feedback → INSTRUCCIONS |
@@ -24,7 +24,7 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | `fdf40b0` |
+| **SHA complet** | `4408229` |
 | **Branca** | `desenvolupament` · **sense merge** `main` en aquest lot |
 
 ## Changelog (D13–D15, 03/12)
