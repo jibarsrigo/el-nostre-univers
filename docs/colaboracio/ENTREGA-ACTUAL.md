@@ -27,6 +27,11 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 | **SHA complet** | `a011987` |
 | **Branca** | `desenvolupament` · **sense merge** `main` en aquest lot |
 
+## Changelog (prep només text, 03/12)
+
+- Intro Detectiu: targetes **PRIMERS / NOUS MISTERIS** només text (`jocs-lupa-card--prep-text`); escena superior `pd-prep-thumb` única amb Rosset.
+- Captures `intro/00-intro-prep-aventures-*` regenerades (1366×768 + 1180×820).
+
 ## Changelog (revisió ChatGPT 24 misteris, 03/12)
 
 - **D16–D23:** pistes, regles, copy i decors (`blau`, `aigua`, `coa`); final aventura 2 «ETS UNA DETECTIU EXPERTA!».

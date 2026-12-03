@@ -100,6 +100,11 @@ assert(pd.includes('dif-ready--detectiu-entry'), 'intro prep');
 assert(pd.includes('pdFinalStageHtml'), 'pantalla final agència');
 assert(pd.includes('pdPickAventura'), 'selector aventura');
 assert(pd.includes('pd-prep-aventura-card'), 'cards prep aventura');
+assert(pd.includes('jocs-lupa-card--prep-text'), 'targetes prep només text');
+const prepAvFn = pd.match(/function pdPrepAventuraCardsHtml\(\) \{([\s\S]*?)\n\}/);
+assert(prepAvFn, 'pdPrepAventuraCardsHtml');
+assert(!prepAvFn[1].includes('jocs-lupa-card-thumb'), 'prep aventures només text');
+assert(prepAvFn[1].includes('jocs-lupa-card--prep-text'), 'prep text modifier');
 assert(!pd.includes('pd-prep-rosset-overlay'), 'sense overlay thumb');
 
 const html = read('index.html');

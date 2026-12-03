@@ -71,7 +71,7 @@ function pdPrepAventuraCardsHtml() {
       const on = picked === id ? ' pd-prep-aventura-card--on' : '';
       const sub = av.subtitul || av.subtitol || '';
       const subHtml = sub ? `<span class="pd-prep-aventura-sub">${strip(sub)}</span>` : '';
-      return `<button type="button" class="pd-prep-aventura-card jocs-lupa-card${on}" data-action="pd-pick-aventura-${id}" aria-pressed="${picked === id ? 'true' : 'false'}"><span class="jocs-lupa-card-thumb jocs-lupa-card-thumb--detectiu" aria-hidden="true"><img class="jocs-lupa-card-bg jocs-lupa-card-bg--detectiu" src="${strip(pdThumbSrc())}" alt="" decoding="async" draggable="false"></span><span class="jocs-lupa-card-label">${strip(av.titol || '')}</span>${subHtml}</button>`;
+      return `<button type="button" class="pd-prep-aventura-card jocs-lupa-card jocs-lupa-card--prep-text${on}" data-action="pd-pick-aventura-${id}" aria-pressed="${picked === id ? 'true' : 'false'}"><span class="jocs-lupa-card-label">${strip(av.titol || '')}</span>${subHtml}</button>`;
     })
     .join('');
   return `<div class="pd-prep-aventures" role="group" aria-label="TRIA UNA AVENTURA">${cards}</div>`;
