@@ -19,13 +19,13 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 | **Hub documentació** | Flux universal + arrancada ChatGPT | Mantenir ENTREGA/SHA després de cada push |
 | **Cua implementació Cursor** | Buida (lot revisió final ChatGPT tancat) | Nou feedback → INSTRUCCIONS |
 | **Altres jocs (Ombres, Dif, …)** | Estables a `main` | Només si nou CONTINUITAT-* i encàrrec explícit |
-| **LA MÀQUINA DE FER FRASES** | **V1** + evidències validació (captures + gramàtica) | Jose/ChatGPT: revisió humor visual; veure [CONTINUITAT-MAQUINA-FRASES.md](CONTINUITAT-MAQUINA-FRASES.md) |
+| **LA MÀQUINA DE FER FRASES** | **V2 revisió** (layout, sorpresa, FX, UN aneguet) · captures V1 encara vàlides com a referència | Jose: prova tablet 1180×820; nou pack captures opcional |
 
 ## Commit
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | `1f5a0c2` (joc `b9a5e50` + evidències validació) |
+| **SHA complet** | `9032de2` (V2 revisió; joc V1 `b9a5e50`; evidències `1f5a0c2`) |
 | **Branca** | `desenvolupament` · **sense merge** `main` en aquest lot |
 
 ## Changelog (LA MÀQUINA DE FER FRASES V1, 03/12)

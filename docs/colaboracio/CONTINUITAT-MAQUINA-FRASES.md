@@ -19,8 +19,8 @@
 
 | Acció | Plantilla |
 | --- | --- |
-| créixer | `{QUI} FA CRÉIXER UNA {OBJ_SING}` |
-| al cap | `{QUI} ES POSA UNA {OBJ_SING} AL CAP` |
+| créixer | `{QUI} FA CRÉIXER {UN/UNA} {OBJ_SING}` (article per gènere objecte; aneguet → UN/un) |
+| al cap | `{QUI} ES POSA {UN/UNA} {OBJ_SING} AL CAP` |
 | ploure | `{QUI} FA PLOURE {OBJ_PLU}` (sense article) |
 
 **Plurals:** MAGDALENES, ANEGUETS, SABATES, PILOTES, CORONES, TASSES.
