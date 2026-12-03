@@ -14,7 +14,7 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Activitat / àmbit | Estat | Següent |
 |-------------------|--------|---------|
-| **EL PETIT DETECTIU** | **Lot revisió ChatGPT implementat** (`8c1bcdb`) | Captures regenerades; **pendent merge `main`** (Jose) |
+| **EL PETIT DETECTIU** | **D04 pista 3 petjada** (`8f4c903`) | Captures D04 regenerades; **pendent merge `main`** (Jose) |
 | **`main` / GitHub Pages** | Merge autoritzat **02/12** (1a onada: Petit Detectiu + poliment visual) | **No** publica el lot pedagògic/revisió pistes en revisió a `desenvolupament` |
 | **Hub documentació** | Flux universal + arrancada ChatGPT | Mantenir ENTREGA/SHA després de cada push |
 | **Cua implementació Cursor** | Buida (lot revisió ChatGPT tancat) | Nou feedback → INSTRUCCIONS |
@@ -24,16 +24,17 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | `8c1bcdb` |
+| **SHA complet** | `8f4c903` |
 | **Branca** | `desenvolupament` · **sense merge** `main` en aquest lot |
 
 ## Estat actual
 
-- **EL PETIT DETECTIU:** lot revisió ChatGPT 02/12 (ítems A–B): D04 fragments targeta; decors CSS D03/D05/D06; D02 llaç objecte; D07/D08/D09 poliment; etiquetes dins targeta; D08/D10/D12 lògica intacta.
+- **EL PETIT DETECTIU:** D04 «LA TARGETA PERDUDA» — pista 3 passa de composició `targeta-rompuda` a objecte `PETJADA TROBADA` (petjada de conill, suport visual); pistes 1–2 (estrella, triangle) i `reglesDeduccio` sense canvi.
+- **Històric:** lot revisió ChatGPT 02/12 (ítems A–B) sobre la resta de casos.
 - **Motor/UI:** `pdCompDecorHtml`; `pd-clue-label--in-card`; `data-pd-case` per estils per cas.
 - **Estat:** lot revisió implementat a `desenvolupament` (`8c1bcdb`); **pendent merge Jose** — encara no és públic a Pages.
 - **`main` / GitHub Pages:** pot contenir un merge **anterior** del **02/12** (primera onada Petit Detectiu + lot de poliment visual); **no** inclou el lot pedagògic / revisió de pistes del commit `6b69f39` i següents.
-- **Captures:** D01–D12 regenerats (`docs/pd_all_cases_capture.py`); 24 PNG casos (2 viewports). Intro/flux sense canvi de codi → captures anteriors vàlides.
+- **Captures:** D04 `tot-revelat` regenerat (1366×768 + 1180×820); resta casos del lot anterior.
 - **Sense ZIP** entre xats; revisió via raw GitHub + PNG al repo.
 
 ## Proves

@@ -300,24 +300,11 @@
           ]
         },
         {
-          "id": "targeta",
-          "text": "AJUNTA ELS TROSSOS!",
-          "tipus": "composicio",
-          "compVariant": "targeta-rompuda",
-          "pieces": [
-            {
-              "tipus": "simbol",
-              "id": "estrella"
-            },
-            {
-              "tipus": "decor",
-              "id": "targeta-gap"
-            },
-            {
-              "tipus": "simbol",
-              "id": "triangle"
-            }
-          ]
+          "id": "petjada",
+          "text": "PETJADA TROBADA",
+          "tipus": "objecte",
+          "gran": true,
+          "asset": "imagenes/jocs-detectiu/evidencies/petjades/pista-petjada-conill.webp"
         }
       ],
       "reglesDeduccio": [
