@@ -14,18 +14,79 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Activitat / àmbit | Estat | Següent |
 |-------------------|--------|---------|
-| **EL PETIT DETECTIU** | **15 casos** D01–D15 (lot D13–D15 ChatGPT 03/12) | Revisió ChatGPT / proves a Pages |
-| **`main` / GitHub Pages** | **Merge `desenvolupament` → `main`** (03/12) · 15 casos + lot revisió | https://jibarsrigo.github.io/el-nostre-univers/ (1–5 min després del push) |
+| **EL PETIT DETECTIU** | **24 casos** D01–D24 (revisió D16–D23) | Jose: prova tablet Pages |
+| **`main` / GitHub Pages** | Merge `desenvolupament` → `main` (03/12) · Detectiu 24 + **Màquina frases V2** | https://jibarsrigo.github.io/el-nostre-univers/ (1–5 min després del push) |
 | **Hub documentació** | Flux universal + arrancada ChatGPT | Mantenir ENTREGA/SHA després de cada push |
 | **Cua implementació Cursor** | Buida (lot revisió final ChatGPT tancat) | Nou feedback → INSTRUCCIONS |
 | **Altres jocs (Ombres, Dif, …)** | Estables a `main` | Només si nou CONTINUITAT-* i encàrrec explícit |
+| **LA MÀQUINA DE FER FRASES** | **V2 revisió** (layout, sorpresa, FX, UN aneguet) · captures V1 encara vàlides com a referència | Jose: prova tablet 1180×820; nou pack captures opcional |
 
 ## Commit
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | `ee087a5` |
+| **SHA complet** | *(després del merge push)* |
 | **Branca** | `main` · merge `desenvolupament` (03/12) |
+
+## Changelog (LA MÀQUINA DE FER FRASES V1, 03/12)
+
+- Hub biblioteca (`monsterHub`): segona targeta **LA MÀQUINA DE FER FRASES** (`mf-open`).
+- Escena `jocsMaquinaFrases`: prep `dif-ready`, MAJÚSCULES/minúscules, selectors només text, **DONA VIDA!**, SORPRESA, celebració 3 frases úniques (sessió `jocs.maquinaFrases` sense `sessionStorage`).
+- Animacions CSS: créixer / al cap / ploure + SFX HTML POF!/PATAPAM!/PLOF!; `prefers-reduced-motion`.
+- Fitxers: `js/maquina-frases.js`, `css/maquina-frases.css`; captures: `docs/colaboracio/captures/maquina-frases/INSTRUCCIONS-CAPTURES.md`.
+- **Sense** canvis a Petit Detectiu, GA ni `activitats.json`.
+
+## Validació V1 Màquina de Frases (03/12 — sense canvis de codi joc)
+
+| Recurs | Ruta relativa repo |
+|--------|---------------------|
+| Gramàtica 54×2 modes | `docs/colaboracio/captures/maquina-frases/GRAMATICA-54-COMBINACIONS.json` |
+| Check regenerable | `node docs/checks_maquina-frases.cjs` |
+| Captures 1366×768 | `docs/colaboracio/captures/maquina-frases/1366x768/01-…07-*.png` |
+| Captures 1180×820 | `docs/colaboracio/captures/maquina-frases/1180x820/01-…07-*.png` |
+| Animacions (3 efectes) | `docs/colaboracio/captures/maquina-frases/animacions/*.webm` i `*.gif` |
+| Regenerar captures | `python3 docs/mf_validation_capture.py` |
+
+Frases demo GIF: `grow-nus-magdalena`, `onhead-laia-sabata`, `rain-troc-aneguet`.
+
+## Changelog (prep thumb wrap Monstre, 03/12)
+
+- `pd-prep-thumb-wrap` (sense `ombres-prep-stage` ni `dif-prep-scene`).
+- Marc daurat + glow a la imatge; sense panell negre ample.
+- Captures `intro/00-intro-prep-detectiu-*` regenerades.
+
+## Changelog (marco prep + pont av1, 03/12)
+
+- **Prep:** `pd-prep-stage` `fit-content` — marco daurat ajustat a la miniatura (sense franges laterals amples).
+- **Final av1:** `CONTINUAR AMB ELS NOUS MISTERIS` (groc) → aventura 2 / D16; lila `← TORNA A LA LUPA`.
+- Captures: `intro/00-intro-prep-detectiu-*`, `flux/final-15-casos-*` (finestra amb dos botons).
+- `pd_flow_aventures_test.py` + checks pont `pd-continua-aventura-2`.
+
+## Changelog (prep contracte pantalla accés, 03/12)
+
+- **Fase `prep`:** marc daurat a `pd-prep-stage`; Rosset `investigant` + bombolla + `EN ROSSET`; desactivada animació `f2-friend-in` (zorro invisible).
+- Captures `intro/00-intro-prep-detectiu-*` regenerades.
+- Check: Rosset prep sense animació d’entrada de festa.
+
+## Changelog (dues fases prep + pick, 03/12)
+
+- **Fase `prep`:** contracte pantalla d’accés (`pd-prep-thumb`, Rosset+bombolla, **COMENÇAR** actiu) — sense targetes aventura.
+- **Fase `pickAdventure`:** `ombres-level-pick` (PRIMERS · 15 / NOUS · 9) → `play` directe.
+- Captures: `intro/00-intro-prep-detectiu-*`, `intro/00-intro-pick-aventura-*` (dual viewport).
+- Scripts: `pd_flow_aventures_test.py`, `pd_all_cases_capture.py`, `pd_capture_aventura2.py`, `pd_d10_capture.py`.
+
+## Changelog (prep només text, 03/12) — superat per dues fases
+
+- Intro Detectiu: targetes **PRIMERS / NOUS MISTERIS** només text (`jocs-lupa-card--prep-text`); escena superior `pd-prep-thumb` única amb Rosset.
+- Captures `intro/00-intro-prep-aventures-*` regenerades (1366×768 + 1180×820).
+
+## Changelog (revisió ChatGPT 24 misteris, 03/12)
+
+- **D16–D23:** pistes, regles, copy i decors (`blau`, `aigua`, `coa`); final aventura 2 «ETS UNA DETECTIU EXPERTA!».
+- **D01–D15 / D24:** sense editar contingut de casos (D24 plaques/regles intactes).
+- **Decors nous:** `blau`, `aigua`, `coa` a `pdCompDecorHtml` + CSS.
+- **Captures:** `intro/00-intro-prep-aventures-*`, `casos/D16…D23-tot-revelat-*`, `flux/final-15-casos-*`, `flux/final-9-casos-*`.
+- **Proves:** `node docs/checks_petit_detectiu.cjs`, `python3 docs/pd_flow_aventures_test.py`.
 
 ## Changelog (D13–D15, 03/12)
 
@@ -44,7 +105,7 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 ## Estat actual
 
-- **EL PETIT DETECTIU:** lot revisió final ChatGPT (D02, D04, D11 JSON + proves D03/D05–D09).
+- **EL PETIT DETECTIU:** revisió ChatGPT **24 misteris** (D16–D23 + final av2 + captures dual viewport).
 - **Històric:** D04 petjada (`036748e`); lot revisió ChatGPT 02/12 (ítems A–B).
 - **Motor/UI:** `pdCompDecorHtml`; `pd-clue-label--in-card`; `data-pd-case` per estils per cas.
 - **Estat:** 15 casos + lot revisió a **`main`** (`ee087a5`); **públic** a GitHub Pages.
@@ -55,8 +116,9 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 ## Proves
 
 ```text
-$ node docs/checks_jocs.cjs          → exit 0
-$ node docs/checks_petit_detectiu.cjs → exit 0
+$ node docs/checks_jocs.cjs              → exit 0
+$ node docs/checks_petit_detectiu.cjs    → exit 0
+$ python3 docs/pd_flow_aventures_test.py → exit 0
 ```
 
 ## Captures per revisió ChatGPT
@@ -79,6 +141,10 @@ Raw (exemple): `https://raw.githubusercontent.com/jibarsrigo/el-nostre-univers/d
 |--------|---|
 | `intro/00-intro-prep-1366x768.png` | ✅ |
 | `intro/00-intro-prep-1180x820.png` | ✅ |
+| `intro/00-intro-prep-detectiu-1366x768.png` | ✅ |
+| `intro/00-intro-prep-detectiu-1180x820.png` | ✅ |
+| `intro/00-intro-pick-aventura-1366x768.png` | ✅ |
+| `intro/00-intro-pick-aventura-1180x820.png` | ✅ |
 | `intro/ombres-intro-prep-1366x768.png` | ✅ |
 | `intro/ombres-intro-prep-1180x820.png` | ✅ |
 
@@ -90,8 +156,23 @@ Raw (exemple): `https://raw.githubusercontent.com/jibarsrigo/el-nostre-univers/d
 | `flux/lupa-menu-tres-targetes-1180x820.png` | ✅ |
 | `flux/final-12-casos-1366x768.png` | ✅ |
 | `flux/final-12-casos-1180x820.png` | ✅ |
+| `flux/final-15-casos-1366x768.png` | ✅ |
+| `flux/final-15-casos-1180x820.png` | ✅ |
+| `flux/final-9-casos-1366x768.png` | ✅ |
+| `flux/final-9-casos-1180x820.png` | ✅ |
 | `flux/encert-D01.png` | ✅ |
 | `flux/error-D02.png` | ✅ |
+
+### Casos D16–D23 (revisió 24 misteris)
+
+Per cada `D16`…`D23`:
+
+| Patró | ✅ |
+|-------|---|
+| `casos/DXX-tot-revelat-1366x768.png` | ✅ |
+| `casos/DXX-tot-revelat-1180x820.png` | ✅ |
+
+(`D24` sense canvis de contingut; captures anteriors al repo si n’hi ha.)
 
 ### Casos D01–D15 (pistes + respostes revelades)
 
@@ -119,6 +200,7 @@ Arxius sense sufix de viewport (`D07-tot-revelat.png`, etc.): còpies legacy 136
 | Instruccions ChatGPT | https://raw.githubusercontent.com/jibarsrigo/el-nostre-univers/desenvolupament/docs/colaboracio/INSTRUCCIONS-CHATGPT-PENDENTS.md |
 | Estat col·laboració | https://raw.githubusercontent.com/jibarsrigo/el-nostre-univers/desenvolupament/docs/colaboracio/ESTAT-COLABORACIO.md |
 | Continuïtat Detectiu | https://raw.githubusercontent.com/jibarsrigo/el-nostre-univers/desenvolupament/docs/colaboracio/CONTINUITAT-PETIT-DETECTIU.md |
+| Continuïtat Màquina frases | https://raw.githubusercontent.com/jibarsrigo/el-nostre-univers/desenvolupament/docs/colaboracio/CONTINUITAT-MAQUINA-FRASES.md |
 | **Informe pedagògic pistes** | https://raw.githubusercontent.com/jibarsrigo/el-nostre-univers/desenvolupament/docs/colaboracio/INFORME-PISTES-PEDAGOGIA-PETIT-DETECTIU.md |
 | **Proposta revisió pistes D01–D12** | https://raw.githubusercontent.com/jibarsrigo/el-nostre-univers/desenvolupament/docs/colaboracio/PROPOSTA-REVISIO-PISTES-PETIT-DETECTIU.md |
 

@@ -12,11 +12,27 @@
     "placaAssetKey": "rosset-detectiu-placa",
     "frasePerDefecte": "SOM-HI, DETECTIU!"
   },
+  "aventures": [
+    {
+      "id": "1",
+      "titol": "PRIMERS MISTERIS",
+      "subtitol": "15 CASOS",
+      "finalTitol": "HAS RESOLT TOTS ELS CASOS!",
+      "finalSub": "ETS UNA GRAN DETECTIU!"
+    },
+    {
+      "id": "2",
+      "titol": "NOUS MISTERIS",
+      "subtitol": "9 CASOS",
+      "finalTitol": "HAS RESOLT TOTS ELS NOUS CASOS!",
+      "finalSub": "ETS UNA DETECTIU EXPERTA!"
+    }
+  ],
   "distribucioTipus": {
-    "qui-es": 4,
-    "de-qui-es": 3,
-    "que-falta": 6,
-    "qui-ha-passat": 2
+    "qui-es": 6,
+    "de-qui-es": 4,
+    "que-falta": 10,
+    "qui-ha-passat": 4
   },
   "casosPlanificats": [
     {
@@ -92,6 +108,51 @@
     {
       "id": "D15",
       "tipus": "que-falta",
+      "estat": "actiu"
+    },
+    {
+      "id": "D16",
+      "tipus": "qui-es",
+      "estat": "actiu"
+    },
+    {
+      "id": "D17",
+      "tipus": "qui-es",
+      "estat": "actiu"
+    },
+    {
+      "id": "D18",
+      "tipus": "que-falta",
+      "estat": "actiu"
+    },
+    {
+      "id": "D19",
+      "tipus": "qui-ha-passat",
+      "estat": "actiu"
+    },
+    {
+      "id": "D20",
+      "tipus": "que-falta",
+      "estat": "actiu"
+    },
+    {
+      "id": "D21",
+      "tipus": "que-falta",
+      "estat": "actiu"
+    },
+    {
+      "id": "D22",
+      "tipus": "que-falta",
+      "estat": "actiu"
+    },
+    {
+      "id": "D23",
+      "tipus": "que-falta",
+      "estat": "actiu"
+    },
+    {
+      "id": "D24",
+      "tipus": "de-qui-es",
       "estat": "actiu"
     }
   ],
@@ -1108,6 +1169,704 @@
           "evidenciaId": "noespelmes",
           "exclouAtributs": [
             "espelmes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D16",
+      "aventura": "2",
+      "titol": "MIL BRAÇOS",
+      "nivell": 3,
+      "tipus": "qui-es",
+      "pregunta": "QUI ÉS EL MONSTRE?",
+      "context": "ALGÚ TÉ MOLTS DE BRAÇOS.",
+      "rossetFrase": "COMPARA ELS DETALLS!",
+      "correcteId": "nus",
+      "revelacio": {
+        "text": "ERA EN NUS!",
+        "asset": "imagenes/personatges/personatge-nus.webp"
+      },
+      "candidats": [
+        {
+          "id": "nus",
+          "label": "EN NUS",
+          "asset": "imagenes/personatges/personatge-nus.webp",
+          "atributs": [
+            "molts-bracos",
+            "color-blau",
+            "molts-pels"
+          ]
+        },
+        {
+          "id": "troc",
+          "label": "EN TROC",
+          "asset": "imagenes/personatges/personatge-troc.webp",
+          "atributs": [
+            "color-gris",
+            "pocs-pels"
+          ]
+        },
+        {
+          "id": "monstret",
+          "label": "EL MONSTRET",
+          "asset": "imagenes/personatges/personatge-monstret.webp",
+          "atributs": [
+            "color-blau",
+            "pocs-pels"
+          ]
+        }
+      ],
+      "evidencies": [
+        {
+          "id": "bracos",
+          "text": "TÉ MOLTS DE BRAÇOS",
+          "tipus": "text-simbol",
+          "textOnly": true
+        },
+        {
+          "id": "blau",
+          "text": "ÉS DE COLOR BLAU",
+          "tipus": "text-simbol",
+          "textOnly": true,
+          "decor": "blau"
+        },
+        {
+          "id": "pels",
+          "text": "TÉ MOLTS DE PÈLS",
+          "tipus": "text-simbol",
+          "textOnly": true
+        }
+      ],
+      "reglesDeduccio": [
+        {
+          "evidenciaId": "bracos",
+          "requereixAtributs": [
+            "molts-bracos"
+          ]
+        },
+        {
+          "evidenciaId": "blau",
+          "requereixAtributs": [
+            "color-blau"
+          ]
+        },
+        {
+          "evidenciaId": "pels",
+          "requereixAtributs": [
+            "molts-pels"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D17",
+      "aventura": "2",
+      "titol": "EL SECRET DEL MAR",
+      "nivell": 3,
+      "tipus": "qui-es",
+      "pregunta": "QUI VIU AL FONS DEL MAR?",
+      "context": "UNA PISTA ARRIBA DEL CORAL.",
+      "rossetFrase": "LLEGEIX I MIRA LA FORMA!",
+      "correcteId": "nacar",
+      "revelacio": {
+        "text": "ERA NA NÀCAR!",
+        "asset": "imagenes/personatges/personatge-nacar.webp"
+      },
+      "candidats": [
+        {
+          "id": "pipa",
+          "label": "NA PIPA",
+          "asset": "imagenes/personatges/personatge-pipa.webp",
+          "atributs": [
+            "te-cames"
+          ]
+        },
+        {
+          "id": "nacar",
+          "label": "NA NÀCAR",
+          "asset": "imagenes/personatges/personatge-nacar.webp",
+          "atributs": [
+            "viu-mar",
+            "sense-cames",
+            "te-coa"
+          ]
+        },
+        {
+          "id": "bruna",
+          "label": "NA BRUNA",
+          "asset": "imagenes/personatges/personatge-bruna.webp",
+          "atributs": [
+            "te-cames"
+          ]
+        }
+      ],
+      "evidencies": [
+        {
+          "id": "mar",
+          "text": "VIU AL MAR",
+          "tipus": "text-simbol",
+          "textOnly": true
+        },
+        {
+          "id": "coa",
+          "text": "TÉ COA",
+          "tipus": "text-simbol",
+          "textOnly": true,
+          "decor": "coa"
+        },
+        {
+          "id": "cames",
+          "text": "NO TÉ CAMES",
+          "tipus": "text-simbol",
+          "textOnly": true
+        }
+      ],
+      "reglesDeduccio": [
+        {
+          "evidenciaId": "mar",
+          "requereixAtributs": [
+            "viu-mar"
+          ]
+        },
+        {
+          "evidenciaId": "cames",
+          "requereixAtributs": [
+            "sense-cames"
+          ]
+        },
+        {
+          "evidenciaId": "coa",
+          "requereixAtributs": [
+            "te-coa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D18",
+      "aventura": "2",
+      "titol": "EL BERENAR MISTERIÓS",
+      "nivell": 2,
+      "tipus": "que-falta",
+      "pregunta": "QUIN DOLÇ HI FALTA?",
+      "context": "AL CARRETÓ FALTAVA UN DOLÇ.",
+      "rossetFrase": "MIRA LES PISTES!",
+      "correcteId": "magdalena",
+      "revelacio": {
+        "text": "FALTAVA LA MAGDALENA!",
+        "asset": "imagenes/univers-assets/obj-magdalena.webp"
+      },
+      "candidats": [
+        {
+          "id": "magdalena",
+          "label": "LA MAGDALENA",
+          "asset": "imagenes/univers-assets/obj-magdalena.webp",
+          "atributs": [
+            "dolç",
+            "pastis"
+          ]
+        },
+        {
+          "id": "taronja",
+          "label": "LA TARONJA",
+          "asset": "imagenes/univers-assets/obj-taronja.webp",
+          "atributs": [
+            "dolç",
+            "fruita"
+          ]
+        },
+        {
+          "id": "tassa",
+          "label": "LA TASSA",
+          "asset": "imagenes/univers-assets/obj-tassa-orelles.webp",
+          "atributs": []
+        }
+      ],
+      "evidencies": [
+        {
+          "id": "tassa",
+          "text": "HI HA UNA TASSA",
+          "tipus": "objecte",
+          "gran": true,
+          "asset": "imagenes/univers-assets/obj-tassa-orelles.webp"
+        },
+        {
+          "id": "dolc",
+          "text": "ÉS DOLÇ",
+          "tipus": "text-simbol",
+          "textOnly": true
+        },
+        {
+          "id": "nofructa",
+          "text": "NO ÉS UNA FRUITA",
+          "tipus": "text-simbol",
+          "textOnly": true
+        }
+      ],
+      "reglesDeduccio": [
+        {
+          "evidenciaId": "dolc",
+          "requereixAtributs": [
+            "dolç",
+            "pastis"
+          ]
+        },
+        {
+          "evidenciaId": "nofructa",
+          "exclouAtributs": [
+            "fruita"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D19",
+      "aventura": "2",
+      "titol": "LA VISITA DE MITJANIT",
+      "nivell": 3,
+      "tipus": "qui-ha-passat",
+      "pregunta": "QUI HA VENGUT DE NIT?",
+      "context": "UNA PETJADA A LA PORTA.",
+      "rossetFrase": "COMPARA LES PETJADES!",
+      "correcteId": "gat",
+      "revelacio": {
+        "text": "ERA EL GAT!",
+        "asset": "imagenes/personatges/personatge-gat.webp"
+      },
+      "candidats": [
+        {
+          "id": "moix",
+          "label": "EL MOIX",
+          "asset": "imagenes/personatges/personatge-moix.webp",
+          "mostraPetjada": true,
+          "petjadaAsset": "imagenes/jocs-detectiu/evidencies/petjades/pista-petjada-gat.webp",
+          "atributs": [
+            "te-ulleres"
+          ]
+        },
+        {
+          "id": "gat",
+          "label": "EL GAT",
+          "asset": "imagenes/personatges/personatge-gat.webp",
+          "mostraPetjada": true,
+          "petjadaAsset": "imagenes/jocs-detectiu/evidencies/petjades/pista-petjada-gat.webp",
+          "atributs": [
+            "sense-ulleres"
+          ]
+        },
+        {
+          "id": "conill",
+          "label": "EL CONILL",
+          "asset": "imagenes/personatges/personatge-conill.webp",
+          "mostraPetjada": true,
+          "petjadaAsset": "imagenes/jocs-detectiu/evidencies/petjades/pista-petjada-conill.webp"
+        }
+      ],
+      "evidencies": [
+        {
+          "id": "petjada",
+          "text": "PETJADA TROBADA",
+          "tipus": "objecte",
+          "gran": true,
+          "asset": "imagenes/jocs-detectiu/evidencies/petjades/pista-petjada-gat.webp"
+        },
+        {
+          "id": "bigotis",
+          "text": "TÉ BIGOTIS",
+          "tipus": "text-simbol",
+          "textOnly": true
+        },
+        {
+          "id": "ulleres",
+          "text": "NO DUU ULLERES",
+          "tipus": "text-simbol",
+          "textOnly": true
+        }
+      ],
+      "reglesDeduccio": [
+        {
+          "evidenciaId": "petjada",
+          "interseccioConjunt": [
+            "moix",
+            "gat"
+          ]
+        },
+        {
+          "evidenciaId": "ulleres",
+          "requereixAtributs": [
+            "sense-ulleres"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D20",
+      "aventura": "2",
+      "titol": "LA MALETA DE NA BRUNA",
+      "nivell": 4,
+      "tipus": "que-falta",
+      "pregunta": "QUÈ HI FALTA A LA MALETA?",
+      "context": "HI HAVIA TRES OBJECTES.",
+      "rossetFrase": "COMPARA LA LLISTA!",
+      "correcteId": "cullera",
+      "revelacio": {
+        "text": "FALTAVA LA CULLERA!",
+        "asset": "imagenes/univers-assets/obj-cullera-daurada.webp"
+      },
+      "candidats": [
+        {
+          "id": "cullera",
+          "label": "LA CULLERA",
+          "asset": "imagenes/univers-assets/obj-cullera-daurada.webp"
+        },
+        {
+          "id": "mapa",
+          "label": "EL MAPA",
+          "asset": "imagenes/univers-assets/obj-mapa-enrotllat.webp"
+        },
+        {
+          "id": "tassa",
+          "label": "LA TASSA",
+          "asset": "imagenes/univers-assets/obj-tassa-orelles.webp"
+        }
+      ],
+      "evidencies": [
+        {
+          "id": "llista",
+          "text": "LA LLISTA",
+          "tipus": "composicio",
+          "compVariant": "llista-3",
+          "listText": "MAPA / CULLERA / TASSA"
+        },
+        {
+          "id": "mapa",
+          "text": "HI HA EL MAPA",
+          "tipus": "objecte",
+          "gran": true,
+          "asset": "imagenes/univers-assets/obj-mapa-enrotllat.webp"
+        },
+        {
+          "id": "tassa",
+          "text": "HI HA LA TASSA",
+          "tipus": "objecte",
+          "gran": true,
+          "asset": "imagenes/univers-assets/obj-tassa-orelles.webp"
+        }
+      ]
+    },
+    {
+      "id": "D21",
+      "aventura": "2",
+      "titol": "EL REGAL DEL BOSC",
+      "nivell": 3,
+      "tipus": "que-falta",
+      "pregunta": "QUIN REGAL HI FALTA?",
+      "context": "AL BOSC FALTAVA UN DETALL.",
+      "rossetFrase": "PISTA PER PISTA!",
+      "correcteId": "fulla",
+      "revelacio": {
+        "text": "FALTAVA LA FULLA VERDA!",
+        "asset": "imagenes/univers-assets/obj-fulla-verda.webp"
+      },
+      "candidats": [
+        {
+          "id": "fulla",
+          "label": "LA FULLA VERDA",
+          "asset": "imagenes/univers-assets/obj-fulla-verda.webp",
+          "atributs": [
+            "verd",
+            "arbres"
+          ]
+        },
+        {
+          "id": "corona",
+          "label": "LA CORONA",
+          "asset": "imagenes/univers-assets/obj-corona-paper.webp",
+          "atributs": [
+            "paper"
+          ]
+        },
+        {
+          "id": "estrella",
+          "label": "L'ESTRELLA",
+          "asset": "imagenes/univers-assets/obj-estrella-fil.webp",
+          "atributs": [
+            "fil"
+          ]
+        }
+      ],
+      "evidencies": [
+        {
+          "id": "verd",
+          "text": "ÉS VERDA",
+          "tipus": "text-simbol",
+          "textOnly": true
+        },
+        {
+          "id": "arbres",
+          "text": "CREIX ALS ARBRES",
+          "tipus": "text-simbol",
+          "textOnly": true
+        },
+        {
+          "id": "lleugera",
+          "text": "ÉS MOLT LLEUGERA",
+          "tipus": "text-simbol",
+          "decor": "lleugera",
+          "textOnly": true
+        }
+      ],
+      "reglesDeduccio": [
+        {
+          "evidenciaId": "verd",
+          "requereixAtributs": [
+            "verd"
+          ]
+        },
+        {
+          "evidenciaId": "arbres",
+          "requereixAtributs": [
+            "arbres"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D22",
+      "aventura": "2",
+      "titol": "LA PORTA TANCADA",
+      "nivell": 3,
+      "tipus": "que-falta",
+      "pregunta": "QUÈ OBRE LA PORTA?",
+      "context": "LA PORTA ESTÀ TANCADA.",
+      "rossetFrase": "PENSA QUÈ FALTA!",
+      "correcteId": "clauer",
+      "revelacio": {
+        "text": "FALTAVA EL CLAUER!",
+        "asset": "imagenes/univers-assets/obj-clauer-misterios.webp"
+      },
+      "candidats": [
+        {
+          "id": "clauer",
+          "label": "EL CLAUER",
+          "asset": "imagenes/univers-assets/obj-clauer-misterios.webp",
+          "atributs": [
+            "obre-porta"
+          ]
+        },
+        {
+          "id": "cullera",
+          "label": "LA CULLERA",
+          "asset": "imagenes/univers-assets/obj-cullera-daurada.webp",
+          "atributs": []
+        },
+        {
+          "id": "corona",
+          "label": "LA CORONA",
+          "asset": "imagenes/univers-assets/obj-corona-paper.webp",
+          "atributs": []
+        }
+      ],
+      "evidencies": [
+        {
+          "id": "porta",
+          "text": "PORTA TANCADA",
+          "tipus": "text-simbol",
+          "decor": "porta-tancada",
+          "textOnly": true
+        },
+        {
+          "id": "claus",
+          "text": "TÉ CLAUS",
+          "tipus": "text-simbol",
+          "textOnly": true
+        },
+        {
+          "id": "misteri",
+          "text": "ÉS MISTERIÓS",
+          "tipus": "text-simbol",
+          "textOnly": true
+        }
+      ],
+      "reglesDeduccio": [
+        {
+          "evidenciaId": "claus",
+          "requereixAtributs": [
+            "obre-porta"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D23",
+      "aventura": "2",
+      "titol": "EL JUGUET PERDUT",
+      "nivell": 3,
+      "tipus": "que-falta",
+      "pregunta": "QUIN JUGUET HI FALTA?",
+      "context": "UN JUGUET VA CAURE A L'AIGUA.",
+      "rossetFrase": "MIRA I COMPARA!",
+      "correcteId": "aneguet",
+      "revelacio": {
+        "text": "ERA L'ANEGUET DE GOMA!",
+        "asset": "imagenes/univers-assets/obj-aneguet-goma.webp"
+      },
+      "candidats": [
+        {
+          "id": "aneguet",
+          "label": "L'ANEGUET",
+          "asset": "imagenes/univers-assets/obj-aneguet-goma.webp",
+          "atributs": [
+            "goma",
+            "surar",
+            "bec"
+          ]
+        },
+        {
+          "id": "pilota",
+          "label": "LA PILOTA",
+          "asset": "imagenes/univers-assets/obj-pilota-colors.webp",
+          "atributs": [
+            "pilota"
+          ]
+        },
+        {
+          "id": "nena",
+          "label": "LA NINA",
+          "asset": "imagenes/personatges/personatge-nena.webp",
+          "atributs": []
+        }
+      ],
+      "evidencies": [
+        {
+          "id": "goma",
+          "text": "ÉS DE GOMA",
+          "tipus": "text-simbol",
+          "textOnly": true
+        },
+        {
+          "id": "surar",
+          "text": "POT SURAR",
+          "tipus": "text-simbol",
+          "textOnly": true,
+          "decor": "aigua"
+        },
+        {
+          "id": "bec",
+          "text": "TÉ BEC",
+          "tipus": "text-simbol",
+          "textOnly": true
+        }
+      ],
+      "reglesDeduccio": [
+        {
+          "evidenciaId": "goma",
+          "requereixAtributs": [
+            "goma"
+          ]
+        },
+        {
+          "evidenciaId": "surar",
+          "requereixAtributs": [
+            "surar"
+          ]
+        },
+        {
+          "evidenciaId": "bec",
+          "requereixAtributs": [
+            "bec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D24",
+      "aventura": "2",
+      "titol": "EL MISSATGE SECRET",
+      "nivell": 4,
+      "tipus": "de-qui-es",
+      "pregunta": "A QUI VA DIRIGIT EL MISSATGE?",
+      "context": "UNA CARTA SECRETA AMB MARQUES.",
+      "rossetFrase": "A DALT I A BAIX!",
+      "correcteId": "bruna",
+      "revelacio": {
+        "text": "ÉS PER A NA BRUNA!",
+        "asset": "imagenes/personatges/personatge-bruna.webp"
+      },
+      "candidats": [
+        {
+          "id": "bruna",
+          "label": "NA BRUNA",
+          "asset": "imagenes/personatges/personatge-bruna.webp",
+          "atributs": [
+            "dalt-estrella",
+            "baix-lluna"
+          ]
+        },
+        {
+          "id": "boira",
+          "label": "NA BOIRA",
+          "asset": "imagenes/personatges/personatge-boira.webp",
+          "atributs": [
+            "dalt-estrella",
+            "baix-lluna",
+            "ales"
+          ]
+        },
+        {
+          "id": "troc",
+          "label": "EN TROC",
+          "asset": "imagenes/personatges/personatge-troc.webp",
+          "atributs": [
+            "dalt-triangle",
+            "baix-lluna"
+          ]
+        }
+      ],
+      "evidencies": [
+        {
+          "id": "dalt",
+          "text": "A DALT: ESTRELLA",
+          "tipus": "text-simbol",
+          "verticalLayout": true,
+          "simbols": [
+            "estrella"
+          ]
+        },
+        {
+          "id": "baix",
+          "text": "A BAIX: LLUNA",
+          "tipus": "text-simbol",
+          "verticalLayout": true,
+          "simbols": [
+            "lluna"
+          ]
+        },
+        {
+          "id": "noales",
+          "text": "NO TÉ ALES",
+          "tipus": "text-simbol",
+          "textOnly": true
+        }
+      ],
+      "reglesDeduccio": [
+        {
+          "evidenciaId": "dalt",
+          "requereixAtributs": [
+            "dalt-estrella"
+          ]
+        },
+        {
+          "evidenciaId": "baix",
+          "requereixAtributs": [
+            "baix-lluna"
+          ]
+        },
+        {
+          "evidenciaId": "noales",
+          "exclouAtributs": [
+            "ales"
           ]
         }
       ]

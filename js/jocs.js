@@ -338,6 +338,9 @@ case'jocs-lupa-diferencies':ensureDiferencies(()=>{difPrepareFreeSession();reset
 case'jocs-lupa-detectiu':if(typeof resetDetectiu==='function')resetDetectiu();if(typeof ensureDetectiu==='function')ensureDetectiu(()=>go('jocsDetectiu'));else go('jocsDetectiu');return;
 case'pd-back-lupa':if(typeof pdLeaveScene==='function')pdLeaveScene();else go('jocsLupa');return;
 case'pd-comencar':if(typeof pdComencar==='function')pdComencar();return;
+case'pd-pick-aventura-1':if(typeof pdPickAventura==='function')pdPickAventura('1');return;
+case'pd-pick-aventura-2':if(typeof pdPickAventura==='function')pdPickAventura('2');return;
+case'pd-continua-aventura-2':if(typeof pdContinuaNousMisteris==='function')pdContinuaNousMisteris();else if(typeof pdPickAventura==='function')pdPickAventura('2');return;
 case'pd-seguent-cas':if(typeof pdSeguentCas==='function')pdSeguentCas();return;
 case'end-jocs-lupa':jocsReturnToTower();return;
 case'end-jocs-diferencies':difClearAuto();if(jocs.diferencies.context?.returnPlace==='granAventura'){if(typeof granAventuraUiReturnHub==='function'){granAventuraUiReturnHub();return}}if(!difActivitatsRuntimeOn()&&jocs.diferencies.stars>=difRoundsGoal()&&!state.unlocked['jocs-diferencies']){notify(strip(difCfg().completedTitle||'QUATRE ESTRELLES MÀGIQUES!'));remember('jocs-diferencies')}jocsReturnToTower();return;

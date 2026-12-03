@@ -20,8 +20,23 @@ if (!jocs.detectiu) {
     showWin: false,
     wrongMsg: '',
     _lastPick: '',
-    phase: 'prep'
+    phase: 'prep',
+    adventureId: null
   };
+}
+function pdAventuraDef(id) {
+  const sid = strip(id);
+  const list = pdCfg().aventures || [];
+  const hit = list.find(a => strip(a.id) === sid);
+  if (hit) return hit;
+  if (sid === '1') return { id: '1', titol: 'PRIMERS MISTERIS', finalTitol: 'HAS RESOLT TOTS ELS CASOS!', finalSub: 'ETS UNA GRAN DETECTIU!' };
+  if (sid === '2') return { id: '2', titol: 'NOUS MISTERIS', finalTitol: 'HAS RESOLT TOTS ELS NOUS CASOS!', finalSub: 'ETS UNA DETECTIU EXPERTA!' };
+  return null;
+}
+function pdAventuraCas(caso) {
+  const a = caso?.aventura;
+  if (a == null || a === '') return '1';
+  return strip(String(a));
 }
 function pdThumbSrc() {
   return pdAssetPath(
@@ -38,11 +53,17 @@ function pdPrepGuideHtml() {
     pdCfg().prepBubble ||
       'DESCOBREIX LES PISTES I RESOL EL MISTERI!'
   );
-  return `<div class="ombres-prep-guide ombres-prep-guide--entry"><div class="ombres-prep-guide-row"><figure class="ombres-prep-friend f2-pairs-friend f2-pairs-friend--sm" aria-hidden="true"><img src="${strip(rosset)}" alt="" decoding="async" draggable="false"></figure><p class="ombres-prep-bubble" role="note">${msg}</p></div></div>`;
+  const det = pdCfg().detectiu || {};
+  const name = strip(det.nom || 'EN ROSSET');
+  return `<div class="ombres-prep-guide ombres-prep-guide--entry pd-prep-guide--entry"><div class="ombres-prep-guide-row"><figure class="ombres-prep-friend f2-pairs-friend f2-pairs-friend--mid"><img src="${strip(rosset)}" alt="" decoding="async" draggable="false"><figcaption>${name}</figcaption></figure><p class="ombres-prep-bubble" role="note">${msg}</p></div></div>`;
 }
 function pdPrepStageHtml() {
   const thumb = pdThumbSrc();
-  return `<div class="ombres-prep-core"><div class="ombres-prep-stage pd-prep-stage"><img class="dif-prep-scene pd-prep-thumb" src="${strip(thumb)}" alt="" decoding="async" draggable="false"></div></div>`;
+  return `<div class="ombres-prep-core"><div class="pd-prep-thumb-wrap" aria-hidden="true"><img class="pd-prep-thumb" src="${strip(thumb)}" alt="" decoding="async" draggable="false"></div></div>`;
+}
+function pdIsAccessPhase() {
+  const ph = strip(jocs.detectiu.phase || '');
+  return ph === 'prep' || ph === 'pickAdventure';
 }
 function pdPrepEntryHtml() {
   const titleId = 'pd-prep-title';
@@ -52,9 +73,40 @@ function pdPrepEntryHtml() {
       : `<button type="button" class="f2-btn ombres-level-btn ombres-level-btn--primary" data-action="pd-comencar">COMENÇAR</button>`;
   return `<div class="dif-ready dif-ready--detectiu-entry dif-ready--ombres-entry" role="region" aria-labelledby="${titleId}"><div class="dif-ready-card"><p id="${titleId}" class="dif-ready-title">EL PETIT DETECTIU</p><span class="visually-hidden">EL PETIT DETECTIU</span>${pdPrepStageHtml()}${pdPrepGuideHtml()}<div class="dif-ready-btns ombres-level-btns ombres-level-btns--entry"><div class="ombres-level-btns-primary">${primary}</div></div></div></div>`;
 }
-function pdComencar() {
+function pdPickAdventureHtml() {
+  const defs = pdCfg().aventures || [
+    { id: '1', titol: 'PRIMERS MISTERIS', subtitol: '15 CASOS' },
+    { id: '2', titol: 'NOUS MISTERIS', subtitol: '9 CASOS' }
+  ];
+  const btns = defs
+    .map((av, i) => {
+      const id = strip(av.id);
+      const sub = strip(av.subtitul || av.subtitol || '');
+      const label = sub ? `${strip(av.titol || '')} · ${sub}` : strip(av.titol || '');
+      const kind = i === 0 ? 'primary' : 'secondary';
+      return typeof ombresLevelBtn === 'function'
+        ? ombresLevelBtn(label, `pd-pick-aventura-${id}`, kind)
+        : `<button type="button" class="f2-btn ombres-level-btn ombres-level-btn--${kind}" data-action="pd-pick-aventura-${id}">${label}</button>`;
+    })
+    .join('');
+  const titleId = 'pd-pick-title';
+  return `<div class="dif-ready dif-ready--detectiu-entry dif-ready--detectiu-pick dif-ready--ombres-entry" role="region" aria-labelledby="${titleId}"><div class="dif-ready-card"><p class="dif-ready-game">EL PETIT DETECTIU</p><p id="${titleId}" class="dif-ready-title">TRIA UNA AVENTURA</p><div class="dif-ready-btns ombres-level-btns ombres-level-btns--entry"><div class="ombres-level-btns-primary"><div class="ombres-level-pick pd-pick-aventures">${btns}</div></div></div></div></div>`;
+}
+function pdPickAventura(id) {
+  const sid = strip(id);
+  if (!pdAventuraDef(sid)) return;
+  jocs.detectiu.adventureId = sid;
   jocs.detectiu.phase = 'play';
+  jocs.detectiu.caseIndex = 0;
+  jocs.detectiu.solved = new Set();
+  jocs.detectiu.revealed = new Set();
   pdClearState();
+  render();
+}
+function pdComencar() {
+  if (jocs.detectiu.phase !== 'prep') return;
+  jocs.detectiu.adventureId = null;
+  jocs.detectiu.phase = 'pickAdventure';
   render();
 }
 
@@ -91,8 +143,14 @@ function pdLayoutBox(name, fallbacks) {
   if (box.height != null) parts.push(`height:${box.height}`);
   return parts.join(';');
 }
-function pdCasosActius() {
+function pdCasosActivos() {
   return (pdCfg().casos || []).filter(Boolean);
+}
+function pdCasosActius() {
+  const all = pdCasosActivos();
+  const adv = jocs.detectiu.adventureId;
+  if (!adv) return all.filter(c => pdAventuraCas(c) === '1');
+  return all.filter(c => pdAventuraCas(c) === strip(adv));
 }
 function pdCasoActual() {
   const list = pdCasosActius();
@@ -168,6 +226,7 @@ function resetDetectiu() {
   jocs.detectiu.solved = new Set();
   jocs.detectiu.revealed = new Set();
   jocs.detectiu._lastPick = '';
+  jocs.detectiu.adventureId = null;
   jocs.detectiu.phase = 'prep';
 }
 function ensureDetectiu(cb) {
@@ -235,6 +294,10 @@ function pdCompDecorHtml(ev) {
   if (d === 'boto-rosa') return '<span class="pd-comp-decor pd-comp-decor--boto-rosa" aria-hidden="true"></span>';
   if (d === 'punta-fina') return '<span class="pd-comp-decor pd-comp-decor--punta-fina" aria-hidden="true"></span>';
   if (d === 'lleugera') return '<span class="pd-comp-decor pd-comp-decor--lleugera" aria-hidden="true"></span>';
+  if (d === 'porta-tancada') return '<span class="pd-comp-decor pd-comp-decor--porta-tancada" aria-hidden="true"></span>';
+  if (d === 'blau') return '<span class="pd-comp-decor pd-comp-decor--blau" aria-hidden="true"></span>';
+  if (d === 'aigua') return '<span class="pd-comp-decor pd-comp-decor--aigua" aria-hidden="true"></span>';
+  if (d === 'coa') return '<span class="pd-comp-decor pd-comp-decor--coa" aria-hidden="true"></span>';
   return '';
 }
 function pdClueMediaHtml(ev, caso) {
@@ -404,6 +467,9 @@ function pdWrongBannerHtml() {
 }
 function pdFinalStageHtml() {
   const bg = pdFonsUrl();
+  const av = pdAventuraDef(jocs.detectiu.adventureId || '1') || {};
+  const finT = strip(av.finalTitol || 'HAS RESOLT TOTS ELS CASOS!');
+  const finS = strip(av.finalSub || 'ETS UNA GRAN DETECTIU!');
   const rosset = pdAssetPath(
     'rosset-detectiu-celebrant',
     'imagenes/jocs-detectiu/rosset-detectiu-celebrant.webp'
@@ -418,8 +484,8 @@ function pdFinalStageHtml() {
     <div class="pd-final-celebration" role="status" aria-live="polite">
       <div class="pd-final-card">
         <p class="pd-final-badge" aria-hidden="true"><img src="${strip(badge)}" alt=""><span>MOLT BÉ!</span></p>
-        <p class="pd-final-title">HAS RESOLT TOTS ELS CASOS!</p>
-        <p class="pd-final-sub">ETS UNA GRAN DETECTIU!</p>
+        <p class="pd-final-title">${finT}</p>
+        <p class="pd-final-sub">${finS}</p>
         <div class="pd-win-sparkles pd-final-sparkles" aria-hidden="true"><span>✦</span><span>✦</span><span>✦</span></div>
       </div>
     </div>
@@ -457,9 +523,28 @@ function pdBackBtn() {
     ? ombresLevelBtn('← TORNA A LA LUPA', 'pd-back-lupa', 'secondary')
     : f2btn('← TORNA A LA LUPA', 'pd-back-lupa');
 }
+function pdContinuaNousMisteris() {
+  pdPickAventura('2');
+}
 function pdFooterActions() {
   const back = pdBackBtn();
-  if (jocs.detectiu.caseIndex >= pdCasosActius().length) return back;
+  const list = pdCasosActius();
+  if (jocs.detectiu.caseIndex >= list.length) {
+    const avId = strip(jocs.detectiu.adventureId || '1');
+    if (avId === '1' && pdAventuraDef('2')) {
+      const lbl = strip(
+        pdCfg().continuaNousMisteris ||
+          pdCfg().bridgeAv2Btn ||
+          'CONTINUAR AMB ELS NOUS MISTERIS'
+      );
+      const cont =
+        typeof ombresLevelBtn === 'function'
+          ? ombresLevelBtn(lbl, 'pd-continua-aventura-2', 'primary')
+          : f2btn(lbl, 'pd-continua-aventura-2');
+      return `${cont}${back}`;
+    }
+    return back;
+  }
   const caso = pdCasoActual();
   if (jocs.detectiu.showWin && caso) {
     const hasNext = jocs.detectiu.caseIndex < pdCasosActius().length - 1;
@@ -474,17 +559,18 @@ function pdDetectiuPrepActions() {
     : f2btn('← TORNA A LA LUPA', 'pd-back-lupa');
 }
 function jocsDetectiuF2Scene(stageHtml, hint, prog, prep) {
-  const prepCls = prep ? ' f2-scene--detectiu-prep' : '';
-  const sceneBg = prep
+  const access = prep === true || prep === 'access' || pdIsAccessPhase();
+  const prepCls = access ? ' f2-scene--detectiu-prep' : '';
+  const sceneBg = access
     ? ` style="background-image:linear-gradient(90deg,#1d1536c4,#1d1536b8),url('${IMG('torre')}')"`
     : '';
   const progHtml = prog ? `<span class="pd-head-prog">${strip(prog)}</span>` : '';
-  const head = prep
+  const head = access
     ? ''
     : `<div class="pd-head"><span class="pd-head-title">EL PETIT DETECTIU</span>${progHtml}</div>`;
-  const cap = prep || !hint ? '' : `<p>${strip(hint)}</p>`;
-  const actions = prep ? pdDetectiuPrepActions() : pdFooterActions();
-  const storyCls = prep ? ' f2-story--detectiu-prep' : '';
+  const cap = access || !hint ? '' : `<p>${strip(hint)}</p>`;
+  const actions = access ? pdDetectiuPrepActions() : pdFooterActions();
+  const storyCls = access ? ' f2-story--detectiu-prep' : '';
   return `<div class="f2-scene f2-scene--detectiu jocs-detectiu${prepCls}"${sceneBg}>${topbar(state.place)}<div class="f2-window f2-window--detectiu">${head}<div class="f2-illustrated f2-illustrated--detectiu">${stageHtml}</div><div class="f2-story${storyCls}" aria-live="polite">${cap}</div><div class="f2-actions f2-actions--detectiu">${actions}</div></div></div>`;
 }
 function jocsDetectiuScene() {
@@ -496,6 +582,9 @@ function jocsDetectiuScene() {
   }
   if (jocs.detectiu.phase === 'prep') {
     return jocsDetectiuF2Scene(pdPrepEntryHtml(), '', '', true);
+  }
+  if (jocs.detectiu.phase === 'pickAdventure') {
+    return jocsDetectiuF2Scene(pdPickAdventureHtml(), '', '', true);
   }
   const list = pdCasosActius();
   if (!list.length) {
@@ -587,6 +676,7 @@ function pdSeguentCas() {
 function pdLeaveScene() {
   pdClearState();
   jocs.detectiu.phase = 'prep';
+  jocs.detectiu.adventureId = null;
   go('jocsLupa');
 }
 

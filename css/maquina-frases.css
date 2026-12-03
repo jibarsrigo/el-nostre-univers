@@ -1,0 +1,437 @@
+/* LA MÀQUINA DE FER FRASES — V2 revisió */
+.f2-scene--maquina-frases.f2-scene--mf-prep {
+  align-items: center;
+  padding: 52px 10px 14px;
+}
+.f2-scene--maquina-frases.f2-scene--mf-prep .f2-window {
+  width: min(560px, 94%);
+  max-height: fit-content;
+  flex: 0 0 auto;
+  padding: 0;
+  gap: 0;
+  overflow: visible;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+}
+.f2-scene--maquina-frases.f2-scene--mf-prep .f2-heading,
+.f2-scene--maquina-frases.f2-scene--mf-prep .f2-story {
+  display: none;
+}
+.f2-scene--maquina-frases .f2-window--maquina-frases {
+  width: min(98%, 1140px);
+  max-height: calc(100dvh - 56px);
+  overflow: hidden;
+}
+.f2-scene--maquina-frases .f2-illustrated--maquina-frases {
+  flex-direction: column;
+  align-items: center;
+  min-height: 0;
+  overflow: hidden;
+}
+.dif-ready--mf-entry .dif-ready-card {
+  gap: clamp(8px, 1.6vh, 14px);
+  padding: clamp(14px, 2.8vw, 22px) clamp(12px, 2.6vw, 18px);
+  width: min(96%, 480px);
+}
+.mf-prep-thumb-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 0 auto;
+}
+.mf-prep-thumb {
+  display: block;
+  max-width: min(94%, 280px);
+  max-height: min(20vh, 180px);
+  object-fit: cover;
+  border: 3px solid #e6bb7d;
+  border-radius: 12px;
+  box-shadow: 0 4px 22px rgba(0, 0, 0, 0.5);
+}
+.mf-title {
+  margin: 0 0 4px;
+  font-size: clamp(15px, 2vw, 20px);
+  color: #ffe4a8;
+  text-align: center;
+}
+.mf-play-wrap {
+  width: 100%;
+  margin: 0 auto;
+}
+.mf-play-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: clamp(4px, 0.8vh, 8px);
+  width: 100%;
+}
+.mf-play-top {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4px, 0.6vh, 6px);
+  width: 100%;
+}
+.mf-play-mid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(8px, 1.2vw, 14px);
+  align-items: start;
+  width: 100%;
+}
+.mf-case-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+.mf-case-toggle .ombres-level-btn {
+  min-width: min(46%, 200px);
+}
+.mf-phrase {
+  margin: 0;
+  padding: clamp(6px, 1vw, 10px) clamp(10px, 1.6vw, 14px);
+  width: 100%;
+  text-align: center;
+  font-size: clamp(17px, 2.2vw, 26px);
+  font-weight: 900;
+  line-height: 1.15;
+  color: #fff8e8;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+  border-radius: 12px;
+  background: linear-gradient(90deg, rgba(42, 24, 56, 0.82), rgba(30, 16, 48, 0.88));
+  border: 2px solid #c99a4a;
+}
+.mf-stage {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  aspect-ratio: 16 / 10;
+  max-height: min(36vh, 300px);
+  margin: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(80, 50, 100, 0.5), transparent 55%),
+    radial-gradient(ellipse at 50% 30%, #4a3058, #120a20 78%);
+  border: 3px solid #8a6a3a;
+  box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.45), 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+.mf-curtain {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 14%;
+  background: linear-gradient(180deg, #4a1028, #2a0818 40%, transparent);
+  z-index: 1;
+  pointer-events: none;
+}
+.mf-stage--closed .mf-char,
+.mf-stage--closed .mf-fx,
+.mf-stage--closed .mf-pop {
+  visibility: hidden;
+  opacity: 0;
+}
+.mf-char {
+  position: absolute;
+  left: 34%;
+  bottom: 10%;
+  width: clamp(72px, 28%, 140px);
+  height: auto;
+  transform: translateX(-50%);
+  z-index: 2;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+}
+.mf-fx {
+  position: absolute;
+  pointer-events: none;
+  z-index: 3;
+}
+.mf-fx--obj {
+  opacity: 0;
+}
+.mf-fx--grow {
+  left: 72%;
+  bottom: 18%;
+  width: clamp(56px, 22%, 120px);
+  transform: translateX(-50%) scale(0.35);
+}
+.mf-fx--onHead {
+  left: 50%;
+  top: 8%;
+  width: clamp(44px, 16%, 80px);
+  bottom: auto;
+  transform: translate(-50%, 0) rotate(-6deg);
+  transform-origin: 50% 100%;
+}
+.mf-stage[data-mf-who='nus'] .mf-fx--onHead {
+  left: 34%;
+  top: 6%;
+}
+.mf-stage[data-mf-who='troc'] .mf-fx--onHead {
+  left: 34%;
+  top: 4%;
+  width: clamp(40px, 14%, 72px);
+}
+.mf-stage[data-mf-who='laia'] .mf-fx--onHead {
+  left: 34%;
+  top: 10%;
+}
+.mf-fx--rain {
+  width: clamp(28px, 8%, 52px);
+  top: -18%;
+  opacity: 0;
+}
+.mf-pop {
+  position: absolute;
+  right: 10%;
+  top: 38%;
+  z-index: 9;
+  font-size: clamp(28px, 6vw, 48px);
+  font-weight: 900;
+  color: #fff2a0;
+  text-shadow: 0 0 16px #ffaa00, 0 3px 0 #5a3010;
+  animation: mf-pop-burst 0.55s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes mf-pop-burst {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.35);
+  }
+  100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+}
+.mf-sfx {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  z-index: 8;
+  margin: 0;
+  transform: translateX(-50%);
+  font-size: clamp(20px, 3.5vw, 38px);
+  font-weight: 900;
+  color: #ffe08a;
+  text-shadow: 0 0 12px #ffd050, 0 3px 0 #5a3010;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+.mf-stage--play.mf-stage[data-mf-family='grow'] .mf-fx--grow {
+  animation: mf-grow-obj 2.1s ease forwards;
+}
+.mf-stage--play.mf-stage[data-mf-family='onHead'] .mf-fx--onHead {
+  animation: mf-onhead-obj 2s ease forwards;
+}
+.mf-stage--play.mf-stage[data-mf-family='onHead'] .mf-char {
+  animation: mf-onhead-wobble 2s ease-in-out forwards;
+}
+.mf-stage--play.mf-stage[data-mf-family='rain'] .mf-fx--rain {
+  animation: mf-rain-drop 2.4s ease-in forwards;
+}
+.mf-stage--play.mf-stage[data-mf-family='rain'] .mf-fx--rain[data-mf-rain='1'] {
+  animation-delay: 0.06s;
+}
+.mf-stage--play.mf-stage[data-mf-family='rain'] .mf-fx--rain[data-mf-rain='2'] {
+  animation-delay: 0.12s;
+}
+.mf-stage--play.mf-stage[data-mf-family='rain'] .mf-fx--rain[data-mf-rain='3'] {
+  animation-delay: 0.18s;
+}
+.mf-stage--play.mf-stage[data-mf-family='rain'] .mf-fx--rain[data-mf-rain='4'] {
+  animation-delay: 0.08s;
+}
+.mf-stage--play.mf-stage[data-mf-family='rain'] .mf-fx--rain[data-mf-rain='5'] {
+  animation-delay: 0.22s;
+}
+.mf-stage--play.mf-stage[data-mf-family='rain'] .mf-fx--rain[data-mf-rain='6'] {
+  animation-delay: 0.14s;
+}
+.mf-stage--play.mf-stage[data-mf-family='rain'] .mf-fx--rain[data-mf-rain='7'] {
+  animation-delay: 0.26s;
+}
+.mf-stage--play.mf-stage[data-mf-family='rain'] .mf-fx--rain[data-mf-rain='8'] {
+  animation-delay: 0.1s;
+}
+.mf-stage--play.mf-stage[data-mf-family='rain'] .mf-fx--rain[data-mf-rain='9'] {
+  animation-delay: 0.2s;
+}
+@keyframes mf-grow-obj {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.25);
+  }
+  30% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.1);
+  }
+  55% {
+    transform: translateX(-50%) scale(2.4);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) scale(2.15);
+  }
+}
+@keyframes mf-onhead-obj {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 70px) scale(0.45) rotate(12deg);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1.05) rotate(-8deg);
+  }
+  75% {
+    transform: translate(-50%, -4px) scale(1) rotate(6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1) rotate(-4deg);
+  }
+}
+@keyframes mf-onhead-wobble {
+  55%,
+  100% {
+    transform: translateX(-50%) rotate(0deg);
+  }
+  62% {
+    transform: translateX(-50%) rotate(-3deg);
+  }
+  70% {
+    transform: translateX(-50%) rotate(3deg);
+  }
+  78% {
+    transform: translateX(-50%) rotate(-2deg);
+  }
+}
+@keyframes mf-rain-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  8% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+    transform: translateY(105%) rotate(22deg) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(108%) rotate(18deg) scale(0.95);
+  }
+}
+.mf-stage--hold.mf-stage[data-mf-family='grow'] .mf-fx--grow {
+  opacity: 1;
+  transform: translateX(-50%) scale(2.15);
+}
+.mf-stage--hold.mf-stage[data-mf-family='onHead'] .mf-fx--onHead {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1) rotate(-4deg);
+}
+.mf-stage--hold.mf-stage[data-mf-family='rain'] .mf-fx--rain {
+  opacity: 1;
+  transform: translateY(108%) rotate(18deg) scale(0.95);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mf-stage--play.mf-stage[data-mf-family='grow'] .mf-fx--grow,
+  .mf-stage--play.mf-stage[data-mf-family='onHead'] .mf-fx--onHead,
+  .mf-stage--play.mf-stage[data-mf-family='onHead'] .mf-char,
+  .mf-stage--play.mf-stage[data-mf-family='rain'] .mf-fx--rain,
+  .mf-pop {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+  }
+  .mf-stage--play.mf-stage[data-mf-family='grow'] .mf-fx--grow {
+    opacity: 1;
+    transform: translateX(-50%) scale(2.15);
+  }
+  .mf-stage--play.mf-stage[data-mf-family='onHead'] .mf-fx--onHead {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1) rotate(-4deg);
+  }
+  .mf-stage--play.mf-stage[data-mf-family='rain'] .mf-fx--rain {
+    opacity: 1;
+    transform: translateY(108%) rotate(18deg);
+  }
+}
+.mf-slots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(5px, 0.9vw, 10px);
+  width: 100%;
+}
+.mf-slot-col-title {
+  margin: 0 0 3px;
+  font-size: clamp(13px, 1.65vw, 16px);
+  font-weight: 800;
+  color: #e8c860;
+  text-align: center;
+}
+.mf-slot-col-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.mf-slot-btn {
+  width: 100%;
+  padding: clamp(6px, 1vw, 9px) clamp(4px, 0.8vw, 8px);
+  border-radius: 10px;
+  border: 2px solid #6d4e9a;
+  background: rgba(24, 14, 38, 0.92);
+  color: #f4ecff;
+  font-size: clamp(13px, 1.55vw, 17px);
+  font-weight: 800;
+  line-height: 1.12;
+  cursor: pointer;
+}
+.mf-slot-btn--on {
+  border-color: #ffe08a;
+  background: linear-gradient(180deg, #4c2f68, #2e1a44);
+  box-shadow: 0 0 0 2px rgba(255, 224, 138, 0.35);
+  color: #ffecc4;
+}
+.mf-slot-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.mf-progress {
+  margin: 0;
+  font-size: clamp(12px, 1.4vw, 14px);
+  font-weight: 800;
+  color: #d8c4ff;
+  text-align: center;
+}
+.mf-play-btns {
+  width: min(100%, 520px);
+  margin: 0 auto;
+}
+.mf-done-sub {
+  margin: 0 0 8px;
+  font-size: clamp(14px, 2vw, 18px);
+  font-weight: 800;
+  color: #fff4d8;
+  line-height: 1.25;
+}
+.jocs-lupa-menu--monster .jocs-lupa-card {
+  min-height: clamp(110px, 18vh, 156px);
+}
+@media (max-width: 860px) {
+  .mf-play-mid {
+    grid-template-columns: 1fr;
+  }
+  .mf-stage {
+    max-height: min(32vh, 260px);
+  }
+}
+@media (max-width: 720px) {
+  .mf-slots {
+    grid-template-columns: 1fr;
+  }
+}

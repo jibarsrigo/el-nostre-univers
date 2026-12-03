@@ -1,6 +1,6 @@
 # CONTINUITAT — EL PETIT DETECTIU
 
-**Estat:** Branca `desenvolupament` · **12 casos actius** D01–D12 · Art Jose aprovat (fons + postures + thumb Context).
+**Estat:** Branca `desenvolupament` · **24 casos** en dues aventures (**15 + 9**) · Art Jose aprovat (fons + postures + thumb Context).
 
 ## Art al repo (aprovat)
 
@@ -18,13 +18,13 @@ Còpia: `docs/media/petit-detectiu/` (+ `evidencies/`). ZIP local inclou fons, R
 ## Intro (patró Ombres)
 
 - Fase `prep` abans del joc: `dif-ready--detectiu-entry dif-ready--ombres-entry` + classes **Ombres** (`dif-ready-card`, `ombres-prep-guide`, `ombres-level-btn`).
-- Títol **EL PETIT DETECTIU** · bombeta «DESCOBREIX LES PISTES I RESOL EL MISTERI!» · **COMENÇAR** (`pd-comencar`) · peu **TORNA A LA LUPA**.
+- Títol **EL PETIT DETECTIU** · targetes daurades **PRIMERS MISTERIS** / **NOUS MISTERIS** (`pd-pick-aventura-1` / `2`) · bombeta Rosset · **COMENÇAR** (`pd-comencar`, desactivat fins triar aventura) · peu **TORNA A LA LUPA**.
 - Il·lustració: `jocs-detectiu-thumb-lupa.webp` (Rosset ja al WebP; **sense overlay** duplicat).
 - Al costat del globus: Rosset **investigant** petit (`ombres-prep-friend`, patró Ombres Trapelles).
 
 ## Refinament UI (02/12)
 
-- Sense IDs a pantalla; progrés «CAS N DE 12».
+- Sense IDs a pantalla; progrés independent per aventura («CAS N DE 15» o «DE 9»).
 - Motor: `composicio`, regles `exclouAtributs` / `interseccioConjunt`, petjades sota resposta, placa vertical D12.
 - Columna esquerra: pregunta **just sobre** Rosset (moqueta).
 - **D01:** orelles + cua + pastanaga (retalls conill).
