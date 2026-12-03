@@ -24,8 +24,15 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | `3a49741` |
+| **SHA complet** | `ce3f5a6` |
 | **Branca** | `desenvolupament` · **sense merge** `main` en aquest lot |
+
+## Changelog (marco prep + pont av1, 03/12)
+
+- **Prep:** `pd-prep-stage` `fit-content` — marco daurat ajustat a la miniatura (sense franges laterals amples).
+- **Final av1:** `CONTINUAR AMB ELS NOUS MISTERIS` (groc) → aventura 2 / D16; lila `← TORNA A LA LUPA`.
+- Captures: `intro/00-intro-prep-detectiu-*`, `flux/final-15-casos-*` (finestra amb dos botons).
+- `pd_flow_aventures_test.py` + checks pont `pd-continua-aventura-2`.
 
 ## Changelog (prep contracte pantalla accés, 03/12)
 
