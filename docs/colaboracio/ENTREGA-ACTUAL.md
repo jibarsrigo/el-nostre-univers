@@ -24,7 +24,7 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | `ce524ee` |
+| **SHA complet** | `3a49741` |
 | **Branca** | `desenvolupament` · **sense merge** `main` en aquest lot |
 
 ## Changelog (prep contracte pantalla accés, 03/12)
