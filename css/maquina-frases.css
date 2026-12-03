@@ -196,8 +196,22 @@
   width: clamp(72px, 28%, 140px);
   height: auto;
   transform: translateX(-50%);
+  transform-origin: 50% 100%;
   z-index: 2;
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+}
+/* Cap alineat amb En Troc (referència més alta) */
+.mf-stage[data-mf-who='troc'] .mf-char {
+  bottom: 10%;
+  width: clamp(72px, 28%, 140px);
+}
+.mf-stage[data-mf-who='nus'] .mf-char {
+  bottom: 23%;
+  width: clamp(64px, 24.5%, 124px);
+}
+.mf-stage[data-mf-who='laia'] .mf-char {
+  bottom: 16.5%;
+  width: clamp(69px, 26.5%, 131px);
 }
 .mf-fx {
   position: absolute;
@@ -223,16 +237,18 @@
 }
 .mf-stage[data-mf-who='nus'] .mf-fx--onHead {
   left: 34%;
-  top: 11%;
+  top: 4%;
+  width: clamp(38px, 13.5%, 70px);
 }
 .mf-stage[data-mf-who='troc'] .mf-fx--onHead {
   left: 34%;
-  top: 9%;
+  top: 4%;
   width: clamp(40px, 14%, 72px);
 }
 .mf-stage[data-mf-who='laia'] .mf-fx--onHead {
   left: 34%;
-  top: 14%;
+  top: 4%;
+  width: clamp(38px, 13.5%, 70px);
 }
 .mf-fx--rain {
   width: clamp(28px, 8%, 52px);
