@@ -370,6 +370,7 @@
 @keyframes mf-rain-drop {
   0% {
     opacity: 0;
+    top: -18%;
     transform: translateY(0) rotate(0deg) scale(1);
   }
   8% {
@@ -377,11 +378,13 @@
   }
   88% {
     opacity: 1;
-    transform: translateY(105%) rotate(22deg) scale(1);
+    top: 64%;
+    transform: translateY(0) rotate(22deg) scale(1);
   }
   100% {
     opacity: 1;
-    transform: translateY(108%) rotate(18deg) scale(0.95);
+    top: 68%;
+    transform: translateY(0) rotate(18deg) scale(0.95);
   }
 }
 .mf-stage--hold.mf-stage[data-mf-family='grow'] .mf-fx--grow {
@@ -394,7 +397,8 @@
 }
 .mf-stage--hold.mf-stage[data-mf-family='rain'] .mf-fx--rain {
   opacity: 1;
-  transform: translateY(108%) rotate(18deg) scale(0.95);
+  top: 68%;
+  transform: translateY(0) rotate(18deg) scale(0.95);
 }
 @media (prefers-reduced-motion: reduce) {
   .mf-stage--play.mf-stage[data-mf-family='grow'] .mf-fx--grow,
@@ -415,7 +419,8 @@
   }
   .mf-stage--play.mf-stage[data-mf-family='rain'] .mf-fx--rain {
     opacity: 1;
-    transform: translateY(108%) rotate(18deg);
+    top: 68%;
+    transform: translateY(0) rotate(18deg) scale(0.95);
   }
 }
 .mf-slots {
