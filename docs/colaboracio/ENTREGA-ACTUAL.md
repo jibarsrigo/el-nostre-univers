@@ -25,7 +25,7 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | `da3ce13` (`da3ce13a9258f30c2982992edbf0a3ae7468193f`) |
+| **SHA complet** | `1f5a0c2` (joc `b9a5e50` + evidències validació) |
 | **Branca** | `desenvolupament` · **sense merge** `main` en aquest lot |
 
 ## Changelog (LA MÀQUINA DE FER FRASES V1, 03/12)
