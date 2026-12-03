@@ -144,7 +144,8 @@
   background: rgba(24, 12, 38, 0.42);
 }
 
-.f2-scene--traductor-acces {
+.f2-scene--traductor-acces,
+.f2-scene--traductor-stage-full {
   align-items: stretch;
   padding: 52px 0 8px;
   overflow: hidden;
@@ -152,7 +153,8 @@
   background-position: center;
 }
 
-.f2-scene--traductor-acces .f2-window--traductor {
+.f2-scene--traductor-acces .f2-window--traductor,
+.f2-scene--traductor-stage-full .f2-window--traductor {
   width: 100%;
   max-width: none;
   flex: 1;
@@ -171,7 +173,8 @@
   background: transparent;
 }
 
-.f2-scene--traductor-acces .f2-illustrated--traductor {
+.f2-scene--traductor-acces .f2-illustrated--traductor,
+.f2-scene--traductor-stage-full .f2-illustrated--traductor {
   flex: 1;
   min-height: 0;
   max-height: none;
@@ -179,7 +182,8 @@
   justify-content: stretch;
 }
 
-.f2-scene--traductor-acces .tm-app {
+.f2-scene--traductor-acces .tm-app,
+.f2-scene--traductor-stage-full .tm-app {
   flex: 1;
   width: 100%;
   min-height: 0;
@@ -187,7 +191,8 @@
   justify-content: stretch;
 }
 
-.tm-stage-wrap--acces {
+.tm-stage-wrap--acces,
+.tm-stage-wrap--full {
   width: 100%;
   height: 100%;
   max-width: none;
@@ -198,9 +203,11 @@
 }
 
 .tm-stage-wrap--acces .tm-p1,
-.tm-stage-wrap--acces .tm-p2 {
+.tm-stage-wrap--acces .tm-p2,
+.tm-stage-wrap--full .tm-p3 {
   width: 100%;
   height: 100%;
+  min-height: 100%;
   border-radius: 0;
   background: transparent;
 }
@@ -448,7 +455,9 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   pointer-events: none;
+  z-index: 0;
 }
 
 .tm-hud {

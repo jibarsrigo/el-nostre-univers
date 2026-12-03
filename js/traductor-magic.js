@@ -297,6 +297,7 @@
     function setScreen(name) {
       screen = name;
       const acces = name === "p1" || name === "p2";
+      const fullStage = acces || name === "p3";
       screenP1.classList.toggle("is-active", name === "p1");
       screenP2.classList.toggle("is-active", name === "p2");
       screenP3.classList.toggle("is-active", name === "p3");
@@ -304,9 +305,11 @@
       const scene = root.closest(".f2-scene--traductor");
       if (scene) {
         scene.classList.toggle("f2-scene--traductor-acces", acces);
+        scene.classList.toggle("f2-scene--traductor-stage-full", fullStage);
         applyTraductorSceneBg(scene);
       }
       stageWrap.classList.toggle("tm-stage-wrap--acces", acces);
+      stageWrap.classList.toggle("tm-stage-wrap--full", fullStage);
     }
 
     function levelName(n) {
