@@ -1,4 +1,4 @@
-# ENTREGA ACTUAL — branca `desenvolupament`
+# ENTREGA ACTUAL — branca `main` (GitHub Pages)
 
 **Hub col·laboració · tot El Nostre Univers** · Repo: [jibarsrigo/el-nostre-univers](https://github.com/jibarsrigo/el-nostre-univers)
 
@@ -14,8 +14,8 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Activitat / àmbit | Estat | Següent |
 |-------------------|--------|---------|
-| **EL PETIT DETECTIU** | **15 casos** D01–D15 (lot D13–D15 ChatGPT 03/12) | Revisió ChatGPT; **pendent merge `main`** (Jose) |
-| **`main` / GitHub Pages** | Merge autoritzat **02/12** (1a onada: Petit Detectiu + poliment visual) | **No** publica el lot pedagògic/revisió pistes en revisió a `desenvolupament` |
+| **EL PETIT DETECTIU** | **15 casos** D01–D15 (lot D13–D15 ChatGPT 03/12) | Revisió ChatGPT / proves a Pages |
+| **`main` / GitHub Pages** | **Merge `desenvolupament` → `main`** (03/12) · 15 casos + lot revisió | https://jibarsrigo.github.io/el-nostre-univers/ (1–5 min després del push) |
 | **Hub documentació** | Flux universal + arrancada ChatGPT | Mantenir ENTREGA/SHA després de cada push |
 | **Cua implementació Cursor** | Buida (lot revisió final ChatGPT tancat) | Nou feedback → INSTRUCCIONS |
 | **Altres jocs (Ombres, Dif, …)** | Estables a `main` | Només si nou CONTINUITAT-* i encàrrec explícit |
@@ -24,8 +24,8 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | `fdf40b0` |
-| **Branca** | `desenvolupament` · **sense merge** `main` en aquest lot |
+| **SHA complet** | `ee087a5` |
+| **Branca** | `main` · merge `desenvolupament` (03/12) |
 
 ## Changelog (D13–D15, 03/12)
 
@@ -47,8 +47,8 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 - **EL PETIT DETECTIU:** lot revisió final ChatGPT (D02, D04, D11 JSON + proves D03/D05–D09).
 - **Històric:** D04 petjada (`036748e`); lot revisió ChatGPT 02/12 (ítems A–B).
 - **Motor/UI:** `pdCompDecorHtml`; `pd-clue-label--in-card`; `data-pd-case` per estils per cas.
-- **Estat:** lot revisió implementat a `desenvolupament` (`8c1bcdb`); **pendent merge Jose** — encara no és públic a Pages.
-- **`main` / GitHub Pages:** pot contenir un merge **anterior** del **02/12** (primera onada Petit Detectiu + lot de poliment visual); **no** inclou el lot pedagògic / revisió de pistes del commit `6b69f39` i següents.
+- **Estat:** 15 casos + lot revisió a **`main`** (`ee087a5`); **públic** a GitHub Pages.
+- **Captures D13–D15:** `tot-revelat` dual viewport incloses al merge.
 - **Captures:** D02, D04, D11 `tot-revelat` regenerats (1366×768 + 1180×820); resta casos del lot anterior.
 - **Sense ZIP** entre xats; revisió via raw GitHub + PNG al repo.
 
@@ -68,9 +68,9 @@ Raw (exemple): `https://raw.githubusercontent.com/jibarsrigo/el-nostre-univers/d
 
 | # | Criteri | Estat |
 |---|---------|--------|
-| 1 | Dual viewport (1366×768 + 1180×820) casos D01–D12, intro Detectiu, final | ✅ |
+| 1 | Dual viewport (1366×768 + 1180×820) casos D01–D15, intro Detectiu, final | ✅ |
 | 2 | Menú Lupa amb **3 targetes** (Detectiu inclòs) | ✅ |
-| 3 | Flux D01…D12 revelat + final (+ encert/error opcional) | ✅ |
+| 3 | Flux D01…D15 revelat + final (+ encert/error opcional) | ✅ |
 | 4 | Coherència intro **Ombres** vs **Detectiu** | ✅ |
 
 ### Intro
@@ -93,9 +93,9 @@ Raw (exemple): `https://raw.githubusercontent.com/jibarsrigo/el-nostre-univers/d
 | `flux/encert-D01.png` | ✅ |
 | `flux/error-D02.png` | ✅ |
 
-### Casos D01–D12 (pistes + respostes revelades)
+### Casos D01–D15 (pistes + respostes revelades)
 
-Per cada `D01`…`D12`:
+Per cada `D01`…`D15`:
 
 | Patró | ✅ |
 |-------|---|
@@ -112,7 +112,7 @@ Arxius sense sufix de viewport (`D07-tot-revelat.png`, etc.): còpies legacy 136
 
 | Document | Raw |
 |----------|-----|
-| **ENTREGA (aquest)** | https://raw.githubusercontent.com/jibarsrigo/el-nostre-univers/desenvolupament/docs/colaboracio/ENTREGA-ACTUAL.md |
+| **ENTREGA (aquest)** | https://raw.githubusercontent.com/jibarsrigo/el-nostre-univers/main/docs/colaboracio/ENTREGA-ACTUAL.md |
 | Arranx ChatGPT | https://raw.githubusercontent.com/jibarsrigo/el-nostre-univers/desenvolupament/docs/colaboracio/ARRANX-CHATGPT.md |
 | Flux Jose/ChatGPT/Cursor | https://raw.githubusercontent.com/jibarsrigo/el-nostre-univers/desenvolupament/docs/colaboracio/FLUX-JOSE-CHATGPT-CURSOR.md |
 | Instruccions Cursor | https://raw.githubusercontent.com/jibarsrigo/el-nostre-univers/desenvolupament/docs/colaboracio/INSTRUCCIONS-CURSOR-PENDENTS.md |
