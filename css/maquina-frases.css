@@ -254,6 +254,7 @@
   width: clamp(28px, 8%, 52px);
   top: -18%;
   opacity: 0;
+  transform-origin: 50% 100%;
 }
 .mf-pop {
   position: absolute;
@@ -305,7 +306,7 @@
   animation: mf-onhead-wobble 2s ease-in-out forwards;
 }
 .mf-stage--play.mf-stage[data-mf-family='rain'] .mf-fx--rain {
-  animation: mf-rain-drop 2.4s ease-in forwards;
+  animation: mf-rain-drop 2.6s forwards;
 }
 .mf-stage--play.mf-stage[data-mf-family='rain'] .mf-fx--rain[data-mf-rain='1'] {
   animation-delay: 0.06s;
@@ -388,19 +389,39 @@
     opacity: 0;
     top: -18%;
     transform: translateY(0) rotate(0deg) scale(1);
+    animation-timing-function: ease-in;
   }
   8% {
     opacity: 1;
   }
-  88% {
+  46% {
     opacity: 1;
-    top: 64%;
-    transform: translateY(0) rotate(22deg) scale(1);
+    top: 76%;
+    transform: translateY(0) rotate(24deg) scale(1);
   }
+  48% {
+    top: 76%;
+    transform: translateY(6px) rotate(22deg) scale(0.92, 0.88);
+    animation-timing-function: ease-out;
+  }
+  54% {
+    top: 76%;
+    transform: translateY(-11px) rotate(20deg) scale(1.02, 1.03);
+  }
+  60% {
+    top: 76%;
+    transform: translateY(8px) rotate(19deg) scale(0.96, 0.93);
+  }
+  68% {
+    top: 76%;
+    transform: translateY(-4px) rotate(18deg) scale(1, 1);
+    animation-timing-function: ease-out;
+  }
+  78%,
   100% {
     opacity: 1;
-    top: 68%;
-    transform: translateY(0) rotate(18deg) scale(0.95);
+    top: 76%;
+    transform: translateY(8px) rotate(18deg) scale(0.95);
   }
 }
 .mf-stage--hold.mf-stage[data-mf-family='grow'] .mf-fx--grow {
@@ -413,8 +434,8 @@
 }
 .mf-stage--hold.mf-stage[data-mf-family='rain'] .mf-fx--rain {
   opacity: 1;
-  top: 68%;
-  transform: translateY(0) rotate(18deg) scale(0.95);
+  top: 76%;
+  transform: translateY(8px) rotate(18deg) scale(0.95);
 }
 @media (prefers-reduced-motion: reduce) {
   .mf-stage--play.mf-stage[data-mf-family='grow'] .mf-fx--grow,
@@ -435,8 +456,8 @@
   }
   .mf-stage--play.mf-stage[data-mf-family='rain'] .mf-fx--rain {
     opacity: 1;
-    top: 68%;
-    transform: translateY(0) rotate(18deg) scale(0.95);
+    top: 76%;
+    transform: translateY(8px) rotate(18deg) scale(0.95);
   }
 }
 .mf-slots {
