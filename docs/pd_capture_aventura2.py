@@ -11,10 +11,12 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs/colaboracio/captures/casos"
 INTRO = ROOT / "docs/colaboracio/captures/intro"
+FLUX = ROOT / "docs/colaboracio/captures/flux"
 OUT.mkdir(parents=True, exist_ok=True)
 INTRO.mkdir(parents=True, exist_ok=True)
 VIEWS = [(1366, 768, "1366x768"), (1180, 820, "1180x820")]
-CASE_IDS = [f"D{i:02d}" for i in range(16, 25)]
+CASE_IDS = [f"D{i:02d}" for i in range(16, 24)]
+FINAL_SHOTS = [("1", 15, "final-15-casos"), ("2", 9, "final-9-casos")]
 
 
 def nav_to_detectiu_prep(page):
@@ -52,6 +54,31 @@ def set_case_index(page, idx):
         idx,
     )
     time.sleep(0.2)
+
+
+def nav_back_to_detectiu_prep(page):
+    page.locator('[data-action="pd-back-lupa"]').click()
+    page.wait_for_selector('[data-action="jocs-lupa-detectiu"]', timeout=8000)
+    page.locator('[data-action="jocs-lupa-detectiu"]').click()
+    page.wait_for_selector('[data-action="pd-pick-aventura-1"]', timeout=15000)
+
+
+def capture_final_screen(page, adv, case_count):
+    FLUX.mkdir(parents=True, exist_ok=True)
+    page.locator(f'[data-action="pd-pick-aventura-{adv}"]').click()
+    page.locator('[data-action="pd-comencar"]').click()
+    page.wait_for_selector("[data-pd-root]", timeout=15000)
+    page.evaluate(
+        """(n) => {
+      jocs.detectiu.caseIndex = n;
+      jocs.detectiu.showWin = false;
+      render();
+    }""",
+        case_count,
+    )
+    page.wait_for_selector(".pd-final-title", timeout=10000)
+    page.wait_for_timeout(300)
+    return page.locator("[data-pd-root]")
 
 
 def reveal_all_clues(page, case_id):
@@ -93,6 +120,12 @@ def main():
                 stage.wait_for(timeout=10000)
                 path = OUT / f"{case_id}-tot-revelat-{tag}.png"
                 stage.screenshot(path=str(path))
+            nav_back_to_detectiu_prep(page)
+            for adv, count, stem in FINAL_SHOTS:
+                stage = capture_final_screen(page, adv, count)
+                stage.screenshot(path=str(FLUX / f"{stem}-{tag}.png"))
+                if adv != FINAL_SHOTS[-1][0]:
+                    nav_back_to_detectiu_prep(page)
             page.close()
         browser.close()
 

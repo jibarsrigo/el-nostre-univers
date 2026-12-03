@@ -14,7 +14,7 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Activitat / àmbit | Estat | Següent |
 |-------------------|--------|---------|
-| **EL PETIT DETECTIU** | **24 casos** · aventures **PRIMERS MISTERIS** D01–D15 + **NOUS MISTERIS** D16–D24 | Revisió ChatGPT; **pendent merge `main`** (Jose) |
+| **EL PETIT DETECTIU** | **24 casos** · revisió ChatGPT lot D16–D23 implementada (D01–D15 sense canvis de contingut) | Jose: revisió visual / **pendent merge `main`** |
 | **`main` / GitHub Pages** | Merge autoritzat **02/12** (1a onada: Petit Detectiu + poliment visual) | **No** publica el lot pedagògic/revisió pistes en revisió a `desenvolupament` |
 | **Hub documentació** | Flux universal + arrancada ChatGPT | Mantenir ENTREGA/SHA després de cada push |
 | **Cua implementació Cursor** | Buida (lot revisió final ChatGPT tancat) | Nou feedback → INSTRUCCIONS |
@@ -24,8 +24,16 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | `f378284` |
+| **SHA complet** | _pendent push (revisió 24 misteris D16–D23)_ |
 | **Branca** | `desenvolupament` · **sense merge** `main` en aquest lot |
+
+## Changelog (revisió ChatGPT 24 misteris, 03/12)
+
+- **D16–D23:** pistes, regles, copy i decors (`blau`, `aigua`, `coa`); final aventura 2 «ETS UNA DETECTIU EXPERTA!».
+- **D01–D15 / D24:** sense editar contingut de casos (D24 plaques/regles intactes).
+- **Decors nous:** `blau`, `aigua`, `coa` a `pdCompDecorHtml` + CSS.
+- **Captures:** `intro/00-intro-prep-aventures-*`, `casos/D16…D23-tot-revelat-*`, `flux/final-15-casos-*`, `flux/final-9-casos-*`.
+- **Proves:** `node docs/checks_petit_detectiu.cjs`, `python3 docs/pd_flow_aventures_test.py`.
 
 ## Changelog (D13–D15, 03/12)
 
@@ -44,7 +52,7 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 ## Estat actual
 
-- **EL PETIT DETECTIU:** lot revisió final ChatGPT (D02, D04, D11 JSON + proves D03/D05–D09).
+- **EL PETIT DETECTIU:** revisió ChatGPT **24 misteris** (D16–D23 + final av2 + captures dual viewport).
 - **Històric:** D04 petjada (`036748e`); lot revisió ChatGPT 02/12 (ítems A–B).
 - **Motor/UI:** `pdCompDecorHtml`; `pd-clue-label--in-card`; `data-pd-case` per estils per cas.
 - **Estat:** lot revisió implementat a `desenvolupament` (`8c1bcdb`); **pendent merge Jose** — encara no és públic a Pages.
@@ -55,8 +63,9 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 ## Proves
 
 ```text
-$ node docs/checks_jocs.cjs          → exit 0
-$ node docs/checks_petit_detectiu.cjs → exit 0
+$ node docs/checks_jocs.cjs              → exit 0
+$ node docs/checks_petit_detectiu.cjs    → exit 0
+$ python3 docs/pd_flow_aventures_test.py → exit 0
 ```
 
 ## Captures per revisió ChatGPT
@@ -79,6 +88,8 @@ Raw (exemple): `https://raw.githubusercontent.com/jibarsrigo/el-nostre-univers/d
 |--------|---|
 | `intro/00-intro-prep-1366x768.png` | ✅ |
 | `intro/00-intro-prep-1180x820.png` | ✅ |
+| `intro/00-intro-prep-aventures-1366x768.png` | ✅ |
+| `intro/00-intro-prep-aventures-1180x820.png` | ✅ |
 | `intro/ombres-intro-prep-1366x768.png` | ✅ |
 | `intro/ombres-intro-prep-1180x820.png` | ✅ |
 
@@ -90,8 +101,23 @@ Raw (exemple): `https://raw.githubusercontent.com/jibarsrigo/el-nostre-univers/d
 | `flux/lupa-menu-tres-targetes-1180x820.png` | ✅ |
 | `flux/final-12-casos-1366x768.png` | ✅ |
 | `flux/final-12-casos-1180x820.png` | ✅ |
+| `flux/final-15-casos-1366x768.png` | ✅ |
+| `flux/final-15-casos-1180x820.png` | ✅ |
+| `flux/final-9-casos-1366x768.png` | ✅ |
+| `flux/final-9-casos-1180x820.png` | ✅ |
 | `flux/encert-D01.png` | ✅ |
 | `flux/error-D02.png` | ✅ |
+
+### Casos D16–D23 (revisió 24 misteris)
+
+Per cada `D16`…`D23`:
+
+| Patró | ✅ |
+|-------|---|
+| `casos/DXX-tot-revelat-1366x768.png` | ✅ |
+| `casos/DXX-tot-revelat-1180x820.png` | ✅ |
+
+(`D24` sense canvis de contingut; captures anteriors al repo si n’hi ha.)
 
 ### Casos D01–D12 (pistes + respostes revelades)
 

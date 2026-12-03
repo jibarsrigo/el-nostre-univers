@@ -25,7 +25,7 @@
       "titol": "NOUS MISTERIS",
       "subtitol": "9 CASOS",
       "finalTitol": "HAS RESOLT TOTS ELS NOUS CASOS!",
-      "finalSub": "CONTINUES SENDO DETECTIU!"
+      "finalSub": "ETS UNA DETECTIU EXPERTA!"
     }
   ],
   "distribucioTipus": {
@@ -1176,11 +1176,11 @@
     {
       "id": "D16",
       "aventura": "2",
-      "titol": "EL MONSTRE DELS MIL BRASOS",
+      "titol": "MIL BRAÇOS",
       "nivell": 3,
       "tipus": "qui-es",
       "pregunta": "QUI ÉS EL MONSTRE?",
-      "context": "ALGÚ OMBRA MOLTS BRAÇOS.",
+      "context": "ALGÚ TÉ MOLTS DE BRAÇOS.",
       "rossetFrase": "COMPARA ELS DETALLS!",
       "correcteId": "nus",
       "revelacio": {
@@ -1191,39 +1191,71 @@
         {
           "id": "nus",
           "label": "EN NUS",
-          "asset": "imagenes/personatges/personatge-nus.webp"
+          "asset": "imagenes/personatges/personatge-nus.webp",
+          "atributs": [
+            "molts-bracos",
+            "color-blau",
+            "molts-pels"
+          ]
         },
         {
           "id": "troc",
           "label": "EN TROC",
-          "asset": "imagenes/personatges/personatge-troc.webp"
+          "asset": "imagenes/personatges/personatge-troc.webp",
+          "atributs": [
+            "color-gris",
+            "pocs-pels"
+          ]
         },
         {
           "id": "monstret",
           "label": "EL MONSTRET",
-          "asset": "imagenes/personatges/personatge-monstret.webp"
+          "asset": "imagenes/personatges/personatge-monstret.webp",
+          "atributs": [
+            "color-blau",
+            "pocs-pels"
+          ]
         }
       ],
       "evidencies": [
         {
           "id": "bracos",
-          "text": "MOLTS BRAÇOS",
+          "text": "TÉ MOLTS DE BRAÇOS",
           "tipus": "text-simbol",
           "textOnly": true
         },
         {
           "id": "blau",
-          "text": "VA DE BLAU",
-          "tipus": "recorte",
-          "asset": "imagenes/personatges/personatge-nus.webp",
-          "crop": "left top / 48%",
-          "zoom": 2.1
+          "text": "ÉS DE COLOR BLAU",
+          "tipus": "text-simbol",
+          "textOnly": true,
+          "decor": "blau"
         },
         {
-          "id": "suau",
-          "text": "PÈLS SUAUS",
+          "id": "pels",
+          "text": "TÉ MOLTS DE PÈLS",
           "tipus": "text-simbol",
           "textOnly": true
+        }
+      ],
+      "reglesDeduccio": [
+        {
+          "evidenciaId": "bracos",
+          "requereixAtributs": [
+            "molts-bracos"
+          ]
+        },
+        {
+          "evidenciaId": "blau",
+          "requereixAtributs": [
+            "color-blau"
+          ]
+        },
+        {
+          "evidenciaId": "pels",
+          "requereixAtributs": [
+            "molts-pels"
+          ]
         }
       ]
     },
@@ -1244,7 +1276,7 @@
       "candidats": [
         {
           "id": "pipa",
-          "label": "EN PIPA",
+          "label": "NA PIPA",
           "asset": "imagenes/personatges/personatge-pipa.webp",
           "atributs": [
             "te-cames"
@@ -1256,7 +1288,8 @@
           "asset": "imagenes/personatges/personatge-nacar.webp",
           "atributs": [
             "viu-mar",
-            "sense-cames"
+            "sense-cames",
+            "te-coa"
           ]
         },
         {
@@ -1276,11 +1309,11 @@
           "textOnly": true
         },
         {
-          "id": "silueta",
-          "text": "FORMA DEL CORAL",
-          "tipus": "silueta",
-          "asset": "imagenes/jocs-ombres/jocs-ombres-silueta-NACAR.webp",
-          "siluetaScale": 0.78
+          "id": "coa",
+          "text": "TÉ COA",
+          "tipus": "text-simbol",
+          "textOnly": true,
+          "decor": "coa"
         },
         {
           "id": "cames",
@@ -1301,6 +1334,12 @@
           "requereixAtributs": [
             "sense-cames"
           ]
+        },
+        {
+          "evidenciaId": "coa",
+          "requereixAtributs": [
+            "te-coa"
+          ]
         }
       ]
     },
@@ -1312,7 +1351,7 @@
       "tipus": "que-falta",
       "pregunta": "QUIN DOLÇ HI FALTA?",
       "context": "AL CARRETÓ FALTAVA UN DOLÇ.",
-      "rossetFrase": "MIRA EL SOPAR!",
+      "rossetFrase": "MIRA LES PISTES!",
       "correcteId": "magdalena",
       "revelacio": {
         "text": "FALTAVA LA MAGDALENA!",
@@ -1346,8 +1385,8 @@
       ],
       "evidencies": [
         {
-          "id": "tes",
-          "text": "HI HA UNA TESSA",
+          "id": "tassa",
+          "text": "HI HA UNA TASSA",
           "tipus": "objecte",
           "gran": true,
           "asset": "imagenes/univers-assets/obj-tassa-orelles.webp"
@@ -1359,8 +1398,8 @@
           "textOnly": true
         },
         {
-          "id": "pastis",
-          "text": "ÉS UN PASTÍS",
+          "id": "nofructa",
+          "text": "NO ÉS UNA FRUITA",
           "tipus": "text-simbol",
           "textOnly": true
         }
@@ -1369,13 +1408,14 @@
         {
           "evidenciaId": "dolc",
           "requereixAtributs": [
-            "dolç"
+            "dolç",
+            "pastis"
           ]
         },
         {
-          "evidenciaId": "pastis",
-          "requereixAtributs": [
-            "pastis"
+          "evidenciaId": "nofructa",
+          "exclouAtributs": [
+            "fruita"
           ]
         }
       ]
@@ -1386,7 +1426,7 @@
       "titol": "LA VISITA DE MITJANIT",
       "nivell": 3,
       "tipus": "qui-ha-passat",
-      "pregunta": "QUI HA VENUT DE NIT?",
+      "pregunta": "QUI HA VENGUT DE NIT?",
       "context": "UNA PETJADA A LA PORTA.",
       "rossetFrase": "COMPARA LES PETJADES!",
       "correcteId": "gat",
@@ -1402,7 +1442,7 @@
           "mostraPetjada": true,
           "petjadaAsset": "imagenes/jocs-detectiu/evidencies/petjades/pista-petjada-gat.webp",
           "atributs": [
-            "te-llac"
+            "te-ulleres"
           ]
         },
         {
@@ -1412,7 +1452,7 @@
           "mostraPetjada": true,
           "petjadaAsset": "imagenes/jocs-detectiu/evidencies/petjades/pista-petjada-gat.webp",
           "atributs": [
-            "sense-barret"
+            "sense-ulleres"
           ]
         },
         {
@@ -1438,8 +1478,8 @@
           "textOnly": true
         },
         {
-          "id": "mitjanit",
-          "text": "VA SENSE BARRET",
+          "id": "ulleres",
+          "text": "NO DUU ULLERES",
           "tipus": "text-simbol",
           "textOnly": true
         }
@@ -1453,9 +1493,9 @@
           ]
         },
         {
-          "evidenciaId": "mitjanit",
+          "evidenciaId": "ulleres",
           "requereixAtributs": [
-            "sense-barret"
+            "sense-ulleres"
           ]
         }
       ]
@@ -1494,7 +1534,7 @@
       "evidencies": [
         {
           "id": "llista",
-          "text": "LA LLISTA: MAPA, CULLERA, TASSA",
+          "text": "LA LLISTA",
           "tipus": "composicio",
           "compVariant": "llista-3",
           "listText": "MAPA / CULLERA / TASSA"
@@ -1559,13 +1599,13 @@
       "evidencies": [
         {
           "id": "verd",
-          "text": "ÉS VERD",
+          "text": "ÉS VERDA",
           "tipus": "text-simbol",
           "textOnly": true
         },
         {
           "id": "arbres",
-          "text": "VIU ALS ARBRES",
+          "text": "CREIX ALS ARBRES",
           "tipus": "text-simbol",
           "textOnly": true
         },
@@ -1679,7 +1719,8 @@
           "asset": "imagenes/univers-assets/obj-aneguet-goma.webp",
           "atributs": [
             "goma",
-            "surar"
+            "surar",
+            "bec"
           ]
         },
         {
@@ -1691,20 +1732,13 @@
           ]
         },
         {
-          "id": "tassa",
-          "label": "LA TASSA",
-          "asset": "imagenes/univers-assets/obj-tassa-orelles.webp",
+          "id": "nena",
+          "label": "LA NINA",
+          "asset": "imagenes/personatges/personatge-nena.webp",
           "atributs": []
         }
       ],
       "evidencies": [
-        {
-          "id": "colors",
-          "text": "TÉ COLORS",
-          "tipus": "objecte",
-          "gran": true,
-          "asset": "imagenes/univers-assets/obj-pilota-colors.webp"
-        },
         {
           "id": "goma",
           "text": "ÉS DE GOMA",
@@ -1714,6 +1748,13 @@
         {
           "id": "surar",
           "text": "POT SURAR",
+          "tipus": "text-simbol",
+          "textOnly": true,
+          "decor": "aigua"
+        },
+        {
+          "id": "bec",
+          "text": "TÉ BEC",
           "tipus": "text-simbol",
           "textOnly": true
         }
@@ -1729,6 +1770,12 @@
           "evidenciaId": "surar",
           "requereixAtributs": [
             "surar"
+          ]
+        },
+        {
+          "evidenciaId": "bec",
+          "requereixAtributs": [
+            "bec"
           ]
         }
       ]

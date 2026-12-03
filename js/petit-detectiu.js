@@ -30,7 +30,7 @@ function pdAventuraDef(id) {
   const hit = list.find(a => strip(a.id) === sid);
   if (hit) return hit;
   if (sid === '1') return { id: '1', titol: 'PRIMERS MISTERIS', finalTitol: 'HAS RESOLT TOTS ELS CASOS!', finalSub: 'ETS UNA GRAN DETECTIU!' };
-  if (sid === '2') return { id: '2', titol: 'NOUS MISTERIS', finalTitol: 'HAS RESOLT TOTS ELS NOUS CASOS!', finalSub: 'CONTINUES SENDO DETECTIU!' };
+  if (sid === '2') return { id: '2', titol: 'NOUS MISTERIS', finalTitol: 'HAS RESOLT TOTS ELS NOUS CASOS!', finalSub: 'ETS UNA DETECTIU EXPERTA!' };
   return null;
 }
 function pdAventuraCas(caso) {
@@ -290,6 +290,9 @@ function pdCompDecorHtml(ev) {
   if (d === 'punta-fina') return '<span class="pd-comp-decor pd-comp-decor--punta-fina" aria-hidden="true"></span>';
   if (d === 'lleugera') return '<span class="pd-comp-decor pd-comp-decor--lleugera" aria-hidden="true"></span>';
   if (d === 'porta-tancada') return '<span class="pd-comp-decor pd-comp-decor--porta-tancada" aria-hidden="true"></span>';
+  if (d === 'blau') return '<span class="pd-comp-decor pd-comp-decor--blau" aria-hidden="true"></span>';
+  if (d === 'aigua') return '<span class="pd-comp-decor pd-comp-decor--aigua" aria-hidden="true"></span>';
+  if (d === 'coa') return '<span class="pd-comp-decor pd-comp-decor--coa" aria-hidden="true"></span>';
   return '';
 }
 function pdClueMediaHtml(ev, caso) {
