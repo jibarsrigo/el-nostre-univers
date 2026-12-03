@@ -677,7 +677,7 @@ function pdLeaveScene() {
   pdClearState();
   jocs.detectiu.phase = 'prep';
   jocs.detectiu.adventureId = null;
-  go('jocsLupa');
+  leaveTo('jocsLupa');
 }
 
 /* Thumb menú lupa — portada Jose 640×440 */

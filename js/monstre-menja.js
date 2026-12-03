@@ -186,8 +186,8 @@ const actionMonster=action;
 action=function(id){
   switch(id){
   case'monster-skip-story':mmHubUnlock();state.step=0;go('monsterHub');return;
-  case'monster-hub-go':go('monsterHub');return;
-  case'monster-hub-library':nav('library');return;
+  case'monster-hub-go':leaveTo('monsterHub');return;
+  case'monster-hub-library':leaveTo('library');return;
   case'mm-prep-begin':jocs.monstreMenja.accessSeen=true;jocs.monstreMenja.phase='pickLevel';render();return;
   case'mm-open-joc':ensureMonstreMenja(()=>{jocs.monstreMenja.context={mode:'lliure'};jocs.monstreMenja.accessSeen=false;jocs.monstreMenja.phase='prep';go('jocsMonstreMenja')});return;
   case'mm-play-level-0':case'mm-play-level-1':case'mm-play-level-2':case'mm-play-level-3':{
