@@ -14,7 +14,7 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Activitat / àmbit | Estat | Següent |
 |-------------------|--------|---------|
-| **EL PETIT DETECTIU** | **D04 pista 3 petjada** (`8f4c903`) | Captures D04 regenerades; **pendent merge `main`** (Jose) |
+| **EL PETIT DETECTIU** | **D04 pista 3 petjada** (`036748e`) | Captures D04 regenerades; **pendent merge `main`** (Jose) |
 | **`main` / GitHub Pages** | Merge autoritzat **02/12** (1a onada: Petit Detectiu + poliment visual) | **No** publica el lot pedagògic/revisió pistes en revisió a `desenvolupament` |
 | **Hub documentació** | Flux universal + arrancada ChatGPT | Mantenir ENTREGA/SHA després de cada push |
 | **Cua implementació Cursor** | Buida (lot revisió ChatGPT tancat) | Nou feedback → INSTRUCCIONS |
@@ -24,7 +24,7 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | `8f4c903` |
+| **SHA complet** | `036748e` |
 | **Branca** | `desenvolupament` · **sense merge** `main` en aquest lot |
 
 ## Estat actual
