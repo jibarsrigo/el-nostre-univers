@@ -57,6 +57,7 @@ const NAV_PARENT={
   jocs:'workshop',
   jocsCount:'workshop',
   jocsPuzle:'workshop',
+  libraryChestHub:'library',
   jocsPocio:'workshop',
   jocsTraductorMagic:'library',
   monster:'library',
