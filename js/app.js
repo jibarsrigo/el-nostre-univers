@@ -83,7 +83,7 @@ const NAV_PARENT={
   library:'map'
 };
 function trimHistoryForLibraryExit(){while(state.history.length&&state.history[state.history.length-1]!=='map')state.history.pop();if(state.history[state.history.length-1]==='map')state.history.pop()}
-function back(){if(state.place==='library'){trimHistoryForLibraryExit();return nav('map')}const parent=NAV_PARENT[state.place];if(parent)return leaveTo(parent);nav(state.history.pop()||'map')}
+function back(){if(state.place==='library'){trimHistoryForLibraryExit();return nav('map')}if(state.place==='jocsPuzle'&&typeof jocsEnteredViaChestHub==='function'&&jocsEnteredViaChestHub())return leaveTo('libraryChestHub');const parent=NAV_PARENT[state.place];if(parent)return leaveTo(parent);nav(state.history.pop()||'map')}
 function topbar(place){return `<div class="topbar"><div>${place!=='map'&&place!=='welcome'?`<button class="pill icon" data-action="back" aria-label="Tornar enrere">← TORNAR</button>`:''}<button class="pill" data-action="home">⌂ INICI</button></div><div><button class="pill icon" data-action="help" aria-label="Com es juga?">?</button><button class="pill icon" data-action="fullscreen" aria-label="Pantalla completa">${document.fullscreenElement?'⤢':'⛶'}</button></div></div>`}
 const FIREFLY={
 map:{library:[431,405],tower:[989,333],workshop:[1450,477],secret:[1254,712],bridge:[940,614]},
