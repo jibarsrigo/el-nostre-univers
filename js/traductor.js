@@ -18,13 +18,25 @@ function tmF2Wrap(stage,actions){
   return `<div class="f2-scene f2-scene--traductor" style="${bib}">${topbar(state.place)}<div class="f2-window f2-window--traductor"><div class="f2-illustrated f2-illustrated--traductor">${stage}</div><div class="f2-actions f2-actions--traductor">${actions}</div></div></div>`;
 }
 
+function tmLeaveToLibrary(){
+  if(typeof TraductorMagic!=='undefined'&&TraductorMagic.loadPersist){
+    const tmPersist=TraductorMagic.loadPersist();
+    if(tmPersist.partida){
+      tmPersist.partida=null;
+      TraductorMagic.savePersist(tmPersist);
+    }
+  }
+  jocs.traductor.mountGen+=1;
+  leaveTo('library');
+}
+
 function jocsTraductorMagicScene(){
   if(!jocs.traductor.data){
     ensureTraductor(()=>{if(state.place==='jocsTraductorMagic')render()});
-    return tmF2Wrap('<p class="conte-wait">CARREGANT...</p>',f2btn('← BIBLIOTECA','traductor-library'));
+    return tmF2Wrap('<p class="conte-wait">CARREGANT...</p>','');
   }
   const gen=jocs.traductor.mountGen;
-  return tmF2Wrap(`<div id="tm-mount" class="tm-mount" data-tm-gen="${gen}"></div>`,f2btn('← BIBLIOTECA','traductor-library'));
+  return tmF2Wrap(`<div id="tm-mount" class="tm-mount" data-tm-gen="${gen}"></div>`,'');
 }
 
 function tmMount(){
@@ -51,18 +63,16 @@ const actionTraductor=action;
 action=function(id){
   switch(id){
   case'traductor-library':
-    if(typeof TraductorMagic!=='undefined'&&TraductorMagic.loadPersist){
-      const tmPersist=TraductorMagic.loadPersist();
-      if(tmPersist.partida){
-        tmPersist.partida=null;
-        TraductorMagic.savePersist(tmPersist);
-      }
-    }
-    jocs.traductor.mountGen+=1;
-    leaveTo('library');
+    tmLeaveToLibrary();
     return;
   }
   return actionTraductor(id);
+};
+
+const backTraductor=back;
+back=function(){
+  if(state.place==='jocsTraductorMagic'){tmLeaveToLibrary();return}
+  return backTraductor();
 };
 
 const renderTraductor=render;
