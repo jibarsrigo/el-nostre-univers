@@ -373,13 +373,65 @@
 }
 
 .tm-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2em;
   font-size: 1.1rem;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.05em;
   color: var(--tm-gold);
 }
 
 .tm-stars .tm-star-off {
-  opacity: 0.35;
+  opacity: 0.4;
+  color: #9a7a4a;
+  text-shadow: none;
+}
+
+.tm-stars .tm-star-on {
+  color: var(--tm-gold);
+  text-shadow: 0 0 6px rgba(212, 160, 23, 0.55);
+}
+
+.tm-hud-stars.tm-stars {
+  font-size: clamp(1.35rem, 3.2vw, 1.85rem);
+  gap: 0.12em;
+  padding: 0.3rem 0.55rem;
+  background: rgba(245, 230, 200, 0.92);
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(60, 40, 20, 0.12);
+}
+
+.tm-hud-stars .tm-star-off {
+  opacity: 0.45;
+}
+
+.tm-hud-stars .tm-star-on {
+  transform: scale(1);
+}
+
+.tm-star--pop {
+  animation: tm-star-pop 0.55s ease-out;
+}
+
+@keyframes tm-star-pop {
+  0% {
+    transform: scale(0.65);
+    filter: brightness(1.35);
+  }
+  55% {
+    transform: scale(1.35);
+    filter: brightness(1.2);
+  }
+  100% {
+    transform: scale(1);
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tm-star--pop {
+    animation: none;
+  }
 }
 
 /* P3 */
@@ -414,10 +466,9 @@
 
 .tm-hud-center {
   display: flex;
-  flex-direction: column;
   align-items: center;
+  justify-content: center;
   justify-self: center;
-  gap: 0.3rem;
   max-width: min(72vw, 22rem);
   text-align: center;
 }
@@ -436,13 +487,18 @@
   letter-spacing: 0.04em;
 }
 
-.tm-hud-round {
-  font-size: clamp(0.72rem, 1.75vw, 0.9rem);
-  opacity: 0.95;
-}
-
 .tm-hud-stars {
   justify-self: end;
+  pointer-events: auto;
+}
+
+.tm-hud-stars > span {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  font-weight: 400;
+  font-size: 1em;
+  pointer-events: none;
 }
 
 .tm-back-p2 {

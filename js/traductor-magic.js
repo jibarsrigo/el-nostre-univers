@@ -416,8 +416,6 @@
       state.roundErrors = 0;
       state.inputLocked = false;
 
-      hudRound.textContent =
-        "RONDA " + (state.indexActual + 1) + "/" + ROUNDS_PER_GAME;
       hudLevel.textContent = levelName(state.nivell);
       updateHudStars();
 
@@ -508,7 +506,7 @@
         state.persist.nivells[nvKey].rondesOk || 0,
         stars
       );
-      updateHudStars();
+      updateHudStars(state.indexActual);
 
       const delay =
         round.sorpresa && round.sorpresa.durada
@@ -549,7 +547,6 @@
       }
       p5Stars.textContent = s;
       hudLevel.textContent = levelName(state.nivell);
-      hudRound.textContent = "NIVELL COMPLETAT";
       updateHudStars();
       confettiLayer.innerHTML = "";
       if (!reducedMotion()) {
@@ -595,13 +592,28 @@
       clearTrace();
     }
 
-    function updateHudStars() {
-      const est = state.persist.nivells[String(state.nivell)].estrelles || 0;
-      let s = "";
-      for (let i = 0; i < 4; i++) {
-        s += i < est ? "★" : "☆";
+    function sessionStarsLit() {
+      if (state.indexActual >= ROUNDS_PER_GAME) return ROUNDS_PER_GAME;
+      if (state.inputLocked) {
+        return Math.min(ROUNDS_PER_GAME, state.indexActual + 1);
       }
-      hudStars.textContent = s;
+      return Math.min(ROUNDS_PER_GAME, state.indexActual);
+    }
+
+    function updateHudStars(popIndex) {
+      const lit = sessionStarsLit();
+      hudStars.setAttribute("aria-label", lit + " de 4 estrelles");
+      hudStars.textContent = "";
+      hudStars.className = "tm-hud-stars tm-stars";
+      for (let i = 0; i < ROUNDS_PER_GAME; i++) {
+        const star = document.createElement("span");
+        const on = i < lit;
+        star.className = on ? "tm-star-on" : "tm-star-off";
+        star.textContent = on ? "★" : "☆";
+        star.setAttribute("aria-hidden", "true");
+        if (popIndex === i) star.classList.add("tm-star--pop");
+        hudStars.appendChild(star);
+      }
     }
 
     /* --- DOM builders --- */
@@ -689,8 +701,7 @@
         '<button type="button" class="tm-back-p2" aria-label="Nivells">←</button>' +
         '<div class="tm-hud-center">' +
         '<span class="tm-hud-level"></span>' +
-        '<span class="tm-hud-round"></span>' +
-        '</div>' +
+        "</div>" +
         '<span class="tm-hud-stars"></span>';
       screenP3.appendChild(hud);
 
@@ -881,7 +892,6 @@
     stageWrap.appendChild(screenP3);
 
     /* Need refs from buildP3 - rebuilt with assignment pattern */
-    const hudRound = screenP3.querySelector(".tm-hud-round");
     const hudLevel = screenP3.querySelector(".tm-hud-level");
     const hudStars = screenP3.querySelector(".tm-hud-stars");
     const origenBtn = screenP3.querySelector(".tm-origen");
