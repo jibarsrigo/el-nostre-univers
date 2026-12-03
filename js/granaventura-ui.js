@@ -242,7 +242,7 @@ function granAventuraUiOpen(instanciaId){
 const actionGaUi=action;
 action=function(id){
   switch(id){
-    case'open-gran-aventura':gaUi.cartaSlot=null;granAventuraUiCartaPortalClear();granAventuraUiEnsure(()=>go('granAventura'));return;
+    case'open-gran-aventura':if(typeof bibHasGaPass==='function'&&!bibHasGaPass()){notify('PRIMER HAS DE TROBAR EL PASE DEL COFRE DE LA BIBLIOTECA!');return}gaUi.cartaSlot=null;granAventuraUiCartaPortalClear();granAventuraUiEnsure(()=>go('granAventura'));return;
     case'open-quest':goF2('quest');return;
     case'ga-missio-start':if(gaUi.cartaSlot)granAventuraUiIniciaMissio(gaUi.cartaSlot.instanciaId);return;
     case'ga-carta-tanca':gaUi.cartaSlot=null;granAventuraUiCartaPortalClear();render();return;
