@@ -156,6 +156,13 @@
 .f2-scene.jocs-puzle.f2-scene--puzle-4 .f2-story:empty{display:none;margin:0;padding:0;min-height:0}
 .f2-scene.jocs-puzle.f2-scene--puzle-4 .jocs-puzle-grid--4{--jocs-puzle-cell:clamp(72px,min(18vmin,16dvh),148px)}
 .f2-scene.jocs-puzle.f2-scene--puzle-4 .f2-illustrated{min-height:min(calc(4*var(--jocs-puzle-cell,168px)+32px),72dvh)}
+.jocs-puzle-stage{position:relative;width:max-content;max-width:100%;margin:8px auto}
+.jocs-puzle-win{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:clamp(6px,1.5vw,12px);border-radius:16px;z-index:2}
+.jocs-puzle-win-scrim{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(rgba(10,5,20,.52),rgba(8,4,16,.68));pointer-events:none}
+.jocs-puzle-win-card{position:relative;z-index:1;gap:clamp(10px,2vh,16px);padding:clamp(14px,2.8vw,22px) clamp(12px,2.4vw,18px);width:min(92%,380px);box-shadow:0 0 36px rgba(255,220,130,.32),0 10px 32px rgba(0,0,0,.55)}
+.jocs-puzle-win-card .dif-done-headline{font-size:clamp(20px,3.2vw,30px);max-width:none;margin:0}
+.jocs-puzle-stage--won .jocs-puzle-piece{pointer-events:none}
+.f2-scene.jocs-puzle--won .jocs-puzle-actions-right{display:none}
 @media(max-width:700px){.f2-cards--contes{grid-template-columns:repeat(3,minmax(64px,1fr));gap:8px}}
 .pocio-stage{width:min(720px,100%);display:flex;flex-direction:column;align-items:center;gap:12px;padding:8px}
 .pocio-stage--mix .pocio-caldero{animation:pocio-wobble .6s ease}
