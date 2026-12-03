@@ -1,6 +1,6 @@
 'use strict';
 /* LA MÀQUINA DE FER FRASES — V1 (biblioteca / hub monstret) */
-const MF_HUB_THUMB = 'imagenes/jocs-monstre/monstret-menjant.webp';
+const MF_HUB_BG = 'imagenes/biblioteca.webp';
 const MF_PREP_THUMB = 'imagenes/biblioteca.webp';
 const MF_CELEBRATE_TARGET = 3;
 
@@ -197,7 +197,9 @@ function mfBuildPhrase(slots) {
 }
 
 function mfHubThumbHtml() {
-  return `<span class="jocs-lupa-card-thumb" aria-hidden="true"><img class="jocs-lupa-card-bg" src="${MF_HUB_THUMB}" alt="" decoding="async" draggable="false"></span>`;
+  const char = MF_SUBJECTS[0].img;
+  const obj = MF_OBJECTS.find(x => x.id === 'magdalena').img;
+  return `<span class="jocs-lupa-card-thumb jocs-lupa-card-thumb--mf" aria-hidden="true"><img class="jocs-lupa-card-bg jocs-lupa-card-bg--mf" src="${MF_HUB_BG}" alt="" decoding="async" draggable="false"><span class="mf-hub-overlay" aria-hidden="true"><span class="mf-hub-phrase">EN NUS FA CRÉIXER UNA MAGDALENA</span><span class="mf-hub-stage"><img class="mf-hub-char" src="${char}" alt="" decoding="async" draggable="false"><img class="mf-hub-obj" src="${obj}" alt="" decoding="async" draggable="false"></span><span class="mf-hub-slots"><span class="mf-hub-chip mf-hub-chip--on">EN NUS</span><span class="mf-hub-chip mf-hub-chip--on">CRÉIXER</span><span class="mf-hub-chip">MAGDALENA</span></span></span></span>`;
 }
 
 function mfHubCardHtml() {

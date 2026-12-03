@@ -82,7 +82,7 @@ function mmStarsSessionHtml(lit){
   return typeof jocsSessionLevelStarsHtml==='function'?jocsSessionLevelStarsHtml(lit,false):'';
 }
 
-const MM_HUB_THUMB='imagenes/jocs-monstre/monstret-famolenc.webp';
+const MM_HUB_THUMB='imagenes/jocs-monstre/monstret-menjant.webp';
 const MM_PREP_THUMB='imagenes/jocs-monstre/monstret-menjant.webp';
 
 function mmPrepHubBtn(){
