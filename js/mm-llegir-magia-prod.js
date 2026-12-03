@@ -16,7 +16,27 @@ function mmLmRepoUrl(rel){
 const FLY_MS = 300;
 const CHEW_MS = 350;
 const REACTION_MS = 650;
+const REACTION_MS_FASTIC = 900;
 const WRONG_SHAKE_MS = 420;
+const MM_LM_STENCH_OVERLAY = {
+  fitxer: 'imagenes/jocs-monstre/monstret-acc-nuvolet-olor.webp',
+  mode: 'overlay',
+  clau: 'nuvolet-olor',
+  ancoratgePct: { x: 60, y: 24 },
+};
+function accessoryHasStench(acc) {
+  const f = String(acc?.fitxer || '').toLowerCase();
+  return f.includes('nuvolet-olor') || f.includes('fum-nasal');
+}
+function ensureFasticStenchAccessories(react) {
+  if (!react || react.postura !== 'fastic') return;
+  if (!Array.isArray(react.accessoris)) react.accessoris = [];
+  if (react.accessoris.some(accessoryHasStench)) return;
+  react.accessoris = [MM_LM_STENCH_OVERLAY, ...react.accessoris];
+}
+function reactionDurationMs(postura) {
+  return postura === 'fastic' ? REACTION_MS_FASTIC : REACTION_MS;
+}
 let mmLmGameTimers = [];
 function clearGameTimers() {
   mmLmGameTimers.forEach((t) => clearTimeout(t));
@@ -181,10 +201,14 @@ function reactionFor(wordId, ok) {
 
 /** Només postura, accessoris i moviment — sense globus de text JSON. */
 function applyReactionVisual(react) {
+  const branch = react
+    ? { ...react, accessoris: Array.isArray(react.accessoris) ? react.accessoris.slice() : [] }
+    : { accessoris: [] };
+  ensureFasticStenchAccessories(branch);
   mmLmState.reactionText = '';
-  mmLmState.posture = react?.postura || mmLmState.posture;
-  mmLmState.accessories = Array.isArray(react?.accessoris) ? react.accessoris : [];
-  mmLmState.moviment = react?.movimentProposat || '';
+  mmLmState.posture = branch.postura || mmLmState.posture;
+  mmLmState.accessories = branch.accessoris;
+  mmLmState.moviment = branch.movimentProposat || '';
 }
 
 function clearReactionVisual() {
@@ -424,6 +448,7 @@ function mmLmBuildPlayHtml() {
     if (a.mode === 'overlay') cls += ' mmpt-acc--overlay';
     if (a.clau === 'bigotis') cls += ' mmpt-acc--bigotis';
     if (a.clau === 'catalog-mini') cls += ' mmpt-acc--catalog-mini';
+    if (a.clau === 'nuvolet-olor' || accessoryHasStench(a)) cls += ' mmpt-acc--stench';
     if (a.mode === 'al-costat') cls += ' mmpt-acc--costat';
     if (a.mode === 'volant' || a.mode === 'particules') cls += ' mmpt-acc--volant';
     if (a.variant === 'error') cls += ' mmpt-acc--error';
@@ -648,7 +673,7 @@ function confirmChoice(wordId, btn) {
     mmLmState.reactionVerdictOk = ok;
     mmLmState.reactionPhase = true;
     mmLmRequestRender();
-    scheduleGame(REACTION_MS, () => {
+    scheduleGame(reactionDurationMs(mmLmState.posture), () => {
       clearReactionVisual();
       if (ok) {
         if (!mmLmState.gaMode) mmLmState.roundStars++;

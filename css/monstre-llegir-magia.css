@@ -218,6 +218,20 @@
   z-index: 5;
   animation: mmpt-acc-overlay-glow 0.65s ease 1;
 }
+/* Pudor (nuvolet / fum nasal): visible en encert+fastic i no atenuada com overlay d'error */
+.mmpt-acc--stench.mmpt-acc--overlay {
+  filter: none;
+  opacity: 1;
+  animation: mmpt-acc-stench-glow 0.9s ease 1;
+}
+.mmpt-stage--verdict-error .mmpt-acc--overlay.mmpt-acc--stench {
+  filter: brightness(1.04) saturate(1.08);
+  opacity: 0.96;
+}
+.mmpt-stage--reaction.mmpt-stage--posture-fastic:not(.mmpt-stage--verdict-error) .mmpt-acc--stench.mmpt-acc--overlay {
+  opacity: 1;
+  filter: none;
+}
 .mmpt-acc--costat { z-index: 6; }
 .mmpt-acc--volant { animation: mmpt-acc-volant 1.6s ease-in-out infinite; z-index: 7; }
 .mmpt-stage--reaction.mmpt-stage--verdict-error .mmpt-acc--volant {
@@ -236,6 +250,10 @@
 @keyframes mmpt-acc-overlay-glow {
   0%, 100% { filter: brightness(1); opacity: 1; }
   45% { filter: brightness(1.12) drop-shadow(0 0 8px rgba(232, 192, 96, 0.45)); }
+}
+@keyframes mmpt-acc-stench-glow {
+  0%, 100% { filter: brightness(1); opacity: 1; }
+  40% { filter: brightness(1.1) drop-shadow(0 0 10px rgba(120, 200, 90, 0.55)); }
 }
 @keyframes mmpt-acc-volant {
   0%, 100% { transform: translate(-50%, -50%) translateY(0); }
