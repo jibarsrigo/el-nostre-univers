@@ -59,6 +59,19 @@
   width: min(100%, 1240px);
   gap: 6px;
   padding: 4px 8px 8px;
+}
+
+.f2-scene--traductor:not(.f2-scene--traductor-acces) .f2-window--traductor {
+  flex: 1;
+  max-height: calc(100dvh - 58px);
+  overflow: hidden;
+  border: 5px solid #cba568;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #382456f2, #23193df7);
+  box-shadow: 0 15px 60px #000a;
+}
+
+.f2-scene--traductor-acces .f2-window--traductor {
   border: none;
   background: transparent;
   box-shadow: none;

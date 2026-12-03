@@ -2,8 +2,7 @@
 .f2-scene.jocs-detectiu{padding:clamp(36px,6vh,52px) clamp(4px,1vw,10px) clamp(6px,1vh,10px);overflow:hidden;background:#1a1028}
 .f2-scene.jocs-detectiu:not(.f2-scene--detectiu-prep){padding-top:clamp(40px,6.5vh,48px)}
 .f2-scene.jocs-detectiu .f2-illustrated.f2-illustrated--detectiu{align-items:center;justify-content:center;overflow:visible}
-.f2-scene.jocs-detectiu .f2-window.f2-window--detectiu{max-height:100%;overflow:hidden;gap:4px;padding:clamp(6px,1vw,10px) clamp(6px,1vw,12px) clamp(10px,1.2vw,14px);background:linear-gradient(135deg,#382456e0,#23193de8);border-color:#cba568}
-.f2-scene.jocs-detectiu:not(.f2-scene--detectiu-prep) .f2-window.f2-window--detectiu{padding:clamp(2px,.4vw,6px) clamp(2px,.5vw,8px) clamp(6px,.8vw,10px);background:transparent;border:none;box-shadow:none;border-radius:0}
+.f2-scene.jocs-detectiu:not(.f2-scene--detectiu-prep) .f2-window.f2-window--detectiu{max-height:calc(100dvh - 58px);overflow:hidden;gap:4px;padding:clamp(6px,1vw,10px) clamp(6px,1vw,12px) clamp(10px,1.2vw,14px);border:5px solid #cba568;border-radius:30px;background:linear-gradient(135deg,#382456f2,#23193df7);box-shadow:0 15px 60px #000a}
 .f2-scene.jocs-detectiu .f2-illustrated.f2-illustrated--detectiu{flex:1 1 auto;min-height:0;max-height:none;background:transparent;box-shadow:none;border-radius:0;overflow:visible;padding:0}
 .f2-scene.jocs-detectiu .f2-story{margin:0;min-height:0}
 .f2-scene.jocs-detectiu .f2-story p{font-size:clamp(12px,1.5vw,17px);margin:0;font-weight:800;color:#fff3da}
