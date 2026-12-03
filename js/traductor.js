@@ -59,7 +59,7 @@ action=function(id){
       }
     }
     jocs.traductor.mountGen+=1;
-    nav('library');
+    leaveTo('library');
     return;
   }
   return actionTraductor(id);

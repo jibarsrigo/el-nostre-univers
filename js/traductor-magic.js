@@ -274,11 +274,11 @@
 
     function applyTraductorSceneBg(sceneEl, phase) {
       if (!sceneEl) return;
-      if (phase === "p1") {
+      if (phase === "p1" || phase === "p2") {
         const bib =
           typeof global.IMG === "function"
             ? global.IMG("biblioteca")
-            : "imagenes/escenarios/escenari-biblioteca.webp";
+            : "imagenes/biblioteca.webp";
         sceneEl.style.background = "";
         sceneEl.style.backgroundImage = `linear-gradient(90deg,#1d1536c4,#1d1536b8),url('${bib}')`;
         sceneEl.style.backgroundSize = "cover";

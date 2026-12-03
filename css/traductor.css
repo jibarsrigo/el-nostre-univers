@@ -146,6 +146,8 @@
   align-items: stretch;
   padding: 52px 0 8px;
   overflow: hidden;
+  background-size: cover;
+  background-position: center;
 }
 
 .f2-scene--traductor-acces .f2-window--traductor {
@@ -157,6 +159,14 @@
   gap: 0;
   display: flex;
   flex-direction: column;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.f2-scene--traductor-acces .f2-illustrated--traductor {
+  background: transparent;
 }
 
 .f2-scene--traductor-acces .f2-illustrated--traductor {
@@ -182,6 +192,7 @@
   aspect-ratio: unset;
   flex: 1;
   min-height: calc(100dvh - 118px);
+  background: transparent;
 }
 
 .tm-stage-wrap--acces .tm-p1,
@@ -189,6 +200,7 @@
   width: 100%;
   height: 100%;
   border-radius: 0;
+  background: transparent;
 }
 
 .tm-stage-wrap--acces .tm-p1 .tm-acces-title,
