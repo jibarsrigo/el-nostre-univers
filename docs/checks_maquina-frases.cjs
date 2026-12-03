@@ -7,13 +7,20 @@ const SUBJECTS = [
   { id: 'laia', upper: 'LAIA', lower: 'Laia' }
 ];
 const OBJECTS = [
-  { id: 'sabata', singUpper: 'SABATA', pluUpper: 'SABATES', singLower: 'sabata', pluLower: 'sabates' },
-  { id: 'magdalena', singUpper: 'MAGDALENA', pluUpper: 'MAGADALENES', singLower: 'magdalena', pluLower: 'magdalenes' },
-  { id: 'aneguet', singUpper: 'ANEGUET', pluUpper: 'ANEGUETS', singLower: 'aneguet', pluLower: 'aneguets' },
-  { id: 'pilota', singUpper: 'PILOTA', pluUpper: 'PILOTES', singLower: 'pilota', pluLower: 'pilotes' },
-  { id: 'corona', singUpper: 'CORONA', pluUpper: 'CORONES', singLower: 'corona', pluLower: 'corones' },
-  { id: 'tassa', singUpper: 'TASSA', pluUpper: 'TASSES', singLower: 'tassa', pluLower: 'tasses' }
+  { id: 'sabata', gender: 'f', singUpper: 'SABATA', pluUpper: 'SABATES', singLower: 'sabata', pluLower: 'sabates' },
+  { id: 'magdalena', gender: 'f', singUpper: 'MAGDALENA', pluUpper: 'MAGDALENES', singLower: 'magdalena', pluLower: 'magdalenes' },
+  { id: 'aneguet', gender: 'm', singUpper: 'ANEGUET', pluUpper: 'ANEGUETS', singLower: 'aneguet', pluLower: 'aneguets' },
+  { id: 'pilota', gender: 'f', singUpper: 'PILOTA', pluUpper: 'PILOTES', singLower: 'pilota', pluLower: 'pilotes' },
+  { id: 'corona', gender: 'f', singUpper: 'CORONA', pluUpper: 'CORONES', singLower: 'corona', pluLower: 'corones' },
+  { id: 'tassa', gender: 'f', singUpper: 'TASSA', pluUpper: 'TASSES', singLower: 'tassa', pluLower: 'tasses' }
 ];
+
+function article(objId, upper) {
+  const o = OBJECTS.find(x => x.id === objId);
+  const masc = o && o.gender === 'm';
+  if (upper) return masc ? 'UN' : 'UNA';
+  return masc ? 'un' : 'una';
+}
 const ACTS = ['grow', 'onHead', 'rain'];
 
 function build(slots, upper) {
@@ -24,14 +31,14 @@ function build(slots, upper) {
   const plu = upper ? obj.pluUpper : obj.pluLower;
   if (slots.act === 'grow') {
     const verb = upper ? 'FA CRÉIXER' : 'fa créixer';
-    const una = upper ? 'UNA' : 'una';
-    return `${qui} ${verb} ${una} ${sing}`;
+    const art = article(slots.obj, upper);
+    return `${qui} ${verb} ${art} ${sing}`;
   }
   if (slots.act === 'onHead') {
     const verb = upper ? 'ES POSA' : 'es posa';
-    const una = upper ? 'UNA' : 'una';
+    const art = article(slots.obj, upper);
     const cap = upper ? 'AL CAP' : 'al cap';
-    return `${qui} ${verb} ${una} ${sing} ${cap}`;
+    return `${qui} ${verb} ${art} ${sing} ${cap}`;
   }
   const verb = upper ? 'FA PLOURE' : 'fa ploure';
   return `${qui} ${verb} ${plu}`;
