@@ -1,0 +1,275 @@
+{
+  "generated": "2026-12-03T12:48:28.778Z",
+  "combos": [
+    {
+      "key": "nus|grow|sabata",
+      "upper": "EN NUS FA CRÉIXER UNA SABATA",
+      "lower": "En Nus fa créixer una sabata"
+    },
+    {
+      "key": "nus|grow|magdalena",
+      "upper": "EN NUS FA CRÉIXER UNA MAGDALENA",
+      "lower": "En Nus fa créixer una magdalena"
+    },
+    {
+      "key": "nus|grow|aneguet",
+      "upper": "EN NUS FA CRÉIXER UNA ANEGUET",
+      "lower": "En Nus fa créixer una aneguet"
+    },
+    {
+      "key": "nus|grow|pilota",
+      "upper": "EN NUS FA CRÉIXER UNA PILOTA",
+      "lower": "En Nus fa créixer una pilota"
+    },
+    {
+      "key": "nus|grow|corona",
+      "upper": "EN NUS FA CRÉIXER UNA CORONA",
+      "lower": "En Nus fa créixer una corona"
+    },
+    {
+      "key": "nus|grow|tassa",
+      "upper": "EN NUS FA CRÉIXER UNA TASSA",
+      "lower": "En Nus fa créixer una tassa"
+    },
+    {
+      "key": "nus|onHead|sabata",
+      "upper": "EN NUS ES POSA UNA SABATA AL CAP",
+      "lower": "En Nus es posa una sabata al cap"
+    },
+    {
+      "key": "nus|onHead|magdalena",
+      "upper": "EN NUS ES POSA UNA MAGDALENA AL CAP",
+      "lower": "En Nus es posa una magdalena al cap"
+    },
+    {
+      "key": "nus|onHead|aneguet",
+      "upper": "EN NUS ES POSA UNA ANEGUET AL CAP",
+      "lower": "En Nus es posa una aneguet al cap"
+    },
+    {
+      "key": "nus|onHead|pilota",
+      "upper": "EN NUS ES POSA UNA PILOTA AL CAP",
+      "lower": "En Nus es posa una pilota al cap"
+    },
+    {
+      "key": "nus|onHead|corona",
+      "upper": "EN NUS ES POSA UNA CORONA AL CAP",
+      "lower": "En Nus es posa una corona al cap"
+    },
+    {
+      "key": "nus|onHead|tassa",
+      "upper": "EN NUS ES POSA UNA TASSA AL CAP",
+      "lower": "En Nus es posa una tassa al cap"
+    },
+    {
+      "key": "nus|rain|sabata",
+      "upper": "EN NUS FA PLOURE SABATES",
+      "lower": "En Nus fa ploure sabates"
+    },
+    {
+      "key": "nus|rain|magdalena",
+      "upper": "EN NUS FA PLOURE MAGADALENES",
+      "lower": "En Nus fa ploure magdalenes"
+    },
+    {
+      "key": "nus|rain|aneguet",
+      "upper": "EN NUS FA PLOURE ANEGUETS",
+      "lower": "En Nus fa ploure aneguets"
+    },
+    {
+      "key": "nus|rain|pilota",
+      "upper": "EN NUS FA PLOURE PILOTES",
+      "lower": "En Nus fa ploure pilotes"
+    },
+    {
+      "key": "nus|rain|corona",
+      "upper": "EN NUS FA PLOURE CORONES",
+      "lower": "En Nus fa ploure corones"
+    },
+    {
+      "key": "nus|rain|tassa",
+      "upper": "EN NUS FA PLOURE TASSES",
+      "lower": "En Nus fa ploure tasses"
+    },
+    {
+      "key": "troc|grow|sabata",
+      "upper": "EN TROC FA CRÉIXER UNA SABATA",
+      "lower": "En Troc fa créixer una sabata"
+    },
+    {
+      "key": "troc|grow|magdalena",
+      "upper": "EN TROC FA CRÉIXER UNA MAGDALENA",
+      "lower": "En Troc fa créixer una magdalena"
+    },
+    {
+      "key": "troc|grow|aneguet",
+      "upper": "EN TROC FA CRÉIXER UNA ANEGUET",
+      "lower": "En Troc fa créixer una aneguet"
+    },
+    {
+      "key": "troc|grow|pilota",
+      "upper": "EN TROC FA CRÉIXER UNA PILOTA",
+      "lower": "En Troc fa créixer una pilota"
+    },
+    {
+      "key": "troc|grow|corona",
+      "upper": "EN TROC FA CRÉIXER UNA CORONA",
+      "lower": "En Troc fa créixer una corona"
+    },
+    {
+      "key": "troc|grow|tassa",
+      "upper": "EN TROC FA CRÉIXER UNA TASSA",
+      "lower": "En Troc fa créixer una tassa"
+    },
+    {
+      "key": "troc|onHead|sabata",
+      "upper": "EN TROC ES POSA UNA SABATA AL CAP",
+      "lower": "En Troc es posa una sabata al cap"
+    },
+    {
+      "key": "troc|onHead|magdalena",
+      "upper": "EN TROC ES POSA UNA MAGDALENA AL CAP",
+      "lower": "En Troc es posa una magdalena al cap"
+    },
+    {
+      "key": "troc|onHead|aneguet",
+      "upper": "EN TROC ES POSA UNA ANEGUET AL CAP",
+      "lower": "En Troc es posa una aneguet al cap"
+    },
+    {
+      "key": "troc|onHead|pilota",
+      "upper": "EN TROC ES POSA UNA PILOTA AL CAP",
+      "lower": "En Troc es posa una pilota al cap"
+    },
+    {
+      "key": "troc|onHead|corona",
+      "upper": "EN TROC ES POSA UNA CORONA AL CAP",
+      "lower": "En Troc es posa una corona al cap"
+    },
+    {
+      "key": "troc|onHead|tassa",
+      "upper": "EN TROC ES POSA UNA TASSA AL CAP",
+      "lower": "En Troc es posa una tassa al cap"
+    },
+    {
+      "key": "troc|rain|sabata",
+      "upper": "EN TROC FA PLOURE SABATES",
+      "lower": "En Troc fa ploure sabates"
+    },
+    {
+      "key": "troc|rain|magdalena",
+      "upper": "EN TROC FA PLOURE MAGADALENES",
+      "lower": "En Troc fa ploure magdalenes"
+    },
+    {
+      "key": "troc|rain|aneguet",
+      "upper": "EN TROC FA PLOURE ANEGUETS",
+      "lower": "En Troc fa ploure aneguets"
+    },
+    {
+      "key": "troc|rain|pilota",
+      "upper": "EN TROC FA PLOURE PILOTES",
+      "lower": "En Troc fa ploure pilotes"
+    },
+    {
+      "key": "troc|rain|corona",
+      "upper": "EN TROC FA PLOURE CORONES",
+      "lower": "En Troc fa ploure corones"
+    },
+    {
+      "key": "troc|rain|tassa",
+      "upper": "EN TROC FA PLOURE TASSES",
+      "lower": "En Troc fa ploure tasses"
+    },
+    {
+      "key": "laia|grow|sabata",
+      "upper": "LAIA FA CRÉIXER UNA SABATA",
+      "lower": "Laia fa créixer una sabata"
+    },
+    {
+      "key": "laia|grow|magdalena",
+      "upper": "LAIA FA CRÉIXER UNA MAGDALENA",
+      "lower": "Laia fa créixer una magdalena"
+    },
+    {
+      "key": "laia|grow|aneguet",
+      "upper": "LAIA FA CRÉIXER UNA ANEGUET",
+      "lower": "Laia fa créixer una aneguet"
+    },
+    {
+      "key": "laia|grow|pilota",
+      "upper": "LAIA FA CRÉIXER UNA PILOTA",
+      "lower": "Laia fa créixer una pilota"
+    },
+    {
+      "key": "laia|grow|corona",
+      "upper": "LAIA FA CRÉIXER UNA CORONA",
+      "lower": "Laia fa créixer una corona"
+    },
+    {
+      "key": "laia|grow|tassa",
+      "upper": "LAIA FA CRÉIXER UNA TASSA",
+      "lower": "Laia fa créixer una tassa"
+    },
+    {
+      "key": "laia|onHead|sabata",
+      "upper": "LAIA ES POSA UNA SABATA AL CAP",
+      "lower": "Laia es posa una sabata al cap"
+    },
+    {
+      "key": "laia|onHead|magdalena",
+      "upper": "LAIA ES POSA UNA MAGDALENA AL CAP",
+      "lower": "Laia es posa una magdalena al cap"
+    },
+    {
+      "key": "laia|onHead|aneguet",
+      "upper": "LAIA ES POSA UNA ANEGUET AL CAP",
+      "lower": "Laia es posa una aneguet al cap"
+    },
+    {
+      "key": "laia|onHead|pilota",
+      "upper": "LAIA ES POSA UNA PILOTA AL CAP",
+      "lower": "Laia es posa una pilota al cap"
+    },
+    {
+      "key": "laia|onHead|corona",
+      "upper": "LAIA ES POSA UNA CORONA AL CAP",
+      "lower": "Laia es posa una corona al cap"
+    },
+    {
+      "key": "laia|onHead|tassa",
+      "upper": "LAIA ES POSA UNA TASSA AL CAP",
+      "lower": "Laia es posa una tassa al cap"
+    },
+    {
+      "key": "laia|rain|sabata",
+      "upper": "LAIA FA PLOURE SABATES",
+      "lower": "Laia fa ploure sabates"
+    },
+    {
+      "key": "laia|rain|magdalena",
+      "upper": "LAIA FA PLOURE MAGADALENES",
+      "lower": "Laia fa ploure magdalenes"
+    },
+    {
+      "key": "laia|rain|aneguet",
+      "upper": "LAIA FA PLOURE ANEGUETS",
+      "lower": "Laia fa ploure aneguets"
+    },
+    {
+      "key": "laia|rain|pilota",
+      "upper": "LAIA FA PLOURE PILOTES",
+      "lower": "Laia fa ploure pilotes"
+    },
+    {
+      "key": "laia|rain|corona",
+      "upper": "LAIA FA PLOURE CORONES",
+      "lower": "Laia fa ploure corones"
+    },
+    {
+      "key": "laia|rain|tassa",
+      "upper": "LAIA FA PLOURE TASSES",
+      "lower": "Laia fa ploure tasses"
+    }
+  ]
+}

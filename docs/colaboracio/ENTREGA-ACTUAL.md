@@ -19,7 +19,7 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 | **Hub documentació** | Flux universal + arrancada ChatGPT | Mantenir ENTREGA/SHA després de cada push |
 | **Cua implementació Cursor** | Buida (lot revisió final ChatGPT tancat) | Nou feedback → INSTRUCCIONS |
 | **Altres jocs (Ombres, Dif, …)** | Estables a `main` | Només si nou CONTINUITAT-* i encàrrec explícit |
-| **LA MÀQUINA DE FER FRASES** | **V1** a `desenvolupament` (hub monstret, mode lliure 54 combos) | Jose: prova visual; veure [CONTINUITAT-MAQUINA-FRASES.md](CONTINUITAT-MAQUINA-FRASES.md) |
+| **LA MÀQUINA DE FER FRASES** | **V1** + evidències validació (captures + gramàtica) | Jose/ChatGPT: revisió humor visual; veure [CONTINUITAT-MAQUINA-FRASES.md](CONTINUITAT-MAQUINA-FRASES.md) |
 
 ## Commit
 
@@ -35,6 +35,19 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 - Animacions CSS: créixer / al cap / ploure + SFX HTML POF!/PATAPAM!/PLOF!; `prefers-reduced-motion`.
 - Fitxers: `js/maquina-frases.js`, `css/maquina-frases.css`; captures: `docs/colaboracio/captures/maquina-frases/INSTRUCCIONS-CAPTURES.md`.
 - **Sense** canvis a Petit Detectiu, GA ni `activitats.json`.
+
+## Validació V1 Màquina de Frases (03/12 — sense canvis de codi joc)
+
+| Recurs | Ruta relativa repo |
+|--------|---------------------|
+| Gramàtica 54×2 modes | `docs/colaboracio/captures/maquina-frases/GRAMATICA-54-COMBINACIONS.json` |
+| Check regenerable | `node docs/checks_maquina-frases.cjs` |
+| Captures 1366×768 | `docs/colaboracio/captures/maquina-frases/1366x768/01-…07-*.png` |
+| Captures 1180×820 | `docs/colaboracio/captures/maquina-frases/1180x820/01-…07-*.png` |
+| Animacions (3 efectes) | `docs/colaboracio/captures/maquina-frases/animacions/*.webm` i `*.gif` |
+| Regenerar captures | `python3 docs/mf_validation_capture.py` |
+
+Frases demo GIF: `grow-nus-magdalena`, `onhead-laia-sabata`, `rain-troc-aneguet`.
 
 ## Changelog (prep thumb wrap Monstre, 03/12)
 
