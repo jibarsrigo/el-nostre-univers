@@ -1,0 +1,25 @@
+/* Cau del conill — escena full bleed ON S’HA FICAT? (16:9, viewBox 2400×1350) */
+.f2-scene--conill-cau.f2-scene--conill-cau-full{align-items:stretch;padding:52px 0 0;overflow:hidden;background:#2a1a10 center/cover no-repeat}
+.f2-scene--conill-cau.f2-scene--conill-cau-full .f2-window{width:100%;max-width:100%;max-height:calc(100dvh - 52px);flex:1 1 auto;display:flex;flex-direction:column;gap:0;padding:0 0 6px;border:none;border-radius:0;background:transparent;box-shadow:none;overflow:hidden}
+.f2-scene--conill-cau.f2-scene--conill-cau-full .f2-heading{margin:0;padding:6px 14px 4px;width:100%;background:linear-gradient(180deg,rgba(42,26,16,.92),rgba(42,26,16,.55) 80%,transparent);z-index:2}
+.f2-scene--conill-cau.f2-scene--conill-cau-full .f2-heading .f2-kicker{display:none}
+.f2-scene--conill-cau.f2-scene--conill-cau-full .f2-heading h2{margin:0;font-size:clamp(18px,3.2vw,28px);color:#fff3da;text-shadow:0 2px 8px rgba(0,0,0,.65)}
+.f2-scene--conill-cau.f2-scene--conill-cau-full .f2-illustrated{flex:1 1 0;min-height:min(calc(100dvh - 52px - 140px),calc(100vw * 1350 / 2400));width:100%;max-height:none;padding:0;border-radius:0;background:#1e120c;box-shadow:none;overflow:hidden}
+.f2-scene--conill-cau.f2-scene--conill-cau-full .conill-cau-stage{position:relative;width:100%;height:100%;min-height:100%;aspect-ratio:2400/1350;max-height:none;margin:0}
+.conill-cau-bg{display:block;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none;user-select:none}
+.conill-cau-hit-layer{position:absolute;inset:0;display:block;width:100%;height:100%;min-height:100%;z-index:3}
+.conill-cau-hit{fill:rgba(255,220,140,.06);stroke:rgba(255,230,160,.22);stroke-width:4;cursor:pointer;transition:fill .15s,stroke .15s}
+.conill-cau-hit:focus-visible{outline:4px solid #f5ca74;outline-offset:-2px}
+.conill-cau-hit--wrong{fill:rgba(255,90,90,.35);stroke:rgba(255,120,120,.85);animation:conill-cau-wrong .45s ease}
+.conill-cau-hit--shake{animation:conill-cau-shake .5s ease}
+.conill-cau-prop{position:absolute;z-index:2;transform:translate(-50%,-50%);pointer-events:none;user-select:none;object-fit:contain}
+.conill-cau-prop--ear-img{width:calc(15% * var(--cau-ear-scale,1));height:auto;max-height:calc(38.5% * var(--cau-ear-scale,1));filter:drop-shadow(0 4px 10px rgba(0,0,0,.55)) drop-shadow(0 0 6px rgba(255,230,200,.25))}
+.conill-cau-prop--head-img{width:20%;height:auto;max-height:41.5%;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5))}
+.f2-scene--conill-cau.f2-scene--conill-cau-full .f2-story{flex:0 0 auto;width:100%;padding:6px 14px 2px;background:linear-gradient(180deg,rgba(30,18,12,0),rgba(30,18,12,.94) 22%,#1e120c)}
+.f2-scene--conill-cau.f2-scene--conill-cau-full .f2-story p{font-size:clamp(15px,2vw,22px);margin:2px 0;color:#fff3da;font-weight:800}
+.f2-scene--conill-cau.f2-scene--conill-cau-full .f2-story small{font-size:clamp(12px,1.35vw,16px);color:#e8d4bc}
+.f2-scene--conill-cau.f2-scene--conill-cau-full .f2-actions{flex:0 0 auto;padding:4px 10px 8px;background:#1e120c}
+.f2-scene--conill-cau .f2-btn--bib-back{background:linear-gradient(180deg,#6d4a82,#4a2858)!important;color:#fff6e8!important;border:2px solid #d4ab5c!important;box-shadow:0 4px 0 #1e1134!important}
+@keyframes conill-cau-shake{0%,100%{transform:translate(0)}20%{transform:translate(-6px,2px)}40%{transform:translate(6px,-2px)}60%{transform:translate(-4px,1px)}80%{transform:translate(4px,-1px)}}
+@keyframes conill-cau-wrong{0%,100%{opacity:1}50%{opacity:.7}}
+@media(prefers-reduced-motion:reduce){.conill-cau-hit--shake,.conill-cau-hit--wrong{animation:none}}
