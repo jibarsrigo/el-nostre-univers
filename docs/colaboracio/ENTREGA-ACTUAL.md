@@ -24,7 +24,7 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | _pendent push (revisió 24 misteris D16–D23)_ |
+| **SHA complet** | `a011987` |
 | **Branca** | `desenvolupament` · **sense merge** `main` en aquest lot |
 
 ## Changelog (revisió ChatGPT 24 misteris, 03/12)
