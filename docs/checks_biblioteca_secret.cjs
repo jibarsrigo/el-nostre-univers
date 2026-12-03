@@ -57,8 +57,13 @@ run(`state.unlocked=JSON.parse(localStorage.getItem('nostre-fase1-records'));sta
 assert(!run(`state.unlocked['library-chest-key']`),'migració esborra clau antiga');
 assert(run(`state.unlocked['library-chest']`),'tresor cofre intacte');
 assert(run(`state.unlocked['library-ga-pass']`),'migració afegeix pase GA');
-run(`delete state.unlocked['library-chest'];f2.libraryKeySession=false;state.step=0;nav('library');go('libraryChest');render()`);
-assert(root.innerHTML.includes('MIRAR LA FINESTRA')&&root.innerHTML.includes('MIRAR L’ESCALA')&&root.innerHTML.includes('bib-chest-wrap--locked'),'cofre sense clau');
+run(`delete state.unlocked['library-chest-pista'];delete state.unlocked['library-chest'];f2.libraryKeySession=false;state.step=0;nav('library');go('libraryChest')`);
+assert(root.innerHTML.includes('bib-chest-key-hint')&&root.innerHTML.includes('obj-clau-cofre-biblioteca.webp')&&root.innerHTML.includes('CAL TROBAR UNA CLAU'),'cofre: pista forma clau primera vegada');
+assert(!run(`state.unlocked['library-chest-pista']`),'pista encara no gravada');
+run(`action('bib-forest-go')`);
+assert(run(`state.unlocked['library-chest-pista']`),'record pista en sortir');
+run(`go('libraryChest')`);
+assert(root.innerHTML.includes('MIRAR LA FINESTRA')&&root.innerHTML.includes('MIRAR L’ESCALA')&&root.innerHTML.includes('bib-chest-wrap--locked')&&!root.innerHTML.includes('bib-chest-key-hint'),'cofre sense clau sense repetir pista');
 run(`nav('library');hotspot('chest')`);
 assert.equal(run('state.place'),'libraryChest','hotspot cofre biblioteca');
 run(`nav('tower');hotspot('chest')`);
