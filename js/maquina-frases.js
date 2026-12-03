@@ -232,14 +232,6 @@ function mfInventLabel(count) {
   return mfUpper() ? `HAS INVENTAT ${n} FRASES` : `Has inventat ${n} frases`;
 }
 
-function mfCelebrateHtml() {
-  const head = 'TRES FRASES NOSTRES!';
-  const sub = 'LA MÀQUINA BRILLA! POTS SEGUIR INVENTANT.';
-  const primary = ombresLevelBtn('SEGUIR', 'mf-continue-after-celebrate', 'primary');
-  const sec = ombresLevelBtn('MENÚ MONSTRET', 'monster-hub-go', 'secondary');
-  return `<div class="dif-done mf-done dif-done--round" role="region"><div class="dif-done-card dif-done-card--round"><p class="dif-done-headline">${head}</p><p class="mf-done-sub">${sub}</p><div class="ombres-level-btns dif-done-btns"><div class="ombres-level-btns-primary">${primary}</div><div class="ombres-level-btns-sec">${sec}</div></div></div></div>`;
-}
-
 function mfCaseToggleHtml() {
   const u = jocs.maquinaFrases.caseMode === 'upper' ? 'primary' : 'secondary';
   const l = jocs.maquinaFrases.caseMode === 'lower' ? 'primary' : 'secondary';
@@ -308,14 +300,11 @@ function jocsMaquinaFrasesScene() {
     stage = mfPrepReadyHtml();
     actions = typeof ombresLevelBtn === 'function' ? ombresLevelBtn('↩ MENÚ MONSTRET', 'monster-hub-go', 'secondary') : f2back();
     prep = true;
-  } else if (mf.phase === 'celebrate') {
-    stage = mfCelebrateHtml();
-    actions = '';
   } else {
     stage = mfPlayHtml();
     actions = ombresLevelBtn('← MENÚ MONSTRET', 'monster-hub-go', 'secondary');
   }
-  return mfF2Wrap(stage, actions, prep || mf.phase === 'celebrate');
+  return mfF2Wrap(stage, actions, prep);
 }
 
 function monsterHubSceneWithMf() {
@@ -363,10 +352,7 @@ function mfRecordPhrase() {
   mf.phrasesSeen.add(mfComboKey());
   if (!mf.celebrated && mf.phrasesSeen.size >= MF_CELEBRATE_TARGET) {
     mf.celebrated = true;
-    mf.phase = 'celebrate';
-    return true;
   }
-  return false;
 }
 
 function mfDonaVida() {
@@ -424,10 +410,6 @@ action = function (id) {
       return;
     case 'mf-dona-vida':
       mfDonaVida();
-      return;
-    case 'mf-continue-after-celebrate':
-      jocs.maquinaFrases.phase = 'play';
-      render();
       return;
   }
   return actionMf(id);
