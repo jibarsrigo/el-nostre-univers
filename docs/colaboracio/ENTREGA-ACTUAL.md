@@ -24,7 +24,7 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | `a011987` |
+| **SHA complet** | `a0a233e` |
 | **Branca** | `desenvolupament` · **sense merge** `main` en aquest lot |
 
 ## Changelog (prep només text, 03/12)
