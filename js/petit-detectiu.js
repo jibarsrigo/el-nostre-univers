@@ -59,7 +59,7 @@ function pdPrepGuideHtml() {
 }
 function pdPrepStageHtml() {
   const thumb = pdThumbSrc();
-  return `<div class="ombres-prep-core"><div class="ombres-prep-stage pd-prep-stage"><img class="dif-prep-scene pd-prep-thumb" src="${strip(thumb)}" alt="" decoding="async" draggable="false"></div></div>`;
+  return `<div class="ombres-prep-core"><div class="pd-prep-thumb-wrap" aria-hidden="true"><img class="pd-prep-thumb" src="${strip(thumb)}" alt="" decoding="async" draggable="false"></div></div>`;
 }
 function pdIsAccessPhase() {
   const ph = strip(jocs.detectiu.phase || '');

@@ -117,8 +117,11 @@ const guideFn = pd.match(/function pdPrepGuideHtml\(\) \{([\s\S]*?)\n\}/);
 assert(guideFn && guideFn[1].includes('f2-pairs-friend--mid'), 'Rosset mida mitjana');
 assert(guideFn && guideFn[1].includes('figcaption'), 'nom Rosset visible');
 const pdCss = read('css/petit-detectiu.css');
-assert(pdCss.includes('pd-prep-stage') && pdCss.includes('#e6bb7d'), 'marco daurat demo prep');
-assert(pdCss.includes('fit-content') && pdCss.includes('pd-prep-thumb'), 'marco prep ajustat a foto');
+assert(pdCss.includes('pd-prep-thumb-wrap') && pdCss.includes('#e6bb7d'), 'marco daurat demo prep');
+assert(pdCss.includes('fit-content') && pdCss.includes('pd-prep-thumb-wrap'), 'marco prep ajustat a foto');
+const stageFn = pd.match(/function pdPrepStageHtml\(\) \{([\s\S]*?)\n\}/);
+assert(stageFn && stageFn[1].includes('pd-prep-thumb-wrap'), 'prep sense ombres-prep-stage ample');
+assert(!stageFn[1].includes('ombres-prep-stage'), 'markup prep sense ombres-prep-stage');
 assert(/function pdContinuaNousMisteris/.test(pd), 'pont nous misteris');
 assert(
   /function pdFooterActions\(\)[\s\S]*adventureId[\s\S]*pd-continua-aventura-2/.test(pd),
