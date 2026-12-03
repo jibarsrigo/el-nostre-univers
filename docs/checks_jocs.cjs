@@ -12,7 +12,7 @@ run(fs.readFileSync('js/app.js','utf8'));run(fs.readFileSync('js/progres.js','ut
 run(`nav('jocs')`);assert(root.innerHTML.includes('CAPSA DE JOCS'));
 run(`action('jocs-count')`);assert(root.innerHTML.includes('COMPTEM'));
 run(`setupJocsCount()`);const goal=run('jocs.count.goal');for(let i=0;i<goal;i++)run(`jocs.count.touched.add(${i})`);run(`jocs.count.picked=${goal}`);run('render()');assert(root.innerHTML.includes('MOLT BÉ'));
-run(`setupJocsPuzle();go('jocsPuzle');render()`);assert(root.innerHTML.includes('PUZZLE'));
+run(`jocs.puzle.viaChestHub=false;setupJocsPuzle();go('jocsPuzle');render()`);assert(root.innerHTML.includes('PUZZLE'));
 assert(run('jocs.puzle.gridSize')===2&&run('jocs.puzle.order.length')===4);
 assert(root.innerHTML.includes('jocs-puzle-grid--2')&&root.innerHTML.includes('TOCA DUES PEÇES'));
 const puzAct=(root.innerHTML.split('<div class="f2-actions">')[1]||'').split('</div>')[0];
@@ -30,6 +30,8 @@ assert(root.innerHTML.includes('jocs-puzle-grid--4')&&root.innerHTML.includes('f
 assert(!root.innerHTML.includes('TOCA DUES PEÇES PER CANVIAR-LES DE LLOC.'),'4x4 en joc sense llegenda');
 assert(root.innerHTML.includes('aria-label="Toca dues peces per canviar-les de lloc"'));
 run('jocs.puzle.order=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15];render()');assert(root.innerHTML.includes('jocs-puzle-win')&&root.innerHTML.includes('OH, HO HAS ACONSEGUIT!'),'4x4 guanyat: ventanita victòria');
+run(`jocs.puzle.viaChestHub=true;setupJocsPuzle();go('jocsPuzle');state.history=[];render();action('back')`);
+assert.equal(run('state.place'),'libraryChestHub','puzle viaChestHub sense historial → hub en tornar');
 run(`jocs.pocio.data=${JSON.stringify(pocioJSON())}`);run(`go('jocsPocio')`);
 run(`pocioPick('platan');pocioPick('bebeta');pocioMix()`);run('render()');
 assert(root.innerHTML.includes('MEGAEXPLOSIÓ')||root.innerHTML.includes('pocio-fx'));

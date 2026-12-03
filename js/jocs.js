@@ -143,7 +143,7 @@ function jocsCartesOnWin(){const av=f2.cartesAventura;if(!av)return;const idx=jo
 function jocsSetupPairsRound(){jocsCartesEnsureAdventure();pairsRoundIds=cartesRosterForLevel(jocsPairLevelIndex());if(f2.cartesAventura)f2.cartesAventura.nouIds=[]}
 function jocsPairIds(){if(!pairsRoundIds.length)jocsSetupPairsRound();return pairsRoundIds}
 function ensurePersonatges(cb){if(jocs.personatges)return cb();if(jocs.personatgesLoad){jocs.personatgesLoad.then(cb);return}jocs.personatgesLoad=fetch(PERSONATGES_URL).then(r=>r.json()).then(d=>{jocs.personatges=d;cb()}).catch(()=>{notify('NO PUC CARREGAR LES CARTES');cb()})}
-const jocs={count:{items:[],touched:new Set(),goal:0,picked:null},puzle:{order:[0,1,2,3],gridSize:2,img:'pipa-portada.webp'},pocio:{data:null,load:null,sel:[],mixing:false,result:null},ombres:{data:null,load:null,lx:42,ly:52,found:new Set(),stars:0,missionIndex:0,phase:'pickLevel',targetId:null,usedTargets:[],activeSecrets:[],inLightWrong:new Set(),nopeShake:new Set(),wrongMsgId:null,wrongMsgTimer:null,playingLevel:0,starPop:false,sessionId:null,levelVictoryRecorded:false},personatges:null,personatgesLoad:null,diferencies:{data:null,load:null,sceneId:null,active:[],decoys:[],found:new Set(),stars:0,missionIndex:0,phase:'ready',starPop:false,lastMsg:'',sessionId:null,sessionVictoryRecorded:false,context:null,assetsReady:false,pendingRound:null}}
+const jocs={count:{items:[],touched:new Set(),goal:0,picked:null},puzle:{order:[0,1,2,3],gridSize:2,img:'pipa-portada.webp',viaChestHub:false},pocio:{data:null,load:null,sel:[],mixing:false,result:null},ombres:{data:null,load:null,lx:42,ly:52,found:new Set(),stars:0,missionIndex:0,phase:'pickLevel',targetId:null,usedTargets:[],activeSecrets:[],inLightWrong:new Set(),nopeShake:new Set(),wrongMsgId:null,wrongMsgTimer:null,playingLevel:0,starPop:false,sessionId:null,levelVictoryRecorded:false},personatges:null,personatgesLoad:null,diferencies:{data:null,load:null,sceneId:null,active:[],decoys:[],found:new Set(),stars:0,missionIndex:0,phase:'ready',starPop:false,lastMsg:'',sessionId:null,sessionVictoryRecorded:false,context:null,assetsReady:false,pendingRound:null}}
 const POCIO_URL='data/pocio-reaccions.json';
 const JOCS_COMPTAR_POOL=[
  ['🌟','🌟','🌟'],
@@ -163,7 +163,7 @@ function jocsPuzleLevelBtn(n){const cur=jocs.puzle.gridSize||2,on=cur===n;const 
 function jocsPuzleVictoryHtml(){const head='OH, HO HAS ACONSEGUIT!',primary=ombresLevelBtn('UNA ALTRA?','reset-jocs-puzle','primary');return `<div class="jocs-puzle-win" role="region" aria-labelledby="jocs-puzle-win-title"><div class="jocs-puzle-win-scrim" aria-hidden="true"></div><div class="dif-done-card jocs-puzle-win-card"><p id="jocs-puzle-win-title" class="dif-done-headline">${head}</p><div class="ombres-level-btns dif-done-btns"><div class="ombres-level-btns-primary">${primary}</div></div></div></div>`}
 function jocsPuzleActionsHtml(won){const levels=`<div class="jocs-puzle-levels" role="group" aria-label="Mida del puzzle">${[2,3,4].map(jocsPuzleLevelBtn).join('')}</div>`;const right=won?'':`<div class="jocs-puzle-actions-right">${f2btn('↻ UN ALTRE','reset-jocs-puzle')}</div>`;return levels+right}
 function jocsMenuScene(){return f2Scene('LA CAPSA DE JOCS','<div class="jocs-menu">'+[['jocs-pocio','🧪 LA POCIÓ EQUIVOCADA'],['jocs-search','🌲 EL BOSC AMAGAT'],['jocs-count','🔢 COMPTEM JUNTS']].map(([a,t])=>`<button type="button" class="f2-btn jocs-menu-btn" data-action="${a}">${t}</button>`).join('')+'</div>','<p>TRIA UN JOC!</p>',f2back(),'taller','jocs-hub')}
-function jocsEnteredViaChestHub(){return state.history.includes('libraryChestHub')}
+function jocsEnteredViaChestHub(){return !!(jocs.puzle.viaChestHub||state.history.includes('libraryChestHub'))}
 function jocsChestPuzleThumbHtml(){const img='pipa-portada.webp';const grid=[0,1,2,3].map(o=>{const row=Math.floor(o/2),col=o%2;return `<span class="jocs-puzle-piece jocs-chest-puzle-mini" style="background-image:url('${img}');background-size:200% 200%;background-position:${col?'100%':'0%'} ${row?'100%':'0%'}" aria-hidden="true"></span>`}).join('');return `<span class="jocs-lupa-card-thumb jocs-chest-puzle-thumb" aria-hidden="true"><span class="jocs-puzle-grid jocs-chest-puzle-grid" style="--n:2">${grid}</span></span>`}
 function libraryChestHubScene(){const menu=`<div class="jocs-lupa-menu">${jocsLupaCard('jocs-chest-puzle','PUZZLE DE PORTADA',jocsChestPuzleThumbHtml())}</div>`;return f2Scene('EL COFRE DE JOCS',menu,'<p>TRIA UN JOC DEL COFRE!</p>','','biblioteca','jocs-lupa jocs-chest-hub')}
 const JOCS_LUPA_OMBRES_WALL='imagenes/jocs-ombres/jocs-ombres-paret.webp';
@@ -326,8 +326,8 @@ const actionJocs=action;
 action=function(id){switch(id){
 case'jocs-search':go('search');return;
 case'jocs-count':go('jocsCount');return;
-case'jocs-puzle':setupJocsPuzle();go('jocsPuzle');return;
-case'jocs-chest-puzle':setupJocsPuzle();go('jocsPuzle');return;
+case'jocs-puzle':jocs.puzle.viaChestHub=false;setupJocsPuzle();go('jocsPuzle');return;
+case'jocs-chest-puzle':jocs.puzle.viaChestHub=true;setupJocsPuzle();go('jocsPuzle');return;
 case'library-chest-hub-exit':back();return;
 case'jocs-puzle-back-hub':leaveTo('libraryChestHub');return;
 case'jocs-pocio':resetPocio();go('jocsPocio');return;
@@ -370,6 +370,8 @@ case'dif-next':if(!jocs.diferencies.assetsReady)return;difClearAuto();{const pr=
 case'dif-replay-session':difClearAuto();difPrepareFreeSession();resetDiferencies();render();return;
 case'dif-replay':difClearAuto();resetDiferencies();render();return;
 }return actionJocs(id)};
+const backJocs=back;
+back=function(){if(state.place==='jocsPuzle'&&jocsEnteredViaChestHub()){leaveTo('libraryChestHub');return}backJocs()};
 const renderJocs=render;
 render=function(){renderJocs();jocsBind();if(typeof pdBind==='function')pdBind()};
 let ombresRaf=0,ombresPtr=null;
