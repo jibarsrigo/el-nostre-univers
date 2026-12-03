@@ -151,6 +151,8 @@
 .f2-scene.jocs-puzle .jocs-puzle-level{min-width:52px;min-height:48px;padding:8px 14px;font-size:clamp(16px,2.2vw,20px);line-height:1}
 .f2-scene.jocs-puzle .jocs-puzle-level--active{border-color:#ffe07a;box-shadow:0 4px 0 #9b694e,0 0 12px rgba(255,224,122,.35);filter:brightness(1.06)}
 .f2-scene.jocs-puzle .jocs-puzle-actions-right{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-left:auto}
+.f2-scene.jocs-puzle.f2-scene--puzle-4 .f2-story:empty{display:none;margin:0;padding:0;min-height:0}
+.f2-scene.jocs-puzle.f2-scene--puzle-4 .jocs-puzle-grid--4{--jocs-puzle-cell:clamp(72px,min(18vmin,16dvh),148px)}
 .f2-scene.jocs-puzle.f2-scene--puzle-4 .f2-illustrated{min-height:min(calc(4*var(--jocs-puzle-cell,168px)+32px),72dvh)}
 @media(max-width:700px){.f2-cards--contes{grid-template-columns:repeat(3,minmax(64px,1fr));gap:8px}}
 .pocio-stage{width:min(720px,100%);display:flex;flex-direction:column;align-items:center;gap:12px;padding:8px}
