@@ -485,6 +485,18 @@
 .jocs-lupa-menu--monster .jocs-lupa-card {
   min-height: clamp(110px, 18vh, 156px);
 }
+.jocs-lupa-menu--monster .jocs-lupa-card-bg--monstre {
+  inset: auto;
+  left: 50%;
+  top: 50%;
+  width: 88%;
+  height: 88%;
+  max-width: 88%;
+  max-height: 88%;
+  transform: translate(-50%, -50%);
+  object-fit: contain;
+  object-position: center;
+}
 .jocs-lupa-card-thumb--mf {
   background: #120a20;
 }

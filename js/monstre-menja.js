@@ -133,11 +133,11 @@ function mmF2Wrap(stage,actions,prep){
 }
 
 function mmHubThumbHtml(){
-  return `<span class="jocs-lupa-card-thumb" aria-hidden="true"><img class="jocs-lupa-card-bg" src="${MM_HUB_THUMB}" alt="" decoding="async" draggable="false"></span>`;
+  return `<span class="jocs-lupa-card-thumb" aria-hidden="true"><img class="jocs-lupa-card-bg jocs-lupa-card-bg--monstre" src="${MM_HUB_THUMB}" alt="" decoding="async" draggable="false"></span>`;
 }
 function monsterHubScene(){
   const menu=`<div class="jocs-lupa-menu">${jocsLupaCard('mm-open-joc','DONA MENJAR AL MONSTRET',mmHubThumbHtml())}</div>`;
-  return f2Scene('LLIBRES MOSSEGATS',menu,'<p>EL MONSTRET TÉ FAM DE PARAULES!</p>',f2btn('← BIBLIOTECA','monster-hub-library'),'biblioteca','jocs-lupa');
+  return f2Scene('LLIBRES MOSSEGATS',menu,'<p>EL MONSTRET TÉ FAM DE PARAULES!</p>','','biblioteca','jocs-lupa');
 }
 
 function jocsMonstreMenjaScene(){

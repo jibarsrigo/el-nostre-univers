@@ -324,7 +324,7 @@ function monsterHubSceneWithMf() {
     'LLIBRES MOSSEGATS',
     menu,
     '<p>EL MONSTRET TÉ FAM DE PARAULES!</p>',
-    f2btn('← BIBLIOTECA', 'monster-hub-library'),
+    '',
     'biblioteca',
     'jocs-lupa'
   );
