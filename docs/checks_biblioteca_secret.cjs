@@ -32,10 +32,14 @@ assert(root.innerHTML.includes('PUZZLE DE PORTADA')&&root.innerHTML.includes('jo
 run(`jocs.puzle.order=[0,1,2,3];render();action('end-jocs-puzle')`);
 assert.equal(run('state.place'),'libraryChestHub','puzzle fet → torna al hub');
 run(`state.previous='map';nav('library');hotspot('chest');render()`);
-assert.equal(run('state.place'),'libraryChest','nova visita sense clau → cofre no hub');
+assert.equal(run('state.place'),'libraryChestHub','cofre desbloquejat després de nav(library) sense clau de sessió → hub');
 assert(!run('f2.libraryKeySession'),'sessió reiniciada');
+run(`delete state.unlocked['library-chest'];state.previous='map';nav('library');hotspot('chest');render()`);
+assert.equal(run('state.place'),'libraryChest','cofre sense desbloquejar → escena cofre');
 run(`go('attic');render();action('finish-library-key');nav('library');hotspot('chest');render()`);
-assert.equal(run('state.place'),'libraryChestHub','amb clau de nou → hub');
+assert.equal(run('state.place'),'libraryChest','clau de sessió sense cofre desbloquejat → escena cofre');
+run(`state.unlocked['library-chest']=true;nav('library');hotspot('chest');render()`);
+assert.equal(run('state.place'),'libraryChestHub','cofre desbloquejat → hub encara sense clau de sessió');
 store.set('nostre-fase1-records',JSON.stringify({'library-chest-key':true,'library-chest':true}));
 run(`state.unlocked=JSON.parse(localStorage.getItem('nostre-fase1-records'));state.previous='map';nav('library');render()`);
 assert(!run(`state.unlocked['library-chest-key']`),'migració esborra clau antiga');
