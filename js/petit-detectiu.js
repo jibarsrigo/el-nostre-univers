@@ -53,7 +53,9 @@ function pdPrepGuideHtml() {
     pdCfg().prepBubble ||
       'DESCOBREIX LES PISTES I RESOL EL MISTERI!'
   );
-  return `<div class="ombres-prep-guide ombres-prep-guide--entry"><div class="ombres-prep-guide-row"><figure class="ombres-prep-friend f2-pairs-friend f2-pairs-friend--sm" aria-hidden="true"><img src="${strip(rosset)}" alt="" decoding="async" draggable="false"></figure><p class="ombres-prep-bubble" role="note">${msg}</p></div></div>`;
+  const det = pdCfg().detectiu || {};
+  const name = strip(det.nom || 'EN ROSSET');
+  return `<div class="ombres-prep-guide ombres-prep-guide--entry pd-prep-guide--entry"><div class="ombres-prep-guide-row"><figure class="ombres-prep-friend f2-pairs-friend f2-pairs-friend--mid"><img src="${strip(rosset)}" alt="" decoding="async" draggable="false"><figcaption>${name}</figcaption></figure><p class="ombres-prep-bubble" role="note">${msg}</p></div></div>`;
 }
 function pdPrepStageHtml() {
   const thumb = pdThumbSrc();

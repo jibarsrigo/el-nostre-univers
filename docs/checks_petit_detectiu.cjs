@@ -106,6 +106,21 @@ const prepFn = pd.match(/function pdPrepEntryHtml\(\) \{([\s\S]*?)\n\}/);
 assert(prepFn, 'pdPrepEntryHtml');
 assert(!prepFn[1].includes('pd-pick-aventura'), 'prep sense targetes aventura');
 assert(prepFn[1].includes('pd-comencar'), 'prep COMENÇAR');
+assert(prepFn[1].includes('pdPrepStageHtml'), 'prep demo marco');
+assert(prepFn[1].includes('pdPrepGuideHtml'), 'prep Rosset+bombolla');
+assert(
+  prepFn[1].indexOf('pdPrepStageHtml') < prepFn[1].indexOf('pdPrepGuideHtml'),
+  'ordre títol → demo → guia → COMENÇAR'
+);
+const guideFn = pd.match(/function pdPrepGuideHtml\(\) \{([\s\S]*?)\n\}/);
+assert(guideFn && guideFn[1].includes('f2-pairs-friend--mid'), 'Rosset mida mitjana');
+assert(guideFn && guideFn[1].includes('figcaption'), 'nom Rosset visible');
+const pdCss = read('css/petit-detectiu.css');
+assert(pdCss.includes('pd-prep-stage') && pdCss.includes('#e6bb7d'), 'marco daurat demo prep');
+assert(
+  /\.pd-prep-guide--entry[\s\S]*\.f2-pairs-friend\{[^}]*animation:\s*none/.test(pdCss),
+  'Rosset prep visible (sense f2-friend-in)'
+);
 const pickFn = pd.match(/function pdPickAdventureHtml\(\) \{([\s\S]*?)\n\}/);
 assert(pickFn, 'pdPickAdventureHtml');
 assert(pickFn[1].includes('ombres-level-pick'), 'pick estil ombres');

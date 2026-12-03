@@ -24,8 +24,14 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | `0a259ac` |
+| **SHA complet** | `ce524ee` |
 | **Branca** | `desenvolupament` · **sense merge** `main` en aquest lot |
+
+## Changelog (prep contracte pantalla accés, 03/12)
+
+- **Fase `prep`:** marc daurat a `pd-prep-stage`; Rosset `investigant` + bombolla + `EN ROSSET`; desactivada animació `f2-friend-in` (zorro invisible).
+- Captures `intro/00-intro-prep-detectiu-*` regenerades.
+- Check: Rosset prep sense animació d’entrada de festa.
 
 ## Changelog (dues fases prep + pick, 03/12)
 
