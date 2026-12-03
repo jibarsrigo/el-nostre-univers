@@ -3,7 +3,7 @@
 const f2={match:[],flipped:[],busy:false,attempts:0,word:'',letters:new Set(),find:new Set(),pieces:new Set(),starlit:new Set(),school:0,libraryKeySession:false,bibForestKey:false,bibForestHide:'forest',bibForestKeySpot:null};
 const BIB_LIBRARY_CTX=new Set(['library','attic','libraryChest','libraryChestHub','book','letter','window','libraryForest','bibForestCabin','bibForestBird','monsterHub','rabbit','contes','lector','monster','jocsMonstreMenja','jocsMaquinaFrases','jocsTraductorMagic']);
 const BIB_FOREST_KEY_SPOTS=[[540,380,640,460],[620,400,720,480],[760,380,860,460],[820,420,920,500],[480,340,560,400],[200,320,280,380]];
-function bibInLibraryContext(prev){if(BIB_LIBRARY_CTX.has(prev))return true;return prev==='jocsPuzle'&&state.history.includes('libraryChestHub')}
+function bibInLibraryContext(prev){if(BIB_LIBRARY_CTX.has(prev))return true;return prev==='jocsPuzle'&&(jocs.puzle.viaChestHub||state.history.includes('libraryChestHub'))}
 function bibHasLibraryKey(){return !!(f2.bibForestKey||f2.libraryKeySession)}
 // Pase Gran Aventura: desbloqueig persistent `library-ga-pass` (recompensa del cofre, library-chest-done). Gating d’entrada: granaventura-ui.js → open-gran-aventura.
 function bibHasGaPass(){return !!state.unlocked['library-ga-pass']}
