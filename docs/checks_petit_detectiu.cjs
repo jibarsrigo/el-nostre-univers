@@ -93,6 +93,7 @@ for (const p of paths) {
 const jocs = read('js/jocs.js');
 assert(jocs.includes('jocs-lupa-detectiu'), 'entrada menú lupa');
 assert(jocs.includes('pd-comencar'), 'acció prep');
+assert(jocs.includes('pd-continua-aventura-2'), 'pont final av1 → av2');
 
 const pd = read('js/petit-detectiu.js');
 assert(pd.includes('jocs-detectiu-thumb-lupa.webp'), 'thumb a motor');
@@ -117,6 +118,12 @@ assert(guideFn && guideFn[1].includes('f2-pairs-friend--mid'), 'Rosset mida mitj
 assert(guideFn && guideFn[1].includes('figcaption'), 'nom Rosset visible');
 const pdCss = read('css/petit-detectiu.css');
 assert(pdCss.includes('pd-prep-stage') && pdCss.includes('#e6bb7d'), 'marco daurat demo prep');
+assert(pdCss.includes('fit-content') && pdCss.includes('pd-prep-thumb'), 'marco prep ajustat a foto');
+assert(/function pdContinuaNousMisteris/.test(pd), 'pont nous misteris');
+assert(
+  /function pdFooterActions\(\)[\s\S]*adventureId[\s\S]*pd-continua-aventura-2/.test(pd),
+  'final av1 amb botó continuar'
+);
 assert(
   /\.pd-prep-guide--entry[\s\S]*\.f2-pairs-friend\{[^}]*animation:\s*none/.test(pdCss),
   'Rosset prep visible (sense f2-friend-in)'

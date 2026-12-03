@@ -523,9 +523,28 @@ function pdBackBtn() {
     ? ombresLevelBtn('← TORNA A LA LUPA', 'pd-back-lupa', 'secondary')
     : f2btn('← TORNA A LA LUPA', 'pd-back-lupa');
 }
+function pdContinuaNousMisteris() {
+  pdPickAventura('2');
+}
 function pdFooterActions() {
   const back = pdBackBtn();
-  if (jocs.detectiu.caseIndex >= pdCasosActius().length) return back;
+  const list = pdCasosActius();
+  if (jocs.detectiu.caseIndex >= list.length) {
+    const avId = strip(jocs.detectiu.adventureId || '1');
+    if (avId === '1' && pdAventuraDef('2')) {
+      const lbl = strip(
+        pdCfg().continuaNousMisteris ||
+          pdCfg().bridgeAv2Btn ||
+          'CONTINUAR AMB ELS NOUS MISTERIS'
+      );
+      const cont =
+        typeof ombresLevelBtn === 'function'
+          ? ombresLevelBtn(lbl, 'pd-continua-aventura-2', 'primary')
+          : f2btn(lbl, 'pd-continua-aventura-2');
+      return `${cont}${back}`;
+    }
+    return back;
+  }
   const caso = pdCasoActual();
   if (jocs.detectiu.showWin && caso) {
     const hasNext = jocs.detectiu.caseIndex < pdCasosActius().length - 1;

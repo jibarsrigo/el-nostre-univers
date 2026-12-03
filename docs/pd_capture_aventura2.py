@@ -134,8 +134,13 @@ def main():
                 stage.screenshot(path=str(path))
             nav_back_to_detectiu_prep(page)
             for adv, count, stem in FINAL_SHOTS:
-                stage = capture_final_screen(page, adv, count)
-                stage.screenshot(path=str(FLUX / f"{stem}-{tag}.png"))
+                capture_final_screen(page, adv, count)
+                shot = (
+                    page.locator(".f2-window--detectiu")
+                    if adv == "1"
+                    else page.locator("[data-pd-root]")
+                )
+                shot.screenshot(path=str(FLUX / f"{stem}-{tag}.png"))
                 if adv != FINAL_SHOTS[-1][0]:
                     nav_back_to_detectiu_prep(page)
             page.close()

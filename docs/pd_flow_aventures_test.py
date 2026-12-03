@@ -55,6 +55,43 @@ def main():
             page.wait_for_timeout(300)
             if not page.locator(".pd-final-title").count():
                 errors.append(f"aventura {adv}: no final després de {n} casos")
+            if adv == "1":
+                bridge = page.locator('[data-action="pd-continua-aventura-2"]')
+                if bridge.count() != 1:
+                    errors.append("aventura 1: falta botó CONTINUAR NOUS MISTERIS")
+                elif page.locator('[data-action="pd-back-lupa"]').count() < 1:
+                    errors.append("aventura 1: falta TORNA A LA LUPA al final")
+                else:
+                    bridge.click()
+                    page.wait_for_selector(".pd-head-prog", timeout=15000)
+                    if page.evaluate("() => jocs.detectiu.adventureId") != "2":
+                        errors.append("pont av1: adventureId no és 2")
+                    prog2 = page.locator(".pd-head-prog").inner_text()
+                    if "CAS 1 DE 9" not in prog2:
+                        errors.append(f"pont av1→2: progrés «{prog2}»")
+                    page.evaluate(
+                        """() => {
+                      jocs.detectiu.caseIndex = 9;
+                      render();
+                    }"""
+                    )
+                    page.wait_for_timeout(300)
+                    if not page.locator(".pd-final-title").count():
+                        errors.append("aventura 2: no final després del pont")
+                    if page.locator('[data-action="pd-continua-aventura-2"]').count():
+                        errors.append("aventura 2: no ha de tenir pont invers")
+                    page.locator('[data-action="pd-back-lupa"]').click()
+                    page.wait_for_selector('[data-action="jocs-lupa-detectiu"]', timeout=8000)
+                    page.locator('[data-action="jocs-lupa-detectiu"]').click()
+                    page.wait_for_selector('[data-action="pd-comencar"]', timeout=8000)
+                    assert page.evaluate("() => jocs.detectiu.phase") == "prep"
+                    browser.close()
+                    server.shutdown()
+                    if errors:
+                        print("FAIL", *errors, sep="\n")
+                        sys.exit(1)
+                    print("OK: flux dues aventures, comptadors i finals")
+                    return
             page.locator('[data-action="pd-back-lupa"]').click()
             page.wait_for_selector('[data-action="jocs-lupa-detectiu"]', timeout=8000)
             page.locator('[data-action="jocs-lupa-detectiu"]').click()
