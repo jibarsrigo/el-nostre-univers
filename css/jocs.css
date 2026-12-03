@@ -416,6 +416,7 @@
 .f2-scene.jocs-diferencies--prep .dif-done::before{display:none}
 .f2-scene.jocs-diferencies--prep .dif-done--final::before{display:block}
 .f2-scene.jocs-diferencies--prep .f2-illustrated:has(.conte-wait){padding:clamp(12px,3vh,24px) 8px}
+.f2-scene.jocs-diferencies--round-done .f2-heading{display:none;margin:0;padding:0;width:0;height:0;overflow:hidden}
 @media(max-width:700px){.f2-scene.jocs-diferencies--prep{padding:48px 8px 12px}.f2-scene.jocs-diferencies--prep .f2-window{width:min(560px,96%);padding:0}}
 .dif-play{display:flex;flex-direction:column;align-items:stretch;justify-content:center;width:100%;height:100%;gap:4px;flex:1 1 0;min-height:0}
 .dif-stage{display:flex;flex-wrap:nowrap;gap:clamp(4px,0.8vw,10px);justify-content:center;align-items:stretch;width:100%;max-width:none;margin:0 auto;padding:0;flex:1 1 0;min-height:0}
