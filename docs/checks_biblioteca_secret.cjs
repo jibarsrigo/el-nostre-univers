@@ -9,7 +9,7 @@ run(fs.readFileSync('js/fase2.js','utf8'));
 run(fs.readFileSync('js/jocs.js','utf8'));
 run(`nav('library')`);
 run(`f2.bibForestHide='attic';go('attic');render()`);
-assert(root.innerHTML.includes('L’ESCALA SECRETA')&&root.innerHTML.includes('data-bib-forest-key')&&root.innerHTML.includes('obj-clauer-misterios.webp')&&!root.innerHTML.includes('AGAFO LA CLAU'),'escala: clau a prestatge clicable');
+assert(root.innerHTML.includes('L’ESCALA SECRETA')&&root.innerHTML.includes('data-bib-forest-key')&&root.innerHTML.includes('obj-clau-cofre-biblioteca.webp')&&!root.innerHTML.includes('AGAFO LA CLAU'),'escala: clau a prestatge clicable');
 run(`action('bib-forest-take-key')`);
 assert(run(`f2.bibForestKey`)&&!run(`f2.libraryKeySession`),'clau escala via bib-forest-take-key');
 assert(!run(`state.unlocked['library-chest-key']`),'clau no desada');
