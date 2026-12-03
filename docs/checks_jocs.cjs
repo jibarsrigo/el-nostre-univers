@@ -12,7 +12,16 @@ run(fs.readFileSync('js/app.js','utf8'));run(fs.readFileSync('js/progres.js','ut
 run(`nav('jocs')`);assert(root.innerHTML.includes('CAPSA DE JOCS'));
 run(`action('jocs-count')`);assert(root.innerHTML.includes('COMPTEM'));
 run(`setupJocsCount()`);const goal=run('jocs.count.goal');for(let i=0;i<goal;i++)run(`jocs.count.touched.add(${i})`);run(`jocs.count.picked=${goal}`);run('render()');assert(root.innerHTML.includes('MOLT BÉ'));
-run(`action('jocs-puzle')`);assert(root.innerHTML.includes('PUZZLE'));
+run(`setupJocsPuzle();go('jocsPuzle');render()`);assert(root.innerHTML.includes('PUZZLE'));
+assert(run('jocs.puzle.gridSize')===2&&run('jocs.puzle.order.length')===4);
+assert(root.innerHTML.includes('jocs-puzle-grid--2')&&root.innerHTML.includes('TOCA DUES PEÇES'));
+const puzAct=(root.innerHTML.split('<div class="f2-actions">')[1]||'').split('</div>')[0];
+assert(!puzAct.includes("data-action=\"back\"")&&!puzAct.includes('TORNAM'),'puzzle sense TORNAM a la fila inferior');
+assert(root.innerHTML.includes('jocs-puzle-level')&&root.innerHTML.includes('jocs-puzle-level--active'));
+run(`action('jocs-puzle-level-3');render()`);
+assert(run('jocs.puzle.gridSize')===3&&run('jocs.puzle.order.length')===9);
+assert(root.innerHTML.includes('jocs-puzle-grid--3')&&root.innerHTML.includes('aria-pressed="true"'));
+for(let t=0;t<12;t++){run('setupJocsPuzle(3)');const ok=run('jocs.puzle.order.every((v,i,a)=>a.indexOf(v)===i)&&jocs.puzle.order.length===9');assert(ok,'shuffle 3x3 sense duplicats')} 
 run(`jocs.pocio.data=${JSON.stringify(pocioJSON())}`);run(`go('jocsPocio')`);
 run(`pocioPick('platan');pocioPick('bebeta');pocioMix()`);run('render()');
 assert(root.innerHTML.includes('MEGAEXPLOSIÓ')||root.innerHTML.includes('pocio-fx'));
