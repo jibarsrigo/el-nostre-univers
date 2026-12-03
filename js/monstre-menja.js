@@ -138,7 +138,7 @@ function mmHubThumbHtml(){
 }
 function monsterHubScene(){
   const menu=`<div class="jocs-lupa-menu">${jocsLupaCard('mm-open-joc','DONA MENJAR AL MONSTRET',mmHubThumbHtml())}</div>`;
-  return f2Scene('LLIBRES MOSSEGATS',menu,'<p>EL MONSTRET TÉ FAM DE PARAULES!</p>','','biblioteca','jocs-lupa');
+  return f2Scene('LLIBRES MOSSEGATS',menu,'','','biblioteca','jocs-lupa');
 }
 
 function jocsMonstreMenjaScene(){
