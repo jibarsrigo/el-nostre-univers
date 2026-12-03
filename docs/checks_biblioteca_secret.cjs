@@ -94,7 +94,8 @@ assert(root.innerHTML.includes('biblioteca-finestra-ocellera.webp')&&root.innerH
 run(`f2.bibForestHide='bird';render()`);
 assert(root.innerHTML.includes('data-bib-forest-key')&&!root.innerHTML.includes('AGAFO LA CLAU'),'ocellera: clau a l\'escala clicable');
 assert(run('BIB_FOREST_HIDES.length')===5,'pool 5 amagatalls');
-assert(run('BIB_KEY_ANCHOR_POOLS.cabin.length')===5&&run('BIB_KEY_ANCHOR_POOLS.bird.length')===5,'pools ancla 5 punts');
+assert(run('BIB_FOREST_KEY_SPOTS.length')===7,'bosc 7 rects clau');
+assert(run('BIB_KEY_ANCHOR_POOLS.cabin.length')===7&&run('BIB_KEY_ANCHOR_POOLS.bird.length')===7&&run('BIB_KEY_ANCHOR_POOLS.water.length')===7&&run('BIB_KEY_ANCHOR_POOLS.attic.length')===7,'pools ancla 7 punts');
 const anchorSeen=new Set();
 for(let i=0;i<48;i++){run(`bibResetForestSession()`);if(run(`f2.bibForestHide`)!=='cabin')continue;anchorSeen.add(JSON.stringify(run(`f2.bibForestKeyAnchor`)))}
 assert(anchorSeen.size>=2,'ancla cabana varia entre resets');
