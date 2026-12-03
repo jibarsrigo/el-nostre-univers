@@ -144,8 +144,10 @@
 .jocs-count-ask{margin-top:8px}.jocs-count-opts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px}
 .jocs-puzle-grid{--jocs-puzle-cell:clamp(110px,22vw,168px);display:grid;grid-template-columns:repeat(var(--n,2),var(--jocs-puzle-cell));grid-template-rows:repeat(var(--n,2),var(--jocs-puzle-cell));gap:8px;width:max-content;max-width:min(calc(var(--n,2)*(var(--jocs-puzle-cell)+8px)),96vw);margin:8px auto}
 .jocs-puzle-piece{width:100%;height:100%;aspect-ratio:1;border:4px solid #e6bb7d;border-radius:16px;box-shadow:0 6px 0 #1e1134;background-repeat:no-repeat;touch-action:manipulation;padding:0;cursor:pointer}
+.jocs-lupa-card-thumb.jocs-chest-puzle-thumb{aspect-ratio:1200/1250}
 .jocs-chest-puzle-thumb .jocs-chest-puzle-grid{width:100%;height:100%;max-width:none;margin:0;gap:2px;padding:6px;box-sizing:border-box;--jocs-puzle-cell:1fr;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
-.jocs-chest-puzle-mini{min-height:0;border-width:2px;border-radius:8px;box-shadow:none}
+.jocs-chest-puzle-mini{aspect-ratio:600/625;min-height:0;width:100%;height:100%;border-width:2px;border-radius:8px;box-shadow:none}
+.f2-scene.jocs-chest-hub .f2-actions:empty{display:none;margin:0;padding:0}
 .f2-scene.jocs-puzle .f2-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;width:100%;max-width:min(520px,96vw);margin:0 auto}
 .f2-scene.jocs-puzle .jocs-puzle-levels{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .f2-scene.jocs-puzle .jocs-puzle-level{min-width:52px;min-height:48px;padding:8px 14px;font-size:clamp(16px,2.2vw,20px);line-height:1}

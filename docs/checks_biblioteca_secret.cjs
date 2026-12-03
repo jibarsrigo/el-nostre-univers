@@ -24,7 +24,7 @@ run(`action('library-chest-done');render()`);
 assert(run(`state.unlocked['library-chest']`),'cofre completat');
 assert(run(`state.unlocked['library-ga-pass']`),'pase GA al completar cofre');
 assert.equal(run('state.place'),'libraryChestHub','library-chest-done → hub');
-assert(root.innerHTML.includes('EL COFRE DE JOCS')&&root.innerHTML.includes('jocs-lupa-menu')&&root.innerHTML.includes('PUZZLE DE PORTADA')&&root.innerHTML.includes('jocs-chest-puzle'),'hub amb carta puzzle');
+assert(root.innerHTML.includes('EL COFRE DE JOCS')&&root.innerHTML.includes('jocs-lupa-menu')&&root.innerHTML.includes('PUZZLE DE PORTADA')&&root.innerHTML.includes('jocs-chest-puzle')&&root.innerHTML.includes('jocs-chest-puzle-thumb')&&root.innerHTML.includes('TRIA UN JOC DEL COFRE!')&&!root.innerHTML.includes('library-chest-hub-exit'),'hub amb carta puzzle sense botó duplicat');
 run(`nav('library');hotspot('chest');render()`);
 assert.equal(run('state.place'),'libraryChestHub','cofre desbloquejat amb clau → hub');
 run(`action('jocs-chest-puzle');render()`);
