@@ -27,6 +27,7 @@ _(cap tasca numerada)_
 | — | Hub flux + captures D01–D06, lupa, ombres intro | `22d74c6` (2025-12-02) |
 | 9 | **Lot proposta pistes D01–D12** (JSON + `textOnly` + D04 fragments + captures 24 PNG) | `6b69f39` (2026-12-02) · `node docs/checks_petit_detectiu.cjs` + `checks_jocs.cjs` OK |
 | 10 | **Revisió ChatGPT post-lot 6b69f39** (llista numerada 02/12): D04 fragments targeta; D03 forat/ratlles/punta CSS; D05 botó rosa; D11 listText; D02 llaç objecte; D06 ratlles; D07 frase + etiquetes; D08 ales; D09 petjades-xl; etiquetes dins targeta + tablet; captures 24 PNG regenerades | `61c6871` + `f8f31a5` (2026-12-02) |
+| 11 | **Revisió final ChatGPT** — D02 llaç textOnly; D04 context targeta+petjada; D11 llista text + «HI HA EL MAPA/PLOMA»; D03 validat; D05–D09 sense canvis; captures D02/D04/D11 | `92a29a8` (2026-12-03) |
 
 ### Checklist revisió ChatGPT (ítems A–B)
 

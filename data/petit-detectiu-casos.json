@@ -174,9 +174,8 @@
         {
           "id": "llac",
           "text": "DUU UN LLAÇ VERMELL",
-          "tipus": "objecte",
-          "gran": true,
-          "asset": "imagenes/jocs-diferencies/dif-biblioteca-llac-llibre.webp"
+          "tipus": "text-simbol",
+          "textOnly": true
         },
         {
           "id": "bigotis",
@@ -246,7 +245,7 @@
       "nivell": 2,
       "tipus": "de-qui-es",
       "pregunta": "DE QUI ÉS AQUESTA TARGETA?",
-      "context": "S'HA TRENCAT EN DOS TROSSOS.",
+      "context": "HEM TROBAT UNA TARGETA I UNA PETJADA",
       "rossetFrase": "AJUNTA LES PISTES!",
       "correcteId": "conill",
       "revelacio": {
@@ -762,29 +761,18 @@
           "text": "LA LLISTA: MAPA, PLOMA, FANALET",
           "tipus": "composicio",
           "compVariant": "llista-3",
-          "listText": "MAPA / PLOMA / FANALET",
-          "pieces": [
-            {
-              "asset": "imagenes/univers-assets/obj-mapa-enrotllat.webp"
-            },
-            {
-              "asset": "imagenes/univers-assets/obj-ploma-colors.webp"
-            },
-            {
-              "asset": "imagenes/jocs-monstre/monstret-dec-llumeta.webp"
-            }
-          ]
+          "listText": "MAPA / PLOMA / FANALET"
         },
         {
           "id": "mapa",
-          "text": "EL MAPA",
+          "text": "HI HA EL MAPA",
           "tipus": "objecte",
           "gran": true,
           "asset": "imagenes/univers-assets/obj-mapa-enrotllat.webp"
         },
         {
           "id": "ploma",
-          "text": "LA PLOMA",
+          "text": "HI HA LA PLOMA",
           "tipus": "objecte",
           "gran": true,
           "asset": "imagenes/univers-assets/obj-ploma-colors.webp"

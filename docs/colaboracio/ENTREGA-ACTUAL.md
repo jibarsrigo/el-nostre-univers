@@ -14,27 +14,35 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Activitat / àmbit | Estat | Següent |
 |-------------------|--------|---------|
-| **EL PETIT DETECTIU** | **D04 pista 3 petjada** (`036748e`) | Captures D04 regenerades; **pendent merge `main`** (Jose) |
+| **EL PETIT DETECTIU** | **Lot revisió final ChatGPT** (veure SHA) | Captures D02/D04/D11; revisió ChatGPT; **pendent merge `main`** (Jose) |
 | **`main` / GitHub Pages** | Merge autoritzat **02/12** (1a onada: Petit Detectiu + poliment visual) | **No** publica el lot pedagògic/revisió pistes en revisió a `desenvolupament` |
 | **Hub documentació** | Flux universal + arrancada ChatGPT | Mantenir ENTREGA/SHA després de cada push |
-| **Cua implementació Cursor** | Buida (lot revisió ChatGPT tancat) | Nou feedback → INSTRUCCIONS |
+| **Cua implementació Cursor** | Buida (lot revisió final ChatGPT tancat) | Nou feedback → INSTRUCCIONS |
 | **Altres jocs (Ombres, Dif, …)** | Estables a `main` | Només si nou CONTINUITAT-* i encàrrec explícit |
 
 ## Commit
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | `036748e` |
+| **SHA complet** | `92a29a8` |
 | **Branca** | `desenvolupament` · **sense merge** `main` en aquest lot |
+
+## Changelog (revisió final ChatGPT, 03/12)
+
+- **D02:** pista `llac` → `text-simbol` + `textOnly` (text «DUU UN LLAÇ VERMELL»; sense asset llibre daurat).
+- **D04:** `context` → «HEM TROBAT UNA TARGETA I UNA PETJADA».
+- **D11:** llista només `listText` (sense miniatures); pistes 2–3 «HI HA EL MAPA» / «HI HA LA PLOMA».
+- **D03:** validat Playwright — decors `forat-tauler`, `ratlles-colors`, `punta-fina` OK (sense canvis).
+- **D05–D09:** pass visual automatitzat; **cap defecte** → sense canvis CSS/JS.
 
 ## Estat actual
 
-- **EL PETIT DETECTIU:** D04 «LA TARGETA PERDUDA» — pista 3 passa de composició `targeta-rompuda` a objecte `PETJADA TROBADA` (petjada de conill, suport visual); pistes 1–2 (estrella, triangle) i `reglesDeduccio` sense canvi.
-- **Històric:** lot revisió ChatGPT 02/12 (ítems A–B) sobre la resta de casos.
+- **EL PETIT DETECTIU:** lot revisió final ChatGPT (D02, D04, D11 JSON + proves D03/D05–D09).
+- **Històric:** D04 petjada (`036748e`); lot revisió ChatGPT 02/12 (ítems A–B).
 - **Motor/UI:** `pdCompDecorHtml`; `pd-clue-label--in-card`; `data-pd-case` per estils per cas.
 - **Estat:** lot revisió implementat a `desenvolupament` (`8c1bcdb`); **pendent merge Jose** — encara no és públic a Pages.
 - **`main` / GitHub Pages:** pot contenir un merge **anterior** del **02/12** (primera onada Petit Detectiu + lot de poliment visual); **no** inclou el lot pedagògic / revisió de pistes del commit `6b69f39` i següents.
-- **Captures:** D04 `tot-revelat` regenerat (1366×768 + 1180×820); resta casos del lot anterior.
+- **Captures:** D02, D04, D11 `tot-revelat` regenerats (1366×768 + 1180×820); resta casos del lot anterior.
 - **Sense ZIP** entre xats; revisió via raw GitHub + PNG al repo.
 
 ## Proves
