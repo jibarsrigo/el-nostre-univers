@@ -1,5 +1,7 @@
 # Decisions 12 misteris — EL PETIT DETECTIU (Jose autoritzat)
 
+**Nota (03/12/2026):** Lot ChatGPT — **15 casos** actius (D13–D15 `que-falta`, art existent, `reglesDeduccio` D13/D14/D15). Veure `data/petit-detectiu-casos.json`.
+
 **Data:** 2 desembre 2026 · **Àmbit:** implementació local sense commit.
 
 ## Aprovat
@@ -22,6 +24,9 @@
 | D08 | `requereixAtributs` + `exclouAtributs` |
 | D09 | `interseccioConjunt` × 2 |
 | D01–D03, D05–D07, D11 | Pedagògic → només `correcteId` |
+| D13 | `requereixAtributs` + `exclouAtributs` (cuina, olla, daurat) |
+| D14 | `requereixAtributs` + `exclouAtributs` (calçat, mida) |
+| D15 | `requereixAtributs` + `exclouAtributs` (llum, espelmes) |
 
 ## Fora d’abast
 

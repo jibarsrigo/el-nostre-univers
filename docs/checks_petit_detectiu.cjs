@@ -44,8 +44,8 @@ function candMatchRules(caso, candId) {
 const casos = JSON.parse(read('data/petit-detectiu-casos.json'));
 const assets = JSON.parse(read('data/petit-detectiu-assets.json'));
 const list = (casos.casos || []).filter(Boolean);
-assert.equal(list.length, 12, '12 casos actius');
-assert.ok(list.every(c => /^D\d{2}$/.test(c.id)), 'ids D01–D12');
+assert.equal(list.length, 15, '15 casos actius');
+assert.ok(list.every(c => /^D\d{2}$/.test(c.id)), 'ids D01–D15');
 
 for (const caso of list) {
   const evs = caso.evidencies || [];
@@ -115,4 +115,4 @@ assert(
 const d01 = list.find(c => c.id === 'D01');
 assert(!d01.evidencies.some(e => e.tipus === 'recorte' || e.tipus === 'duo'), 'D01 sense retalls');
 
-console.log('OK: petit detectiu — 12 casos, regles, assets, intro/final, D07/D08, proposta pistes.');
+console.log('OK: petit detectiu — 15 casos, regles, assets, intro/final, D07/D08, proposta pistes.');

@@ -15,7 +15,7 @@
   "distribucioTipus": {
     "qui-es": 4,
     "de-qui-es": 3,
-    "que-falta": 3,
+    "que-falta": 6,
     "qui-ha-passat": 2
   },
   "casosPlanificats": [
@@ -77,6 +77,21 @@
     {
       "id": "D12",
       "tipus": "de-qui-es",
+      "estat": "actiu"
+    },
+    {
+      "id": "D13",
+      "tipus": "que-falta",
+      "estat": "actiu"
+    },
+    {
+      "id": "D14",
+      "tipus": "que-falta",
+      "estat": "actiu"
+    },
+    {
+      "id": "D15",
+      "tipus": "que-falta",
       "estat": "actiu"
     }
   ],
@@ -858,6 +873,241 @@
           "evidenciaId": "baix",
           "requereixAtributs": [
             "baix-estrella"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D13",
+      "titol": "EL SECRET DE LA CUINA",
+      "nivell": 4,
+      "tipus": "que-falta",
+      "pregunta": "QUIN OBJECTE CERCA NA BRUNA?",
+      "context": "ES FA SERVIR PER CUINAR. NA BRUNA HO BUSCA.",
+      "rossetFrase": "PISTA PER PISTA!",
+      "correcteId": "cullera",
+      "revelacio": {
+        "text": "ERA LA CULLERA DAURADA!",
+        "asset": "imagenes/univers-assets/obj-cullera-daurada.webp"
+      },
+      "candidats": [
+        {
+          "id": "cullera",
+          "label": "LA CULLERA",
+          "asset": "imagenes/univers-assets/obj-cullera-daurada.webp",
+          "atributs": [
+            "cuina",
+            "daurat"
+          ]
+        },
+        {
+          "id": "olla",
+          "label": "L'OLLA",
+          "asset": "imagenes/univers-assets/obj-olla-fum.webp",
+          "atributs": [
+            "cuina",
+            "olla"
+          ]
+        },
+        {
+          "id": "clauer",
+          "label": "EL CLAUER",
+          "asset": "imagenes/univers-assets/obj-clauer-misterios.webp",
+          "atributs": []
+        }
+      ],
+      "evidencies": [
+        {
+          "id": "cuinar",
+          "text": "SERVEIX PER CUINAR",
+          "tipus": "text-simbol",
+          "textOnly": true
+        },
+        {
+          "id": "noolla",
+          "text": "NO ÉS UNA OLLA",
+          "tipus": "text-simbol",
+          "textOnly": true
+        },
+        {
+          "id": "daurat",
+          "text": "ÉS DAURADA",
+          "tipus": "text-simbol",
+          "textOnly": true
+        }
+      ],
+      "reglesDeduccio": [
+        {
+          "evidenciaId": "cuinar",
+          "requereixAtributs": [
+            "cuina"
+          ]
+        },
+        {
+          "evidenciaId": "noolla",
+          "exclouAtributs": [
+            "olla"
+          ]
+        },
+        {
+          "evidenciaId": "daurat",
+          "requereixAtributs": [
+            "daurat"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D14",
+      "titol": "LES SABATES DEL BOSC",
+      "nivell": 3,
+      "tipus": "que-falta",
+      "pregunta": "QUINA SABATA HI FALTA?",
+      "context": "AL BOSC HI FALTAVA UNA SABATA.",
+      "rossetFrase": "MIRA LA MIDA!",
+      "correcteId": "sabata-gigant",
+      "revelacio": {
+        "text": "FALTAVA LA SABATA GEGANT!",
+        "asset": "imagenes/univers-assets/obj-sabata-gigant.webp"
+      },
+      "candidats": [
+        {
+          "id": "sabata-petita",
+          "label": "LA SABATA PETITA",
+          "asset": "imagenes/univers-assets/obj-sabata-petita.webp",
+          "atributs": [
+            "calcat",
+            "petit"
+          ]
+        },
+        {
+          "id": "mitjo",
+          "label": "EL MITJÓ",
+          "asset": "imagenes/univers-assets/obj-mitjo.webp",
+          "atributs": [
+            "calcat"
+          ]
+        },
+        {
+          "id": "sabata-gigant",
+          "label": "LA SABATA GEGANT",
+          "asset": "imagenes/univers-assets/obj-sabata-gigant.webp",
+          "atributs": [
+            "calcat",
+            "gran"
+          ]
+        }
+      ],
+      "evidencies": [
+        {
+          "id": "calcat",
+          "text": "ÉS PER AL PEU",
+          "tipus": "text-simbol",
+          "textOnly": true
+        },
+        {
+          "id": "nopetit",
+          "text": "NO ÉS PETITA",
+          "tipus": "text-simbol",
+          "textOnly": true
+        },
+        {
+          "id": "gran",
+          "text": "ÉS MOLT GRAN",
+          "tipus": "text-simbol",
+          "textOnly": true
+        }
+      ],
+      "reglesDeduccio": [
+        {
+          "evidenciaId": "calcat",
+          "requereixAtributs": [
+            "calcat"
+          ]
+        },
+        {
+          "evidenciaId": "nopetit",
+          "exclouAtributs": [
+            "petit"
+          ]
+        },
+        {
+          "evidenciaId": "gran",
+          "requereixAtributs": [
+            "gran"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D15",
+      "titol": "LA LLUM DESAPAREGUDA",
+      "nivell": 4,
+      "tipus": "que-falta",
+      "pregunta": "QUÈ NECESSITEM PER FER LLUM?",
+      "context": "FA MOLT DE FOSC.",
+      "rossetFrase": "LLEGEIX BÉ LES PISTES!",
+      "correcteId": "bombeta",
+      "revelacio": {
+        "text": "LA BOMBETA FA LLUM!",
+        "asset": "imagenes/univers-assets/obj-bombeta-llum.webp"
+      },
+      "candidats": [
+        {
+          "id": "bombeta",
+          "label": "LA BOMBETA",
+          "asset": "imagenes/univers-assets/obj-bombeta-llum.webp",
+          "atributs": [
+            "fa-llum"
+          ]
+        },
+        {
+          "id": "candelabre",
+          "label": "EL CANDELABRE",
+          "asset": "imagenes/univers-assets/obj-candelabre-estel.webp",
+          "atributs": [
+            "fa-llum",
+            "espelmes"
+          ]
+        },
+        {
+          "id": "clauer",
+          "label": "EL CLAUER",
+          "asset": "imagenes/univers-assets/obj-clauer-misterios.webp",
+          "atributs": []
+        }
+      ],
+      "evidencies": [
+        {
+          "id": "fosc",
+          "text": "FA MOLT DE FOSC",
+          "tipus": "text-simbol",
+          "textOnly": true
+        },
+        {
+          "id": "llum",
+          "text": "DÓNA LLUM",
+          "tipus": "text-simbol",
+          "textOnly": true
+        },
+        {
+          "id": "noespelmes",
+          "text": "NO SÓN ESPERMES",
+          "tipus": "text-simbol",
+          "textOnly": true
+        }
+      ],
+      "reglesDeduccio": [
+        {
+          "evidenciaId": "llum",
+          "requereixAtributs": [
+            "fa-llum"
+          ]
+        },
+        {
+          "evidenciaId": "noespelmes",
+          "exclouAtributs": [
+            "espelmes"
           ]
         }
       ]

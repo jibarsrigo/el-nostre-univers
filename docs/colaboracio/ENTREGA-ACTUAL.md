@@ -14,7 +14,7 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Activitat / àmbit | Estat | Següent |
 |-------------------|--------|---------|
-| **EL PETIT DETECTIU** | **Lot revisió final ChatGPT** (veure SHA) | Captures D02/D04/D11; revisió ChatGPT; **pendent merge `main`** (Jose) |
+| **EL PETIT DETECTIU** | **15 casos** D01–D15 (lot D13–D15 ChatGPT 03/12) | Revisió ChatGPT; **pendent merge `main`** (Jose) |
 | **`main` / GitHub Pages** | Merge autoritzat **02/12** (1a onada: Petit Detectiu + poliment visual) | **No** publica el lot pedagògic/revisió pistes en revisió a `desenvolupament` |
 | **Hub documentació** | Flux universal + arrancada ChatGPT | Mantenir ENTREGA/SHA després de cada push |
 | **Cua implementació Cursor** | Buida (lot revisió final ChatGPT tancat) | Nou feedback → INSTRUCCIONS |
@@ -26,6 +26,13 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 |------|--------|
 | **SHA complet** | `92a29a8` |
 | **Branca** | `desenvolupament` · **sense merge** `main` en aquest lot |
+
+## Changelog (D13–D15, 03/12)
+
+- **D13 EL SECRET DE LA CUINA:** `reglesDeduccio` cuina + exclou `olla` + `daurat` → cullera (Na Bruna al context).
+- **D14 LES SABATES DEL BOSC:** calçat + exclou `petit` + `gran` → sabata gegant (`obj-sabata-gigant.webp`).
+- **D15 LA LLUM DESAPAREGUDA:** `fa-llum` + exclou `espelmes` → bombeta.
+- `distribucioTipus.que-falta` → 6; checks i captures D01–D15 (dual viewport).
 
 ## Changelog (revisió final ChatGPT, 03/12)
 
