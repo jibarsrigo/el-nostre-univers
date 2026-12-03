@@ -690,14 +690,12 @@ function successOverlayHtml() {
   const wid = mmLmState.lastSuccessWordId || mmLmState.demanda?.correcte;
   const ent = pmap[wid];
   const word = formatCardWord(ent?.paraula || wid);
-  const img = ent?.img ? mmLmRepoUrl(ent.img) : '';
   if (mmLmState.overlay === 'ga') {
     return `
       <div class="mmpt-lm-done mmpt-lm-done--ga mmpt-layer--interactive" role="dialog" aria-labelledby="mmpt-lm-title">
         <div class="mmpt-lm-done-card">
           <p class="mmpt-lm-headline" id="mmpt-lm-title">MISSIÓ COMPLETADA!</p>
           <p class="mmpt-lm-sub">EL MONSTRET ESTÀ CONTENT A LA GRAN AVENTURA.</p>
-          ${img ? `<img class="mmpt-lm-tower" src="${img}" alt="">` : ''}
           <p class="mmpt-lm-word">${word}</p>
           <div class="mmpt-lm-stars" aria-label="Progrés GA">${sessionStarsHtml(mmLmState.gaEncerts)}</div>
           <div class="mmpt-lm-btns"><button type="button" data-lm-continue>CONTINUAR</button></div>
@@ -713,7 +711,6 @@ function successOverlayHtml() {
       <div class="mmpt-lm-done-card">
         <p class="mmpt-lm-headline" id="mmpt-lm-title">${headline}</p>
         ${sub ? `<p class="mmpt-lm-sub">${sub}</p>` : ''}
-        ${img ? `<img class="mmpt-lm-tower" src="${img}" alt="">` : ''}
         <p class="mmpt-lm-word">${word}</p>
         <div class="mmpt-lm-stars" aria-label="Encerts ronda">${starsHtml(starsLit)}</div>
         <div class="mmpt-lm-btns"><button type="button" data-lm-continue>CONTINUAR</button></div>

@@ -697,13 +697,6 @@
   letter-spacing: 0.03em;
   text-transform: uppercase;
 }
-.mmpt-lm-tower {
-  width: min(72%, 320px);
-  max-height: min(22vh, 200px);
-  object-fit: contain;
-  border-radius: 12px;
-  filter: drop-shadow(0 0 28px rgba(255, 220, 140, 0.75)) brightness(1.08);
-}
 .mmpt-lm-word {
   margin: 0;
   font-size: clamp(26px, 4vw, 40px);
