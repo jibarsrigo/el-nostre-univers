@@ -9,7 +9,7 @@ run(fs.readFileSync('js/fase2.js','utf8'));
 run(fs.readFileSync('js/jocs.js','utf8'));
 run(`nav('library')`);
 run(`go('attic');render()`);
-assert(root.innerHTML.includes('L’ESCALA SECRETA')&&root.innerHTML.includes('f2-window')&&root.innerHTML.includes('HAS TROBAT UNA CLAU DAURADA')&&root.innerHTML.includes('AGAFO LA CLAU')&&root.innerHTML.includes('obj-clauer-misterios.webp'),'escala: UI clau');
+assert(root.innerHTML.includes('L’ESCALA SECRETA')&&root.innerHTML.includes('f2-window')&&root.innerHTML.includes('HAS TROBAT UNA CLAU DAURADA')&&root.innerHTML.includes('AGAFO LA CLAU')&&root.innerHTML.includes('obj-clau-cofre-biblioteca.webp'),'escala: UI clau');
 run(`action('finish-library-key')`);
 assert(run(`f2.libraryKeySession`),'clau sessió');
 assert(!run(`state.unlocked['library-chest-key']`),'clau no desada');
