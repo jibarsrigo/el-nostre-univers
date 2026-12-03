@@ -22,11 +22,14 @@ run(`action('jocs-puzle-level-3');render()`);
 assert(run('jocs.puzle.gridSize')===3&&run('jocs.puzle.order.length')===9);
 assert(root.innerHTML.includes('jocs-puzle-grid--3')&&root.innerHTML.includes('aria-pressed="true"'));
 for(let t=0;t<12;t++){run('setupJocsPuzle(3)');const ok=run('jocs.puzle.order.every((v,i,a)=>a.indexOf(v)===i)&&jocs.puzle.order.length===9');assert(ok,'shuffle 3x3 sense duplicats')}
+run(`jocs.puzle.gridSize=2;jocs.puzle.order=[0,1,2,3];render()`);
+assert(root.innerHTML.includes('jocs-puzle-win')&&root.innerHTML.includes('OH, HO HAS ACONSEGUIT!')&&root.innerHTML.includes('UNA ALTRA?')&&root.innerHTML.includes('data-action="reset-jocs-puzle"'),'puzzle: ventanita victòria');
+assert(!root.innerHTML.includes('LA PORTADA ESTÀ COMPLETA!')&&!root.innerHTML.includes('↻ UN ALTRE'),'puzzle guanyat: sense caption ni UN ALTRE al peu');
 run(`action('jocs-puzle-level-4');render()`);assert(run('jocs.puzle.gridSize')===4&&run('jocs.puzle.order.length')===16);
 assert(root.innerHTML.includes('jocs-puzle-grid--4')&&root.innerHTML.includes('f2-scene--puzle-4'));
 assert(!root.innerHTML.includes('TOCA DUES PEÇES PER CANVIAR-LES DE LLOC.'),'4x4 en joc sense llegenda');
 assert(root.innerHTML.includes('aria-label="Toca dues peces per canviar-les de lloc"'));
-run('jocs.puzle.order=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15];render()');assert(root.innerHTML.includes('LA PORTADA ESTÀ COMPLETA!'),'4x4 guanyat conserva llegenda');
+run('jocs.puzle.order=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15];render()');assert(root.innerHTML.includes('jocs-puzle-win')&&root.innerHTML.includes('OH, HO HAS ACONSEGUIT!'),'4x4 guanyat: ventanita victòria');
 run(`jocs.pocio.data=${JSON.stringify(pocioJSON())}`);run(`go('jocsPocio')`);
 run(`pocioPick('platan');pocioPick('bebeta');pocioMix()`);run('render()');
 assert(root.innerHTML.includes('MEGAEXPLOSIÓ')||root.innerHTML.includes('pocio-fx'));
