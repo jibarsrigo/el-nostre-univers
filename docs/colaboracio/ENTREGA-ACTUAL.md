@@ -24,8 +24,14 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | `dfa5a79` |
+| **SHA complet** | `02083c6` |
 | **Branca** | `desenvolupament` · **sense merge** `main` en aquest lot |
+
+## Changelog (prep thumb wrap Monstre, 03/12)
+
+- `pd-prep-thumb-wrap` (sense `ombres-prep-stage` ni `dif-prep-scene`).
+- Marc daurat + glow a la imatge; sense panell negre ample.
+- Captures `intro/00-intro-prep-detectiu-*` regenerades.
 
 ## Changelog (marco prep + pont av1, 03/12)
 
