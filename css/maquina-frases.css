@@ -3,7 +3,8 @@
   align-items: center;
   padding: 52px 10px 14px;
 }
-.f2-scene--maquina-frases.f2-scene--mf-prep .f2-window {
+.f2-scene--maquina-frases.f2-scene--mf-prep .f2-window,
+.f2-scene--maquina-frases.f2-scene--mf-prep .f2-window--maquina-frases {
   width: min(560px, 94%);
   max-height: fit-content;
   flex: 0 0 auto;
@@ -14,6 +15,20 @@
   background: transparent;
   box-shadow: none;
   border-radius: 0;
+}
+.f2-scene--maquina-frases.f2-scene--mf-prep .f2-illustrated--maquina-frases {
+  min-height: auto;
+  background: transparent;
+}
+.f2-scene--maquina-frases.f2-scene--mf-prep .f2-actions--maquina-frases {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+.f2-scene--maquina-frases.f2-scene--mf-prep .dif-ready {
+  min-height: auto;
+  height: auto;
+  padding: clamp(4px, 1.2vw, 10px);
 }
 .f2-scene--maquina-frases.f2-scene--mf-prep .f2-heading,
 .f2-scene--maquina-frases.f2-scene--mf-prep .f2-story {
@@ -35,19 +50,61 @@
   padding: clamp(14px, 2.8vw, 22px) clamp(12px, 2.6vw, 18px);
   width: min(96%, 480px);
 }
-.mf-prep-thumb-wrap {
-  display: flex;
-  justify-content: center;
+.dif-ready--mf-entry .dif-ready-title {
+  margin: 0;
+  font-size: clamp(17px, 2.7vw, 24px);
+  line-height: 1.1;
+}
+.mf-prep-preview-wrap {
+  width: min(100%, 300px);
   margin: 0 auto;
 }
-.mf-prep-thumb {
+.mf-prep-preview {
+  position: relative;
   display: block;
-  max-width: min(94%, 280px);
-  max-height: min(20vh, 180px);
-  object-fit: cover;
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
   border: 3px solid #e6bb7d;
   border-radius: 12px;
-  box-shadow: 0 4px 22px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 4px 22px rgba(0, 0, 0, 0.5), 0 0 24px rgba(255, 220, 140, 0.2);
+  background: #120a20;
+}
+.mf-prep-preview .mf-hub-bg,
+.jocs-lupa-card-thumb--mf .mf-hub-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+  filter: brightness(0.72) saturate(0.95);
+}
+.dif-ready--mf-entry .mf-prep-guide {
+  width: 100%;
+  max-width: min(100%, 300px);
+  margin: 0 auto;
+}
+.dif-ready--mf-entry .mf-prep-guide .ombres-prep-friend {
+  width: clamp(48px, 9vw, 64px);
+}
+.dif-ready--mf-entry .mf-prep-guide .ombres-prep-friend figcaption {
+  display: block;
+  font-size: clamp(9px, 1.4vw, 11px);
+  font-weight: 800;
+  color: #ffe4a8;
+}
+.dif-ready--mf-entry .mf-prep-guide .ombres-prep-bubble {
+  margin: 0;
+  padding: clamp(6px, 1.4vw, 9px) clamp(8px, 1.8vw, 11px);
+  font-size: clamp(12px, 1.75vw, 14px);
+  line-height: 1.2;
+  text-align: left;
+}
+.dif-ready--mf-entry .mf-prep-guide .f2-pairs-friend {
+  animation: none;
+  opacity: 1;
+  transform: none;
 }
 .mf-title {
   margin: 0 0 4px;
@@ -412,6 +469,12 @@
   width: min(100%, 520px);
   margin: 0 auto;
 }
+.ombres-level-btns--mf-play {
+  width: min(100%, 400px);
+}
+.ombres-level-btns--mf-play .ombres-level-btn--primary {
+  width: 100%;
+}
 .mf-done-sub {
   margin: 0 0 8px;
   font-size: clamp(14px, 2vw, 18px);
@@ -424,11 +487,6 @@
 }
 .jocs-lupa-card-thumb--mf {
   background: #120a20;
-}
-.jocs-lupa-card-bg--mf {
-  object-fit: cover;
-  object-position: center 55%;
-  filter: brightness(0.72) saturate(0.95);
 }
 .mf-hub-overlay {
   position: absolute;

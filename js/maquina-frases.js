@@ -1,7 +1,7 @@
 'use strict';
 /* LA MÀQUINA DE FER FRASES — V1 (biblioteca / hub monstret) */
 const MF_HUB_BG = 'imagenes/biblioteca.webp';
-const MF_PREP_THUMB = 'imagenes/biblioteca.webp';
+const MF_ROSSET_PREP = 'imagenes/jocs-detectiu/rosset-detectiu-investigant.webp';
 const MF_CELEBRATE_TARGET = 3;
 
 const MF_SUBJECTS = [
@@ -196,10 +196,14 @@ function mfBuildPhrase(slots) {
   return `${qui} ${verb} ${plu}`;
 }
 
-function mfHubThumbHtml() {
+function mfPreviewLayersHtml() {
   const char = MF_SUBJECTS[0].img;
   const obj = MF_OBJECTS.find(x => x.id === 'magdalena').img;
-  return `<span class="jocs-lupa-card-thumb jocs-lupa-card-thumb--mf" aria-hidden="true"><img class="jocs-lupa-card-bg jocs-lupa-card-bg--mf" src="${MF_HUB_BG}" alt="" decoding="async" draggable="false"><span class="mf-hub-overlay" aria-hidden="true"><span class="mf-hub-phrase">EN NUS FA CRÉIXER UNA MAGDALENA</span><span class="mf-hub-stage"><img class="mf-hub-char" src="${char}" alt="" decoding="async" draggable="false"><img class="mf-hub-obj" src="${obj}" alt="" decoding="async" draggable="false"></span><span class="mf-hub-slots"><span class="mf-hub-chip mf-hub-chip--on">EN NUS</span><span class="mf-hub-chip mf-hub-chip--on">CRÉIXER</span><span class="mf-hub-chip">MAGDALENA</span></span></span></span>`;
+  return `<img class="mf-hub-bg" src="${MF_HUB_BG}" alt="" decoding="async" draggable="false"><span class="mf-hub-overlay" aria-hidden="true"><span class="mf-hub-phrase">EN NUS FA CRÉIXER UNA MAGDALENA</span><span class="mf-hub-stage"><img class="mf-hub-char" src="${char}" alt="" decoding="async" draggable="false"><img class="mf-hub-obj" src="${obj}" alt="" decoding="async" draggable="false"></span><span class="mf-hub-slots"><span class="mf-hub-chip mf-hub-chip--on">EN NUS</span><span class="mf-hub-chip mf-hub-chip--on">CRÉIXER</span><span class="mf-hub-chip">MAGDALENA</span></span></span>`;
+}
+
+function mfHubThumbHtml() {
+  return `<span class="jocs-lupa-card-thumb jocs-lupa-card-thumb--mf" aria-hidden="true">${mfPreviewLayersHtml()}</span>`;
 }
 
 function mfHubCardHtml() {
@@ -207,30 +211,32 @@ function mfHubCardHtml() {
 }
 
 function mfPrepThumbHtml() {
-  return `<div class="mf-prep-thumb-wrap" aria-hidden="true"><img class="dif-prep-scene mf-prep-thumb" src="${MF_PREP_THUMB}" alt="" decoding="async" draggable="false"></div>`;
+  return `<div class="mf-prep-thumb-wrap mf-prep-preview-wrap" aria-hidden="true"><div class="mf-prep-preview">${mfPreviewLayersHtml()}</div></div>`;
 }
 
 function mfPrepGuideHtml() {
-  const img = 'imagenes/personatges/personatge-monstret.webp';
   const msg = 'TRIA PARAULES I DONA VIDA A LA FRASE!';
-  return `<div class="ombres-prep-guide ombres-prep-guide--entry mf-prep-guide"><div class="ombres-prep-guide-row"><figure class="ombres-prep-friend f2-pairs-friend f2-pairs-friend--mid" aria-hidden="true"><img src="${img}" alt="" decoding="async" draggable="false"></figure><p class="ombres-prep-bubble" role="note">${msg}</p></div></div>`;
+  return `<div class="ombres-prep-guide ombres-prep-guide--entry mf-prep-guide"><div class="ombres-prep-guide-row"><figure class="ombres-prep-friend f2-pairs-friend f2-pairs-friend--mid" aria-hidden="true"><img src="${MF_ROSSET_PREP}" alt="" decoding="async" draggable="false"><figcaption>EN ROSSET</figcaption></figure><p class="ombres-prep-bubble" role="note">${msg}</p></div></div>`;
 }
 
 function mfPrepReadyHtml() {
   const titleId = 'mf-prep-title';
-  const head = 'CONSTRUEIX FRASES BOGES';
+  const head = 'INVENTA FRASES BOGES';
   const game = 'LA MÀQUINA DE FER FRASES';
   const primary = ombresLevelBtn('COMENÇAR', 'mf-prep-begin', 'primary');
   return `<div class="dif-ready dif-ready--mf-entry" role="region" aria-labelledby="${titleId}"><div class="dif-ready-card"><p class="dif-ready-game">${game}</p><p id="${titleId}" class="dif-ready-title">${head}</p>${mfPrepThumbHtml()}${mfPrepGuideHtml()}<div class="dif-ready-btns ombres-level-btns ombres-level-btns--entry"><div class="ombres-level-btns-primary">${primary}</div></div></div></div>`;
+}
+
+function mfInventLabel(count) {
+  const n = count | 0;
+  return mfUpper() ? `HAS INVENTAT ${n} FRASES` : `Has inventat ${n} frases`;
 }
 
 function mfCelebrateHtml() {
   const head = 'TRES FRASES NOSTRES!';
   const sub = 'LA MÀQUINA BRILLA! POTS SEGUIR INVENTANT.';
   const primary = ombresLevelBtn('SEGUIR', 'mf-continue-after-celebrate', 'primary');
-  const sec =
-    ombresLevelBtn('FRASE NOVA', 'mf-new-phrase', 'secondary') +
-    ombresLevelBtn('MENÚ MONSTRET', 'monster-hub-go', 'secondary');
+  const sec = ombresLevelBtn('MENÚ MONSTRET', 'monster-hub-go', 'secondary');
   return `<div class="dif-done mf-done dif-done--round" role="region"><div class="dif-done-card dif-done-card--round"><p class="dif-done-headline">${head}</p><p class="mf-done-sub">${sub}</p><div class="ombres-level-btns dif-done-btns"><div class="ombres-level-btns-primary">${primary}</div><div class="ombres-level-btns-sec">${sec}</div></div></div></div>`;
 }
 
@@ -278,12 +284,10 @@ function mfPlayHtml() {
   const phrase = mfBuildPhrase();
   const order = mf.slotOrder;
   const cols = `<div class="mf-slots">${mfSlotColumn('QUI?', 'who', order.who, mfLabelWho)}${mfSlotColumn('QUÈ FA?', 'act', order.act, mfLabelAct)}${mfSlotColumn('QUÈ?', 'obj', order.obj, id => mfObjLabels(id).sing)}</div>`;
-  const progress = `<p class="mf-progress" aria-live="polite">FRASES DIVERSES: ${mf.phrasesSeen.size} / ${MF_CELEBRATE_TARGET}</p>`;
+  const progress = `<p class="mf-progress" aria-live="polite">${strip(mfInventLabel(mf.phrasesSeen.size))}</p>`;
   const phraseHtml = `<p class="mf-phrase" aria-live="polite">${strip(phrase)}</p>`;
   const cta = ombresLevelBtn('DONA VIDA!', 'mf-dona-vida', 'primary');
-  const surprise = ombresLevelBtn('SORPRESA!', 'mf-surprise', 'secondary');
-  const nova = ombresLevelBtn('FRASE NOVA', 'mf-new-phrase', 'secondary');
-  return `<div class="mf-play-wrap"><div class="mf-play-inner"><div class="mf-play-top">${mfCaseToggleHtml()}${phraseHtml}</div><div class="mf-play-mid">${mfStageHtml()}${cols}</div>${progress}<div class="mf-play-btns ombres-level-btns"><div class="ombres-level-btns-primary">${cta}</div><div class="ombres-level-btns-sec">${surprise}${nova}</div></div></div></div>`;
+  return `<div class="mf-play-wrap"><div class="mf-play-inner"><div class="mf-play-top">${mfCaseToggleHtml()}${phraseHtml}</div><div class="mf-play-mid">${mfStageHtml()}${cols}</div>${progress}<div class="mf-play-btns ombres-level-btns ombres-level-btns--mf-play"><div class="ombres-level-btns-primary">${cta}</div></div></div></div>`;
 }
 
 function mfF2Wrap(stage, actions, prep) {
@@ -420,19 +424,6 @@ action = function (id) {
       return;
     case 'mf-dona-vida':
       mfDonaVida();
-      return;
-    case 'mf-surprise':
-      if (jocs.maquinaFrases.animating) return;
-      mfSurpriseSlots();
-      mfClearEffect();
-      render();
-      return;
-    case 'mf-new-phrase':
-      if (jocs.maquinaFrases.animating) return;
-      mfStartPlayPhrase();
-      jocs.maquinaFrases.phase = 'play';
-      mfClearEffect();
-      render();
       return;
     case 'mf-continue-after-celebrate':
       jocs.maquinaFrases.phase = 'play';
