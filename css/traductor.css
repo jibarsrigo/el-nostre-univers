@@ -22,6 +22,9 @@
   --tm-origen-border: #c9a0ff;
   --tm-tile-w: min(78%, 220px);
   --tm-tile-h: calc(var(--tm-tile-min) * 1.35);
+  /* Mural escenari-base (atril): mateix crop p2 accés i p3 joc */
+  --tm-mural-fit: cover;
+  --tm-mural-position: center center;
 }
 
 *,
@@ -61,7 +64,10 @@
   padding: 4px 8px 8px;
 }
 
-.f2-scene--traductor:not(.f2-scene--traductor-acces) .f2-window--traductor {
+.f2-scene--traductor:not(.f2-scene--traductor-acces):not(
+    .f2-scene--traductor-stage-full
+  )
+  .f2-window--traductor {
   flex: 1;
   max-height: calc(100dvh - 58px);
   overflow: hidden;
@@ -114,13 +120,14 @@
 }
 
 .tm-p1-bg,
-.tm-p2-bg {
+.tm-p2-bg,
+.tm-scene-bg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center;
+  object-fit: var(--tm-mural-fit);
+  object-position: var(--tm-mural-position);
   pointer-events: none;
   z-index: 0;
 }
@@ -172,6 +179,8 @@
   max-width: none;
   flex: 1;
   min-height: 0;
+  max-height: none;
+  overflow: hidden;
   padding: 0;
   gap: 0;
   display: flex;
@@ -182,7 +191,8 @@
   border-radius: 0;
 }
 
-.f2-scene--traductor-acces .f2-illustrated--traductor {
+.f2-scene--traductor-acces .f2-illustrated--traductor,
+.f2-scene--traductor-stage-full .f2-illustrated--traductor {
   background: transparent;
 }
 
@@ -460,17 +470,6 @@
   border-radius: 8px;
   overflow: hidden;
   touch-action: none;
-}
-
-.tm-scene-bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  pointer-events: none;
-  z-index: 0;
 }
 
 .tm-hud {
