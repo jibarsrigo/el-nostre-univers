@@ -19,13 +19,22 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 | **Hub documentació** | Flux universal + arrancada ChatGPT | Mantenir ENTREGA/SHA després de cada push |
 | **Cua implementació Cursor** | Buida (lot revisió final ChatGPT tancat) | Nou feedback → INSTRUCCIONS |
 | **Altres jocs (Ombres, Dif, …)** | Estables a `main` | Només si nou CONTINUITAT-* i encàrrec explícit |
+| **LA MÀQUINA DE FER FRASES** | **V1** a `desenvolupament` (hub monstret, mode lliure 54 combos) | Jose: prova visual; veure [CONTINUITAT-MAQUINA-FRASES.md](CONTINUITAT-MAQUINA-FRASES.md) |
 
 ## Commit
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | `02083c6` |
+| **SHA complet** | `da3ce13` (`da3ce13a9258f30c2982992edbf0a3ae7468193f`) |
 | **Branca** | `desenvolupament` · **sense merge** `main` en aquest lot |
+
+## Changelog (LA MÀQUINA DE FER FRASES V1, 03/12)
+
+- Hub biblioteca (`monsterHub`): segona targeta **LA MÀQUINA DE FER FRASES** (`mf-open`).
+- Escena `jocsMaquinaFrases`: prep `dif-ready`, MAJÚSCULES/minúscules, selectors només text, **DONA VIDA!**, SORPRESA, celebració 3 frases úniques (sessió `jocs.maquinaFrases` sense `sessionStorage`).
+- Animacions CSS: créixer / al cap / ploure + SFX HTML POF!/PATAPAM!/PLOF!; `prefers-reduced-motion`.
+- Fitxers: `js/maquina-frases.js`, `css/maquina-frases.css`; captures: `docs/colaboracio/captures/maquina-frases/INSTRUCCIONS-CAPTURES.md`.
+- **Sense** canvis a Petit Detectiu, GA ni `activitats.json`.
 
 ## Changelog (prep thumb wrap Monstre, 03/12)
 
@@ -178,6 +187,7 @@ Arxius sense sufix de viewport (`D07-tot-revelat.png`, etc.): còpies legacy 136
 | Instruccions ChatGPT | https://raw.githubusercontent.com/jibarsrigo/el-nostre-univers/desenvolupament/docs/colaboracio/INSTRUCCIONS-CHATGPT-PENDENTS.md |
 | Estat col·laboració | https://raw.githubusercontent.com/jibarsrigo/el-nostre-univers/desenvolupament/docs/colaboracio/ESTAT-COLABORACIO.md |
 | Continuïtat Detectiu | https://raw.githubusercontent.com/jibarsrigo/el-nostre-univers/desenvolupament/docs/colaboracio/CONTINUITAT-PETIT-DETECTIU.md |
+| Continuïtat Màquina frases | https://raw.githubusercontent.com/jibarsrigo/el-nostre-univers/desenvolupament/docs/colaboracio/CONTINUITAT-MAQUINA-FRASES.md |
 | **Informe pedagògic pistes** | https://raw.githubusercontent.com/jibarsrigo/el-nostre-univers/desenvolupament/docs/colaboracio/INFORME-PISTES-PEDAGOGIA-PETIT-DETECTIU.md |
 | **Proposta revisió pistes D01–D12** | https://raw.githubusercontent.com/jibarsrigo/el-nostre-univers/desenvolupament/docs/colaboracio/PROPOSTA-REVISIO-PISTES-PETIT-DETECTIU.md |
 
