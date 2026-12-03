@@ -99,12 +99,25 @@ assert(pd.includes('jocs-detectiu-thumb-lupa.webp'), 'thumb a motor');
 assert(pd.includes('dif-ready--detectiu-entry'), 'intro prep');
 assert(pd.includes('pdFinalStageHtml'), 'pantalla final agència');
 assert(pd.includes('pdPickAventura'), 'selector aventura');
-assert(pd.includes('pd-prep-aventura-card'), 'cards prep aventura');
-assert(pd.includes('jocs-lupa-card--prep-text'), 'targetes prep només text');
-const prepAvFn = pd.match(/function pdPrepAventuraCardsHtml\(\) \{([\s\S]*?)\n\}/);
-assert(prepAvFn, 'pdPrepAventuraCardsHtml');
-assert(!prepAvFn[1].includes('jocs-lupa-card-thumb'), 'prep aventures només text');
-assert(prepAvFn[1].includes('jocs-lupa-card--prep-text'), 'prep text modifier');
+assert(pd.includes('pickAdventure'), 'fase tria aventura');
+assert(pd.includes('pdPickAdventureHtml'), 'pantalla tria aventura');
+assert(pd.includes('pd-pick-aventura-'), 'opció aventura');
+const prepFn = pd.match(/function pdPrepEntryHtml\(\) \{([\s\S]*?)\n\}/);
+assert(prepFn, 'pdPrepEntryHtml');
+assert(!prepFn[1].includes('pd-pick-aventura'), 'prep sense targetes aventura');
+assert(prepFn[1].includes('pd-comencar'), 'prep COMENÇAR');
+const pickFn = pd.match(/function pdPickAdventureHtml\(\) \{([\s\S]*?)\n\}/);
+assert(pickFn, 'pdPickAdventureHtml');
+assert(pickFn[1].includes('ombres-level-pick'), 'pick estil ombres');
+assert(!pickFn[1].includes('jocs-lupa-card-thumb'), 'pick sense thumb hero');
+assert(
+  /function pdComencar\(\) \{[\s\S]*?phase = 'pickAdventure'/.test(pd),
+  'pd-comencar → pickAdventure'
+);
+assert(
+  /function pdPickAventura\([\s\S]*?phase = 'play'/.test(pd),
+  'tria aventura → play'
+);
 assert(!pd.includes('pd-prep-rosset-overlay'), 'sense overlay thumb');
 
 const html = read('index.html');

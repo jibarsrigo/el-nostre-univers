@@ -33,6 +33,8 @@ def main():
             page.locator('[data-action="jocs-lupa-detectiu"]').click(force=True)
             page.wait_for_selector('[data-action="pd-comencar"]', timeout=15000)
             page.locator('[data-action="pd-comencar"]').click()
+            page.wait_for_selector('[data-action="pd-pick-aventura-1"]', timeout=15000)
+            page.locator('[data-action="pd-pick-aventura-1"]').click()
             page.wait_for_selector("[data-pd-root]", timeout=15000)
             for _ in range(9):
                 page.evaluate(

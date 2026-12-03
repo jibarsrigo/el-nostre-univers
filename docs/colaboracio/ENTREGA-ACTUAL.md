@@ -27,7 +27,14 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 | **SHA complet** | `a0a233e` |
 | **Branca** | `desenvolupament` · **sense merge** `main` en aquest lot |
 
-## Changelog (prep només text, 03/12)
+## Changelog (dues fases prep + pick, 03/12)
+
+- **Fase `prep`:** contracte pantalla d’accés (`pd-prep-thumb`, Rosset+bombolla, **COMENÇAR** actiu) — sense targetes aventura.
+- **Fase `pickAdventure`:** `ombres-level-pick` (PRIMERS · 15 / NOUS · 9) → `play` directe.
+- Captures: `intro/00-intro-prep-detectiu-*`, `intro/00-intro-pick-aventura-*` (dual viewport).
+- Scripts: `pd_flow_aventures_test.py`, `pd_all_cases_capture.py`, `pd_capture_aventura2.py`, `pd_d10_capture.py`.
+
+## Changelog (prep només text, 03/12) — superat per dues fases
 
 - Intro Detectiu: targetes **PRIMERS / NOUS MISTERIS** només text (`jocs-lupa-card--prep-text`); escena superior `pd-prep-thumb` única amb Rosset.
 - Captures `intro/00-intro-prep-aventures-*` regenerades (1366×768 + 1180×820).
@@ -93,8 +100,10 @@ Raw (exemple): `https://raw.githubusercontent.com/jibarsrigo/el-nostre-univers/d
 |--------|---|
 | `intro/00-intro-prep-1366x768.png` | ✅ |
 | `intro/00-intro-prep-1180x820.png` | ✅ |
-| `intro/00-intro-prep-aventures-1366x768.png` | ✅ |
-| `intro/00-intro-prep-aventures-1180x820.png` | ✅ |
+| `intro/00-intro-prep-detectiu-1366x768.png` | ✅ |
+| `intro/00-intro-prep-detectiu-1180x820.png` | ✅ |
+| `intro/00-intro-pick-aventura-1366x768.png` | ✅ |
+| `intro/00-intro-pick-aventura-1180x820.png` | ✅ |
 | `intro/ombres-intro-prep-1366x768.png` | ✅ |
 | `intro/ombres-intro-prep-1180x820.png` | ✅ |
 

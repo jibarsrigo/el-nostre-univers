@@ -59,49 +59,52 @@ function pdPrepStageHtml() {
   const thumb = pdThumbSrc();
   return `<div class="ombres-prep-core"><div class="ombres-prep-stage pd-prep-stage"><img class="dif-prep-scene pd-prep-thumb" src="${strip(thumb)}" alt="" decoding="async" draggable="false"></div></div>`;
 }
-function pdPrepAventuraCardsHtml() {
+function pdIsAccessPhase() {
+  const ph = strip(jocs.detectiu.phase || '');
+  return ph === 'prep' || ph === 'pickAdventure';
+}
+function pdPrepEntryHtml() {
+  const titleId = 'pd-prep-title';
+  const primary =
+    typeof ombresLevelBtn === 'function'
+      ? ombresLevelBtn('COMENÇAR', 'pd-comencar', 'primary')
+      : `<button type="button" class="f2-btn ombres-level-btn ombres-level-btn--primary" data-action="pd-comencar">COMENÇAR</button>`;
+  return `<div class="dif-ready dif-ready--detectiu-entry dif-ready--ombres-entry" role="region" aria-labelledby="${titleId}"><div class="dif-ready-card"><p id="${titleId}" class="dif-ready-title">EL PETIT DETECTIU</p><span class="visually-hidden">EL PETIT DETECTIU</span>${pdPrepStageHtml()}${pdPrepGuideHtml()}<div class="dif-ready-btns ombres-level-btns ombres-level-btns--entry"><div class="ombres-level-btns-primary">${primary}</div></div></div></div>`;
+}
+function pdPickAdventureHtml() {
   const defs = pdCfg().aventures || [
     { id: '1', titol: 'PRIMERS MISTERIS', subtitol: '15 CASOS' },
     { id: '2', titol: 'NOUS MISTERIS', subtitol: '9 CASOS' }
   ];
-  const picked = strip(jocs.detectiu.adventureId || '');
-  const cards = defs
-    .map(av => {
+  const btns = defs
+    .map((av, i) => {
       const id = strip(av.id);
-      const on = picked === id ? ' pd-prep-aventura-card--on' : '';
-      const sub = av.subtitul || av.subtitol || '';
-      const subHtml = sub ? `<span class="pd-prep-aventura-sub">${strip(sub)}</span>` : '';
-      return `<button type="button" class="pd-prep-aventura-card jocs-lupa-card jocs-lupa-card--prep-text${on}" data-action="pd-pick-aventura-${id}" aria-pressed="${picked === id ? 'true' : 'false'}"><span class="jocs-lupa-card-label">${strip(av.titol || '')}</span>${subHtml}</button>`;
+      const sub = strip(av.subtitul || av.subtitol || '');
+      const label = sub ? `${strip(av.titol || '')} · ${sub}` : strip(av.titol || '');
+      const kind = i === 0 ? 'primary' : 'secondary';
+      return typeof ombresLevelBtn === 'function'
+        ? ombresLevelBtn(label, `pd-pick-aventura-${id}`, kind)
+        : `<button type="button" class="f2-btn ombres-level-btn ombres-level-btn--${kind}" data-action="pd-pick-aventura-${id}">${label}</button>`;
     })
     .join('');
-  return `<div class="pd-prep-aventures" role="group" aria-label="TRIA UNA AVENTURA">${cards}</div>`;
-}
-function pdPrepEntryHtml() {
-  const titleId = 'pd-prep-title';
-  const picked = !!strip(jocs.detectiu.adventureId || '');
-  const primary =
-    typeof ombresLevelBtn === 'function'
-      ? ombresLevelBtn('COMENÇAR', 'pd-comencar', 'primary').replace('<button ', `<button${picked ? '' : ' disabled'} `)
-      : `<button type="button" class="f2-btn ombres-level-btn ombres-level-btn--primary" data-action="pd-comencar"${picked ? '' : ' disabled'}>COMENÇAR</button>`;
-  const pickHint = picked ? '' : '<p class="pd-prep-pick-hint">TRIA UNA AVENTURA!</p>';
-  return `<div class="dif-ready dif-ready--detectiu-entry dif-ready--ombres-entry" role="region" aria-labelledby="${titleId}"><div class="dif-ready-card"><p id="${titleId}" class="dif-ready-title">EL PETIT DETECTIU</p><span class="visually-hidden">EL PETIT DETECTIU</span>${pdPrepStageHtml()}${pdPrepAventuraCardsHtml()}${pickHint}${pdPrepGuideHtml()}<div class="dif-ready-btns ombres-level-btns ombres-level-btns--entry"><div class="ombres-level-btns-primary">${primary}</div></div></div></div>`;
+  const titleId = 'pd-pick-title';
+  return `<div class="dif-ready dif-ready--detectiu-entry dif-ready--detectiu-pick dif-ready--ombres-entry" role="region" aria-labelledby="${titleId}"><div class="dif-ready-card"><p class="dif-ready-game">EL PETIT DETECTIU</p><p id="${titleId}" class="dif-ready-title">TRIA UNA AVENTURA</p><div class="dif-ready-btns ombres-level-btns ombres-level-btns--entry"><div class="ombres-level-btns-primary"><div class="ombres-level-pick pd-pick-aventures">${btns}</div></div></div></div></div>`;
 }
 function pdPickAventura(id) {
   const sid = strip(id);
   if (!pdAventuraDef(sid)) return;
   jocs.detectiu.adventureId = sid;
-  render();
-}
-function pdComencar() {
-  if (!strip(jocs.detectiu.adventureId || '')) {
-    notify('TRIA UNA AVENTURA!');
-    return;
-  }
   jocs.detectiu.phase = 'play';
   jocs.detectiu.caseIndex = 0;
   jocs.detectiu.solved = new Set();
   jocs.detectiu.revealed = new Set();
   pdClearState();
+  render();
+}
+function pdComencar() {
+  if (jocs.detectiu.phase !== 'prep') return;
+  jocs.detectiu.adventureId = null;
+  jocs.detectiu.phase = 'pickAdventure';
   render();
 }
 
@@ -535,17 +538,18 @@ function pdDetectiuPrepActions() {
     : f2btn('← TORNA A LA LUPA', 'pd-back-lupa');
 }
 function jocsDetectiuF2Scene(stageHtml, hint, prog, prep) {
-  const prepCls = prep ? ' f2-scene--detectiu-prep' : '';
-  const sceneBg = prep
+  const access = prep === true || prep === 'access' || pdIsAccessPhase();
+  const prepCls = access ? ' f2-scene--detectiu-prep' : '';
+  const sceneBg = access
     ? ` style="background-image:linear-gradient(90deg,#1d1536c4,#1d1536b8),url('${IMG('torre')}')"`
     : '';
   const progHtml = prog ? `<span class="pd-head-prog">${strip(prog)}</span>` : '';
-  const head = prep
+  const head = access
     ? ''
     : `<div class="pd-head"><span class="pd-head-title">EL PETIT DETECTIU</span>${progHtml}</div>`;
-  const cap = prep || !hint ? '' : `<p>${strip(hint)}</p>`;
-  const actions = prep ? pdDetectiuPrepActions() : pdFooterActions();
-  const storyCls = prep ? ' f2-story--detectiu-prep' : '';
+  const cap = access || !hint ? '' : `<p>${strip(hint)}</p>`;
+  const actions = access ? pdDetectiuPrepActions() : pdFooterActions();
+  const storyCls = access ? ' f2-story--detectiu-prep' : '';
   return `<div class="f2-scene f2-scene--detectiu jocs-detectiu${prepCls}"${sceneBg}>${topbar(state.place)}<div class="f2-window f2-window--detectiu">${head}<div class="f2-illustrated f2-illustrated--detectiu">${stageHtml}</div><div class="f2-story${storyCls}" aria-live="polite">${cap}</div><div class="f2-actions f2-actions--detectiu">${actions}</div></div></div>`;
 }
 function jocsDetectiuScene() {
@@ -557,6 +561,9 @@ function jocsDetectiuScene() {
   }
   if (jocs.detectiu.phase === 'prep') {
     return jocsDetectiuF2Scene(pdPrepEntryHtml(), '', '', true);
+  }
+  if (jocs.detectiu.phase === 'pickAdventure') {
+    return jocsDetectiuF2Scene(pdPickAdventureHtml(), '', '', true);
   }
   const list = pdCasosActius();
   if (!list.length) {

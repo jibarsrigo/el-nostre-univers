@@ -28,12 +28,21 @@ def nav_to_detectiu_prep(page):
     page.locator('[data-hotspot="tower"]').click(force=True)
     page.locator('[data-hotspot="lupa"]').click(force=True)
     page.locator('[data-action="jocs-lupa-detectiu"]').click(force=True)
+    page.wait_for_selector('[data-action="pd-comencar"]', timeout=15000)
+
+
+def nav_to_detectiu_pick(page):
+    nav_to_detectiu_prep(page)
+    page.locator('[data-action="pd-comencar"]').click()
     page.wait_for_selector('[data-action="pd-pick-aventura-1"]', timeout=15000)
 
 
 def start_aventura2(page):
+    if page.locator('[data-action="pd-comencar"]').count():
+        nav_to_detectiu_pick(page)
+    elif not page.locator('[data-action="pd-pick-aventura-2"]').count():
+        nav_to_detectiu_pick(page)
     page.locator('[data-action="pd-pick-aventura-2"]').click()
-    page.locator('[data-action="pd-comencar"]').click()
     page.wait_for_selector("[data-pd-root]", timeout=15000)
 
 
@@ -60,13 +69,14 @@ def nav_back_to_detectiu_prep(page):
     page.locator('[data-action="pd-back-lupa"]').click()
     page.wait_for_selector('[data-action="jocs-lupa-detectiu"]', timeout=8000)
     page.locator('[data-action="jocs-lupa-detectiu"]').click()
-    page.wait_for_selector('[data-action="pd-pick-aventura-1"]', timeout=15000)
+    page.wait_for_selector('[data-action="pd-comencar"]', timeout=15000)
 
 
 def capture_final_screen(page, adv, case_count):
     FLUX.mkdir(parents=True, exist_ok=True)
+    if page.locator('[data-action="pd-comencar"]').count():
+        nav_to_detectiu_pick(page)
     page.locator(f'[data-action="pd-pick-aventura-{adv}"]').click()
-    page.locator('[data-action="pd-comencar"]').click()
     page.wait_for_selector("[data-pd-root]", timeout=15000)
     page.evaluate(
         """(n) => {
@@ -107,11 +117,13 @@ def main():
         for w, h, tag in VIEWS:
             page = browser.new_page(viewport={"width": w, "height": h})
             nav_to_detectiu_prep(page)
-            prep_card = page.locator(".dif-ready--detectiu-entry")
+            prep_card = page.locator(".dif-ready--detectiu-entry:not(.dif-ready--detectiu-pick)")
             prep_card.wait_for(timeout=10000)
-            prep_card.screenshot(
-                path=str(INTRO / f"00-intro-prep-aventures-{tag}.png")
-            )
+            prep_card.screenshot(path=str(INTRO / f"00-intro-prep-detectiu-{tag}.png"))
+            nav_to_detectiu_pick(page)
+            pick_card = page.locator(".dif-ready--detectiu-pick")
+            pick_card.wait_for(timeout=10000)
+            pick_card.screenshot(path=str(INTRO / f"00-intro-pick-aventura-{tag}.png"))
             start_aventura2(page)
             for ci, case_id in enumerate(CASE_IDS):
                 set_case_index(page, ci)

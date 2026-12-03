@@ -29,12 +29,19 @@ def main():
         page.locator('[data-hotspot="tower"]').click(force=True)
         page.locator('[data-hotspot="lupa"]').click(force=True)
         page.locator('[data-action="jocs-lupa-detectiu"]').click(force=True)
-        page.wait_for_selector('[data-action="pd-pick-aventura-1"]')
+        page.wait_for_selector('[data-action="pd-comencar"]', timeout=15000)
+        assert page.evaluate("() => jocs.detectiu.phase") == "prep", "entrada en fase prep"
+        page.locator('[data-action="pd-comencar"]').click()
+        page.wait_for_selector('[data-action="pd-pick-aventura-1"]', timeout=15000)
+        assert page.evaluate("() => jocs.detectiu.phase") == "pickAdventure"
 
         for adv, n, label in [("1", 15, "CAS 1 DE 15"), ("2", 9, "CAS 1 DE 9")]:
+            if page.evaluate("() => jocs.detectiu.phase") != "pickAdventure":
+                page.locator('[data-action="pd-comencar"]').click()
+                page.wait_for_selector('[data-action="pd-pick-aventura-1"]', timeout=15000)
             page.locator(f'[data-action="pd-pick-aventura-{adv}"]').click()
-            page.locator('[data-action="pd-comencar"]').click()
-            page.wait_for_selector(".pd-head-prog")
+            page.wait_for_selector(".pd-head-prog", timeout=15000)
+            assert page.evaluate("() => jocs.detectiu.phase") == "play"
             prog = page.locator(".pd-head-prog").inner_text()
             if label not in prog:
                 errors.append(f"aventura {adv}: progrés «{prog}» ≠ «{label}»")
@@ -51,7 +58,8 @@ def main():
             page.locator('[data-action="pd-back-lupa"]').click()
             page.wait_for_selector('[data-action="jocs-lupa-detectiu"]', timeout=8000)
             page.locator('[data-action="jocs-lupa-detectiu"]').click()
-            page.wait_for_selector('[data-action="pd-pick-aventura-1"]', timeout=8000)
+            page.wait_for_selector('[data-action="pd-comencar"]', timeout=8000)
+            assert page.evaluate("() => jocs.detectiu.phase") == "prep"
 
         browser.close()
     server.shutdown()
