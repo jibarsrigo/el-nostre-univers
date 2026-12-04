@@ -64,6 +64,8 @@ const NAV_PARENT={
   bibForestWater:'libraryForest',
   jocsPocio:'workshop',
   jocsTraductorMagic:'library',
+  jocsQuinaCarta:'quinaCartaHub',
+  quinaCartaHub:'library',
   monster:'library',
   rabbit:'library',
   school:'tower',
