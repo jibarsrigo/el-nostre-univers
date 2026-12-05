@@ -1,0 +1,48 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const root={innerHTML:'',querySelectorAll(){return []},querySelector(){return null}};
+const store=new Map(),makeNode=()=>({className:'',style:{},textContent:'',append(){},remove(){},setAttribute(){},addEventListener(){},dataset:{}});
+const bmJSON=()=>JSON.parse(fs.readFileSync('data/bola-magica.json','utf8'));
+const fetchMock=u=>{
+  const s=String(u);
+  return Promise.resolve({ok:true,json:()=>Promise.resolve(s.includes('bola-magica')?bmJSON():{})});
+};
+const body={append(){},querySelector(){return null},remove(){},classList:{toggle(){}}};
+const ctx=vm.createContext({
+  document:{getElementById:()=>root,body,addEventListener(){},fullscreenEnabled:false,fullscreenElement:null,querySelector(){return null},createElement:makeNode},
+  localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)},
+  fetch:fetchMock,
+  window:{devicePixelRatio:1},
+  ResizeObserver:class{observe(){}},
+  setTimeout(cb,ms){if(ms>=5000)return;cb()},
+  clearTimeout(){},
+  Promise,Math,JSON,String,Number,Array,Object,Error,Image:class{set src(_){if(this.onload)this.onload()}},
+  console,
+});
+function run(s){return vm.runInContext(s,ctx)}
+run(fs.readFileSync('js/app.js','utf8'));
+run(fs.readFileSync('js/fase2.js','utf8'));
+run(fs.readFileSync('js/jocs.js','utf8'));
+run(fs.readFileSync('js/bola-magica.js','utf8'));
+run(`NAV_PARENT.orb;`); /* orb parent tower */
+assert.equal(run('NAV_PARENT.bolaMagicaHub'),'tower');
+assert.equal(run('NAV_PARENT.bolaAmaga'),'bolaMagicaHub');
+run(`go('tower');state.history=[];render()`);
+run(`bm.data=${JSON.stringify(bmJSON())};bm.ready=true;`);
+run(`hotspot('orb')`);
+assert.equal(run('state.place'),'bolaMagicaHub','orb → hub');
+run('render()');
+assert(root.innerHTML.includes('LA BOLA MÀGICA')&&root.innerHTML.includes("DINS LA BOLA HI PASSEN COSES IMPOSSIBLES"));
+assert(root.innerHTML.includes('QUÈ S\'AMAGA?')&&root.innerHTML.includes('bm-mode-amaga'));
+assert(!root.innerHTML.includes('bm-mode-mida'),'mida hidden without playable scenes');
+assert.equal(run('state.unlocked.crystal'),true,'remember crystal on hub');
+run(`action('bm-mode-amaga');render()`);
+assert.equal(run('state.place'),'bolaAmaga');
+assert(root.innerHTML.includes('bm-fog-canvas')&&root.innerHTML.includes('FREGA LA BOIRA MÀGICA'));
+assert(root.innerHTML.includes('amaga-bosc-bolets-base.webp'));
+const basePath='imagenes/bola-magica/amaga-bosc-bolets-base.webp';
+assert(fs.existsSync(basePath),'placeholder base exists');
+run(`bm.phase='invite';bm.mode='amaga';render()`);
+assert(root.innerHTML.includes('TOCA EL CARAGOL')&&root.innerHTML.includes('data-bm-hotspot'));
+run(`bm.phase='react';render()`);
+assert(root.innerHTML.includes('amaga-bosc-bolets-resultat.webp'));
+console.log('checks_bola_magica.cjs OK');
