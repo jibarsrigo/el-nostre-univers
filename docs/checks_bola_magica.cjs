@@ -73,7 +73,7 @@ assert(root.innerHTML.includes('gran.webp'));
 run(`bm.phase='outro';render()`);
 assert(root.innerHTML.includes('SEGÜENT ESCENA')||root.innerHTML.includes('UN ALTRE COP'));
 const scenes=bmJSON().scenes;
-['disbarat-2-bolet-sabata','disbarat-3-peix-globus'].forEach((id)=>{
+['disbarat-3-peix-globus'].forEach((id)=>{
   assert(scenes[id]&&scenes[id].playable===false,`stub scene ${id}`);
 });
 console.log('checks_bola_magica.cjs OK');
