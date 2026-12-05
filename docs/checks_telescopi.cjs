@@ -80,6 +80,8 @@ assert(root.innerHTML.includes('telescope-cel-panorama.webp'), 'HTML inclou pano
 assert(root.innerHTML.includes('data-tel-stage'), 'escena pan ocular');
 assert(root.innerHTML.includes('telescope-ui-ocular.webp'), 'HTML inclou marc ocular');
 assert(root.innerHTML.includes('telescope-obj-lluna.webp'), 'sprite lluna al panorama');
+assert(root.innerHTML.includes('telescope-constel-lacio-rosset.webp'), 'sprite constel al panorama');
+assert(root.innerHTML.includes('telescope-obj-nau.webp'), 'sprite nau al panorama');
 
 run('tel.phase = "castell"; render();');
 assert(root.innerHTML.includes('finish-telescope') || root.innerHTML.includes('HO HE VIST'), 'culmina castell');

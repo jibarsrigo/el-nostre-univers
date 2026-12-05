@@ -54,9 +54,9 @@
       "label": "LA CONSTELLACIÓ",
       "pan": 0.52,
       "y": 0.4,
-      "w": 0.14,
+      "w": 0.18,
       "tolerance": 0.055,
-      "asset": null
+      "asset": "imagenes/telescopi/telescope-constel-lacio-rosset.webp"
     },
     {
       "id": "telescope_jupiter",
@@ -74,7 +74,7 @@
       "y": 0.35,
       "w": 0.1,
       "tolerance": 0.055,
-      "asset": null
+      "asset": "imagenes/telescopi/telescope-obj-nau.webp"
     }
   ]
 }
