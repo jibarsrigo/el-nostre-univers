@@ -1,0 +1,104 @@
+.tel-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(8px, 1.5vh, 16px);
+  width: 100%;
+}
+.tel-ocular {
+  position: relative;
+  width: min(72vw, 62vh);
+  aspect-ratio: 16 / 9;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 6px solid #4a3568;
+  box-shadow:
+    0 0 0 3px #e5c776,
+    inset 0 0 72px rgba(8, 4, 20, 0.92),
+    0 12px 40px rgba(8, 4, 20, 0.55);
+  touch-action: none;
+  cursor: grab;
+  background: #0a0618;
+}
+.tel-ocular--has-art {
+  border: none;
+  box-shadow: 0 14px 44px rgba(8, 4, 20, 0.6);
+  background: #050210;
+}
+.tel-ocular:active {
+  cursor: grabbing;
+}
+.tel-pan-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  will-change: transform;
+}
+.tel-pan-layer > img:first-child {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+}
+.tel-sky-objects {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.tel-discover {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0.02;
+  pointer-events: auto;
+}
+.tel-discover--found {
+  opacity: 1;
+  pointer-events: none;
+  filter: drop-shadow(0 0 12px rgba(255, 220, 140, 0.45));
+}
+.tel-discover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+.tel-ocular-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+  z-index: 4;
+}
+.tel-vignette {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 90px 24px rgba(0, 0, 0, 0.55);
+}
+.tel-ring {
+  pointer-events: none;
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  border: 2px solid rgba(245, 202, 116, 0.35);
+}
+.tel-wrap--castell .tel-ocular {
+  box-shadow:
+    0 0 0 3px #ffdc79,
+    0 0 48px rgba(245, 202, 116, 0.35);
+}
+.tel-wrap--castell .tel-ocular--has-art {
+  box-shadow: 0 0 36px rgba(245, 202, 116, 0.4);
+}

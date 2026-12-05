@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "enabled": true,
+  "title": "EL TELESCOPI",
+  "panorama": "imagenes/telescopi/telescope-cel-panorama.webp",
+  "ocular": "imagenes/telescopi/telescope-ui-ocular.webp",
+  "pan": {
+    "start": 0.32,
+    "zoom": 1.85
+  },
+  "castell": {
+    "pan": 0.78,
+    "tolerance": 0.06,
+    "label": "UN CASTELL ENTRE NÚVOLS!",
+    "revealAsset": null
+  },
+  "copy": {
+    "intro": "ARROSSEGA EL CEL AMB EL DIT...",
+    "searching": "MIRA BEN ENFORA...",
+    "found": "UN CASTELL ENTRE NÚVOLS!",
+    "finish": "HO HE VIST!",
+    "discover": "HAS TROBAT: "
+  },
+  "discovers": [
+    {
+      "id": "telescope_lluna",
+      "label": "LA LLUNA",
+      "pan": 0.08,
+      "y": 0.38,
+      "w": 0.1,
+      "tolerance": 0.055,
+      "asset": "imagenes/telescopi/telescope-obj-lluna.webp"
+    },
+    {
+      "id": "telescope_saturn",
+      "label": "SATURN",
+      "pan": 0.22,
+      "y": 0.45,
+      "w": 0.09,
+      "tolerance": 0.055,
+      "asset": "imagenes/telescopi/telescope-obj-saturn.webp"
+    },
+    {
+      "id": "telescope_cometa",
+      "label": "UN COMETA",
+      "pan": 0.38,
+      "y": 0.32,
+      "w": 0.12,
+      "tolerance": 0.06,
+      "asset": "imagenes/telescopi/telescope-obj-cometa.webp"
+    },
+    {
+      "id": "telescope_constel",
+      "label": "LA CONSTELLACIÓ",
+      "pan": 0.52,
+      "y": 0.4,
+      "w": 0.14,
+      "tolerance": 0.055,
+      "asset": null
+    },
+    {
+      "id": "telescope_jupiter",
+      "label": "JÚPITER",
+      "pan": 0.62,
+      "y": 0.42,
+      "w": 0.1,
+      "tolerance": 0.055,
+      "asset": null
+    },
+    {
+      "id": "telescope_nau",
+      "label": "UNA NAU",
+      "pan": 0.7,
+      "y": 0.35,
+      "w": 0.1,
+      "tolerance": 0.055,
+      "asset": null
+    }
+  ]
+}
