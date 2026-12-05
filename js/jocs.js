@@ -314,7 +314,7 @@ function jocsOmbresScene(){
  const sceneHtml=ombresF2Scene(head,stage,'',actions,prep||compactDone);
  return inGa?sceneHtml.replace('f2-scene--ombres','f2-scene--ombres f2-scene--gran-missio'):sceneHtml;
 }
-const JOCS_TOWER_TRAIL=new Set(['jocsLupa','jocsOmbres','jocsDiferencies','jocsDetectiu','jocs','jocsCount','jocsPuzle','jocsPocio','pairs','words']);
+const JOCS_TOWER_TRAIL=new Set(['jocsLupa','jocsOmbres','jocsDiferencies','jocsDetectiu','jocs','jocsCount','jocsPuzle','jocsPocio','pairs','words','bolaMagicaHub','bolaAmaga','bolaMida','bolaInreves','bolaDisbarats']);
 function trimHistoryBeforeTower(){while(state.history.length&&JOCS_TOWER_TRAIL.has(state.history[state.history.length-1]))state.history.pop();if(state.history[state.history.length-1]==='tower')state.history.pop()}
 function jocsReturnToLupa(){while(state.history.length&&state.history[state.history.length-1]!=='jocsLupa')state.history.pop();nav('jocsLupa')}
 function leaveTo(place){if(place==='jocsLupa'){jocsReturnToLupa();return}nav(place)}

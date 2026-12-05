@@ -51,6 +51,9 @@ Object.entries(bmJSON().scenes).forEach(([id,s])=>{
 });
 const midaOn=Object.values(bmJSON().scenes).some((s)=>s.mode==='mida'&&s.playable===true);
 assert(midaOn===root.innerHTML.includes('bm-mode-mida'),'mida hub card matches playable mida scenes');
+const bmModeOk=(mode)=>run(`Object.values(bm.data.scenes).some((s)=>s.mode==='${mode}'&&s.playable===true)`);
+if(!bmModeOk('inreves'))assert(!root.innerHTML.includes('bm-mode-inreves'),'inreves hidden without playable');
+if(!bmModeOk('disbarats'))assert(!root.innerHTML.includes('bm-mode-disbarats'),'disbarats hidden without playable');
 assert.equal(run('state.unlocked.crystal'),true,'remember crystal on hub');
 run(`action('bm-mode-amaga');render()`);
 assert.equal(run('state.place'),'bolaAmaga');
@@ -65,4 +68,12 @@ assert(root.innerHTML.includes('amaga-bosc-bolets-resultat.webp'));
 run(`action('bm-exit-hub');action('bm-mode-mida');render()`);
 assert.equal(run('state.place'),'bolaMida');
 assert(root.innerHTML.includes('mida-jardi-cargol-base.webp')||root.innerHTML.includes('mida-bosc-maduixa-base.webp'));
+run(`action('bm-mida-gran');render()`);
+assert(root.innerHTML.includes('gran.webp'));
+run(`bm.phase='outro';render()`);
+assert(root.innerHTML.includes('SEGÜENT ESCENA')||root.innerHTML.includes('UN ALTRE COP'));
+const scenes=bmJSON().scenes;
+['inreves-interior-habitacio','inreves-cel-nuvols','inreves-jardi-gotes','disbarat-2-bolet-sabata','disbarat-3-peix-globus'].forEach((id)=>{
+  assert(scenes[id]&&scenes[id].playable===false,`stub scene ${id}`);
+});
 console.log('checks_bola_magica.cjs OK');

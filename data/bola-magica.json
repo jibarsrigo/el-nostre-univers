@@ -177,6 +177,34 @@
       },
       "focus": { "x": 50, "y": 55, "w": 22, "h": 28 }
     },
+    "inreves-interior-habitacio": {
+      "mode": "inreves",
+      "playable": false,
+      "family": "interior",
+      "assets": {
+        "normal": "imagenes/bola-magica/inreves-interior-habitacio-normal.webp",
+        "invertit": "imagenes/bola-magica/inreves-interior-habitacio-invertit.webp"
+      },
+      "copy": {
+        "intro": "CAPGIREM LA HABITACIÓ?",
+        "flipped": "TOT PENJA DEL SOSTRE!",
+        "outro": "TORNA-HO A PROVAR!"
+      }
+    },
+    "inreves-cel-nuvols": {
+      "mode": "inreves",
+      "playable": false,
+      "family": "cel",
+      "assets": {
+        "normal": "imagenes/bola-magica/inreves-cel-nuvols-normal.webp",
+        "invertit": "imagenes/bola-magica/inreves-cel-nuvols-invertit.webp"
+      },
+      "copy": {
+        "intro": "ELS NÚVOLS CAP AVALL?",
+        "flipped": "ARA PLUJA DE GOTES AMUNT!",
+        "outro": "TORNA-HO A PROVAR!"
+      }
+    },
     "inreves-jardi-gotes": {
       "mode": "inreves",
       "playable": false,
@@ -188,6 +216,20 @@
       "copy": {
         "intro": "CAPGIREM EL MÓN?",
         "flipped": "UPS! TOT VA A L'INREVÉS",
+        "outro": "TORNA-HO A PROVAR!"
+      }
+    },
+    "inreves-interior-berenar": {
+      "mode": "inreves",
+      "playable": false,
+      "family": "interior",
+      "assets": {
+        "normal": "imagenes/bola-magica/inreves-interior-berenar-normal.webp",
+        "invertit": "imagenes/bola-magica/inreves-interior-berenar-invertit.webp"
+      },
+      "copy": {
+        "intro": "UN BERENAR SENSE GRAVETAT?",
+        "flipped": "LES CROMES VOLEN!",
         "outro": "TORNA-HO A PROVAR!"
       }
     },
@@ -204,6 +246,42 @@
         { "id": "tassa", "x": 58, "y": 52, "w": 16, "h": 16, "label": "Tassa" }
       ],
       "pair": ["nuvol", "tassa"],
+      "copy": {
+        "intro": "QUÈ PASSA SI HO AJUNTAM?",
+        "outro": "QUIN DISBARAT!"
+      }
+    },
+    "disbarat-2-bolet-sabata": {
+      "mode": "disbarats",
+      "playable": false,
+      "family": "bosc",
+      "assets": {
+        "base": "imagenes/bola-magica/disbarat-2-base.webp",
+        "resultat": "imagenes/bola-magica/disbarat-2-resultat-sabata-bolet.webp"
+      },
+      "objects": [
+        { "id": "bolet", "x": 30, "y": 48, "w": 18, "h": 18, "label": "Bolet" },
+        { "id": "sabata", "x": 56, "y": 54, "w": 16, "h": 16, "label": "Sabata" }
+      ],
+      "pair": ["bolet", "sabata"],
+      "copy": {
+        "intro": "QUÈ PASSA SI HO AJUNTAM?",
+        "outro": "QUIN DISBARAT!"
+      }
+    },
+    "disbarat-3-peix-globus": {
+      "mode": "disbarats",
+      "playable": false,
+      "family": "jardi",
+      "assets": {
+        "base": "imagenes/bola-magica/disbarat-3-base.webp",
+        "resultat": "imagenes/bola-magica/disbarat-3-resultat-peix-volador.webp"
+      },
+      "objects": [
+        { "id": "peix", "x": 32, "y": 42, "w": 18, "h": 18, "label": "Peix" },
+        { "id": "globus", "x": 58, "y": 38, "w": 16, "h": 16, "label": "Globus" }
+      ],
+      "pair": ["peix", "globus"],
       "copy": {
         "intro": "QUÈ PASSA SI HO AJUNTAM?",
         "outro": "QUIN DISBARAT!"

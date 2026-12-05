@@ -25,6 +25,7 @@
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
   user-select:none;-webkit-user-drag:none;
 }
+.bm-scene--mida .bm-stage-img{transition:opacity .35s ease}
 .bm-stage-img--result{z-index:2;opacity:0;transition:opacity .55s ease}
 .bm-stage--react .bm-stage-img--result{opacity:1}
 .bm-fog-canvas{
