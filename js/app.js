@@ -74,6 +74,7 @@ const NAV_PARENT={
   pairs:'tower',
   words:'tower',
   orb:'tower',
+  bolaMagicaPrep:'tower',
   bolaMagicaHub:'tower',
   bolaAmaga:'bolaMagicaHub',
   bolaMida:'bolaMagicaHub',

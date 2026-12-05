@@ -1,4 +1,10 @@
 /* LA BOLA MÀGICA — hub i modalitats V1 */
+.f2-scene.bm-scene--prep .f2-illustrated{background:transparent}
+.bm-prep-stage{position:relative}
+.bm-prep-demo{
+  position:absolute;left:50%;top:52%;width:42%;max-width:280px;transform:translate(-50%,-50%);
+  border-radius:50%;box-shadow:0 0 28px rgba(255,210,150,.45);pointer-events:none;
+}
 .f2-scene.bm-scene .f2-window{max-width:min(960px,98%)}
 .f2-scene.bm-scene--hub .f2-illustrated{min-height:auto}
 .bm-hub-glow{

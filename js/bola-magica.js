@@ -111,9 +111,40 @@ function bmEnterHub() {
   bmEnsureData(() => {
     bmRememberVisit();
     bm.mode = null;
-    bm.phase = 'hub';
-    go('bolaMagicaHub');
+    bm.phase = 'prep';
+    go('bolaMagicaPrep');
   });
+}
+
+function bmPrepGuideHtml() {
+  const hint = strip(
+    bm.data?.prep?.hint || 'DINS LA BOLA HI PASSEN COSES IMPOSSIBLES! TRIA UN JOC.'
+  );
+  const rosset = 'imagenes/jocs-detectiu/rosset-detectiu-investigant.webp';
+  return `<div class="ombres-prep-guide ombres-prep-guide--entry"><div class="ombres-prep-guide-row"><figure class="ombres-prep-friend f2-pairs-friend f2-pairs-friend--mid" aria-hidden="true"><img src="${rosset}" alt="" decoding="async" draggable="false"></figure><p class="ombres-prep-bubble" role="note">${hint}</p></div></div>`;
+}
+
+function bmPrepStageHtml() {
+  const sala = strip(bm.data?.prep?.sala || 'imagenes/torre.webp');
+  const demo = strip(bm.data?.prep?.demo || 'imagenes/bola-magica/bola-hub-interior.webp');
+  return `<div class="ombres-prep-stage bm-prep-stage"><img class="dif-prep-scene ombres-briefing-preview" src="${sala}" alt="" decoding="async" draggable="false"><img class="bm-prep-demo" src="${demo}" alt="" decoding="async" draggable="false" aria-hidden="true"></div>`;
+}
+
+function bmPrepScene() {
+  if (!bm.ready || !bm.data) {
+    return f2Scene(
+      'LA BOLA MÀGICA',
+      '<p class="conte-wait">CARREGANT...</p>',
+      '',
+      bmTowerBack(),
+      'torre',
+      'bm-scene bm-scene--prep'
+    );
+  }
+  const title = strip(bm.data.prep?.title || bm.data.hub?.title || 'LA BOLA MÀGICA');
+  const primary = bmBtn(strip(bm.data.prep?.startBtn || 'COMENÇAR'), 'bm-prep-begin', 'primary');
+  const inner = `<div class="dif-ready dif-ready--bm-entry dif-ready--ombres-entry" role="region" aria-labelledby="bm-prep-title"><div class="dif-ready-card"><p id="bm-prep-title" class="dif-ready-title">${title}</p><span class="visually-hidden">LA BOLA MÀGICA</span><div class="ombres-prep-core">${bmPrepStageHtml()}</div>${bmPrepGuideHtml()}<div class="dif-ready-btns ombres-level-btns ombres-level-btns--entry"><div class="ombres-level-btns-primary">${primary}</div></div></div></div>`;
+  return f2Scene('', inner, '', bmTowerBack(), 'torre', 'bm-scene bm-scene--prep');
 }
 
 function bmResetModeState() {
@@ -239,7 +270,8 @@ function bmAmagaStageHtml(sc) {
 
 function bmAmagaCopy(sc) {
   const c = sc.copy || {};
-  if (bm.phase === 'fog' || bm.phase === 'clearing') return c.fog || 'FREGA LA BOIRA MÀGICA!';
+  if (bm.phase === 'clearing') return c.clearing || 'MIRA! LA BOIRA ES DESVANIX!';
+  if (bm.phase === 'fog') return c.fog || 'FREGA LA BOIRA MÀGICA AMB EL DIT!';
   if (bm.phase === 'base') return c.base || '';
   if (bm.phase === 'invite') return c.invite || '';
   if (bm.phase === 'react') return c.outro || '';
@@ -379,7 +411,9 @@ function bmDisbaratsScene() {
   const copy =
     bm.phase === 'result' || bm.phase === 'outro'
       ? c.outro || 'QUIN DISBARAT!'
-      : c.intro || 'QUÈ PASSA SI HO AJUNTAM?';
+      : bm.phase === 'pick'
+        ? c.pick || c.intro || 'TOCA DUES COSES ESTRANYES!'
+        : c.intro || 'QUÈ PASSA SI HO AJUNTAM?';
   const actions =
     bm.phase === 'outro'
       ? `<div class="bm-actions-row">${bmBtn('PROVA\'N UN ALTRE!', 'bm-another', 'primary')}${bmBtn('UN ALTRE COP', 'bm-replay', 'primary')}${bmHubBack()}</div>`
@@ -598,13 +632,14 @@ function bmBind() {
 Object.assign(SCENES, {
   orb() {
     bm.mode = null;
-    bm.phase = 'hub';
+    bm.phase = 'prep';
     bmRememberVisit();
     bmEnsureData(() => {
-      if (state.place === 'orb') go('bolaMagicaHub');
+      if (state.place === 'orb') go('bolaMagicaPrep');
     });
-    return bmHubScene();
+    return bmPrepScene();
   },
+  bolaMagicaPrep: bmPrepScene,
   bolaMagicaHub: bmHubScene,
   bolaAmaga: bmAmagaScene,
   bolaMida: bmMidaScene,
@@ -626,6 +661,10 @@ action = function bmAction(id) {
   switch (id) {
     case 'bm-exit-tower':
       go('tower');
+      return;
+    case 'bm-prep-begin':
+      bm.phase = 'hub';
+      go('bolaMagicaHub');
       return;
     case 'bm-exit-hub':
       bm.mode = null;
