@@ -49,6 +49,18 @@ function bmScenesForMode(mode) {
     .map(([id, s]) => ({ id, ...s }));
 }
 
+function bmAssetSrc(path) {
+  const p = typeof path === 'string' ? path.trim() : '';
+  return p || '';
+}
+
+function bmStageImg(path, cls, extra) {
+  const src = bmAssetSrc(path);
+  if (!src) return '';
+  const attr = extra ? ` ${extra}` : '';
+  return `<img class="${cls}" src="${strip(src)}" alt="" decoding="async" draggable="false"${attr}>`;
+}
+
 function bmPlayableScenes(mode) {
   return bmScenesForMode(mode).filter((s) => s.playable === true);
 }
@@ -153,6 +165,8 @@ function bmAnotherScene() {
   bm.sceneId = pool[bm.poolIndex].id;
   bmResetModeState();
   if (bm.mode === 'amaga') bm.phase = 'fog';
+  else if (bm.mode === 'mida') bm.phase = 'play';
+  else if (bm.mode === 'inreves') bm.phase = 'play';
   else if (bm.mode === 'disbarats') bm.phase = 'pick';
   render();
 }
@@ -191,8 +205,8 @@ function bmHubScene() {
 }
 
 function bmAmagaStageHtml(sc) {
-  const base = strip(sc.assets?.base || '');
-  const result = strip(sc.assets?.resultat || '');
+  const base = bmAssetSrc(sc.assets?.base);
+  const result = bmAssetSrc(sc.assets?.resultat);
   const hs = sc.hotspot || {};
   const showFog = bm.phase === 'fog' || bm.phase === 'clearing';
   const showHotspot = bm.phase === 'invite';
@@ -210,11 +224,11 @@ function bmAmagaStageHtml(sc) {
       : '';
   const fogCanvas = showFog ? '<canvas class="bm-fog-canvas" data-bm-fog-canvas aria-hidden="true"></canvas>' : '';
   const resultImg = result
-    ? `<img class="bm-stage-img bm-stage-img--result" src="${result}" alt="" decoding="async" draggable="false" ${showResult ? '' : 'hidden'}>`
+    ? bmStageImg(result, 'bm-stage-img bm-stage-img--result', showResult ? '' : 'hidden')
     : '';
   return `<div class="bm-stage-wrap"><div class="${stageCls}" data-bm-stage data-bm-mode="amaga">
     <div class="bm-stage-inner">
-      <img class="bm-stage-img bm-stage-base" src="${base}" alt="" decoding="async" draggable="false">
+      ${bmStageImg(base, 'bm-stage-img bm-stage-base')}
       ${resultImg}
       ${fogCanvas}
       ${hotspotBtn}
@@ -263,14 +277,14 @@ function bmAmagaScene() {
 }
 
 function bmMidaStageHtml(sc) {
-  const base = strip(sc.assets?.base || '');
-  const gran = strip(sc.assets?.gran || base);
-  const petit = strip(sc.assets?.petit || base);
+  const base = bmAssetSrc(sc.assets?.base);
+  const gran = bmAssetSrc(sc.assets?.gran) || base;
+  const petit = bmAssetSrc(sc.assets?.petit) || base;
   let src = base;
   if (bm.mida.scale === 'gran') src = gran;
   if (bm.mida.scale === 'petit') src = petit;
   return `<div class="bm-stage-wrap"><div class="bm-stage" data-bm-stage data-bm-mode="mida">
-    <img class="bm-stage-img" src="${src}" alt="" decoding="async" draggable="false">
+    ${bmStageImg(src, 'bm-stage-img')}
     <div class="bm-glow${bm.mida.scale ? ' bm-stage--glow' : ''}" aria-hidden="true"></div>
   </div>
     <div class="bm-mida-btns">
@@ -293,7 +307,11 @@ function bmMidaScene() {
           : c.intro || 'FES-LO GRAN O FES-LO PETIT!';
   const actions =
     bm.phase === 'outro'
-      ? `<div class="bm-actions-row">${bmBtn('UN ALTRE COP', 'bm-replay', 'primary')}${bmHubBack()}</div>`
+      ? (() => {
+          const pool = bmPlayableScenes('mida');
+          const another = pool.length > 1 ? bmBtn('SEGÜENT ESCENA', 'bm-another', 'primary') : '';
+          return `<div class="bm-actions-row">${another}${bmBtn('UN ALTRE COP', 'bm-replay', 'primary')}${bmHubBack()}</div>`;
+        })()
       : `<div class="bm-actions-row">${bmHubBack()}</div>`;
   return f2Scene(
     'PETITS I GEGANTS',
@@ -306,12 +324,12 @@ function bmMidaScene() {
 }
 
 function bmInrevesStageHtml(sc) {
-  const normal = strip(sc.assets?.normal || '');
-  const invertit = strip(sc.assets?.invertit || normal);
+  const normal = bmAssetSrc(sc.assets?.normal);
+  const invertit = bmAssetSrc(sc.assets?.invertit) || normal;
   const src = bm.inreves.flipped ? invertit : normal;
   const flippedCls = bm.inreves.flipped ? ' bm-stage--flipped' : '';
   return `<div class="bm-stage-wrap"><div class="bm-stage${flippedCls}" data-bm-stage data-bm-mode="inreves">
-    <div class="bm-stage-inner"><img class="bm-stage-img" src="${src}" alt="" decoding="async" draggable="false"></div>
+    <div class="bm-stage-inner">${bmStageImg(src, 'bm-stage-img')}</div>
     <div class="bm-glow${bm.inreves.flipped ? ' bm-stage--glow' : ''}" aria-hidden="true"></div>
   </div>
     <div class="bm-mida-btns bm-inreves-toggle">
@@ -335,9 +353,10 @@ function bmInrevesScene() {
 }
 
 function bmDisbaratsStageHtml(sc) {
-  const base = strip(sc.assets?.base || '');
-  const result = strip(sc.assets?.resultat || '');
+  const base = bmAssetSrc(sc.assets?.base);
+  const result = bmAssetSrc(sc.assets?.resultat);
   const showResult = bm.phase === 'result' || bm.phase === 'outro';
+  const stageSrc = showResult && result ? result : base;
   const objs = (sc.objects || [])
     .map((o) => {
       const on = bm.disbarats.picked.includes(o.id);
@@ -346,7 +365,7 @@ function bmDisbaratsStageHtml(sc) {
     .join('');
   return `<div class="bm-stage-wrap"><div class="bm-stage${showResult ? ' bm-stage--react bm-stage--glow' : ''}" data-bm-stage data-bm-mode="disbarats">
     <div class="bm-stage-inner">
-      <img class="bm-stage-img bm-stage-base" src="${showResult && result ? result : base}" alt="" decoding="async" draggable="false">
+      ${bmStageImg(stageSrc, 'bm-stage-img bm-stage-base')}
       ${showResult ? '' : objs}
     </div>
     <div class="bm-glow" aria-hidden="true"></div>
@@ -577,6 +596,15 @@ function bmBind() {
 }
 
 Object.assign(SCENES, {
+  orb() {
+    bm.mode = null;
+    bm.phase = 'hub';
+    bmRememberVisit();
+    bmEnsureData(() => {
+      if (state.place === 'orb') go('bolaMagicaHub');
+    });
+    return bmHubScene();
+  },
   bolaMagicaHub: bmHubScene,
   bolaAmaga: bmAmagaScene,
   bolaMida: bmMidaScene,
