@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "_assetNotes": "amaga-bosc-bolets base/resultat: PLACEHOLDER (bosc dif) fins amaga-bosc-bolets-*.webp de Jose. boira: motor procedural (sense fitxer).",
+  "_assetNotes": "amaga-bosc-bolets base/resultat: PLACEHOLDER (bosc dif) fins WebP 1920×1080 de Jose. boira: amaga-bosc-bolets-boira.webp 819×460 lossless (2026-12-05); pendent 1920×1080 definitiu.",
   "hub": {
     "title": "LA BOLA MÀGICA",
     "subtitle": "DINS LA BOLA HI PASSEN COSES IMPOSSIBLES!",
@@ -43,7 +43,7 @@
       "family": "bosc",
       "assets": {
         "base": "imagenes/bola-magica/amaga-bosc-bolets-base.webp",
-        "boira": null,
+        "boira": "imagenes/bola-magica/amaga-bosc-bolets-boira.webp",
         "resultat": "imagenes/bola-magica/amaga-bosc-bolets-resultat.webp"
       },
       "copy": {
