@@ -2,6 +2,13 @@ const fs=require('fs'),vm=require('vm'),assert=require('assert');
 const root={innerHTML:'',querySelectorAll(){return []},querySelector(){return null}};
 const store=new Map(),makeNode=()=>({className:'',style:{},textContent:'',append(){},remove(){},setAttribute(){},addEventListener(){},dataset:{}});
 const bmJSON=()=>JSON.parse(fs.readFileSync('data/bola-magica.json','utf8'));
+const bmImg=p=>'imagenes/'+p+'.webp';
+const bmSceneAssets=(s)=>{
+  const paths=[];
+  const push=v=>{if(typeof v==='string'&&v)paths.push(v)};
+  Object.values(s.assets||{}).forEach(push);
+  return paths;
+};
 const fetchMock=u=>{
   const s=String(u);
   return Promise.resolve({ok:true,json:()=>Promise.resolve(s.includes('bola-magica')?bmJSON():{})});
@@ -32,7 +39,16 @@ run(`hotspot('orb')`);
 assert.equal(run('state.place'),'bolaMagicaHub','orb → hub');
 run('render()');
 assert(root.innerHTML.includes('LA BOLA MÀGICA')&&root.innerHTML.includes("DINS LA BOLA HI PASSEN COSES IMPOSSIBLES"));
+const hubBg=bmJSON().hub?.bg||'torre';
+const hubBgFile=bmImg(hubBg);
+assert(fs.existsSync(hubBgFile),'hub bg file: '+hubBgFile);
+assert(root.innerHTML.includes('bola-hub-interior.webp'),'hub uses interior bg');
 assert(root.innerHTML.includes('QUÈ S\'AMAGA?')&&root.innerHTML.includes('bm-mode-amaga'));
+assert(root.innerHTML.includes('bola-hub-placa-amaga.webp'),'hub amaga thumb');
+Object.entries(bmJSON().scenes).forEach(([id,s])=>{
+  if(s.playable!==true)return;
+  bmSceneAssets(s).forEach(p=>assert(fs.existsSync(p),`playable ${id}: ${p}`));
+});
 const midaOn=Object.values(bmJSON().scenes).some((s)=>s.mode==='mida'&&s.playable===true);
 assert(midaOn===root.innerHTML.includes('bm-mode-mida'),'mida hub card matches playable mida scenes');
 assert.equal(run('state.unlocked.crystal'),true,'remember crystal on hub');
@@ -46,4 +62,7 @@ run(`bm.phase='invite';bm.mode='amaga';render()`);
 assert(root.innerHTML.includes('TOCA EL CARAGOL')&&root.innerHTML.includes('data-bm-hotspot'));
 run(`bm.phase='react';render()`);
 assert(root.innerHTML.includes('amaga-bosc-bolets-resultat.webp'));
+run(`action('bm-exit-hub');action('bm-mode-mida');render()`);
+assert.equal(run('state.place'),'bolaMida');
+assert(root.innerHTML.includes('mida-jardi-cargol-base.webp')||root.innerHTML.includes('mida-bosc-maduixa-base.webp'));
 console.log('checks_bola_magica.cjs OK');
