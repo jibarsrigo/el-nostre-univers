@@ -20,6 +20,12 @@ const panPath = telJSON().panorama;
 
 assert(fs.existsSync(panPath), `panorama asset: ${panPath}`);
 
+const telCfg = telJSON();
+assert(fs.existsSync(telCfg.ocular), `ocular asset: ${telCfg.ocular}`);
+telCfg.discovers.filter((d) => d.asset).forEach((d) => {
+  assert(fs.existsSync(d.asset), `discover ${d.id}: ${d.asset}`);
+});
+
 const fetchMock = (u) => {
   const s = String(u);
   return Promise.resolve({
@@ -72,6 +78,8 @@ assert.equal(run('state.place'), 'telescope', 'tower hotspot telescope → escen
 run('render();');
 assert(root.innerHTML.includes('telescope-cel-panorama.webp'), 'HTML inclou panorama');
 assert(root.innerHTML.includes('data-tel-stage'), 'escena pan ocular');
+assert(root.innerHTML.includes('telescope-ui-ocular.webp'), 'HTML inclou marc ocular');
+assert(root.innerHTML.includes('telescope-obj-lluna.webp'), 'sprite lluna al panorama');
 
 run('tel.phase = "castell"; render();');
 assert(root.innerHTML.includes('finish-telescope') || root.innerHTML.includes('HO HE VIST'), 'culmina castell');

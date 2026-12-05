@@ -10,6 +10,7 @@ const tel = {
   panFrac: 0.32,
   phase: 'pan',
   drag: null,
+  found: new Set(),
 };
 
 function telBtn(txt, act, kind) {
@@ -78,6 +79,62 @@ function telResetSession() {
   tel.phase = 'pan';
   telStartPan();
   tel.drag = null;
+  tel.found = new Set();
+}
+
+function telDiscovers() {
+  return (telCfg()?.discovers || []).filter((d) => d && d.id);
+}
+
+function telDiscoverTol(d) {
+  return typeof d.tolerance === 'number' ? d.tolerance : 0.055;
+}
+
+function telRevealDiscover(d, announce) {
+  if (!d?.id || tel.found.has(d.id) || !d.asset) return false;
+  tel.found.add(d.id);
+  if (announce && typeof notify === 'function') {
+    const pre = telCopy('discover', 'HAS TROBAT: ');
+    notify(`${pre}${strip(d.label || d.id)}`);
+  }
+  return true;
+}
+
+function telCheckDiscovers(announce) {
+  if (tel.phase === 'castell') return false;
+  let changed = false;
+  telDiscovers().forEach((d) => {
+    if (tel.found.has(d.id) || !d.asset) return;
+    if (Math.abs(tel.panFrac - d.pan) <= telDiscoverTol(d)) {
+      const said = announce && !tel.drag;
+      if (telRevealDiscover(d, said)) changed = true;
+    }
+  });
+  if (changed && !tel.drag && state.place === 'telescope') render();
+  return changed;
+}
+
+function telDiscoverHtml() {
+  return telDiscovers()
+    .map((d) => {
+      const asset = strip(d.asset || '');
+      if (!asset) return '';
+      const found = tel.found.has(d.id);
+      const y = typeof d.y === 'number' ? d.y : 0.4;
+      const w = typeof d.w === 'number' ? d.w : 0.1;
+      return `<button type="button" class="tel-discover${found ? ' tel-discover--found' : ''}" data-tel-discover="${strip(d.id)}" style="left:${d.pan * 100}%;top:${y * 100}%;width:${w * 100}%" aria-label="${strip(d.label || d.id)}"><img src="${asset}" alt="" decoding="async" draggable="false"></button>`;
+    })
+    .join('');
+}
+
+function telTryDiscoverTap(id) {
+  const d = telDiscovers().find((x) => x.id === id);
+  if (!d || !d.asset || tel.found.has(d.id)) return;
+  if (Math.abs(tel.panFrac - d.pan) > telDiscoverTol(d) * 1.35) {
+    if (typeof notify === 'function') notify('MIRA MÉS ENLLÀ EN AQUELLA DIRECCIÓ...');
+    return;
+  }
+  if (telRevealDiscover(d, true) && state.place === 'telescope') render();
 }
 
 function telEnter() {
@@ -135,6 +192,7 @@ function telPanBind() {
   const img = layer?.querySelector('img');
   const repaint = () => {
     telApplyPan(stage, layer);
+    telCheckDiscovers(true);
     telCheckCastell();
   };
   const resize = () => repaint();
@@ -182,6 +240,7 @@ function telPanBind() {
     if (e && tel.drag.pointerId !== e.pointerId) return;
     tel.drag = null;
     repaint();
+    telCheckDiscovers(true);
   };
   stage.addEventListener('pointerup', end);
   stage.addEventListener('pointercancel', end);
@@ -206,13 +265,14 @@ function telScene() {
     ? `${telBtn(telCopy('finish', 'HO HE VIST!'), 'finish-telescope', 'primary')} ${telBtn('← TORRE', 'back', 'secondary')}`
     : `${telBtn('← TORRE', 'back', 'secondary')}`;
 
-  const ocular = telCfg()?.ocular
-    ? `<img class="tel-ocular-art" src="${strip(telCfg().ocular)}" alt="" decoding="async" draggable="false">`
+  const ocularSrc = strip(telCfg()?.ocular || '');
+  const ocular = ocularSrc
+    ? `<img class="tel-ocular-art" src="${ocularSrc}" alt="" decoding="async" draggable="false">`
     : '<span class="tel-vignette" aria-hidden="true"></span><span class="tel-ring" aria-hidden="true"></span>';
 
   const inner = `<div class="tel-wrap${isCastell ? ' tel-wrap--castell' : ''}">
-    <div class="tel-ocular" data-tel-stage role="application" aria-label="Vista del telescopi">
-      <div class="tel-pan-layer" data-tel-pan>${src ? `<img src="${src}" alt="" decoding="async" draggable="false">` : ''}</div>
+    <div class="tel-ocular${ocularSrc ? ' tel-ocular--has-art' : ''}" data-tel-stage role="application" aria-label="Vista del telescopi">
+      <div class="tel-pan-layer" data-tel-pan>${src ? `<img src="${src}" alt="" decoding="async" draggable="false">` : ''}<div class="tel-sky-objects" aria-hidden="false">${telDiscoverHtml()}</div></div>
       ${ocular}
     </div>
     <p>${msg}</p>
@@ -222,8 +282,24 @@ function telScene() {
   return sceneFrame(`<h2>🔭 ${strip(telCfg()?.title || 'EL TELESCOPI')}</h2>${inner}`, 'torre');
 }
 
+function telBindDiscovers() {
+  app.querySelectorAll('[data-tel-discover]').forEach((el) => {
+    if (el.dataset.telDiscoverBound) return;
+    el.dataset.telDiscoverBound = '1';
+    const run = (e) => {
+      e.stopPropagation();
+      telTryDiscoverTap(el.dataset.telDiscover);
+    };
+    el.addEventListener('click', run);
+    el.addEventListener('pointerdown', (e) => e.stopPropagation());
+  });
+}
+
 function telBind() {
-  if (state.place === 'telescope' && telUseV1()) telPanBind();
+  if (state.place === 'telescope' && telUseV1()) {
+    telPanBind();
+    telBindDiscovers();
+  }
 }
 
 const telescopeViewOrig = telescopeView;
