@@ -25,6 +25,10 @@ function telCfg() {
 }
 
 function telPanZoom() {
+  if (tel.phase === 'castell') {
+    const cz = telCfg()?.castell?.zoom;
+    return typeof cz === 'number' && cz > 1 ? cz : 2.15;
+  }
   const z = telCfg()?.pan?.zoom;
   return typeof z === 'number' && z > 1 ? z : 1.85;
 }
@@ -78,7 +82,7 @@ function telUseV1() {
 }
 
 function telResetSession() {
-  tel.phase = 'pan';
+  tel.phase = 'prep';
   telStartPan();
   tel.drag = null;
   tel.found = new Set();
@@ -182,6 +186,41 @@ function telEnter() {
   });
 }
 
+function telCastellRevealSrc() {
+  return strip(telCfg()?.castell?.revealAsset || '');
+}
+
+function telDiscoverTotal() {
+  return telDiscovers().filter((d) => d.asset).length;
+}
+
+function telDiscoverCount() {
+  return telDiscovers().filter((d) => d.asset && tel.found.has(d.id)).length;
+}
+
+function telProgressHtml() {
+  if (tel.phase === 'prep' || tel.phase === 'castell') return '';
+  const total = telDiscoverTotal();
+  if (!total) return '';
+  const n = telDiscoverCount();
+  const label = telCopy('progress', 'DESCOBRIMENTS:');
+  return `<p class="tel-progress" aria-live="polite">${label} ${n} / ${total}</p>`;
+}
+
+function telPrepScene() {
+  const c = telCfg();
+  const title = strip(c?.prep?.title || c?.title || 'EL TELESCOPI');
+  const hint = strip(c?.prep?.hint || 'MIRA EL CEL! ARROSSEGAR-LO PER TROBAR SECRETS.');
+  const sala = strip(c?.prep?.sala || 'imagenes/torre.webp');
+  const demo = strip(c?.prep?.demo || c?.ocular || '');
+  const rosset = 'imagenes/jocs-detectiu/rosset-detectiu-investigant.webp';
+  const primary = telBtn(strip(c?.prep?.startBtn || 'COMENÇAR'), 'tel-prep-begin', 'primary');
+  const stage = `<div class="ombres-prep-stage tel-prep-stage"><img class="dif-prep-scene ombres-briefing-preview" src="${sala}" alt="" decoding="async" draggable="false">${demo ? `<img class="tel-prep-demo" src="${demo}" alt="" decoding="async" draggable="false" aria-hidden="true">` : ''}</div>`;
+  const guide = `<div class="ombres-prep-guide ombres-prep-guide--entry"><div class="ombres-prep-guide-row"><figure class="ombres-prep-friend f2-pairs-friend f2-pairs-friend--mid" aria-hidden="true"><img src="${rosset}" alt="" decoding="async" draggable="false"></figure><p class="ombres-prep-bubble" role="note">${hint}</p></div></div>`;
+  const inner = `<div class="dif-ready dif-ready--tel-entry dif-ready--ombres-entry" role="region" aria-labelledby="tel-prep-title"><div class="dif-ready-card"><p id="tel-prep-title" class="dif-ready-title">${title}</p><span class="visually-hidden">EL TELESCOPI</span><div class="ombres-prep-core">${stage}</div>${guide}<div class="dif-ready-btns ombres-level-btns ombres-level-btns--entry"><div class="ombres-level-btns-primary">${primary}</div></div></div></div>`;
+  return sceneFrame(`${inner}${telBtn('← TORRE', 'back', 'secondary')}`, 'torre');
+}
+
 function telCopy(key, fallback) {
   const c = telCfg()?.copy || {};
   return strip(c[key] || fallback || '');
@@ -281,7 +320,7 @@ function telPanBind() {
   repaint();
 }
 
-function telScene() {
+function telPlayScene() {
   if (!telUseV1()) {
     if (tel.failed || !tel.loading) return telescopeView();
     return sceneFrame(
@@ -292,9 +331,13 @@ function telScene() {
 
   const src = telPanoramaSrc();
   const isCastell = tel.phase === 'castell';
-  const msg = isCastell
+  const reveal = isCastell ? telCastellRevealSrc() : '';
+  let msg = isCastell
     ? telCopy('found', telCfg()?.castell?.label || 'UN CASTELL ENTRE NÚVOLS!')
-    : telCopy('intro', 'ARROSSEGA EL CEL AMB EL DIT...');
+    : telCopy('intro', 'ARROSSEGA EL CEL AMB EL DIT!');
+  if (!isCastell && tel.panFrac > 0.55) {
+    msg = telCopy('castellTease', telCopy('searching', 'MIRA BEN ENFORA...'));
+  }
   const actions = isCastell
     ? `${telBtn(telCopy('finish', 'HO HE VIST!'), 'finish-telescope', 'primary')} ${telBtn('← TORRE', 'back', 'secondary')}`
     : `${telBtn('← TORRE', 'back', 'secondary')}`;
@@ -303,17 +346,28 @@ function telScene() {
   const ocular = ocularSrc
     ? `<img class="tel-ocular-art" src="${ocularSrc}" alt="" decoding="async" draggable="false">`
     : '<span class="tel-vignette" aria-hidden="true"></span><span class="tel-ring" aria-hidden="true"></span>';
+  const sky = isCastell ? '' : `<div class="tel-sky-objects" aria-hidden="false">${telDiscoverHtml()}</div>`;
+  const revealImg = reveal
+    ? `<img class="tel-castell-reveal" src="${reveal}" alt="" decoding="async" draggable="false">`
+    : '';
 
   const inner = `<div class="tel-wrap${isCastell ? ' tel-wrap--castell' : ''}">
-    <div class="tel-ocular${ocularSrc ? ' tel-ocular--has-art' : ''}" data-tel-stage role="application" aria-label="Vista del telescopi">
-      <div class="tel-pan-layer" data-tel-pan>${src ? `<img src="${src}" alt="" decoding="async" draggable="false">` : ''}<div class="tel-sky-objects" aria-hidden="false">${telDiscoverHtml()}</div></div>
+    <div class="tel-ocular${ocularSrc ? ' tel-ocular--has-art' : ''}${isCastell ? ' tel-ocular--castell' : ''}" data-tel-stage role="application" aria-label="Vista del telescopi">
+      <div class="tel-pan-layer" data-tel-pan>${src ? `<img src="${src}" alt="" decoding="async" draggable="false">` : ''}${sky}${revealImg}</div>
       ${ocular}
     </div>
-    <p>${msg}</p>
+    ${telProgressHtml()}
+    <p class="tel-copy-line">${msg}</p>
+    <p class="tel-hint-line">${isCastell ? '' : strip(telCopy('progressHint', ''))}</p>
     <div class="actions">${actions}</div>
   </div>`;
 
   return sceneFrame(`<h2>🔭 ${strip(telCfg()?.title || 'EL TELESCOPI')}</h2>${inner}`, 'torre');
+}
+
+function telScene() {
+  if (tel.phase === 'prep') return telPrepScene();
+  return telPlayScene();
 }
 
 function telBindDiscovers() {
@@ -330,7 +384,7 @@ function telBindDiscovers() {
 }
 
 function telBind() {
-  if (state.place === 'telescope' && telUseV1()) {
+  if (state.place === 'telescope' && telUseV1() && tel.phase !== 'prep') {
     telPanBind();
     telBindDiscovers();
   }
@@ -362,6 +416,17 @@ const renderTel = render;
 render = function telRender() {
   renderTel();
   telBind();
+};
+
+const actionTelWrap = action;
+action = function telActionWrap(id) {
+  if (id === 'tel-prep-begin') {
+    tel.phase = 'pan';
+    telStartPan();
+    render();
+    return;
+  }
+  return actionTelWrap(id);
 };
 
 telEnsureData(() => {});

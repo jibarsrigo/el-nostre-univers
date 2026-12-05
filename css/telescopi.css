@@ -1,3 +1,50 @@
+.tel-prep-stage {
+  position: relative;
+}
+.tel-prep-demo {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 38%;
+  max-width: 260px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow: 0 0 24px rgba(255, 210, 150, 0.35);
+}
+.tel-progress {
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.tel-hint-line {
+  margin: 0;
+  opacity: 0.85;
+  font-size: 0.92em;
+}
+.tel-castell-reveal {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 3;
+  pointer-events: none;
+  animation: tel-castell-in 0.85s ease-out forwards;
+}
+.tel-ocular--castell .tel-pan-layer > img:first-child {
+  filter: brightness(0.72);
+}
+@keyframes tel-castell-in {
+  from {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
 .tel-wrap {
   display: flex;
   flex-direction: column;

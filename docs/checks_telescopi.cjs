@@ -26,6 +26,7 @@ telCfg.discovers.filter((d) => d.asset).forEach((d) => {
   assert(fs.existsSync(d.asset), `discover ${d.id}: ${d.asset}`);
 });
 assert(fs.existsSync(telCfg.ui?.destell), `destell asset: ${telCfg.ui?.destell}`);
+assert(fs.existsSync(telCfg.castell?.revealAsset), `castell reveal: ${telCfg.castell?.revealAsset}`);
 
 const fetchMock = (u) => {
   const s = String(u);
@@ -77,6 +78,9 @@ run('hotspot("telescope");');
 assert.equal(run('state.place'), 'telescope', 'tower hotspot telescope → escena');
 
 run('render();');
+assert(root.innerHTML.includes('tel-prep-begin'), 'prep abans del pan');
+run('action("tel-prep-begin"); render();');
+assert(root.innerHTML.includes('data-tel-stage'), 'després de COMENÇAR → pan');
 assert(root.innerHTML.includes('telescope-cel-panorama.webp'), 'HTML inclou panorama');
 assert(root.innerHTML.includes('data-tel-stage'), 'escena pan ocular');
 assert(root.innerHTML.includes('telescope-ui-ocular.webp'), 'HTML inclou marc ocular');
@@ -89,6 +93,8 @@ assert(root.innerHTML.includes('investiguem-ui-destell.webp'), 'destell victòri
 assert(root.innerHTML.includes('tel-destell'), 'classe animació destell');
 
 run('tel.phase = "castell"; render();');
+assert(root.innerHTML.includes('telescope-revelacio-castell.webp'), 'revelació castell visual');
 assert(root.innerHTML.includes('finish-telescope') || root.innerHTML.includes('HO HE VIST'), 'culmina castell');
+assert(root.innerHTML.includes('telescope-obj-jupiter.webp'), 'sprite júpiter al panorama');
 
 console.log('checks_telescopi.cjs OK');
