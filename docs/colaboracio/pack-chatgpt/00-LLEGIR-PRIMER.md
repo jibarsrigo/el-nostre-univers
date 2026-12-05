@@ -38,7 +38,7 @@
 ## Jerarquia de decisions
 
 1. REGISTRO PC Jose (**no** al repo)  
-2. Espejo `idees-i-mapa/complement/FUENTES-PENDIENTES.md` + `REGISTRO-WEB-PULIDO.md`  
+2. Espejo `idees-i-mapa/complement/FUENTES-PENDIENTES.md` + `ESPEJO-PULIDO-WEB.md`  
 3. `docs/HOJA-DE-RUTA.md`  
 4. Idees P-xxx / catàleg = **inspiració**, no autoritzen codi soles  
 
