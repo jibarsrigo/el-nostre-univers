@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "enabled": true,
+  "title": "EL TELESCOPI",
+  "panorama": "imagenes/telescopi/telescope-cel-panorama.webp",
+  "ocular": null,
+  "pan": {
+    "start": 0.32,
+    "zoom": 1.85
+  },
+  "castell": {
+    "pan": 0.78,
+    "tolerance": 0.06,
+    "label": "UN CASTELL ENTRE NÚVOLS!",
+    "revealAsset": null
+  },
+  "copy": {
+    "intro": "ARROSSEGA EL CEL AMB EL DIT...",
+    "searching": "MIRA BEN ENFORA...",
+    "found": "UN CASTELL ENTRE NÚVOLS!",
+    "finish": "HO HE VIST!"
+  },
+  "discovers": [
+    { "id": "telescope_lluna", "label": "LA LLUNA", "pan": 0.08, "asset": null },
+    { "id": "telescope_saturn", "label": "SATURN", "pan": 0.22, "asset": null },
+    { "id": "telescope_cometa", "label": "UN COMETA", "pan": 0.38, "asset": null },
+    { "id": "telescope_constel", "label": "LA CONSTELLACIÓ", "pan": 0.52, "asset": null },
+    { "id": "telescope_jupiter", "label": "JÚPITER", "pan": 0.62, "asset": null },
+    { "id": "telescope_nau", "label": "UNA NAU", "pan": 0.7, "asset": null }
+  ]
+}
