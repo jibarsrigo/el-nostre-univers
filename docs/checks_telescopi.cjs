@@ -25,6 +25,7 @@ assert(fs.existsSync(telCfg.ocular), `ocular asset: ${telCfg.ocular}`);
 telCfg.discovers.filter((d) => d.asset).forEach((d) => {
   assert(fs.existsSync(d.asset), `discover ${d.id}: ${d.asset}`);
 });
+assert(fs.existsSync(telCfg.ui?.destell), `destell asset: ${telCfg.ui?.destell}`);
 
 const fetchMock = (u) => {
   const s = String(u);
@@ -82,6 +83,10 @@ assert(root.innerHTML.includes('telescope-ui-ocular.webp'), 'HTML inclou marc oc
 assert(root.innerHTML.includes('telescope-obj-lluna.webp'), 'sprite lluna al panorama');
 assert(root.innerHTML.includes('telescope-constel-lacio-rosset.webp'), 'sprite constel al panorama');
 assert(root.innerHTML.includes('telescope-obj-nau.webp'), 'sprite nau al panorama');
+
+run('tel.sparkId = "telescope_lluna"; tel.found.add("telescope_lluna"); render();');
+assert(root.innerHTML.includes('investiguem-ui-destell.webp'), 'destell victòria hallazgo');
+assert(root.innerHTML.includes('tel-destell'), 'classe animació destell');
 
 run('tel.phase = "castell"; render();');
 assert(root.innerHTML.includes('finish-telescope') || root.innerHTML.includes('HO HE VIST'), 'culmina castell');

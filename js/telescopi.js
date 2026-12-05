@@ -1,6 +1,7 @@
 'use strict';
 /* EL TELESCOPI V1 — panorama sota l'ocular (INVESTIGUEM!, hotspot telescope) */
 const TEL_URL = 'data/telescopi.json';
+let telSparkTimer = null;
 
 const tel = {
   data: null,
@@ -11,6 +12,7 @@ const tel = {
   phase: 'pan',
   drag: null,
   found: new Set(),
+  sparkId: null,
 };
 
 function telBtn(txt, act, kind) {
@@ -80,6 +82,33 @@ function telResetSession() {
   telStartPan();
   tel.drag = null;
   tel.found = new Set();
+  tel.sparkId = null;
+  if (telSparkTimer) {
+    clearTimeout(telSparkTimer);
+    telSparkTimer = null;
+  }
+}
+
+function telDestellSrc() {
+  return strip(telCfg()?.ui?.destell || '');
+}
+
+function telDestellMs() {
+  const ms = telCfg()?.ui?.destellMs;
+  return typeof ms === 'number' && ms > 0 ? ms : 750;
+}
+
+function telPulseSpark(id) {
+  const src = telDestellSrc();
+  if (!src || !id) return;
+  tel.sparkId = id;
+  if (telSparkTimer) clearTimeout(telSparkTimer);
+  if (state.place === 'telescope') render();
+  telSparkTimer = setTimeout(() => {
+    telSparkTimer = null;
+    tel.sparkId = null;
+    if (state.place === 'telescope') render();
+  }, telDestellMs());
 }
 
 function telDiscovers() {
@@ -93,6 +122,7 @@ function telDiscoverTol(d) {
 function telRevealDiscover(d, announce) {
   if (!d?.id || tel.found.has(d.id) || !d.asset) return false;
   tel.found.add(d.id);
+  telPulseSpark(d.id);
   if (announce && typeof notify === 'function') {
     const pre = telCopy('discover', 'HAS TROBAT: ');
     notify(`${pre}${strip(d.label || d.id)}`);
@@ -122,7 +152,11 @@ function telDiscoverHtml() {
       const found = tel.found.has(d.id);
       const y = typeof d.y === 'number' ? d.y : 0.4;
       const w = typeof d.w === 'number' ? d.w : 0.1;
-      return `<button type="button" class="tel-discover${found ? ' tel-discover--found' : ''}" data-tel-discover="${strip(d.id)}" style="left:${d.pan * 100}%;top:${y * 100}%;width:${w * 100}%" aria-label="${strip(d.label || d.id)}"><img src="${asset}" alt="" decoding="async" draggable="false"></button>`;
+      const spark = tel.sparkId === d.id && telDestellSrc();
+      const destell = spark
+        ? `<img class="tel-destell" src="${telDestellSrc()}" alt="" aria-hidden="true" decoding="async" draggable="false">`
+        : '';
+      return `<button type="button" class="tel-discover${found ? ' tel-discover--found' : ''}${spark ? ' tel-discover--spark' : ''}" data-tel-discover="${strip(d.id)}" style="left:${d.pan * 100}%;top:${y * 100}%;width:${w * 100}%" aria-label="${strip(d.label || d.id)}">${destell}<img class="tel-discover-sprite" src="${asset}" alt="" decoding="async" draggable="false"></button>`;
     })
     .join('');
 }

@@ -4,6 +4,10 @@
   "title": "EL TELESCOPI",
   "panorama": "imagenes/telescopi/telescope-cel-panorama.webp",
   "ocular": "imagenes/telescopi/telescope-ui-ocular.webp",
+  "ui": {
+    "destell": "imagenes/investiguem/investiguem-ui-destell.webp",
+    "destellMs": 750
+  },
   "pan": {
     "start": 0.32,
     "zoom": 1.85
