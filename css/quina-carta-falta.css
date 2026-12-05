@@ -47,10 +47,11 @@
 .qcf-cards--row{display:grid;grid-template-columns:repeat(4,var(--qcf-card-w));gap:calc(var(--qcf-ref-gap)/var(--qcf-ref-stage-w)*100cqi);width:max-content;max-width:var(--qcf-cards-row-width);margin:0 auto;padding:0;box-sizing:border-box;pointer-events:auto;align-content:center;justify-content:center;justify-items:center}
 .qcf-cards--row.qcf-cards--row5{grid-template-columns:repeat(5,var(--qcf-card-w))}
 .qcf-card{position:relative;width:100%;aspect-ratio:var(--qcf-card-ratio-w)/var(--qcf-card-ratio-h);height:auto;min-width:0;min-height:0;padding:0;border:0;background:none;box-shadow:none;perspective:1000px;transform-style:preserve-3d;transition:transform .2s ease,box-shadow .2s ease;justify-self:stretch}
+.qcf-card:not(.revealed){border-radius:clamp(10px,1.6vw,16px);box-shadow:0 5px 0 #1e1134}
 .qcf-card .f2-card-inner{position:absolute;inset:0;display:block;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
 .qcf-card.revealed .f2-card-inner{transform:rotateY(180deg)}
 .qcf-card .f2-card-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:clamp(10px,1.6vw,16px);overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;box-sizing:border-box}
-.qcf-card .f2-card-back{background:url('../imagenes/cartes-dors-mesa.webp') center/cover no-repeat;background-color:#2a1848;filter:drop-shadow(0 5px 0 #1e1134)}
+.qcf-card .f2-card-back{background:url('../imagenes/cartes-dors-mesa.webp') center/cover no-repeat;background-color:#2a1848;filter:none}
 .qcf-card .f2-card-front{transform:rotateY(180deg);gap:0;padding:8px 7px 7px;background:radial-gradient(ellipse at 50% 40%,#fff8e6,#f3dfb4 85%);border:3px solid #c99a4a;box-shadow:inset 0 0 14px rgba(150,100,40,.25),0 5px 0 #1e1134}
 .qcf-card .f2-card-front--qcf-art{padding:0;background:transparent;border:none;box-shadow:none}
 .qcf-card .f2-card-front--qcf-art .qcf-card-face-img{width:100%;height:100%;object-fit:contain;object-position:center;display:block;border-radius:clamp(10px,1.6vw,16px);filter:drop-shadow(0 5px 0 #1e1134)}
