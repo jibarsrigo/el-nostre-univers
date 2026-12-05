@@ -1,0 +1,162 @@
+{
+  "version": 1,
+  "_assetNotes": "amaga-bosc-bolets base/resultat: PLACEHOLDER (bosc dif) fins amaga-bosc-bolets-*.webp de Jose. boira: motor procedural (sense fitxer).",
+  "hub": {
+    "title": "LA BOLA MÀGICA",
+    "subtitle": "DINS LA BOLA HI PASSEN COSES IMPOSSIBLES!",
+    "bg": "torre"
+  },
+  "modes": {
+    "amaga": {
+      "id": "amaga",
+      "place": "bolaAmaga",
+      "title": "QUÈ S'AMAGA?",
+      "action": "bm-mode-amaga",
+      "thumb": "imagenes/bola-magica/amaga-bosc-bolets-base.webp"
+    },
+    "mida": {
+      "id": "mida",
+      "place": "bolaMida",
+      "title": "PETITS I GEGANTS",
+      "action": "bm-mode-mida",
+      "thumb": "imagenes/bola-magica/amaga-bosc-bolets-base.webp"
+    },
+    "inreves": {
+      "id": "inreves",
+      "place": "bolaInreves",
+      "title": "EL MÓN A L'INREVÉS",
+      "action": "bm-mode-inreves",
+      "thumb": "imagenes/bola-magica/amaga-bosc-bolets-base.webp"
+    },
+    "disbarats": {
+      "id": "disbarats",
+      "place": "bolaDisbarats",
+      "title": "LA BOLA DELS DISBARATS",
+      "action": "bm-mode-disbarats",
+      "thumb": "imagenes/bola-magica/amaga-bosc-bolets-base.webp"
+    }
+  },
+  "scenes": {
+    "amaga-bosc-bolets": {
+      "mode": "amaga",
+      "playable": true,
+      "family": "bosc",
+      "assets": {
+        "base": "imagenes/bola-magica/amaga-bosc-bolets-base.webp",
+        "boira": null,
+        "resultat": "imagenes/bola-magica/amaga-bosc-bolets-resultat.webp"
+      },
+      "copy": {
+        "fog": "FREGA LA BOIRA MÀGICA!",
+        "base": "UNA CASA QUE CAMINA?",
+        "invite": "TOCA EL CARAGOL!",
+        "outro": "QUINA CASETA MÉS MÀGICA!"
+      },
+      "revealThreshold": 60,
+      "hotspot": { "x": 42, "y": 58, "w": 18, "h": 22, "label": "Caragol de la caseta" }
+    },
+    "amaga-cel-castell": {
+      "mode": "amaga",
+      "playable": false,
+      "family": "cel",
+      "assets": {
+        "base": "imagenes/bola-magica/amaga-cel-castell-base.webp",
+        "boira": "imagenes/bola-magica/amaga-cel-castell-boira.webp",
+        "resultat": "imagenes/bola-magica/amaga-cel-castell-resultat.webp"
+      },
+      "copy": {
+        "fog": "FREGA LA BOIRA MÀGICA!",
+        "base": "OH! QUÈ HI HAVIA AQUÍ?",
+        "invite": "TOCA EL SECRET!",
+        "outro": "JA HO VEIG!"
+      },
+      "revealThreshold": 60,
+      "hotspot": { "x": 50, "y": 40, "w": 16, "h": 16, "label": "Secret" }
+    },
+    "amaga-interior-tassa-drac": {
+      "mode": "amaga",
+      "playable": false,
+      "family": "interior",
+      "assets": {
+        "base": "imagenes/bola-magica/amaga-interior-tassa-base.webp",
+        "boira": "imagenes/bola-magica/amaga-interior-tassa-boira.webp",
+        "resultat": "imagenes/bola-magica/amaga-interior-tassa-resultat.webp"
+      },
+      "copy": {
+        "fog": "FREGA LA BOIRA MÀGICA!",
+        "base": "UNA TASSA QUE SORPRÈN?",
+        "invite": "TOCA EL DRAC!",
+        "outro": "QUIN DRACET MÉS VALENT!"
+      },
+      "revealThreshold": 60,
+      "hotspot": { "x": 48, "y": 52, "w": 14, "h": 14, "label": "Drac" }
+    },
+    "amaga-jardi-criatura": {
+      "mode": "amaga",
+      "playable": false,
+      "family": "jardi",
+      "assets": {
+        "base": "imagenes/bola-magica/amaga-jardi-criatura-base.webp",
+        "boira": "imagenes/bola-magica/amaga-jardi-criatura-boira.webp",
+        "resultat": "imagenes/bola-magica/amaga-jardi-criatura-resultat.webp"
+      },
+      "copy": {
+        "fog": "FREGA LA BOIRA MÀGICA!",
+        "base": "QUI S'AMAGA AL JARDÍ?",
+        "invite": "TOCA LA CRIATURA!",
+        "outro": "QUINA SORPRESA!"
+      },
+      "revealThreshold": 60,
+      "hotspot": { "x": 55, "y": 48, "w": 16, "h": 16, "label": "Criatura" }
+    },
+    "mida-jardi-rosset": {
+      "mode": "mida",
+      "playable": false,
+      "family": "jardi",
+      "assets": {
+        "base": "imagenes/bola-magica/mida-jardi-rosset-base.webp",
+        "gran": "imagenes/bola-magica/mida-jardi-rosset-gran.webp",
+        "petit": "imagenes/bola-magica/mida-jardi-rosset-petit.webp"
+      },
+      "copy": {
+        "intro": "FES-LO GRAN O FES-LO PETIT!",
+        "gran": "MIRA COM CANVIA!",
+        "petit": "ARA, PETIT!",
+        "outro": "QUIN ROSET MÉS DIVERTIT!"
+      },
+      "focus": { "x": 50, "y": 55, "w": 22, "h": 28 }
+    },
+    "inreves-jardi-gotes": {
+      "mode": "inreves",
+      "playable": false,
+      "family": "jardi",
+      "assets": {
+        "normal": "imagenes/bola-magica/inreves-jardi-gotes-normal.webp",
+        "invertit": "imagenes/bola-magica/inreves-jardi-gotes-invertit.webp"
+      },
+      "copy": {
+        "intro": "CAPGIREM EL MÓN?",
+        "flipped": "UPS! TOT VA A L'INREVÉS",
+        "outro": "TORNA-HO A PROVAR!"
+      }
+    },
+    "disbarat-1-nuvol-tassa": {
+      "mode": "disbarats",
+      "playable": false,
+      "family": "cel",
+      "assets": {
+        "base": "imagenes/bola-magica/disbarat-1-base.webp",
+        "resultat": "imagenes/bola-magica/disbarat-1-resultat-tassa-pluja.webp"
+      },
+      "objects": [
+        { "id": "nuvol", "x": 28, "y": 35, "w": 18, "h": 18, "label": "Núvol" },
+        { "id": "tassa", "x": 58, "y": 52, "w": 16, "h": 16, "label": "Tassa" }
+      ],
+      "pair": ["nuvol", "tassa"],
+      "copy": {
+        "intro": "QUÈ PASSA SI HO AJUNTAM?",
+        "outro": "QUIN DISBARAT!"
+      }
+    }
+  }
+}

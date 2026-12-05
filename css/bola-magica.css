@@ -1,0 +1,76 @@
+/* LA BOLA MÀGICA — hub i modalitats V1 */
+.f2-scene.bm-scene .f2-window{max-width:min(960px,98%)}
+.f2-scene.bm-scene--hub .f2-illustrated{min-height:auto}
+.bm-hub-glow{
+  position:relative;width:min(100%,720px);margin:0 auto;padding:clamp(8px,1.5vw,14px);
+  border-radius:20px;background:radial-gradient(ellipse at 50% 30%,rgba(120,80,200,.35),rgba(20,10,40,.85) 72%);
+  box-shadow:inset 0 0 48px rgba(180,120,255,.2),0 0 32px rgba(255,200,120,.12);
+}
+.bm-hub-glow::before{
+  content:'';position:absolute;inset:8%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,220,160,.15),transparent 70%);
+  animation:bm-hub-pulse 5s ease-in-out infinite;
+}
+@keyframes bm-hub-pulse{50%{opacity:.55;transform:scale(1.04)}}
+@media(prefers-reduced-motion:reduce){.bm-hub-glow::before{animation:none}}
+.bm-stage-wrap{width:min(100%,920px);margin:0 auto}
+.bm-stage{
+  position:relative;width:100%;aspect-ratio:16/9;max-height:min(72dvh,520px);
+  margin:0 auto;border:3px solid #e6bb7d;border-radius:14px;overflow:hidden;
+  background:#0a0614;box-shadow:0 8px 0 #1e1134,0 0 28px rgba(255,210,130,.18);
+  touch-action:manipulation;
+}
+.bm-stage-inner{position:absolute;inset:0}
+.bm-stage-img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+  user-select:none;-webkit-user-drag:none;
+}
+.bm-stage-img--result{z-index:2;opacity:0;transition:opacity .55s ease}
+.bm-stage--react .bm-stage-img--result{opacity:1}
+.bm-fog-canvas{
+  position:absolute;inset:0;width:100%;height:100%;z-index:3;touch-action:none;cursor:crosshair;
+}
+.bm-fog-canvas--fade{opacity:0;transition:opacity .85s ease;pointer-events:none}
+.bm-hotspot{
+  position:absolute;z-index:4;border:0;padding:0;margin:0;background:transparent;cursor:pointer;
+  border-radius:50%;touch-action:manipulation;
+  box-shadow:0 0 0 0 rgba(255,228,140,.7);
+  animation:bm-hotspot-pulse 1.6s ease-in-out infinite;
+}
+@keyframes bm-hotspot-pulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(255,228,140,.55)}
+  50%{box-shadow:0 0 0 14px rgba(255,228,140,0)}
+}
+.bm-hotspot:focus-visible{outline:3px solid #ffe08a;outline-offset:2px}
+.bm-glow{
+  pointer-events:none;position:absolute;inset:0;z-index:5;opacity:0;
+  background:radial-gradient(circle at 50% 55%,rgba(255,240,180,.45),transparent 58%);
+  transition:opacity .4s ease;
+}
+.bm-stage--react .bm-glow,.bm-stage--glow .bm-glow{opacity:1;animation:bm-soft-light 2.2s ease-in-out infinite}
+@keyframes bm-soft-light{50%{opacity:.65}}
+.bm-mida-btns{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(10px,2vw,16px);
+  width:100%;margin-top:clamp(8px,1.5vh,12px);
+}
+.bm-mida-btn{
+  min-width:min(44vw,200px);min-height:48px;padding:12px 20px;border-radius:14px;
+  border:3px solid #e6bb7d;background:linear-gradient(180deg,#ffe4a8,#d4a85a);
+  color:#2a1838;font:inherit;font-weight:900;font-size:clamp(15px,2.2vw,19px);
+  cursor:pointer;touch-action:manipulation;box-shadow:0 5px 0 #1e1134;
+}
+.bm-mida-btn:focus-visible{outline:3px solid #fff8dc;outline-offset:2px}
+.bm-mida-btn--active{border-color:#fff2b8;box-shadow:0 0 0 3px #ffe9a0,0 5px 0 #1e1134}
+.bm-inreves-toggle{margin-top:clamp(8px,1.5vh,12px)}
+.bm-stage--flipped .bm-stage-inner{transform:rotate(180deg);transition:transform .65s ease}
+.bm-disbarat-pick--on{outline:4px solid #ffe08a;outline-offset:3px;border-radius:12px}
+.bm-disbarat-obj{
+  position:absolute;z-index:3;border:0;padding:0;background:rgba(255,228,160,.12);
+  border-radius:14px;cursor:pointer;touch-action:manipulation;min-width:48px;min-height:48px;
+}
+.bm-copy-line{margin:0;font-size:clamp(16px,2.4vw,22px);font-weight:900;color:#fff4d8;line-height:1.2}
+.bm-actions-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:100%}
+.f2-scene.bm-scene .f2-actions .ombres-level-btn--primary{min-width:min(100%,280px)}
+.f2-scene.bm-scene .f2-actions .ombres-level-btn--secondary{min-width:min(100%,280px)}
+.f2-scene.bm-scene--amaga-fog .bm-fog-canvas{display:block}
+.bm-scene--prep .dif-ready-card{gap:clamp(8px,1.6vh,14px)}
