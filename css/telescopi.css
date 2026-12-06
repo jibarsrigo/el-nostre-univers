@@ -1,0 +1,181 @@
+.tel-prep-stage {
+  position: relative;
+}
+.tel-prep-demo {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 38%;
+  max-width: 260px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow: 0 0 24px rgba(255, 210, 150, 0.35);
+}
+.tel-progress {
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.tel-hint-line {
+  margin: 0;
+  opacity: 0.85;
+  font-size: 0.92em;
+}
+.tel-castell-reveal {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 3;
+  pointer-events: none;
+  animation: tel-castell-in 0.85s ease-out forwards;
+}
+.tel-ocular--castell .tel-pan-layer > img:first-child {
+  filter: brightness(0.72);
+}
+@keyframes tel-castell-in {
+  from {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.tel-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(8px, 1.5vh, 16px);
+  width: 100%;
+}
+.tel-ocular {
+  position: relative;
+  width: min(72vw, 62vh);
+  aspect-ratio: 16 / 9;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 6px solid #4a3568;
+  box-shadow:
+    0 0 0 3px #e5c776,
+    inset 0 0 72px rgba(8, 4, 20, 0.92),
+    0 12px 40px rgba(8, 4, 20, 0.55);
+  touch-action: none;
+  cursor: grab;
+  background: #0a0618;
+}
+.tel-ocular--has-art {
+  border: none;
+  box-shadow: 0 14px 44px rgba(8, 4, 20, 0.6);
+  background: #050210;
+}
+.tel-ocular:active {
+  cursor: grabbing;
+}
+.tel-pan-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  will-change: transform;
+}
+.tel-pan-layer > img:first-child {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+}
+.tel-sky-objects {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.tel-discover {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0.02;
+  pointer-events: auto;
+}
+.tel-discover--found {
+  opacity: 1;
+  pointer-events: none;
+  filter: drop-shadow(0 0 12px rgba(255, 220, 140, 0.45));
+}
+.tel-discover-sprite {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  position: relative;
+  z-index: 1;
+}
+.tel-destell {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 145%;
+  max-width: none;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 2;
+  animation: tel-destell-pop 0.75s ease-out forwards;
+}
+.tel-discover--spark {
+  opacity: 1;
+}
+@keyframes tel-destell-pop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.35);
+  }
+  40% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.25);
+  }
+}
+.tel-ocular-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+  z-index: 4;
+}
+.tel-vignette {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 90px 24px rgba(0, 0, 0, 0.55);
+}
+.tel-ring {
+  pointer-events: none;
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  border: 2px solid rgba(245, 202, 116, 0.35);
+}
+.tel-wrap--castell .tel-ocular {
+  box-shadow:
+    0 0 0 3px #ffdc79,
+    0 0 48px rgba(245, 202, 116, 0.35);
+}
+.tel-wrap--castell .tel-ocular--has-art {
+  box-shadow: 0 0 36px rgba(245, 202, 116, 0.4);
+}
