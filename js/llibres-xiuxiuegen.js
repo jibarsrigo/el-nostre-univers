@@ -15,8 +15,9 @@ const LX_SPINE_STRIPES = [
   ['vermell', 'Llibre vermell', [1600, 372, 2400, 1068]],
 ];
 const LX_PAN = [1710, 400, 2390, 1060];
-const LX_LEAF = [1260, 500, 2160, 1090];
-const LX_BUBBLE = [780, 260, 1620, 960];
+/* Manta: fulla visible al forat (no el cos de l’eriçó). Oruga: fulla foradada + eruga. */
+const LX_LEAF = [240, 110, 640, 460];
+const LX_BUBBLE = [1040, 220, 1820, 960];
 /* Pedreta amagada — hit pedra blava + gris (art ~1024×576 → viewBox 2400×1350) */
 const LX_PEDRETA_HIT = [1598, 923, 1804, 1031];
 const LX_IDLE_HINT_MIN_MS = 10000;
@@ -46,28 +47,28 @@ const LX_VIEW_DIALOGUE = {
   'drac-farina-descoberta': { line: 'ERA DARRERE MEU!' },
   'drac-farina-sorpresa': { line: "QUIN EMBOLIC! ESTIC BEN ENFARINAT!" },
   verd: {
-    line: 'TENC FRED... ON ÉS LA MEVA MANTA?',
+    line: 'TENC FRED...',
     hint: 'ON ÉS LA MEVA MANTA?',
     instruction: true,
   },
   'verd-fulla': { line: 'JA VE LA FULLA!' },
   'verd-nit': { line: 'MMM... QUE BÉ! BONA NIT!' },
   'verd-foradada': {
-    line: "QUI S'HA MENJAT LA FULLA? MIRA BÉ LA FULLA!",
+    line: "QUI S'HA MENJAT LA FULLA?",
     hint: 'MIRA BÉ LA FULLA!',
     instruction: true,
   },
   'verd-eruga': { line: 'UNA ERUGA!', onomat: true },
   'verd-eruga-amics': { line: 'SOM AMICS! PODEM COMPARTIR!' },
   peix: {
-    line: 'OH! LA MEVA PEDRETA! TOCA LA BOMBOLLA!',
+    line: 'OH! LA MEVA PEDRETA!',
     hint: 'TOCA LA BOMBOLLA!',
     instruction: true,
   },
   'peix-plop': { line: 'PLOP!', onomat: true },
   'peix-pedreta': { line: 'JA LA TENC! MOLTES GRÀCIES!' },
   'peix-pedreta-amagada': {
-    line: "ON ÉS LA PEDRETA BLAVA? M'AJUDES A TROBAR-LA?",
+    line: "ON ÉS LA PEDRETA BLAVA?",
     hint: "M'AJUDES A TROBAR-LA?",
     instruction: true,
   },
@@ -87,9 +88,9 @@ function lxVbPct(x, y) {
   return { left: (x / LX_VB_W) * 100, top: (y / LX_VB_H) * 100 };
 }
 /* Cobren vida — naixement a dalt de cada franja */
-const LX_SHELF_LIFE_BLUE_TOP = lxVbPct(738, 400);
-const LX_SHELF_LIFE_GREEN_TOP = lxVbPct(1121, 398);
-const LX_SHELF_LIFE_RED_TOP = lxVbPct(1524, 395);
+const LX_SHELF_LIFE_BLUE_TOP = lxVbPct(400, 450);
+const LX_SHELF_LIFE_GREEN_TOP = lxVbPct(1200, 450);
+const LX_SHELF_LIFE_RED_TOP = lxVbPct(1920, 340);
 const LX_SHELF_LIFE_TYPES = ['blau', 'verd', 'vermell'];
 const LX_SHELF_LIFE_BLUE_MAX = 3;
 const LX_SHELF_LIFE_LEAF_MAX = 2;
@@ -115,7 +116,7 @@ const LX_IMG_ERIC_NIT = 'eric-bona-nit-despres';
 const LX_IMG_ERIC_FORADADA = 'eric-fulla-foradada';
 const LX_IMG_ERIC_ERUGA = 'eric-eruga-descoberta';
 const LX_IMG_ERIC_AMICS = 'eric-eruga-amics';
-const LX_ERIC_ERUGA_HIT = [1340, 250, 1735, 580];
+const LX_ERIC_ERUGA_HIT = [480, 400, 920, 980];
 const LX_ERIC_FULLA_MS = 1100;
 const LX_ERIC_ERUGA_HOLD_MS = 1500;
 const LX_ERIC_SWAP_MS = 250;
