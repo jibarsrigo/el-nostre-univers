@@ -55,6 +55,11 @@ assert.ok(moix && moix.estatArt === 'pendent' && moix.actiu);
 
 const dors = catal.entrades.find(e => e.id === 'cartes-dors');
 assert.ok(dors && dors.tipus === 'auxiliar' && dors.estatArt === 'pendent');
+assert.ok(fs.existsSync('imagenes/cartes-dors-mesa.webp'), 'dors vertical mesa LLEGIM');
+assert.ok(
+  fs.readFileSync('css/quina-carta-falta.css', 'utf8').includes('cartes-dors-mesa.webp'),
+  'QCF referencia cartes-dors-mesa.webp'
+);
 
 const autoAprovatConte = catal.entrades.filter(e => e.tipus === 'personatge' && (e.contes || e.etiquetes?.includes('conte')) && e.estatArt === 'aprovat');
 assert.equal(autoAprovatConte.length, 0, 'cap conte auto-aprovat');
