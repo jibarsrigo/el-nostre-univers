@@ -5,7 +5,7 @@
 - **Finestra:** bosc → clau i cofre (única entrada a aquesta cerca).
 - **Escala:** prestatge alt → tres llibres; misteris curts per tacte.
 
-## Abast v27 (cache `?v=llibres27`)
+## Abast v28 (cache `?v=llibres28`)
 - **Només** les **6** aventures existents: torrada, farina, bombolla, pedreta, manta, eruga.
 - **Expansió** (`Jocs/docs/llibres-xiuxiuegen-pla-director.md`): **PAUSADA**.
 
@@ -27,6 +27,4 @@
 - Debug: `?lxDebug=1` — franges + rectangles jugables etiquetats.
 
 ## Proves
-- `python3 docs/lx_six_adventures_smoke.py` (cache `llibres27`)
-
-Estat: **en branca** `desenvolupament/llibres27` — pendent autorització de commit de Jose.
+- `python3 docs/lx_six_adventures_smoke.py` (cache `llibres28`)

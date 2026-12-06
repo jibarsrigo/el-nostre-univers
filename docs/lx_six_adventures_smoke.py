@@ -12,7 +12,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 STORE_KEY = "nostre-llibres-xiuxiuegen-v2"
-CACHE = "llibres27"
+CACHE = "llibres28"
 
 
 def lx_tap_cartelas(page, n: int = 2) -> None:
