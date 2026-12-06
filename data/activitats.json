@@ -155,6 +155,38 @@
         "senseLimitIntents": true,
         "nivellForcat": 1
       }
+    },
+    {
+      "id": "bola-magica",
+      "nom": "LA BOLA MÀGICA",
+      "familia": "exploracio",
+      "ubicacio": { "sala": "torre", "hotspot": "orb" },
+      "entrada": { "tipus": "hotspot", "place": "tower", "hotspotId": "orb" },
+      "disponible": true,
+      "legacyRecordKey": "crystal",
+      "finalitzacio": { "tipus": "condicio", "condicio": "sessio_hub_completa" },
+      "granAventura": { "candidataMissio": true, "validadaMissio": false }
+    },
+    {
+      "id": "telescopi",
+      "nom": "EL TELESCOPI",
+      "familia": "exploracio",
+      "ubicacio": { "sala": "torre", "hotspot": "telescope" },
+      "entrada": { "tipus": "hotspot", "place": "tower", "hotspotId": "telescope" },
+      "disponible": true,
+      "legacyRecordKey": "telescope",
+      "finalitzacio": { "tipus": "condicio", "condicio": "castell_vist" },
+      "granAventura": { "candidataMissio": true, "validadaMissio": false }
+    },
+    {
+      "id": "mirador-bosc",
+      "nom": "EL MIRADOR DEL BOSC",
+      "familia": "exploracio",
+      "ubicacio": { "sala": "torre", "hotspot": "nest" },
+      "entrada": { "tipus": "hotspot", "place": "tower", "hotspotId": "nest" },
+      "disponible": true,
+      "finalitzacio": { "tipus": "condicio", "condicio": "quatre_descobriments" },
+      "granAventura": { "candidataMissio": true, "validadaMissio": false }
     }
   ]
 }

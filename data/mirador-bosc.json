@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "enabled": true,
+  "title": "EL MIRADOR DEL BOSC",
+  "storageKey": "nostre-mirador-bosc-v1",
+  "prep": {
+    "title": "EL MIRADOR DEL BOSC",
+    "hint": "MIRA QUANTES COSES PASSEN AL BOSC!",
+    "sala": "imagenes/torre.webp",
+    "demo": "imagenes/mirador-bosc/mirador-bosc-hub.webp",
+    "startBtn": "COMENÇAR"
+  },
+  "hub": {
+    "hubDay": "imagenes/mirador-bosc/mirador-bosc-hub.webp",
+    "hubNight": "imagenes/mirador-bosc/mirador-bosc-hub-nit.webp",
+    "marc": "imagenes/mirador-bosc/mirador-bosc-marc-finestra.webp",
+    "zones": [
+      { "id": "pap", "label": "PAPALLONES", "x": 0.2, "y": 0.31, "w": 0.18, "h": 0.18, "place": "miradorBoscPap" },
+      { "id": "estany", "label": "L'ESTANY", "x": 0.64, "y": 0.35, "w": 0.18, "h": 0.16, "place": "miradorBoscEstany" },
+      { "id": "niu", "label": "EL NIU", "x": 0.41, "y": 0.35, "w": 0.2, "h": 0.22, "place": "miradorBoscNiu" },
+      { "id": "nit", "label": "EL BOSC DE NIT", "x": 0.15, "y": 0.62, "w": 0.18, "h": 0.16, "place": "miradorBoscNit" }
+    ],
+    "copy": {
+      "hub": "TOCA UN RACÓ DEL BOSC!",
+      "hubNight": "LA LLUNA IL·LUMINA EL BOSC.",
+      "hubRain": "PLUJA SUAAU SOBRE EL BOSC.",
+      "papDay": "DE DIA LES PAPALLONES VOLEN MÉS!",
+      "nitPath": "AQUEST CAMÍ ÉS DE NIT! ENGEGA EL FANAL!",
+      "progress": "DESCOBRIMENTS:",
+      "backHub": "TORNAR AL MIRADOR",
+      "backTower": "← TORRE",
+      "completeTitle": "HAS DESCOBERT EL BOSC SENCER!",
+      "finishBtn": "FANTÀSTIC!"
+    }
+  },
+  "corners": {
+    "pap": {
+      "title": "LES PAPALLONES",
+      "bg": "imagenes/mirador-bosc/mirador-raco-papallones.webp",
+      "discKey": "pap",
+      "alwaysDay": true,
+      "steps": [
+        { "id": "s0", "type": "tap", "copy": "AQUESTA PLANTA TÉ SET!" },
+        { "id": "s1", "type": "tap", "copy": "AGAFA LA REGADORA I REGALA!", "layers": [{ "id": "reg", "asset": "imagenes/mirador-bosc/mirador-regadora.webp", "x": 0.72, "y": 0.55, "w": 0.16, "anchor": "bottom" }], "tapAlt": "REGAR", "tapFlag": "watered" },
+        { "id": "s2", "type": "tap", "copy": "MIRA! SURTEN CAPOLLS!", "layers": [{ "id": "planta", "asset": "imagenes/mirador-bosc/mirador-planta-capolls.webp", "x": 0.26, "y": 0.84, "w": 0.22, "anchor": "bottom" }] },
+        { "id": "s3", "type": "tap", "copy": "APARTA LA FULLA...", "layers": [{ "id": "fulla", "asset": "imagenes/mirador-bosc/mirador-fulla-amagatall.webp", "x": 0.58, "y": 0.42, "w": 0.14 }], "tapFlag": "leaf" },
+        { "id": "s4", "type": "tap", "copy": "HI HA UNA ERUGA!", "layers": [{ "id": "eruga", "asset": "imagenes/mirador-bosc/mirador-eruga.webp", "x": 0.55, "y": 0.72, "w": 0.1 }] },
+        { "id": "s5", "type": "celebrate", "copy": "MIREU COM VOLEN!", "layers": [
+          { "id": "cris", "asset": "imagenes/mirador-bosc/mirador-crisalide.webp", "x": 0.62, "y": 0.52, "w": 0.1 },
+          { "id": "p1", "asset": "imagenes/mirador-bosc/mirador-papallona-taronja.webp", "x": 0.35, "y": 0.35, "w": 0.08, "fly": "taronja" },
+          { "id": "p2", "asset": "imagenes/mirador-bosc/mirador-papallona-blava.webp", "x": 0.5, "y": 0.28, "w": 0.08, "fly": "blava" },
+          { "id": "p3", "asset": "imagenes/mirador-bosc/mirador-papallona-lila.webp", "x": 0.42, "y": 0.42, "w": 0.07, "fly": "lila" }
+        ], "setDisc": true }
+      ]
+    },
+    "estany": {
+      "title": "L'ESTANY",
+      "bg": "imagenes/mirador-bosc/mirador-raco-estany.webp",
+      "bgDeep": "imagenes/mirador-bosc/mirador-estany-submari.webp",
+      "discKey": "estany",
+      "steps": [
+        { "id": "s0", "type": "tap", "copy": "L'AIGUA BRILLA!" },
+        { "id": "s1", "type": "tap", "copy": "TOCA L'AIGUA!", "ripple": true },
+        { "id": "s2", "type": "tap", "copy": "MIRA SOTA L'AIGUA!", "deep": true },
+        { "id": "s3", "type": "tap", "copy": "MOU EL NENÚFAR!", "layers": [{ "id": "nen", "asset": "imagenes/mirador-bosc/mirador-nenufar.webp", "x": 0.48, "y": 0.38, "w": 0.14 }] },
+        { "id": "s4", "type": "tap", "copy": "MIRA EL PEIX!", "layers": [{ "id": "peix", "asset": "imagenes/mirador-bosc/mirador-peix.webp", "x": 0.3, "y": 0.55, "w": 0.12, "flip": true }] },
+        { "id": "s5", "type": "celebrate", "copy": "EL CAPGROS ES FA GRANOTA!", "layers": [
+          { "id": "cg", "asset": "imagenes/mirador-bosc/mirador-capgros.webp", "x": 0.55, "y": 0.62, "w": 0.1 },
+          { "id": "gp", "asset": "imagenes/mirador-bosc/mirador-granota-jove.webp", "x": 0.62, "y": 0.65, "w": 0.1 },
+          { "id": "gr", "asset": "imagenes/mirador-bosc/mirador-granota.webp", "x": 0.68, "y": 0.64, "w": 0.11 },
+          { "id": "lib", "asset": "imagenes/mirador-bosc/mirador-libellula.webp", "x": 0.4, "y": 0.32, "w": 0.1 }
+        ], "setDisc": true }
+      ]
+    },
+    "niu": {
+      "title": "EL NIU",
+      "bg": "imagenes/mirador-bosc/mirador-raco-niu.webp",
+      "discKey": "niu",
+      "steps": [
+        { "id": "s0", "type": "tap", "copy": "CAL CONSTRUIR UN NIU!" },
+        { "id": "s1", "type": "tap", "copy": "PORTA RMETES!", "layers": [{ "id": "ram", "asset": "imagenes/mirador-bosc/mirador-rametes.webp", "x": 0.7, "y": 0.7, "w": 0.12 }] },
+        { "id": "s2", "type": "tap", "copy": "EL NIU CREIX!", "nest": "imagenes/mirador-bosc/mirador-niu-construccio.webp" },
+        { "id": "s3", "type": "tap", "copy": "JA ESTÀ LLEST!", "nest": "imagenes/mirador-bosc/mirador-niu-acabat.webp" },
+        { "id": "s4", "type": "tap", "copy": "HI HA OUS!", "nest": "imagenes/mirador-bosc/mirador-niu-ous.webp", "layers": [{ "id": "oc", "asset": "imagenes/mirador-bosc/mirador-ocell-posat.webp", "x": 0.48, "y": 0.32, "w": 0.14 }] },
+        { "id": "s5", "type": "celebrate", "copy": "NAIXEN ELS POLLETS!", "nest": "imagenes/mirador-bosc/mirador-niu-pollets.webp", "layers": [{ "id": "vol", "asset": "imagenes/mirador-bosc/mirador-ocell-volant.webp", "x": 0.55, "y": 0.25, "w": 0.16 }], "setDisc": true }
+      ]
+    },
+    "nit": {
+      "title": "EL BOSC DE NIT",
+      "bg": "imagenes/mirador-bosc/mirador-raco-nit.webp",
+      "discKey": "nit",
+      "alwaysNight": true,
+      "lightReveal": true,
+      "steps": [
+        { "id": "s0", "type": "tap", "copy": "ENGEGA EL FANAL I BUSCA!" },
+        { "id": "s1", "type": "light-reveal", "copy": "MIRA BÉ...", "target": "erico", "layers": [{ "id": "erico", "asset": "imagenes/mirador-bosc/mirador-erico.webp", "x": 0.35, "y": 0.72, "w": 0.12, "reveal": true }] },
+        { "id": "s2", "type": "light-reveal", "copy": "UNA ARNA VOLA!", "target": "arna", "layers": [{ "id": "arna", "asset": "imagenes/mirador-bosc/mirador-arna.webp", "x": 0.55, "y": 0.4, "w": 0.1, "reveal": true }] },
+        { "id": "s3", "type": "light-reveal", "copy": "EL MUSSOL MIRA!", "target": "buho", "layers": [{ "id": "buho", "asset": "imagenes/personatges/personatge-buho.webp", "x": 0.62, "y": 0.28, "w": 0.14, "reveal": true }] },
+        { "id": "s4", "type": "tap", "copy": "L'ERIÇÓ ES FA BOLA!", "layers": [{ "id": "bol", "asset": "imagenes/mirador-bosc/mirador-erico-bolla.webp", "x": 0.35, "y": 0.72, "w": 0.12 }] },
+        { "id": "s5", "type": "celebrate", "copy": "CUCA-LLUM BRILLANT!", "fireflies": true, "setDisc": true }
+      ]
+    }
+  }
+}
