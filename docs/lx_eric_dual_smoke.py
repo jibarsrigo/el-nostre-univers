@@ -34,9 +34,11 @@ def lx_tap_cartela(page) -> None:
     page.wait_for_function(
         """() => {
           const lx = f2.lx;
-          if (!lx) return false;
+          if (!lx || lx.view === 'shelf') return false;
+          const el = document.querySelector('.lx-cartela');
+          if (!el) return false;
           if (lx.dialogueState !== 'reading') return true;
-          return !lx.observeReadyAt || Date.now() >= lx.observeReadyAt;
+          return !!el.querySelector('.lx-cartela-arrow');
         }""",
         timeout=12000,
     )
@@ -47,6 +49,7 @@ def lx_tap_cartela(page) -> None:
 def finish_manta(page) -> None:
     page.wait_for_function("() => !f2.lx?.transition", timeout=8000)
     lx_tap_cartela(page)
+    page.wait_for_selector('.lx-cartela-text:has-text("MANTA")', timeout=8000)
     page.locator('[data-lx-leaf]').click(force=True)
     page.wait_for_selector(".lx-stage--verd-fulla", timeout=8000)
     lx_tap_cartela(page)
@@ -68,9 +71,9 @@ def main() -> int:
                 viewport={"width": 1280, "height": 800}
             ).new_page()
             page.emulate_media(reduced_motion="no-preference")
-            page.goto(f"{base}/index.html?v=llibres22", wait_until="networkidle")
+            page.goto(f"{base}/index.html?v=llibres30", wait_until="networkidle")
             page.evaluate(f"localStorage.removeItem({json.dumps(STORE_KEY)})")
-            page.goto(f"{base}/index.html?v=llibres22", wait_until="networkidle")
+            page.goto(f"{base}/index.html?v=llibres30", wait_until="networkidle")
             go_attic(page)
             v1 = open_verd(page)
             finish_manta(page)
@@ -83,6 +86,7 @@ def main() -> int:
             page.wait_for_selector(".lx-stage--verd-foradada", timeout=8000)
             page.wait_for_function("() => !f2.lx?.transition", timeout=8000)
             lx_tap_cartela(page)
+            page.wait_for_selector('.lx-cartela-text:has-text("PITJA DAMUNT")', timeout=8000)
             page.locator('[data-lx-eric-eruga]').click(force=True)
             page.wait_for_selector(".lx-stage--verd-eruga", timeout=8000)
             mid = page.evaluate(

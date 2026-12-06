@@ -12,8 +12,12 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 STORE_KEY = "nostre-llibres-xiuxiuegen-v2"
-CACHE = "llibres29"
+CACHE = "llibres30"
 LX_LEAF = [1320, 100, 2340, 710]
+LX_BUBBLE = [1150, 100, 2030, 900]
+LX_PAN = [1630, 780, 2340, 1250]
+LX_PEDRETA_HIT = [1598, 923, 1804, 1031]
+LX_FARINA_HIT = [0, 543, 1514, 1350]
 LX_ERIC_ERUGA_HIT = [70, 530, 1180, 1240]
 
 
@@ -21,10 +25,11 @@ def lx_wait_cartela_tappable(page) -> None:
     page.wait_for_function(
         """() => {
           const lx = f2.lx;
-          if (!lx) return false;
+          if (!lx || lx.view === 'shelf') return false;
+          const el = document.querySelector('.lx-cartela');
+          if (!el) return false;
           if (lx.dialogueState !== 'reading') return true;
-          if (!lx.observeReadyAt) return true;
-          return Date.now() >= lx.observeReadyAt;
+          return !!el.querySelector('.lx-cartela-arrow');
         }""",
         timeout=12000,
     )
@@ -87,15 +92,24 @@ def lx_eruga_vb_points() -> list[tuple[float, float]]:
     ]
 
 
-def lx_tap_cartelas(page, n: int = 2) -> None:
-    page.wait_for_selector(".lx-cartela", timeout=8000)
-    for _ in range(n):
-        page.locator(".lx-cartela").first.click(force=True)
-        page.wait_for_timeout(450)
-    page.wait_for_function(
-        "() => f2.lx?.dialogueState === 'playing'",
-        timeout=5000,
-    )
+def lx_rect_vb_points(rect: list[int], inset: int = 50) -> list[tuple[float, float]]:
+    x1, y1, x2, y2 = rect
+    return [
+        ((x1 + x2) / 2, (y1 + y2) / 2),
+        (x1 + inset, y1 + inset),
+        (x2 - inset, y2 - inset),
+        (x1 + inset, y2 - inset),
+        (x2 - inset, y1 + inset),
+    ]
+
+
+def lx_tap_object_vb(page, points: list[tuple[float, float]], stage_sel: str) -> None:
+    for vx, vy in points:
+        lx_click_vb(page, vx, vy)
+        page.wait_for_timeout(350)
+        if page.locator(stage_sel).count() > 0:
+            return
+    page.wait_for_selector(stage_sel, timeout=15000)
 
 
 def lx_go_shelf(page) -> None:
@@ -116,33 +130,63 @@ def go_attic(page) -> None:
 def finish_torrada(page) -> None:
     page.locator('[data-lx-spine="vermell"]').click(force=True)
     page.wait_for_selector(".lx-stage--drac-abans", timeout=8000)
-    lx_tap_cartelas(page, 2)
-    page.locator('[data-lx-pan]').click(force=True)
-    page.wait_for_selector(".lx-stage--drac-despres", timeout=20000)
+    page.wait_for_function("() => !f2.lx?.transition", timeout=8000)
+    lx_tap_cartela_once(page)
+    page.wait_for_selector('.lx-cartela-text:has-text("ACOSTA")', timeout=8000)
+    assert page.locator(".lx-cartela-arrow").count() == 0
+    lx_tap_object_vb(page, lx_rect_vb_points(LX_PAN), ".lx-stage--drac-pa")
+    lx_tap_cartela_once(page)
+    page.wait_for_selector(".lx-stage--drac-estornut", timeout=15000)
+    src = page.locator(".lx-stage--drac-estornut .lx-stage-bg").get_attribute("src") or ""
+    assert "drac-esternut" in src
+    lx_tap_cartela_once(page)
+    page.wait_for_selector(".lx-stage--drac-despres", timeout=15000)
+    lx_tap_cartela_once(page)
+    page.wait_for_function("() => f2.lx?.dialogueState === 'playing'", timeout=10000)
 
 
 def finish_farina(page) -> None:
     page.locator('[data-lx-spine="vermell"]').click(force=True)
     page.wait_for_selector(".lx-stage--drac-farina-amagada", timeout=8000)
-    lx_tap_cartelas(page, 2)
-    page.locator('[data-lx-drac-farina]').click(force=True)
-    page.wait_for_selector(".lx-stage--drac-farina-sorpresa", timeout=20000)
+    page.wait_for_function("() => !f2.lx?.transition", timeout=8000)
+    lx_tap_cartela_once(page)
+    page.wait_for_selector('.lx-cartela-text:has-text("AJUDES")', timeout=8000)
+    assert page.locator(".lx-cartela-arrow").count() == 0
+    lx_tap_object_vb(page, lx_rect_vb_points(LX_FARINA_HIT, 80), ".lx-stage--drac-farina-descoberta")
+    lx_tap_cartela_once(page)
+    page.wait_for_selector(".lx-stage--drac-farina-sorpresa", timeout=15000)
+    lx_tap_cartela_once(page)
+    page.wait_for_function("() => f2.lx?.dialogueState === 'playing'", timeout=10000)
 
 
 def finish_peix_bubble(page) -> None:
     page.locator('[data-lx-spine="blau"]').click(force=True)
     page.wait_for_selector(".lx-stage--peix", timeout=8000)
-    lx_tap_cartelas(page, 2)
-    page.locator('[data-lx-bubble]').click(force=True)
-    page.wait_for_selector(".lx-stage--peix-pedreta", timeout=20000)
+    page.wait_for_function("() => !f2.lx?.transition", timeout=8000)
+    lx_tap_cartela_once(page)
+    page.wait_for_selector('.lx-cartela-text:has-text("BOMBOLLA")', timeout=8000)
+    assert page.locator(".lx-cartela-arrow").count() == 0
+    lx_tap_object_vb(page, lx_rect_vb_points(LX_BUBBLE), ".lx-stage--peix-plop")
+    lx_tap_cartela_once(page)
+    page.wait_for_selector(".lx-stage--peix-pedreta", timeout=15000)
+    lx_tap_cartela_once(page)
+    lx_tap_cartela_once(page)
+    page.wait_for_function("() => f2.lx?.dialogueState === 'playing'", timeout=10000)
 
 
 def finish_peix_pedreta(page) -> None:
     page.locator('[data-lx-spine="blau"]').click(force=True)
     page.wait_for_selector(".lx-stage--peix-pedreta-amagada", timeout=8000)
-    lx_tap_cartelas(page, 2)
-    page.locator('[data-lx-pedreta-stone]').click(force=True)
-    page.wait_for_selector(".lx-stage--peix-pedreta-aqui", timeout=20000)
+    page.wait_for_function("() => !f2.lx?.transition", timeout=8000)
+    lx_tap_cartela_once(page)
+    page.wait_for_selector('.lx-cartela-text:has-text("AJUDES")', timeout=8000)
+    assert page.locator(".lx-cartela-arrow").count() == 0
+    lx_tap_object_vb(page, lx_rect_vb_points(LX_PEDRETA_HIT, 30), ".lx-stage--peix-pedreta-descoberta")
+    lx_tap_cartela_once(page)
+    page.wait_for_selector(".lx-stage--peix-pedreta-aqui", timeout=15000)
+    lx_tap_cartela_once(page)
+    lx_tap_cartela_once(page)
+    page.wait_for_function("() => f2.lx?.dialogueState === 'playing'", timeout=10000)
 
 
 def finish_eric_manta(page) -> dict:
@@ -180,7 +224,7 @@ def finish_eric_eruga(page) -> dict:
     page.wait_for_selector(".lx-stage--verd-foradada", timeout=8000)
     page.wait_for_function("() => !f2.lx?.transition", timeout=8000)
     lx_tap_cartela_once(page)
-    page.wait_for_selector('.lx-cartela-text:has-text("MIRA BÉ LA FULLA")', timeout=8000)
+    page.wait_for_selector('.lx-cartela-text:has-text("PITJA DAMUNT")', timeout=8000)
     view_before = page.evaluate("() => f2.lx?.view")
     lx_click_vb(page, 1550, 1080)
     page.wait_for_timeout(450)
@@ -252,7 +296,6 @@ def main() -> int:
             s_f = page.evaluate(
                 f"() => JSON.parse(localStorage.getItem({json.dumps(STORE_KEY)}) || '{{}}')"
             )
-            lx_tap_cartelas(page, 2)
             page.locator('[data-action="lx-drac-farina-replay"]').click(force=True)
             page.wait_for_selector(".lx-stage--drac-farina-amagada", timeout=8000)
             lx_go_shelf(page)
@@ -277,7 +320,6 @@ def main() -> int:
             s_pp = page.evaluate(
                 f"() => JSON.parse(localStorage.getItem({json.dumps(STORE_KEY)}) || '{{}}')"
             )
-            lx_tap_cartelas(page, 2)
             page.locator('[data-action="lx-peix-pedreta-replay"]').click(force=True)
             page.wait_for_selector(".lx-stage--peix-pedreta-amagada", timeout=8000)
             lx_go_shelf(page)

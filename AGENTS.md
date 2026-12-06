@@ -49,6 +49,18 @@ Minimizar el consumo de tokens sin comprometer el funcionamiento.
 
 ---
 
+## Resum per a Jose (06/12/2026 — llibres30, 6 aventures LX)
+
+**Fitxers:** `js/llibres-xiuxiuegen.js`, `index.html` (cache `llibres30`), `docs/lx_six_adventures_smoke.py`, `docs/lx_eric_dual_smoke.py`.
+
+**Implementat:** coords bombolla/pa/lombreras; motor únic per fases (cartela → objecte → cartelas); sense autos ni hints; 6 fluxos amb textos acordats; objecte només un salt d’escena.
+
+**Proves:** `node --check js/llibres-xiuxiuegen.js`, `python3 docs/lx_six_adventures_smoke.py`, `python3 docs/lx_eric_dual_smoke.py` → OK.
+
+**Problemes:** cap bloquejant; art esternut = fitxer `drac-esternut.webp` (vista `drac-estornut`).
+
+---
+
 ## Resum per a Jose (03/12/2026 — 24 misteris Petit Detectiu)
 
 **Fitxers:** `data/petit-detectiu-casos.json`, `js/petit-detectiu.js`, `js/jocs.js`, `css/petit-detectiu.css`, `docs/checks_petit_detectiu.cjs`, `docs/pd_all_cases_capture.py`, `docs/pd_capture_aventura2.py`, `docs/pd_flow_aventures_test.py`, `docs/colaboracio/ENTREGA-ACTUAL.md`, `docs/colaboracio/CONTINUITAT-PETIT-DETECTIU.md`, captures D16–D24 i prep aventures.
