@@ -28,14 +28,15 @@ Arrancada ràpida ChatGPT: [ARRANX-CHATGPT.md (raw)](https://raw.githubuserconte
 
 ### ChatGPT
 
-- **Llegeix** abans de respondre: ENTREGA → [INSTRUCCIONS-CURSOR-PENDENTS.md](INSTRUCCIONS-CURSOR-PENDENTS.md) → aquest FLUX → `CONTINUITAT-*.md` de l’activitat activa → captures si n’hi ha a ENTREGA.
+- **Llegeix** abans de respondre: ENTREGA → [INSTRUCCIONS-CURSOR-PENDENTS.md](INSTRUCCIONS-CURSOR-PENDENTS.md) → aquest FLUX → **[MOTORS-RECURSOS-REUTILITZABLES.md](../MOTORS-RECURSOS-REUTILITZABLES.md)** (inventari tècnic; consultar i proposar actualitzacions) → `CONTINUITAT-*.md` de l’activitat activa → captures si n’hi ha a ENTREGA.
 - **Revisa** al xat (recomanat). Si Jose ho demana i **autoritza escriure al repo**: text per a `REVISIO-CHATGPT-YYYY-MM-DD.md` i/o punts a [INSTRUCCIONS-CHATGPT-PENDENTS.md](INSTRUCCIONS-CHATGPT-PENDENTS.md); Jose encarrega a Cursor el commit/push.
 - **No** demana merge a `main` ni publicació Pages sense Jose.
 - **Privacitat:** no proposar pujar qüestionaris familiars, fotos privades, REGISTRO del PC; veure secció Privacitat més avall.
 
 ### Cursor
 
-- **Abans de treballar:** llegeix ENTREGA + INSTRUCCIONS-CURSOR-PENDENTS; respecta si ENTREGA diu que proves/captures ja són OK (no duplicar QA).
+- **Abans de treballar:** llegeix ENTREGA + INSTRUCCIONS-CURSOR-PENDENTS + **[MOTORS-RECURSOS-REUTILITZABLES.md](../MOTORS-RECURSOS-REUTILITZABLES.md)**; respecta si ENTREGA diu que proves/captures ja són OK (no duplicar QA).
+- **Després d’introduir o canviar un motor reutilitzable:** actualitza MOTORS-RECURSOS-REUTILITZABLES.md al mateix lot (o commit següent immediat).
 - Treball **només** a `desenvolupament` (commit + push), llevat que Jose ordeni una branca `cursor/…`.
 - Marca punts fets a INSTRUCCIONS-CURSOR-PENDENTS; actualitza **SHA** i resum a ENTREGA després de cada push.
 - Si Jose aporta text de ChatGPT autoritzat: incorporar fitxers indicats (`REVISIO-CHATGPT-*.md`, `INSTRUCCIONS-CHATGPT-PENDENTS.md`).

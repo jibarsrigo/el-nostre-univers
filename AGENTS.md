@@ -11,6 +11,7 @@ Web interactiva infantil en catalán, publicada mediante GitHub Pages.
 - Diseño adaptable, priorizando tablets en horizontal.
 
 ## Arquitectura
+- Antes de una actividad nueva (sobre todo INVESTIGUEM/torre): leer y reutilizar `docs/MOTORS-RECURSOS-REUTILITZABLES.md`; actualizarlo en el mismo lote si formalizas un patrón nuevo.
 - Mantener una estructura de archivos sencilla.
 - Separar HTML, CSS, JavaScript y recursos gráficos.
 - Reutilizar componentes y funciones existentes.
