@@ -12,7 +12,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 STORE_KEY = "nostre-llibres-xiuxiuegen-v2"
-CACHE = "llibres30"
+CACHE = "llibres31"
 LX_LEAF = [1320, 100, 2340, 710]
 LX_BUBBLE = [1150, 100, 2030, 900]
 LX_PAN = [1630, 780, 2340, 1250]
@@ -104,12 +104,23 @@ def lx_rect_vb_points(rect: list[int], inset: int = 50) -> list[tuple[float, flo
 
 
 def lx_tap_object_vb(page, points: list[tuple[float, float]], stage_sel: str) -> None:
+    target_view = stage_sel.removeprefix(".lx-stage--")
+
+    def at_target() -> bool:
+        return page.evaluate(
+            "(v) => f2.lx?.view === v", target_view
+        )
+
     for vx, vy in points:
         lx_click_vb(page, vx, vy)
         page.wait_for_timeout(350)
-        if page.locator(stage_sel).count() > 0:
+        if at_target():
+            page.wait_for_selector(stage_sel, state="visible", timeout=8000)
             return
-    page.wait_for_selector(stage_sel, timeout=15000)
+    page.wait_for_function(
+        "(v) => f2.lx?.view === v", target_view, timeout=15000
+    )
+    page.wait_for_selector(stage_sel, state="visible", timeout=8000)
 
 
 def lx_go_shelf(page) -> None:
@@ -142,6 +153,8 @@ def finish_torrada(page) -> None:
     lx_tap_cartela_once(page)
     page.wait_for_selector(".lx-stage--drac-despres", timeout=15000)
     lx_tap_cartela_once(page)
+    page.wait_for_selector('.lx-cartela-text:has-text("HE TORRAT")', timeout=8000)
+    lx_tap_cartela_once(page)
     page.wait_for_function("() => f2.lx?.dialogueState === 'playing'", timeout=10000)
 
 
@@ -153,8 +166,11 @@ def finish_farina(page) -> None:
     page.wait_for_selector('.lx-cartela-text:has-text("AJUDES")', timeout=8000)
     assert page.locator(".lx-cartela-arrow").count() == 0
     lx_tap_object_vb(page, lx_rect_vb_points(LX_FARINA_HIT, 80), ".lx-stage--drac-farina-descoberta")
-    lx_tap_cartela_once(page)
-    page.wait_for_selector(".lx-stage--drac-farina-sorpresa", timeout=15000)
+    page.wait_for_function(
+        "() => document.querySelector('.lx-stage--drac-farina-descoberta') && document.querySelectorAll('.lx-cartela').length === 0",
+        timeout=5000,
+    )
+    page.wait_for_selector(".lx-stage--drac-farina-sorpresa", timeout=8000)
     lx_tap_cartela_once(page)
     page.wait_for_function("() => f2.lx?.dialogueState === 'playing'", timeout=10000)
 

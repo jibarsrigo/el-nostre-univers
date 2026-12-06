@@ -1,5 +1,5 @@
 'use strict';
-/* ELS LLIBRES QUE XIUXIUEGEN — llibres30 */
+/* ELS LLIBRES QUE XIUXIUEGEN — llibres31 */
 const LX_PEIX_PLOP_MS = 650;
 const LX_PEIX_SWAP_MS = 250;
 const LX_IMG = 'imagenes/llibres-xiuxiuegen/';
@@ -35,7 +35,9 @@ const LX_VIEW_DIALOGUE = {
   },
   'drac-pa': { line: 'A...' },
   'drac-estornut': { line: 'ATXIM!' },
-  'drac-despres': { line: 'HA, HA, HA!' },
+  'drac-despres': {
+    phases: [{ line: 'HA, HA, HA!' }, { line: 'HE TORRAT EL PA AMB EL NAS!' }],
+  },
   'drac-farina-amagada': {
     phases: [{ line: 'ON ÉS LA FARINA?' }, { line: "M'AJUDES A CERCAR-LA?", play: true }],
   },
@@ -97,10 +99,15 @@ const LX_IMG_SHELF_SMOKE = 'prestatge-fum-drac';
 function lxVbPct(x, y) {
   return { left: (x / LX_VB_W) * 100, top: (y / LX_VB_H) * 100 };
 }
-/* Cobren vida — naixement a dalt de cada franja */
-const LX_SHELF_LIFE_BLUE_TOP = lxVbPct(738, 400);
-const LX_SHELF_LIFE_GREEN_TOP = lxVbPct(1121, 398);
-const LX_SHELF_LIFE_RED_TOP = lxVbPct(1524, 395);
+/** Naixement al eix del llom de cada franja del prestatge (viewBox 2400×1350). */
+function lxSpineBirthPct(spineId) {
+  const row = LX_SPINE_STRIPES.find((s) => s[0] === spineId);
+  if (!row) return lxVbPct(0, 0);
+  const [x1, y1, x2, y2] = row[2];
+  const cx = (x1 + x2) / 2;
+  const cy = y1 + (y2 - y1) * 0.14;
+  return lxVbPct(cx, cy);
+}
 const LX_SHELF_LIFE_TYPES = ['blau', 'verd', 'vermell'];
 const LX_SHELF_LIFE_BLUE_MAX = 3;
 const LX_SHELF_LIFE_LEAF_MAX = 2;
@@ -379,6 +386,28 @@ function lxHoldMs(ms, view) {
   return lxObserveScene(view) ? Math.max(ms, LX_OBSERVE_MIN_MS) : ms;
 }
 
+function lxScheduleSilentViewAdvance(view) {
+  if (f2.lxDracFarinaTimer) {
+    clearTimeout(f2.lxDracFarinaTimer);
+    f2.lxDracFarinaTimer = 0;
+  }
+  const next = LX_VIEW_TAP_NEXT[view];
+  const entry = LX_VIEW_DIALOGUE[view];
+  if (!entry?.silent || !next) return;
+  let hold = 0;
+  if (view === 'drac-farina-descoberta') hold = lxHoldMs(LX_DRAC_FARINA_HOLD_MS, view);
+  const go = () => {
+    f2.lxDracFarinaTimer = 0;
+    if (!f2.lx || f2.lx.view !== view || f2.lx.seqLock) return;
+    lxAdvanceViewTap(next);
+  };
+  if (hold <= 0) {
+    go();
+    return;
+  }
+  f2.lxDracFarinaTimer = setTimeout(go, hold);
+}
+
 function lxShelfLifeCanRun() {
   const lx = f2.lx;
   let hidden = false;
@@ -457,8 +486,9 @@ function lxShelfLifeSpawnBlau() {
   if (lxShelfLifeActiveCount('.lx-shelf-life-bubble--blau') >= LX_SHELF_LIFE_BLUE_MAX) return false;
   const layer = lxShelfLifeLayer();
   if (!layer) return false;
-  const birthX = LX_SHELF_LIFE_BLUE_TOP.left + lxRand(-1.2, 1.2);
-  const birthY = LX_SHELF_LIFE_BLUE_TOP.top + lxRand(-0.6, 0.6);
+  const birth = lxSpineBirthPct('blau');
+  const birthX = birth.left + lxRand(-1.2, 1.2);
+  const birthY = birth.top + lxRand(-0.6, 0.6);
   const sizePct = lxRand(4.8, 7.2);
   const risePct = lxRand(12, 16);
   const driftPct = lxRand(-2.5, 2.5);
@@ -497,8 +527,9 @@ function lxShelfLifeSpawnVerd() {
   if (lxShelfLifeActiveCount('.lx-shelf-life-leaf--verd') >= LX_SHELF_LIFE_LEAF_MAX) return false;
   const layer = lxShelfLifeLayer();
   if (!layer) return false;
-  const birthX = LX_SHELF_LIFE_GREEN_TOP.left + lxRand(-1, 1);
-  const birthY = LX_SHELF_LIFE_GREEN_TOP.top + lxRand(-0.5, 0.5);
+  const birth = lxSpineBirthPct('verd');
+  const birthX = birth.left + lxRand(-1, 1);
+  const birthY = birth.top + lxRand(-0.5, 0.5);
   const sizePct = lxRand(5.2, 7.8);
   const dur = lxRand(4, 5);
   const drift = lxRand(5, 8) * (Math.random() < 0.5 ? -1 : 1);
@@ -542,8 +573,9 @@ function lxShelfLifeSpawnVermell() {
     return false;
   const layer = lxShelfLifeLayer();
   if (!layer) return false;
-  const birthX = LX_SHELF_LIFE_RED_TOP.left + lxRand(-0.9, 0.9);
-  const birthY = LX_SHELF_LIFE_RED_TOP.top + lxRand(-0.5, 0.5);
+  const birth = lxSpineBirthPct('vermell');
+  const birthX = birth.left + lxRand(-0.9, 0.9);
+  const birthY = birth.top + lxRand(-0.5, 0.5);
   const w0 = lxRand(4.2, 5.2);
   const w1 = lxRand(9.5, 11.5);
   const rise = lxRand(10, 14);
@@ -1074,7 +1106,7 @@ function lxCanAdvanceDialogue() {
   if (lx.view === 'shelf' || lx.seqLock || lx.dialogueState !== 'reading') return false;
   const entry = LX_VIEW_DIALOGUE[lx.view];
   if (!entry) return false;
-  if (entry.silent) return true;
+  if (entry.silent) return false;
   if (lxDialoguePlayPhase(lx.view, lx.captionPhase)) return false;
   const phase = lxDialoguePhaseAt(lx.view, lx.captionPhase);
   return !!(phase?.line || entry.line);
@@ -1087,8 +1119,7 @@ function lxCartelaNeedsArrow() {
 function lxCartelaHtml() {
   const lx = lxEnsure();
   const text = lxCartelaText();
-  const silent = !!LX_VIEW_DIALOGUE[lx.view]?.silent;
-  if (!text && !silent && lx.view !== 'shelf') return '';
+  if (!text && lx.view !== 'shelf') return '';
   if (lx.view === 'shelf' && lx.introPending && !lx.introDone) return '';
   const shelfCls = lx.view === 'shelf' ? ' lx-cartela--shelf' : ' lx-cartela--stage';
   const hintCls = lx.captionHint ? ' lx-cartela--hint' : '';
@@ -1100,7 +1131,7 @@ function lxCartelaHtml() {
   const t = String(text || '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;');
-  if (!t && !silent) return '';
+  if (!t) return '';
   const shelfSmall =
     lx.view === 'shelf' && !lx.captionHint && lxShelfCaptionText()?.small
       ? `<span class="lx-cartela-sub">${lxShelfCaptionText().small}</span>`
@@ -1196,8 +1227,13 @@ function lxBeginViewDialogue(view) {
     lx.dialogueState = 'playing';
     return;
   }
-  if (entry.silent || lxDialoguePlayPhase(view, 0)) {
-    lx.dialogueState = entry.silent ? 'reading' : 'playing';
+  if (entry.silent) {
+    lx.dialogueState = 'reading';
+    lxScheduleSilentViewAdvance(view);
+    return;
+  }
+  if (lxDialoguePlayPhase(view, 0)) {
+    lx.dialogueState = 'playing';
     return;
   }
   lx.dialogueState = 'reading';
@@ -1324,13 +1360,17 @@ function lxShelfCaptionText() {
 }
 
 function lxBtnShelf() {
-  return `<button type="button" class="f2-btn f2-btn--lx-lilac" data-action="lx-shelf">TORNA ALS LLIBRES</button>`;
+  return `<button type="button" class="f2-btn lx-btn lx-btn--shelf" data-action="lx-shelf">← TORNA ALS LLIBRES</button>`;
+}
+
+function lxBtnReplay(replayAct) {
+  return `<button type="button" class="f2-btn lx-btn lx-btn--replay" data-action="${replayAct}">UN ALTRE COP?</button>`;
 }
 
 function lxFinalActions(replayAct) {
   const lx = lxEnsure();
   if (lx.dialogueState !== 'playing') return '';
-  return f2btnPri('UN ALTRE COP?', replayAct) + lxBtnShelf();
+  return lxBtnReplay(replayAct) + lxBtnShelf();
 }
 
 function lxCaptionAndActions() {

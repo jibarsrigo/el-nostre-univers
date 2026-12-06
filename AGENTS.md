@@ -49,6 +49,38 @@ Minimizar el consumo de tokens sin comprometer el funcionamiento.
 
 ---
 
+## ELS LLIBRES QUE XIUXIUEGEN — patró motor (reutilitzable)
+
+Guia breu per tocar `js/llibres-xiuxiuegen.js` + `css/llibres-xiuxiuegen.css` sense trencar el dit petit.
+
+**a) Hotspots** — Coords en viewBox de la imatge (`LX_*` + `lxHitRect`); rects amplis (varis punts al smoke); `play: true` només a la cartela d’instrucció; validar clics amb `docs/lx_six_adventures_smoke.py` (viewBox → pantalla), no només DOM.
+
+*Exemple ampli:* `LX_PEDRETA_HIT = [1598, 923, 1804, 1031]` + `lx_rect_vb_points(LX_PEDRETA_HIT, 30)` al smoke.
+
+**b) Cartelas** — Sense auto-avançar escenes només amb toc (excepte `silent` sense text); instruccions clares abans de l’objecte; textos d’una línia — fases consecutives si cal (`drac-despres`: «HA, HA, HA!» → «HE TORRAT EL PA AMB EL NAS!»); fletxa `›` només si `lxCanAdvanceDialogue()`; **mai** cartela buida (`if (!t) return ''`).
+
+*Exemple fases:* `'drac-abans': { phases: [{ line: '…' }, { line: "ACOSTA'M EL PA!", play: true }] }`.
+
+**c) Imatges intermèdies** — Objecte = un salt d’escena (`lxTransitionTo`); lectura amb cartela o hold breu sense text (`drac-farina-descoberta` → timer → sorpresa); sense timers narratius que saltin cartelas tocables.
+
+**d) Final** — Botons inferiors petits, estil topbar (`lx-btn` + vora daurada); «UN ALTRE COP?» + «← TORNA ALS LLIBRES»; `f2-actions:empty` ocult.
+
+*Smoke sense auto-cartela:* a `verd-fulla`, el text no canvia als 15s (`fulla_hold_15s`); després de `drac-farina-descoberta`, cap `.lx-cartela` fins a `drac-farina-sorpresa`.
+
+---
+
+## Resum per a Jose (06/12/2026 — llibres31, poliment LX)
+
+**Fitxers:** `js/llibres-xiuxiuegen.js`, `css/llibres-xiuxiuegen.css`, `index.html` (`llibres31`), `docs/lx_six_adventures_smoke.py`, `docs/lx_eric_dual_smoke.py`, `AGENTS.md`.
+
+**Implementat:** final drac torrada en dues cartelas; farina sense cartela buida (hold + auto); FX prestatge centrats al llom; botons finals tipus pill; guia motor a AGENTS.md.
+
+**Proves:** `node --check js/llibres-xiuxiuegen.js`, `python3 docs/lx_six_adventures_smoke.py`, `python3 docs/lx_eric_dual_smoke.py`.
+
+**Problemes:** cap bloquejant conegut.
+
+---
+
 ## Resum per a Jose (06/12/2026 — llibres30, 6 aventures LX)
 
 **Fitxers:** `js/llibres-xiuxiuegen.js`, `index.html` (cache `llibres30`), `docs/lx_six_adventures_smoke.py`, `docs/lx_eric_dual_smoke.py`.

@@ -71,9 +71,9 @@ def main() -> int:
                 viewport={"width": 1280, "height": 800}
             ).new_page()
             page.emulate_media(reduced_motion="no-preference")
-            page.goto(f"{base}/index.html?v=llibres30", wait_until="networkidle")
+            page.goto(f"{base}/index.html?v=llibres31", wait_until="networkidle")
             page.evaluate(f"localStorage.removeItem({json.dumps(STORE_KEY)})")
-            page.goto(f"{base}/index.html?v=llibres30", wait_until="networkidle")
+            page.goto(f"{base}/index.html?v=llibres31", wait_until="networkidle")
             go_attic(page)
             v1 = open_verd(page)
             finish_manta(page)

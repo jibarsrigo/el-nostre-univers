@@ -1,4 +1,4 @@
-/* ELS LLIBRES QUE XIUXIUEGEN — llibres28 */
+/* ELS LLIBRES QUE XIUXIUEGEN — llibres31 */
 .f2-scene--lx.f2-scene--lx-full{align-items:stretch;padding:52px 0 0;overflow:hidden;background:#1a1028 center/cover no-repeat}
 .f2-scene--lx.f2-scene--lx-full .f2-window{width:100%;max-width:100%;max-height:calc(100dvh - 52px);flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:0;padding:0 0 8px;border:none;border-radius:0;background:transparent;box-shadow:none;overflow:hidden}
 .f2-scene--lx.f2-scene--lx-full .f2-heading{flex:0 0 auto;margin:0;padding:6px 14px 4px;width:100%;background:linear-gradient(180deg,rgba(26,16,40,.92),rgba(26,16,40,.55) 80%,transparent);z-index:2}
@@ -6,10 +6,11 @@
 .f2-scene--lx.f2-scene--lx-full .f2-heading h2{margin:0;font-size:clamp(18px,3.2vw,28px);color:#fff3da;text-shadow:0 2px 8px rgba(0,0,0,.65)}
 .f2-scene--lx.f2-scene--lx-full .f2-illustrated{flex:1 1 0;min-height:0;width:100%;max-height:none;padding:0;border-radius:0;background:#120818;box-shadow:none;overflow:hidden;display:flex;align-items:stretch;justify-content:stretch}
 .f2-scene--lx.f2-scene--lx-full .f2-story{display:none}
-.f2-scene--lx.f2-scene--lx-full .f2-actions{flex:0 0 auto;min-height:clamp(56px,10vmin,76px);padding:8px 12px 12px;background:transparent;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
-.f2-scene--lx.f2-scene--lx-full .f2-actions:empty{min-height:clamp(56px,10vmin,76px)}
-.f2-scene--lx.f2-scene--lx-full .f2-btn{min-height:48px;min-width:48px}
-.f2-btn--lx-lilac{font-size:clamp(14px,1.85vw,19px)!important;min-height:48px!important;padding:10px 18px!important;background:linear-gradient(180deg,#8b6fc9,#5c4088)!important;color:#fff6e8!important;border:2px solid #d4ab5c!important;box-shadow:0 4px 0 #2a1840!important}
+.f2-scene--lx.f2-scene--lx-full .f2-actions{flex:0 0 auto;min-height:0;padding:6px 12px 10px;background:transparent;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.f2-scene--lx.f2-scene--lx-full .f2-actions:empty{display:none;margin:0;padding:0;min-height:0}
+.f2-scene--lx.f2-scene--lx-full .f2-actions .lx-btn{font-size:clamp(13px,1.8vw,17px)!important;font-weight:900!important;min-height:42px!important;min-width:0!important;padding:6px 14px!important;border-radius:99px!important;box-shadow:0 4px 12px rgba(23,8,44,.55)!important;white-space:nowrap}
+.f2-scene--lx.f2-scene--lx-full .f2-actions .lx-btn--replay{background:linear-gradient(180deg,#ffe9a8,#e8b850)!important;color:#3a2818!important;border:2px solid #d8a85f!important}
+.f2-scene--lx.f2-scene--lx-full .f2-actions .lx-btn--shelf{background:#2e194bd9!important;color:#ffe9af!important;border:2px solid #d8a85f!important}
 .lx-stage{position:relative;width:100%;flex:1 1 auto;align-self:stretch;margin:0;max-height:100%;min-height:0;opacity:1;transform:none;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .lx-stage::before{content:'';display:block;width:100%;max-width:100%;aspect-ratio:2400/1350;pointer-events:none}
 .lx-stage>.lx-stage-bg,.lx-stage>.lx-hit-layer,.lx-stage>.lx-intro-veil,.lx-stage>.lx-shelf-memories,.lx-stage>.lx-shelf-life,.lx-stage>.lx-ambient{position:absolute;inset:0;margin:auto;width:100%;height:100%;max-width:100%;max-height:100%}
