@@ -12,7 +12,79 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 STORE_KEY = "nostre-llibres-xiuxiuegen-v2"
-CACHE = "llibres28"
+CACHE = "llibres29"
+LX_LEAF = [1320, 100, 2340, 710]
+LX_ERIC_ERUGA_HIT = [70, 530, 1180, 1240]
+
+
+def lx_wait_cartela_tappable(page) -> None:
+    page.wait_for_function(
+        """() => {
+          const lx = f2.lx;
+          if (!lx) return false;
+          if (lx.dialogueState !== 'reading') return true;
+          if (!lx.observeReadyAt) return true;
+          return Date.now() >= lx.observeReadyAt;
+        }""",
+        timeout=12000,
+    )
+
+
+def lx_cartela_text(page) -> str:
+    loc = page.locator(".lx-cartela-text")
+    if loc.count() == 0:
+        return ""
+    return loc.first.inner_text().strip()
+
+
+def lx_tap_cartela_once(page) -> str:
+    lx_wait_cartela_tappable(page)
+    before = lx_cartela_text(page)
+    page.locator(".lx-cartela").first.click(force=True)
+    page.wait_for_timeout(420)
+    return before
+
+
+def lx_click_vb(page, vx: float, vy: float) -> None:
+    pos = page.evaluate(
+        """([vx, vy]) => {
+          const el = document.querySelector('.lx-hit-layer') ||
+            document.querySelector('.lx-stage-bg');
+          if (!el) return null;
+          const r = el.getBoundingClientRect();
+          const vbW = 2400, vbH = 1350;
+          const scale = Math.min(r.width / vbW, r.height / vbH);
+          const ox = r.left + (r.width - vbW * scale) / 2;
+          const oy = r.top + (r.height - vbH * scale) / 2;
+          return { x: ox + vx * scale, y: oy + vy * scale };
+        }""",
+        [vx, vy],
+    )
+    if not pos:
+        raise RuntimeError("no lx stage for viewBox click")
+    page.mouse.click(pos["x"], pos["y"])
+
+
+def lx_leaf_vb_points() -> list[tuple[float, float]]:
+    x1, y1, x2, y2 = LX_LEAF
+    inset = 55
+    return [
+        ((x1 + x2) / 2, (y1 + y2) / 2),
+        (x1 + inset, y1 + inset),
+        (x2 - inset, y1 + inset),
+        (x1 + inset, y2 - inset),
+        (x2 - inset, y2 - inset),
+    ]
+
+
+def lx_eruga_vb_points() -> list[tuple[float, float]]:
+    x1, y1, x2, y2 = LX_ERIC_ERUGA_HIT
+    inset = 40
+    return [
+        ((x1 + x2) / 2, (y1 + y2) / 2),
+        (x1 + inset, (y1 + y2) / 2),
+        (x2 - inset, y1 + inset),
+    ]
 
 
 def lx_tap_cartelas(page, n: int = 2) -> None:
@@ -73,20 +145,70 @@ def finish_peix_pedreta(page) -> None:
     page.wait_for_selector(".lx-stage--peix-pedreta-aqui", timeout=20000)
 
 
-def finish_eric_manta(page) -> None:
+def finish_eric_manta(page) -> dict:
     page.locator('[data-lx-spine="verd"]').click(force=True)
     page.wait_for_selector(".lx-stage--verd", timeout=8000)
-    lx_tap_cartelas(page, 2)
-    page.locator('[data-lx-leaf]').click(force=True)
-    page.wait_for_selector(".lx-stage--verd-nit", timeout=20000)
+    page.wait_for_function("() => !f2.lx?.transition", timeout=8000)
+    lx_tap_cartela_once(page)
+    page.wait_for_selector('.lx-cartela-text:has-text("ON ÉS LA MEVA MANTA")', timeout=8000)
+    manta_no_arrow = page.locator(".lx-cartela-arrow").count() == 0
+    for vx, vy in lx_leaf_vb_points():
+        lx_click_vb(page, vx, vy)
+        page.wait_for_timeout(350)
+        if page.locator(".lx-stage--verd-fulla").count() > 0:
+            break
+    page.wait_for_selector(".lx-stage--verd-fulla", timeout=15000)
+    hold_text = lx_cartela_text(page)
+    page.wait_for_timeout(15000)
+    fulla_hold_15s = (
+        lx_cartela_text(page) == hold_text
+        and page.evaluate("() => f2.lx?.view") == "verd-fulla"
+    )
+    lx_tap_cartela_once(page)
+    page.wait_for_selector(".lx-stage--verd-nit", timeout=15000)
+    lx_tap_cartela_once(page)
+    lx_tap_cartela_once(page)
+    page.wait_for_function(
+        "() => f2.lx?.dialogueState === 'playing' && document.querySelector('[data-action=\"lx-eric-replay\"]')",
+        timeout=10000,
+    )
+    return {"fulla_hold_15s": fulla_hold_15s, "manta_no_arrow": manta_no_arrow}
 
 
-def finish_eric_eruga(page) -> None:
+def finish_eric_eruga(page) -> dict:
     page.locator('[data-lx-spine="verd"]').click(force=True)
     page.wait_for_selector(".lx-stage--verd-foradada", timeout=8000)
-    lx_tap_cartelas(page, 2)
-    page.locator('[data-lx-eric-eruga]').click(force=True)
-    page.wait_for_selector(".lx-stage--verd-eruga-amics", timeout=20000)
+    page.wait_for_function("() => !f2.lx?.transition", timeout=8000)
+    lx_tap_cartela_once(page)
+    page.wait_for_selector('.lx-cartela-text:has-text("MIRA BÉ LA FULLA")', timeout=8000)
+    view_before = page.evaluate("() => f2.lx?.view")
+    lx_click_vb(page, 1550, 1080)
+    page.wait_for_timeout(450)
+    belly_outside_no_hit = page.evaluate("() => f2.lx?.view") == view_before
+    for vx, vy in lx_eruga_vb_points():
+        lx_click_vb(page, vx, vy)
+        page.wait_for_timeout(350)
+        if page.locator(".lx-stage--verd-eruga").count() > 0:
+            break
+    page.wait_for_selector(".lx-stage--verd-eruga", timeout=15000)
+    hold_text = lx_cartela_text(page)
+    page.wait_for_timeout(15000)
+    eruga_hold_15s = (
+        lx_cartela_text(page) == hold_text
+        and page.evaluate("() => f2.lx?.view") == "verd-eruga"
+    )
+    lx_tap_cartela_once(page)
+    page.wait_for_selector(".lx-stage--verd-eruga-amics", timeout=15000)
+    lx_tap_cartela_once(page)
+    lx_tap_cartela_once(page)
+    page.wait_for_function(
+        "() => f2.lx?.dialogueState === 'playing' && document.querySelector('[data-action=\"lx-eric-eruga-replay\"]')",
+        timeout=10000,
+    )
+    return {
+        "belly_outside_no_hit": belly_outside_no_hit,
+        "eruga_hold_15s": eruga_hold_15s,
+    }
 
 
 def main() -> int:
@@ -162,16 +284,18 @@ def main() -> int:
             page.wait_for_selector(".lx-stage--shelf", timeout=8000)
 
             # 5 eric manta
-            finish_eric_manta(page)
+            eric_manta_checks = finish_eric_manta(page)
             s_em = page.evaluate(
                 f"() => JSON.parse(localStorage.getItem({json.dumps(STORE_KEY)}) || '{{}}')"
             )
+            page.locator('[data-action="lx-eric-replay"]').click(force=True)
+            page.wait_for_selector(".lx-stage--verd", timeout=8000)
             lx_go_shelf(page)
             page.wait_for_selector(".lx-stage--shelf", timeout=8000)
 
             # 6 eric eruga
             page.wait_for_timeout(400)
-            finish_eric_eruga(page)
+            eric_eruga_checks = finish_eric_eruga(page)
             s_ee = page.evaluate(
                 f"() => JSON.parse(localStorage.getItem({json.dumps(STORE_KEY)}) || '{{}}')"
             )
@@ -185,6 +309,10 @@ def main() -> int:
                     and s_pp.get("peixPedretaComplete") is True
                     and s_em.get("ericMantaComplete") is True
                     and s_ee.get("ericErugaComplete") is True
+                    and eric_manta_checks.get("fulla_hold_15s") is True
+                    and eric_manta_checks.get("manta_no_arrow") is True
+                    and eric_eruga_checks.get("belly_outside_no_hit") is True
+                    and eric_eruga_checks.get("eruga_hold_15s") is True
                     and len(art_404) == 0
                 ),
                 "red_third_open": v_red3,
@@ -195,6 +323,8 @@ def main() -> int:
                 "store_peix_pedreta": s_pp,
                 "store_eric_manta": s_em,
                 "store_eric_eruga": s_ee,
+                "eric_manta_checks": eric_manta_checks,
+                "eric_eruga_checks": eric_eruga_checks,
             }
             print(json.dumps(out, indent=2, ensure_ascii=False))
             return 0 if out["ok"] else 1

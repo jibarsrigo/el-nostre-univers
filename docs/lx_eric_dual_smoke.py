@@ -30,10 +30,29 @@ def open_verd(page) -> str:
     return page.evaluate("() => f2.lx?.view || ''")
 
 
+def lx_tap_cartela(page) -> None:
+    page.wait_for_function(
+        """() => {
+          const lx = f2.lx;
+          if (!lx) return false;
+          if (lx.dialogueState !== 'reading') return true;
+          return !lx.observeReadyAt || Date.now() >= lx.observeReadyAt;
+        }""",
+        timeout=12000,
+    )
+    page.locator(".lx-cartela").first.click(force=True)
+    page.wait_for_timeout(420)
+
+
 def finish_manta(page) -> None:
+    page.wait_for_function("() => !f2.lx?.transition", timeout=8000)
+    lx_tap_cartela(page)
     page.locator('[data-lx-leaf]').click(force=True)
-    page.wait_for_selector(".lx-stage--verd-fulla", timeout=6000)
+    page.wait_for_selector(".lx-stage--verd-fulla", timeout=8000)
+    lx_tap_cartela(page)
     page.wait_for_selector(".lx-stage--verd-nit", timeout=10000)
+    lx_tap_cartela(page)
+    lx_tap_cartela(page)
 
 
 def main() -> int:
@@ -62,12 +81,17 @@ def main() -> int:
             page.wait_for_selector(".lx-stage--shelf", timeout=8000)
             v2 = open_verd(page)
             page.wait_for_selector(".lx-stage--verd-foradada", timeout=8000)
+            page.wait_for_function("() => !f2.lx?.transition", timeout=8000)
+            lx_tap_cartela(page)
             page.locator('[data-lx-eric-eruga]').click(force=True)
             page.wait_for_selector(".lx-stage--verd-eruga", timeout=8000)
             mid = page.evaluate(
                 f"() => JSON.parse(localStorage.getItem({json.dumps(STORE_KEY)}) || '{{}}')"
             )
+            lx_tap_cartela(page)
             page.wait_for_selector(".lx-stage--verd-eruga-amics", timeout=8000)
+            lx_tap_cartela(page)
+            lx_tap_cartela(page)
             s2 = page.evaluate(
                 f"() => JSON.parse(localStorage.getItem({json.dumps(STORE_KEY)}) || '{{}}')"
             )

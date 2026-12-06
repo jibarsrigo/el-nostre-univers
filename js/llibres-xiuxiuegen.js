@@ -1,5 +1,5 @@
 'use strict';
-/* ELS LLIBRES QUE XIUXIUEGEN — llibres28 */
+/* ELS LLIBRES QUE XIUXIUEGEN — llibres29 */
 const LX_PEIX_PLOP_MS = 650;
 const LX_PEIX_SWAP_MS = 250;
 const LX_IMG = 'imagenes/llibres-xiuxiuegen/';
@@ -15,7 +15,7 @@ const LX_SPINE_STRIPES = [
   ['vermell', 'Llibre vermell', [1600, 372, 2400, 1068]],
 ];
 const LX_PAN = [1710, 400, 2390, 1060];
-const LX_LEAF = [1260, 500, 2160, 1090];
+const LX_LEAF = [1320, 100, 2340, 710];
 const LX_BUBBLE = [780, 260, 1620, 960];
 /* Pedreta amagada — hit pedra blava + gris (art ~1024×576 → viewBox 2400×1350) */
 const LX_PEDRETA_HIT = [1598, 923, 1804, 1031];
@@ -46,19 +46,22 @@ const LX_VIEW_DIALOGUE = {
   'drac-farina-descoberta': { line: 'ERA DARRERE MEU!' },
   'drac-farina-sorpresa': { line: "QUIN EMBOLIC! ESTIC BEN ENFARINAT!" },
   verd: {
-    line: 'TENC FRED... ON ÉS LA MEVA MANTA?',
-    hint: 'ON ÉS LA MEVA MANTA?',
-    instruction: true,
+    phases: [{ line: 'TENC FRED!' }, { line: 'ON ÉS LA MEVA MANTA?', play: true }],
   },
   'verd-fulla': { line: 'JA VE LA FULLA!' },
-  'verd-nit': { line: 'MMM... QUE BÉ! BONA NIT!' },
-  'verd-foradada': {
-    line: "QUI S'HA MENJAT LA FULLA? MIRA BÉ LA FULLA!",
-    hint: 'MIRA BÉ LA FULLA!',
-    instruction: true,
+  'verd-nit': {
+    phases: [{ line: 'MMM... QUE BÉ!' }, { line: 'BONA NIT!' }],
   },
-  'verd-eruga': { line: 'UNA ERUGA!', onomat: true },
-  'verd-eruga-amics': { line: 'SOM AMICS! PODEM COMPARTIR!' },
+  'verd-foradada': {
+    phases: [
+      { line: "QUI S'HA MENJAT LA FULLA?" },
+      { line: 'MIRA BÉ LA FULLA!', play: true },
+    ],
+  },
+  'verd-eruga': { line: 'UNA ERUGA!' },
+  'verd-eruga-amics': {
+    phases: [{ line: 'SOM AMICS!' }, { line: 'PODEM COMPARTIR!' }],
+  },
   peix: {
     line: 'OH! LA MEVA PEDRETA! TOCA LA BOMBOLLA!',
     hint: 'TOCA LA BOMBOLLA!',
@@ -115,9 +118,7 @@ const LX_IMG_ERIC_NIT = 'eric-bona-nit-despres';
 const LX_IMG_ERIC_FORADADA = 'eric-fulla-foradada';
 const LX_IMG_ERIC_ERUGA = 'eric-eruga-descoberta';
 const LX_IMG_ERIC_AMICS = 'eric-eruga-amics';
-const LX_ERIC_ERUGA_HIT = [1340, 250, 1735, 580];
-const LX_ERIC_FULLA_MS = 1100;
-const LX_ERIC_ERUGA_HOLD_MS = 1500;
+const LX_ERIC_ERUGA_HIT = [70, 530, 1180, 1240];
 const LX_ERIC_SWAP_MS = 250;
 const LX_GREEN_ADV = {
   manta: { open: 'verd', replay: 'lx-eric-replay' },
@@ -712,6 +713,60 @@ function lxObserveScene(view) {
   ]).has(view);
 }
 
+function lxEricView(view) {
+  return typeof view === 'string' && view.startsWith('verd');
+}
+
+function lxEricSkipIdleHint(view) {
+  return lxEricView(view);
+}
+
+function lxDialoguePhaseAt(view, phaseIdx) {
+  const entry = LX_VIEW_DIALOGUE[view];
+  if (!entry) return null;
+  const phases = entry.phases;
+  if (phases?.length) {
+    const i = Math.max(0, Math.min(phaseIdx, phases.length - 1));
+    return phases[i];
+  }
+  return entry;
+}
+
+function lxDialoguePlayPhase(view, phaseIdx) {
+  return !!lxDialoguePhaseAt(view, phaseIdx)?.play;
+}
+
+function lxObserveAfterPresent(view) {
+  const lx = lxEnsure();
+  lx.observeReadyAt = lxObserveScene(view) ? Date.now() + LX_OBSERVE_MIN_MS : 0;
+}
+
+function lxEricMarkComplete(view) {
+  if (view === 'verd-nit') {
+    f2.lx.greenAdventure = 'manta';
+    f2.lx.ericComplete = true;
+    lxSaveStore({
+      ericMantaComplete: true,
+      ericComplete: true,
+      ericGreenNext: 'eruga',
+    });
+    lxVisitEnsure().ericManta = true;
+    lxCheckSixCelebration();
+    return;
+  }
+  if (view === 'verd-eruga-amics') {
+    f2.lx.greenAdventure = 'eruga';
+    f2.lx.ericComplete = true;
+    lxSaveStore({
+      ericErugaComplete: true,
+      ericComplete: true,
+      ericGreenNext: 'manta',
+    });
+    lxVisitEnsure().ericEruga = true;
+    lxCheckSixCelebration();
+  }
+}
+
 function lxPreloadArt() {
   if (f2.lxPreloaded) return;
   f2.lxPreloaded = true;
@@ -975,9 +1030,14 @@ function lxCartelaNeedsArrow() {
   const lx = lxEnsure();
   if (lx.view === 'shelf') return false;
   if (lx.captionHint) return false;
+  if (lx.seqLock) return false;
+  const now = Date.now();
+  if (lx.observeReadyAt && now < lx.observeReadyAt) return false;
   const entry = LX_VIEW_DIALOGUE[lx.view];
   if (entry?.instruction) return false;
-  return lx.dialogueState === 'reading' && !!entry?.line;
+  if (lx.dialogueState !== 'reading') return false;
+  const phase = lxDialoguePhaseAt(lx.view, lx.captionPhase);
+  return !!(phase?.line || entry?.line);
 }
 
 function lxCartelaHtml() {
@@ -1099,7 +1159,7 @@ function lxBeginViewDialogue(view) {
   lx.captionHint = false;
   lx.hintTarget = null;
   if (f2.lxOnomatTimer) clearTimeout(f2.lxOnomatTimer);
-  lx.observeReadyAt = lxObserveScene(view) ? Date.now() + LX_OBSERVE_MIN_MS : 0;
+  lx.observeReadyAt = 0;
   const entry = LX_VIEW_DIALOGUE[view];
   if (!entry) {
     lx.dialogueState = 'playing';
@@ -1113,6 +1173,10 @@ function lxBeginViewDialogue(view) {
   if (entry.onomat) {
     lx.dialogueState = 'reading';
     lxScheduleOnomatAdvance(view);
+    return;
+  }
+  if (lxDialoguePlayPhase(view, 0)) {
+    lx.dialogueState = 'playing';
     return;
   }
   lx.dialogueState = 'reading';
@@ -1131,6 +1195,7 @@ function lxScheduleIdleHint(target) {
   lx.hintTarget = null;
   lx.captionHint = false;
   if (f2.lxHintTimer) clearTimeout(f2.lxHintTimer);
+  if (lxEricSkipIdleHint(target)) return;
   if (lx.seqLock || lx.view === 'shelf' || lx.dialogueState !== 'playing') return;
   const entry = LX_VIEW_DIALOGUE[target];
   if (!entry?.hint) return;
@@ -1154,14 +1219,15 @@ function lxCaptionText(view) {
   if (!entry) return '';
   const lx = lxEnsure();
   if (lx.captionHint && entry.hint) return entry.hint;
-  return entry.line || '';
+  const phase = lxDialoguePhaseAt(view, lx.captionPhase);
+  return phase?.line || entry.line || '';
 }
 
 function lxAdvanceDialogue() {
   const lx = lxEnsure();
   const now = Date.now();
   if (now - (lx.lastTapAt || 0) < LX_TAP_DEBOUNCE_MS) return false;
-  if (lx.seqLock || lx.view === 'shelf') return false;
+  if (lx.view === 'shelf') return false;
   if (lx.observeReadyAt && now < lx.observeReadyAt) return false;
   lx.lastTapAt = now;
   const entry = LX_VIEW_DIALOGUE[lx.view];
@@ -1172,9 +1238,33 @@ function lxAdvanceDialogue() {
     return true;
   }
   if (lx.dialogueState !== 'reading' || !entry) return false;
+  if (lx.view === 'verd-fulla') {
+    const swap = lxReducedMotion() ? 0 : LX_ERIC_SWAP_MS;
+    lxTransitionTo('verd-nit', 'lx-transition--swap-img', swap);
+    return true;
+  }
+  if (lx.view === 'verd-eruga') {
+    const swap = lxReducedMotion() ? 0 : LX_ERIC_SWAP_MS;
+    lxTransitionTo('verd-eruga-amics', 'lx-transition--swap-img', swap);
+    return true;
+  }
+  const phases = entry.phases;
+  if (phases?.length && lx.captionPhase < phases.length - 1) {
+    lx.captionPhase += 1;
+    if (lxDialoguePlayPhase(lx.view, lx.captionPhase)) {
+      lx.dialogueState = 'playing';
+    } else {
+      lx.dialogueState = 'reading';
+    }
+    if (state.place === 'attic') render();
+    return true;
+  }
   lx.dialogueState = 'playing';
-  if (lxIsInteractiveOpen(lx.view)) lxScheduleIdleHint(lx.view);
-  if (lxIsFinalView(lx.view)) lxCheckSixCelebration();
+  if (lxIsInteractiveOpen(lx.view) && !lxEricSkipIdleHint(lx.view)) lxScheduleIdleHint(lx.view);
+  if (lxIsFinalView(lx.view)) {
+    if (lxEricView(lx.view)) lxEricMarkComplete(lx.view);
+    else lxCheckSixCelebration();
+  }
   if (state.place === 'attic') render();
   return true;
 }
@@ -1200,15 +1290,16 @@ function lxTransitionTo(view, transition, afterMs, fn) {
   const ms = lxReducedMotion() ? 0 : afterMs;
   lxResetCaptionState();
   lx.transition = transition || '';
-  lx.view = view;
-  lxBeginViewDialogue(view);
   const nextFile = lxViewImgFile(view);
-  if (state.place === 'attic') render();
   lxPreloadFile(nextFile).then(() => {
+    if (!f2.lx) return;
+    f2.lx.view = view;
+    lxBeginViewDialogue(view);
+    lxObserveAfterPresent(view);
     if (typeof fn === 'function') fn();
     if (state.place === 'attic') render();
     if (ms <= 0) {
-      lx.transition = '';
+      f2.lx.transition = '';
       if (state.place === 'attic') render();
       return;
     }
@@ -1219,6 +1310,7 @@ function lxTransitionTo(view, transition, afterMs, fn) {
       if (state.place === 'attic') render();
     }, ms);
   });
+  if (state.place === 'attic') render();
 }
 
 function lxShelfCaptionText() {
@@ -1408,29 +1500,13 @@ function lxPanTap() {
 function lxLeafTap() {
   const lx = lxEnsure();
   if (lx.view !== 'verd' || lx.seqLock || lx.dialogueState !== 'playing') return;
+  if (!lxDialoguePlayPhase('verd', lx.captionPhase)) return;
   lx.seqLock = true;
   lx.hintTarget = null;
-  if (f2.lxEricTimer) clearTimeout(f2.lxEricTimer);
   const swap = lxReducedMotion() ? 0 : LX_ERIC_SWAP_MS;
-  lxTransitionTo('verd-fulla', 'lx-transition--swap-img', swap);
-  const hold = lxHoldMs(LX_ERIC_FULLA_MS, 'verd-fulla');
-  f2.lxEricTimer = setTimeout(() => {
-    f2.lxEricTimer = 0;
-    if (!f2.lx || f2.lx.view !== 'verd-fulla') return;
-    lxTransitionTo('verd-nit', 'lx-transition--swap-img', swap, () => {
-      f2.lx.greenAdventure = 'manta';
-      f2.lx.ericComplete = true;
-      lxSaveStore({
-        ericMantaComplete: true,
-        ericComplete: true,
-        ericGreenNext: 'eruga',
-      });
-      lxVisitEnsure().ericManta = true;
-      lxCheckSixCelebration();
-      f2.lx.seqLock = false;
-    });
-    if (state.place === 'attic') render();
-  }, hold + swap);
+  lxTransitionTo('verd-fulla', 'lx-transition--swap-img', swap, () => {
+    if (f2.lx) f2.lx.seqLock = false;
+  });
 }
 
 function lxFarinaTap() {
@@ -1466,31 +1542,14 @@ function lxFarinaTap() {
 function lxEricErugaTap() {
   const lx = lxEnsure();
   if (lx.view !== 'verd-foradada' || lx.seqLock || lx.dialogueState !== 'playing') return;
+  if (!lxDialoguePlayPhase('verd-foradada', lx.captionPhase)) return;
   lx.seqLock = true;
   lx.hintTarget = null;
   if (f2.lxHintTimer) clearTimeout(f2.lxHintTimer);
-  if (f2.lxEricErugaTimer) clearTimeout(f2.lxEricErugaTimer);
   const swap = lxReducedMotion() ? 0 : LX_ERIC_SWAP_MS;
-  lxTransitionTo('verd-eruga', 'lx-transition--swap-img', swap);
-  const hold = lxHoldMs(LX_ERIC_ERUGA_HOLD_MS, 'verd-eruga');
-  f2.lxEricErugaTimer = setTimeout(() => {
-    f2.lxEricErugaTimer = 0;
-    if (!f2.lx || f2.lx.view !== 'verd-eruga') return;
-    lxTransitionTo('verd-eruga-amics', 'lx-transition--swap-img', swap, () => {
-      f2.lx.greenAdventure = 'eruga';
-      f2.lx.ericComplete = true;
-      lxSaveStore({
-        ericErugaComplete: true,
-        ericComplete: true,
-        ericGreenNext: 'manta',
-      });
-      lxVisitEnsure().ericEruga = true;
-      lxCheckSixCelebration();
-      f2.lx.seqLock = false;
-    });
-    if (state.place === 'attic') render();
-  }, hold + swap);
-  if (state.place === 'attic') render();
+  lxTransitionTo('verd-eruga', 'lx-transition--swap-img', swap, () => {
+    if (f2.lx) f2.lx.seqLock = false;
+  });
 }
 
 function lxBubbleTap() {
