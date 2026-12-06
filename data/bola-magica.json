@@ -33,14 +33,20 @@
       "place": "bolaInreves",
       "title": "EL MÓN A L'INREVÉS",
       "action": "bm-mode-inreves",
-      "thumb": "imagenes/bola-magica/bola-hub-placa-inreves.webp"
+      "thumb": "imagenes/bola-magica/bola-hub-placa-inreves.webp",
+      "copy": {
+        "complete": "HAS CAPGITRAT TOT EL MÓN!"
+      }
     },
     "disbarats": {
       "id": "disbarats",
       "place": "bolaDisbarats",
       "title": "LA BOLA DELS DISBARATS",
       "action": "bm-mode-disbarats",
-      "thumb": "imagenes/bola-magica/bola-hub-placa-disbarats.webp"
+      "thumb": "imagenes/bola-magica/bola-hub-placa-disbarats.webp",
+      "copy": {
+        "complete": "QUINS DISBARATS MÉS DIVERTITS!"
+      }
     }
   },
   "scenes": {
@@ -61,7 +67,7 @@
         "outro": "QUINA CASETA MÉS MÀGICA!"
       },
       "revealThreshold": 60,
-      "hotspot": { "x": 42, "y": 58, "w": 18, "h": 22, "label": "Caragol de la caseta" }
+      "hotspot": { "x": 20, "y": 34, "w": 24, "h": 30, "label": "Caragol de la caseta" }
     },
     "amaga-cel-castell": {
       "mode": "amaga",
@@ -75,8 +81,8 @@
       "copy": {
         "fog": "FREGA LA BOIRA MÀGICA!",
         "base": "OH! QUÈ HI HAVIA AQUÍ?",
-        "invite": "TOCA EL SECRET!",
-        "outro": "JA HO VEIG!"
+        "invite": "TOCA LA PORTA!",
+        "outro": "QUIN CASTELL MÉS MÀGIC!"
       },
       "revealThreshold": 60,
       "hotspot": { "x": 50, "y": 40, "w": 16, "h": 16, "label": "Secret" }
@@ -98,7 +104,7 @@
         "outro": "QUIN DRACET MÉS VALENT!"
       },
       "revealThreshold": 60,
-      "hotspot": { "x": 48, "y": 52, "w": 14, "h": 14, "label": "Drac" }
+      "hotspot": { "x": 38, "y": 26, "w": 26, "h": 30, "label": "Drac" }
     },
     "amaga-jardi-criatura": {
       "mode": "amaga",
@@ -116,7 +122,7 @@
         "outro": "QUINA SORPRESA!"
       },
       "revealThreshold": 60,
-      "hotspot": { "x": 55, "y": 48, "w": 16, "h": 16, "label": "Criatura" }
+      "hotspot": { "x": 50, "y": 34, "w": 22, "h": 26, "label": "Criatura" }
     },
     "mida-bosc-maduixa": {
       "mode": "mida",
@@ -128,9 +134,10 @@
         "petit": "imagenes/bola-magica/mida-bosc-maduixa-petit.webp"
       },
       "copy": {
-        "intro": "TOCA PETIT O GRAN I MIRA QUÈ PASSA!",
-        "gran": "UAAAA! COM ÉS DE GROS!",
-        "petit": "ARA ÉS TINY TINY!",
+        "intro": "CANVIA'M DE MIDA!",
+        "normal": "ARA ÉS COM ABANS!",
+        "gran": "QUINA MADUIXA MÉS GROSSA!",
+        "petit": "QUINA MADUIXETA!",
         "outro": "QUINA MADUIXA MÉS MÀGICA!"
       },
       "focus": { "x": 50, "y": 55, "w": 22, "h": 28 }
@@ -145,9 +152,10 @@
         "petit": "imagenes/bola-magica/mida-cel-nuvol-petit.webp"
       },
       "copy": {
-        "intro": "TOCA PETIT O GRAN I MIRA QUÈ PASSA!",
-        "gran": "UAAAA! COM ÉS DE GROS!",
-        "petit": "ARA ÉS TINY TINY!",
+        "intro": "CANVIA'M DE MIDA!",
+        "normal": "ARA ÉS COM ABANS!",
+        "gran": "QUIN NÚVOL MÉS GROS!",
+        "petit": "QUIN NÚVOLET!",
         "outro": "QUIN NÚVOL MÉS MÀGIC!"
       },
       "focus": { "x": 50, "y": 45, "w": 24, "h": 26 }
@@ -162,9 +170,10 @@
         "petit": "imagenes/bola-magica/mida-jardi-cargol-petit.webp"
       },
       "copy": {
-        "intro": "TOCA PETIT O GRAN I MIRA QUÈ PASSA!",
-        "gran": "UAAAA! COM ÉS DE GROS!",
-        "petit": "ARA ÉS TINY TINY!",
+        "intro": "CANVIA'M DE MIDA!",
+        "normal": "ARA ÉS COM ABANS!",
+        "gran": "UN CARAGOL GEGANT!",
+        "petit": "QUIN CARAGOL MÉS PETIT!",
         "outro": "QUIN CARGOL MÉS MÀGIC!"
       },
       "focus": { "x": 50, "y": 55, "w": 22, "h": 28 }
@@ -179,9 +188,10 @@
         "petit": "imagenes/bola-magica/mida-jardi-rosset-petit.webp"
       },
       "copy": {
-        "intro": "TOCA PETIT O GRAN I MIRA QUÈ PASSA!",
-        "gran": "UAAAA! COM ÉS DE GROS!",
-        "petit": "ARA ÉS TINY TINY!",
+        "intro": "CANVIA'M DE MIDA!",
+        "normal": "ARA ÉS COM ABANS!",
+        "gran": "EN ROSSET ÉS UN GEGANT!",
+        "petit": "EN ROSSET ÉS PETITÓ!",
         "outro": "QUIN ROSET MÉS DIVERTIT!"
       },
       "focus": { "x": 50, "y": 55, "w": 22, "h": 28 }
@@ -189,70 +199,75 @@
     "inreves-interior-habitacio": {
       "mode": "inreves",
       "playable": true,
+      "sequence": 1,
       "family": "interior",
       "assets": {
         "normal": "imagenes/bola-magica/inreves-interior-habitacio-normal.webp",
         "invertit": "imagenes/bola-magica/inreves-interior-habitacio-invertit.webp"
       },
       "copy": {
-        "intro": "CAPGIREM LA HABITACIÓ?",
+        "intro": "CAPGIRAM L'HABITACIÓ?",
         "flipped": "TOT PENJA DEL SOSTRE!",
-        "outro": "TORNA-HO A PROVAR!"
+        "restore": "TOT TORNA A SER COM ABANS!"
       }
     },
     "inreves-cel-nuvols": {
       "mode": "inreves",
       "playable": true,
+      "sequence": 2,
       "family": "cel",
       "assets": {
         "normal": "imagenes/bola-magica/inreves-cel-nuvols-normal.webp",
         "invertit": "imagenes/bola-magica/inreves-cel-nuvols-invertit.webp"
       },
       "copy": {
-        "intro": "ELS NÚVOLS CAP AVALL?",
-        "flipped": "ARA PLUJA DE GOTES AMUNT!",
-        "outro": "TORNA-HO A PROVAR!"
+        "intro": "I SI CAPGIRAM EL CEL?",
+        "flipped": "QUIN CEL MÉS ESTRANY!",
+        "restore": "TOT TORNA A SER COM ABANS!"
       }
     },
     "inreves-jardi-gotes": {
       "mode": "inreves",
       "playable": true,
+      "sequence": 3,
       "family": "jardi",
       "assets": {
         "normal": "imagenes/bola-magica/inreves-jardi-gotes-normal.webp",
         "invertit": "imagenes/bola-magica/inreves-jardi-gotes-invertit.webp"
       },
       "copy": {
-        "intro": "CAPGIREM EL MÓN?",
-        "flipped": "UPS! TOT VA A L'INREVÉS",
-        "outro": "TORNA-HO A PROVAR!"
+        "intro": "CAPGIRAM EL JARDÍ?",
+        "flipped": "ARA PLOU CAP AMUNT!",
+        "restore": "TOT TORNA A SER COM ABANS!"
       }
     },
     "inreves-interior-berenar": {
       "mode": "inreves",
       "playable": true,
+      "sequence": 4,
       "family": "interior",
       "assets": {
         "normal": "imagenes/bola-magica/inreves-interior-berenar-normal.webp",
         "invertit": "imagenes/bola-magica/inreves-interior-berenar-invertit.webp"
       },
       "copy": {
-        "intro": "UN BERENAR SENSE GRAVETAT?",
-        "flipped": "LES CROMES VOLEN!",
-        "outro": "TORNA-HO A PROVAR!"
+        "intro": "CAPGIRAM EL BERENAR?",
+        "flipped": "QUIN BERENAR MÉS ESTRANY!",
+        "restore": "TOT TORNA A SER COM ABANS!"
       }
     },
     "disbarat-1-nuvol-tassa": {
       "mode": "disbarats",
       "playable": true,
+      "sequence": 1,
       "family": "cel",
       "assets": {
         "base": "imagenes/bola-magica/disbarat-1-base.webp",
         "resultat": "imagenes/bola-magica/disbarat-1-resultat-tassa-pluja.webp"
       },
       "objects": [
-        { "id": "nuvol", "x": 28, "y": 35, "w": 18, "h": 18, "label": "Núvol", "img": "imagenes/bola-magica/disbarat-1-obj-nuvol.webp" },
-        { "id": "tassa", "x": 58, "y": 52, "w": 16, "h": 16, "label": "Tassa", "img": "imagenes/bola-magica/disbarat-1-obj-tassa.webp" }
+        { "id": "nuvol", "x": 24, "y": 30, "w": 22, "h": 22, "label": "Núvol", "img": "imagenes/bola-magica/disbarat-1-obj-nuvol.webp" },
+        { "id": "tassa", "x": 54, "y": 48, "w": 20, "h": 20, "label": "Tassa", "img": "imagenes/bola-magica/disbarat-1-obj-tassa.webp" }
       ],
       "pair": ["nuvol", "tassa"],
       "copy": {
@@ -264,39 +279,41 @@
     "disbarat-2-bolet-sabata": {
       "mode": "disbarats",
       "playable": true,
+      "sequence": 2,
       "family": "bosc",
       "assets": {
         "base": "imagenes/bola-magica/disbarat-2-base.webp",
         "resultat": "imagenes/bola-magica/disbarat-2-resultat-sabata-bolet.webp"
       },
       "objects": [
-        { "id": "bolet", "x": 30, "y": 48, "w": 18, "h": 18, "label": "Bolet", "img": "imagenes/bola-magica/disbarat-2-obj-bolet.webp" },
-        { "id": "sabata", "x": 56, "y": 54, "w": 16, "h": 16, "label": "Sabata", "img": "imagenes/bola-magica/disbarat-2-obj-sabata.webp" }
+        { "id": "bolet", "x": 26, "y": 44, "w": 22, "h": 22, "label": "Bolet", "img": "imagenes/bola-magica/disbarat-2-obj-bolet.webp" },
+        { "id": "sabata", "x": 52, "y": 50, "w": 20, "h": 20, "label": "Sabata", "img": "imagenes/bola-magica/disbarat-2-obj-sabata.webp" }
       ],
       "pair": ["bolet", "sabata"],
       "copy": {
         "intro": "QUIN DISBARAT FARÀS?",
         "pick": "TOCA EL BOLET I LA SABATA!",
-        "outro": "QUINA SABATA BOLET!"
+        "outro": "QUINA SABATA MÉS ESTRANYA!"
       }
     },
     "disbarat-3-peix-globus": {
       "mode": "disbarats",
       "playable": true,
+      "sequence": 3,
       "family": "jardi",
       "assets": {
         "base": "imagenes/bola-magica/disbarat-3-base.webp",
         "resultat": "imagenes/bola-magica/disbarat-3-resultat-peix-volador.webp"
       },
       "objects": [
-        { "id": "peix", "x": 32, "y": 42, "w": 18, "h": 18, "label": "Peix", "img": "imagenes/bola-magica/disbarat-3-obj-peix.webp" },
-        { "id": "globus", "x": 58, "y": 38, "w": 16, "h": 16, "label": "Globus", "img": "imagenes/bola-magica/disbarat-3-obj-globus.webp" }
+        { "id": "peix", "x": 28, "y": 38, "w": 22, "h": 22, "label": "Peix", "img": "imagenes/bola-magica/disbarat-3-obj-peix.webp" },
+        { "id": "globus", "x": 54, "y": 34, "w": 20, "h": 20, "label": "Globus", "img": "imagenes/bola-magica/disbarat-3-obj-globus.webp" }
       ],
       "pair": ["peix", "globus"],
       "copy": {
         "intro": "QUIN DISBARAT FARÀS?",
         "pick": "TOCA EL PEIX I EL GLOBUS!",
-        "outro": "UN PEIX QUE VOLS!"
+        "outro": "UN PEIX QUE VOLA!"
       }
     }
   }

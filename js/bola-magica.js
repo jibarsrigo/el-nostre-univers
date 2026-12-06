@@ -16,8 +16,8 @@ const bm = {
   visitedHub: false,
   amagaHintTimer: null,
   amaga: { revealPct: 0, hintShown: false },
-  mida: { scale: null },
-  inreves: { flipped: false },
+  mida: { scale: null, restoreMsg: false },
+  inreves: { flipped: false, sawInvertit: false, restoreMsg: false },
   disbarats: { picked: [] },
 };
 
@@ -44,9 +44,13 @@ function bmScene(id) {
 }
 
 function bmScenesForMode(mode) {
-  return Object.entries(bmScenesMap())
+  const list = Object.entries(bmScenesMap())
     .filter(([, s]) => s.mode === mode)
     .map(([id, s]) => ({ id, ...s }));
+  if (mode === 'inreves' || mode === 'disbarats') {
+    list.sort((a, b) => (a.sequence || 99) - (b.sequence || 99));
+  }
+  return list;
 }
 
 function bmAssetSrc(path) {
@@ -150,8 +154,8 @@ function bmPrepScene() {
 function bmResetModeState() {
   bm.phase = 'fog';
   bm.amaga = { revealPct: 0, hintShown: false };
-  bm.mida = { scale: null };
-  bm.inreves = { flipped: false };
+  bm.mida = { scale: null, restoreMsg: false };
+  bm.inreves = { flipped: false, sawInvertit: false, restoreMsg: false };
   bm.disbarats = { picked: [] };
   if (bm.amagaHintTimer) {
     clearTimeout(bm.amagaHintTimer);
@@ -178,12 +182,69 @@ function bmStartMode(mode) {
 }
 
 function bmReplayScene() {
+  if (bm.mode === 'inreves') {
+    const pool = bmPlayableScenes('inreves');
+    bm.poolIndex = 0;
+    bm.sceneId = pool[0]?.id || bm.sceneId;
+  } else if (bm.mode === 'disbarats' && bm.phase === 'outro') {
+    const pool = bmPlayableScenes('disbarats');
+    bm.poolIndex = 0;
+    bm.sceneId = pool[0]?.id || bm.sceneId;
+  }
   bmResetModeState();
   if (bm.mode === 'amaga') bm.phase = 'fog';
   else if (bm.mode === 'mida') bm.phase = 'play';
   else if (bm.mode === 'inreves') bm.phase = 'play';
   else if (bm.mode === 'disbarats') bm.phase = 'pick';
   render();
+}
+
+function bmInrevesNext() {
+  const pool = bmPlayableScenes('inreves');
+  if (bm.poolIndex < pool.length - 1) {
+    bm.poolIndex += 1;
+    bm.sceneId = pool[bm.poolIndex].id;
+    bmResetModeState();
+    bm.phase = 'play';
+    render();
+    return;
+  }
+  bm.phase = 'outro';
+  render();
+}
+
+function bmDisbaratsPairComplete(sc, picked) {
+  const pair = sc.pair || [];
+  return (
+    picked.length === 2 &&
+    pair.length === 2 &&
+    picked.includes(pair[0]) &&
+    picked.includes(pair[1])
+  );
+}
+
+function bmDisbaratsNext() {
+  const pool = bmPlayableScenes('disbarats');
+  if (bm.poolIndex < pool.length - 1) {
+    bm.poolIndex += 1;
+    bm.sceneId = pool[bm.poolIndex].id;
+    bmResetModeState();
+    bm.phase = 'pick';
+    render();
+    return;
+  }
+  bm.phase = 'outro';
+  render();
+}
+
+function bmDisbaratsCopy(sc) {
+  const c = sc.copy || {};
+  if (bm.phase === 'outro') {
+    return strip(bm.data?.modes?.disbarats?.copy?.complete || 'QUINS DISBARATS MÉS DIVERTITS!');
+  }
+  if (bm.phase === 'result') return strip(c.outro || 'QUIN DISBARAT!');
+  if (bm.disbarats.picked.length >= 1) return strip(c.pick || c.intro || 'TOCA DUES COSES!');
+  return strip(c.intro || 'QUIN DISBARAT FARÀS?');
 }
 
 function bmAnotherScene() {
@@ -288,7 +349,7 @@ function bmAmagaActions() {
   if (bm.phase === 'react') {
     return `<div class="bm-actions-row">${bmBtn('SEGÜENT', 'bm-amaga-outro', 'primary')}</div>`;
   }
-  return `<div class="bm-actions-row">${bmHubBack()}</div>`;
+  return '';
 }
 
 function bmAmagaScene() {
@@ -321,22 +382,24 @@ function bmMidaStageHtml(sc) {
   </div>
     <div class="bm-mida-btns">
       <button type="button" class="bm-mida-btn${bm.mida.scale === 'petit' ? ' bm-mida-btn--active' : ''}" data-action="bm-mida-petit">PETIT</button>
+      <button type="button" class="bm-mida-btn${!bm.mida.scale ? ' bm-mida-btn--active' : ''}" data-action="bm-mida-normal">NORMAL</button>
       <button type="button" class="bm-mida-btn${bm.mida.scale === 'gran' ? ' bm-mida-btn--active' : ''}" data-action="bm-mida-gran">GRAN</button>
     </div></div>`;
+}
+
+function bmMidaCopy(sc) {
+  const c = sc.copy || {};
+  if (bm.phase === 'outro') return strip(c.outro || '');
+  if (bm.mida.scale === 'gran') return strip(c.gran || '');
+  if (bm.mida.scale === 'petit') return strip(c.petit || '');
+  if (bm.mida.restoreMsg) return strip(c.normal || 'ARA ÉS COM ABANS!');
+  return strip(c.intro || "CANVIA'M DE MIDA!");
 }
 
 function bmMidaScene() {
   const sc = bmScene(bm.sceneId);
   if (!sc) return f2Scene('PETITS I GEGANTS', '<p>ESCENA NO TROBADA</p>', '', bmHubBack(), 'torre', 'bm-scene');
-  const c = sc.copy || {};
-  const copy =
-    bm.phase === 'outro'
-      ? c.outro || 'MIRA COM CANVIA!'
-      : bm.mida.scale === 'gran'
-        ? c.gran || 'FES-LO GRAN!'
-        : bm.mida.scale === 'petit'
-          ? c.petit || 'ARA, PETIT!'
-          : c.intro || 'FES-LO GRAN O FES-LO PETIT!';
+  const copy = bmMidaCopy(sc);
   const actions =
     bm.phase === 'outro'
       ? (() => {
@@ -344,7 +407,7 @@ function bmMidaScene() {
           const another = pool.length > 1 ? bmBtn('SEGÜENT ESCENA', 'bm-another', 'primary') : '';
           return `<div class="bm-actions-row">${another}${bmBtn('UN ALTRE COP', 'bm-replay', 'primary')}${bmHubBack()}</div>`;
         })()
-      : `<div class="bm-actions-row">${bmHubBack()}</div>`;
+      : '';
   return f2Scene(
     'PETITS I GEGANTS',
     bmMidaStageHtml(sc),
@@ -355,50 +418,89 @@ function bmMidaScene() {
   );
 }
 
+function bmInrevesCopy(sc) {
+  const c = sc.copy || {};
+  if (bm.phase === 'outro') {
+    return strip(bm.data?.modes?.inreves?.copy?.complete || 'HAS CAPGITRAT TOT EL MÓN!');
+  }
+  if (bm.inreves.flipped) return strip(c.flipped || '');
+  if (bm.inreves.restoreMsg) return strip(c.restore || 'TOT TORNA A SER COM ABANS!');
+  return strip(c.intro || '');
+}
+
 function bmInrevesStageHtml(sc) {
   const normal = bmAssetSrc(sc.assets?.normal);
   const invertit = bmAssetSrc(sc.assets?.invertit) || normal;
-  const src = bm.inreves.flipped ? invertit : normal;
-  const flippedCls = bm.inreves.flipped ? ' bm-stage--flipped' : '';
-  return `<div class="bm-stage-wrap"><div class="bm-stage${flippedCls}" data-bm-stage data-bm-mode="inreves">
-    <div class="bm-stage-inner">${bmStageImg(src, 'bm-stage-img')}</div>
-    <div class="bm-glow${bm.inreves.flipped ? ' bm-stage--glow' : ''}" aria-hidden="true"></div>
+  const showInv = bm.inreves.flipped;
+  const normalHidden = showInv ? ' hidden' : '';
+  const invertHidden = showInv ? '' : ' hidden';
+  const glowCls = showInv ? ' bm-stage--glow' : '';
+  const segLocked = bm.inreves.sawInvertit ? '' : ' bm-mida-btn--locked';
+  const segDisabled = bm.inreves.sawInvertit ? '' : ' disabled';
+  return `<div class="bm-stage-wrap"><div class="bm-stage" data-bm-stage data-bm-mode="inreves">
+    <div class="bm-stage-inner">
+      ${bmStageImg(normal, 'bm-stage-img bm-inreves-img--normal', normalHidden)}
+      ${bmStageImg(invertit, 'bm-stage-img bm-inreves-img--invertit', invertHidden)}
+    </div>
+    <div class="bm-glow${glowCls}" aria-hidden="true"></div>
   </div>
-    <div class="bm-mida-btns bm-inreves-toggle">
-      <button type="button" class="bm-mida-btn" data-action="bm-inreves-toggle">${bm.inreves.flipped ? 'TORNA NORMAL' : 'CAPGIREM'}</button>
+    <div class="bm-mida-btns bm-inreves-btns">
+      <button type="button" class="bm-mida-btn${showInv ? ' bm-mida-btn--active' : ''}" data-action="bm-inreves-capgirem">CAPGIREM</button>
+      <button type="button" class="bm-mida-btn${!showInv ? ' bm-mida-btn--active' : ''}" data-action="bm-inreves-normal">NORMAL</button>
+      <button type="button" class="bm-mida-btn bm-mida-btn--next${segLocked}" data-action="bm-inreves-seguent"${segDisabled}>SEGÜENT ›</button>
     </div></div>`;
 }
 
 function bmInrevesScene() {
   const sc = bmScene(bm.sceneId);
   if (!sc) return f2Scene('EL MÓN A L\'INREVÉS', '<p>ESCENA NO TROBADA</p>', '', bmHubBack(), 'torre', 'bm-scene');
-  const c = sc.copy || {};
-  const copy = bm.inreves.flipped ? c.flipped || 'UPS! TOT VA A L\'INREVÉS' : c.intro || 'CAPGIREM EL MÓN?';
+  const copy = bmInrevesCopy(sc);
+  const stage =
+    bm.phase === 'outro'
+      ? ''
+      : bmInrevesStageHtml(sc);
+  const cartela = copy
+    ? `<div class="bm-cartela" role="status"><p class="bm-copy-line">${copy}</p></div>`
+    : '';
+  const actions =
+    bm.phase === 'outro'
+      ? `<div class="bm-actions-row">${bmBtn('UN ALTRE COP', 'bm-replay', 'primary')}${bmHubBack()}</div>`
+      : '';
   return f2Scene(
     'EL MÓN A L\'INREVÉS',
-    bmInrevesStageHtml(sc),
-    `<p class="bm-copy-line">${strip(copy)}</p>`,
-    `<div class="bm-actions-row">${bmHubBack()}</div>`,
+    stage,
+    cartela,
+    actions,
     'torre',
     'bm-scene bm-scene--inreves'
   );
 }
 
+function bmDisbaratObjHtml(o, picked) {
+  const on = picked.includes(o.id);
+  const imgSrc = bmAssetSrc(o.img);
+  const img = imgSrc
+    ? `<img class="bm-disbarat-obj-img" src="${strip(imgSrc)}" alt="" decoding="async" draggable="false">`
+    : '';
+  return `<button type="button" class="bm-disbarat-obj${on ? ' bm-disbarat-pick--on' : ''}" data-bm-disbarat="${strip(o.id)}" style="left:${o.x}%;top:${o.y}%;width:${o.w}%;height:${o.h}%" aria-label="${strip(o.label || o.id)}">${img}</button>`;
+}
+
 function bmDisbaratsStageHtml(sc) {
   const base = bmAssetSrc(sc.assets?.base);
   const result = bmAssetSrc(sc.assets?.resultat);
-  const showResult = bm.phase === 'result' || bm.phase === 'outro';
-  const stageSrc = showResult && result ? result : base;
-  const objs = (sc.objects || [])
-    .map((o) => {
-      const on = bm.disbarats.picked.includes(o.id);
-      return `<button type="button" class="bm-disbarat-obj${on ? ' bm-disbarat-pick--on' : ''}" data-bm-disbarat="${strip(o.id)}" style="left:${o.x}%;top:${o.y}%;width:${o.w}%;height:${o.h}%" aria-label="${strip(o.label || o.id)}"></button>`;
-    })
-    .join('');
+  const showResult = bm.phase === 'result';
+  const picked = bm.disbarats.picked || [];
+  const objs = (sc.objects || []).map((o) => bmDisbaratObjHtml(o, picked)).join('');
+  const objLayer = showResult ? '' : `<div class="bm-disbarat-layer">${objs}</div>`;
+  const baseImg = showResult ? '' : bmStageImg(base, 'bm-stage-img bm-stage-base');
+  const resultImg = result
+    ? bmStageImg(result, 'bm-stage-img bm-stage-img--result', showResult ? '' : ' hidden')
+    : '';
   return `<div class="bm-stage-wrap"><div class="bm-stage${showResult ? ' bm-stage--react bm-stage--glow' : ''}" data-bm-stage data-bm-mode="disbarats">
     <div class="bm-stage-inner">
-      ${bmStageImg(stageSrc, 'bm-stage-img bm-stage-base')}
-      ${showResult ? '' : objs}
+      ${baseImg}
+      ${resultImg}
+      ${objLayer}
     </div>
     <div class="bm-glow" aria-hidden="true"></div>
   </div></div>`;
@@ -407,23 +509,21 @@ function bmDisbaratsStageHtml(sc) {
 function bmDisbaratsScene() {
   const sc = bmScene(bm.sceneId);
   if (!sc) return f2Scene('LA BOLA DELS DISBARATS', '<p>ESCENA NO TROBADA</p>', '', bmHubBack(), 'torre', 'bm-scene');
-  const c = sc.copy || {};
-  const copy =
-    bm.phase === 'result' || bm.phase === 'outro'
-      ? c.outro || 'QUIN DISBARAT!'
-      : bm.phase === 'pick'
-        ? c.pick || c.intro || 'TOCA DUES COSES ESTRANYES!'
-        : c.intro || 'QUÈ PASSA SI HO AJUNTAM?';
+  const copy = bmDisbaratsCopy(sc);
+  const stage = bm.phase === 'outro' ? '' : bmDisbaratsStageHtml(sc);
+  const cartela = copy
+    ? `<div class="bm-cartela" role="status"><p class="bm-copy-line">${copy}</p></div>`
+    : '';
   const actions =
     bm.phase === 'outro'
-      ? `<div class="bm-actions-row">${bmBtn('PROVA\'N UN ALTRE!', 'bm-another', 'primary')}${bmBtn('UN ALTRE COP', 'bm-replay', 'primary')}${bmHubBack()}</div>`
+      ? `<div class="bm-actions-row">${bmBtn('UN ALTRE COP', 'bm-replay', 'primary')}${bmHubBack()}</div>`
       : bm.phase === 'result'
-        ? `<div class="bm-actions-row">${bmBtn('MIRA!', 'bm-disbarats-outro', 'primary')}</div>`
-        : `<div class="bm-actions-row">${bmHubBack()}</div>`;
+        ? `<div class="bm-actions-row bm-disbarat-actions">${bmBtn('↺ UN ALTRE COP?', 'bm-replay', 'primary')}${bmBtn('SEGÜENT ›', 'bm-disbarats-seguent', 'primary')}</div>`
+        : '';
   return f2Scene(
     'LA BOLA DELS DISBARATS',
-    bmDisbaratsStageHtml(sc),
-    `<p class="bm-copy-line">${strip(copy)}</p>`,
+    stage,
+    cartela,
     actions,
     'torre',
     'bm-scene bm-scene--disbarats'
@@ -582,7 +682,42 @@ function bmFogBind(stage, sc) {
   }
 }
 
+function bmInrevesPreload(sc) {
+  if (!sc?.assets) return;
+  ['normal', 'invertit'].forEach((k) => {
+    const p = bmAssetSrc(sc.assets[k]);
+    if (!p) return;
+    const img = new Image();
+    img.src = p;
+  });
+}
+
+function bmDisbaratsPreload(sc) {
+  if (!sc) return;
+  const paths = [];
+  ['base', 'resultat'].forEach((k) => {
+    const p = bmAssetSrc(sc.assets?.[k]);
+    if (p) paths.push(p);
+  });
+  (sc.objects || []).forEach((o) => {
+    const p = bmAssetSrc(o.img);
+    if (p) paths.push(p);
+  });
+  paths.forEach((p) => {
+    const img = new Image();
+    img.src = p;
+  });
+}
+
 function bmBind() {
+  if (state.place === 'bolaInreves' && bm.phase === 'play') {
+    const sc = bmScene(bm.sceneId);
+    if (sc) bmInrevesPreload(sc);
+  }
+  if (state.place === 'bolaDisbarats' && bm.phase !== 'outro') {
+    const sc = bmScene(bm.sceneId);
+    if (sc) bmDisbaratsPreload(sc);
+  }
   if (state.place === 'bolaAmaga' && (bm.phase === 'fog' || bm.phase === 'clearing')) {
     const stage = app.querySelector('[data-bm-stage]');
     const sc = bmScene(bm.sceneId);
@@ -621,7 +756,7 @@ function bmBind() {
         picked.push(id);
       }
       bm.disbarats.picked = picked;
-      if (picked.length === 2 && pair.length === 2 && picked.includes(pair[0]) && picked.includes(pair[1])) {
+      if (bmDisbaratsPairComplete(sc, picked)) {
         bm.phase = 'result';
       }
       render();
@@ -692,7 +827,16 @@ action = function bmAction(id) {
       bm.phase = 'outro';
       render();
       return;
+    case 'bm-mida-normal':
+      if (bm.mode !== 'mida' || bm.phase !== 'play') return;
+      if (bm.mida.scale === 'petit' || bm.mida.scale === 'gran') bm.mida.restoreMsg = true;
+      else bm.mida.restoreMsg = false;
+      bm.mida.scale = null;
+      bm.phase = 'play';
+      render();
+      return;
     case 'bm-mida-petit':
+      bm.mida.restoreMsg = false;
       bm.mida.scale = 'petit';
       bm.phase = 'play';
       render();
@@ -704,6 +848,7 @@ action = function bmAction(id) {
       }, 900);
       return;
     case 'bm-mida-gran':
+      bm.mida.restoreMsg = false;
       bm.mida.scale = 'gran';
       bm.phase = 'play';
       render();
@@ -714,13 +859,26 @@ action = function bmAction(id) {
         }
       }, 900);
       return;
-    case 'bm-inreves-toggle':
-      bm.inreves.flipped = !bm.inreves.flipped;
+    case 'bm-inreves-capgirem':
+      if (bm.mode !== 'inreves' || bm.phase !== 'play') return;
+      bm.inreves.flipped = true;
+      bm.inreves.sawInvertit = true;
+      bm.inreves.restoreMsg = false;
       render();
       return;
-    case 'bm-disbarats-outro':
-      bm.phase = 'outro';
+    case 'bm-inreves-normal':
+      if (bm.mode !== 'inreves' || bm.phase !== 'play') return;
+      if (bm.inreves.flipped) bm.inreves.restoreMsg = true;
+      bm.inreves.flipped = false;
       render();
+      return;
+    case 'bm-inreves-seguent':
+      if (bm.mode !== 'inreves' || bm.phase !== 'play' || !bm.inreves.sawInvertit) return;
+      bmInrevesNext();
+      return;
+    case 'bm-disbarats-seguent':
+      if (bm.mode !== 'disbarats' || bm.phase !== 'result') return;
+      bmDisbaratsNext();
       return;
     default:
       break;
