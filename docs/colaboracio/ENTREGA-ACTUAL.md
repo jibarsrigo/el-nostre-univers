@@ -14,8 +14,9 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Activitat / àmbit | Estat | Següent |
 |-------------------|--------|---------|
+| **LA BOLA MÀGICA** | **BM-1…BM-4** publicat a `main` (`?v=bola32`) · amaga, mida, inrevés, disbarats | Jose: prova tablet torre → orb |
 | **EL PETIT DETECTIU** | **24 casos** D01–D24 (revisió D16–D23) | Jose: prova tablet Pages |
-| **`main` / GitHub Pages** | Merge `desenvolupament` → `main` (03/12) · Detectiu 24 + **Màquina frases V2** | https://jibarsrigo.github.io/el-nostre-univers/ (1–5 min després del push) |
+| **`main` / GitHub Pages** | **Bola BM-1…4** (06/12) + Detectiu 24 + Màquina frases V2 | https://jibarsrigo.github.io/el-nostre-univers/ (1–5 min després del push) |
 | **Hub documentació** | Flux universal + arrancada ChatGPT | Mantenir ENTREGA/SHA després de cada push |
 | **Cua implementació Cursor** | Buida (lot revisió final ChatGPT tancat) | Nou feedback → INSTRUCCIONS |
 | **Altres jocs (Ombres, Dif, …)** | Estables a `main` | Només si nou CONTINUITAT-* i encàrrec explícit |
@@ -25,8 +26,15 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | `ae156ee` |
-| **Branca** | `main` · merge `desenvolupament` (03/12) |
+| **SHA complet** | `c841632` |
+| **Branca** | `main` · **La Bola Màgica BM-1…BM-4** (06/12) |
+
+## Changelog (LA BOLA MÀGICA BM-1…BM-4, 06/12)
+
+- Quatre modalitats jugables: **QUÈ S'AMAGA?**, **PETITS I GEGANTS**, **EL MÓN A L'INREVÉS**, **LA BOLA DELS DISBARATS**.
+- Escenari comú (cartela, stage 16:9, navegació hub); copy tancament BM-4; cache `css/bola-magica.css?v=bola32` i `js/bola-magica.js?v=bola32`.
+- Fitxers: `js/bola-magica.js`, `css/bola-magica.css`, `data/bola-magica.json`, `docs/checks_bola_magica.cjs`, `docs/bm1_viewport_playwright.js` (eina opcional).
+- Check: `node docs/checks_bola_magica.cjs`
 
 ## Changelog (LA MÀQUINA DE FER FRASES V1, 03/12)
 
