@@ -346,7 +346,7 @@ function telPlayScene() {
   const ocular = ocularSrc
     ? `<img class="tel-ocular-art" src="${ocularSrc}" alt="" decoding="async" draggable="false">`
     : '<span class="tel-vignette" aria-hidden="true"></span><span class="tel-ring" aria-hidden="true"></span>';
-  const sky = isCastell ? '' : `<div class="tel-sky-objects" aria-hidden="false">${telDiscoverHtml()}</div>`;
+  const sky = `<div class="tel-sky-objects" aria-hidden="false">${telDiscoverHtml()}</div>`;
   const revealImg = reveal
     ? `<img class="tel-castell-reveal" src="${reveal}" alt="" decoding="async" draggable="false">`
     : '';
