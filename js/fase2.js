@@ -143,7 +143,7 @@ case'pairs-level-0':case'pairs-level-1':case'pairs-level-2':case'pairs-level-3':
 case'reset-word':setupWords();render();return;
 case'reset-search':f2.find.clear();render();return;
 case'finish-library-key':f2.libraryKeySession=true;notify('HAS AGAFAT LA CLAU DAURADA!');back();return;
-case'back':if(state.place==='attic'&&typeof lxOnLeaveAttic==='function')lxOnLeaveAttic();back();return;
+case'back':if(state.place==='attic'&&typeof lxHandleBack==='function'&&lxHandleBack())return;if(state.place==='attic'&&typeof lxOnLeaveAttic==='function')lxOnLeaveAttic();back();return;
 case'library-ladder-go':goF2('attic');return;
 case'bib-forest-go':goF2('libraryForest');return;
 case'bib-forest-back':goF2('libraryForest');return;

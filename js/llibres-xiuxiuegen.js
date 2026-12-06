@@ -1,53 +1,37 @@
 'use strict';
-/* ELS LLIBRES QUE XIUXIUEGEN — v3 (pez + migas balda; hotspots sense tocar) */
+/* ELS LLIBRES QUE XIUXIUEGEN — llibres27 */
 const LX_PEIX_PLOP_MS = 650;
 const LX_PEIX_SWAP_MS = 250;
 const LX_IMG = 'imagenes/llibres-xiuxiuegen/';
 const LX_STORE_KEY = 'nostre-llibres-xiuxiuegen-v2';
-const LX_PAR = 'xMidYMid slice';
+const LX_PAR = 'xMidYMid meet';
 const LX_VB_W = 2400;
 const LX_VB_H = 1350;
 
-/* Lomos mesurats des de prestatge-tres-llibres.webp (2400×1350), llibres9 */
-const LX_SPINE_POLYS = [
-  [
-    'blau',
-    'Llibre blau',
-    [
-      [565, 418],
-      [908, 405],
-      [928, 1030],
-      [552, 1042],
-    ],
-  ],
-  [
-    'verd',
-    'Llibre verd',
-    [
-      [1045, 412],
-      [1198, 400],
-      [1185, 1020],
-      [1035, 1032],
-    ],
-  ],
-  [
-    'vermell',
-    'Llibre vermell',
-    [
-      [1465, 408],
-      [1570, 398],
-      [1575, 1015],
-      [1460, 1025],
-    ],
-  ],
+/* Franxes verticals prestatge (2400×1350) — coords unificades amb img/svg meet */
+const LX_SPINE_STRIPES = [
+  ['blau', 'Llibre blau', [528, 388, 948, 1062]],
+  ['verd', 'Llibre verd', [1018, 385, 1225, 1058]],
+  ['vermell', 'Llibre vermell', [1438, 382, 1610, 1055]],
 ];
 const LX_PAN = [1780, 480, 2340, 1020];
-const LX_LEAF = [1580, 620, 1980, 980];
-const LX_BUBBLE = [980, 380, 1420, 820];
+const LX_LEAF = [1520, 580, 2040, 1010];
+const LX_BUBBLE = [900, 330, 1500, 900];
 /* Pedreta amagada — hit pedra blava + gris (art ~1024×576 → viewBox 2400×1350) */
 const LX_PEDRETA_HIT = [1598, 923, 1804, 1031];
-const LX_IDLE_HINT_MS = 5000;
-const LX_CAPTION_PHASE_MS = 2400;
+const LX_IDLE_HINT_MIN_MS = 10000;
+const LX_IDLE_HINT_MAX_MS = 12000;
+const LX_OBSERVE_MIN_MS = 3000;
+const LX_TAP_DEBOUNCE_MS = 380;
+const LX_CARTELA_POS = {
+  default: { left: 3.5, bottom: 5, width: 93 },
+  shelf: { left: 4, bottom: 7, width: 92 },
+};
+const LX_SHELF_MEMORY_POS = {
+  engrunes: { x: 1588, y: 928, w: 168, h: 150 },
+  fulla: { x: 1290, y: 930, w: 118, h: 128 },
+  aigua: { x: 998, y: 930, w: 118, h: 128 },
+};
 const LX_RETURN_GREET_CHANCE = 0.42;
 const LX_RETURN_GREETS = {
   vermell: ['Has tornat!', 'Quina alegria!', 'Avui també cuinam?'],
@@ -55,23 +39,35 @@ const LX_RETURN_GREETS = {
   blau: ['Hola de nou!', 'Mira què tenc!', 'Vols jugar amb mi?'],
 };
 const LX_VIEW_DIALOGUE = {
-  'drac-abans': { line: 'Ai, ai... Em pica el nas!', hint: "Acosta'm el pa!" },
+  'drac-abans': {
+    dual: ['Ai, ai... Em pica el nas!', "Acosta'm el pa!"],
+    hint: "Acosta'm el pa!",
+  },
   'drac-pa': { line: 'A... A... A...' },
   'drac-estornut': { line: 'Atxim!' },
   'drac-despres': { dual: ['El meu nas fa torrades!', 'Ha, ha, ha!'] },
-  'drac-farina-amagada': { line: 'On és la farina?', hint: "M'ajudes a cercar-la?" },
+  'drac-farina-amagada': {
+    dual: ['On és la farina?', "M'ajudes a cercar-la?"],
+    hint: "M'ajudes a cercar-la?",
+  },
   'drac-farina-descoberta': { line: 'Era darrere meu!' },
   'drac-farina-sorpresa': { dual: ['Quin embolic!', 'Estic ben enfarinat!'] },
-  verd: { line: 'Tenc fred...', hint: 'On és la meva manta?' },
+  verd: { dual: ['Tenc fred...', 'On és la meva manta?'], hint: 'On és la meva manta?' },
   'verd-fulla': { line: 'Ja ve la fulla!' },
   'verd-nit': { dual: ['Mmm... Que bé!', 'Bona nit!'] },
-  'verd-foradada': { line: "Qui s'ha menjat la fulla?", hint: 'Mira bé la fulla!' },
+  'verd-foradada': {
+    dual: ["Qui s'ha menjat la fulla?", 'Mira bé la fulla!'],
+    hint: 'Mira bé la fulla!',
+  },
   'verd-eruga': { line: 'Una eruga!' },
   'verd-eruga-amics': { dual: ['Som amics!', 'Podem compartir!'] },
-  peix: { line: 'Oh! La meva pedreta!', hint: 'Toca la bombolla!' },
+  peix: { dual: ['Oh! La meva pedreta!', 'Toca la bombolla!'], hint: 'Toca la bombolla!' },
   'peix-plop': { line: 'Plop!' },
   'peix-pedreta': { dual: ['Ja la tenc!', 'Moltes gràcies!'] },
-  'peix-pedreta-amagada': { line: 'On és la pedreta blava?', hint: "M'ajudes a trobar-la?" },
+  'peix-pedreta-amagada': {
+    dual: ['On és la pedreta blava?', "M'ajudes a trobar-la?"],
+    hint: "M'ajudes a trobar-la?",
+  },
   'peix-pedreta-descoberta': { line: 'Ja la veig!' },
   'peix-pedreta-aqui': { dual: ['Aquí està!', 'Gràcies per ajudar-me!'] },
 };
@@ -89,10 +85,13 @@ const LX_IMG_SHELF_BUBBLE = 'prestatge-bombolla';
 const LX_IMG_SHELF_LEAF_FLY = 'prestatge-fulla-voladora';
 const LX_IMG_SHELF_SMOKE = 'prestatge-fum-drac';
 
-/* Cobren vida — birth at spine tops (2400×1350 art coords) */
-const LX_SHELF_LIFE_BLUE_TOP = { left: 30.7, top: 30.5 };
-const LX_SHELF_LIFE_GREEN_TOP = { left: 46.7, top: 30.1 };
-const LX_SHELF_LIFE_RED_TOP = { left: 63.2, top: 29.9 };
+function lxVbPct(x, y) {
+  return { left: (x / LX_VB_W) * 100, top: (y / LX_VB_H) * 100 };
+}
+/* Cobren vida — naixement a dalt de cada franja */
+const LX_SHELF_LIFE_BLUE_TOP = lxVbPct(738, 400);
+const LX_SHELF_LIFE_GREEN_TOP = lxVbPct(1121, 398);
+const LX_SHELF_LIFE_RED_TOP = lxVbPct(1524, 395);
 const LX_SHELF_LIFE_TYPES = ['blau', 'verd', 'vermell'];
 const LX_SHELF_LIFE_BLUE_MAX = 2;
 const LX_SHELF_LIFE_CALM_MS = [6000, 10000];
@@ -118,7 +117,7 @@ const LX_IMG_ERIC_NIT = 'eric-bona-nit-despres';
 const LX_IMG_ERIC_FORADADA = 'eric-fulla-foradada';
 const LX_IMG_ERIC_ERUGA = 'eric-eruga-descoberta';
 const LX_IMG_ERIC_AMICS = 'eric-eruga-amics';
-const LX_ERIC_ERUGA_HIT = [1340, 250, 1735, 580];
+const LX_ERIC_ERUGA_HIT = [1260, 200, 1800, 640];
 const LX_ERIC_FULLA_MS = 1100;
 const LX_ERIC_ERUGA_HOLD_MS = 1500;
 const LX_ERIC_SWAP_MS = 250;
@@ -209,6 +208,35 @@ function lxSaveStore(patch) {
   return next;
 }
 
+function lxResetVisit() {
+  f2.lxVisit = {
+    dracTorrada: false,
+    dracFarina: false,
+    peixBubble: false,
+    peixPedreta: false,
+    ericManta: false,
+    ericEruga: false,
+    sixCelebrated: false,
+  };
+}
+
+function lxVisitEnsure() {
+  if (!f2.lxVisit) lxResetVisit();
+  return f2.lxVisit;
+}
+
+function lxVisitDoneCount() {
+  const v = lxVisitEnsure();
+  return [
+    v.dracTorrada,
+    v.dracFarina,
+    v.peixBubble,
+    v.peixPedreta,
+    v.ericManta,
+    v.ericEruga,
+  ].filter(Boolean).length;
+}
+
 function lxEnsure() {
   const stored = lxLoadStore();
   if (!f2.lx) {
@@ -219,6 +247,11 @@ function lxEnsure() {
       introDone: false,
       seqLock: false,
       hintTarget: null,
+      dialogueState: 'reading',
+      captionPhase: 0,
+      captionHint: false,
+      observeReadyAt: 0,
+      lastTapAt: 0,
       debug: lxDebugOn(),
       dracComplete: !!stored.dracComplete,
       ericComplete: !!stored.ericComplete,
@@ -226,9 +259,10 @@ function lxEnsure() {
     };
   }
   f2.lx.debug = lxDebugOn();
-  f2.lx.dracComplete = !!lxLoadStore().dracComplete;
-  f2.lx.ericComplete = !!lxLoadStore().ericComplete;
-  f2.lx.peixComplete = !!lxLoadStore().peixComplete;
+  const st = lxLoadStore();
+  f2.lx.dracComplete = !!(st.dracTorradaComplete || st.dracFarinaComplete || st.dracComplete);
+  f2.lx.ericComplete = !!(st.ericMantaComplete || st.ericErugaComplete || st.ericComplete);
+  f2.lx.peixComplete = !!(st.peixBubbleComplete || st.peixPedretaComplete || st.peixComplete);
   return f2.lx;
 }
 
@@ -317,6 +351,10 @@ function lxClearTimers() {
     clearTimeout(f2.lxCaptionPhaseTimer);
     f2.lxCaptionPhaseTimer = 0;
   }
+  if (f2.lxObserveTimer) {
+    clearTimeout(f2.lxObserveTimer);
+    f2.lxObserveTimer = 0;
+  }
   lxShelfLifeStop();
   const lx = f2.lx;
   if (lx) lx.seqLock = false;
@@ -324,6 +362,11 @@ function lxClearTimers() {
 
 function lxRand(min, max) {
   return min + Math.random() * (max - min);
+}
+
+function lxHoldMs(ms, view) {
+  if (lxReducedMotion()) return Math.min(120, ms);
+  return lxObserveScene(view) ? Math.max(ms, LX_OBSERVE_MIN_MS) : ms;
 }
 
 function lxShelfLifeCanRun() {
@@ -411,7 +454,7 @@ function lxShelfLifeSpawnBlau() {
   if (!layer) return false;
   const birthX = LX_SHELF_LIFE_BLUE_TOP.left + lxRand(-1.2, 1.2);
   const birthY = LX_SHELF_LIFE_BLUE_TOP.top + lxRand(-0.6, 0.6);
-  const sizePct = lxRand(2.5, 4);
+  const sizePct = lxRand(3.2, 5.2);
   const risePct = lxRand(12, 16);
   const driftPct = lxRand(-2.5, 2.5);
   const dur = lxRand(2.5, 3.5);
@@ -451,7 +494,7 @@ function lxShelfLifeSpawnVerd() {
   if (!layer) return false;
   const birthX = LX_SHELF_LIFE_GREEN_TOP.left + lxRand(-1, 1);
   const birthY = LX_SHELF_LIFE_GREEN_TOP.top + lxRand(-0.5, 0.5);
-  const sizePct = lxRand(3, 4);
+  const sizePct = lxRand(3.8, 5.4);
   const dur = lxRand(4, 5);
   const drift = lxRand(5, 8) * (Math.random() < 0.5 ? -1 : 1);
   const op0 = lxRand(0.78, 0.92);
@@ -495,8 +538,8 @@ function lxShelfLifeSpawnVermell() {
   if (!layer) return false;
   const birthX = LX_SHELF_LIFE_RED_TOP.left + lxRand(-0.9, 0.9);
   const birthY = LX_SHELF_LIFE_RED_TOP.top + lxRand(-0.5, 0.5);
-  const w0 = lxRand(2.4, 2.6);
-  const w1 = lxRand(6, 7);
+  const w0 = lxRand(3, 3.4);
+  const w1 = lxRand(7.5, 8.8);
   const rise = lxRand(10, 14);
   const drift = lxRand(-1.8, 1.8);
   const dur = lxRand(3.5, 4.5);
@@ -588,6 +631,123 @@ function lxShelfLifeSync() {
   lxShelfLifeStart();
 }
 
+function lxImgCacheEnsure() {
+  if (!f2.lxImgCache) f2.lxImgCache = {};
+  return f2.lxImgCache;
+}
+
+function lxPreloadFile(name) {
+  const cache = lxImgCacheEnsure();
+  const url = lxImg(name);
+  if (cache[url]?.loaded) return Promise.resolve();
+  if (cache[url]?.promise) return cache[url].promise;
+  cache[url] = cache[url] || {};
+  cache[url].promise = new Promise((resolve) => {
+    const img = new Image();
+    img.decoding = 'async';
+    img.onload = () => {
+      cache[url].loaded = true;
+      resolve();
+    };
+    img.onerror = () => resolve();
+    img.src = url;
+  });
+  return cache[url].promise;
+}
+
+function lxPreloadNames(names) {
+  return Promise.all(names.map((n) => lxPreloadFile(n)));
+}
+
+function lxViewImgFile(view) {
+  switch (view) {
+    case 'peix':
+      return LX_IMG_PEIX;
+    case 'peix-plop':
+      return LX_IMG_PEIX_PLOP;
+    case 'peix-pedreta':
+    case 'peix-pedreta-aqui':
+      return LX_IMG_PEIX_PEDRETA;
+    case 'peix-pedreta-amagada':
+      return LX_IMG_PEIX_AMAGADA;
+    case 'peix-pedreta-descoberta':
+      return LX_IMG_PEIX_DESCOBERTA;
+    case 'verd':
+      return LX_IMG_ERIC;
+    case 'verd-fulla':
+      return LX_IMG_ERIC_FULLA;
+    case 'verd-nit':
+      return LX_IMG_ERIC_NIT;
+    case 'verd-foradada':
+      return LX_IMG_ERIC_FORADADA;
+    case 'verd-eruga':
+      return LX_IMG_ERIC_ERUGA;
+    case 'verd-eruga-amics':
+      return LX_IMG_ERIC_AMICS;
+    case 'drac-abans':
+      return LX_IMG_DRAC1;
+    case 'drac-pa':
+      return LX_IMG_DRAC_PA;
+    case 'drac-estornut':
+      return LX_IMG_DRAC2;
+    case 'drac-despres':
+      return LX_IMG_DRAC3;
+    case 'drac-farina-amagada':
+      return LX_IMG_DRAC_FARINA_AMAGADA;
+    case 'drac-farina-descoberta':
+      return LX_IMG_DRAC_FARINA_DESCOBERTA;
+    case 'drac-farina-sorpresa':
+      return LX_IMG_DRAC_FARINA_SORPRESA;
+    case 'shelf':
+      return LX_IMG_SHELF;
+    default:
+      return LX_IMG_SHELF;
+  }
+}
+
+function lxAdventurePreloadList(spine) {
+  if (spine === 'vermell') {
+    return [
+      LX_IMG_DRAC1,
+      LX_IMG_DRAC_PA,
+      LX_IMG_DRAC2,
+      LX_IMG_DRAC3,
+      LX_IMG_DRAC_FARINA_AMAGADA,
+      LX_IMG_DRAC_FARINA_DESCOBERTA,
+      LX_IMG_DRAC_FARINA_SORPRESA,
+    ];
+  }
+  if (spine === 'verd') {
+    return [
+      LX_IMG_ERIC,
+      LX_IMG_ERIC_FULLA,
+      LX_IMG_ERIC_NIT,
+      LX_IMG_ERIC_FORADADA,
+      LX_IMG_ERIC_ERUGA,
+      LX_IMG_ERIC_AMICS,
+    ];
+  }
+  return [
+    LX_IMG_PEIX,
+    LX_IMG_PEIX_PLOP,
+    LX_IMG_PEIX_PEDRETA,
+    LX_IMG_PEIX_AMAGADA,
+    LX_IMG_PEIX_DESCOBERTA,
+  ];
+}
+
+function lxObserveScene(view) {
+  return new Set([
+    'drac-pa',
+    'drac-estornut',
+    'drac-farina-descoberta',
+    'peix-plop',
+    'peix-pedreta-descoberta',
+    'verd-fulla',
+    'verd-eruga',
+  ]).has(view);
+}
+
 function lxPreloadArt() {
   if (f2.lxPreloaded) return;
   f2.lxPreloaded = true;
@@ -612,22 +772,41 @@ function lxPreloadArt() {
     img.decoding = 'async';
     img.src = lxImg(name);
   });
-  LX_PRELOAD.forEach((name) => {
-    const img = new Image();
-    img.decoding = 'async';
-    img.src = lxImg(name);
-  });
+  lxPreloadNames(LX_PRELOAD);
 }
 
 const LX_HIT_VIS = ' fill="transparent" stroke="none" stroke-width="0"';
 
+function lxHitDebugLabel(x1, y1, x2, y2, label) {
+  const cx = (x1 + x2) / 2;
+  const cy = (y1 + y2) / 2;
+  return `<text class="lx-hit-label" x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="middle" aria-hidden="true">${strip(label)}</text>`;
+}
+
 function lxSpineDebugLabels() {
   if (!lxEnsure().debug) return '';
-  return LX_SPINE_POLYS.map(([, label, pts]) => {
-    const cx = pts.reduce((s, p) => s + p[0], 0) / pts.length;
-    const cy = pts.reduce((s, p) => s + p[1], 0) / pts.length;
-    return `<text class="lx-hit-label" x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="middle" aria-hidden="true">${strip(label)}</text>`;
-  }).join('');
+  return LX_SPINE_STRIPES.map(([, label, rect]) =>
+    lxHitDebugLabel(rect[0], rect[1], rect[2], rect[3], label)
+  ).join('');
+}
+
+function lxDebugExtraHits() {
+  if (!lxEnsure().debug) return '';
+  const parts = [];
+  const add = (spec, attr, val) => {
+    const [, label, x1, y1, x2, y2] = spec;
+    parts.push(lxHitDebugLabel(x1, y1, x2, y2, label));
+    parts.push(
+      `<rect class="lx-hit lx-hit--debug-extra" data-${attr}="${val}" x="${x1}" y="${y1}" width="${x2 - x1}" height="${y2 - y1}" fill="rgba(255,220,120,.28)" stroke="rgba(255,240,200,.9)" stroke-width="2" pointer-events="none"></rect>`
+    );
+  };
+  add(['pa', 'El pa', ...LX_PAN], 'lx-pan', '1');
+  add(['fulla', 'La fulla', ...LX_LEAF], 'lx-leaf', '1');
+  add(['bombolla', 'La bombolla', ...LX_BUBBLE], 'lx-bubble', '1');
+  add(['pedreta', 'La pedreta blava', ...LX_PEDRETA_HIT], 'lx-pedreta-stone', '1');
+  add(['eruga', 'La fulla i les antenes', ...LX_ERIC_ERUGA_HIT], 'lx-eric-eruga', '1');
+  add(['farina', 'El bol, la pala i la cua', ...LX_FARINA_HIT], 'lx-drac-farina', '1');
+  return parts.join('');
 }
 
 function lxHitRect([, label, x1, y1, x2, y2], dataAttr, dataVal) {
@@ -642,7 +821,18 @@ function lxHitPolygon([, label, pts], dataAttr, dataVal) {
 }
 
 function lxSpineHits() {
-  return LX_SPINE_POLYS.map((s) => lxHitPolygon(s, 'lx-spine', s[0])).join('') + lxSpineDebugLabels();
+  const dbg = lxEnsure().debug;
+  const stripes = LX_SPINE_STRIPES.map(([id, label, rect]) => {
+    const fill = dbg
+      ? id === 'blau'
+        ? ' fill="rgba(80,150,255,.35)" stroke="rgba(120,200,255,.95)" stroke-width="2"'
+        : id === 'verd'
+          ? ' fill="rgba(80,200,100,.35)" stroke="rgba(140,255,160,.95)" stroke-width="2"'
+          : ' fill="rgba(255,100,90,.35)" stroke="rgba(255,160,140,.95)" stroke-width="2"'
+      : LX_HIT_VIS;
+    return lxHitRect([id, label, ...rect], 'lx-spine', id).replace(LX_HIT_VIS, fill);
+  }).join('');
+  return stripes + lxSpineDebugLabels();
 }
 
 function lxPanRect() {
@@ -682,8 +872,10 @@ function lxFarinaHitRect() {
 }
 
 function lxGreenOpenAdventure() {
+  const v = lxVisitEnsure();
+  if (!v.ericManta) return 'manta';
+  if (!v.ericEruga) return 'eruga';
   const s = lxLoadStore();
-  if (!s.ericMantaComplete) return 'manta';
   const cur = s.ericGreenNext === 'eruga' ? 'eruga' : 'manta';
   lxSaveStore({ ericGreenNext: cur === 'manta' ? 'eruga' : 'manta' });
   return cur;
@@ -700,9 +892,11 @@ function lxRedFarinaReady() {
 }
 
 function lxRedOpenAdventure() {
+  const v = lxVisitEnsure();
+  if (!v.dracTorrada) return 'torrada';
+  if (!v.dracFarina && lxRedFarinaReady()) return 'farina';
+  if (!v.dracFarina) return 'torrada';
   const s = lxLoadStore();
-  if (!s.dracTorradaComplete) return 'torrada';
-  if (!lxRedFarinaReady()) return 'torrada';
   const cur = s.dracRedNext === 'farina' ? 'farina' : 'torrada';
   lxSaveStore({ dracRedNext: cur === 'torrada' ? 'farina' : 'torrada' });
   return cur;
@@ -714,8 +908,10 @@ function lxRedOpenView(advKey) {
 }
 
 function lxBlueOpenAdventure() {
+  const v = lxVisitEnsure();
+  if (!v.peixBubble) return 'bubble';
+  if (!v.peixPedreta) return 'pedreta';
   const s = lxLoadStore();
-  if (!s.peixBubbleComplete) return 'bubble';
   const cur = s.peixBlueNext === 'pedreta' ? 'pedreta' : 'bubble';
   lxSaveStore({ peixBlueNext: cur === 'bubble' ? 'pedreta' : 'bubble' });
   return cur;
@@ -725,22 +921,72 @@ function lxBlueOpenView(advKey) {
   return LX_BLUE_ADV[advKey]?.open || LX_BLUE_ADV.bubble.open;
 }
 
-function lxShelfMemImg(cls, file) {
-  return `<img class="lx-shelf-memory ${cls}" src="${lxImg(file)}" alt="" draggable="false" decoding="async" loading="eager">`;
+function lxShelfMemImg(cls, file, state) {
+  const key = cls.replace('lx-shelf-memory--', '');
+  const p = LX_SHELF_MEMORY_POS[key];
+  if (!p) return '';
+  const l = (p.x / LX_VB_W) * 100;
+  const t = (p.y / LX_VB_H) * 100;
+  const w = (p.w / LX_VB_W) * 100;
+  return `<img class="lx-shelf-memory ${cls} lx-shelf-memory--${state}" src="${lxImg(file)}" alt="" draggable="false" decoding="async" loading="eager" style="left:${l}%;top:${t}%;width:${w}%">`;
+}
+
+function lxShelfMemoryState(spine) {
+  const v = lxVisitEnsure();
+  const s = lxLoadStore();
+  if (spine === 'vermell') {
+    const done =
+      (s.dracTorradaComplete && s.dracFarinaComplete) || (v.dracTorrada && v.dracFarina);
+    const seen =
+      s.dracTorradaComplete ||
+      s.dracFarinaComplete ||
+      s.dracComplete ||
+      v.dracTorrada ||
+      v.dracFarina;
+    if (done) return 'full';
+    if (seen) return 'seen';
+    return '';
+  }
+  if (spine === 'verd') {
+    const done =
+      (s.ericMantaComplete && s.ericErugaComplete) || (v.ericManta && v.ericEruga);
+    const seen =
+      s.ericMantaComplete ||
+      s.ericErugaComplete ||
+      s.ericComplete ||
+      v.ericManta ||
+      v.ericEruga;
+    if (done) return 'full';
+    if (seen) return 'seen';
+    return '';
+  }
+  const done =
+    (s.peixBubbleComplete && s.peixPedretaComplete) || (v.peixBubble && v.peixPedreta);
+  const seen =
+    s.peixBubbleComplete ||
+    s.peixPedretaComplete ||
+    s.peixComplete ||
+    v.peixBubble ||
+    v.peixPedreta;
+  if (done) return 'full';
+  if (seen) return 'seen';
+  return '';
 }
 
 function lxShelfMemoriesLayer() {
-  const lx = lxEnsure();
   const art = lxArtFlags();
   const parts = [];
-  if (lx.dracComplete) {
-    parts.push(lxShelfMemImg('lx-shelf-memory--engrunes', LX_IMG_SHELF_ENGRUNES));
+  const red = lxShelfMemoryState('vermell');
+  if (red && art.engrunes !== false) {
+    parts.push(lxShelfMemImg('lx-shelf-memory--engrunes', LX_IMG_SHELF_ENGRUNES, red));
   }
-  if (lx.ericComplete) {
-    parts.push(lxShelfMemImg('lx-shelf-memory--fulla', LX_IMG_SHELF_FULLA));
+  const green = lxShelfMemoryState('verd');
+  if (green && art.fulla !== false) {
+    parts.push(lxShelfMemImg('lx-shelf-memory--fulla', LX_IMG_SHELF_FULLA, green));
   }
-  if (lx.peixComplete) {
-    parts.push(lxShelfMemImg('lx-shelf-memory--aigua', LX_IMG_SHELF_AIGUA));
+  const blue = lxShelfMemoryState('blau');
+  if (blue && art.aigua !== false) {
+    parts.push(lxShelfMemImg('lx-shelf-memory--aigua', LX_IMG_SHELF_AIGUA, blue));
   }
   return parts.length ? `<div class="lx-shelf-memories" aria-hidden="true">${parts.join('')}</div>` : '';
 }
@@ -749,12 +995,68 @@ function lxIntroOverlay() {
   return `<div class="lx-intro-veil" aria-hidden="true"><span class="lx-intro-hum"></span><span class="lx-intro-flour"></span><div class="lx-intro-panel"><p class="lx-intro-q">QUI HA ESTERNUDAT?</p></div></div>`;
 }
 
+function lxAmbientFx(view) {
+  if (view.startsWith('peix')) {
+    return '<div class="lx-ambient lx-ambient--peix" aria-hidden="true"></div>';
+  }
+  if (view.startsWith('verd')) {
+    return '<div class="lx-ambient lx-ambient--eric" aria-hidden="true"></div>';
+  }
+  if (view.startsWith('drac')) {
+    return '<div class="lx-ambient lx-ambient--drac" aria-hidden="true"></div>';
+  }
+  return '';
+}
+
+function lxCartelaText() {
+  const lx = lxEnsure();
+  if (lx.sixCelebrate && lx.view === 'shelf') {
+    return 'SIS SECRETS! ELS LLIBRES VAN XIUXIUEGANT!';
+  }
+  if (lx.view === 'shelf') {
+    const t = lxShelfCaptionText();
+    if (!t) return '';
+    if (lx.returnGreet && lx.introDone && !lx.introPending) return lx.returnGreet;
+    return t.p;
+  }
+  return lxCaptionText(lx.view);
+}
+
+function lxCartelaHtml() {
+  const lx = lxEnsure();
+  const text = lxCartelaText();
+  if (!text && lx.view !== 'shelf') return '';
+  if (lx.view === 'shelf' && lx.introPending && !lx.introDone) return '';
+  const pos =
+    lx.view === 'shelf'
+      ? LX_CARTELA_POS.shelf
+      : LX_CARTELA_POS[lx.view] || LX_CARTELA_POS.default;
+  const hintCls = lx.captionHint ? ' lx-cartela--hint' : '';
+  const readCls = lx.dialogueState === 'reading' ? ' lx-cartela--reading' : '';
+  const celebrateCls = lx.sixCelebrate && lx.view === 'shelf' ? ' lx-cartela--celebrate' : '';
+  const t = String(text || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;');
+  if (!t) return '';
+  const shelfSmall =
+    lx.view === 'shelf' && !lx.captionHint && lxShelfCaptionText()?.small
+      ? `<span class="lx-cartela-sub">${lxShelfCaptionText().small}</span>`
+      : '';
+  return `<button type="button" class="lx-cartela${hintCls}${readCls}${celebrateCls}" data-lx-cartela="1" style="left:${pos.left}%;bottom:${pos.bottom}%;width:${pos.width}%" aria-live="polite"><span class="lx-cartela-text">${t}</span>${shelfSmall}</button>`;
+}
+
 function lxStageShell(view, inner, extraCls) {
   const lx = lxEnsure();
   const tr = lx.transition ? ` ${lx.transition}` : '';
   const dbg = lx.debug ? ' lx-stage--debug' : '';
   const hint = lx.hintTarget === view ? ' lx-stage--hint-active' : '';
-  return `<div class="lx-stage lx-stage--${view}${tr}${dbg}${hint}${extraCls || ''}" data-lx-view="${view}">${inner}</div>`;
+  const ambient = lxAmbientFx(view);
+  const cartela = lxCartelaHtml();
+  const readLock =
+    lx.dialogueState === 'reading' && (lxIsInteractiveOpen(view) || lxIsFinalView(view))
+      ? ' lx-stage--reading-lock'
+      : '';
+  return `<div class="lx-stage lx-stage--${view}${tr}${dbg}${hint}${readLock}${extraCls || ''}" data-lx-view="${view}">${inner}${ambient}${cartela}</div>`;
 }
 
 function lxBg(imgFile) {
@@ -769,9 +1071,10 @@ function lxShelfStage() {
   const lx = lxEnsure();
   const introCls =
     lx.introPending && !lx.introDone ? ' lx-stage--intro-ready' : lx.introDone ? ' lx-stage--intro-clue' : '';
+  const dbgHits = lx.debug ? lxDebugExtraHits() : '';
   const inner = `${lx.introPending && !lx.introDone ? lxIntroOverlay() : ''}${lxBg(
     LX_IMG_SHELF
-  )}${lxShelfMemoriesLayer()}<div class="lx-shelf-life" aria-hidden="true"></div>${lxHitSvg(lxSpineHits())}`;
+  )}${lxShelfMemoriesLayer()}<div class="lx-shelf-life" aria-hidden="true"></div>${lxHitSvg(lxSpineHits() + dbgHits)}`;
   return lxStageShell('shelf', inner, introCls);
 }
 
@@ -793,21 +1096,81 @@ function lxScheduleIntro() {
   }, 1100);
 }
 
+function lxIsFinalView(view) {
+  return [
+    'drac-despres',
+    'drac-farina-sorpresa',
+    'verd-nit',
+    'verd-eruga-amics',
+    'peix-pedreta',
+    'peix-pedreta-aqui',
+  ].includes(view);
+}
+
+function lxIsInteractiveOpen(view) {
+  return [
+    'drac-abans',
+    'drac-farina-amagada',
+    'verd',
+    'verd-foradada',
+    'peix',
+    'peix-pedreta-amagada',
+  ].includes(view);
+}
+
+function lxBeginViewDialogue(view) {
+  const lx = lxEnsure();
+  lx.dialogueState = 'reading';
+  lx.captionPhase = 0;
+  lx.captionHint = false;
+  lx.hintTarget = null;
+  lx.observeReadyAt = lxObserveScene(view) ? Date.now() + LX_OBSERVE_MIN_MS : 0;
+  const entry = LX_VIEW_DIALOGUE[view];
+  if (!entry) {
+    lx.dialogueState = 'playing';
+    return;
+  }
+  if (lxIsFinalView(view)) return;
+  if (!entry.hint && !entry.dual && entry.line) {
+    lx.dialogueState = 'playing';
+    if (lxObserveScene(view) && f2.lxObserveTimer) clearTimeout(f2.lxObserveTimer);
+    if (lxObserveScene(view)) {
+      f2.lxObserveTimer = setTimeout(() => {
+        f2.lxObserveTimer = 0;
+        if (f2.lx?.view === view && f2.lx.dialogueState === 'playing') lxScheduleIdleHint(view);
+      }, LX_OBSERVE_MIN_MS);
+    }
+    return;
+  }
+  if (!entry.dual && entry.line) {
+    lx.dialogueState = 'playing';
+  }
+}
+
+function lxCheckSixCelebration() {
+  const lx = lxEnsure();
+  const v = lxVisitEnsure();
+  if (v.sixCelebrated || lxVisitDoneCount() < 6) return;
+  v.sixCelebrated = true;
+  lx.sixCelebrate = true;
+}
+
 function lxScheduleIdleHint(target) {
   const lx = lxEnsure();
   lx.hintTarget = null;
   lx.captionHint = false;
   if (f2.lxHintTimer) clearTimeout(f2.lxHintTimer);
-  if (lx.seqLock || lx.view === 'shelf') return;
+  if (lx.seqLock || lx.view === 'shelf' || lx.dialogueState !== 'playing') return;
   const entry = LX_VIEW_DIALOGUE[target];
   if (!entry?.hint) return;
   f2.lxHintTimer = setTimeout(() => {
     f2.lxHintTimer = 0;
-    if (!f2.lx || f2.lx.view !== target || f2.lx.seqLock) return;
+    if (!f2.lx || f2.lx.view !== target || f2.lx.seqLock || f2.lx.dialogueState !== 'playing')
+      return;
     f2.lx.hintTarget = target;
     f2.lx.captionHint = true;
     if (state.place === 'attic') render();
-  }, lxReducedMotion() ? 1200 : LX_IDLE_HINT_MS);
+  }, lxRand(LX_IDLE_HINT_MIN_MS, LX_IDLE_HINT_MAX_MS));
 }
 
 function lxStoryLine(text) {
@@ -841,21 +1204,34 @@ function lxCaptionText(view) {
   return entry.line || '';
 }
 
-function lxSyncCaptionPhase() {
+function lxAdvanceDialogue() {
   const lx = lxEnsure();
+  const now = Date.now();
+  if (now - (lx.lastTapAt || 0) < LX_TAP_DEBOUNCE_MS) return false;
+  if (lx.seqLock || lx.view === 'shelf') return false;
+  if (lx.observeReadyAt && now < lx.observeReadyAt) return false;
+  lx.lastTapAt = now;
   const entry = LX_VIEW_DIALOGUE[lx.view];
-  if (!entry?.dual) return;
-  if (lx.captionPhase >= 1 || f2.lxCaptionPhaseTimer) return;
-  const viewNow = lx.view;
-  const ms = lxReducedMotion() ? 120 : LX_CAPTION_PHASE_MS;
-  f2.lxCaptionPhaseTimer = setTimeout(() => {
-    f2.lxCaptionPhaseTimer = 0;
-    if (!f2.lx || f2.lx.view !== viewNow) return;
-    if (!LX_VIEW_DIALOGUE[viewNow]?.dual) return;
-    f2.lx.captionPhase = 1;
+  if (lx.captionHint) {
+    lx.captionHint = false;
+    lx.hintTarget = null;
     if (state.place === 'attic') render();
-  }, ms);
+    return true;
+  }
+  if (lx.dialogueState !== 'reading' || !entry) return false;
+  if (entry.dual && lx.captionPhase < 1) {
+    lx.captionPhase = 1;
+    if (state.place === 'attic') render();
+    return true;
+  }
+  lx.dialogueState = 'playing';
+  if (lxIsInteractiveOpen(lx.view)) lxScheduleIdleHint(lx.view);
+  if (lxIsFinalView(lx.view)) lxCheckSixCelebration();
+  if (state.place === 'attic') render();
+  return true;
 }
+
+function lxSyncCaptionPhase() {}
 
 function lxResetCaptionState() {
   const lx = lxEnsure();
@@ -881,19 +1257,24 @@ function lxTransitionTo(view, transition, afterMs, fn) {
   lxResetCaptionState();
   lx.transition = transition || '';
   lx.view = view;
-  if (typeof fn === 'function') fn();
-  if (ms <= 0) {
-    lx.transition = '';
-    if (state.place === 'attic') render();
-    return;
-  }
+  lxBeginViewDialogue(view);
+  const nextFile = lxViewImgFile(view);
   if (state.place === 'attic') render();
-  if (f2.lxTransitionTimer) clearTimeout(f2.lxTransitionTimer);
-  f2.lxTransitionTimer = setTimeout(() => {
-    f2.lxTransitionTimer = 0;
-    if (f2.lx) f2.lx.transition = '';
+  lxPreloadFile(nextFile).then(() => {
+    if (typeof fn === 'function') fn();
     if (state.place === 'attic') render();
-  }, ms);
+    if (ms <= 0) {
+      lx.transition = '';
+      if (state.place === 'attic') render();
+      return;
+    }
+    if (f2.lxTransitionTimer) clearTimeout(f2.lxTransitionTimer);
+    f2.lxTransitionTimer = setTimeout(() => {
+      f2.lxTransitionTimer = 0;
+      if (f2.lx) f2.lx.transition = '';
+      if (state.place === 'attic') render();
+    }, ms);
+  });
 }
 
 function lxShelfCaptionText() {
@@ -911,88 +1292,42 @@ function lxShelfCaptionText() {
   return { p: 'TRIA UN LLIBRE!', small: '' };
 }
 
+function lxBtnShelf() {
+  return `<button type="button" class="f2-btn f2-btn--lx-lilac" data-action="lx-shelf">TORNA ALS LLIBRES</button>`;
+}
+
+function lxFinalActions(replayAct) {
+  const lx = lxEnsure();
+  if (lx.dialogueState !== 'playing') return '';
+  return f2btnPri('UN ALTRE COP?', replayAct) + lxBtnShelf();
+}
+
 function lxCaptionAndActions() {
   const lx = lxEnsure();
-  let caption = '';
-  let actions = bibBackBtn();
-
+  let actions = '';
   switch (lx.view) {
-    case 'shelf': {
-      const t = lxShelfCaptionText();
-      caption = lxStoryLine(t.p) + (t.small ? `<small>${t.small}</small>` : '');
-      break;
-    }
-    case 'peix':
-    case 'peix-plop':
     case 'peix-pedreta':
-    case 'peix-pedreta-amagada':
-    case 'peix-pedreta-descoberta':
+      actions = lxFinalActions('lx-peix-replay');
+      break;
     case 'peix-pedreta-aqui':
-      caption = lxStoryLine(lxCaptionText(lx.view));
-      if (lx.view === 'peix') actions = f2btnSec('TORNA AL PRESTATGE', 'lx-shelf') + actions;
-      else if (lx.view === 'peix-plop' || lx.view === 'peix-pedreta-descoberta') actions = '';
-      else if (lx.view === 'peix-pedreta')
-        actions =
-          f2btnPri('UN ALTRE COP?', 'lx-peix-replay') +
-          f2btnSec('TORNA AL PRESTATGE', 'lx-shelf') +
-          bibBackBtn();
-      else if (lx.view === 'peix-pedreta-amagada')
-        actions = f2btnSec('TORNA AL PRESTATGE', 'lx-shelf') + bibBackBtn();
-      else if (lx.view === 'peix-pedreta-aqui')
-        actions =
-          f2btnPri('UN ALTRE COP?', 'lx-peix-pedreta-replay') +
-          f2btnSec('TORNA AL PRESTATGE', 'lx-shelf') +
-          bibBackBtn();
+      actions = lxFinalActions('lx-peix-pedreta-replay');
       break;
-    case 'verd':
-    case 'verd-fulla':
     case 'verd-nit':
-    case 'verd-foradada':
-    case 'verd-eruga':
-    case 'verd-eruga-amics':
-      caption = lxStoryLine(lxCaptionText(lx.view));
-      if (lx.view === 'verd') actions = f2btnSec('TORNA AL PRESTATGE', 'lx-shelf') + actions;
-      else if (lx.view === 'verd-fulla' || lx.view === 'verd-eruga') actions = '';
-      else if (lx.view === 'verd-nit')
-        actions =
-          f2btnPri('UN ALTRE COP?', 'lx-eric-replay') +
-          f2btnSec('TORNA AL PRESTATGE', 'lx-shelf') +
-          bibBackBtn();
-      else if (lx.view === 'verd-foradada')
-        actions = f2btnSec('TORNA AL PRESTATGE', 'lx-shelf') + bibBackBtn();
-      else if (lx.view === 'verd-eruga-amics')
-        actions =
-          f2btnPri('UN ALTRE COP?', 'lx-eric-eruga-replay') +
-          f2btnSec('TORNA AL PRESTATGE', 'lx-shelf') +
-          bibBackBtn();
+      actions = lxFinalActions('lx-eric-replay');
       break;
-    case 'drac-abans':
-    case 'drac-pa':
-    case 'drac-estornut':
+    case 'verd-eruga-amics':
+      actions = lxFinalActions('lx-eric-eruga-replay');
+      break;
     case 'drac-despres':
-    case 'drac-farina-amagada':
-    case 'drac-farina-descoberta':
+      actions = lxFinalActions('lx-drac-replay');
+      break;
     case 'drac-farina-sorpresa':
-      caption = lxStoryLine(lxCaptionText(lx.view));
-      if (lx.view === 'drac-abans' || lx.view === 'drac-farina-amagada')
-        actions = f2btnSec('TORNA AL PRESTATGE', 'lx-shelf') + bibBackBtn();
-      else if (lx.view === 'drac-pa' || lx.view === 'drac-estornut' || lx.view === 'drac-farina-descoberta')
-        actions = '';
-      else if (lx.view === 'drac-despres')
-        actions =
-          f2btnPri('UN ALTRE COP?', 'lx-drac-replay') +
-          f2btnSec('TORNA AL PRESTATGE', 'lx-shelf') +
-          bibBackBtn();
-      else if (lx.view === 'drac-farina-sorpresa')
-        actions =
-          f2btnPri('UN ALTRE COP?', 'lx-drac-farina-replay') +
-          f2btnSec('TORNA AL PRESTATGE', 'lx-shelf') +
-          bibBackBtn();
+      actions = lxFinalActions('lx-drac-farina-replay');
       break;
     default:
       break;
   }
-  return { caption, actions };
+  return { caption: '', actions };
 }
 
 function lxStageHtml() {
@@ -1064,40 +1399,36 @@ function lxOpenSpine(id) {
   if (lx.seqLock || lx.view !== 'shelf') return;
   lxClearTimers();
   lx.hintTarget = null;
+  lx.sixCelebrate = false;
   lx.openSpine = id;
   lx.returnGreet = lxPickReturnGreet(id);
+  lxPreloadNames(lxAdventurePreloadList(id));
   if (id === 'blau') {
     const openMs = lxReducedMotion() ? 0 : 420;
     const adv = lxBlueOpenAdventure();
     f2.lx.blueAdventure = adv;
     const openView = lxBlueOpenView(adv);
-    lxTransitionTo(openView, 'lx-transition--open-book', openMs, () =>
-      lxScheduleIdleHint(openView)
-    );
+    lxTransitionTo(openView, 'lx-transition--open-book', openMs);
     return;
   }
   if (id === 'verd') {
     const adv = lxGreenOpenAdventure();
     f2.lx.greenAdventure = adv;
     const openView = lxGreenOpenView(adv);
-    lxTransitionTo(openView, 'lx-transition--open-book', 480, () =>
-      lxScheduleIdleHint(openView)
-    );
+    lxTransitionTo(openView, 'lx-transition--open-book', 480);
     return;
   }
   if (id === 'vermell') {
     const adv = lxRedOpenAdventure();
     f2.lx.redAdventure = adv;
     const openView = lxRedOpenView(adv);
-    lxTransitionTo(openView, 'lx-transition--open-book', 480, () =>
-      lxScheduleIdleHint(openView)
-    );
+    lxTransitionTo(openView, 'lx-transition--open-book', 480);
   }
 }
 
 function lxPanTap() {
   const lx = lxEnsure();
-  if (lx.view !== 'drac-abans' || lx.seqLock) return;
+  if (lx.view !== 'drac-abans' || lx.seqLock || lx.dialogueState !== 'playing') return;
   lxClearReturnGreet();
   lx.seqLock = true;
   lx.hintTarget = null;
@@ -1105,12 +1436,12 @@ function lxPanTap() {
   if (f2.lxSneezeTimer) clearTimeout(f2.lxSneezeTimer);
   const swap = lxReducedMotion() ? 0 : LX_DRAC_SWAP_MS;
   lxTransitionTo('drac-pa', 'lx-transition--swap-img', swap);
-  const paHold = lxReducedMotion() ? 60 : LX_DRAC_PA_MS;
+  const paHold = lxHoldMs(LX_DRAC_PA_MS, 'drac-pa');
   f2.lxDracPaTimer = setTimeout(() => {
     f2.lxDracPaTimer = 0;
     if (!f2.lx || f2.lx.view !== 'drac-pa') return;
     lxTransitionTo('drac-estornut', 'lx-transition--swap-img', swap);
-    const sneezeHold = lxReducedMotion() ? 200 : LX_DRAC_SNEEZE_MS;
+    const sneezeHold = lxHoldMs(LX_DRAC_SNEEZE_MS, 'drac-estornut');
     f2.lxSneezeTimer = setTimeout(() => {
       f2.lxSneezeTimer = 0;
       if (!f2.lx || f2.lx.view !== 'drac-estornut') return;
@@ -1122,6 +1453,8 @@ function lxPanTap() {
           dracComplete: true,
           dracRedNext: 'farina',
         });
+        lxVisitEnsure().dracTorrada = true;
+        lxCheckSixCelebration();
         f2.lx.seqLock = false;
       });
       if (state.place === 'attic') render();
@@ -1132,14 +1465,14 @@ function lxPanTap() {
 
 function lxLeafTap() {
   const lx = lxEnsure();
-  if (lx.view !== 'verd' || lx.seqLock) return;
+  if (lx.view !== 'verd' || lx.seqLock || lx.dialogueState !== 'playing') return;
   lxClearReturnGreet();
   lx.seqLock = true;
   lx.hintTarget = null;
   if (f2.lxEricTimer) clearTimeout(f2.lxEricTimer);
   const swap = lxReducedMotion() ? 0 : LX_ERIC_SWAP_MS;
   lxTransitionTo('verd-fulla', 'lx-transition--swap-img', swap);
-  const hold = lxReducedMotion() ? 80 : LX_ERIC_FULLA_MS;
+  const hold = lxHoldMs(LX_ERIC_FULLA_MS, 'verd-fulla');
   f2.lxEricTimer = setTimeout(() => {
     f2.lxEricTimer = 0;
     if (!f2.lx || f2.lx.view !== 'verd-fulla') return;
@@ -1151,6 +1484,8 @@ function lxLeafTap() {
         ericComplete: true,
         ericGreenNext: 'eruga',
       });
+      lxVisitEnsure().ericManta = true;
+      lxCheckSixCelebration();
       f2.lx.seqLock = false;
     });
     if (state.place === 'attic') render();
@@ -1159,7 +1494,7 @@ function lxLeafTap() {
 
 function lxFarinaTap() {
   const lx = lxEnsure();
-  if (lx.view !== 'drac-farina-amagada' || lx.seqLock) return;
+  if (lx.view !== 'drac-farina-amagada' || lx.seqLock || lx.dialogueState !== 'playing') return;
   lxClearReturnGreet();
   lx.seqLock = true;
   lx.hintTarget = null;
@@ -1167,7 +1502,7 @@ function lxFarinaTap() {
   if (f2.lxDracFarinaTimer) clearTimeout(f2.lxDracFarinaTimer);
   const swap = lxReducedMotion() ? 0 : LX_DRAC_FARINA_SWAP_MS;
   lxTransitionTo('drac-farina-descoberta', 'lx-transition--swap-img', swap);
-  const hold = lxReducedMotion() ? 80 : LX_DRAC_FARINA_HOLD_MS;
+  const hold = lxHoldMs(LX_DRAC_FARINA_HOLD_MS, 'drac-farina-descoberta');
   f2.lxDracFarinaTimer = setTimeout(() => {
     f2.lxDracFarinaTimer = 0;
     if (!f2.lx || f2.lx.view !== 'drac-farina-descoberta') return;
@@ -1179,6 +1514,8 @@ function lxFarinaTap() {
         dracComplete: true,
         dracRedNext: 'torrada',
       });
+      lxVisitEnsure().dracFarina = true;
+      lxCheckSixCelebration();
       f2.lx.seqLock = false;
     });
     if (state.place === 'attic') render();
@@ -1188,7 +1525,7 @@ function lxFarinaTap() {
 
 function lxEricErugaTap() {
   const lx = lxEnsure();
-  if (lx.view !== 'verd-foradada' || lx.seqLock) return;
+  if (lx.view !== 'verd-foradada' || lx.seqLock || lx.dialogueState !== 'playing') return;
   lxClearReturnGreet();
   lx.seqLock = true;
   lx.hintTarget = null;
@@ -1196,7 +1533,7 @@ function lxEricErugaTap() {
   if (f2.lxEricErugaTimer) clearTimeout(f2.lxEricErugaTimer);
   const swap = lxReducedMotion() ? 0 : LX_ERIC_SWAP_MS;
   lxTransitionTo('verd-eruga', 'lx-transition--swap-img', swap);
-  const hold = lxReducedMotion() ? 80 : LX_ERIC_ERUGA_HOLD_MS;
+  const hold = lxHoldMs(LX_ERIC_ERUGA_HOLD_MS, 'verd-eruga');
   f2.lxEricErugaTimer = setTimeout(() => {
     f2.lxEricErugaTimer = 0;
     if (!f2.lx || f2.lx.view !== 'verd-eruga') return;
@@ -1208,6 +1545,8 @@ function lxEricErugaTap() {
         ericComplete: true,
         ericGreenNext: 'manta',
       });
+      lxVisitEnsure().ericEruga = true;
+      lxCheckSixCelebration();
       f2.lx.seqLock = false;
     });
     if (state.place === 'attic') render();
@@ -1217,14 +1556,14 @@ function lxEricErugaTap() {
 
 function lxBubbleTap() {
   const lx = lxEnsure();
-  if (lx.view !== 'peix' || lx.seqLock) return;
+  if (lx.view !== 'peix' || lx.seqLock || lx.dialogueState !== 'playing') return;
   lxClearReturnGreet();
   lx.seqLock = true;
   lx.hintTarget = null;
   if (f2.lxPeixTimer) clearTimeout(f2.lxPeixTimer);
   const swap = lxReducedMotion() ? 0 : LX_PEIX_SWAP_MS;
   lxTransitionTo('peix-plop', 'lx-transition--swap-img', swap);
-  const plopHold = lxReducedMotion() ? 120 : LX_PEIX_PLOP_MS;
+  const plopHold = lxHoldMs(LX_PEIX_PLOP_MS, 'peix-plop');
   f2.lxPeixTimer = setTimeout(() => {
     f2.lxPeixTimer = 0;
     if (!f2.lx || f2.lx.view !== 'peix-plop') return;
@@ -1236,6 +1575,8 @@ function lxBubbleTap() {
         peixComplete: true,
         peixBlueNext: 'pedreta',
       });
+      lxVisitEnsure().peixBubble = true;
+      lxCheckSixCelebration();
       f2.lx.seqLock = false;
       if (state.place === 'attic') render();
     });
@@ -1245,7 +1586,7 @@ function lxBubbleTap() {
 
 function lxPedretaStoneTap() {
   const lx = lxEnsure();
-  if (lx.view !== 'peix-pedreta-amagada' || lx.seqLock) return;
+  if (lx.view !== 'peix-pedreta-amagada' || lx.seqLock || lx.dialogueState !== 'playing') return;
   lxClearReturnGreet();
   lx.seqLock = true;
   lx.hintTarget = null;
@@ -1253,7 +1594,7 @@ function lxPedretaStoneTap() {
   if (f2.lxPeixPedretaTimer) clearTimeout(f2.lxPeixPedretaTimer);
   const swap = lxReducedMotion() ? 0 : LX_PEIX_SWAP_MS;
   lxTransitionTo('peix-pedreta-descoberta', 'lx-transition--swap-img', swap);
-  const hold = lxReducedMotion() ? 80 : LX_PEIX_DESCOBERTA_MS;
+  const hold = lxHoldMs(LX_PEIX_DESCOBERTA_MS, 'peix-pedreta-descoberta');
   f2.lxPeixPedretaTimer = setTimeout(() => {
     f2.lxPeixPedretaTimer = 0;
     if (!f2.lx || f2.lx.view !== 'peix-pedreta-descoberta') return;
@@ -1265,6 +1606,8 @@ function lxPedretaStoneTap() {
         peixComplete: true,
         peixBlueNext: 'bubble',
       });
+      lxVisitEnsure().peixPedreta = true;
+      lxCheckSixCelebration();
       f2.lx.seqLock = false;
     });
     if (state.place === 'attic') render();
@@ -1276,7 +1619,9 @@ function lxGoShelf() {
   lxClearTimers();
   const lx = lxEnsure();
   lx.hintTarget = null;
+  lx.returnGreet = '';
   if (lx.view === 'shelf') return;
+  lx.dialogueState = 'reading';
   lxTransitionTo('shelf', 'lx-transition--back-shelf', 420);
 }
 
@@ -1295,8 +1640,8 @@ function lxAction(id) {
       f2.lx.seqLock = false;
       f2.lx.hintTarget = null;
       f2.lx.returnGreet = '';
+      lxBeginViewDialogue('drac-abans');
       render();
-      lxScheduleIdleHint('drac-abans');
       return true;
     case 'lx-drac-farina-replay':
       lxClearTimers();
@@ -1305,8 +1650,8 @@ function lxAction(id) {
       f2.lx.transition = '';
       f2.lx.seqLock = false;
       f2.lx.hintTarget = null;
+      lxBeginViewDialogue('drac-farina-amagada');
       render();
-      lxScheduleIdleHint('drac-farina-amagada');
       return true;
     case 'lx-eric-replay':
       lxClearTimers();
@@ -1315,8 +1660,8 @@ function lxAction(id) {
       f2.lx.transition = '';
       f2.lx.seqLock = false;
       f2.lx.hintTarget = null;
+      lxBeginViewDialogue('verd');
       render();
-      lxScheduleIdleHint('verd');
       return true;
     case 'lx-eric-eruga-replay':
       lxClearTimers();
@@ -1325,8 +1670,8 @@ function lxAction(id) {
       f2.lx.transition = '';
       f2.lx.seqLock = false;
       f2.lx.hintTarget = null;
+      lxBeginViewDialogue('verd-foradada');
       render();
-      lxScheduleIdleHint('verd-foradada');
       return true;
     case 'lx-peix-replay':
       lxClearTimers();
@@ -1335,8 +1680,8 @@ function lxAction(id) {
       f2.lx.transition = '';
       f2.lx.seqLock = false;
       f2.lx.hintTarget = null;
+      lxBeginViewDialogue('peix');
       render();
-      lxScheduleIdleHint('peix');
       return true;
     case 'lx-peix-pedreta-replay':
       lxClearTimers();
@@ -1345,31 +1690,48 @@ function lxAction(id) {
       f2.lx.transition = '';
       f2.lx.seqLock = false;
       f2.lx.hintTarget = null;
+      lxBeginViewDialogue('peix-pedreta-amagada');
       render();
-      lxScheduleIdleHint('peix-pedreta-amagada');
       return true;
     default:
       return false;
   }
 }
 
+function lxHandleBack() {
+  const lx = f2.lx;
+  if (!lx || state.place !== 'attic') return false;
+  if (lx.view !== 'shelf') {
+    lxGoShelf();
+    render();
+    return true;
+  }
+  return false;
+}
+
 function lxOnLadder() {
   lxClearTimers();
+  lxResetVisit();
   const lx = lxEnsure();
   lx.view = 'shelf';
   lx.transition = '';
   lx.seqLock = false;
   lx.hintTarget = null;
+  lx.sixCelebrate = false;
   lx.introPending = !lx.introDone;
+  lx.dialogueState = 'reading';
   lxPreloadArt();
 }
 
 function lxOnLeaveAttic() {
   lxClearTimers();
+  lxResetVisit();
   if (f2.lx) {
     f2.lx.transition = '';
     f2.lx.seqLock = false;
     f2.lx.hintTarget = null;
+    f2.lx.view = 'shelf';
+    f2.lx.sixCelebrate = false;
   }
 }
 
@@ -1428,6 +1790,24 @@ function lxBindExtras() {
   lxBindHit('[data-lx-drac-farina]', () => {
     lxFarinaTap();
     if (state.place === 'attic') render();
+  });
+  lxBindHit('[data-lx-cartela]', () => {
+    if (lxAdvanceDialogue()) return;
+    if (state.place === 'attic') render();
+  });
+  app.querySelectorAll('.lx-hit').forEach((el) => {
+    if (el.dataset.lxFlashBound === '1') return;
+    el.dataset.lxFlashBound = '1';
+    el.addEventListener(
+      'pointerdown',
+      () => {
+        el.classList.add('lx-hit--flash');
+      },
+      { passive: true }
+    );
+    el.addEventListener('animationend', () => el.classList.remove('lx-hit--flash'), {
+      passive: true,
+    });
   });
 }
 
