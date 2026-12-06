@@ -41,7 +41,7 @@ const LX_VIEW_DIALOGUE = {
   'drac-farina-amagada': {
     phases: [{ line: 'ON ÉS LA FARINA?' }, { line: "M'AJUDES A CERCAR-LA?", play: true }],
   },
-  'drac-farina-descoberta': { silent: true },
+  'drac-farina-descoberta': { line: 'ERA DARRERE MEU!' },
   'drac-farina-sorpresa': { line: 'ESTIC BEN ENFARINAT!' },
   verd: {
     phases: [{ line: 'TENC FRED!' }, { line: 'ON ÉS LA MEVA MANTA?', play: true }],
@@ -107,6 +107,11 @@ function lxSpineBirthPct(spineId) {
   const cx = (x1 + x2) / 2;
   const cy = y1 + (y2 - y1) * 0.14;
   return lxVbPct(cx, cy);
+}
+/** Origen del fum drac (xemeneia del dibuix, viewBox 2400×1350). */
+const LX_SHELF_SMOKE_BIRTH_VB = [1760, 520];
+function lxShelfSmokeBirthPct() {
+  return lxVbPct(LX_SHELF_SMOKE_BIRTH_VB[0], LX_SHELF_SMOKE_BIRTH_VB[1]);
 }
 const LX_SHELF_LIFE_TYPES = ['blau', 'verd', 'vermell'];
 const LX_SHELF_LIFE_BLUE_MAX = 3;
@@ -573,7 +578,7 @@ function lxShelfLifeSpawnVermell() {
     return false;
   const layer = lxShelfLifeLayer();
   if (!layer) return false;
-  const birth = lxSpineBirthPct('vermell');
+  const birth = lxShelfSmokeBirthPct();
   const birthX = birth.left + lxRand(-0.9, 0.9);
   const birthY = birth.top + lxRand(-0.5, 0.5);
   const w0 = lxRand(4.2, 5.2);

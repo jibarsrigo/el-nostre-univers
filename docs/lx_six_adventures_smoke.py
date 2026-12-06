@@ -166,10 +166,8 @@ def finish_farina(page) -> None:
     page.wait_for_selector('.lx-cartela-text:has-text("AJUDES")', timeout=8000)
     assert page.locator(".lx-cartela-arrow").count() == 0
     lx_tap_object_vb(page, lx_rect_vb_points(LX_FARINA_HIT, 80), ".lx-stage--drac-farina-descoberta")
-    page.wait_for_function(
-        "() => document.querySelector('.lx-stage--drac-farina-descoberta') && document.querySelectorAll('.lx-cartela').length === 0",
-        timeout=5000,
-    )
+    page.wait_for_selector('.lx-cartela-text:has-text("ERA DARRERE MEU")', timeout=8000)
+    lx_tap_cartela_once(page)
     page.wait_for_selector(".lx-stage--drac-farina-sorpresa", timeout=8000)
     lx_tap_cartela_once(page)
     page.wait_for_function("() => f2.lx?.dialogueState === 'playing'", timeout=10000)

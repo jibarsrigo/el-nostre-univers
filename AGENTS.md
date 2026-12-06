@@ -53,19 +53,19 @@ Minimizar el consumo de tokens sin comprometer el funcionamiento.
 
 Guia breu per tocar `js/llibres-xiuxiuegen.js` + `css/llibres-xiuxiuegen.css` sense trencar el dit petit.
 
-**a) Hotspots** — Coords en viewBox de la imatge (`LX_*` + `lxHitRect`); rects amplis (varis punts al smoke); `play: true` només a la cartela d’instrucció; validar clics amb `docs/lx_six_adventures_smoke.py` (viewBox → pantalla), no només DOM.
+**a) Hotspots** — Coords en viewBox de la imatge (`LX_*` + `lxHitRect`); rects amplis (varis punts al smoke); `play: true` només a la cartela d’instrucció; validar clics amb `docs/lx_six_adventures_smoke.py` (viewBox → pantalla), no només DOM. Per FX o punts visuals (fum, naixements), les coordenades de prova han de venir del **dibuix** (art / xemeneia), no només dels cantons del rect del hotspot — provar només punts derivats del hotspot no demostra l’alineació visual.
 
-*Exemple ampli:* `LX_PEDRETA_HIT = [1598, 923, 1804, 1031]` + `lx_rect_vb_points(LX_PEDRETA_HIT, 30)` al smoke.
+*Exemple ampli:* `LX_PEDRETA_HIT = [1598, 923, 1804, 1031]` + `lx_rect_vb_points(LX_PEDRETA_HIT, 30)` al smoke; fum drac: `LX_SHELF_SMOKE_BIRTH_VB = [1760, 520]`.
 
-**b) Cartelas** — Sense auto-avançar escenes només amb toc (excepte `silent` sense text); instruccions clares abans de l’objecte; textos d’una línia — fases consecutives si cal (`drac-despres`: «HA, HA, HA!» → «HE TORRAT EL PA AMB EL NAS!»); fletxa `›` només si `lxCanAdvanceDialogue()`; **mai** cartela buida (`if (!t) return ''`).
+**b) Cartelas** — Avanç manual amb toc (cartela `›` via `lxCanAdvanceDialogue()`); **mai** escenes `silent` amb auto-avanç per timer; instruccions clares abans de l’objecte; textos d’una línia — fases consecutives si cal (`drac-despres`: «HA, HA, HA!» → «HE TORRAT EL PA AMB EL NAS!»); fletxa `›` només si `lxCanAdvanceDialogue()`; **mai** cartela buida (`if (!t) return ''`). Respectar sempre mecàniques i textos acordats.
 
-*Exemple fases:* `'drac-abans': { phases: [{ line: '…' }, { line: "ACOSTA'M EL PA!", play: true }] }`.
+*Exemple fases:* `'drac-abans': { phases: [{ line: '…' }, { line: "ACOSTA'M EL PA!", play: true }] }`. *Descoberta farina:* `'drac-farina-descoberta': { line: 'ERA DARRERE MEU!' }` → toc → `drac-farina-sorpresa`.
 
-**c) Imatges intermèdies** — Objecte = un salt d’escena (`lxTransitionTo`); lectura amb cartela o hold breu sense text (`drac-farina-descoberta` → timer → sorpresa); sense timers narratius que saltin cartelas tocables.
+**c) Imatges intermèdies** — Objecte = un salt d’escena (`lxTransitionTo`); després, cartela llegible i toc per continuar (sense timers narratius que saltin cartelas tocables).
 
 **d) Final** — Botons inferiors petits, estil topbar (`lx-btn` + vora daurada); «UN ALTRE COP?» + «← TORNA ALS LLIBRES»; `f2-actions:empty` ocult.
 
-*Smoke sense auto-cartela:* a `verd-fulla`, el text no canvia als 15s (`fulla_hold_15s`); després de `drac-farina-descoberta`, cap `.lx-cartela` fins a `drac-farina-sorpresa`.
+*Smoke sense auto-cartela:* a `verd-fulla`, el text no canvia als 15s (`fulla_hold_15s`).
 
 ---
 
@@ -73,7 +73,7 @@ Guia breu per tocar `js/llibres-xiuxiuegen.js` + `css/llibres-xiuxiuegen.css` se
 
 **Fitxers:** `js/llibres-xiuxiuegen.js`, `css/llibres-xiuxiuegen.css`, `index.html` (`llibres31`), `docs/lx_six_adventures_smoke.py`, `docs/lx_eric_dual_smoke.py`, `AGENTS.md`.
 
-**Implementat:** final drac torrada en dues cartelas; farina sense cartela buida (hold + auto); FX prestatge centrats al llom; botons finals tipus pill; guia motor a AGENTS.md.
+**Implementat:** final drac torrada en dues cartelas; farina descoberta «ERA DARRERE MEU!» (toc manual); fum drac des de xemeneia `[1760, 520]`; botons finals tipus pill; guia motor a AGENTS.md.
 
 **Proves:** `node --check js/llibres-xiuxiuegen.js`, `python3 docs/lx_six_adventures_smoke.py`, `python3 docs/lx_eric_dual_smoke.py`.
 
