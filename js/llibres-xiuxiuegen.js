@@ -46,7 +46,40 @@ const LX_LEAF = [1580, 620, 1980, 980];
 const LX_BUBBLE = [980, 380, 1420, 820];
 /* Pedreta amagada — hit pedra blava + gris (art ~1024×576 → viewBox 2400×1350) */
 const LX_PEDRETA_HIT = [1598, 923, 1804, 1031];
-const LX_PEIX_HINT_MS = 5000;
+const LX_IDLE_HINT_MS = 5000;
+const LX_CAPTION_PHASE_MS = 2400;
+const LX_RETURN_GREET_CHANCE = 0.42;
+const LX_RETURN_GREETS = {
+  vermell: ['Has tornat!', 'Quina alegria!', 'Avui també cuinam?'],
+  verd: ['Hola, amiga!', 'Que bé que hagis vingut!', 'Vols veure la meva fulla?'],
+  blau: ['Hola de nou!', 'Mira què tenc!', 'Vols jugar amb mi?'],
+};
+const LX_VIEW_DIALOGUE = {
+  'drac-abans': { line: 'Ai, ai... Em pica el nas!', hint: "Acosta'm el pa!" },
+  'drac-pa': { line: 'A... A... A...' },
+  'drac-estornut': { line: 'Atxim!' },
+  'drac-despres': { dual: ['El meu nas fa torrades!', 'Ha, ha, ha!'] },
+  'drac-farina-amagada': { line: 'On és la farina?', hint: "M'ajudes a cercar-la?" },
+  'drac-farina-descoberta': { line: 'Era darrere meu!' },
+  'drac-farina-sorpresa': { dual: ['Quin embolic!', 'Estic ben enfarinat!'] },
+  verd: { line: 'Tenc fred...', hint: 'On és la meva manta?' },
+  'verd-fulla': { line: 'Ja ve la fulla!' },
+  'verd-nit': { dual: ['Mmm... Que bé!', 'Bona nit!'] },
+  'verd-foradada': { line: "Qui s'ha menjat la fulla?", hint: 'Mira bé la fulla!' },
+  'verd-eruga': { line: 'Una eruga!' },
+  'verd-eruga-amics': { dual: ['Som amics!', 'Podem compartir!'] },
+  peix: { line: 'Oh! La meva pedreta!', hint: 'Toca la bombolla!' },
+  'peix-plop': { line: 'Plop!' },
+  'peix-pedreta': { dual: ['Ja la tenc!', 'Moltes gràcies!'] },
+  'peix-pedreta-amagada': { line: 'On és la pedreta blava?', hint: "M'ajudes a trobar-la?" },
+  'peix-pedreta-descoberta': { line: 'Ja la veig!' },
+  'peix-pedreta-aqui': { dual: ['Aquí està!', 'Gràcies per ajudar-me!'] },
+};
+const LX_OPEN_VIEWS = {
+  vermell: ['drac-abans', 'drac-farina-amagada'],
+  verd: ['verd', 'verd-foradada'],
+  blau: ['peix', 'peix-pedreta-amagada'],
+};
 
 const LX_IMG_SHELF = 'prestatge-tres-llibres';
 const LX_IMG_SHELF_ENGRUNES = 'prestatge-engrunes';
@@ -279,6 +312,10 @@ function lxClearTimers() {
   if (f2.lxDracFarinaTimer) {
     clearTimeout(f2.lxDracFarinaTimer);
     f2.lxDracFarinaTimer = 0;
+  }
+  if (f2.lxCaptionPhaseTimer) {
+    clearTimeout(f2.lxCaptionPhaseTimer);
+    f2.lxCaptionPhaseTimer = 0;
   }
   lxShelfLifeStop();
   const lx = f2.lx;
@@ -759,20 +796,79 @@ function lxScheduleIntro() {
 function lxScheduleIdleHint(target) {
   const lx = lxEnsure();
   lx.hintTarget = null;
+  lx.captionHint = false;
   if (f2.lxHintTimer) clearTimeout(f2.lxHintTimer);
   if (lx.seqLock || lx.view === 'shelf') return;
-  const wait =
-    target === 'peix-pedreta-amagada' ||
-      target === 'verd-foradada' ||
-      target === 'drac-farina-amagada'
-      ? LX_PEIX_HINT_MS
-      : 3200;
+  const entry = LX_VIEW_DIALOGUE[target];
+  if (!entry?.hint) return;
   f2.lxHintTimer = setTimeout(() => {
     f2.lxHintTimer = 0;
     if (!f2.lx || f2.lx.view !== target || f2.lx.seqLock) return;
     f2.lx.hintTarget = target;
+    f2.lx.captionHint = true;
     if (state.place === 'attic') render();
-  }, wait);
+  }, lxReducedMotion() ? 1200 : LX_IDLE_HINT_MS);
+}
+
+function lxStoryLine(text) {
+  const t = String(text || '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  return `<p class="lx-story-line">${t}</p>`;
+}
+
+function lxBookHasProgress(spine) {
+  const s = lxLoadStore();
+  if (spine === 'vermell') return !!(s.dracTorradaComplete || s.dracFarinaComplete);
+  if (spine === 'verd') return !!(s.ericMantaComplete || s.ericErugaComplete);
+  if (spine === 'blau') return !!(s.peixBubbleComplete || s.peixPedretaComplete);
+  return false;
+}
+
+function lxPickReturnGreet(spine) {
+  if (!lxBookHasProgress(spine) || Math.random() >= LX_RETURN_GREET_CHANCE) return '';
+  const pool = LX_RETURN_GREETS[spine];
+  if (!pool?.length) return '';
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+function lxCaptionText(view) {
+  const lx = lxEnsure();
+  const opens = lx.openSpine ? LX_OPEN_VIEWS[lx.openSpine] : null;
+  if (lx.returnGreet && opens?.includes(view)) return lx.returnGreet;
+  const entry = LX_VIEW_DIALOGUE[view];
+  if (!entry) return '';
+  if (lx.captionHint && entry.hint) return entry.hint;
+  if (entry.dual) return entry.dual[lx.captionPhase >= 1 ? 1 : 0] || entry.dual[0];
+  return entry.line || '';
+}
+
+function lxSyncCaptionPhase() {
+  const lx = lxEnsure();
+  const entry = LX_VIEW_DIALOGUE[lx.view];
+  if (!entry?.dual) return;
+  if (lx.captionPhase >= 1 || f2.lxCaptionPhaseTimer) return;
+  const viewNow = lx.view;
+  const ms = lxReducedMotion() ? 120 : LX_CAPTION_PHASE_MS;
+  f2.lxCaptionPhaseTimer = setTimeout(() => {
+    f2.lxCaptionPhaseTimer = 0;
+    if (!f2.lx || f2.lx.view !== viewNow) return;
+    if (!LX_VIEW_DIALOGUE[viewNow]?.dual) return;
+    f2.lx.captionPhase = 1;
+    if (state.place === 'attic') render();
+  }, ms);
+}
+
+function lxResetCaptionState() {
+  const lx = lxEnsure();
+  lx.captionPhase = 0;
+  lx.captionHint = false;
+  if (f2.lxCaptionPhaseTimer) {
+    clearTimeout(f2.lxCaptionPhaseTimer);
+    f2.lxCaptionPhaseTimer = 0;
+  }
+}
+
+function lxClearReturnGreet() {
+  if (f2.lx) f2.lx.returnGreet = '';
 }
 
 function lxReducedMotion() {
@@ -782,6 +878,7 @@ function lxReducedMotion() {
 function lxTransitionTo(view, transition, afterMs, fn) {
   const lx = lxEnsure();
   const ms = lxReducedMotion() ? 0 : afterMs;
+  lxResetCaptionState();
   lx.transition = transition || '';
   lx.view = view;
   if (typeof fn === 'function') fn();
@@ -822,102 +919,75 @@ function lxCaptionAndActions() {
   switch (lx.view) {
     case 'shelf': {
       const t = lxShelfCaptionText();
-      caption = `<p>${t.p}</p>${t.small ? `<small>${t.small}</small>` : ''}`;
+      caption = lxStoryLine(t.p) + (t.small ? `<small>${t.small}</small>` : '');
       break;
     }
     case 'peix':
-      caption = '<p>MIRA LA BOMBOLLA!</p>';
-      actions = f2btnSec('TORNA AL PRESTATGE', 'lx-shelf') + actions;
-      break;
     case 'peix-plop':
-      caption = '<p>PLOP!</p>';
-      actions = '';
-      break;
     case 'peix-pedreta':
-      caption = '<p>LA PEDRETA!</p>';
-      actions =
-        f2btnPri('UN ALTRE COP?', 'lx-peix-replay') +
-        f2btnSec('TORNA AL PRESTATGE', 'lx-shelf') +
-        bibBackBtn();
-      break;
     case 'peix-pedreta-amagada':
-      caption = '<p>ON ÉS LA PEDRETA BLAVA?</p>';
-      actions = f2btnSec('TORNA AL PRESTATGE', 'lx-shelf') + bibBackBtn();
-      break;
     case 'peix-pedreta-descoberta':
-      caption = '<p>JA LA VEIG!</p>';
-      actions = '';
-      break;
     case 'peix-pedreta-aqui':
-      caption = '<p>AQUÍ ESTÀ!</p>';
-      actions =
-        f2btnPri('UN ALTRE COP?', 'lx-peix-pedreta-replay') +
-        f2btnSec('TORNA AL PRESTATGE', 'lx-shelf') +
-        bibBackBtn();
+      caption = lxStoryLine(lxCaptionText(lx.view));
+      if (lx.view === 'peix') actions = f2btnSec('TORNA AL PRESTATGE', 'lx-shelf') + actions;
+      else if (lx.view === 'peix-plop' || lx.view === 'peix-pedreta-descoberta') actions = '';
+      else if (lx.view === 'peix-pedreta')
+        actions =
+          f2btnPri('UN ALTRE COP?', 'lx-peix-replay') +
+          f2btnSec('TORNA AL PRESTATGE', 'lx-shelf') +
+          bibBackBtn();
+      else if (lx.view === 'peix-pedreta-amagada')
+        actions = f2btnSec('TORNA AL PRESTATGE', 'lx-shelf') + bibBackBtn();
+      else if (lx.view === 'peix-pedreta-aqui')
+        actions =
+          f2btnPri('UN ALTRE COP?', 'lx-peix-pedreta-replay') +
+          f2btnSec('TORNA AL PRESTATGE', 'lx-shelf') +
+          bibBackBtn();
       break;
     case 'verd':
-      caption = '<p>ON ÉS LA SEVA MANTA?</p>';
-      actions = f2btnSec('TORNA AL PRESTATGE', 'lx-shelf') + actions;
-      break;
     case 'verd-fulla':
-      caption = '<p>JA VE LA FULLA!</p>';
-      actions = '';
-      break;
     case 'verd-nit':
-      caption = '<p>BONA NIT, ERIÇÓ!</p>';
-      actions =
-        f2btnPri('UN ALTRE COP?', 'lx-eric-replay') +
-        f2btnSec('TORNA AL PRESTATGE', 'lx-shelf') +
-        bibBackBtn();
-      break;
     case 'verd-foradada':
-      caption = '<p>QUI S\'HA MENJAT LA FULLA?</p>';
-      actions = f2btnSec('TORNA AL PRESTATGE', 'lx-shelf') + bibBackBtn();
-      break;
     case 'verd-eruga':
-      caption = '<p>UNA ERUGA!</p>';
-      actions = '';
-      break;
     case 'verd-eruga-amics':
-      caption = '<p>SOM AMICS!</p>';
-      actions =
-        f2btnPri('UN ALTRE COP?', 'lx-eric-eruga-replay') +
-        f2btnSec('TORNA AL PRESTATGE', 'lx-shelf') +
-        bibBackBtn();
+      caption = lxStoryLine(lxCaptionText(lx.view));
+      if (lx.view === 'verd') actions = f2btnSec('TORNA AL PRESTATGE', 'lx-shelf') + actions;
+      else if (lx.view === 'verd-fulla' || lx.view === 'verd-eruga') actions = '';
+      else if (lx.view === 'verd-nit')
+        actions =
+          f2btnPri('UN ALTRE COP?', 'lx-eric-replay') +
+          f2btnSec('TORNA AL PRESTATGE', 'lx-shelf') +
+          bibBackBtn();
+      else if (lx.view === 'verd-foradada')
+        actions = f2btnSec('TORNA AL PRESTATGE', 'lx-shelf') + bibBackBtn();
+      else if (lx.view === 'verd-eruga-amics')
+        actions =
+          f2btnPri('UN ALTRE COP?', 'lx-eric-eruga-replay') +
+          f2btnSec('TORNA AL PRESTATGE', 'lx-shelf') +
+          bibBackBtn();
       break;
     case 'drac-abans':
-      caption = '<p>ACOSTA-LI EL PA.</p>';
-      actions = f2btnSec('TORNA AL PRESTATGE', 'lx-shelf') + bibBackBtn();
-      break;
     case 'drac-pa':
-      caption = '<p>A... A... A...</p>';
-      actions = '';
-      break;
     case 'drac-estornut':
-      caption = '<p>ATXIM!</p>';
-      actions = '';
-      break;
     case 'drac-despres':
-      caption = '<p>UNA TORRADA!</p>';
-      actions =
-        f2btnPri('UN ALTRE COP?', 'lx-drac-replay') +
-        f2btnSec('TORNA AL PRESTATGE', 'lx-shelf') +
-        bibBackBtn();
-      break;
     case 'drac-farina-amagada':
-      caption = '<p>ON ÉS LA FARINA?</p>';
-      actions = f2btnSec('TORNA AL PRESTATGE', 'lx-shelf') + bibBackBtn();
-      break;
     case 'drac-farina-descoberta':
-      caption = '<p>ERA DARRERE MEU!</p>';
-      actions = '';
-      break;
     case 'drac-farina-sorpresa':
-      caption = '<p>QUIN EMBOLIC!</p>';
-      actions =
-        f2btnPri('UN ALTRE COP?', 'lx-drac-farina-replay') +
-        f2btnSec('TORNA AL PRESTATGE', 'lx-shelf') +
-        bibBackBtn();
+      caption = lxStoryLine(lxCaptionText(lx.view));
+      if (lx.view === 'drac-abans' || lx.view === 'drac-farina-amagada')
+        actions = f2btnSec('TORNA AL PRESTATGE', 'lx-shelf') + bibBackBtn();
+      else if (lx.view === 'drac-pa' || lx.view === 'drac-estornut' || lx.view === 'drac-farina-descoberta')
+        actions = '';
+      else if (lx.view === 'drac-despres')
+        actions =
+          f2btnPri('UN ALTRE COP?', 'lx-drac-replay') +
+          f2btnSec('TORNA AL PRESTATGE', 'lx-shelf') +
+          bibBackBtn();
+      else if (lx.view === 'drac-farina-sorpresa')
+        actions =
+          f2btnPri('UN ALTRE COP?', 'lx-drac-farina-replay') +
+          f2btnSec('TORNA AL PRESTATGE', 'lx-shelf') +
+          bibBackBtn();
       break;
     default:
       break;
@@ -994,6 +1064,8 @@ function lxOpenSpine(id) {
   if (lx.seqLock || lx.view !== 'shelf') return;
   lxClearTimers();
   lx.hintTarget = null;
+  lx.openSpine = id;
+  lx.returnGreet = lxPickReturnGreet(id);
   if (id === 'blau') {
     const openMs = lxReducedMotion() ? 0 : 420;
     const adv = lxBlueOpenAdventure();
@@ -1026,6 +1098,7 @@ function lxOpenSpine(id) {
 function lxPanTap() {
   const lx = lxEnsure();
   if (lx.view !== 'drac-abans' || lx.seqLock) return;
+  lxClearReturnGreet();
   lx.seqLock = true;
   lx.hintTarget = null;
   if (f2.lxDracPaTimer) clearTimeout(f2.lxDracPaTimer);
@@ -1060,6 +1133,7 @@ function lxPanTap() {
 function lxLeafTap() {
   const lx = lxEnsure();
   if (lx.view !== 'verd' || lx.seqLock) return;
+  lxClearReturnGreet();
   lx.seqLock = true;
   lx.hintTarget = null;
   if (f2.lxEricTimer) clearTimeout(f2.lxEricTimer);
@@ -1086,6 +1160,7 @@ function lxLeafTap() {
 function lxFarinaTap() {
   const lx = lxEnsure();
   if (lx.view !== 'drac-farina-amagada' || lx.seqLock) return;
+  lxClearReturnGreet();
   lx.seqLock = true;
   lx.hintTarget = null;
   if (f2.lxHintTimer) clearTimeout(f2.lxHintTimer);
@@ -1114,6 +1189,7 @@ function lxFarinaTap() {
 function lxEricErugaTap() {
   const lx = lxEnsure();
   if (lx.view !== 'verd-foradada' || lx.seqLock) return;
+  lxClearReturnGreet();
   lx.seqLock = true;
   lx.hintTarget = null;
   if (f2.lxHintTimer) clearTimeout(f2.lxHintTimer);
@@ -1142,6 +1218,7 @@ function lxEricErugaTap() {
 function lxBubbleTap() {
   const lx = lxEnsure();
   if (lx.view !== 'peix' || lx.seqLock) return;
+  lxClearReturnGreet();
   lx.seqLock = true;
   lx.hintTarget = null;
   if (f2.lxPeixTimer) clearTimeout(f2.lxPeixTimer);
@@ -1169,6 +1246,7 @@ function lxBubbleTap() {
 function lxPedretaStoneTap() {
   const lx = lxEnsure();
   if (lx.view !== 'peix-pedreta-amagada' || lx.seqLock) return;
+  lxClearReturnGreet();
   lx.seqLock = true;
   lx.hintTarget = null;
   if (f2.lxHintTimer) clearTimeout(f2.lxHintTimer);
@@ -1210,11 +1288,13 @@ function lxAction(id) {
       return true;
     case 'lx-drac-replay':
       lxClearTimers();
+      lxResetCaptionState();
       f2.lx.redAdventure = 'torrada';
       f2.lx.view = 'drac-abans';
       f2.lx.transition = '';
       f2.lx.seqLock = false;
       f2.lx.hintTarget = null;
+      f2.lx.returnGreet = '';
       render();
       lxScheduleIdleHint('drac-abans');
       return true;
@@ -1318,6 +1398,7 @@ function lxBindHit(sel, handler) {
 }
 
 function lxBindExtras() {
+  lxSyncCaptionPhase();
   lxScheduleIntro();
   lxShelfLifeSync();
   lxBindHit('[data-lx-spine]', (el) => {

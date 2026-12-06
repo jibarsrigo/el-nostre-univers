@@ -7,7 +7,8 @@
 .f2-scene--lx.f2-scene--lx-full .f2-illustrated{flex:1 1 0;min-height:min(calc(100dvh - 52px - 120px),calc(100vw * 1350 / 2400));width:100%;max-height:none;padding:0;border-radius:0;background:#120818;box-shadow:none;overflow:hidden;display:flex;align-items:stretch;justify-content:stretch}
 .f2-scene--lx.f2-scene--lx-full .f2-illustrated svg.lx-hit-layer{max-height:none!important;display:block}
 .f2-scene--lx.f2-scene--lx-full .f2-story{flex:0 0 auto;width:100%;padding:6px 14px 2px;background:linear-gradient(180deg,rgba(18,8,24,0),rgba(18,8,24,.94) 22%,#120818)}
-.f2-scene--lx.f2-scene--lx-full .f2-story p{font-size:clamp(15px,2vw,22px);margin:2px 0;color:#fff3da;font-weight:800}
+.f2-scene--lx.f2-scene--lx-full .f2-story .lx-story-line{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:2px 0;padding:4px 10px 4px 12px;border-left:4px solid #d4a853;font-size:clamp(15px,2vw,22px);color:#fff3da;font-weight:700;line-height:1.3;transition:opacity .35s ease}
+.f2-scene--lx.f2-scene--lx-full .f2-story p:not(.lx-story-line){font-size:clamp(15px,2vw,22px);margin:2px 0;color:#fff3da;font-weight:800}
 .f2-scene--lx.f2-scene--lx-full .f2-story small{font-size:clamp(12px,1.35vw,16px);color:#e8d4bc}
 .f2-scene--lx.f2-scene--lx-full .f2-actions{flex:0 0 auto;padding:4px 10px 10px;background:#120818;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .f2-scene--lx.f2-scene--lx-full .f2-btn{min-height:48px;min-width:48px}
