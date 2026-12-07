@@ -9,6 +9,7 @@ const BOSC_PORTADA='bosc-portada.webp';
 const BOIRA_PORTADA='boira-portada.webp';
 const TROC_PORTADA='troc-portada.webp';
 const NUS_PORTADA='nus-portada.webp';
+const BRUNA_PORTADA='bruna-portada.webp';
 const PIPA_PAGINES=[
  'PIPA-PAGINAS-SIN-CUBIERTA-PARA-CURSOR/pipa-01-nomes-pagines.webp',
  'PIPA-02-MATEIX-TAMANY-PER-CURSOR/pipa-02-mateix-tamany.webp',
@@ -89,6 +90,20 @@ const NUS_PAGINES=[
  'nus-11-amb-lletres.webp',
  'nus-12-amb-lletres.webp'
 ];
+const BRUNA_PAGINES=[
+ 'bruna-01-nomes-pagines.webp',
+ 'bruna-02-nomes-pagines.webp',
+ 'bruna-03-nomes-pagines.webp',
+ 'bruna-04-nomes-pagines.webp',
+ 'bruna-05-nomes-pagines.webp',
+ 'bruna-06-nomes-pagines.webp',
+ 'bruna-07-nomes-pagines.webp',
+ 'bruna-08-nomes-pagines.webp',
+ 'bruna-09-nomes-pagines.webp',
+ 'bruna-10-nomes-pagines.webp',
+ 'bruna-11-nomes-pagines.webp',
+ 'bruna-12-nomes-pagines.webp'
+];
 const SHELF=[
  ['sopar','EL SOPAR DELS EMBULLS',340,228,592,547],
  ['pipa','PIPA I EL MAPA DEL MAR',605,230,906,547],
@@ -100,7 +115,7 @@ const SHELF=[
 ];
 hotspots.library.push(['contes','ELS CONTES VIUS','rect',[500,155,1095,405]]);
 FIREFLY.library.contes=[694,255];
-let contesData=null,contesError='',contesLoading=null,conteId='',contePage=0,conteMotion='',pipaObert=false,soparObert=false,boscObert=false,boiraObert=false,trocObert=false,nusObert=false,solapaOberta=false;
+let contesData=null,contesError='',contesLoading=null,conteId='',contePage=0,conteMotion='',pipaObert=false,soparObert=false,boscObert=false,boiraObert=false,trocObert=false,nusObert=false,brunaObert=false,solapaOberta=false;
 function conteList(){return contesData&&Array.isArray(contesData.llibres)?contesData.llibres:[]}
 function conteBook(){return conteList().find(b=>b&&b.id===conteId)||null}
 function ensureContes(){
@@ -113,7 +128,7 @@ function ensureContes(){
 }
 function openShelf(){conteMotion='';go('contes')}
 function leaveShelf(){if(state.history[state.history.length-1]==='library')state.history.pop();nav('library')}
-function openBook(id){if(id==='pipa'||id==='sopar'||id==='bosc'||id==='boira'||id==='troc'||id==='nus'||conteId!==id)contePage=0;if(id==='pipa'){pipaObert=false;const primer=new Image();primer.src=PIPA_PAGINES[0]}if(id==='sopar'){soparObert=false;const primer=new Image();primer.src=SOPAR_PAGINES[0].src}if(id==='bosc'){boscObert=false;const primer=new Image();primer.src=BOSC_PAGINES[0]}if(id==='boira'){boiraObert=false;const primer=new Image();primer.src=BOIRA_PAGINES[0]}if(id==='troc'){trocObert=false;const primer=new Image();primer.src=TROC_PAGINES[0]}if(id==='nus'){nusObert=false;const primer=new Image();primer.src=NUS_PAGINES[0]}conteId=id;conteMotion='';solapaOberta=false;go('lector')}
+function openBook(id){if(id==='pipa'||id==='sopar'||id==='bosc'||id==='boira'||id==='troc'||id==='nus'||id==='bruna'||conteId!==id)contePage=0;if(id==='pipa'){pipaObert=false;const primer=new Image();primer.src=PIPA_PAGINES[0]}if(id==='sopar'){soparObert=false;const primer=new Image();primer.src=SOPAR_PAGINES[0].src}if(id==='bosc'){boscObert=false;const primer=new Image();primer.src=BOSC_PAGINES[0]}if(id==='boira'){boiraObert=false;const primer=new Image();primer.src=BOIRA_PAGINES[0]}if(id==='troc'){trocObert=false;const primer=new Image();primer.src=TROC_PAGINES[0]}if(id==='nus'){nusObert=false;const primer=new Image();primer.src=NUS_PAGINES[0]}if(id==='bruna'){brunaObert=false;const primer=new Image();primer.src=BRUNA_PAGINES[0]}conteId=id;conteMotion='';solapaOberta=false;go('lector')}
 function backToShelf(){conteMotion='';if(state.history[state.history.length-1]==='contes')state.history.pop();nav('contes')}
 function turnPage(dir){
  if(conteId==='sopar'){if(!soparObert)return;const n=SOPAR_PAGINES.length,next=contePage+dir;if(next<0||next>=n)return;contePage=next;conteMotion=dir>0?'forward':'back';solapaOberta=false;render();return}
@@ -122,6 +137,7 @@ function turnPage(dir){
  if(conteId==='boira'){if(!boiraObert)return;const n=BOIRA_PAGINES.length,next=contePage+dir;if(next<0||next>=n)return;contePage=next;conteMotion=dir>0?'forward':'back';render();return}
  if(conteId==='troc'){if(!trocObert)return;const n=TROC_PAGINES.length,next=contePage+dir;if(next<0||next>=n)return;contePage=next;conteMotion=dir>0?'forward':'back';render();return}
  if(conteId==='nus'){if(!nusObert)return;const n=NUS_PAGINES.length,next=contePage+dir;if(next<0||next>=n)return;contePage=next;conteMotion=dir>0?'forward':'back';render();return}
+ if(conteId==='bruna'){if(!brunaObert)return;const n=BRUNA_PAGINES.length,next=contePage+dir;if(next<0||next>=n)return;contePage=next;conteMotion=dir>0?'forward':'back';render();return}
  const book=conteBook();if(!book)return;
  const n=(book.doblesPagines||[]).length,next=contePage+dir;
  if(next<0||next>=n)return;
@@ -211,6 +227,16 @@ function renderNus(){
  const controls=nusObert?`<div class="conte-controls"><button type="button" class="conte-turn" data-action="contes-prev" aria-label="Pàgina anterior" ${contePage===0?'disabled':''}>‹</button><p class="conte-progress" aria-label="Doble pàgina ${contePage+1} de ${n}">${contePage+1} / ${n}</p><button type="button" class="conte-turn" data-action="contes-next" aria-label="Pàgina següent" ${last?'disabled':''}>›</button>${last?'<button type="button" class="conte-end" data-action="contes-close">TANCAR EL LLIBRE</button>':''}</div>`:'<div class="conte-controls" aria-hidden="true"></div>';
  app.innerHTML=conteRoom(`<div class="conte-stage">${body}${controls}</div>`,'← CONTES','contes-shelf');
 }
+function renderBruna(){
+ const n=BRUNA_PAGINES.length;
+ if(contePage<0)contePage=0;
+ if(contePage>n-1)contePage=n-1;
+ const last=contePage===n-1;
+ const fade=conteMotion==='forward'?' conte-fade':'';
+ const body=brunaObert?`<figure class="conte-full${fade}"><img src="${BRUNA_PAGINES[contePage]}" alt="Doble pàgina il·lustrada de Bruna i la poció sorpresa" draggable="false"></figure>`:`<button type="button" class="conte-cover" data-action="contes-open" aria-label="Obrir el llibre"><img src="${BRUNA_PORTADA}" alt="" draggable="false"></button><p class="conte-hint">TOCA EL LLIBRE PER OBRIR-LO</p>`;
+ const controls=brunaObert?`<div class="conte-controls"><button type="button" class="conte-turn" data-action="contes-prev" aria-label="Pàgina anterior" ${contePage===0?'disabled':''}>‹</button><p class="conte-progress" aria-label="Doble pàgina ${contePage+1} de ${n}">${contePage+1} / ${n}</p><button type="button" class="conte-turn" data-action="contes-next" aria-label="Pàgina següent" ${last?'disabled':''}>›</button>${last?'<button type="button" class="conte-end" data-action="contes-close">TANCAR EL LLIBRE</button>':''}</div>`:'<div class="conte-controls" aria-hidden="true"></div>';
+ app.innerHTML=conteRoom(`<div class="conte-stage">${body}${controls}</div>`,'← CONTES','contes-shelf');
+}
 function conteBar(label,id){
  const full=document.fullscreenElement?'⤢':'⛶';
  return `<div class="topbar"><div><button type="button" class="pill" data-action="${id}">${label}</button><button type="button" class="pill" data-action="home">⌂ INICI</button></div><div><button type="button" class="pill icon" data-action="help" aria-label="Com es juga?">?</button><button type="button" class="pill icon" data-action="fullscreen" aria-label="Pantalla completa">${full}</button></div></div>`;
@@ -237,6 +263,7 @@ function renderReader(){
  if(book.id==='boira'){renderBoira();conteMotion='';return}
  if(book.id==='troc'){renderTroc();conteMotion='';return}
  if(book.id==='nus'){renderNus();conteMotion='';return}
+ if(book.id==='bruna'){renderBruna();conteMotion='';return}
  if(contePage<0)contePage=0;
  if(contePage>pages.length-1)contePage=pages.length-1;
  const page=pages[contePage]||{};
@@ -254,8 +281,8 @@ hotspot=function(id){if(state.place==='library'&&id==='contes')return openShelf(
 const actionContesPrev=action;
 action=function(id){
  if(id==='contes-library'){leaveShelf();return}
- if(id==='contes-shelf'||id==='contes-close'){pipaObert=false;soparObert=false;boscObert=false;boiraObert=false;trocObert=false;nusObert=false;backToShelf();return}
- if(id==='contes-open'){if(conteId==='sopar')soparObert=true;else if(conteId==='bosc')boscObert=true;else if(conteId==='boira')boiraObert=true;else if(conteId==='troc')trocObert=true;else if(conteId==='nus')nusObert=true;else pipaObert=true;contePage=0;conteMotion='forward';render();return}
+ if(id==='contes-shelf'||id==='contes-close'){pipaObert=false;soparObert=false;boscObert=false;boiraObert=false;trocObert=false;nusObert=false;brunaObert=false;backToShelf();return}
+ if(id==='contes-open'){if(conteId==='sopar')soparObert=true;else if(conteId==='bosc')boscObert=true;else if(conteId==='boira')boiraObert=true;else if(conteId==='troc')trocObert=true;else if(conteId==='nus')nusObert=true;else if(conteId==='bruna')brunaObert=true;else pipaObert=true;contePage=0;conteMotion='forward';render();return}
  if(id==='contes-prev'){turnPage(-1);return}
  if(id==='contes-next'){turnPage(1);return}
  if(id==='contes-flap'){const page=SOPAR_PAGINES[contePage];if(conteId!=='sopar'||!page||!page.solapa)return;solapaOberta=!solapaOberta;conteMotion='';render();return}
