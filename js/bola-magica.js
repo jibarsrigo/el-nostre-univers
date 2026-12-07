@@ -76,11 +76,11 @@ function bmAssetSrc(path) {
   return p || '';
 }
 
-function bmStageImg(path, cls, extra) {
+function bmStageImg(path, cls, extraCls) {
   const src = bmAssetSrc(path);
   if (!src) return '';
-  const attr = extra ? ` ${extra}` : '';
-  return `<img class="${cls}" src="${strip(src)}" alt="" decoding="async" loading="eager" draggable="false"${attr}>`;
+  const allCls = [cls, extraCls].filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
+  return `<img class="${allCls}" src="${strip(src)}" alt="" decoding="async" loading="eager" draggable="false">`;
 }
 
 function bmPlayableScenes(mode) {
@@ -148,8 +148,7 @@ function bmPrepGuideHtml() {
 
 function bmPrepStageHtml() {
   const sala = strip(bm.data?.prep?.sala || 'imagenes/torre.webp');
-  const demo = strip(bm.data?.prep?.demo || 'imagenes/bola-magica/bola-hub-interior.webp');
-  return `<div class="ombres-prep-stage bm-prep-stage"><img class="dif-prep-scene ombres-briefing-preview" src="${sala}" alt="" decoding="async" draggable="false"><img class="bm-prep-demo" src="${demo}" alt="" decoding="async" draggable="false" aria-hidden="true"></div>`;
+  return `<div class="ombres-prep-stage bm-prep-stage bm-prep-stage--orb"><img class="dif-prep-scene ombres-briefing-preview bm-prep-orb-crop" src="${sala}" alt="" decoding="async" draggable="false"></div>`;
 }
 
 function bmPrepScene() {
@@ -223,7 +222,10 @@ function bmInrevesNext() {
     render();
     return;
   }
-  bm.phase = 'outro';
+  bm.poolIndex = 0;
+  bm.sceneId = pool[0]?.id || bm.sceneId;
+  bmResetModeState();
+  bm.phase = 'play';
   render();
 }
 
@@ -317,7 +319,7 @@ function bmAmagaStageHtml(sc) {
   const base = bmAssetSrc(sc.assets?.base);
   const result = bmAssetSrc(sc.assets?.resultat);
   const hs = sc.hotspot || {};
-  const showFog = bm.phase === 'fog' || bm.phase === 'clearing';
+  const showFog = bm.phase === 'fog' || bm.phase === 'fading';
   const showHotspot = bm.phase === 'invite';
   const showResult = bm.phase === 'react';
   const stageCls = [
@@ -350,28 +352,27 @@ function bmAmagaStoryCartela(sc) {
   const copy = bmAmagaCopy(sc);
   if (!copy) return '';
   if (bm.phase === 'react') return bmCartelaStaticHtml(copy);
-  if (bm.phase === 'clearing' || bm.phase === 'base') return bmCartelaHtml(copy, true);
+  if (bm.phase === 'base') return bmCartelaHtml(copy, true);
   return bmCartelaStaticHtml(copy);
 }
 
 function bmAmagaCopy(sc) {
   const c = sc.copy || {};
-  if (bm.phase === 'clearing') return c.clearing || 'MIRA! LA BOIRA ES DESVANIX!';
-  if (bm.phase === 'fog') return c.fog || 'FREGA LA BOIRA MÀGICA AMB EL DIT!';
+  const fogCommon = bm.data?.copy?.amagaFog || 'FREGA LA BOIRA MÀGICA AMB EL DIT!';
+  if (bm.phase === 'fog' || bm.phase === 'fading') return c.fog || fogCommon;
   if (bm.phase === 'base') return c.base || '';
   if (bm.phase === 'invite') return c.invite || '';
   if (bm.phase === 'react') return c.outro || '';
-  return c.fog || '';
+  return fogCommon;
 }
 
 function bmAmagaCanAdvance() {
-  return bm.mode === 'amaga' && (bm.phase === 'clearing' || bm.phase === 'base');
+  return bm.mode === 'amaga' && bm.phase === 'base';
 }
 
 function bmAmagaAdvance() {
   if (!bmAmagaCanAdvance()) return;
-  if (bm.phase === 'clearing') bm.phase = 'base';
-  else if (bm.phase === 'base') bm.phase = 'invite';
+  bm.phase = 'invite';
   render();
 }
 
@@ -447,9 +448,6 @@ function bmMidaScene() {
 
 function bmInrevesCopy(sc) {
   const c = sc.copy || {};
-  if (bm.phase === 'outro') {
-    return strip(bm.data?.modes?.inreves?.copy?.complete || 'HAS CAPGITRAT TOT EL MÓN!');
-  }
   if (bm.inreves.flipped) return strip(c.flipped || '');
   if (bm.inreves.restoreMsg) return strip(c.restore || 'TOT TORNA A SER COM ABANS!');
   return strip(c.intro || '');
@@ -482,22 +480,14 @@ function bmInrevesScene() {
   const sc = bmScene(bm.sceneId);
   if (!sc) return f2Scene('EL MÓN A L\'INREVÉS', '<p>ESCENA NO TROBADA</p>', '', '', 'torre', 'bm-scene');
   const copy = bmInrevesCopy(sc);
-  const stage =
-    bm.phase === 'outro'
-      ? ''
-      : bmInrevesStageHtml(sc);
   const cartela = copy
     ? `<div class="bm-cartela bm-cartela--slot" role="status"><span class="bm-cartela-text">${copy}</span></div>`
     : '';
-  const actions =
-    bm.phase === 'outro'
-      ? `<div class="bm-actions-row bm-actions-row--compact">${bmCompactReplay()}</div>`
-      : '';
   return f2Scene(
     'EL MÓN A L\'INREVÉS',
-    stage,
+    bmInrevesStageHtml(sc),
     cartela,
-    actions,
+    '',
     'torre',
     'bm-scene bm-scene--inreves'
   );
@@ -599,10 +589,22 @@ function bmFogRevealPct(ctx, w, h) {
 }
 
 function bmFogClearRest(stage) {
-  bm.phase = 'clearing';
+  if (bm.phase !== 'fog') return;
+  bm.phase = 'fading';
   const canvas = stage.querySelector('[data-bm-fog-canvas]');
-  if (canvas) canvas.classList.add('bm-fog-canvas--fade');
-  render();
+  if (!canvas) {
+    bm.phase = 'base';
+    render();
+    return;
+  }
+  const finish = () => {
+    if (bm.phase !== 'fading') return;
+    bm.phase = 'base';
+    render();
+  };
+  canvas.classList.add('bm-fog-canvas--fade');
+  canvas.addEventListener('transitionend', finish, { once: true });
+  setTimeout(finish, 950);
 }
 
 function bmFogBind(stage, sc) {
@@ -770,7 +772,7 @@ function bmBind() {
     const sc = bmScene(bm.sceneId);
     if (sc) bmDisbaratsPreload(sc);
   }
-  if (state.place === 'bolaAmaga' && (bm.phase === 'fog' || bm.phase === 'clearing')) {
+  if (state.place === 'bolaAmaga' && bm.phase === 'fog') {
     const stage = app.querySelector('[data-bm-stage]');
     const sc = bmScene(bm.sceneId);
     if (stage && sc) bmFogBind(stage, sc);

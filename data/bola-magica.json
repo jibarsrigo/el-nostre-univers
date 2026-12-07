@@ -1,5 +1,8 @@
 {
   "version": 1,
+  "copy": {
+    "amagaFog": "FREGA LA BOIRA MÀGICA AMB EL DIT!"
+  },
   "_assetNotes": "amaga-bosc-bolets base: amaga-bosc-bolets-base.webp 1920×1080 RGB 3213778 B (2026-12-06, Bola_magica → imagenes/bola-magica/). boira: amaga-bosc-bolets-boira.webp 1920×1080 RGBA 2078794 B (2026-12-06, Bola_magica → imagenes/bola-magica/). resultat: amaga-bosc-bolets-resultat.webp 1920×1080 RGB 3095538 B (2026-12-06, Bola_magica → imagenes/bola-magica/); escena amaga-bosc-bolets playable. amaga-cel-castell resultat: amaga-cel-castell-resultat.webp 1920×1080 RGB 2795886 B (2026-12-05). boira: amaga-cel-castell-boira.webp 1920×1080 RGBA 2037484 B (2026-12-05, Bola_magica → imagenes/bola-magica/). base: amaga-cel-castell-base.webp 1920×1080 2752100 B (2026-12-06, Bola_magica → imagenes/bola-magica/); escena amaga-cel-castell playable. amaga-interior-tassa-drac base: amaga-interior-tassa-base.webp 1920×1080 RGB 3044402 B (2026-12-05, Bola_magica → imagenes/bola-magica/). resultat: amaga-interior-tassa-resultat.webp 1920×1080 RGB 2873378 B (2026-12-05, Bola_magica → imagenes/bola-magica/). boira: amaga-interior-tassa-boira.webp 1920×1080 RGBA 2411756 B (2026-12-05, Bola_magica → imagenes/bola-magica/). amaga-jardi-criatura base: amaga-jardi-criatura-base.webp 1920×1080 VP8L 3035926 B (2026-12-05, Bola_magica → imagenes/bola-magica/). boira: amaga-jardi-criatura-boira.webp 1920×1080 RGBA 2395624 B (2026-12-05, Bola_magica → imagenes/bola-magica/). resultat: amaga-jardi-criatura-resultat.webp 1920×1080 3073432 B (2026-12-06, Bola_magica → imagenes/bola-magica/); escena amaga-jardi-criatura playable. hub interior: bola-hub-interior.webp 1920×1080 RGB 2213848 B (2026-12-05, Bola_magica → imagenes/bola-magica/); hub.bg → bola-magica/bola-hub-interior (wiring 2026-12-05). placa amaga: bola-hub-placa-amaga.webp 640×360 RGB 441108 B (2026-12-05, Bola_magica → imagenes/bola-magica/); modes.amaga.thumb. placa mida: bola-hub-placa-mida.webp 640×360 RGB 450108 B (2026-12-05, Bola_magica → imagenes/bola-magica/); modes.mida.thumb. placa inreves: bola-hub-placa-inreves.webp 640×360 RGB 470188 B (2026-12-05, Bola_magica → imagenes/bola-magica/); modes.inreves.thumb. placa disbarats: bola-hub-placa-disbarats.webp 640×360 RGB 466398 B (2026-12-05, Bola_magica → imagenes/bola-magica/); modes.disbarats.thumb. mida-bosc-maduixa base: mida-bosc-maduixa-base.webp 1920×1080 RGB 3075566 B (2026-12-05, Bola_magica → imagenes/bola-magica/). gran: mida-bosc-maduixa-gran.webp 1920×1080 VP8L 2989780 B (2026-12-05, Bola_magica → imagenes/bola-magica/). petit: mida-bosc-maduixa-petit.webp 1920×1080 2991102 B (2026-12-05, Bola_magica → imagenes/bola-magica/); escena mida-bosc-maduixa playable. mida-cel-nuvol base: mida-cel-nuvol-base.webp 1920×1080 2891934 B (2026-12-05, Bola_magica → imagenes/bola-magica/). gran: mida-cel-nuvol-gran.webp 1920×1080 2898306 B. petit: mida-cel-nuvol-petit.webp 1920×1080 2649712 B (2026-12-05, Bola_magica → imagenes/bola-magica/); escena mida-cel-nuvol playable. mida-jardi-cargol base: mida-jardi-cargol-base.webp 1920×1080 3069372 B (2026-12-05, Bola_magica → imagenes/bola-magica/). gran: mida-jardi-cargol-gran.webp 1920×1080 2826000 B (2026-12-05, Bola_magica → imagenes/bola-magica/). petit: mida-jardi-cargol-petit.webp 1920×1080 3023128 B (2026-12-05, Bola_magica → imagenes/bola-magica/); escena mida-jardi-cargol playable. mida-jardi-rosset base: mida-jardi-rosset-base.webp 1920×1080 3047116 B (2026-12-05, Bola_magica → imagenes/bola-magica/). gran: mida-jardi-rosset-gran.webp 1920×1080 2940592 B (2026-12-05, Bola_magica → imagenes/bola-magica/). petit: mida-jardi-rosset-petit.webp 1920×1080 2881658 B (2026-12-05, Bola_magica → imagenes/bola-magica/); escena mida-jardi-rosset playable. inreves-interior-habitacio normal: inreves-interior-habitacio-normal.webp 1920×1080 2879128 B (2026-12-05, Bola_magica → imagenes/bola-magica/). invertit: inreves-interior-habitacio-invertit.webp 1920×1080 2850942 B (2026-12-05, Bola_magica → imagenes/bola-magica/); escena inreves-interior-habitacio playable. inreves-cel-nuvols normal: inreves-cel-nuvols-normal.webp 1920×1080 RGB 2621940 B (2026-12-05, Bola_magica → imagenes/bola-magica/). invertit: inreves-cel-nuvols-invertit.webp 1920×1080 RGB 2677196 B (2026-12-05, Bola_magica → imagenes/bola-magica/); escena inreves-cel-nuvols playable. inreves-jardi-gotes normal: inreves-jardi-gotes-normal.webp 1920×1080 2999740 B (2026-12-05, Bola_magica → imagenes/bola-magica/). invertit: inreves-jardi-gotes-invertit.webp 1920×1080 2882514 B (2026-12-05, Bola_magica → imagenes/bola-magica/); escena inreves-jardi-gotes playable. inreves-interior-berenar normal: inreves-interior-berenar-normal.webp 1920×1080 2921824 B (2026-12-05, Bola_magica → imagenes/bola-magica/). invertit: inreves-interior-berenar-invertit.webp 1920×1080 2871194 B (2026-12-05, Bola_magica → imagenes/bola-magica/); escena inreves-interior-berenar playable. disbarat-1-nuvol-tassa base: disbarat-1-base.webp 1920×1080 2803622 B (2026-12-05, Bola_magica → imagenes/bola-magica/). obj nuvol: disbarat-1-obj-nuvol.webp 232752 B. obj tassa: disbarat-1-obj-tassa.webp 219804 B. resultat: disbarat-1-resultat-tassa-pluja.webp 1920×1080 2712852 B (2026-12-05, Bola_magica → imagenes/bola-magica/); escena disbarat-1-nuvol-tassa playable. disbarat-2-bolet-sabata base: disbarat-2-base.webp 1920×1080 2807520 B. obj bolet: disbarat-2-obj-bolet.webp 253898 B. obj sabata: disbarat-2-obj-sabata.webp 350442 B. resultat: disbarat-2-resultat-sabata-bolet.webp 1920×1080 2751512 B (2026-12-05, Bola_magica → imagenes/bola-magica/); escena disbarat-2-bolet-sabata playable. disbarat-3-peix-globus base: disbarat-3-base.webp 1920×1080 2849416 B. obj peix: disbarat-3-obj-peix.webp 295656 B. obj globus: disbarat-3-obj-globus.webp 248846 B. resultat: disbarat-3-resultat-peix-volador.webp 1920×1080 2923460 B (2026-12-05, Bola_magica → imagenes/bola-magica/); escena disbarat-3-peix-globus playable.",
   "prep": {
     "title": "LA BOLA MÀGICA",
@@ -60,8 +63,6 @@
         "resultat": "imagenes/bola-magica/amaga-bosc-bolets-resultat.webp"
       },
       "copy": {
-        "fog": "FREGA LA BOIRA MÀGICA AMB EL DIT!",
-        "clearing": "MIRA! LA BOIRA ES DESVANIX!",
         "base": "UNA CASA QUE CAMINA?",
         "invite": "TOCA EL CARAGOL!",
         "outro": "QUINA CASETA MÉS MÀGICA!"
@@ -79,7 +80,6 @@
         "resultat": "imagenes/bola-magica/amaga-cel-castell-resultat.webp"
       },
       "copy": {
-        "fog": "FREGA LA BOIRA MÀGICA!",
         "base": "OH! QUÈ HI HAVIA AQUÍ?",
         "invite": "TOCA LA PORTA!",
         "outro": "QUIN CASTELL MÉS MÀGIC!"
@@ -97,8 +97,6 @@
         "resultat": "imagenes/bola-magica/amaga-interior-tassa-resultat.webp"
       },
       "copy": {
-        "fog": "FREGA LA BOIRA MÀGICA AMB EL DIT!",
-        "clearing": "MIRA! LA BOIRA ES DESVANIX!",
         "base": "UNA TASSA QUE SORPRÈN?",
         "invite": "TOCA EL DRAC!",
         "outro": "QUIN DRACET MÉS VALENT!"
@@ -116,7 +114,6 @@
         "resultat": "imagenes/bola-magica/amaga-jardi-criatura-resultat.webp"
       },
       "copy": {
-        "fog": "FREGA LA BOIRA MÀGICA!",
         "base": "QUI S'AMAGA AL JARDÍ?",
         "invite": "TOCA LA CRIATURA!",
         "outro": "QUINA SORPRESA!"
@@ -266,7 +263,7 @@
         "resultat": "imagenes/bola-magica/disbarat-1-resultat-tassa-pluja.webp"
       },
       "objects": [
-        { "id": "nuvol", "x": 24, "y": 30, "w": 22, "h": 22, "label": "Núvol", "img": "imagenes/bola-magica/disbarat-1-obj-nuvol.webp" },
+        { "id": "nuvol", "x": 34, "y": 30, "w": 22, "h": 22, "label": "Núvol", "img": "imagenes/bola-magica/disbarat-1-obj-nuvol.webp" },
         { "id": "tassa", "x": 54, "y": 48, "w": 20, "h": 20, "label": "Tassa", "img": "imagenes/bola-magica/disbarat-1-obj-tassa.webp" }
       ],
       "pair": ["nuvol", "tassa"],
@@ -286,7 +283,7 @@
         "resultat": "imagenes/bola-magica/disbarat-2-resultat-sabata-bolet.webp"
       },
       "objects": [
-        { "id": "bolet", "x": 26, "y": 44, "w": 22, "h": 22, "label": "Bolet", "img": "imagenes/bola-magica/disbarat-2-obj-bolet.webp" },
+        { "id": "bolet", "x": 36, "y": 44, "w": 22, "h": 22, "label": "Bolet", "img": "imagenes/bola-magica/disbarat-2-obj-bolet.webp" },
         { "id": "sabata", "x": 52, "y": 50, "w": 20, "h": 20, "label": "Sabata", "img": "imagenes/bola-magica/disbarat-2-obj-sabata.webp" }
       ],
       "pair": ["bolet", "sabata"],
@@ -306,7 +303,7 @@
         "resultat": "imagenes/bola-magica/disbarat-3-resultat-peix-volador.webp"
       },
       "objects": [
-        { "id": "peix", "x": 28, "y": 38, "w": 22, "h": 22, "label": "Peix", "img": "imagenes/bola-magica/disbarat-3-obj-peix.webp" },
+        { "id": "peix", "x": 36, "y": 38, "w": 22, "h": 22, "label": "Peix", "img": "imagenes/bola-magica/disbarat-3-obj-peix.webp" },
         { "id": "globus", "x": 54, "y": 34, "w": 20, "h": 20, "label": "Globus", "img": "imagenes/bola-magica/disbarat-3-obj-globus.webp" }
       ],
       "pair": ["peix", "globus"],
