@@ -14,9 +14,10 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Activitat / àmbit | Estat | Següent |
 |-------------------|--------|---------|
+| **ELS CONTES VIUS** | **Bruna** lector il·lustrat (12 dobles) + WebP arrel | Jose: prestatgeria → Bruna, prova tablet |
 | **LA BOLA MÀGICA** | **BM-7.3** textos AMAGA acordats (`?v=bola36`) · BM-7 niebla · INREVÉS · DISBARATS | Jose: prova tablet torre → orb (15 escenes) |
 | **EL PETIT DETECTIU** | **24 casos** D01–D24 (revisió D16–D23) | Jose: prova tablet Pages |
-| **`main` / GitHub Pages** | **Bola BM-7** (07/12) + Detectiu 24 + Màquina frases V2 | https://jibarsrigo.github.io/el-nostre-univers/ (1–5 min després del push) |
+| **`main` / GitHub Pages** | **Conte Bruna** (07/12) + Bola BM-7 + Detectiu 24 + Màquina frases V2 | https://jibarsrigo.github.io/el-nostre-univers/ (1–5 min després del push) |
 | **Hub documentació** | Flux universal + arrancada ChatGPT | Mantenir ENTREGA/SHA després de cada push |
 | **Cua implementació Cursor** | Buida (lot revisió final ChatGPT tancat) | Nou feedback → INSTRUCCIONS |
 | **Altres jocs (Ombres, Dif, …)** | Estables a `main` | Només si nou CONTINUITAT-* i encàrrec explícit |
@@ -26,8 +27,14 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | `9426672` |
-| **Branca** | `main` · **La Bola Màgica BM-7.3** (07/12) |
+| **SHA complet** | `6dc2184` |
+| **Branca** | `main` · **Conte Bruna** (07/12) |
+
+## Changelog (Conte Bruna, 07/12)
+
+- **Lector:** `js/contes.js` — patró Boira/Bosc (`BRUNA_PORTADA`, `BRUNA_PAGINES`, `renderBruna`, hotspot prestatgeria `bruna`).
+- **Assets (arrel repo):** `bruna-portada.webp`; `bruna-01-nomes-pagines.webp` … `bruna-12-nomes-pagines.webp` (font art `Bola_magica/`, gitignore).
+- **Cache / index:** sense canvi (`js/contes.js` sense query version).
 
 ## Changelog (LA BOLA MÀGICA BM-7.3, 07/12)
 
