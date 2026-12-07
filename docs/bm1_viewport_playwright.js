@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 /**
- * BM-5 viewport: 15 playable scenes, real taps (no bm.phase / mida.scale / disbarats.picked hacks).
+ * BM-6 viewport: 15 playable scenes, cartelas below stage, AMAGA outro texts.
  * Usage: node docs/bm1_viewport_playwright.js [baseUrl] [outDir]
  */
 const fs = require('fs');
@@ -14,7 +14,7 @@ const BM_DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/bola-magica.jso
 const BASE = process.argv[2] || 'http://127.0.0.1:8765/';
 const OUT_DIR =
   process.argv[3] ||
-  '/cursor/stores/bc-74a35695-b8d9-435d-bdac-5be89ddcd6ff/media/bm-5-playwright';
+  '/cursor/stores/bc-74a35695-b8d9-435d-bdac-5be89ddcd6ff/media/bm-6-playwright';
 
 const VIEWPORTS = [
   { name: '1180x820', width: 1180, height: 820 },
@@ -92,12 +92,24 @@ async function bmTapCartelaAdvance(page, times = 1) {
 }
 
 async function assertCartelaStable15s(page, fails, label) {
-  const el = page.locator('[data-bm-cartela] .bm-cartela-text, .bm-cartela .bm-copy-line').first();
+  const el = page.locator('.f2-story .bm-cartela-text').first();
   if (!(await el.count())) return;
   const before = (await el.textContent()) || '';
   await page.waitForTimeout(15000);
   const after = (await el.textContent()) || '';
   if (before !== after) fails.push(`${label}: cartela text changed within 15s`);
+}
+
+async function assertCartelaBelowStage(page, fails, label) {
+  const stage = page.locator('[data-bm-stage]').first();
+  if (!(await stage.count())) return;
+  const cart = page.locator('.f2-story .bm-cartela, .f2-story [data-bm-cartela]').first();
+  if (!(await cart.count())) return;
+  const s = await stage.boundingBox();
+  const c = await cart.boundingBox();
+  if (s && c && c.top < s.bottom - 6) fails.push(`${label}: cartela overlaps illustration`);
+  const inStage = await page.locator('.bm-stage .bm-cartela, .bm-stage [data-bm-cartela]').count();
+  if (inStage > 0) fails.push(`${label}: cartela still inside bm-stage`);
 }
 
 async function completeAmagaScene(page, fails, opts = {}) {
@@ -110,6 +122,15 @@ async function completeAmagaScene(page, fails, opts = {}) {
   if (await page.locator('[data-action="bm-amaga-outro"]').count()) {
     fails.push('amaga: bm-amaga-outro present');
   }
+  const expected = await page.evaluate(() => bm.data?.scenes?.[bm.sceneId]?.copy?.outro || '');
+  const outroText = (await page.locator('.f2-story .bm-cartela-text').first().textContent()) || '';
+  if (expected && outroText.trim() !== expected) {
+    fails.push(`amaga-react: expected outro "${expected}", got "${outroText.trim()}"`);
+  }
+  if (await page.locator('.f2-story .bm-cartela-arrow').count()) {
+    fails.push('amaga-react: arrow on final cartela');
+  }
+  await assertCartelaBelowStage(page, fails, 'amaga-react');
 }
 
 async function advanceAmagaNext(page) {
@@ -181,7 +202,10 @@ async function runViewport(browser, vp) {
   await bmEnterMode(page, 'amaga');
   for (let i = 0; i < EXPECT.amaga; i++) {
     visited.amaga.push(await page.evaluate(() => bm.sceneId));
-    if (i === 0) await assertUi('amaga-fog');
+    if (i === 0) {
+      await assertUi('amaga-fog');
+      await assertCartelaBelowStage(page, fails, 'amaga-fog');
+    }
     await completeAmagaScene(page, fails, { cartela15s: i === 0 });
     if (i < EXPECT.amaga - 1) await advanceAmagaNext(page);
   }
@@ -190,7 +214,10 @@ async function runViewport(browser, vp) {
   await bmEnterMode(page, 'mida');
   for (let i = 0; i < EXPECT.mida; i++) {
     visited.mida.push(await page.evaluate(() => bm.sceneId));
-    if (i === 0) await assertUi('mida-play');
+    if (i === 0) {
+      await assertUi('mida-play');
+      await assertCartelaBelowStage(page, fails, 'mida-play');
+    }
     await completeMidaScene(page, fails);
   }
 

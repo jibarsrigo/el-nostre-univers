@@ -43,7 +43,13 @@ function bmCartelaHtml(text, showArrow) {
   if (!t) return '';
   const arrow = showArrow ? '<span class="bm-cartela-arrow" aria-hidden="true">›</span>' : '';
   const pad = showArrow ? ' bm-cartela--advance' : ' bm-cartela--instruct';
-  return `<button type="button" class="bm-cartela${pad}" data-bm-cartela="1" aria-live="polite"><span class="bm-cartela-text">${t}</span>${arrow}</button>`;
+  return `<button type="button" class="bm-cartela bm-cartela--slot${pad}" data-bm-cartela="1" aria-live="polite"><span class="bm-cartela-text">${t}</span>${arrow}</button>`;
+}
+
+function bmCartelaStaticHtml(text) {
+  const t = strip(text || '');
+  if (!t) return '';
+  return `<div class="bm-cartela bm-cartela--slot bm-cartela--instruct" role="status" aria-live="polite"><span class="bm-cartela-text">${t}</span></div>`;
 }
 
 function bmScenesMap() {
@@ -329,9 +335,6 @@ function bmAmagaStageHtml(sc) {
   const resultImg = result
     ? bmStageImg(result, 'bm-stage-img bm-stage-img--result', showResult ? '' : ' bm-stage-img--off')
     : '';
-  const copy = bmAmagaCopy(sc);
-  const cartelaArrow = bm.phase === 'clearing' || bm.phase === 'base';
-  const cartela = copy && bm.phase !== 'react' ? bmCartelaHtml(copy, cartelaArrow) : '';
   return `<div class="bm-stage-wrap"><div class="${stageCls}" data-bm-stage data-bm-mode="amaga">
     <div class="bm-stage-inner">
       ${bmStageImg(base, 'bm-stage-img bm-stage-base')}
@@ -340,8 +343,15 @@ function bmAmagaStageHtml(sc) {
       ${hotspotBtn}
     </div>
     <div class="bm-glow" aria-hidden="true"></div>
-    ${cartela}
   </div></div>`;
+}
+
+function bmAmagaStoryCartela(sc) {
+  const copy = bmAmagaCopy(sc);
+  if (!copy) return '';
+  if (bm.phase === 'react') return bmCartelaStaticHtml(copy);
+  if (bm.phase === 'clearing' || bm.phase === 'base') return bmCartelaHtml(copy, true);
+  return bmCartelaStaticHtml(copy);
 }
 
 function bmAmagaCopy(sc) {
@@ -378,7 +388,14 @@ function bmAmagaScene() {
     return f2Scene('QUÈ S\'AMAGA?', '<p>ESCENA NO TROBADA</p>', '', '', 'torre', 'bm-scene');
   }
   const cls = `bm-scene bm-scene--amaga${bm.phase === 'fog' ? ' bm-scene--amaga-fog' : ''}`;
-  return f2Scene('QUÈ S\'AMAGA?', bmAmagaStageHtml(sc), '', bmAmagaActions(), 'torre', cls);
+  return f2Scene(
+    'QUÈ S\'AMAGA?',
+    bmAmagaStageHtml(sc),
+    bmAmagaStoryCartela(sc),
+    bmAmagaActions(),
+    'torre',
+    cls
+  );
 }
 
 function bmMidaStageHtml(sc) {
@@ -391,14 +408,11 @@ function bmMidaStageHtml(sc) {
   const midaUnlocked = bm.mida.sawPetit && bm.mida.sawGran;
   const segLocked = midaUnlocked ? '' : ' bm-mida-btn--locked';
   const segDisabled = midaUnlocked ? '' : ' disabled';
-  const copy = bmMidaCopy(sc);
-  const cartela = copy ? bmCartelaHtml(copy, false) : '';
   return `<div class="bm-stage-wrap"><div class="bm-stage" data-bm-stage data-bm-mode="mida">
     <div class="bm-stage-inner">
       ${bmStageImg(src, 'bm-stage-img')}
-      <div class="bm-glow${bm.mida.scale ? ' bm-stage--glow' : ''}" aria-hidden="true"></div>
-      ${cartela}
     </div>
+    <div class="bm-glow${bm.mida.scale ? ' bm-stage--glow' : ''}" aria-hidden="true"></div>
   </div>
     <div class="bm-mida-btns">
       <button type="button" class="bm-mida-btn${bm.mida.scale === 'petit' ? ' bm-mida-btn--active' : ''}" data-action="bm-mida-petit">PETIT</button>
@@ -419,10 +433,12 @@ function bmMidaCopy(sc) {
 function bmMidaScene() {
   const sc = bmScene(bm.sceneId);
   if (!sc) return f2Scene('PETITS I GEGANTS', '<p>ESCENA NO TROBADA</p>', '', '', 'torre', 'bm-scene');
+  const copy = bmMidaCopy(sc);
+  const cartela = copy ? bmCartelaStaticHtml(copy) : '';
   return f2Scene(
     'PETITS I GEGANTS',
     bmMidaStageHtml(sc),
-    '',
+    cartela,
     '',
     'torre',
     'bm-scene bm-scene--mida'
@@ -471,7 +487,7 @@ function bmInrevesScene() {
       ? ''
       : bmInrevesStageHtml(sc);
   const cartela = copy
-    ? `<div class="bm-cartela" role="status"><p class="bm-copy-line">${copy}</p></div>`
+    ? `<div class="bm-cartela bm-cartela--slot" role="status"><span class="bm-cartela-text">${copy}</span></div>`
     : '';
   const actions =
     bm.phase === 'outro'
@@ -523,7 +539,7 @@ function bmDisbaratsScene() {
   const copy = bmDisbaratsCopy(sc);
   const stage = bm.phase === 'outro' ? '' : bmDisbaratsStageHtml(sc);
   const cartela = copy
-    ? `<div class="bm-cartela" role="status"><p class="bm-copy-line">${copy}</p></div>`
+    ? `<div class="bm-cartela bm-cartela--slot" role="status"><span class="bm-cartela-text">${copy}</span></div>`
     : '';
   const actions =
     bm.phase === 'outro'

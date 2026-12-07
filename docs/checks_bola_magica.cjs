@@ -77,15 +77,32 @@ assert(root.innerHTML.includes('TOCA EL CARAGOL')&&root.innerHTML.includes('data
 assert(!root.innerHTML.includes('bm-exit-hub'),'amaga play: no ← LA BOLA');
 run(`bm.phase='react';render()`);
 assert(root.innerHTML.includes('amaga-bosc-bolets-resultat.webp'));
+assert(root.innerHTML.includes('QUINA CASETA MÉS MÀGICA!'),'amaga react: outro cartela text');
+assert(root.innerHTML.includes('bm-cartela--slot'),'amaga react: cartela below stage');
+assert(!root.innerHTML.match(/bm-stage[^>]*>[\s\S]*data-bm-cartela/),'amaga: no cartela inside stage');
 assert(root.innerHTML.includes('UN ALTRE COP?'),'amaga react: replay row');
 assert(root.innerHTML.includes('bm-another'),'amaga react: SEGÜENT ›');
 assert(!root.innerHTML.includes('bm-amaga-outro'),'amaga: no bm-amaga-outro');
+assert(!root.innerHTML.includes('bm-cartela-arrow'),'amaga react: no › on final cartela');
+const amagaOutros=[
+  ['amaga-bosc-bolets','QUINA CASETA MÉS MÀGICA!'],
+  ['amaga-cel-castell','QUIN CASTELL MÉS MÀGIC!'],
+  ['amaga-interior-tassa-drac','QUIN DRACET MÉS VALENT!'],
+  ['amaga-jardi-criatura','QUINA SORPRESA!'],
+];
+amagaOutros.forEach(([id,text])=>{
+  run(`bm.sceneId='${id}';bm.phase='react';bm.mode='amaga';render()`);
+  assert(root.innerHTML.includes(text),`amaga outro ${id}`);
+});
 run(`go('bolaMagicaHub');action('bm-mode-mida');render()`);
 assert.equal(run('state.place'),'bolaMida');
 assert(root.innerHTML.includes('mida-jardi-cargol-base.webp')||root.innerHTML.includes('mida-bosc-maduixa-base.webp'));
 assert(root.innerHTML.includes('bm-mida-normal'),'mida toolbar NORMAL');
 assert(root.innerHTML.includes('bm-mida-seguent'),'mida toolbar SEGÜENT › slot');
 assert(root.innerHTML.includes('CANVIA\'M DE MIDA!'),'mida intro copy');
+const midaStageChunk=(root.innerHTML.split('data-bm-mode="mida"')[1]||'').split('bm-mida-btns')[0]||'';
+assert(!midaStageChunk.includes('bm-cartela'),'mida: no cartela inside stage');
+assert(root.innerHTML.includes('bm-cartela--slot'),'mida: cartela in f2-story');
 assert(!root.innerHTML.includes('TINY TINY'),'mida: no obsolete TINY copy');
 assert(!root.innerHTML.includes('bm-exit-hub'),'mida play: no ← LA BOLA');
 assert(root.innerHTML.includes('bm-mida-btn--locked')||root.innerHTML.includes(' disabled'),'mida: SEGÜENT locked initially');
