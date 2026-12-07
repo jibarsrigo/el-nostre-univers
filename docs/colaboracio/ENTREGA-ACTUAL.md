@@ -28,9 +28,9 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | `635649e` |
+| **SHA complet** | `81842f9` |
 | **Branca** | `main` · **Telescopi TEL-IMP-1 + TEL-POL-1** (07/12) |
-| **URL commit** | https://github.com/jibarsrigo/el-nostre-univers/commit/635649e |
+| **URL commit** | https://github.com/jibarsrigo/el-nostre-univers/commit/81842f9 |
 
 ## Changelog (EL TELESCOPI tel3, 07/12)
 
