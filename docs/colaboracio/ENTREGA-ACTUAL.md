@@ -28,10 +28,10 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | `d80cfe2` |
+| **SHA complet** | `25176e6` |
 | **Telescopi (motor)** | `81842f9` |
 | **Branca** | `main` · **Telescopi TEL-IMP-1 + TEL-POL-1** (07/12) |
-| **URL commit** | https://github.com/jibarsrigo/el-nostre-univers/commit/d80cfe2 |
+| **URL commit** | https://github.com/jibarsrigo/el-nostre-univers/commit/25176e6 |
 
 ## Changelog (EL TELESCOPI tel3, 07/12)
 
