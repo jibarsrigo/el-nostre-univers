@@ -14,7 +14,7 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Activitat / àmbit | Estat | Següent |
 |-------------------|--------|---------|
-| **LA BOLA MÀGICA** | **BM-7** publicat a `main` (`?v=bola35`) · niebla fade AMAGA · textos JSON · INREVÉS cicle · DISBARATS coords · prep crop | Jose: prova tablet torre → orb (15 escenes) |
+| **LA BOLA MÀGICA** | **BM-7.3** textos AMAGA acordats (`?v=bola36`) · BM-7 niebla · INREVÉS · DISBARATS | Jose: prova tablet torre → orb (15 escenes) |
 | **EL PETIT DETECTIU** | **24 casos** D01–D24 (revisió D16–D23) | Jose: prova tablet Pages |
 | **`main` / GitHub Pages** | **Bola BM-7** (07/12) + Detectiu 24 + Màquina frases V2 | https://jibarsrigo.github.io/el-nostre-univers/ (1–5 min després del push) |
 | **Hub documentació** | Flux universal + arrancada ChatGPT | Mantenir ENTREGA/SHA després de cada push |
@@ -26,8 +26,14 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | `4452a4c` |
-| **Branca** | `main` · **La Bola Màgica BM-7** (07/12) |
+| **SHA complet** | `d73f1c2` |
+| **Branca** | `main` · **La Bola Màgica BM-7.3** (07/12) |
+
+## Changelog (LA BOLA MÀGICA BM-7.3, 07/12)
+
+- **AMAGA textos (JSON):** `FREGA LA BOIRA MÀGICA!` + 4 escenes amb `base` / `invite` / `outro` acordats (Caragol, Castell, Drac, Jardí); hotspots sense canvi.
+- Proves: literals a `checks_bola_magica.cjs` i fallback boira a `bm1_viewport_playwright.js`.
+- Cache: `css/bola-magica.css?v=bola36` i `js/bola-magica.js?v=bola36`.
 
 ## Changelog (LA BOLA MÀGICA BM-7, 07/12)
 

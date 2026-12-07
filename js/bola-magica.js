@@ -358,7 +358,7 @@ function bmAmagaStoryCartela(sc) {
 
 function bmAmagaCopy(sc) {
   const c = sc.copy || {};
-  const fogCommon = bm.data?.copy?.amagaFog || 'FREGA LA BOIRA MÀGICA AMB EL DIT!';
+  const fogCommon = bm.data?.copy?.amagaFog || 'FREGA LA BOIRA MÀGICA!';
   if (bm.phase === 'fog' || bm.phase === 'fading') return c.fog || fogCommon;
   if (bm.phase === 'base') return c.base || '';
   if (bm.phase === 'invite') return c.invite || '';

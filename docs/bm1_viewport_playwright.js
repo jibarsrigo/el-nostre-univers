@@ -21,7 +21,7 @@ const VIEWPORTS = [
   { name: '1366x768', width: 1366, height: 768 },
 ];
 
-const AMAGA_FOG = BM_DATA.copy?.amagaFog || 'FREGA LA BOIRA MÀGICA AMB EL DIT!';
+const AMAGA_FOG = BM_DATA.copy?.amagaFog || 'FREGA LA BOIRA MÀGICA!';
 
 function playableIds(mode) {
   return Object.entries(BM_DATA.scenes)

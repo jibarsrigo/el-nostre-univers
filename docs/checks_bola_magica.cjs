@@ -64,13 +64,27 @@ if(!bmModeOk('disbarats'))assert(!root.innerHTML.includes('bm-mode-disbarats'),'
 assert.equal(run('state.unlocked.crystal'),true,'remember crystal on prep');
 run(`action('bm-mode-amaga');render()`);
 assert.equal(run('state.place'),'bolaAmaga');
-assert(root.innerHTML.includes('bm-fog-canvas')&&root.innerHTML.includes('FREGA LA BOIRA MÀGICA'));
+const amagaFogCopy=bmJSON().copy?.amagaFog||'FREGA LA BOIRA MÀGICA!';
+assert(root.innerHTML.includes('bm-fog-canvas')&&root.innerHTML.includes(amagaFogCopy));
+const amagaLiterals=[
+  ['amaga-bosc-bolets','UN CARAGOL AMB UNA CASA!','TOCA EL CARAGOL!','QUINA CASETA MÉS MÀGICA!'],
+  ['amaga-cel-castell','UN CASTELL QUE VOLA!','TOCA LA PORTA!','ARA VOLA AMB MOLTA MÀGIA!'],
+  ['amaga-interior-tassa-drac','HI HA UN DRAC DINS LA TASSA!','TOCA EL DRAC!','QUIN DRACET MÉS SIMPÀTIC!'],
+  ['amaga-jardi-criatura',"QUÈ S'AMAGA DINS LA FLOR?",'TOCA LA CRIATURA!','QUINA SORPRESA, EN ROSSET!'],
+];
+amagaLiterals.forEach(([id,base,invite,outro])=>{
+  const sc=bmJSON().scenes[id];
+  assert.equal(sc.copy.base,base,`${id} base JSON`);
+  assert.equal(sc.copy.invite,invite,`${id} invite JSON`);
+  assert.equal(sc.copy.outro,outro,`${id} outro JSON`);
+});
+assert.equal(amagaFogCopy,'FREGA LA BOIRA MÀGICA!','amagaFog JSON');
 assert(root.innerHTML.includes('amaga-bosc-bolets-base.webp'));
 const basePath='imagenes/bola-magica/amaga-bosc-bolets-base.webp';
 assert(fs.existsSync(basePath),'placeholder base exists');
 assert(!root.innerHTML.includes('MIRA! LA BOIRA'),'amaga: no clearing copy');
 run(`bm.phase='base';bm.mode='amaga';render()`);
-assert(root.innerHTML.includes('UNA CASA QUE CAMINA?')&&root.innerHTML.includes('data-bm-cartela'));
+assert(root.innerHTML.includes('UN CARAGOL AMB UNA CASA!')&&root.innerHTML.includes('data-bm-cartela'));
 assert(root.innerHTML.includes('bm-cartela--advance'),'amaga discover: › cartela');
 assert(!root.innerHTML.includes('bm-fog-canvas'),'amaga base: fog canvas gone');
 run(`bmAmagaAdvance();render()`);
@@ -88,9 +102,9 @@ assert(!root.innerHTML.includes('bm-amaga-outro'),'amaga: no bm-amaga-outro');
 assert(!root.innerHTML.includes('bm-cartela-arrow'),'amaga react: no › on final cartela');
 const amagaOutros=[
   ['amaga-bosc-bolets','QUINA CASETA MÉS MÀGICA!'],
-  ['amaga-cel-castell','QUIN CASTELL MÉS MÀGIC!'],
-  ['amaga-interior-tassa-drac','QUIN DRACET MÉS VALENT!'],
-  ['amaga-jardi-criatura','QUINA SORPRESA!'],
+  ['amaga-cel-castell','ARA VOLA AMB MOLTA MÀGIA!'],
+  ['amaga-interior-tassa-drac','QUIN DRACET MÉS SIMPÀTIC!'],
+  ['amaga-jardi-criatura','QUINA SORPRESA, EN ROSSET!'],
 ];
 amagaOutros.forEach(([id,text])=>{
   run(`bm.sceneId='${id}';bm.phase='react';bm.mode='amaga';render()`);
