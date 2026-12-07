@@ -14,9 +14,9 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Activitat / àmbit | Estat | Següent |
 |-------------------|--------|---------|
-| **LA BOLA MÀGICA** | **BM-1…BM-4** publicat a `main` (`?v=bola32`) · amaga, mida, inrevés, disbarats | Jose: prova tablet torre → orb |
+| **LA BOLA MÀGICA** | **BM-5** publicat a `main` (`?v=bola33`) · poliment LX 4 modalitats · disbarats cicle sense outro global | Jose: prova tablet torre → orb (15 escenes) |
 | **EL PETIT DETECTIU** | **24 casos** D01–D24 (revisió D16–D23) | Jose: prova tablet Pages |
-| **`main` / GitHub Pages** | **Bola BM-1…4** (06/12) + Detectiu 24 + Màquina frases V2 | https://jibarsrigo.github.io/el-nostre-univers/ (1–5 min després del push) |
+| **`main` / GitHub Pages** | **Bola BM-5** (07/12) + Detectiu 24 + Màquina frases V2 | https://jibarsrigo.github.io/el-nostre-univers/ (1–5 min després del push) |
 | **Hub documentació** | Flux universal + arrancada ChatGPT | Mantenir ENTREGA/SHA després de cada push |
 | **Cua implementació Cursor** | Buida (lot revisió final ChatGPT tancat) | Nou feedback → INSTRUCCIONS |
 | **Altres jocs (Ombres, Dif, …)** | Estables a `main` | Només si nou CONTINUITAT-* i encàrrec explícit |
@@ -26,8 +26,18 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | `c841632` |
-| **Branca** | `main` · **La Bola Màgica BM-1…BM-4** (06/12) |
+| **SHA complet** | `11005f3` |
+| **Branca** | `main` · **La Bola Màgica BM-5** (07/12) |
+
+## Changelog (LA BOLA MÀGICA BM-5, 07/12)
+
+- Poliment **LX**: cartela crema al stage, `object-fit:contain`, botons `SEGÜENT ›` / `↺ UN ALTRE COP?`, sense `← LA BOLA` ni timers narratius (900/1200 ms).
+- **AMAGA:** boira → clearing → base → invite manual; hotspot → resultat directe; 4 escenes en bucle.
+- **MIDA:** PETIT / NORMAL / GRAN + `SEGÜENT ›` (desbloqueig després de PETIT i GRAN); sense auto-outro.
+- **INREVÉS:** mecànica BM-2; outro d’activitat després de 4 escenes (única modalitat amb pantalla final).
+- **DISBARATS:** escena 3 `SEGÜENT ›` → **escena 1** (sense outro global «QUINS DISBARATS…»).
+- Cache: `css/bola-magica.css?v=bola33` i `js/bola-magica.js?v=bola33`.
+- Proves: `node docs/checks_bola_magica.cjs` · `node docs/bm1_viewport_playwright.js` (15 escenes × 2 viewports).
 
 ## Changelog (LA BOLA MÀGICA BM-1…BM-4, 06/12)
 
