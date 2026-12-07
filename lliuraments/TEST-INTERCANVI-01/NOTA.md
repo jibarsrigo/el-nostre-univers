@@ -7,7 +7,7 @@
 | **destí** | `imagenes/telescopi/test-destell.webp` |
 | **estat** | PENDENT |
 | **data_utc** | 2026-12-07T17:30:00Z |
-| **commit** | d89f165c53bd1c93e3febe48313346e0d8279c83 |
+| **commit** | 999e0ab0a038b9289a3eea40b94d5c5465e97017 |
 
 ## Fitxers
 
