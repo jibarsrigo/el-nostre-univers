@@ -17,8 +17,8 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 | **ELS CONTES VIUS** | **Bruna** lector il·lustrat (12 dobles) + WebP arrel | Jose: prestatgeria → Bruna, prova tablet |
 | **LA BOLA MÀGICA** | **BM-7.3** textos AMAGA acordats (`?v=bola36`) · BM-7 niebla · INREVÉS · DISBARATS | Jose: prova tablet torre → orb (15 escenes) |
 | **EL PETIT DETECTIU** | **24 casos** D01–D24 (revisió D16–D23) | Jose: prova tablet Pages |
-| **EL TELESCOPI** | **TEL-IMP-1 + TEL-POL-1** (`?v=tel3`) · 6 vistes fletxes · reaccions · castell 6/6 | Jose: prova tablet torre → telescopi |
-| **`main` / GitHub Pages** | Conte Bruna + Bola BM-7 + Detectiu 24 + **Telescopi tel3** (07/12) | https://jibarsrigo.github.io/el-nostre-univers/ (1–5 min després del push) |
+| **EL TELESCOPI** | **TEL-V1.5** secrets del cel (`?v=tel4`) · Lluna/Rosset/Nau · sobre TEL-IMP-1 + TEL-POL-1 | Jose: prova tablet torre → telescopi |
+| **`main` / GitHub Pages** | Conte Bruna + Bola BM-7 + Detectiu 24 + **Telescopi tel4** (07/12) | https://jibarsrigo.github.io/el-nostre-univers/ (1–5 min després del push) |
 | **Hub documentació** | Flux universal + arrancada ChatGPT | Mantenir ENTREGA/SHA després de cada push |
 | **Cua implementació Cursor** | Buida (lot revisió final ChatGPT tancat) | Nou feedback → INSTRUCCIONS |
 | **Altres jocs (Ombres, Dif, …)** | Estables a `main` | Només si nou CONTINUITAT-* i encàrrec explícit |
@@ -28,10 +28,17 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | `fa4703b` |
-| **Telescopi (motor)** | `81842f9` |
-| **Branca** | `main` · **Telescopi TEL-IMP-1 + TEL-POL-1** (07/12) |
-| **URL commit** | https://github.com/jibarsrigo/el-nostre-univers/commit/fa4703b |
+| **SHA complet** | `4098f20` |
+| **Telescopi (motor)** | `1e150c1` |
+| **Branca** | `main` · **Telescopi TEL-V1.5** (07/12) |
+| **URL commit** | https://github.com/jibarsrigo/el-nostre-univers/commit/1e150c1 |
+
+## Changelog (EL TELESCOPI tel4 · TEL-V1.5, 07/12)
+
+- **TEL-V1.5:** secrets del cel — Lluna (4 cràters + estrella especial), Rosset (8 estrelles + constel·lació), Nau (reaccions repetides + subzones).
+- **Fitxers:** `js/telescopi.js`, `css/telescopi.css`, `data/telescopi.json`, `index.html`, `docs/checks_telescopi.cjs`, `docs/telescopi_viewport.py`.
+- **Cache:** `css/telescopi.css?v=tel4` · `js/telescopi.js?v=tel4` · `data/telescopi.json?v=tel4`.
+- **Proves:** `node --check js/telescopi.js` · `node docs/checks_telescopi.cjs` (`checkSecretsV15`) · `python docs/telescopi_viewport.py <url>`.
 
 ## Changelog (EL TELESCOPI tel3, 07/12)
 
