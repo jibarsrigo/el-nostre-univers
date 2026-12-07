@@ -28,7 +28,7 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | `560496b` |
+| **SHA complet** | `b526818` |
 | **Bola Màgica (motor)** | `560496b` |
 | **Telescopi (motor)** | `1e150c1` |
 | **Branca** | `main` · **Bola BM-8** (07/12) |
