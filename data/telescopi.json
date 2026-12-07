@@ -1,12 +1,12 @@
 {
-  "version": 1,
+  "version": 2,
   "enabled": true,
   "title": "EL TELESCOPI",
   "prep": {
     "title": "EL TELESCOPI",
     "sala": "imagenes/torre.webp",
     "demo": "imagenes/telescopi/telescope-ui-ocular.webp",
-    "hint": "MIRA EL CEL! ARROSSEGAR-LO PER TROBAR SECRETS.",
+    "hint": "MIRA EL CEL! QUINS SECRETS HI TROBAREM?",
     "startBtn": "COMENÇAR"
   },
   "panorama": "imagenes/telescopi/telescope-cel-panorama.webp",
@@ -15,81 +15,79 @@
     "destell": "imagenes/investiguem/investiguem-ui-destell.webp",
     "destellMs": 750
   },
-  "pan": {
-    "start": 0.32,
-    "zoom": 1.85
-  },
   "castell": {
-    "pan": 0.78,
-    "tolerance": 0.06,
-    "zoom": 2.15,
-    "label": "UN CASTELL ENTRE NÚVOLS!",
     "revealAsset": "imagenes/telescopi/telescope-revelacio-castell.webp"
   },
   "copy": {
-    "intro": "ARROSSEGA EL CEL AMB EL DIT!",
-    "searching": "MIRA BEN ENFORA...",
-    "progress": "DESCOBRIMENTS:",
-    "progressHint": "TROBA ELS OBJECTES AL CEL ABANS D'ARRIBAR AL CASTELL.",
-    "castellTease": "MÉS ENLLÀ... HI HA NÚVOLS MÀGICS!",
-    "found": "UN CASTELL ENTRE NÚVOLS!",
-    "finish": "HO HE VIST!",
-    "discover": "HAS TROBAT: "
+    "reveal": "MIRA ENTRE ELS NÚVOLS!",
+    "final": "HAS TROBAT EL CASTELL ENTRE ELS NÚVOLS!"
   },
   "discovers": [
     {
       "id": "telescope_lluna",
       "label": "LA LLUNA",
-      "pan": 0.08,
-      "y": 0.38,
-      "w": 0.1,
-      "tolerance": 0.055,
-      "asset": "imagenes/telescopi/telescope-obj-lluna.webp"
+      "asset": "imagenes/telescopi/telescope-obj-lluna.webp",
+      "invite": "TOCA LA LLUNA!",
+      "fact": "LA LLUNA TÉ CRÀTERS!",
+      "sky": 5,
+      "size": 55,
+      "reactionMs": 800,
+      "reactionKind": "lluna"
     },
     {
       "id": "telescope_saturn",
       "label": "SATURN",
-      "pan": 0.22,
-      "y": 0.45,
-      "w": 0.09,
-      "tolerance": 0.055,
-      "asset": "imagenes/telescopi/telescope-obj-saturn.webp"
+      "asset": "imagenes/telescopi/telescope-obj-saturn.webp",
+      "invite": "TOCA SATURN!",
+      "fact": "SATURN TÉ ANELLS!",
+      "sky": 23,
+      "size": 69,
+      "reactionMs": 1000,
+      "reactionKind": "saturn"
     },
     {
       "id": "telescope_cometa",
       "label": "UN COMETA",
-      "pan": 0.38,
-      "y": 0.32,
-      "w": 0.12,
-      "tolerance": 0.06,
-      "asset": "imagenes/telescopi/telescope-obj-cometa.webp"
+      "asset": "imagenes/telescopi/telescope-obj-cometa.webp",
+      "invite": "TOCA EL COMETA!",
+      "fact": "MIRA QUINA COA QUE TÉ EL COMETA!",
+      "sky": 42,
+      "size": 72,
+      "reactionMs": 1000,
+      "reactionKind": "cometa"
     },
     {
       "id": "telescope_constel",
-      "label": "LA CONSTELLACIÓ",
-      "pan": 0.52,
-      "y": 0.4,
-      "w": 0.18,
-      "tolerance": 0.055,
-      "asset": "imagenes/telescopi/telescope-constel-lacio-rosset.webp"
+      "label": "LA CONSTEL·LACIÓ D’EN ROSSET",
+      "asset": "imagenes/telescopi/telescope-constel-lacio-rosset.webp",
+      "invite": "TOCA LES ESTRELLES!",
+      "fact": "HEM INVENTAT LA CONSTEL·LACIÓ D’EN ROSSET!",
+      "sky": 58,
+      "size": 82,
+      "reactionMs": 900,
+      "reactionKind": "constel"
     },
     {
       "id": "telescope_jupiter",
       "label": "JÚPITER",
-      "pan": 0.62,
-      "y": 0.42,
-      "w": 0.1,
-      "tolerance": 0.055,
-      "asset": "imagenes/telescopi/telescope-obj-jupiter.webp"
+      "asset": "imagenes/telescopi/telescope-obj-jupiter.webp",
+      "invite": "TOCA JÚPITER!",
+      "fact": "JÚPITER ÉS UN PLANETA GEGANT!",
+      "sky": 77,
+      "size": 59,
+      "reactionMs": 1000,
+      "reactionKind": "jupiter"
     },
     {
       "id": "telescope_nau",
       "label": "UNA NAU",
-      "pan": 0.7,
-      "y": 0.35,
-      "w": 0.1,
-      "tolerance": 0.055,
-      "asset": "imagenes/telescopi/telescope-obj-nau.webp"
+      "asset": "imagenes/telescopi/telescope-obj-nau.webp",
+      "invite": "TOCA LA NAU!",
+      "fact": "QUI DEU VIATJAR DINS AQUESTA NAU?",
+      "sky": 95,
+      "size": 63,
+      "reactionMs": 1200,
+      "reactionKind": "nau"
     }
   ]
 }

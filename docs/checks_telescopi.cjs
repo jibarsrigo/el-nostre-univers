@@ -8,11 +8,16 @@ const makeNode = () => ({
   className: '',
   style: {},
   textContent: '',
+  isConnected: false,
+  offsetWidth: 0,
   append() {},
   remove() {},
   setAttribute() {},
   addEventListener() {},
   dataset: {},
+  cloneNode() { return makeNode(); },
+  querySelector() { return null; },
+  querySelectorAll() { return []; },
 });
 
 const telJSON = () => JSON.parse(fs.readFileSync('data/telescopi.json', 'utf8'));
@@ -61,40 +66,45 @@ const ctx = vm.createContext({
   Array,
   Object,
   Error,
-  Image: class { set src(_) { if (this.onload) this.onload(); } },
+  Image: class { decode() { return Promise.resolve(); } },
   console,
 });
 
 function run(s) { return vm.runInContext(s, ctx); }
 
-run(fs.readFileSync('js/app.js', 'utf8'));
-run(fs.readFileSync('js/fase2.js', 'utf8'));
-run(fs.readFileSync('js/telescopi.js', 'utf8'));
+for (const file of ['app', 'fase2', 'activitats', 'telescopi']) {
+  run(fs.readFileSync(`js/${file}.js`, 'utf8'));
+}
 
-run('go("tower"); state.history = []; render();');
-run(`tel.data = ${JSON.stringify(telJSON())}; tel.ready = true; tel.failed = false; telResetSession();`);
+async function checkSession(withCatalog) {
+  store.clear();
+  run('memCompleted.clear(); state.unlocked = {};');
+  ctx.catalog = withCatalog ? JSON.parse(fs.readFileSync('data/activitats.json', 'utf8')) : null;
+  run('activitatsReg.data = catalog; tel.data = ' + JSON.stringify(telCfg) + '; tel.ready = true;');
+  run('go("tower"); hotspot("telescope");');
+  assert(root.innerHTML.includes('MIRA EL CEL! QUINS SECRETS HI TROBAREM?'));
+  await run('action("tel-prep-begin")');
+  assert(root.innerHTML.includes('0/6'));
+  for (let i = 0; i < 6; i++) run('action("tel-next")');
+  assert.equal(run('tel.found.size'), 0);
+  run('action("tel-castle")');
+  assert.equal(run('tel.phase'), 'explore');
+  for (let i = 0; i < 6; i++) {
+    run('action("tel-observe"); action("tel-observe");');
+    assert.equal(run('tel.found.size'), i + 1);
+    run('action("tel-next")');
+  }
+  assert(root.innerHTML.includes('MIRA ENTRE ELS NÚVOLS!'));
+  run('action("tel-castle"); action("tel-castle"); render();');
+  assert(root.innerHTML.includes('HAS TROBAT EL CASTELL ENTRE ELS NÚVOLS!'));
+  assert(JSON.parse(store.get('nostre-fase1-records')).telescope);
+  assert.equal(JSON.parse(store.get('nostre-activitats-sessions-v1')).telescopi.completedSessionIds.length, 1);
+  await run('action("tel-replay")');
+  assert(root.innerHTML.includes('0/6'));
+}
 
-run('hotspot("telescope");');
-assert.equal(run('state.place'), 'telescope', 'tower hotspot telescope → escena');
-
-run('render();');
-assert(root.innerHTML.includes('tel-prep-begin'), 'prep abans del pan');
-run('action("tel-prep-begin"); render();');
-assert(root.innerHTML.includes('data-tel-stage'), 'després de COMENÇAR → pan');
-assert(root.innerHTML.includes('telescope-cel-panorama.webp'), 'HTML inclou panorama');
-assert(root.innerHTML.includes('data-tel-stage'), 'escena pan ocular');
-assert(root.innerHTML.includes('telescope-ui-ocular.webp'), 'HTML inclou marc ocular');
-assert(root.innerHTML.includes('telescope-obj-lluna.webp'), 'sprite lluna al panorama');
-assert(root.innerHTML.includes('telescope-constel-lacio-rosset.webp'), 'sprite constel al panorama');
-assert(root.innerHTML.includes('telescope-obj-nau.webp'), 'sprite nau al panorama');
-
-run('tel.sparkId = "telescope_lluna"; tel.found.add("telescope_lluna"); render();');
-assert(root.innerHTML.includes('investiguem-ui-destell.webp'), 'destell victòria hallazgo');
-assert(root.innerHTML.includes('tel-destell'), 'classe animació destell');
-
-run('tel.phase = "castell"; render();');
-assert(root.innerHTML.includes('telescope-revelacio-castell.webp'), 'revelació castell visual');
-assert(root.innerHTML.includes('finish-telescope') || root.innerHTML.includes('HO HE VIST'), 'culmina castell');
-assert(root.innerHTML.includes('telescope-obj-jupiter.webp'), 'sprite júpiter al panorama');
-
-console.log('checks_telescopi.cjs OK');
+(async () => {
+  await checkSession(true);
+  await checkSession(false);
+  console.log('checks_telescopi.cjs OK');
+})().catch(err => { console.error(err); process.exitCode = 1; });

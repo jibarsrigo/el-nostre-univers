@@ -75,7 +75,7 @@ Raw GitHub (ChatGPT):
 | Activitat | Motor | JSON | CSS | Checks | Notes |
 | --- | --- | --- | --- | --- | --- |
 | **La Bola Màgica** | `js/bola-magica.js` | `data/bola-magica.json` | `css/bola-magica.css` | `docs/checks_bola_magica.cjs` | Hub 4 modes; hotspots %; cartelas crema; cache `bola32`. |
-| **El Telescopi** | `js/telescopi.js` | `data/telescopi.json` | `css/telescopi.css` | `docs/checks_telescopi.cjs` | Pan pointer; 6 descobriments; castell; fallback `telescopeView`. |
+| **El Telescopi** | `js/telescopi.js` | `data/telescopi.json` | `css/telescopi.css` | `docs/checks_telescopi.cjs` | Ocular fix; sis vistes amb fletxes; descobriment per toc; castell a 6/6; fallback `telescopeView`. |
 | **Mirador del bosc** | `js/mirador-bosc.js` | `data/mirador-bosc.json` | `css/mirador-bosc.css` | `docs/checks_mirador.cjs` | Hotspot `nest`; hub finestra + 4 racons; localStorage. |
 | **Cartes** | `js/jocs.js` (`pairs`) | `data/personatges.json` | `css/fase2.css` + jocs | `docs/checks_jocs.cjs` | Memòria parelles; hotspot `pairs`. |
 | **Ombres** | `js/jocs.js` | `data/ombres-trapelles.json` | `css/jocs.css` | `checks_jocs` | Llum mòbil; 4 nivells; menú `lupa`. |
@@ -96,8 +96,6 @@ Raw GitHub (ChatGPT):
 
 | Patró | On viu | Reutilitzar per |
 | --- | --- | --- |
-| **Pan horitzontal 0–1** | `telescopi.js` (`telPanBind`, `panFrac`) | Mapa scroll, finestra gran. |
-| **Trobar al pan / tolerància** | `telescopi.js` (`discovers[]`) | «Buscar en la imatge», Wally. |
 | **Hotspot % 1920×1080** | `bola-magica.json` + JS | Mapa taula torre, qualsevol escena fixa. |
 | **Boira / raspar** | Bola mode `amaga` | Secrets tactils. |
 | **Dual WebP (estat A/B)** | Bola `inreves`; telescopi normal/invertit (art) | Canvis d’estat sense CSS flip global. |

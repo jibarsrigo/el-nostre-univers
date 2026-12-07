@@ -17,7 +17,8 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 | **ELS CONTES VIUS** | **Bruna** lector il·lustrat (12 dobles) + WebP arrel | Jose: prestatgeria → Bruna, prova tablet |
 | **LA BOLA MÀGICA** | **BM-7.3** textos AMAGA acordats (`?v=bola36`) · BM-7 niebla · INREVÉS · DISBARATS | Jose: prova tablet torre → orb (15 escenes) |
 | **EL PETIT DETECTIU** | **24 casos** D01–D24 (revisió D16–D23) | Jose: prova tablet Pages |
-| **`main` / GitHub Pages** | **Conte Bruna** (07/12) + Bola BM-7 + Detectiu 24 + Màquina frases V2 | https://jibarsrigo.github.io/el-nostre-univers/ (1–5 min després del push) |
+| **EL TELESCOPI** | **TEL-IMP-1 + TEL-POL-1** (`?v=tel3`) · 6 vistes fletxes · reaccions · castell 6/6 | Jose: prova tablet torre → telescopi |
+| **`main` / GitHub Pages** | Conte Bruna + Bola BM-7 + Detectiu 24 + **Telescopi tel3** (07/12) | https://jibarsrigo.github.io/el-nostre-univers/ (1–5 min després del push) |
 | **Hub documentació** | Flux universal + arrancada ChatGPT | Mantenir ENTREGA/SHA després de cada push |
 | **Cua implementació Cursor** | Buida (lot revisió final ChatGPT tancat) | Nou feedback → INSTRUCCIONS |
 | **Altres jocs (Ombres, Dif, …)** | Estables a `main` | Només si nou CONTINUITAT-* i encàrrec explícit |
@@ -27,8 +28,17 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | `7ffdfb0` (funcional Bruna: `6dc2184`) |
-| **Branca** | `main` · **Conte Bruna** (07/12) |
+| **SHA complet** | `635649e` |
+| **Branca** | `main` · **Telescopi TEL-IMP-1 + TEL-POL-1** (07/12) |
+| **URL commit** | https://github.com/jibarsrigo/el-nostre-univers/commit/635649e |
+
+## Changelog (EL TELESCOPI tel3, 07/12)
+
+- **TEL-IMP-1:** motor sis vistes amb fletxes (ocular fix, descobriment per toc, prep torre, comptador 6/6, `activitatCompleta` + castell).
+- **TEL-POL-1:** transició lateral ~300 ms (parallax cel); reaccions repetibles per objecte (durades JSON); velatives castell ~800 ms; cartelas literals post-descobriment.
+- **Fitxers:** `js/telescopi.js`, `css/telescopi.css`, `data/telescopi.json`, `index.html`, `docs/checks_telescopi.cjs`, `docs/telescopi_viewport.py`, `docs/MOTORS-RECURSOS-REUTILITZABLES.md`.
+- **Cache:** `css/telescopi.css?v=tel3` · `js/telescopi.js?v=tel3` · `data/telescopi.json?v=tel3` (query al fetch del motor).
+- **Proves:** `node docs/checks_telescopi.cjs` · `python docs/telescopi_viewport.py <url>` (1180×820 touch + 1366×768 mouse).
 
 ## Changelog (Conte Bruna, 07/12)
 

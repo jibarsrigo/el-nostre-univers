@@ -12,170 +12,136 @@
   pointer-events: none;
   box-shadow: 0 0 24px rgba(255, 210, 150, 0.35);
 }
-.tel-progress {
-  margin: 0;
-  font-weight: 800;
-  letter-spacing: 0.04em;
+.scene:has(.tel-game) {
+  padding: 66px 10px 12px;
+  overflow: hidden;
 }
-.tel-hint-line {
-  margin: 0;
-  opacity: 0.85;
-  font-size: 0.92em;
+.stage:has(.tel-game) {
+  width: min(1120px, 98%);
+  height: 100%;
+  min-height: 0;
+  padding: 8px 12px;
 }
-.tel-castell-reveal {
-  position: absolute;
+.tel-game {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto 66px;
+  align-items: center;
+  justify-items: center;
+  gap: 5px;
+  width: 100%;
+  height: 100%;
+}
+.tel-board {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  container-type: size;
+  display: grid;
+  place-items: center;
+}
+.tel-frame {
+  position: relative;
+  width: min(100cqw, 177.77cqh);
+  aspect-ratio: 16 / 9;
+}
+.tel-ring, .tel-opening-wrap, .tel-opening, .tel-object, .tel-arrow, .tel-spark { position: absolute; }
+.tel-opening-wrap {
+  left: 29.3%;
+  top: 14.7%;
+  width: 41.2%;
+  height: 68.7%;
+}
+.tel-ring { inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+.tel-opening {
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  z-index: 3;
-  pointer-events: none;
-  animation: tel-castell-in 0.85s ease-out forwards;
-}
-.tel-ocular--castell .tel-pan-layer > img:first-child {
-  filter: brightness(0.72);
-}
-@keyframes tel-castell-in {
-  from {
-    opacity: 0;
-    transform: scale(1.08);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-.tel-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: clamp(8px, 1.5vh, 16px);
-  width: 100%;
-}
-.tel-ocular {
-  position: relative;
-  width: min(72vw, 62vh);
-  aspect-ratio: 16 / 9;
   border-radius: 50%;
   overflow: hidden;
-  border: 6px solid #4a3568;
-  box-shadow:
-    0 0 0 3px #e5c776,
-    inset 0 0 72px rgba(8, 4, 20, 0.92),
-    0 12px 40px rgba(8, 4, 20, 0.55);
-  touch-action: none;
-  cursor: grab;
-  background: #0a0618;
+  isolation: isolate;
 }
-.tel-ocular--has-art {
-  border: none;
-  box-shadow: 0 14px 44px rgba(8, 4, 20, 0.6);
-  background: #050210;
-}
-.tel-ocular:active {
-  cursor: grabbing;
-}
-.tel-pan-layer {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  will-change: transform;
-}
-.tel-pan-layer > img:first-child {
-  display: block;
-  height: 100%;
-  width: auto;
-  max-width: none;
-  pointer-events: none;
-  user-select: none;
-}
-.tel-sky-objects {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.tel-discover {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  margin: 0;
-  padding: 0;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  opacity: 0.02;
-  pointer-events: auto;
-}
-.tel-discover--found {
-  opacity: 1;
-  pointer-events: none;
-  filter: drop-shadow(0 0 12px rgba(255, 220, 140, 0.45));
-}
-.tel-discover-sprite {
-  display: block;
-  width: 100%;
-  height: auto;
-  pointer-events: none;
-  position: relative;
+.tel-view, .tel-shift-layer, .tel-shift-pane, .tel-sky, .tel-castle-layer { position: absolute; inset: 0; }
+.tel-shift-pane { overflow: hidden; }
+.tel-sky, .tel-castle-layer { width: 100%; height: 100%; }
+.tel-panorama { width: 100%; height: 125%; margin-top: -8%; object-fit: cover; object-position: var(--tel-sky-x) 50%; }
+.tel-castle { width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
+.tel-object {
+  left: 50%; top: 50%; transform: translate(-50%, -50%);
+  padding: 0; border: 0; background: transparent; cursor: pointer;
   z-index: 1;
 }
-.tel-destell {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 145%;
-  max-width: none;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  z-index: 2;
-  animation: tel-destell-pop 0.75s ease-out forwards;
-}
-.tel-discover--spark {
-  opacity: 1;
-}
-@keyframes tel-destell-pop {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.35);
-  }
-  40% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1.05);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(1.25);
-  }
-}
-.tel-ocular-art {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  pointer-events: none;
-  user-select: none;
+.tel-object img { display: block; width: 100%; }
+.tel-object .tel-spark { inset: 0; height: 100%; object-fit: contain; opacity: 0; pointer-events: none; }
+.tel-spark--seen { opacity: 0; }
+.tel-arrow {
+  top: 50%; transform: translateY(-50%);
+  width: clamp(54px, 6vw, 80px); aspect-ratio: 1;
+  border: 2px solid #fff0b0; border-radius: 50%; background: #f3c55c;
+  box-shadow: inset 0 -4px 0 #c18a32, 0 3px 12px #160e24;
+  color: #482b22; font-size: clamp(30px, 3.5vw, 48px); line-height: 1; cursor: pointer;
   z-index: 4;
 }
-.tel-vignette {
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  box-shadow: inset 0 0 90px 24px rgba(0, 0, 0, 0.55);
+.tel-arrow[aria-disabled="true"] { opacity: 0.55; pointer-events: none; }
+.tel-prev { left: 5%; }
+.tel-next { right: 5%; }
+.tel-story, .tel-actions { display: flex; justify-content: center; align-items: center; gap: 12px; }
+.tel-caption {
+  margin: 0; padding: 9px 18px; border: 3px solid #d6ae5d; border-radius: 16px;
+  background: #fff3da; color: #34243b; font-size: clamp(18px, 2.2vw, 28px); font-weight: bold;
 }
-.tel-ring {
-  pointer-events: none;
-  position: absolute;
-  inset: 4%;
-  border-radius: 50%;
-  border: 2px solid rgba(245, 202, 116, 0.35);
+.tel-count { color: #fff1d2; font-weight: bold; font-variant-numeric: tabular-nums; }
+
+.tel-actions button { min-width: max-content; white-space: nowrap; }
+
+.tel-veil {
+  top: 0; bottom: 0; width: 52%; z-index: 2; pointer-events: none;
+  background: linear-gradient(90deg, #dfe8f8 0%, #f8fbff 40%, rgba(255,255,255,.92) 100%);
 }
-.tel-wrap--castell .tel-ocular {
-  box-shadow:
-    0 0 0 3px #ffdc79,
-    0 0 48px rgba(245, 202, 116, 0.35);
+.tel-veil--left { left: 0; transform-origin: left center; }
+.tel-veil--right { right: 0; transform-origin: right center; background: linear-gradient(270deg, #dfe8f8 0%, #f8fbff 40%, rgba(255,255,255,.92) 100%); }
+.tel-opening--castle .tel-castle-layer { z-index: 0; }
+.tel-opening--castle:not(.tel-opening--veils-open) .tel-castle { opacity: 0; }
+.tel-opening--castle.tel-opening--veils-open .tel-veil { display: none; }
+.tel-opening--castle.tel-opening--veils-open .tel-castle { opacity: 1; }
+
+.tel-sprite--react.tel-sprite--lluna { animation: tel-react-lluna 800ms ease-in-out; }
+.tel-sprite--react.tel-sprite--saturn { animation: tel-react-saturn 1000ms ease-in-out; }
+.tel-sprite--react.tel-sprite--cometa { animation: tel-react-cometa 1000ms ease-in-out; }
+.tel-sprite--react.tel-sprite--constel { animation: tel-react-constel 900ms ease-in-out; }
+.tel-sprite--react.tel-sprite--jupiter { animation: tel-react-jupiter 1000ms ease-in-out; }
+.tel-sprite--react.tel-sprite--nau { animation: tel-react-nau 1200ms ease-in-out; }
+
+@keyframes tel-react-lluna {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  40% { transform: scale(1.06); filter: brightness(1.15); }
+  70% { transform: scale(.98); filter: brightness(1.05); }
 }
-.tel-wrap--castell .tel-ocular--has-art {
-  box-shadow: 0 0 36px rgba(245, 202, 116, 0.4);
+@keyframes tel-react-saturn {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(7deg); }
+}
+@keyframes tel-react-cometa {
+  0%, 100% { transform: translate(0, 0); }
+  45% { transform: translate(6%, -3%); }
+  75% { transform: translate(-2%, 1%); }
+}
+@keyframes tel-react-constel {
+  0%, 100% { opacity: 1; filter: brightness(1); }
+  35% { opacity: .88; filter: brightness(1.35); }
+  65% { opacity: 1; filter: brightness(1.1); }
+}
+@keyframes tel-react-jupiter {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04) rotate(-2deg); }
+}
+@keyframes tel-react-nau {
+  0%, 100% { transform: translateY(0); filter: brightness(1); }
+  40% { transform: translateY(-3%); filter: brightness(1.2); }
+  70% { transform: translateY(1%); filter: brightness(1.05); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tel-sprite--react { animation: none !important; }
+  .tel-veil { display: none !important; }
+  .tel-opening--castle .tel-castle { opacity: 1 !important; }
 }
