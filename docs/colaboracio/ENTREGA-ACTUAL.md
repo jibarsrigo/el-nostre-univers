@@ -14,9 +14,9 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Activitat / àmbit | Estat | Següent |
 |-------------------|--------|---------|
-| **LA BOLA MÀGICA** | **BM-5** publicat a `main` (`?v=bola33`) · poliment LX 4 modalitats · disbarats cicle sense outro global | Jose: prova tablet torre → orb (15 escenes) |
+| **LA BOLA MÀGICA** | **BM-6** publicat a `main` (`?v=bola34`) · cartelas sota il·lustració · AMAGA react outro JSON + botons | Jose: prova tablet torre → orb (15 escenes) |
 | **EL PETIT DETECTIU** | **24 casos** D01–D24 (revisió D16–D23) | Jose: prova tablet Pages |
-| **`main` / GitHub Pages** | **Bola BM-5** (07/12) + Detectiu 24 + Màquina frases V2 | https://jibarsrigo.github.io/el-nostre-univers/ (1–5 min després del push) |
+| **`main` / GitHub Pages** | **Bola BM-6** (07/12) + Detectiu 24 + Màquina frases V2 | https://jibarsrigo.github.io/el-nostre-univers/ (1–5 min després del push) |
 | **Hub documentació** | Flux universal + arrancada ChatGPT | Mantenir ENTREGA/SHA després de cada push |
 | **Cua implementació Cursor** | Buida (lot revisió final ChatGPT tancat) | Nou feedback → INSTRUCCIONS |
 | **Altres jocs (Ombres, Dif, …)** | Estables a `main` | Només si nou CONTINUITAT-* i encàrrec explícit |
@@ -26,8 +26,15 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | `6e134ac` |
-| **Branca** | `main` · **La Bola Màgica BM-5** (07/12) |
+| **SHA complet** | `fda5efb` |
+| **Branca** | `main` · **La Bola Màgica BM-6** (07/12) |
+
+## Changelog (LA BOLA MÀGICA BM-6, 07/12)
+
+- **AMAGA react:** cartela amb `copy.outro` del JSON sota el marc + il·lustració final i glow; botons `↺ UN ALTRE COP?` i `SEGÜENT ›` (sense fletxa ni `bm-amaga-outro`).
+- **AMAGA + MIDA (8 escenes):** cartelas crema **debaix** del stage (`.bm-cartela--slot` a `f2-story`), no superposades al dibuix; espai estable cartela + accions.
+- Cache: `css/bola-magica.css?v=bola34` i `js/bola-magica.js?v=bola34`.
+- Proves: `node docs/checks_bola_magica.cjs` · `node docs/bm1_viewport_playwright.js` (15 escenes × 2 viewports).
 
 ## Changelog (LA BOLA MÀGICA BM-5, 07/12)
 
