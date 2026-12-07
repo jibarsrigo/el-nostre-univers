@@ -28,11 +28,11 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | `91cebc8` |
-| **Bola Màgica (motor)** | `91cebc8` |
+| **SHA complet** | `560496b` |
+| **Bola Màgica (motor)** | `560496b` |
 | **Telescopi (motor)** | `1e150c1` |
 | **Branca** | `main` · **Bola BM-8** (07/12) |
-| **URL commit** | https://github.com/jibarsrigo/el-nostre-univers/commit/91cebc8 |
+| **URL commit** | https://github.com/jibarsrigo/el-nostre-univers/commit/560496b |
 
 ## Changelog (LA BOLA MÀGICA BM-8, 07/12)
 
