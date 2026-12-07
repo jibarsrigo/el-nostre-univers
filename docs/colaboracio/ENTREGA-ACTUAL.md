@@ -26,7 +26,7 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | `913d10b` |
+| **SHA complet** | `0ca789a` |
 | **Branca** | `main` · **La Bola Màgica BM-7.3** (07/12) |
 
 ## Changelog (LA BOLA MÀGICA BM-7.3, 07/12)
