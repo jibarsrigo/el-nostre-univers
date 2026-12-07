@@ -1,11 +1,12 @@
 'use strict';
-const TEL_URL = 'data/telescopi.json?v=tel3';
+const TEL_URL = 'data/telescopi.json?v=tel4';
 const TEL_SHIFT_MS = 300;
 const TEL_CASTLE_VEIL_MS = 800;
 const tel = {
   data: null, ready: false, failed: false, loading: null,
   phase: 'prep', index: 0, found: new Set(), entry: 0, sessionId: null, origin: 'tower',
-  shiftBusy: false, reactAnim: null, castleVeilsOpen: false, castleRecorded: false,
+  shiftBusy: false, reactAnim: null, subAnim: null, nauTimers: [], castleVeilsOpen: false, castleRecorded: false,
+  secrets: null,
 };
 
 function telBtn(txt, act, kind) {
@@ -57,11 +58,104 @@ function telResetSession() {
   tel.phase = 'prep';
   tel.index = 0;
   tel.found.clear();
+  tel.secrets = null;
   telCancelCastleUi();
+}
+
+function telSecretsCfg(discoverId) {
+  return telCfg()?.secrets?.[discoverId] || null;
+}
+
+function telSecretsEnsure() {
+  if (tel.secrets) return;
+  const craters = telSecretsCfg('telescope_lluna')?.craters || [];
+  const special = craters.length ? craters[Math.floor(Math.random() * craters.length)].id : null;
+  tel.secrets = {
+    lluna: { specialId: special, starFound: false },
+    rosset: { lit: new Set(), constellationDone: false },
+    nau: { lastPattern: null },
+  };
+}
+
+function telZonePct(x, y, sw, sh) {
+  return { left: `${(x / sw) * 100}%`, top: `${(y / sh) * 100}%` };
+}
+
+function telLlunaSecretHtml(cfg) {
+  const st = tel.secrets?.lluna;
+  if (!st) return '';
+  const [sw, sh] = cfg.sprite;
+  const marks = cfg.craters.map((c) => {
+    const pos = telZonePct(c.x, c.y, sw, sh);
+    const special = c.id === st.specialId;
+    const classes = [
+      'tel-secret-fx', 'tel-secret-fx--crater',
+      special ? 'tel-secret-fx--special' : '',
+      st.starFound && special ? 'tel-secret-fx--star-found' : '',
+    ].filter(Boolean).join(' ');
+    const star = special && st.starFound
+      ? '<span class="tel-lluna-star" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="#ffd56a" d="M12 2l2.6 6.5L21 9.3l-5 4.2 1.6 6.5L12 17.2 6.4 20l1.6-6.5-5-4.2 6.4-.8z"/></svg></span>'
+      : '';
+    const hit = `<button type="button" class="tel-secret-hit tel-secret-hit--crater" data-action="tel-secret--${c.id}" aria-label="" style="left:${pos.left};top:${pos.top}"></button>`;
+    const fx = `<span class="${classes}" style="left:${pos.left};top:${pos.top}">${star}</span>`;
+    return hit + fx;
+  }).join('');
+  return `<div class="tel-secrets tel-secrets--lluna" aria-hidden="true">${marks}</div>`;
+}
+
+function telRossetSecretHtml(cfg) {
+  const st = tel.secrets?.rosset;
+  if (!st) return '';
+  const [sw, sh] = cfg.sprite;
+  const stars = cfg.stars.map((s) => {
+    const pos = telZonePct(s.x, s.y, sw, sh);
+    const lit = st.lit.has(s.id);
+    const fxCls = lit ? 'tel-secret-fx tel-secret-fx--rosset tel-secret-fx--rosset-lit' : 'tel-secret-fx tel-secret-fx--rosset tel-secret-fx--rosset-hint';
+    const hit = `<button type="button" class="tel-secret-hit tel-secret-hit--star" data-action="tel-secret--${s.id}" aria-label="" style="left:${pos.left};top:${pos.top}"></button>`;
+    return hit + `<span class="${fxCls}" style="left:${pos.left};top:${pos.top}"></span>`;
+  }).join('');
+  const all = st.constellationDone ? ' tel-secrets--rosset-all' : '';
+  return `<div class="tel-secrets tel-secrets--rosset${all}" aria-hidden="true">${stars}</div>`;
+}
+
+function telNauSecretHtml(cfg) {
+  const [sw, sh] = cfg.sprite;
+  const halos = (cfg.halos || []).map((h) => {
+    const pos = telZonePct(h.x, h.y, sw, sh);
+    const hit = `<button type="button" class="tel-secret-hit tel-secret-hit--nau" data-action="tel-secret--${h.id}" aria-label="" style="left:${pos.left};top:${pos.top}"></button>`;
+    return hit + `<span class="tel-secret-fx tel-secret-fx--nau-halo" style="left:${pos.left};top:${pos.top}"></span>`;
+  }).join('');
+  return `<div class="tel-secrets tel-secrets--nau" aria-hidden="true">${halos}</div>`;
+}
+
+function telSecretsHtml(d) {
+  if (!tel.found.has(d.id)) return '';
+  const cfg = telSecretsCfg(d.id);
+  if (!cfg) return '';
+  telSecretsEnsure();
+  if (d.id === 'telescope_lluna') return telLlunaSecretHtml(cfg);
+  if (d.id === 'telescope_constel') return telRossetSecretHtml(cfg);
+  if (d.id === 'telescope_nau') return telNauSecretHtml(cfg);
+  return '';
 }
 
 function telCancelShift() {
   tel.shiftBusy = false;
+}
+
+function telCancelSubAnims() {
+  if (tel.subAnim) {
+    try { tel.subAnim.cancel(); } catch { /* noop */ }
+    tel.subAnim = null;
+  }
+  tel.nauTimers.forEach((t) => clearTimeout(t));
+  tel.nauTimers = [];
+  const opening = app.querySelector('.tel-opening');
+  if (opening) {
+    opening.querySelectorAll('.tel-secret-fx--pulse, .tel-secrets--rosset-burst').forEach((el) => {
+      el.classList.remove('tel-secret-fx--pulse', 'tel-secrets--rosset-burst');
+    });
+  }
 }
 
 function telCancelReaction() {
@@ -69,11 +163,13 @@ function telCancelReaction() {
     try { tel.reactAnim.cancel(); } catch { /* noop */ }
     tel.reactAnim = null;
   }
+  telCancelSubAnims();
   const spr = app.querySelector('.tel-opening .tel-sprite');
   if (spr) {
-    spr.classList.remove('tel-sprite--react');
+    spr.classList.remove('tel-sprite--react', 'tel-sprite--nau-repeat');
     spr.style.transform = '';
     spr.style.opacity = '';
+    spr.style.filter = '';
   }
 }
 
@@ -119,7 +215,15 @@ function telArt(src, cls, alt = '') {
 function telBindActions(root) {
   if (!root) return;
   root.querySelectorAll('[data-action]').forEach((el) => {
-    el.addEventListener('click', () => action(el.dataset.action));
+    el.addEventListener('click', (ev) => {
+      const act = el.dataset.action;
+      if (act && act.startsWith('tel-secret--')) {
+        ev.stopPropagation();
+        telSecret(act.slice('tel-secret--'.length));
+        return;
+      }
+      action(act);
+    });
   });
 }
 
@@ -162,11 +266,15 @@ function telViewHtml(d) {
   const cfg = telCfg();
   const found = tel.found.has(d.id);
   const sparkCls = found ? 'tel-spark tel-spark--seen' : 'tel-spark';
-  return `<div class="tel-view" data-tel-discover="${strip(d.id)}">
-    <div class="tel-sky" style="--tel-sky-x:${d.sky}%">${telArt(cfg.panorama, 'tel-panorama')}</div>
-    <button type="button" class="tel-object" style="width:${d.size}%" data-action="tel-observe" aria-label="${strip(d.label)}">
+  const object = `<div class="tel-object-wrap" style="width:${d.size}%">
+    <button type="button" class="tel-object" data-action="tel-observe" aria-label="${strip(d.label)}">
       ${telArt(d.asset, 'tel-sprite')}${telArt(cfg.ui.destell, sparkCls)}
     </button>
+    ${telSecretsHtml(d)}
+  </div>`;
+  return `<div class="tel-view" data-tel-discover="${strip(d.id)}">
+    <div class="tel-sky" style="--tel-sky-x:${d.sky}%">${telArt(cfg.panorama, 'tel-panorama')}</div>
+    ${object}
   </div>`;
 }
 
@@ -200,17 +308,18 @@ function telReactionMs(d) {
   return table[d.id] || 900;
 }
 
-function telPlayReaction(d) {
+function telPlayReaction(d, opts) {
   telCancelReaction();
   const spr = app.querySelector('.tel-opening .tel-sprite');
   if (!spr) return;
   const kind = d.reaction?.kind || d.reactionKind || d.id.replace('telescope_', '');
   const ms = telReduced() ? 0 : telReactionMs(d);
-  spr.classList.remove('tel-sprite--react');
+  spr.classList.remove('tel-sprite--react', 'tel-sprite--nau-repeat');
   void spr.offsetWidth;
   spr.classList.add('tel-sprite--react', `tel-sprite--${kind}`);
+  if (opts?.nauRepeat) spr.classList.add('tel-sprite--nau-repeat');
   const end = () => {
-    spr.classList.remove('tel-sprite--react', `tel-sprite--${kind}`);
+    spr.classList.remove('tel-sprite--react', `tel-sprite--${kind}`, 'tel-sprite--nau-repeat');
     tel.reactAnim = null;
   };
   if (ms <= 0) {
@@ -218,11 +327,152 @@ function telPlayReaction(d) {
     return;
   }
   if (!spr.animate) {
-    setTimeout(end, ms);
+    const t = setTimeout(end, ms);
+    tel.nauTimers.push(t);
     return;
   }
   tel.reactAnim = spr.animate([], { duration: ms });
   tel.reactAnim.onfinish = tel.reactAnim.oncancel = end;
+}
+
+function telFxPulseEl(el, cls, ms) {
+  if (!el) return;
+  const dur = telReduced() ? 0 : ms;
+  el.classList.remove(cls);
+  void el.offsetWidth;
+  if (dur <= 0) return;
+  el.classList.add(cls);
+  if (el.animate) {
+    if (tel.subAnim) {
+      try { tel.subAnim.cancel(); } catch { /* noop */ }
+    }
+    tel.subAnim = el.animate([], { duration: dur });
+    tel.subAnim.onfinish = tel.subAnim.oncancel = () => el.classList.remove(cls);
+  } else {
+    const t = setTimeout(() => el.classList.remove(cls), dur);
+    tel.nauTimers.push(t);
+  }
+}
+
+function telNauPickPattern() {
+  const all = [
+    { pulses: 1, sway: false },
+    { pulses: 2, sway: false },
+    { pulses: 2, sway: true },
+    { pulses: 3, sway: false },
+    { pulses: 3, sway: true },
+  ];
+  let pool = all.slice();
+  const last = tel.secrets?.nau?.lastPattern;
+  if (last) pool = pool.filter((p) => p.pulses !== last.pulses || p.sway !== last.sway);
+  const pick = pool[Math.floor(Math.random() * pool.length)] || all[0];
+  tel.secrets.nau.lastPattern = pick;
+  return pick;
+}
+
+function telNauRepeatReaction() {
+  const pat = telNauPickPattern();
+  const unit = telReduced() ? 0 : 360;
+  const spr = app.querySelector('.tel-opening .tel-sprite');
+  if (!spr || unit <= 0) return;
+  if (tel.reactAnim) {
+    try { tel.reactAnim.cancel(); } catch { /* noop */ }
+    tel.reactAnim = null;
+  }
+  telCancelSubAnims();
+  const sway = pat.sway ? [-2, 2, -1] : [0, 0, 0];
+  const seq = [];
+  for (let i = 0; i < pat.pulses; i++) {
+    seq.push(
+      { transform: `translateY(${sway[i % sway.length] || 0}%)`, filter: 'brightness(1.12)' },
+      { transform: 'translateY(0)', filter: 'brightness(1)' },
+    );
+  }
+  spr.classList.add('tel-sprite--nau-repeat');
+  tel.reactAnim = spr.animate(seq, { duration: unit * pat.pulses, easing: 'ease-in-out' });
+  tel.reactAnim.onfinish = tel.reactAnim.oncancel = () => {
+    spr.classList.remove('tel-sprite--nau-repeat');
+    spr.style.transform = '';
+    spr.style.filter = '';
+    tel.reactAnim = null;
+  };
+}
+
+function telSecretCrater(id) {
+  const st = tel.secrets?.lluna;
+  if (!st || !telSecretsCfg('telescope_lluna')) return;
+  const special = id === st.specialId;
+  const fx = app.querySelector(`.tel-secret-hit[data-action="tel-secret--${id}"] + .tel-secret-fx`);
+  if (special) {
+    if (st.starFound) {
+      telFxPulseEl(fx, 'tel-secret-fx--pulse', 450);
+      return;
+    }
+    st.starFound = true;
+    telRefreshObjectLayer();
+    return;
+  }
+  if (!fx) return;
+  const tone = id === 'c0' ? 1.22 : id === 'c1' ? 1.1 : id === 'c2' ? 1.16 : 1.08;
+  if (telReduced()) return;
+  if (tel.subAnim) {
+    try { tel.subAnim.cancel(); } catch { /* noop */ }
+    tel.subAnim = null;
+  }
+  tel.subAnim = fx.animate([
+    { filter: `brightness(${tone})` },
+    { filter: 'brightness(1)' },
+  ], { duration: 420, easing: 'ease-out' });
+  tel.subAnim.onfinish = tel.subAnim.oncancel = () => { tel.subAnim = null; };
+}
+
+function telRefreshObjectLayer() {
+  const opening = app.querySelector('.tel-opening');
+  if (!opening) return;
+  const d = telDiscoverAt(tel.index);
+  const wrap = opening.querySelector('.tel-object-wrap');
+  if (!wrap) return;
+  const old = wrap.querySelector('.tel-secrets');
+  if (old) old.remove();
+  wrap.insertAdjacentHTML('beforeend', telSecretsHtml(d));
+  telBindActions(wrap);
+}
+
+function telSecretStar(id) {
+  const st = tel.secrets?.rosset;
+  const cfg = telSecretsCfg('telescope_constel');
+  if (!st || !cfg) return;
+  if (st.lit.has(id)) return;
+  telCancelSubAnims();
+  st.lit.add(id);
+  const burst = st.lit.size === cfg.stars.length && !st.constellationDone;
+  if (burst) st.constellationDone = true;
+  telRefreshObjectLayer();
+  if (!burst || telReduced()) return;
+  const root = app.querySelector('.tel-secrets--rosset');
+  if (!root) return;
+  root.classList.add('tel-secrets--rosset-burst');
+  tel.subAnim = root.animate([], { duration: 900 });
+  tel.subAnim.onfinish = tel.subAnim.oncancel = () => {
+    root.classList.remove('tel-secrets--rosset-burst');
+    root.classList.add('tel-secrets--rosset-all');
+    tel.subAnim = null;
+  };
+}
+
+function telSecretHalo(id) {
+  const fx = app.querySelector(`.tel-secret-hit[data-action="tel-secret--${id}"] + .tel-secret-fx--nau-halo`);
+  telFxPulseEl(fx, 'tel-secret-fx--pulse', 500);
+}
+
+function telSecret(zoneId) {
+  if (tel.shiftBusy) return;
+  const d = telDiscoverAt(tel.index);
+  if (!tel.found.has(d.id)) return;
+  telCancelSubAnims();
+  if (d.id === 'telescope_lluna') return telSecretCrater(zoneId);
+  if (d.id === 'telescope_constel') return telSecretStar(zoneId);
+  if (d.id === 'telescope_nau') return telSecretHalo(zoneId);
 }
 
 function telSetViewIndex(nextIndex, dir, opening) {
@@ -367,6 +617,8 @@ async function telStartGame() {
   if (request !== tel.entry || state.place !== 'telescope') return;
   tel.index = 0;
   tel.found.clear();
+  tel.secrets = null;
+  telSecretsEnsure();
   tel.sessionId = activitatsSessionId();
   tel.phase = 'explore';
   render();
@@ -377,16 +629,21 @@ function telObserve() {
   const d = telDiscoverAt(tel.index);
   const first = !tel.found.has(d.id);
   if (first) {
+    telSecretsEnsure();
     tel.found.add(d.id);
     const complete = tel.found.size === telCfg().discovers.length;
     if (complete) render();
     else {
       telSyncCount();
       telSyncCaption();
+      telRefreshObjectLayer();
     }
     telPulseDestell();
+    telPlayReaction(d);
+    return;
   }
-  telPlayReaction(d);
+  if (d.id === 'telescope_nau') telNauRepeatReaction();
+  else telPlayReaction(d);
 }
 
 function telRevealCastle() {
@@ -445,6 +702,7 @@ action = function(id) {
   if (id === 'tel-prep-begin' && tel.phase === 'prep') return telStartGame();
   if (id === 'tel-replay' && tel.phase === 'castle') return telStartGame();
   if (tel.phase === 'explore') {
+    if (id.startsWith('tel-secret--')) return telSecret(id.slice('tel-secret--'.length));
     if (id === 'tel-observe') return telObserve();
     if (id === 'tel-castle') return telRevealCastle();
     if (id === 'tel-prev' || id === 'tel-next') {

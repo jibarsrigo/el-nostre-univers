@@ -103,8 +103,36 @@ async function checkSession(withCatalog) {
   assert(root.innerHTML.includes('0/6'));
 }
 
+async function checkSecretsV15() {
+  store.clear();
+  run('memCompleted.clear(); state.unlocked = {}; tel.secrets = null;');
+  ctx.catalog = JSON.parse(fs.readFileSync('data/activitats.json', 'utf8'));
+  run('activitatsReg.data = catalog; tel.data = ' + JSON.stringify(telCfg) + '; tel.ready = true;');
+  run('go("tower"); hotspot("telescope");');
+  await run('action("tel-prep-begin")');
+  const specialA = run('tel.secrets.lluna.specialId');
+  assert(specialA, 'special crater at game start');
+  const again = run('tel.secrets.lluna.specialId');
+  assert.equal(specialA, again);
+  run('action("tel-observe"); render();');
+  assert.equal(run('tel.found.size'), 1);
+  assert(root.innerHTML.includes('tel-secrets--lluna'));
+  run(`telSecret("${specialA}"); render();`);
+  assert(run('tel.secrets.lluna.starFound'));
+  assert(root.innerHTML.includes('tel-lluna-star'));
+  run(`telSecret("${specialA}");`);
+  assert.equal(run('tel.secrets.lluna.starFound'), true);
+  for (let i = 0; i < 3; i++) run('action("tel-next")');
+  run('action("tel-observe"); render();');
+  assert(run('tel.found.has("telescope_constel")'));
+  run('telSecret("s0"); telSecret("s1"); render();');
+  assert.equal(run('tel.secrets.rosset.lit.size'), 2);
+  assert.equal(run('tel.secrets.rosset.constellationDone'), false);
+}
+
 (async () => {
   await checkSession(true);
   await checkSession(false);
+  await checkSecretsV15();
   console.log('checks_telescopi.cjs OK');
 })().catch(err => { console.error(err); process.exitCode = 1; });

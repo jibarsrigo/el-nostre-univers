@@ -68,7 +68,27 @@ def exercise(browser, url, width, height, touch, out):
         hit(".tel-object img", .3 if touch else .5, .55 if touch else .5)
         count(n)
         expect(page.locator(".tel-caption")).to_have_text(FACTS[i])
-        hit(".tel-object img")
+        if i == 0:
+            hits = page.locator(".tel-secrets--lluna .tel-secret-hit")
+            expect(hits).not_to_have_count(0)
+            for idx in range(hits.count()):
+                box = hits.nth(idx).bounding_box()
+                tap(box["x"] + .5 * box["width"], box["y"] + .5 * box["height"])
+                if page.locator(".tel-lluna-star").count():
+                    break
+            expect(page.locator(".tel-lluna-star")).to_have_count(1)
+            for _ in range(4):
+                hit(".tel-object img", .5, .5)
+                page.wait_for_timeout(35)
+        if i == 3:
+            expect(page.locator(".tel-secrets--rosset .tel-secret-hit")).not_to_have_count(0)
+            hit(".tel-secrets--rosset .tel-secret-hit", .5, .5)
+        if i == 5:
+            for _ in range(3):
+                hit(".tel-object img", .5, .5)
+                page.wait_for_timeout(40)
+        else:
+            hit(".tel-object img")
         count(n)
         if n == 5:
             expect(page.locator('[data-action="tel-castle"]')).to_have_count(0)

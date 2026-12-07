@@ -22,6 +22,37 @@
     "reveal": "MIRA ENTRE ELS NÚVOLS!",
     "final": "HAS TROBAT EL CASTELL ENTRE ELS NÚVOLS!"
   },
+  "secrets": {
+    "telescope_lluna": {
+      "sprite": [512, 512],
+      "craters": [
+        { "id": "c0", "x": 80, "y": 235 },
+        { "id": "c1", "x": 380, "y": 101 },
+        { "id": "c2", "x": 366, "y": 345 },
+        { "id": "c3", "x": 135, "y": 410 }
+      ]
+    },
+    "telescope_constel": {
+      "sprite": [768, 512],
+      "stars": [
+        { "id": "s0", "x": 118, "y": 174 },
+        { "id": "s1", "x": 295, "y": 290 },
+        { "id": "s2", "x": 418, "y": 66 },
+        { "id": "s3", "x": 526, "y": 40 },
+        { "id": "s4", "x": 610, "y": 137 },
+        { "id": "s5", "x": 511, "y": 292 },
+        { "id": "s6", "x": 340, "y": 431 },
+        { "id": "s7", "x": 473, "y": 447 }
+      ]
+    },
+    "telescope_nau": {
+      "sprite": [512, 512],
+      "halos": [
+        { "id": "antenna", "x": 200, "y": 97 },
+        { "id": "light", "x": 62, "y": 343 }
+      ]
+    }
+  },
   "discovers": [
     {
       "id": "telescope_lluna",
