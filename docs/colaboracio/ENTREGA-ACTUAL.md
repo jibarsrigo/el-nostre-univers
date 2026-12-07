@@ -27,7 +27,7 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | `6dc2184` |
+| **SHA complet** | `7ffdfb0` (funcional Bruna: `6dc2184`) |
 | **Branca** | `main` · **Conte Bruna** (07/12) |
 
 ## Changelog (Conte Bruna, 07/12)
