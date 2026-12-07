@@ -28,7 +28,7 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | `4098f20` |
+| **SHA complet** | `ae5c8f2` |
 | **Telescopi (motor)** | `1e150c1` |
 | **Branca** | `main` · **Telescopi TEL-V1.5** (07/12) |
 | **URL commit** | https://github.com/jibarsrigo/el-nostre-univers/commit/1e150c1 |
