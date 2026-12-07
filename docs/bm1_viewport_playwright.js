@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 /**
- * BM-7 viewport: fog fade, 12 AMAGA texts, INREVÉS DOM cycle, DISBARATS taps.
+ * BM-8 viewport: 15 escenes + 4 finals modalitat, MIDA toolbar visible, INREVÉS cssRot.
  * Usage: node docs/bm1_viewport_playwright.js [baseUrl] [outDir]
  */
 const fs = require('fs');
@@ -14,7 +14,14 @@ const BM_DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/bola-magica.jso
 const BASE = process.argv[2] || 'http://127.0.0.1:8765/';
 const OUT_DIR =
   process.argv[3] ||
-  '/cursor/stores/bc-74a35695-b8d9-435d-bdac-5be89ddcd6ff/media/bm-7-playwright';
+  '/cursor/stores/bc-74a35695-b8d9-435d-bdac-5be89ddcd6ff/media/bm-8-playwright';
+
+const BM_COMPLETE_COPY = {
+  amaga: 'HAS DESCOBERT TOTS ELS SECRETS!',
+  mida: 'HAS CANVIAT TOTES LES MIDES!',
+  inreves: 'HAS CAPGIRAT TOT EL MÓN!',
+  disbarats: 'HAS FET TOTS ELS DISBARATS!',
+};
 
 const VIEWPORTS = [
   { name: '1180x820', width: 1180, height: 820 },
@@ -189,6 +196,41 @@ async function completeMidaScene(page, fails) {
   await page.waitForTimeout(200);
 }
 
+async function assertMidaToolbarVisible(page, fails, label) {
+  for (const sel of ['[data-action="bm-mida-petit"]', '[data-action="bm-mida-normal"]', '[data-action="bm-mida-gran"]', '[data-action="bm-mida-seguent"]']) {
+    if (!(await fullyVisible(page, sel))) fails.push(`${label}: ${sel} clipped or hidden`);
+  }
+}
+
+async function assertModeComplete(page, mode, fails, label) {
+  const phase = await page.evaluate(() => bm.phase);
+  if (phase !== 'complete') fails.push(`${label}: expected phase complete, got ${phase}`);
+  const copy = (await page.locator('.f2-story .bm-cartela-text').first().textContent()) || '';
+  const expected = BM_COMPLETE_COPY[mode];
+  if (copy.trim() !== expected) fails.push(`${label}: complete copy expected "${expected}", got "${copy.trim()}"`);
+  if (!(await page.locator('[data-action="bm-exit-hub"]').count())) fails.push(`${label}: missing bm-exit-hub`);
+  if (!(await page.locator('[data-action="bm-replay"]').count())) fails.push(`${label}: missing bm-replay`);
+  const replayTxt = (await page.locator('[data-action="bm-replay"]').first().textContent()) || '';
+  if (!replayTxt.includes('TORNAR A JUGAR')) fails.push(`${label}: replay label`);
+}
+
+async function assertInrevesRot180(page, fails, label, expectRot) {
+  const has = await page.evaluate(() => {
+    const inv = document.querySelector('.bm-inreves-img--invertit');
+  return !!inv && inv.classList.contains('bm-inreves-img--rot180');
+  });
+  if (expectRot && !has) fails.push(`${label}: expected rot180 class on invertit img`);
+  if (!expectRot && has) fails.push(`${label}: rot180 should not apply on this scene`);
+  if (expectRot) {
+    const rot = await page.evaluate(() => {
+      const inv = document.querySelector('.bm-inreves-img--invertit.bm-inreves-img--rot180');
+      if (!inv) return null;
+      return getComputedStyle(inv).transform;
+    });
+    if (!rot || rot === 'none') fails.push(`${label}: cssRot transform missing on invertit`);
+  }
+}
+
 async function assertInrevesDom(page, fails, label) {
   const state = await page.evaluate(() => {
     const normal = document.querySelector('.bm-inreves-img--normal');
@@ -198,6 +240,7 @@ async function assertInrevesDom(page, fails, label) {
     const gi = getComputedStyle(inv);
     return {
       flipped: bm.inreves.flipped,
+      sceneId: bm.sceneId,
       normalOpacity: gn.opacity,
       invOpacity: gi.opacity,
       normalOff: normal.classList.contains('bm-stage-img--off'),
@@ -215,6 +258,8 @@ async function assertInrevesDom(page, fails, label) {
     if (!state.normalOff || state.invOff) {
       fails.push(`${label}: flip class toggles wrong`);
     }
+    const rotScenes = ['inreves-interior-habitacio', 'inreves-interior-berenar'];
+    await assertInrevesRot180(page, fails, label, rotScenes.includes(state.sceneId));
   } else if (state.normalOpacity === '0' || state.invOpacity !== '0') {
     fails.push(`${label}: normal should be visible when not flipped`);
   }
@@ -286,7 +331,7 @@ async function runViewport(browser, vp) {
   await page.waitForSelector('.bm-prep-orb-crop', { timeout: 15000 });
   if (await page.locator('.bm-prep-demo').count()) fails.push('prep: bm-prep-demo overlay present');
 
-  /* AMAGA ×4 */
+  /* AMAGA ×4 → final */
   await bmEnterMode(page, 'amaga');
   for (let i = 0; i < EXPECT.amaga; i++) {
     visited.amaga.push(await page.evaluate(() => bm.sceneId));
@@ -297,48 +342,44 @@ async function runViewport(browser, vp) {
     } else {
       await completeAmagaScene(page, fails, { verifyTexts: true });
     }
-    if (i < EXPECT.amaga - 1) await advanceAmagaNext(page);
+    await advanceAmagaNext(page);
   }
+  await assertModeComplete(page, 'amaga', fails, 'amaga-final');
 
-  /* MIDA ×4 */
+  /* MIDA ×4 → final */
   await bmEnterMode(page, 'mida');
   for (let i = 0; i < EXPECT.mida; i++) {
     visited.mida.push(await page.evaluate(() => bm.sceneId));
     if (i === 0) {
       await assertUi('mida-play');
       await assertCartelaBelowStage(page, fails, 'mida-play');
+      await assertMidaToolbarVisible(page, fails, 'mida-play');
     }
     await completeMidaScene(page, fails);
   }
+  await assertModeComplete(page, 'mida', fails, 'mida-final');
 
-  /* INREVÉS ×4 → cycle to 1 */
+  /* INREVÉS ×4 → final */
   await bmEnterMode(page, 'inreves');
-  const inrevesFirst = playableIds('inreves')[0];
   for (let i = 0; i < EXPECT.inreves; i++) {
     visited.inreves.push(await page.evaluate(() => bm.sceneId));
     await completeInrevesScene(page, fails);
   }
-  const inPhase = await page.evaluate(() => bm.phase);
-  const inScene = await page.evaluate(() => bm.sceneId);
-  if (inPhase !== 'play') fails.push(`inreves: expected play after cycle, got ${inPhase}`);
-  if (inScene !== inrevesFirst) fails.push('inreves: 4th SEGÜENT should wrap to scene 1');
+  await assertModeComplete(page, 'inreves', fails, 'inreves-final');
   if (await page.locator('.f2-illustrated:empty').count()) {
-    fails.push('inreves: empty stage after cycle');
+    fails.push('inreves: empty illustrated on complete');
   }
+  await assertInrevesRot180(page, fails, 'inreves-final-berenar', true);
 
-  /* DISBARATS ×3 → cycle to 1 */
+  /* DISBARATS ×3 → final */
   await bmEnterMode(page, 'disbarats');
   for (let i = 0; i < EXPECT.disbarats; i++) {
     visited.disbarats.push(await page.evaluate(() => bm.sceneId));
     await completeDisbaratsScene(page, fails);
   }
-  const disPhase = await page.evaluate(() => bm.phase);
-  const disScene = await page.evaluate(() => bm.sceneId);
-  const disFirst = playableIds('disbarats')[0];
-  if (disPhase !== 'pick') fails.push(`disbarats: expected pick after cycle, got ${disPhase}`);
-  if (disScene !== disFirst) fails.push('disbarats: SEGÜENT scene 3 should wrap to scene 1');
+  await assertModeComplete(page, 'disbarats', fails, 'disbarats-final');
 
-  await page.locator('button[data-action="back"]').first().click({ force: true });
+  await page.locator('[data-action="bm-exit-hub"]').click({ force: true });
   await page.waitForFunction(() => typeof state !== 'undefined' && state.place === 'bolaMagicaHub');
 
   const total =

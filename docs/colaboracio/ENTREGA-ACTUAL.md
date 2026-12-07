@@ -15,10 +15,10 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 | Activitat / àmbit | Estat | Següent |
 |-------------------|--------|---------|
 | **ELS CONTES VIUS** | **Bruna** lector il·lustrat (12 dobles) + WebP arrel | Jose: prestatgeria → Bruna, prova tablet |
-| **LA BOLA MÀGICA** | **BM-7.3** textos AMAGA acordats (`?v=bola36`) · BM-7 niebla · INREVÉS · DISBARATS | Jose: prova tablet torre → orb (15 escenes) |
+| **LA BOLA MÀGICA** | **BM-8** finals modalitat + `rot180` habitació/berenar (`?v=bola37`) | Jose: prova tablet torre → orb (15 escenes + 4 finals) |
 | **EL PETIT DETECTIU** | **24 casos** D01–D24 (revisió D16–D23) | Jose: prova tablet Pages |
 | **EL TELESCOPI** | **TEL-V1.5** secrets del cel (`?v=tel4`) · Lluna/Rosset/Nau · sobre TEL-IMP-1 + TEL-POL-1 | Jose: prova tablet torre → telescopi |
-| **`main` / GitHub Pages** | Conte Bruna + Bola BM-7 + Detectiu 24 + **Telescopi tel4** (07/12) | https://jibarsrigo.github.io/el-nostre-univers/ (1–5 min després del push) |
+| **`main` / GitHub Pages** | Conte Bruna + Bola **BM-8** + Detectiu 24 + **Telescopi tel4** (07/12) | https://jibarsrigo.github.io/el-nostre-univers/ (1–5 min després del push) |
 | **Hub documentació** | Flux universal + arrancada ChatGPT | Mantenir ENTREGA/SHA després de cada push |
 | **Cua implementació Cursor** | Buida (lot revisió final ChatGPT tancat) | Nou feedback → INSTRUCCIONS |
 | **Altres jocs (Ombres, Dif, …)** | Estables a `main` | Només si nou CONTINUITAT-* i encàrrec explícit |
@@ -28,10 +28,20 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | `637b43e` |
+| **SHA complet** | `91cebc8` |
+| **Bola Màgica (motor)** | `91cebc8` |
 | **Telescopi (motor)** | `1e150c1` |
-| **Branca** | `main` · **Telescopi TEL-V1.5** (07/12) |
-| **URL commit** | https://github.com/jibarsrigo/el-nostre-univers/commit/1e150c1 |
+| **Branca** | `main` · **Bola BM-8** (07/12) |
+| **URL commit** | https://github.com/jibarsrigo/el-nostre-univers/commit/91cebc8 |
+
+## Changelog (LA BOLA MÀGICA BM-8, 07/12)
+
+- **BM-08.1:** Darrer `SEGÜENT ›` de cada modalitat → pantalla `complete` (sense cicle); cartela `BM_MODE_COMPLETE_COPY`; `← TORNAR` (`bm-exit-hub`) + `↺ TORNAR A JUGAR` (`bm-replay` des d’escena 1).
+- **BM-08.2:** Layout MIDA/INREVÉS — toolbar visible (1180×820 i 1366×768).
+- **BM-08.3:** INREVÉS habitació i berenar: `bm-inreves-img--rot180` quan capgirat (cel i jardí sense rotació extra).
+- **Fitxers:** `js/bola-magica.js`, `css/bola-magica.css`, `index.html`, `docs/checks_bola_magica.cjs`, `docs/bm1_viewport_playwright.js`.
+- **Cache:** `css/bola-magica.css?v=bola37` · `js/bola-magica.js?v=bola37` (telescopi **`tel4`** sense canvi).
+- **Proves:** `node --check js/bola-magica.js` · `node docs/checks_bola_magica.cjs` · `node docs/bm1_viewport_playwright.js` (15 escenes + 4 finals × 2 viewports).
 
 ## Changelog (EL TELESCOPI tel4 · TEL-V1.5, 07/12)
 

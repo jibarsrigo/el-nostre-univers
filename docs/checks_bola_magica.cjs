@@ -137,6 +137,16 @@ assert.equal(inrevesIds.length,4,'inreves: 4 playable scenes');
 run(`go('bolaMagicaHub');action('bm-mode-inreves');render()`);
 assert.equal(run('state.place'),'bolaInreves');
 assert.equal(run('bm.sceneId'),inrevesIds[0],'inreves starts habitació');
+/* BM-8: rot180 només habitació / berenar */
+run(`bm.sceneId='inreves-interior-habitacio';bm.poolIndex=0;bm.phase='play';bm.inreves.flipped=true;bm.inreves.sawInvertit=true;render()`);
+assert(root.innerHTML.includes('bm-inreves-img--rot180'),'inreves habitació: rot180 when flipped');
+run(`bm.sceneId='inreves-interior-berenar';bm.poolIndex=3;bm.phase='play';bm.inreves.flipped=true;render()`);
+assert(root.innerHTML.includes('bm-inreves-img--rot180'),'inreves berenar: rot180 when flipped');
+const inrevesCel=inrevesIds.find((id)=>id.includes('cel'))||inrevesIds[1];
+run(`bm.sceneId='${inrevesCel}';bm.poolIndex=1;bm.phase='play';bm.inreves.flipped=true;render()`);
+assert(!root.innerHTML.includes('bm-inreves-img--rot180'),'inreves cel: no rot180');
+run(`action('bm-replay');render()`);
+assert.equal(run('bm.sceneId'),inrevesIds[0],'inreves rot tests → replay scene 1');
 assert(root.innerHTML.includes('inreves-interior-habitacio-normal.webp'));
 assert(root.innerHTML.includes('CAPGIRAM L\'HABITACIÓ?'));
 assert(root.innerHTML.includes('bm-inreves-capgirem')&&root.innerHTML.includes('bm-inreves-normal'));
@@ -144,7 +154,7 @@ assert(root.innerHTML.includes('bm-inreves-seguent'),'inreves: SEGÜENT slot res
 assert(root.innerHTML.includes('bm-mida-btn--locked')||root.innerHTML.includes(' disabled'),'inreves: SEGÜENT locked initially');
 assert(!root.innerHTML.includes('bm-exit-hub'),'inreves play: no ← LA BOLA');
 run(`action('bm-inreves-capgirem');render()`);
-assert(root.innerHTML.includes('class="bm-stage-img bm-inreves-img--invertit"'));
+assert(root.innerHTML.includes('bm-inreves-img--invertit'));
 assert(root.innerHTML.includes('bm-stage-img--off'));
 assert(root.innerHTML.includes('inreves-interior-habitacio-invertit.webp'));
 assert(root.innerHTML.includes('TOT PENJA DEL SOSTRE!'));
@@ -164,10 +174,10 @@ assert.equal(run('bm.sceneId'),inrevesIds[2]);
 run(`action('bm-inreves-capgirem');action('bm-inreves-seguent');render()`);
 assert.equal(run('bm.sceneId'),inrevesIds[3],'inreves scene 4 berenar');
 run(`action('bm-inreves-capgirem');action('bm-inreves-seguent');render()`);
-assert.equal(run('bm.sceneId'),inrevesIds[0],'inreves: 4th següent cycles to scene 1');
-assert.equal(run('bm.phase'),'play','inreves: no empty outro screen');
-assert(!root.innerHTML.includes('HAS CAPGITRAT TOT EL MÓN!'),'inreves: no global outro copy');
-assert(root.innerHTML.includes('CAPGIRAM L\'HABITACIÓ?'));
+assert.equal(run('bm.phase'),'complete','inreves: 4th següent → complete');
+assert(root.innerHTML.includes('HAS CAPGIRAT TOT EL MÓN!'),'inreves complete copy');
+assert(root.innerHTML.includes('bm-exit-hub')&&root.innerHTML.includes('bm-replay'),'inreves complete actions');
+assert(root.innerHTML.includes('bm-inreves-img--rot180'),'inreves complete: berenar invertit rot180');
 run(`action('bm-replay');render()`);
 assert.equal(run('bm.sceneId'),inrevesIds[0],'inreves replay from scene 1');
 assert.equal(run('bm.phase'),'play');
@@ -207,8 +217,23 @@ assert.equal(run('bm.sceneId'),disIds[2]);
 run(`bm.disbarats.picked=['globus','peix'];bm.phase='result';render()`);
 assert(root.innerHTML.includes('UN PEIX QUE VOLA!'));
 run(`action('bm-disbarats-seguent');render()`);
-assert.equal(run('bm.sceneId'),disIds[0],'disbarats: scene 3 SEGÜENT → scene 1 (no outro)');
-assert.equal(run('bm.phase'),'pick','disbarats: no global outro screen');
-assert(root.innerHTML.includes('QUIN DISBARAT FARÀS?'));
-assert(!root.innerHTML.includes('QUINS DISBARATS MÉS DIVERTITS!'),'disbarats: no complete outro copy');
+assert.equal(run('bm.phase'),'complete','disbarats: scene 3 SEGÜENT → complete');
+assert(root.innerHTML.includes('HAS FET TOTS ELS DISBARATS!'),'disbarats complete copy');
+assert(root.innerHTML.includes('disbarat-3-resultat'),'disbarats complete: last result visible');
+assert(root.innerHTML.includes('bm-exit-hub'),'disbarats complete: exit hub');
+/* BM-8 apartat 6: finals amaga + mida */
+run(`go('bolaMagicaHub');action('bm-mode-amaga');render()`);
+const amagaIds=Object.entries(bmJSON().scenes).filter(([,s])=>s.mode==='amaga'&&s.playable===true).map(([id])=>id);
+for(let i=0;i<amagaIds.length-1;i++){run(`bm.poolIndex=${i};bm.sceneId='${amagaIds[i]}';bm.phase='react';render();action('bm-another');render();`);}
+run(`bm.poolIndex=${amagaIds.length-1};bm.sceneId='${amagaIds[amagaIds.length-1]}';bm.phase='react';render();action('bm-another');render();`);
+assert.equal(run('bm.phase'),'complete','amaga: last SEGÜENT → complete');
+assert(root.innerHTML.includes('HAS DESCOBERT TOTS ELS SECRETS!'),'amaga complete copy');
+run(`go('bolaMagicaHub');action('bm-mode-mida');render()`);
+const midaIds=Object.entries(bmJSON().scenes).filter(([,s])=>s.mode==='mida'&&s.playable===true).map(([id])=>id);
+for(let i=0;i<midaIds.length;i++){
+  run(`bm.poolIndex=${i};bm.sceneId='${midaIds[i]}';bm.phase='play';bm.mida={scale:'gran',restoreMsg:false,sawPetit:true,sawGran:true};render();`);
+  run(`action('bm-mida-seguent');render();`);
+}
+assert.equal(run('bm.phase'),'complete','mida: last SEGÜENT → complete');
+assert(root.innerHTML.includes('HAS CANVIAT TOTES LES MIDES!'),'mida complete copy');
 console.log('checks_bola_magica.cjs OK');
