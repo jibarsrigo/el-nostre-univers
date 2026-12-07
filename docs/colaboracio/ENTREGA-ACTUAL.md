@@ -14,9 +14,9 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Activitat / àmbit | Estat | Següent |
 |-------------------|--------|---------|
-| **LA BOLA MÀGICA** | **BM-6** publicat a `main` (`?v=bola34`) · cartelas sota il·lustració · AMAGA react outro JSON + botons | Jose: prova tablet torre → orb (15 escenes) |
+| **LA BOLA MÀGICA** | **BM-7** publicat a `main` (`?v=bola35`) · niebla fade AMAGA · textos JSON · INREVÉS cicle · DISBARATS coords · prep crop | Jose: prova tablet torre → orb (15 escenes) |
 | **EL PETIT DETECTIU** | **24 casos** D01–D24 (revisió D16–D23) | Jose: prova tablet Pages |
-| **`main` / GitHub Pages** | **Bola BM-6** (07/12) + Detectiu 24 + Màquina frases V2 | https://jibarsrigo.github.io/el-nostre-univers/ (1–5 min després del push) |
+| **`main` / GitHub Pages** | **Bola BM-7** (07/12) + Detectiu 24 + Màquina frases V2 | https://jibarsrigo.github.io/el-nostre-univers/ (1–5 min després del push) |
 | **Hub documentació** | Flux universal + arrancada ChatGPT | Mantenir ENTREGA/SHA després de cada push |
 | **Cua implementació Cursor** | Buida (lot revisió final ChatGPT tancat) | Nou feedback → INSTRUCCIONS |
 | **Altres jocs (Ombres, Dif, …)** | Estables a `main` | Només si nou CONTINUITAT-* i encàrrec explícit |
@@ -26,8 +26,18 @@ Copia l’[ARRANX-CHATGPT.md (raw)](https://raw.githubusercontent.com/jibarsrigo
 
 | Camp | Valor |
 |------|--------|
-| **SHA complet** | `fda5efb` |
-| **Branca** | `main` · **La Bola Màgica BM-6** (07/12) |
+| **SHA complet** | `4452a4c` |
+| **Branca** | `main` · **La Bola Màgica BM-7** (07/12) |
+
+## Changelog (LA BOLA MÀGICA BM-7, 07/12)
+
+- **AMAGA:** niebla després del fregat fa fade sense reaparèixer (`fading` → `base`); sense fase `clearing` ni «MIRA! LA BOIRA…»; descobriment (›) → instrucció (òval) → resultat.
+- **JSON:** `copy.amagaFog` comú; per escena `base` / `invite` / `outro` (hotspots sense canvi).
+- **INREVÉS:** `bmStageImg` 3r arg = classes CSS; escena 4 `SEGÜENT ›` → escena 1 (sense pantalla buida «HAS CAPGITRAT»).
+- **DISBARATS:** núvol **x=34%**, bolet i peix **x=36%**.
+- **Prep:** crop torre zona orb (sense overlay `bm-prep-demo`).
+- Cache: `css/bola-magica.css?v=bola35` i `js/bola-magica.js?v=bola35`.
+- Proves: `node docs/checks_bola_magica.cjs` · `node docs/bm1_viewport_playwright.js` (15 escenes × 2 viewports).
 
 ## Changelog (LA BOLA MÀGICA BM-6, 07/12)
 
