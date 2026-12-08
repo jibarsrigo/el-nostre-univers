@@ -97,16 +97,7 @@ with sync_playwright() as pw:
   else:
    static_effect('.tel-secret-fx--rosset-lit');shot('04-rosset-static');endfx();before=opening_png();secret('s0');effect('rosset');pixel_change(before,'rosset');endfx()
   assert page.locator('.tel-secret-fx--rosset-lit').count()==8;secret('s0');effect('rosset');ok('Rosset: eight stars, three strong smooth 6.8-second pulses or reduced static, repeatable')
-  go(4);assert page.locator('[data-tel7-fx]').count()==0;initial=sprite_width();observe(5)
-  if not a.reduced:
-   page.wait_for_timeout(1040);peak=sprite_width();opening=page.locator('.tel-opening').bounding_box()['width'];ratio=peak/initial;assert 1.75<ratio<1.94,(initial,peak,opening,ratio);assert peak/opening<.90;result['metrics'].update(jupiter_initial_px=round(initial,2),jupiter_peak_px=round(peak,2),jupiter_growth_ratio=round(ratio,3));shot('05-jupiter-gran');wait("!document.querySelector('.tel-wrap--jupiter')",4000);assert abs(sprite_width()-initial)<2
-  else:
-   assert sprite_width()>initial*1.25;shot('05-jupiter-static')
-  assert page.locator('.tel7-moon').count()==4;assert page.locator('.tel7-jupiter-moons').evaluate('e=>Number(getComputedStyle(e).opacity)>.95');opening=page.locator('.tel-opening').bounding_box()
-  for m in page.locator('.tel7-moon').all():
-   b=m.bounding_box();assert b and b['width']>=8;xx=(b['x']+b['width']/2-opening['x'])/opening['width'];yy=(b['y']+b['height']/2-opening['y'])/opening['height'];assert ((xx-.5)/.4)**2+((yy-.5)/.4)**2<1,(xx,yy)
-  shot('06-jupiter-llunes');ok('Jupiter growth, return, four moons inside central aperture')
-  go(5);observe(6);page.wait_for_timeout(1260 if not a.reduced else 30)
+  go(4);go(5);observe(5);page.wait_for_timeout(1260 if not a.reduced else 30)
   for id in ('antenna','motor'):
    hit=page.locator(f'[data-action="tel-secret--{id}"]');b=hit.bounding_box();assert b['width']>=55 and b['height']>=55;assert hit.evaluate("e=>getComputedStyle(e.nextElementSibling).borderTopWidth!=='0px'")
   before=opening_png();secret('antenna');effect('radio','.tel7-radio');lifetime('radio');assert page.locator('.tel7-radio circle').count()==3
@@ -119,6 +110,15 @@ with sync_playwright() as pw:
   else:static_effect('.tel7-engine');assert abs(initial['y']-page.locator('.tel-object-wrap').bounding_box()['y'])<2
   pixel_change(before,'motor');shot('08-nau-motor');endfx();assert abs(initial['y']-page.locator('.tel-object-wrap').bounding_box()['y'])<2
   secret('antenna');effect('radio');secret('motor');effect('motor');assert page.locator('.tel7-radio').evaluate("el=>getComputedStyle(el).visibility==='hidden'");ok('ship: larger marked touch targets, three 3.6-second waves, 3.2-second visible motor/lift, cancellation and reset')
+  go(4,'prev');assert page.locator('[data-tel7-fx]').count()==0;initial=sprite_width();observe(6)
+  if not a.reduced:
+   page.wait_for_timeout(1040);peak=sprite_width();opening=page.locator('.tel-opening').bounding_box()['width'];ratio=peak/initial;assert 1.75<ratio<1.94,(initial,peak,opening,ratio);assert peak/opening<.90;result['metrics'].update(jupiter_initial_px=round(initial,2),jupiter_peak_px=round(peak,2),jupiter_growth_ratio=round(ratio,3));shot('05-jupiter-gran');wait("!document.querySelector('.tel-wrap--jupiter')",4000);assert abs(sprite_width()-initial)<2
+  else:
+   assert sprite_width()>initial*1.25;shot('05-jupiter-static')
+  assert page.locator('.tel7-moon').count()==4;assert page.locator('.tel7-jupiter-moons').evaluate('e=>Number(getComputedStyle(e).opacity)>.95');opening=page.locator('.tel-opening').bounding_box()
+  for m in page.locator('.tel7-moon').all():
+   b=m.bounding_box();assert b and b['width']>=8;xx=(b['x']+b['width']/2-opening['x'])/opening['width'];yy=(b['y']+b['height']/2-opening['y'])/opening['height'];assert ((xx-.5)/.4)**2+((yy-.5)/.4)**2<1,(xx,yy)
+  shot('06-jupiter-llunes');ok('Jupiter growth, return, four moons inside central aperture')
   act('tel-castle');wait("tel.phase==='castle' && tel.castleVeilsOpen");assert 'HAS TROBAT EL CASTELL ENTRE ELS NÚVOLS!' in page.locator('.tel-caption').inner_text();assert 'TOCA ES CASTELL PER ANAR-HI!' in page.locator('.tel-caption').inner_text();assert page.locator('[data-tel7-fx]').count()==0;assert page.evaluate("JSON.parse(localStorage.getItem('nostre-fase1-records')).telescope");shot('09-castell');ok('castle and progress recording, previous effect cleared')
   act('tel-replay');wait("tel.phase==='explore'&&tel.found.size===0");assert page.evaluate('tel.secrets.lluna.marked.size===0 && tel.secrets.rosset.lit.size===0');observe(1);page.wait_for_timeout(850 if not a.reduced else 30);secret('c0');go(1);go(0,'prev');assert page.locator('.tel7-crater-marked').count()==1;ok('replay resets marks, revisit retains marks in session')
   go(1);observe(2);effect('rings');act('home');wait("state.place==='map'");assert page.evaluate('!tel.subAnim && !tel.reactAnim && !tel.shiftBusy');ok('home during effect cleans animation state')

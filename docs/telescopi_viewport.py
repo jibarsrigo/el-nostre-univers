@@ -15,15 +15,19 @@ FACTS = [
 ]
 
 
-def exercise(browser, url, width, height, touch, out):
+def exercise(browser, url, width, height, touch, out, offline=False):
     page = browser.new_page(viewport={"width": width, "height": height}, has_touch=touch)
     errors = []
     page.on("pageerror", lambda exc: errors.append(str(exc)))
     page.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
-    if touch:
+    if touch and not offline:
         # Simulate an unavailable catalogue while still exercising both persistence paths.
         page.route("**/data/activitats.json", lambda route: route.fulfill(body="{}", content_type="application/json"))
-    page.goto(url)
+    if offline:
+        from bib_restore_inmemory import start
+        start(page, Path(__file__).resolve().parents[1])
+    else:
+        page.goto(url)
     tap = page.touchscreen.tap if touch else page.mouse.click
 
     def hit(selector, x=.5, y=.5):
@@ -35,7 +39,7 @@ def exercise(browser, url, width, height, touch, out):
     def act(name):
         hit(f'[data-action="{name}"]')
         if name in ("tel-next", "tel-prev"):
-            page.wait_for_timeout(360)
+            page.wait_for_function("!tel.shiftBusy")
 
     def count(n):
         expect(page.locator(".tel-count")).to_have_text(f"{n}/6")
@@ -51,7 +55,7 @@ def exercise(browser, url, width, height, touch, out):
     act("tel-prep-begin")
     expect(page.locator(".tel-count")).to_be_visible(timeout=20000)
     tel_cfg = page.evaluate("""async () => {
-      const r = await fetch('data/telescopi.json?v=tel6');
+      const r = await fetch('data/telescopi.json?v=tel10');
       return r.json();
     }""")
     invites = [d["invite"] for d in tel_cfg["discovers"]]
@@ -182,15 +186,47 @@ def exercise(browser, url, width, height, touch, out):
       return el ? Number(getComputedStyle(el).opacity) : 0;
     }""")
     assert mid_castle >= 0.3, "castle visible under veils before open"
-    expect(page.locator(".tel-caption")).to_have_text("HAS TROBAT EL CASTELL ENTRE ELS NÚVOLS!")
+    expect(page.locator(".tel-caption")).to_contain_text("HAS TROBAT EL CASTELL ENTRE ELS NÚVOLS!")
+    expect(page.locator(".tel9-castle-invite")).to_have_text("TOCA ES CASTELL PER ANAR-HI!")
     if out and not touch:
         page.screenshot(path=out / "telescopi-castell.png")
     for el in page.locator(".tel-actions button, .tel-caption, .tel-ring").all():
         b = el.bounding_box()
         assert 0 <= b["x"] and b["x"] + b["width"] <= width + 1
         assert 0 <= b["y"] and b["y"] + b["height"] <= height + 1
-    assert page.evaluate("JSON.parse(localStorage['nostre-fase1-records']).telescope")
-    assert page.evaluate("JSON.parse(localStorage['nostre-activitats-sessions-v1']).telescopi.completedSessionIds.length") == 1
+    assert page.evaluate("JSON.parse(localStorage.getItem('nostre-fase1-records')).telescope")
+    assert page.evaluate("JSON.parse(localStorage.getItem('nostre-activitats-sessions-v1')).telescopi.completedSessionIds.length") == 1
+    # The desktop report was a clipped CTA, not simply a two-line caption.
+    # Exercise all three scenes through real taps/clicks at varied viewport sizes.
+    page.wait_for_function("tel.castleVeilsOpen")
+    act("tel-journey-start")
+    def assert_journey_geometry():
+        data = page.evaluate("""() => {
+          const stage=document.querySelector('.stage:has(.tel9-journey)'), art=document.querySelector('.tel9-journey-art'), btn=document.querySelector('.tel9-journey-cta');
+          const a=art.getBoundingClientRect(), b=btn.getBoundingClientRect(), s=stage.getBoundingClientRect();
+          const hit=document.elementFromPoint(b.x+b.width/2,b.y+b.height/2);
+          const topbar=[...document.querySelectorAll('.topbar button')].map(e=>e.getBoundingClientRect());
+          return {width:innerWidth,height:innerHeight,stage:[s.x,s.y,s.width,s.height],art:[a.x,a.y,a.width,a.height],button:[b.x,b.y,b.right,b.bottom],hit:btn.contains(hit),topbar:topbar.every(r=>r.x>=0&&r.right<=innerWidth+1&&r.y>=0&&r.bottom<=innerHeight+1)};
+        }""")
+        w,h=data['width'],data['height']; x,y,bw,bh=data['button']
+        assert data['stage'][0:2]==[0,0] and abs(data['stage'][2]-w)<2 and abs(data['stage'][3]-h)<2, data
+        assert data['art'][0:2]==[0,0] and abs(data['art'][2]-w)<2 and abs(data['art'][3]-h)<2, data
+        assert x>=0 and y>=0 and bw<=w+1 and bh<=h-2 and data['hit'] and data['topbar'], data
+        print('TEL10 journey geometry', data, flush=True)
+    sizes=[(width,height),(1307,1184),(800,450),(1920,1080),(1024,768)]
+    for step in range(3):
+        for w,h in sizes:
+            page.set_viewport_size({'width':w,'height':h})
+            page.wait_for_timeout(80)
+            assert page.evaluate('tel.journeyStep')==step
+            assert_journey_geometry()
+        page.set_viewport_size({'width':width,'height':height})
+        if out: page.screenshot(path=out / f'tel10-journey-{width}-{step}.png')
+        page.wait_for_timeout(450)
+        if step<2: act(f'tel-journey-next-{step}')
+    for _ in range(3):
+        act('back')
+    page.wait_for_function("tel.phase==='castle'")
     act("tel-replay")
     count(0)
     act("back")
@@ -201,7 +237,8 @@ def exercise(browser, url, width, height, touch, out):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("url")
+    parser.add_argument("url", nargs="?", default="http://127.0.0.1:8005/index.html")
+    parser.add_argument("--offline",action="store_true",help="Restricted test host only, no HTTP fallback simulation")
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
     if args.out:
@@ -209,6 +246,6 @@ if __name__ == "__main__":
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"), args=["--disable-gpu"])
         for dimensions in [(1180, 820, True), (1366, 768, False)]:
-            exercise(browser, args.url, *dimensions, args.out)
+            exercise(browser, args.url, *dimensions, args.out, args.offline)
         browser.close()
     print("Telescopi OK (1180×820 touch, 1366×768 mouse)")

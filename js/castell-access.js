@@ -63,12 +63,13 @@
 
   function open(focusTarget) {
     if (frame) return;
+    const fromJourney = !!focusTarget;
     const gen = ++liveGen;
     previousFocus = focusTarget || app.querySelector('[data-hotspot="' + id + '"]');
     previousInert = app.inert;
     const el = document.createElement('iframe');
     el.title = 'EL CASTELL DE LA MÀGIA';
-    el.src = 'castell/index.html?v=castell04';
+    el.src = 'castell/index.html?v=tel10';
     el.setAttribute('allowfullscreen', '');
     el.setAttribute('allow', 'fullscreen');
     el.style.cssText =
@@ -101,6 +102,8 @@
             clearTimeout(sess.loadTimer);
             sess.loadTimer = null;
           }
+          // Visual handover only after the actual hub is ready; loading/return stays usable.
+          if (fromJourney && !matchMedia('(prefers-reduced-motion: reduce)').matches) el.animate([{opacity:.55},{opacity:1}], {duration:420,easing:'ease-out'});
           return;
         }
       } catch (e) {

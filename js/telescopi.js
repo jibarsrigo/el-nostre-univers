@@ -1,9 +1,9 @@
 'use strict';
-const TEL_URL = 'data/telescopi.json?v=tel9';
+const TEL_URL = 'data/telescopi.json?v=tel10';
 // TEL8: durations include the last staggered particle/wave.
 const TEL8_FX_MS = Object.freeze({ rosset: 6800, rings: 4800, comet: 5000, radio: 3600, motor: 3200 });
 const TEL8_REDUCED_FX_MS = 2200;
-const TEL_SHIFT_MS = 300;
+const TEL_SHIFT_MS = 460;
 const TEL_CASTLE_VEIL_MS = 800;
 const telActionAbort = new WeakMap();
 const tel = {
@@ -11,7 +11,7 @@ const tel = {
   phase: 'prep', index: 0, found: new Set(), entry: 0, sessionId: null, origin: 'tower',
   shiftBusy: false, shiftGen: 0, shiftLayer: null, reactAnim: null, subAnim: null, animGen: 0,
   nauTimers: [], castleVeilsOpen: false, castleRecorded: false, castleAnim: null,
-  secrets: null, journeyStep: 0, journeyTapAt: -Infinity,
+  secrets: null, journeyStep: 0, journeyTapAt: -Infinity, journeyOrigin: 'castle',
 };
 
 function telCastleBtnLabel(txt) {
@@ -77,6 +77,7 @@ function telResetSession() {
   tel.found.clear();
   tel.secrets = null;
   tel.journeyStep = 0;
+  tel.journeyOrigin = 'castle';
   tel.journeyTapAt = -Infinity;
   telCancelCastleUi();
 }
@@ -362,7 +363,7 @@ function telBindArt(root) {
     const decoded = telDecoded.get(slot.dataset.telArt);
     if (!decoded) continue;
     // Journey must never inherit a finished WAAPI transform from the telescope sky.
-    const freshJourney = slot.classList.contains('tel9-journey-sky') || slot.classList.contains('tel9-journey-castle');
+    const freshJourney = slot.classList.contains('tel9-journey-sky') || slot.classList.contains('tel9-journey-castle') || slot.classList.contains('tel10-launch-ship') || slot.classList.contains('tel-panorama');
     const img = freshJourney || decoded.isConnected ? decoded.cloneNode(true) : decoded;
     img.className = slot.className;
     img.alt = slot.dataset.alt || '';
@@ -382,9 +383,15 @@ function telCaptionText() {
   return tel.found.has(d.id) ? d.fact : d.invite;
 }
 
+function tel10ShipReady() {
+  return tel.phase === 'explore' && telDiscoverAt(tel.index).id === 'telescope_nau' && tel.found.size === telCfg().discovers.length;
+}
+function tel10ShipInvite() {
+  return tel10ShipReady() ? '<span class="tel10-nau-invite">ENS DURÀ AL CASTELL! TOCA ES MOTOR PER PARTIR!</span>' : '';
+}
 function telSyncCaption() {
   const cap = app.querySelector('.tel-caption');
-  if (cap) cap.textContent = strip(telCaptionText());
+  if (cap) { cap.textContent = strip(telCaptionText()); if (tel10ShipReady()) cap.insertAdjacentHTML('beforeend', tel10ShipInvite()); }
 }
 
 function telSyncCount() {
@@ -643,6 +650,7 @@ function telSecretStar(id) {
 }
 
 function telSecretHalo(id) {
+  if (id === 'motor' && tel10ShipReady()) return telStartJourney('ship');
   if (id === 'antenna' || id === 'motor') {
     telCancelReaction();
     return tel7Effect(id === 'antenna' ? 'radio' : 'motor');
@@ -704,11 +712,11 @@ function telSetViewIndex(nextIndex, dir, opening) {
   const inPane = layer.querySelector('.tel-shift-pane--in');
   const outSky = outPane?.querySelector('.tel-panorama');
   const inSky = inPane?.querySelector('.tel-panorama');
-  opening.classList.add('tel-opening--shift');
+  opening.classList.add('tel-opening--shift', dir === 'next' ? 'tel10-roll-next' : 'tel10-roll-prev');
 
   const finish = () => {
     if (shiftGen !== tel.shiftGen || tel.phase !== 'explore') return;
-    opening.classList.remove('tel-opening--shift');
+    opening.classList.remove('tel-opening--shift', 'tel10-roll-next', 'tel10-roll-prev');
     opening.innerHTML = telViewHtml(inD);
     tel.shiftLayer = null;
     telBindArt(opening);
@@ -905,14 +913,19 @@ function telJourneyScene() {
     return `<path d="M${x.toFixed(1)} ${y.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}" style="--i:${i % 7}"/>`;
   }).join('');
   const sky = step === 2 ? telArt(cfg.castell.revealAsset, 'tel9-journey-castle', alt) : telArt(cfg.panorama, 'tel9-journey-sky', alt);
+  const launch = step === 0 && tel.journeyOrigin === 'ship' ? `<div class="tel10-launch" aria-hidden="true">${telArt(cfg.discovers.find(d=>d.id==='telescope_nau').asset,'tel10-launch-ship')}<svg class="tel10-launch-flame" viewBox="0 0 512 512"><defs><linearGradient id="tel10-flame"><stop stop-color="#e4faff"/><stop offset=".55" stop-color="#7be1ff"/><stop offset="1" stop-color="#8d8cff" stop-opacity="0"/></linearGradient></defs><path d="M405 240 Q455 193 551 192 Q512 242 413 267 Q437 246 405 240Z" fill="url(#tel10-flame)"/><path d="M418 241 Q466 213 518 208 Q474 249 418 253Z" fill="#e4faff"/></svg></div>` : '';
   const fx = step < 2 ? `<div class="tel9-journey-tunnel" aria-hidden="true"><span></span><span></span><span></span></div><svg class="tel9-journey-rays" viewBox="0 0 1000 562" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${rays}</svg><span class="tel9-journey-star" aria-hidden="true">✦</span>` : '<span class="tel9-arrival-light" aria-hidden="true"></span>';
   const act = step === 2 ? 'tel-journey-enter' : `tel-journey-next-${step}`;
-  return sceneFrame(`<div class="tel9-journey" data-tel9-step="${step}"><div class="tel9-journey-art tel9-journey-art--${step}">${sky}${fx}</div><div class="tel9-journey-bottom"><div class="tel9-journey-progress" aria-label="${step+1} de 3">${[0,1,2].map(i=>`<span class="${i===step?'is-current':''}">✦</span>`).join('')}</div><button type="button" class="tel-caption tel9-journey-cta" data-action="${act}">${copy}<span aria-hidden="true">→</span></button></div></div>`, 'torre');
+  return sceneFrame(`<div class="tel9-journey" data-tel9-step="${step}"><div class="tel9-journey-art tel9-journey-art--${step}">${sky}${fx}${launch}</div><div class="tel9-journey-bottom"><div class="tel9-journey-progress" aria-label="${step+1} de 3">${[0,1,2].map(i=>`<span class="${i===step?'is-current':''}">✦</span>`).join('')}</div><button type="button" class="tel-caption tel9-journey-cta" data-action="${act}">${copy}<span aria-hidden="true">→</span></button></div></div>`, 'torre');
 }
 
-function telStartJourney() {
-  if (tel.phase !== 'castle' || !tel.castleVeilsOpen || tel.found.size !== telCfg().discovers.length) return;
+function telStartJourney(origin = 'castle') {
+  if (tel.found.size !== telCfg().discovers.length || (origin === 'ship' ? !tel10ShipReady() : tel.phase !== 'castle' || !tel.castleVeilsOpen)) return;
+  telCancelShift();
+  telCancelReaction();
   telCancelCastleAnim();
+  telRecordCastleOnce();
+  tel.journeyOrigin = origin;
   tel.phase = 'journey';
   tel.journeyStep = 0;
   tel.journeyTapAt = performance.now();
@@ -951,7 +964,7 @@ function telScene() {
       ${castle ? '' : telArrow('prev', "MIRA A L’ESQUERRA") + telArrow('next', 'MIRA A LA DRETA')}
       ${castleCta}
     </div>
-    <div class="tel-story"><p class="tel-caption" role="status">${strip(message)}${castle ? '<span class="tel9-castle-invite">TOCA ES CASTELL PER ANAR-HI!</span>' : ''}</p>
+    <div class="tel-story"><p class="tel-caption" role="status">${strip(message)}${castle ? '<span class="tel9-castle-invite">TOCA ES CASTELL PER ANAR-HI!</span>' : tel10ShipInvite()}</p>
       ${castle ? '' : `<span class="tel-count" aria-label="Descobriments">${tel.found.size}/${cfg.discovers.length}</span>`}
     </div><div class="tel-actions">${actions}</div></div>`, 'torre');
 }
@@ -977,6 +990,7 @@ action = function(id) {
   }
   if (id === 'back' && tel.phase === 'journey') {
     if (tel.journeyStep > 0) tel.journeyStep -= 1;
+    else if (tel.journeyOrigin === 'ship') { tel.phase = 'explore'; }
     else { tel.phase = 'castle'; tel.castleVeilsOpen = true; }
     tel.journeyTapAt = performance.now();
     render();

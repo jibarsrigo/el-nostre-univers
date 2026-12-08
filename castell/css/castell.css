@@ -52,3 +52,11 @@ button,.hit{touch-action:manipulation}
 @keyframes cm-elf-rejoice{0%{transform:translateY(0)}40%{transform:translateY(-8%)}100%{transform:translateY(0)}}
 @keyframes cm-art-float{from{transform:translateY(0) rotate(-1deg)}to{transform:translateY(-3%) rotate(1deg)}}
 @media(prefers-reduced-motion:reduce){.cm-reward-burst{display:none}.cm-node-emblem{opacity:1}.cm-result.is-magic .cm-reward-art{transform:none}}
+
+/* TEL10: blue nocturnal interface continuity, original approved artwork unchanged. */
+.world.castell { background:radial-gradient(ellipse at 50% 35%,#344e80,#111e3c 85%); }
+.castell .art:after { background:linear-gradient(0deg,#101d3ca0 0%,transparent 24%,transparent 84%,#14244744 100%); }
+.castell .pill { background:#1e3159ed; box-shadow:0 4px 15px #101b3999; }
+.castell .pill:hover { background:#344e80; }
+.castell .footer { background:#1c3057e8; }
+.castell .firefly circle:first-child { fill:#c6c4ff; }
