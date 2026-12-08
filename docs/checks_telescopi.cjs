@@ -4,6 +4,7 @@ const assert = require('assert');
 
 const root = { innerHTML: '', querySelectorAll() { return []; }, querySelector() { return null } };
 const store = new Map();
+let listenerAdds = 0;
 const makeNode = () => ({
   className: '',
   style: {},
@@ -13,14 +14,28 @@ const makeNode = () => ({
   append() {},
   remove() {},
   setAttribute() {},
-  addEventListener() {},
+  addEventListener() { listenerAdds += 1; },
   dataset: {},
   cloneNode() { return makeNode(); },
   querySelector() { return null; },
   querySelectorAll() { return []; },
+  replaceWith() {},
+  insertAdjacentHTML() {},
+  classList: { add() {}, remove() {}, filter: () => [], forEach() {} },
+  contains: () => false,
+  closest: () => null,
+  getBoundingClientRect: () => ({ x: 0, y: 0, width: 44, height: 44 }),
 });
 
 const telJSON = () => JSON.parse(fs.readFileSync('data/telescopi.json', 'utf8'));
+
+/** Normalitza HTML de botons (p. ex. `<br>` a 2 línies) per comprovar literals de text. */
+function telBtnTextNorm(html) {
+  return String(html)
+    .replace(/<br\s*\/?>/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 const panPath = telJSON().panorama;
 
 assert(fs.existsSync(panPath), `panorama asset: ${panPath}`);
@@ -68,6 +83,7 @@ const ctx = vm.createContext({
   Error,
   Image: class { decode() { return Promise.resolve(); } },
   console,
+  matchMedia: () => ({ matches: false }),
 });
 
 function run(s) { return vm.runInContext(s, ctx); }
@@ -94,7 +110,7 @@ async function checkSession(withCatalog) {
     assert.equal(run('tel.found.size'), i + 1);
     run('action("tel-next")');
   }
-  assert(root.innerHTML.includes('MIRA ENTRE ELS NÚVOLS!'));
+  assert(telBtnTextNorm(root.innerHTML).includes('MIRA ENTRE ELS NÚVOLS!'));
   run('action("tel-castle"); action("tel-castle"); render();');
   assert(root.innerHTML.includes('HAS TROBAT EL CASTELL ENTRE ELS NÚVOLS!'));
   assert(JSON.parse(store.get('nostre-fase1-records')).telescope);
@@ -117,20 +133,163 @@ async function checkSecretsV15() {
   run('action("tel-observe"); render();');
   assert.equal(run('tel.found.size'), 1);
   assert(root.innerHTML.includes('tel-secrets--lluna'));
+  assert(!root.innerHTML.includes('tel-secret-fx--special'), 'special halo only after star');
+  assert(root.innerHTML.includes('tel-secret-fx--crater-hint'), 'neutral hint on undiscovered special');
+  listenerAdds = 0;
+  for (let i = 0; i < 6; i++) run('telRefreshObjectLayer();');
+  const bindsAfterRefresh = listenerAdds;
   run(`telSecret("${specialA}"); render();`);
   assert(run('tel.secrets.lluna.starFound'));
   assert(root.innerHTML.includes('tel-lluna-star'));
+  assert(root.innerHTML.includes('tel-secret-fx--special'));
   run(`telSecret("${specialA}");`);
   assert.equal(run('tel.secrets.lluna.starFound'), true);
+  assert(bindsAfterRefresh <= 8, `secret bind should stay bounded, got ${bindsAfterRefresh}`);
+  const c0 = run('telCraterPulseKeyframes("c0")');
+  const c1 = run('telCraterPulseKeyframes("c1")');
+  assert.notDeepStrictEqual(c0, c1, 'crater c0 vs c1 differentiated');
   for (let i = 0; i < 3; i++) run('action("tel-next")');
   run('action("tel-observe"); render();');
   assert(run('tel.found.has("telescope_constel")'));
-  run('telSecret("s0"); telSecret("s1"); render();');
-  assert.equal(run('tel.secrets.rosset.lit.size'), 2);
-  assert.equal(run('tel.secrets.rosset.constellationDone'), false);
+  const starIds = telCfg.secrets.telescope_constel.stars.map((s) => s.id);
+  for (const id of starIds) run(`telSecret("${id}");`);
+  run('render();');
+  assert.equal(run('tel.secrets.rosset.lit.size'), 8);
+  assert(run('tel.secrets.rosset.constellationDone'));
+  assert(root.innerHTML.includes('tel-secrets--rosset-all'));
+  const patterns = new Set();
+  for (let i = 0; i < 12; i++) {
+    const p = run('telNauPickPattern();');
+    patterns.add(`${p.pulses}-${p.sway}`);
+  }
+  assert(patterns.size >= 2, 'nau pattern variety');
+  run('tel.secrets.nau.lastPattern = { pulses: 2, sway: true };');
+  const picked = run('telNauPickPattern();');
+  assert(!(picked.pulses === 2 && picked.sway === true), 'nau pick skips identical consecutive pattern');
+  run('++tel.entry; telCancelShift();');
+  assert.equal(run('tel.shiftBusy'), false);
+}
+
+function checkDiscoverSizes() {
+  const cometa = telCfg.discovers.find((d) => d.id === 'telescope_cometa');
+  const jup = telCfg.discovers.find((d) => d.id === 'telescope_jupiter');
+  assert(cometa.size >= 84 && cometa.size <= 87, `cometa size ~+19%: ${cometa.size}`);
+  assert(jup.size >= 68 && jup.size <= 71, `jupiter size ~+19%: ${jup.size}`);
+}
+
+const TEL_APPROVED_FACTS = {
+  telescope_lluna: 'VEUS ELS CRÀTERS DE LA LLUNA?',
+  telescope_saturn: 'SATURN TÉ ANELLS!',
+  telescope_cometa: 'MIRA QUINA COA MÉS LLARGA!',
+  telescope_constel: 'HEM DIBUIXAT EN ROSSET AMB ESTRELLES!',
+  telescope_jupiter: 'JÚPITER ÉS EL PLANETA MÉS GROS DEL SISTEMA SOLAR!',
+  telescope_nau: 'ENS FA LLUMS! ON DEU ANAR?',
+};
+
+function checkCartelasLiterals() {
+  const invites = telCfg.discovers.map((d) => d.invite);
+  assert(invites.includes('TOCA LA LLUNA!'));
+  assert.strictEqual(telCfg.copy.reveal, 'MIRA ENTRE ELS NÚVOLS!');
+  assert.strictEqual(telCfg.copy.final, 'HAS TROBAT EL CASTELL ENTRE ELS NÚVOLS!');
+  telCfg.discovers.forEach((d) => {
+    assert.strictEqual(d.fact, TEL_APPROVED_FACTS[d.id], `JSON fact ${d.id}`);
+  });
+  store.clear();
+  run('memCompleted.clear(); state.unlocked = {}; tel.data = ' + JSON.stringify(telCfg) + '; tel.ready = true; tel.phase = "explore"; tel.index = 2; tel.found = new Set(["telescope_cometa"]);');
+  assert.equal(run('telCaptionText()'), TEL_APPROVED_FACTS.telescope_cometa, 'caption independent of stale JSON read');
+}
+
+function checkSkyCss() {
+  const css = fs.readFileSync('css/telescopi.css', 'utf8');
+  assert(css.includes('width: 320%'), 'panorama overscan for sky cover');
+  assert(!css.includes('#2a1848'), 'no lila gradient substitute on .tel-sky');
+}
+
+function checkSecretProximityPick() {
+  const root = makeNode();
+  const mkHit = (id, x, y, w, h) => {
+    const n = makeNode();
+    n.dataset = { action: `tel-secret--${id}` };
+    n.classList.contains = () => false;
+    n.getBoundingClientRect = () => ({ x, y, width: w, height: h });
+    n.closest = (sel) => (sel === '.tel-secret-hit' ? n : null);
+    return n;
+  };
+  const near = mkHit('near', 100, 100, 20, 20);
+  const far = mkHit('far', 200, 100, 20, 20);
+  root.querySelectorAll = () => [near, far];
+  ctx.testRoot = root;
+  const picked = run('telPickSecretHit(testRoot, 118, 110)');
+  assert.equal(picked, near, 'telPickSecretHit prefers nearest hotspot within pad');
+}
+
+function checkSecretProximityDispatch() {
+  const root = makeNode();
+  const mkHit = (id, x, y, w, h) => {
+    const n = makeNode();
+    n.dataset = { action: `tel-secret--${id}` };
+    n.getBoundingClientRect = () => ({ x, y, width: w, height: h });
+    n.closest = (sel) => (sel === '.tel-secret-hit' ? n : null);
+    return n;
+  };
+  const top = mkHit('top', 100, 100, 44, 44);
+  const near = mkHit('near', 108, 108, 18, 18);
+  root.querySelectorAll = () => [top, near];
+  ctx.testRoot = root;
+  ctx.telTestPick = null;
+  run('const _telSecretProx = telSecret; telSecret = function(id) { telTestPick = id; };');
+  ctx.testEv = {
+    clientX: 110,
+    clientY: 110,
+    target: top,
+    stopPropagation() {},
+    preventDefault() {},
+  };
+  assert(run('telOnSecretPointer(testEv, testRoot)'));
+  assert.equal(ctx.telTestPick, 'near', 'proximity pick overrides topmost target');
+  run('telSecret = _telSecretProx;');
+}
+
+function checkShiftAnimGenIndependent() {
+  run('tel.shiftBusy = true;');
+  const ag = run('tel.animGen');
+  const sg = run('tel.shiftGen');
+  run('telCancelShift();');
+  assert(run('tel.shiftGen') > sg, 'telCancelShift bumps shiftGen');
+  assert.equal(run('tel.animGen'), ag, 'telCancelShift must not bump animGen');
+}
+
+function checkNauRepeatSpriteLayer() {
+  const src = fs.readFileSync('js/telescopi.js', 'utf8');
+  assert(src.includes('spr.animate(seq'), 'TEL-16: nau repeat on inner sprite');
+  assert(!/wrap\.animate\(seq/.test(src), 'TEL-16: do not animate object-wrap transform');
+}
+
+function checkCastleBtnTwoLines() {
+  const css = fs.readFileSync('css/telescopi.css', 'utf8');
+  assert(css.includes('.tel-castle-btn'), 'castle CTA button class');
+  assert(css.includes('white-space: normal'), 'castle CTA allows two lines');
+}
+
+function checkFirstDiscoveryObserve() {
+  store.clear();
+  run('memCompleted.clear(); state.unlocked = {}; tel.secrets = null; tel.data = ' + JSON.stringify(telCfg) + '; tel.ready = true;');
+  run('go("tower"); hotspot("telescope"); tel.phase = "explore"; tel.index = 0; tel.found.clear(); telSecretsEnsure(); render();');
+  assert.equal(run('tel.found.size'), 0);
+  run('action("tel-observe");');
+  assert.equal(run('tel.found.size'), 1, 'TEL-02 first observe marks discovery');
 }
 
 (async () => {
+  checkDiscoverSizes();
+  checkSkyCss();
+  checkCastleBtnTwoLines();
+  checkNauRepeatSpriteLayer();
+  checkShiftAnimGenIndependent();
+  checkSecretProximityPick();
+  checkSecretProximityDispatch();
+  checkFirstDiscoveryObserve();
+  checkCartelasLiterals();
   await checkSession(true);
   await checkSession(false);
   await checkSecretsV15();
