@@ -1,6 +1,8 @@
 'use strict';
-const TEL_URL = 'data/telescopi.json?v=tel7';
-const TEL7_ROSSET_MS = 5000;
+const TEL_URL = 'data/telescopi.json?v=tel8';
+// TEL8: durations include the last staggered particle/wave.
+const TEL8_FX_MS = Object.freeze({ rosset: 6800, rings: 4800, comet: 5000, radio: 3600, motor: 3200 });
+const TEL8_REDUCED_FX_MS = 2200;
 const TEL_SHIFT_MS = 300;
 const TEL_CASTLE_VEIL_MS = 800;
 const telActionAbort = new WeakMap();
@@ -142,8 +144,8 @@ function telNauSecretHtml(cfg) {
     const hit = `<button type="button" class="tel-secret-hit tel-secret-hit--nau" data-action="tel-secret--${h.id}" aria-label="${({antenna: 'ANTENA', light: 'LLUM', motor: 'MOTOR'})[h.id] || 'SECRET'}" style="left:${pos.left};top:${pos.top}"></button>`;
     return hit + `<span class="tel-secret-fx tel-secret-fx--nau-halo" style="left:${pos.left};top:${pos.top}"></span>`;
   }).join('');
-  const effects = `<svg class="tel7-effect-art tel7-radio" viewBox="0 0 512 512" aria-hidden="true"><g fill="none" stroke="#b6f2ff" stroke-width="5">${[20,39,58].map((r, i) => `<circle cx="200" cy="97" r="${r}" style="--i:${i}"/>`).join('')}</g></svg>
-    <svg class="tel7-effect-art tel7-engine" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="tel7-engine-light"><stop stop-color="#e4faff"/><stop offset=".55" stop-color="#7be1ff"/><stop offset="1" stop-color="#8d8cff" stop-opacity="0"/></linearGradient></defs><path d="M405 240 Q450 204 505 208 Q479 244 413 262 Q437 246 405 240Z" fill="url(#tel7-engine-light)"/><path d="M418 241 Q454 222 484 221 Q449 247 418 250Z" fill="#e4faff"/></svg>`;
+  const effects = `<svg class="tel7-effect-art tel7-radio" viewBox="0 0 512 512" aria-hidden="true"><g fill="none" stroke="#c6f7ff" stroke-width="8">${[26,46,66].map((r, i) => `<circle cx="200" cy="97" r="${r}" style="--i:${i}"/>`).join('')}</g></svg>
+    <svg class="tel7-effect-art tel7-engine" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="tel7-engine-light"><stop stop-color="#e4faff"/><stop offset=".55" stop-color="#7be1ff"/><stop offset="1" stop-color="#8d8cff" stop-opacity="0"/></linearGradient></defs><path d="M405 240 Q455 193 551 192 Q512 242 413 267 Q437 246 405 240Z" fill="url(#tel7-engine-light)"/><path d="M418 241 Q466 213 518 208 Q474 249 418 253Z" fill="#e4faff"/><ellipse cx="432" cy="232" rx="13" ry="10" fill="#f1fdff"/></svg>`;
   return `<div class="tel-secrets tel-secrets--nau" role="group" aria-label="SECRETS DE LA NAU">${halos}${effects}</div>`;
 }
 
@@ -536,14 +538,16 @@ function telNauRepeatReaction() {
   };
 }
 
-function tel7Effect(kind, ms) {
+function tel7Effect(kind) {
+  const ms = TEL8_FX_MS[kind];
+  if (!ms) return;
   const layer = app.querySelector('.tel-opening .tel-secrets');
   if (!layer) return;
   telCancelSubAnims();
   void layer.offsetWidth; // restart CSS animation on repeated taps
   layer.setAttribute('data-tel7-fx', kind);
   // Separate lifetime from the main object animation; no shared generation bump.
-  const dur = telReduced() ? 1400 : ms;
+  const dur = telReduced() ? TEL8_REDUCED_FX_MS : ms;
   const entry = tel.entry;
   const finish = () => {
     if (entry === tel.entry && layer.getAttribute('data-tel7-fx') === kind) layer.removeAttribute('data-tel7-fx');
@@ -620,20 +624,20 @@ function telSecretStar(id) {
   const cfg = telSecretsCfg('telescope_constel');
   if (!st || !cfg?.stars.some(s => s.id === id)) return;
   if (st.lit.has(id)) {
-    if (st.constellationDone) tel7Effect('rosset', TEL7_ROSSET_MS);
+    if (st.constellationDone) tel7Effect('rosset');
     return;
   }
   st.lit.add(id);
   const burst = st.lit.size === cfg.stars.length && !st.constellationDone;
   if (burst) st.constellationDone = true;
   telRefreshObjectLayer();
-  if (burst) tel7Effect('rosset', TEL7_ROSSET_MS);
+  if (burst) tel7Effect('rosset');
 }
 
 function telSecretHalo(id) {
   if (id === 'antenna' || id === 'motor') {
     telCancelReaction();
-    return tel7Effect(id === 'antenna' ? 'radio' : 'motor', 1800);
+    return tel7Effect(id === 'antenna' ? 'radio' : 'motor');
   }
   if (id !== 'light') return;
   telCancelReaction();
@@ -649,8 +653,8 @@ function telSecret(zoneId) {
   if (d.id === 'telescope_lluna') return telSecretCrater(zoneId);
   if (d.id === 'telescope_constel') return telSecretStar(zoneId);
   if (d.id === 'telescope_nau') return telSecretHalo(zoneId);
-  if (d.id === 'telescope_saturn' && telSecretsCfg(d.id)?.zones.some(z => z.id === zoneId)) return tel7Effect('rings', 1800);
-  if (d.id === 'telescope_cometa' && telSecretsCfg(d.id)?.zones.some(z => z.id === zoneId)) return tel7Effect('comet', 2000);
+  if (d.id === 'telescope_saturn' && telSecretsCfg(d.id)?.zones.some(z => z.id === zoneId)) return tel7Effect('rings');
+  if (d.id === 'telescope_cometa' && telSecretsCfg(d.id)?.zones.some(z => z.id === zoneId)) return tel7Effect('comet');
 }
 
 function telSetViewIndex(nextIndex, dir, opening) {
@@ -849,9 +853,9 @@ function telObserve() {
   } else {
     telPlayReaction(d);
   }
-  if (d.id === 'telescope_saturn') tel7Effect('rings', 1800);
-  if (d.id === 'telescope_cometa') tel7Effect('comet', 2000);
-  if (d.id === 'telescope_constel' && tel.secrets?.rosset.constellationDone) tel7Effect('rosset', TEL7_ROSSET_MS);
+  if (d.id === 'telescope_saturn') tel7Effect('rings');
+  if (d.id === 'telescope_cometa') tel7Effect('comet');
+  if (d.id === 'telescope_constel' && tel.secrets?.rosset.constellationDone) tel7Effect('rosset');
 }
 
 function telRevealCastle() {

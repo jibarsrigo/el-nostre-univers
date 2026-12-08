@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Genuine touch UI acceptance. HTTP default; offline host and explicit geometry fixtures only for restricted development environments."""
-import argparse, hashlib, json, threading, time, traceback
+import argparse, hashlib, json, threading, traceback
+from io import BytesIO
+from PIL import Image, ImageChops
 from pathlib import Path
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -28,7 +30,30 @@ def observe(n):act('tel-observe');wait(f'tel.found.size==={n}');assert page.loca
 def effect(name,art=None):
  wait(f"document.querySelector('.tel-secrets')?.getAttribute('data-tel7-fx')==='{name}'")
  if art:assert page.locator(art).evaluate("el=>getComputedStyle(el).visibility==='visible'")
-def endfx():wait("!document.querySelector('[data-tel7-fx]')",6500)
+def endfx():wait("!document.querySelector('[data-tel7-fx]')",9000)
+# The production browser clock is read, never advanced or paused. Verify active
+# CSS pixels as well as the independent lifetime, so a long but invisible effect fails.
+FX_MS={'rings':4800,'comet':5000,'rosset':6800,'radio':3600,'motor':3200}
+def lifetime(kind):
+ duration=page.evaluate('tel.subAnim.effect.getTiming().duration');assert duration==(2200 if a.reduced else FX_MS[kind]),(kind,duration)
+ result['metrics'][kind+'_duration_ms']=duration
+
+def sample(kind,at,selector):
+ data=page.evaluate(r"""async ({kind,at,selector})=>{const anim=tel.subAnim;await new Promise(resolve=>{const frame=()=>{if(anim.currentTime>=at||anim.playState==='finished')resolve();else requestAnimationFrame(frame)};frame()});return {time:anim.currentTime,active:document.querySelector('.tel-secrets')?.dataset.tel7Fx===kind,items:[...document.querySelectorAll(selector)].map(e=>{const c=getComputedStyle(e);return {opacity:Number(c.opacity),visibility:c.visibility,dash:Number.parseFloat(c.strokeDashoffset)||0,brightness:Number(c.filter.match(/brightness\(([^)]+)\)/)?.[1]||1),duration:c.animationDuration,transform:c.transform}})}}""",{'kind':kind,'at':at,'selector':selector})
+ assert data['active'],data
+ return data
+
+def opening_png():
+ b=page.locator('.tel-opening').bounding_box();return Image.open(BytesIO(page.screenshot(clip={k:round(v) for k,v in b.items()}))).convert('RGB')
+def pixel_change(before,kind):
+ after=opening_png();assert before.size==after.size
+ diff=ImageChops.difference(before,after);changed=sum(max(rgb)>28 for rgb in diff.getdata());assert changed>60,(kind,changed)
+ result['metrics'][kind+'_changed_pixels']=changed
+ return changed
+
+def static_effect(selector):
+ items=page.locator(selector).evaluate_all("es=>es.map(e=>({name:getComputedStyle(e).animationName,opacity:Number(getComputedStyle(e).opacity),visibility:getComputedStyle(e).visibility}))")
+ assert items and all(i['name']=='none' and i['visibility']=='visible' and i['opacity']>.15 for i in items),items
 def open_tel():
  if page.evaluate("state.place==='welcome'"):act('start')
  if page.evaluate("state.place!=='map'"):act('home')
@@ -48,21 +73,30 @@ with sync_playwright() as pw:
   for i,id in enumerate(['c0','c1','c2','c3'],1):
    secret(id);wait(f"tel.secrets.lluna.marked.has('{id}')");assert page.locator('.tel7-crater-marked').count()==i
   assert page.locator('.tel-lluna-star').count()==1;assert page.evaluate('tel.secrets.lluna.starFound');assert page.locator('.tel7-crater-marked').first.evaluate("e=>getComputedStyle(e).borderTopWidth==='2px'");shot('01-luna');ok('four persistent crater halos, exactly one hidden star')
-  go(1);observe(2);effect('rings','.tel7-ring-light');page.wait_for_timeout(420);shot('02-saturn');endfx();secret('ring-left');effect('rings','.tel7-ring-light');secret('ring-right');effect('rings','.tel7-ring-light');ok('Saturn first touch and both ring targets activate repeatable light')
-  go(2);assert page.locator('[data-tel7-fx]').count()==0;observe(3);effect('comet','.tel7-comet-dust');assert page.locator('.tel7-comet-dust circle').count()==9;page.wait_for_timeout(420);shot('03-cometa');endfx();secret('tail-tip');effect('comet','.tel7-comet-dust');ok('comet nine particles and replay; prior effect cancelled')
+  go(1);observe(2);effect('rings','.tel7-ring-light');lifetime('rings');page.wait_for_timeout(420);shot('02-saturn');endfx()
+  before=opening_png();secret('ring-left');effect('rings','.tel7-ring-light');lifetime('rings')
+  if not a.reduced:
+   x=sample('rings',2800,'.tel7-ring-light path');y=sample('rings',3600,'.tel7-ring-light path');assert all(i['opacity']>.8 and i['duration']=='4.8s' for i in x['items']+y['items']);assert abs(x['items'][0]['dash']-y['items'][0]['dash'])>7,(x,y);result['metrics']['rings_late_samples']=[x,y]
+  else:static_effect('.tel7-ring-light path')
+  pixel_change(before,'rings');shot('02b-saturn-late');secret('ring-right');effect('rings','.tel7-ring-light');lifetime('rings');ok('Saturn: 4.8-second visible moving light; both ring targets restart it')
+  go(2);assert page.locator('[data-tel7-fx]').count()==0;observe(3);effect('comet','.tel7-comet-dust');lifetime('comet');assert page.locator('.tel7-comet-dust circle').count()==9;page.wait_for_timeout(420);shot('03-cometa');endfx()
+  before=opening_png();secret('tail-tip');effect('comet','.tel7-comet-dust');lifetime('comet')
+  if not a.reduced:
+   x=sample('comet',3200,'.tel7-comet-dust circle');assert sum(i['opacity']>.35 for i in x['items'])>=6 and all(i['duration']=='4s' for i in x['items']),x;result['metrics']['comet_late_sample']=x
+  else:static_effect('.tel7-comet-dust circle')
+  pixel_change(before,'comet');shot('03b-cometa-late');secret('tail-middle');effect('comet','.tel7-comet-dust');ok('comet: nine visible particles over five seconds; both targets and prior cancellation')
   go(3);observe(4);page.wait_for_timeout(950 if not a.reduced else 30)
   for i in range(8):
    secret('s'+str(i));wait(f"tel.secrets.rosset.lit.has('s{i}')");assert page.locator('.tel-secret-fx--rosset-lit').count()==i+1
-  effect('rosset');start=time.monotonic()
+  effect('rosset');lifetime('rosset')
   if not a.reduced:
-   assert page.locator('.tel-sprite').evaluate('el=>getComputedStyle(el).animationDuration')=='5s'
-   measured=page.evaluate("""async()=>{const anim=tel.subAnim;const duration=anim.effect.getTiming().duration;const readings=[];for(const target of [1200,2400,3700]){await new Promise(resolve=>{const frame=()=>{if(anim.currentTime>=target||anim.playState==='finished')resolve();else requestAnimationFrame(frame)};frame()});const filter=getComputedStyle(document.querySelector('.tel-sprite')).filter;readings.push({time:anim.currentTime,brightness:Number(filter.match(/brightness\\(([^)]+)\\)/)?.[1]||1),filter})}await anim.finished;return{duration,readings,finished:anim.currentTime}}""")
-   assert measured['duration']==5000 and measured['finished']==5000,measured
-   hi,lo,hi2=[x['brightness'] for x in measured['readings']];assert hi>lo+.15 and hi2>lo+.15,measured
-   endfx();result['metrics']['rosset_duration_ms']=measured['duration'];result['metrics']['rosset_readings']=measured['readings'];secret('s0');effect('rosset');page.wait_for_timeout(650);shot('04-rosset');endfx()
+   readings=[sample('rosset',t,'.tel-sprite') for t in (1088,2108,3128,4148,5168,6188)]
+   brightness=[r['items'][0]['brightness'] for r in readings];assert all(brightness[i]>1.48 and brightness[i]-brightness[i+1]>.40 for i in (0,2,4)),brightness
+   assert all(r['items'][0]['duration']=='6.8s' for r in readings),readings;result['metrics']['rosset_readings']=readings
+   endfx();before=opening_png();secret('s0');effect('rosset');sample('rosset',1088,'.tel-sprite');pixel_change(before,'rosset');shot('04-rosset');endfx()
   else:
-   assert page.locator('.tel-sprite').evaluate('el=>getComputedStyle(el).animationName')=='none';shot('04-rosset-static');endfx()
-  assert page.locator('.tel-secret-fx--rosset-lit').count()==8;secret('s0');effect('rosset');ok('Rosset eight stars, 5-second smooth glow or reduced static, repeatable')
+   static_effect('.tel-secret-fx--rosset-lit');shot('04-rosset-static');endfx();before=opening_png();secret('s0');effect('rosset');pixel_change(before,'rosset');endfx()
+  assert page.locator('.tel-secret-fx--rosset-lit').count()==8;secret('s0');effect('rosset');ok('Rosset: eight stars, three strong smooth 6.8-second pulses or reduced static, repeatable')
   go(4);assert page.locator('[data-tel7-fx]').count()==0;initial=sprite_width();observe(5)
   if not a.reduced:
    page.wait_for_timeout(1040);peak=sprite_width();opening=page.locator('.tel-opening').bounding_box()['width'];ratio=peak/initial;assert 1.75<ratio<1.94,(initial,peak,opening,ratio);assert peak/opening<.90;result['metrics'].update(jupiter_initial_px=round(initial,2),jupiter_peak_px=round(peak,2),jupiter_growth_ratio=round(ratio,3));shot('05-jupiter-gran');wait("!document.querySelector('.tel-wrap--jupiter')",4000);assert abs(sprite_width()-initial)<2
@@ -72,7 +106,19 @@ with sync_playwright() as pw:
   for m in page.locator('.tel7-moon').all():
    b=m.bounding_box();assert b and b['width']>=8;xx=(b['x']+b['width']/2-opening['x'])/opening['width'];yy=(b['y']+b['height']/2-opening['y'])/opening['height'];assert ((xx-.5)/.4)**2+((yy-.5)/.4)**2<1,(xx,yy)
   shot('06-jupiter-llunes');ok('Jupiter growth, return, four moons inside central aperture')
-  go(5);observe(6);page.wait_for_timeout(1260 if not a.reduced else 30);secret('antenna');effect('radio','.tel7-radio');assert page.locator('.tel7-radio circle').count()==3;page.wait_for_timeout(450);shot('07-nau-antena');secret('motor');effect('motor','.tel7-engine');page.wait_for_timeout(540 if not a.reduced else 60);assert page.locator('.tel7-engine').evaluate('el=>Number(getComputedStyle(el).opacity)>.1');shot('08-nau-motor');ok('ship antenna three waves, motor glow and lift (static reduced mode)')
+  go(5);observe(6);page.wait_for_timeout(1260 if not a.reduced else 30)
+  for id in ('antenna','motor'):
+   hit=page.locator(f'[data-action="tel-secret--{id}"]');b=hit.bounding_box();assert b['width']>=55 and b['height']>=55;assert hit.evaluate("e=>getComputedStyle(e.nextElementSibling).borderTopWidth!=='0px'")
+  before=opening_png();secret('antenna');effect('radio','.tel7-radio');lifetime('radio');assert page.locator('.tel7-radio circle').count()==3
+  if not a.reduced:
+   x=sample('radio',2400,'.tel7-radio circle');assert sum(i['opacity']>.5 for i in x['items'])>=1 and all(i['duration']=='2.4s' for i in x['items']),x;result['metrics']['radio_late_sample']=x
+  else:static_effect('.tel7-radio circle')
+  pixel_change(before,'radio');shot('07-nau-antena');endfx();before=opening_png();initial=page.locator('.tel-object-wrap').bounding_box();secret('motor');effect('motor','.tel7-engine');lifetime('motor')
+  if not a.reduced:
+   x=sample('motor',2100,'.tel7-engine');assert x['items'][0]['opacity']>.85 and x['items'][0]['duration']=='3.2s',x;lift=initial['y']-page.locator('.tel-object-wrap').bounding_box()['y'];assert lift>initial['height']*.075,(lift,initial);result['metrics']['motor_lift_px']=lift
+  else:static_effect('.tel7-engine');assert abs(initial['y']-page.locator('.tel-object-wrap').bounding_box()['y'])<2
+  pixel_change(before,'motor');shot('08-nau-motor');endfx();assert abs(initial['y']-page.locator('.tel-object-wrap').bounding_box()['y'])<2
+  secret('antenna');effect('radio');secret('motor');effect('motor');assert page.locator('.tel7-radio').evaluate("el=>getComputedStyle(el).visibility==='hidden'");ok('ship: larger marked touch targets, three 3.6-second waves, 3.2-second visible motor/lift, cancellation and reset')
   act('tel-castle');wait("tel.phase==='castle' && tel.castleVeilsOpen");assert page.locator('.tel-caption').inner_text()=='HAS TROBAT EL CASTELL ENTRE ELS NÚVOLS!';assert page.locator('[data-tel7-fx]').count()==0;assert page.evaluate("JSON.parse(localStorage.getItem('nostre-fase1-records')).telescope");shot('09-castell');ok('castle and progress recording, previous effect cleared')
   act('tel-replay');wait("tel.phase==='explore'&&tel.found.size===0");assert page.evaluate('tel.secrets.lluna.marked.size===0 && tel.secrets.rosset.lit.size===0');observe(1);page.wait_for_timeout(850 if not a.reduced else 30);secret('c0');go(1);go(0,'prev');assert page.locator('.tel7-crater-marked').count()==1;ok('replay resets marks, revisit retains marks in session')
   go(1);observe(2);effect('rings');act('home');wait("state.place==='map'");assert page.evaluate('!tel.subAnim && !tel.reactAnim && !tel.shiftBusy');ok('home during effect cleans animation state')
