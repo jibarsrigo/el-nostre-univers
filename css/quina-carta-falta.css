@@ -30,6 +30,7 @@
 .dif-ready--entremaliades-entry .ombres-prep-guide--entry{width:100%;max-width:min(100%,300px);margin:0 auto}
 .dif-ready--entremaliades-entry .ombres-prep-guide--entry .ombres-prep-friend{width:clamp(48px,9vw,64px)}
 .dif-ready--entremaliades-entry .ombres-prep-guide--entry .ombres-prep-friend figcaption{display:none}
+.dif-ready--entremaliades-entry .ombres-prep-guide--entry .f2-pairs-friend{animation:none;opacity:1;transform:none}
 .dif-ready--entremaliades-entry .ombres-prep-guide--entry .ombres-prep-bubble{margin:0;padding:clamp(6px,1.4vw,9px) clamp(8px,1.8vw,11px);font-size:clamp(12px,1.75vw,14px);line-height:1.2;text-align:left;max-width:none}
 .jocs-lupa-card-bg--qcf{object-fit:cover;object-position:center 40%}
 .qcf-hub-thumb--letter .qcf-letter-icon{font-size:clamp(40px,10vw,56px)}

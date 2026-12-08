@@ -1,7 +1,7 @@
 'use strict';
 /* FASE 2 — aventures il·lustrades, jocs i escola màgica. Reutilitza el mapa de Fase 1. */
 const f2={match:[],flipped:[],busy:false,attempts:0,word:'',letters:new Set(),find:new Set(),pieces:new Set(),starlit:new Set(),school:0,libraryKeySession:false,bibForestKey:false,bibForestHide:'forest',bibForestKeySpot:null,bibForestKeyAnchor:null,bibForestChestPrompt:false,rabbitCau:{found:false,wrong:null}};
-const BIB_LIBRARY_CTX=new Set(['library','attic','libraryChest','libraryChestHub','book','letter','window','libraryForest','bibForestCabin','bibForestBird','bibForestWater','monsterHub','rabbit','contes','lector','monster','jocsMonstreMenja','jocsMaquinaFrases','jocsTraductorMagic','quinaCartaHub','jocsQuinaCarta']);
+const BIB_LIBRARY_CTX=new Set(['library','attic','libraryChest','libraryChestHub','book','letter','window','libraryForest','bibForestCabin','bibForestBird','bibForestWater','monsterHub','rabbit','contes','lector','monster','jocsMonstreMenja','jocsMaquinaFrases','jocsTraductorMagic','quinaCartaHub','jocsQuinaCarta','jocsQuinaCartaManca','jocsOnDormLluna']);
 const BIB_FOREST_HIDES=['forest','cabin','bird','water','attic'];
 const BIB_FOREST_KEY_SPOTS=[[72,448,152,518],[128,358,208,428],[248,428,328,498],[388,448,468,518],[638,372,718,442],[692,488,772,558],[872,478,952,548]];
 function bibInLibraryContext(prev){if(BIB_LIBRARY_CTX.has(prev))return true;return prev==='jocsPuzle'&&(jocs.puzle.viaChestHub||state.history.includes('libraryChestHub'))}

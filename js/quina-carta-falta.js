@@ -5,7 +5,7 @@ const QCF_SYMBOLS=[
   {id:'luna',label:'LLUNA',face:'imagenes/jocs-cartes/carta-lluna-cara.webp'},
   {id:'flor',label:'FLOR',face:'imagenes/jocs-cartes/carta-flor-cara.webp'},
   {id:'hoja',label:'FULLA',face:'imagenes/jocs-cartes/carta-hoja-cara.webp'},
-  {id:'seta',label:'SETA',face:'imagenes/jocs-cartes/carta-seta-cara.webp'}
+  {id:'seta',label:'BOLET',face:'imagenes/jocs-cartes/carta-seta-cara.webp'}
 ];
 const QCF_SYM_BY_ID=Object.fromEntries(QCF_SYMBOLS.map(s=>[s.id,s]));
 const QCF_ROUNDS=[
@@ -47,6 +47,11 @@ function qcfClearTimers(){
   q.lanternBlackout=false;
   q.swapFlash=null;
 }
+function qcfBibClearAllTimers(){
+  qcfClearTimers();
+  if(typeof qcfMancaClearTimers==='function')qcfMancaClearTimers();
+  if(typeof odllClearTimers==='function')odllClearTimers();
+}
 function qcfLater(fn,ms){const t=setTimeout(fn,ms);jocs.quinaCarta.timers.push(t);return t}
 
 function qcfSwapOrder(order,a,b){const n=[...order];[n[a],n[b]]=[n[b],n[a]];return n}
@@ -58,6 +63,14 @@ function qcfCardFace(symId){
   const src=sym.face||'';
   const front=src?`<img class="qcf-card-face-img" src="${src}" alt="" decoding="async" draggable="false">`:'';
   return `<span class="f2-card-inner"><span class="f2-card-face f2-card-back" aria-hidden="true"></span><span class="f2-card-face f2-card-front f2-card-front--qcf-art" aria-hidden="true">${front}</span></span>`;
+}
+function qcfCardFaceHtml(symId,revealed){
+  const sym=qcfSym(symId);
+  if(!sym)return '<span class="f2-card-inner"><span class="f2-card-face f2-card-back" aria-hidden="true"></span><span class="f2-card-face f2-card-front" aria-hidden="true"></span></span>';
+  const src=sym.face||'';
+  const front=src?`<img class="qcf-card-face-img" src="${src}" alt="" decoding="async" draggable="false">`:'';
+  const rev=revealed===false?'':' revealed';
+  return `<span class="f2-card-inner${rev}"><span class="f2-card-face f2-card-back" aria-hidden="true"></span><span class="f2-card-face f2-card-front f2-card-front--qcf-art" aria-hidden="true">${front}</span></span>`;
 }
 
 function qcfStartRound(n){
@@ -107,12 +120,10 @@ function qcfPrepReadyHtml(){
 function qcfHubThumbHtml(){
   return `<span class="jocs-lupa-card-thumb jocs-lupa-card-thumb--qcf" aria-hidden="true"><img class="jocs-lupa-card-bg jocs-lupa-card-bg--qcf" src="${QCF_DEMO_IMG}" alt="" decoding="async" draggable="false"></span>`;
 }
-function qcfLetterThumbHtml(){
-  return `<span class="jocs-lupa-card-thumb qcf-hub-thumb qcf-hub-thumb--letter" aria-hidden="true"><span class="qcf-letter-icon">✉️</span></span>`;
-}
-
 function quinaCartaHubScene(){
-  const menu=`<div class="jocs-lupa-menu">${jocsLupaCard('qcf-open','LES CARTES ENTREMALIADES',qcfHubThumbHtml())}${jocsLupaCard('qcf-letter','LA CARTA MISTERIOSA',qcfLetterThumbHtml())}</div>`;
+  const mancaThumb=typeof qcfMancaHubThumbHtml==='function'?qcfMancaHubThumbHtml():'';
+  const odllThumb=typeof odllHubThumbHtml==='function'?odllHubThumbHtml():'';
+  const menu=`<div class="jocs-lupa-menu">${jocsLupaCard('qcf-open','LES CARTES ENTREMALIADES',qcfHubThumbHtml())}${jocsLupaCard('qcf-manca-open','QUINA CARTA FALTA?',mancaThumb)}${jocsLupaCard('odll-open','ON DORM LA LLUNA?',odllThumb)}</div>`;
   return f2Scene('LES CARTES',menu,'<p>TRIA UNA AVENTURA!</p>',bibBackBtn(),'biblioteca','jocs-lupa qcf-hub');
 }
 
@@ -264,8 +275,8 @@ action=function(id){
   case'qcf-ready':qcfOnReady();render();return;
   case'qcf-another':qcfAdvanceRound();render();return;
   case'qcf-peek':qcfTogglePeek();return;
-  case'qcf-hub':qcfClearTimers();leaveTo('quinaCartaHub');return;
+  case'qcf-hub':qcfBibClearAllTimers();leaveTo('quinaCartaHub');return;
   }
-  if(id==='back'&&(state.place==='jocsQuinaCarta'||state.place==='quinaCartaHub'))qcfClearTimers();
+  if(id==='back'&&['jocsQuinaCarta','quinaCartaHub','jocsQuinaCartaManca','jocsOnDormLluna'].includes(state.place))qcfBibClearAllTimers();
   return actionQcf(id);
 };

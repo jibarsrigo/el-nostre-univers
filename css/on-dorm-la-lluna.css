@@ -1,0 +1,58 @@
+/* ON DORM LA LLUNA? — pista sobre fila; fanol = PNG maqueta + halo */
+.qcf-mesa-stage--odll{--odll-clue-gap:clamp(6px,1vh,12px);--odll-mat-shift:clamp(8px,1.4vh,16px);--odll-dock-reserve:clamp(90px,17vmin,112px)}
+.qcf-mesa-stage--odll.odll-stage--night,.qcf-mesa-stage--odll.odll-stage--nightfall{--odll-clue-gap:clamp(12px,1.55vh,18px)}
+.qcf-cards--row3{grid-template-columns:repeat(3,var(--qcf-card-w))}
+.f2-scene--odll-full .qcf-cards--row{max-width:min(72%,var(--qcf-cards-row-width)*1.15)}
+.qcf-mesa-stage--odll .odll-bg-stack{position:absolute;inset:0;pointer-events:none;z-index:0}
+.qcf-mesa-stage--odll .qcf-mesa-fx{z-index:1}
+.qcf-mesa-stage--odll .qcf-mat.qcf-mat--odll{display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;padding:var(--odll-mat-shift) 0 clamp(4px,1vh,12px);overflow:visible;z-index:2;pointer-events:none}
+.odll-mat-play{flex:1 1 auto;display:flex;align-items:center;justify-content:center;width:100%;min-height:0;position:relative;pointer-events:none}
+.odll-row-wrap{position:relative;display:inline-block;max-width:100%;pointer-events:none}
+.odll-row{pointer-events:none}
+.odll-row .qcf-card{pointer-events:auto}
+.odll-clue-layer{position:absolute;left:50%;bottom:calc(100% + var(--odll-clue-gap));transform:translateX(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;pointer-events:none;width:max-content;max-width:min(96%,420px)}
+.odll-clue-layer--3,.odll-clue-layer--4,.odll-clue-layer--5{left:50%}
+.odll-mat-dock{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:clamp(6px,1.1vh,10px);width:min(92%,400px);max-width:400px;min-height:var(--odll-dock-reserve);margin-top:auto;pointer-events:auto;z-index:5}
+.odll-mat-dock--reserved{pointer-events:none;visibility:hidden}
+.odll-mat-hint{margin:0;padding:4px 10px;font-size:clamp(14px,2.2vw,20px);font-weight:800;line-height:1.15;text-align:center;color:#fff8e8;text-shadow:0 2px 8px rgba(0,0,0,.75)}
+.odll-mat-actions{display:flex;justify-content:center;width:100%}
+.odll-mat-actions .ombres-level-btn{width:min(100%,360px);max-width:360px;min-height:clamp(46px,9.5vmin,54px);font-size:clamp(16px,2.35vw,22px)}
+.qcf-mesa-stage--odll .qcf-ui-hint,.qcf-mesa-stage--odll .qcf-ui-wood{display:none}
+.qcf-mesa-stage--odll .odll-cards{pointer-events:auto;position:relative}
+.qcf-mesa-stage--odll .odll-bg-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:opacity .85s ease,filter .85s ease}
+.qcf-mesa-stage--odll:not(.odll-stage--night):not(.odll-stage--nightfall) .odll-bg-night{opacity:0}
+.qcf-mesa-stage--odll.odll-stage--night .odll-bg-day,.qcf-mesa-stage--odll.odll-stage--nightfall .odll-bg-day{opacity:1;filter:brightness(.5) saturate(.76) hue-rotate(-8deg)}
+.qcf-mesa-stage--odll.odll-stage--night.odll-stage--has-night-img .odll-bg-day{opacity:0;filter:none}
+.qcf-mesa-stage--odll.odll-stage--night.odll-stage--has-night-img .odll-bg-night{opacity:1}
+.qcf-mesa-stage--odll.odll-stage--night:not(.odll-stage--has-night-img) .odll-bg-night{opacity:0}
+.qcf-mesa-stage--odll .odll-night-veil{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(180deg,rgba(10,16,48,.7),rgba(4,8,28,.78));-webkit-mask-image:radial-gradient(ellipse 11% 15% at var(--qcf-lantern-x,25%) var(--qcf-lantern-y,24%),transparent 0,transparent 42%,#000 70%);mask-image:radial-gradient(ellipse 11% 15% at var(--qcf-lantern-x,25%) var(--qcf-lantern-y,24%),transparent 0,transparent 42%,#000 70%);transition:opacity .85s ease}
+.qcf-mesa-stage--odll.odll-stage--night .odll-night-veil,.qcf-mesa-stage--odll.odll-stage--nightfall .odll-night-veil{opacity:1}
+.qcf-mesa-stage--odll.odll-stage--has-night-img.odll-stage--night .odll-night-veil,.qcf-mesa-stage--odll.odll-stage--has-night-img.odll-stage--nightfall .odll-night-veil{opacity:.9;-webkit-mask-image:none;mask-image:none}
+.qcf-mesa-stage--odll .odll-window-stars{position:absolute;left:8%;top:10%;width:22%;height:28%;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 32%,rgba(42,58,140,.48),transparent 74%),radial-gradient(circle at 20% 24%,rgba(255,248,220,.9) 1px,transparent 1.6px),radial-gradient(circle at 64% 20%,rgba(255,244,200,.85) 1px,transparent 1.6px),radial-gradient(circle at 46% 40%,rgba(255,235,180,.75) .9px,transparent 1.4px);transition:opacity .85s ease}
+.qcf-mesa-stage--odll.odll-stage--night .odll-window-stars,.qcf-mesa-stage--odll.odll-stage--nightfall .odll-window-stars{opacity:.95}
+.qcf-mesa-stage--odll.odll-stage--has-night-img.odll-stage--night .odll-window-stars{opacity:0}
+.qcf-mesa-stage--odll .qcf-lantern-spot{display:none!important}
+.odll-lantern-wrap{position:absolute;left:var(--qcf-lantern-x);top:var(--qcf-lantern-y);width:9%;height:14%;min-width:40px;min-height:54px;transform:translate(-50%,-55%);pointer-events:none;z-index:4;background:transparent;border:none;box-shadow:none}
+.odll-lantern-wrap--halo::before{content:'';position:absolute;inset:14% 16% 28% 16%;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 50% 42%,rgba(255,235,170,.28),transparent 68%);mix-blend-mode:screen}
+.odll-lantern-wrap--halo::after{content:'';position:absolute;left:50%;top:46%;width:112%;height:100%;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(255,220,120,.5),rgba(255,200,80,.1) 58%,transparent 74%);filter:blur(.6px)}
+.qcf-mesa-stage--odll.qcf-mesa-stage--lantern-reward .qcf-lantern-spot{display:none!important}
+.odll-goal-panel{display:flex;flex-direction:column;align-items:center;gap:clamp(4px,.65vh,6px);min-width:0;padding:0;background:transparent;border:none;box-shadow:none}
+.odll-goal-card-wrap{position:relative;width:var(--qcf-card-w);max-width:100%;flex-shrink:0}
+.odll-goal-card-wrap::before{content:'';position:absolute;left:50%;top:50%;width:118%;height:124%;transform:translate(-50%,-50%);border-radius:clamp(14px,2vw,18px);pointer-events:none;z-index:0;background:radial-gradient(ellipse at 50% 48%,rgba(255,228,150,.5),rgba(255,205,100,.22) 42%,transparent 72%)}
+.odll-goal-card{position:relative;z-index:1;width:100%;pointer-events:none;filter:drop-shadow(0 0 8px rgba(255,218,120,.72)) drop-shadow(0 0 18px rgba(255,195,85,.38))}
+.odll-goal-q{margin:0;max-width:calc(var(--qcf-card-w)*1.35);font-size:clamp(12px,1.9vw,16px);font-weight:800;letter-spacing:.05em;line-height:1.12;text-align:center;color:#fff4dc;text-shadow:0 0 10px rgba(255,210,120,.45),0 2px 8px rgba(0,0,0,.8);text-transform:uppercase}
+.qcf-mesa-stage--odll .qcf-card.odll-card--halo{overflow:visible}
+.qcf-mesa-stage--odll .qcf-card.odll-card--halo::after{content:'';position:absolute;left:50%;bottom:-6%;width:106%;height:36%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(255,220,120,.55),rgba(255,200,80,.1) 58%,transparent 74%);pointer-events:none;z-index:0;filter:blur(.5px)}
+.qcf-mesa-stage--odll.odll-stage--night .qcf-card:not(.revealed) .f2-card-back{filter:drop-shadow(0 5px 0 #1e1134) brightness(1.1) contrast(1.06) saturate(.95)}
+.qcf-mesa-stage--odll .qcf-card.odll-card--halo.revealed .f2-card-front--qcf-art .qcf-card-face-img{filter:drop-shadow(0 5px 0 #1e1134) saturate(1.08) brightness(1.04)}
+.qcf-mesa-stage--odll.odll-stage--dawn .odll-bg-day{opacity:1;filter:none}
+.qcf-mesa-stage--odll.odll-stage--dawn .odll-bg-night{opacity:0}
+.qcf-mesa-stage--odll.odll-stage--dawn .odll-night-veil{opacity:0}
+.jocs-lupa-card-thumb--odll .jocs-lupa-card-bg{object-position:center 36%}
+.dif-ready--odll-entry .qcf-prep-demo-img{object-position:center 40%}
+@media(orientation:landscape) and (min-width:720px){
+  .f2-scene--odll-full .odll-cards{gap:calc(18/var(--qcf-ref-stage-w)*100cqi)}
+}
+@media(prefers-reduced-motion:reduce){
+  .qcf-card .f2-card-inner,.odll-bg-layer,.odll-night-veil,.odll-window-stars,.odll-lantern-wrap{transition-duration:.12s}
+}
