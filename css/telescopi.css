@@ -46,10 +46,10 @@
 }
 .tel-ring, .tel-opening-wrap, .tel-opening, .tel-object-wrap, .tel-object, .tel-arrow, .tel-spark { position: absolute; }
 .tel-opening-wrap {
-  left: 29.3%;
-  top: 14.7%;
-  width: 41.2%;
-  height: 68.7%;
+  left: 25.8%;
+  top: 10.8%;
+  width: 48.5%;
+  height: 80.8%;
 }
 .tel-ring { inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
 .tel-opening {
@@ -63,7 +63,21 @@
 .tel-view, .tel-shift-layer, .tel-shift-pane, .tel-sky, .tel-castle-layer { position: absolute; inset: 0; }
 .tel-shift-pane { overflow: hidden; }
 .tel-sky, .tel-castle-layer { width: 100%; height: 100%; }
-.tel-panorama { width: 100%; height: 125%; margin-top: -8%; object-fit: cover; object-position: var(--tel-sky-x) 50%; }
+.tel-sky {
+  overflow: hidden;
+  background: #0a0618;
+}
+.tel-panorama {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 320%;
+  height: 138%;
+  max-width: none;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  object-position: var(--tel-sky-x) 50%;
+}
 .tel-castle { width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
 .tel-object-wrap {
   left: 50%; top: 50%; transform: translate(-50%, -50%);
@@ -99,6 +113,11 @@
   width: 26px; height: 26px; border-radius: 50%;
   box-shadow: 0 0 10px rgba(255, 244, 210, .35);
 }
+.tel-secret-fx--crater-hint {
+  width: 22px; height: 22px;
+  box-shadow: 0 0 8px rgba(255, 244, 210, .28);
+  opacity: .7;
+}
 .tel-secret-fx--special { box-shadow: 0 0 14px rgba(255, 220, 130, .5); }
 .tel-lluna-star {
   position: absolute; left: 50%; top: 50%;
@@ -119,16 +138,21 @@
 }
 .tel-secrets--rosset-all::after,
 .tel-secrets--rosset-burst::after {
-  content: ""; position: absolute; inset: -4%;
-  border-radius: 12%;
+  content: ""; position: absolute; inset: -2%;
+  border-radius: 50%;
   pointer-events: none;
-  box-shadow: inset 0 0 28px rgba(255, 215, 100, .35);
+  background: radial-gradient(ellipse 88% 62% at 50% 48%, rgba(255, 215, 120, .22) 0%, rgba(255, 200, 80, .08) 55%, transparent 72%);
+  box-shadow: inset 0 0 28px 6px rgba(255, 215, 100, .32);
 }
 .tel-secrets--rosset-burst::after { animation: tel-rosset-burst 900ms ease-out; }
 .tel-secret-fx--nau-halo {
   width: 30px; height: 30px; border-radius: 50%;
   box-shadow: 0 0 12px rgba(180, 220, 255, .25);
   opacity: .65;
+  animation: tel-nau-halo-idle 2.6s ease-in-out infinite;
+}
+.tel-secret-fx--nau-halo.tel-secret-fx--pulse {
+  animation: tel-nau-halo-pulse 500ms ease-out;
 }
 .tel-secret-fx--pulse { opacity: 1; }
 .tel-sprite--nau-repeat { will-change: transform, filter; }
@@ -155,7 +179,28 @@
 .tel-arrow[aria-disabled="true"] { opacity: 0.55; pointer-events: none; }
 .tel-prev { left: 5%; }
 .tel-next { right: 5%; }
+.tel-castle-cta {
+  position: absolute;
+  left: calc(100% - 5% - clamp(27px, 3vw, 40px));
+  top: calc(50% + clamp(46px, 6.5vw, 58px));
+  transform: translate(-50%, 0);
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  max-width: min(122px, 28cqw);
+}
+.tel-castle-cta .tel-castle-btn {
+  white-space: normal;
+  max-width: clamp(84px, 10.5vw, 122px);
+  line-height: 1.12;
+  text-align: center;
+  font-size: clamp(12px, 1.35vw, 16px);
+  padding: 6px 8px;
+}
+.tel-shift-layer .tel-panorama { width: 340%; height: 142%; }
+.tel-opening--shift .tel-sky { background: #0a0618; }
 .tel-story, .tel-actions { display: flex; justify-content: center; align-items: center; gap: 12px; }
+.tel-game:has(.tel-castle-cta) .tel-actions { min-height: 0; visibility: hidden; height: 0; overflow: hidden; margin: 0; padding: 0; }
 .tel-caption {
   margin: 0; padding: 9px 18px; border: 3px solid #d6ae5d; border-radius: 16px;
   background: #fff3da; color: #34243b; font-size: clamp(18px, 2.2vw, 28px); font-weight: bold;
@@ -171,50 +216,205 @@
 .tel-veil--left { left: 0; transform-origin: left center; }
 .tel-veil--right { right: 0; transform-origin: right center; background: linear-gradient(270deg, #dfe8f8 0%, #f8fbff 40%, rgba(255,255,255,.92) 100%); }
 .tel-opening--castle .tel-castle-layer { z-index: 0; }
-.tel-opening--castle:not(.tel-opening--veils-open) .tel-castle { opacity: 0; }
+.tel-opening--castle:not(.tel-opening--veils-open) .tel-castle { opacity: .38; filter: brightness(.95); }
 .tel-opening--castle.tel-opening--veils-open .tel-veil { display: none; }
 .tel-opening--castle.tel-opening--veils-open .tel-castle { opacity: 1; }
 
-.tel-sprite--react.tel-sprite--lluna { animation: tel-react-lluna 800ms ease-in-out; }
-.tel-sprite--react.tel-sprite--saturn { animation: tel-react-saturn 1000ms ease-in-out; }
-.tel-sprite--react.tel-sprite--cometa { animation: tel-react-cometa 1000ms ease-in-out; }
-.tel-sprite--react.tel-sprite--constel { animation: tel-react-constel 900ms ease-in-out; }
-.tel-sprite--react.tel-sprite--jupiter { animation: tel-react-jupiter 1000ms ease-in-out; }
-.tel-sprite--react.tel-sprite--nau { animation: tel-react-nau 1200ms ease-in-out; }
+.tel-wrap--react.tel-wrap--lluna { animation: tel-react-lluna 800ms ease-in-out; }
+.tel-wrap--react.tel-wrap--saturn { animation: tel-react-saturn 1000ms ease-in-out; }
+.tel-wrap--react.tel-wrap--cometa { animation: tel-react-cometa 1000ms ease-in-out; }
+.tel-wrap--react.tel-wrap--constel { animation: tel-react-constel 900ms ease-in-out; }
+.tel-wrap--react.tel-wrap--jupiter { animation: tel-react-jupiter 1000ms ease-in-out; }
+.tel-wrap--react.tel-wrap--nau { animation: tel-react-nau 1200ms ease-in-out; }
+.tel-wrap--react .tel-sprite { animation: none !important; }
+.tel-sprite.tel-sprite--nau-repeat { will-change: transform, filter; }
+
+@keyframes tel-nau-halo-idle {
+  0%, 100% { opacity: .5; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: .8; transform: translate(-50%, -50%) scale(1.08); }
+}
+@keyframes tel-nau-halo-pulse {
+  0%, 100% { opacity: .65; box-shadow: 0 0 12px rgba(180, 220, 255, .25); }
+  45% { opacity: 1; box-shadow: 0 0 22px rgba(200, 235, 255, .75); }
+}
 
 @keyframes tel-react-lluna {
-  0%, 100% { transform: scale(1); filter: brightness(1); }
-  40% { transform: scale(1.06); filter: brightness(1.15); }
-  70% { transform: scale(.98); filter: brightness(1.05); }
+  0%, 100% { transform: translate(-50%, -50%) scale(1); filter: brightness(1); }
+  40% { transform: translate(-50%, -50%) scale(1.12); filter: brightness(1.28); }
+  70% { transform: translate(-50%, -50%) scale(.98); filter: brightness(1.08); }
 }
 @keyframes tel-react-saturn {
-  0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(7deg); }
+  0%, 100% { transform: translate(-50%, -50%) rotate(0deg); }
+  50% { transform: translate(-50%, -50%) rotate(8deg); }
 }
 @keyframes tel-react-cometa {
-  0%, 100% { transform: translate(0, 0); }
-  45% { transform: translate(6%, -3%); }
-  75% { transform: translate(-2%, 1%); }
+  0%, 100% { transform: translate(-50%, -50%) translate(0, 0); }
+  45% { transform: translate(-50%, -50%) translate(7%, -4%); }
+  75% { transform: translate(-50%, -50%) translate(-2.5%, 1.2%); }
 }
 @keyframes tel-react-constel {
-  0%, 100% { opacity: 1; filter: brightness(1); }
-  35% { opacity: .88; filter: brightness(1.35); }
-  65% { opacity: 1; filter: brightness(1.1); }
+  0%, 100% { transform: translate(-50%, -50%); opacity: 1; filter: brightness(1); }
+  35% { transform: translate(-50%, -50%); opacity: .86; filter: brightness(1.42); }
+  65% { transform: translate(-50%, -50%); opacity: 1; filter: brightness(1.14); }
 }
 @keyframes tel-react-jupiter {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.04) rotate(-2deg); }
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.06) rotate(-2.4deg); }
 }
 @keyframes tel-react-nau {
-  0%, 100% { transform: translateY(0); filter: brightness(1); }
-  40% { transform: translateY(-3%); filter: brightness(1.2); }
-  70% { transform: translateY(1%); filter: brightness(1.05); }
+  0%, 100% { transform: translate(-50%, -50%) translateY(0); filter: brightness(1); }
+  40% { transform: translate(-50%, -50%) translateY(-3.6%); filter: brightness(1.24); }
+  70% { transform: translate(-50%, -50%) translateY(1.2%); filter: brightness(1.08); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tel-sprite--react { animation: none !important; }
+  .tel-wrap--react { animation: none !important; }
+  .tel-secret-fx--nau-halo { animation: none !important; }
   .tel-secret-fx--rosset-hint { animation: none !important; }
   .tel-secrets--rosset-burst::after { animation: none !important; }
   .tel-veil { display: none !important; }
   .tel-opening--castle .tel-castle { opacity: 1 !important; }
 }
+/* TEL7 — optional discoveries; original WebP sprites are not changed. */
+.tel-secret-fx--crater.tel7-crater-marked {
+  width: clamp(22px, 3.2vw, 34px);
+  height: clamp(22px, 3.2vw, 34px);
+  border: 2px solid #fff2a8;
+  background: radial-gradient(circle, rgba(255,239,153,.3), transparent 68%);
+  box-shadow: 0 0 8px #fff3ae, 0 0 19px rgba(255,208,92,.85), inset 0 0 8px rgba(255,244,184,.7);
+  opacity: 1;
+}
+.tel7-secret-hint {
+  width: clamp(14px, 2vw, 20px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(255,245,199,.72);
+  box-shadow: 0 0 9px rgba(255,222,128,.5);
+}
+.tel7-effect-art {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  overflow: visible;
+  visibility: hidden;
+  opacity: 0;
+  z-index: 4;
+}
+/* The star travels along the visible front arc of the original ring illustration. */
+.tel-secrets[data-tel7-fx="rings"] .tel7-ring-light {
+  visibility: visible; opacity: 1;
+}
+.tel7-ring-light path {
+  fill: none; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 20 80; stroke-dashoffset: 100;
+  stroke: #ffe599; stroke-width: 13;
+  filter: drop-shadow(0 0 5px #ffe09a);
+}
+.tel7-ring-light path + path { stroke: #fffce5; stroke-width: 5; filter: none; }
+.tel-secrets[data-tel7-fx="rings"] .tel7-ring-light path {
+  animation: tel7-ring-travel 1800ms ease-in-out both;
+}
+@keyframes tel7-ring-travel {
+  0% { stroke-dashoffset: 120; opacity: 0; }
+  12% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+/* The tail points upwards/right in the actual comet artwork. */
+.tel-secrets[data-tel7-fx="comet"] .tel7-comet-dust { visibility: visible; opacity: 1; }
+.tel7-comet-dust circle { fill: #fff4bf; opacity: 0; filter: drop-shadow(0 0 5px #9ae9ff); }
+.tel7-comet-dust circle:nth-child(3n) { fill: #b6f1ff; }
+.tel-secrets[data-tel7-fx="comet"] .tel7-comet-dust circle {
+  animation: tel7-comet-particle 1450ms ease-out both;
+  animation-delay: calc(var(--i) * 55ms);
+}
+@keyframes tel7-comet-particle {
+  0% { opacity: 0; transform: translate(0,0); }
+  16% { opacity: .95; }
+  55% { opacity: .8; }
+  100% { opacity: 0; transform: translate(35px,-34px); }
+}
+/* Warm glow, without strobing: two slow crescendos across five seconds. */
+.tel-secrets--rosset-all::after { opacity: .8; }
+.tel-secrets[data-tel7-fx="rosset"]::after { animation: tel7-rosset-glow 5s ease-in-out both; }
+.tel-secrets[data-tel7-fx="rosset"] .tel-secret-fx--rosset-lit {
+  animation: tel7-rosset-stars 5s ease-in-out both;
+}
+.tel-object-wrap:has(.tel-secrets[data-tel7-fx="rosset"]) .tel-sprite {
+  animation: tel7-rosset-sprite 5s ease-in-out both !important;
+}
+@keyframes tel7-rosset-glow {
+  0%, 100% { opacity: .8; }
+  24% { opacity: 1; filter: brightness(1.45); }
+  48% { opacity: .34; filter: brightness(1); }
+  74% { opacity: 1; filter: brightness(1.65); }
+}
+@keyframes tel7-rosset-stars {
+  0%, 100% { filter: brightness(1); }
+  24% { filter: brightness(1.5); box-shadow: 0 0 24px #ffd276; }
+  48% { filter: brightness(.85); }
+  74% { filter: brightness(1.65); box-shadow: 0 0 26px #ffe2a1; }
+}
+@keyframes tel7-rosset-sprite {
+  0%, 100% { filter: brightness(1); }
+  24% { filter: brightness(1.35) drop-shadow(0 0 7px #ffe2a0); }
+  48% { filter: brightness(1); }
+  74% { filter: brightness(1.45) drop-shadow(0 0 10px #ffd47e); }
+}
+/* The planet starts smaller. Peak 46% × 1.90 = 87.4% of opening width.
+   The transparent original sprite and ocular rim reduce the painted diameter. */
+.tel-wrap--react.tel-wrap--jupiter { animation: tel7-jupiter-grow 2400ms ease-in-out both; }
+@keyframes tel7-jupiter-grow {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  35%, 60% { transform: translate(-50%, -50%) scale(1.9); }
+}
+.tel7-jupiter-moons .tel7-moon {
+  position: absolute;
+  width: clamp(8px, 1.3vw, 13px); aspect-ratio: 1;
+  border-radius: 50%; transform: translate(-50%,-50%);
+  background: radial-gradient(circle at 34% 30%, #fff8df, #d6bd89 62%, #897359);
+  box-shadow: 0 0 7px #ffe3a2;
+}
+.tel7-moon--0 { left: -12%; top: 38%; }
+.tel7-moon--1 { left: -1%; top: 66%; background: radial-gradient(circle at 34% 30%,#fffdf3,#c1d9e3 60%,#788b9f) !important; }
+.tel7-moon--2 { left: 103%; top: 32%; }
+.tel7-moon--3 { left: 115%; top: 58%; background: radial-gradient(circle at 34% 30%,#e0d4c5,#a69484 60%,#625b54) !important; }
+.tel-wrap--react.tel-wrap--jupiter .tel7-jupiter-moons { animation: tel7-moons-reveal 2400ms ease-out both; }
+@keyframes tel7-moons-reveal { 0%, 76% { opacity: 0; } 100% { opacity: 1; } }
+/* Separate antenna and engine targets; keep the old nose-light secret. */
+.tel-secrets[data-tel7-fx="radio"] .tel7-radio,
+.tel-secrets[data-tel7-fx="motor"] .tel7-engine { visibility: visible; opacity: 1; }
+.tel7-radio circle { transform-origin: 200px 97px; filter: drop-shadow(0 0 5px #8ee9ff); }
+.tel-secrets[data-tel7-fx="radio"] .tel7-radio circle {
+  animation: tel7-radio-wave 1300ms ease-out both;
+  animation-delay: calc(var(--i) * 180ms);
+}
+@keyframes tel7-radio-wave {
+  0% { opacity: 0; transform: scale(.55); }
+  22% { opacity: .9; }
+  100% { opacity: 0; transform: scale(1.65); }
+}
+.tel-secrets[data-tel7-fx="motor"] .tel7-engine { animation: tel7-engine-glow 1800ms ease-in-out both; filter: drop-shadow(0 0 8px #70dcff); }
+.tel-object-wrap:has(.tel-secrets[data-tel7-fx="motor"]) { animation: tel7-engine-lift 1800ms ease-in-out both; }
+@keyframes tel7-engine-glow {
+  0%, 100% { opacity: 0; }
+  25%, 64% { opacity: 1; }
+}
+@keyframes tel7-engine-lift {
+  0%, 100% { transform: translate(-50%,-50%); }
+  38%, 62% { transform: translate(-50%,-50%) translateY(-7%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tel-secrets[data-tel7-fx] *, .tel-secrets[data-tel7-fx]::after,
+  .tel-object-wrap:has(.tel-secrets[data-tel7-fx]),
+  .tel-object-wrap:has(.tel-secrets[data-tel7-fx]) .tel-sprite,
+  .tel-wrap--react.tel-wrap--jupiter .tel7-jupiter-moons { animation: none !important; }
+  .tel-secrets[data-tel7-fx="rings"] .tel7-ring-light path { stroke-dasharray: none; stroke-dashoffset: 0; opacity: .9; }
+  .tel-secrets[data-tel7-fx="comet"] .tel7-comet-dust circle { opacity: .9; }
+  .tel-secrets[data-tel7-fx="rosset"] .tel-secret-fx--rosset-lit { box-shadow: 0 0 24px #ffe2a1; }
+  .tel-view[data-tel-discover="telescope_jupiter"]:has(.tel7-jupiter-moons) .tel-sprite { transform: scale(1.32); }
+}
+
+.tel-secret-hit { -webkit-tap-highlight-color: transparent; }
+.tel-secret-hit:focus-visible { outline: 2px solid #fff4ad; outline-offset: 2px; }
