@@ -142,6 +142,11 @@ async function checkSecretsV15() {
   assert(run('tel.secrets.lluna.starFound'));
   assert(root.innerHTML.includes('tel-lluna-star'));
   assert(root.innerHTML.includes('tel-secret-fx--special'));
+  for (const id of telCfg.secrets.telescope_lluna.craters.map(c => c.id)) run(`telSecret("${id}");`);
+  run('render();');
+  assert.equal(run('tel.secrets.lluna.marked.size'), 4, 'TEL7: persistent independent crater marks');
+  assert.equal((root.innerHTML.match(/tel7-crater-marked/g) || []).length, 4);
+  assert.equal((root.innerHTML.match(/class="tel-lluna-star"/g) || []).length, 1);
   run(`telSecret("${specialA}");`);
   assert.equal(run('tel.secrets.lluna.starFound'), true);
   assert(bindsAfterRefresh <= 8, `secret bind should stay bounded, got ${bindsAfterRefresh}`);
@@ -174,7 +179,8 @@ function checkDiscoverSizes() {
   const cometa = telCfg.discovers.find((d) => d.id === 'telescope_cometa');
   const jup = telCfg.discovers.find((d) => d.id === 'telescope_jupiter');
   assert(cometa.size >= 84 && cometa.size <= 87, `cometa size ~+19%: ${cometa.size}`);
-  assert(jup.size >= 68 && jup.size <= 71, `jupiter size ~+19%: ${jup.size}`);
+  assert.strictEqual(jup.size, 46, 'TEL7: Jupiter starts at 46%');
+  assert.strictEqual(jup.reactionMs, 2400, 'TEL7: Jupiter growth hold and return');
 }
 
 const TEL_APPROVED_FACTS = {

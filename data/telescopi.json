@@ -45,11 +45,26 @@
         { "id": "s7", "x": 473, "y": 447 }
       ]
     },
+    "telescope_saturn": {
+      "sprite": [512, 512],
+      "zones": [
+        { "id": "ring-left", "x": 94, "y": 329 },
+        { "id": "ring-right", "x": 433, "y": 185 }
+      ]
+    },
+    "telescope_cometa": {
+      "sprite": [512, 512],
+      "zones": [
+        { "id": "tail-middle", "x": 265, "y": 239 },
+        { "id": "tail-tip", "x": 417, "y": 142 }
+      ]
+    },
     "telescope_nau": {
       "sprite": [512, 512],
       "halos": [
         { "id": "antenna", "x": 200, "y": 97 },
-        { "id": "light", "x": 62, "y": 343 }
+        { "id": "light", "x": 62, "y": 343 },
+        { "id": "motor", "x": 432, "y": 232 }
       ]
     }
   },
@@ -105,8 +120,8 @@
       "invite": "TOCA JÚPITER!",
       "fact": "JÚPITER ÉS EL PLANETA MÉS GROS DEL SISTEMA SOLAR!",
       "sky": 77,
-      "size": 70,
-      "reactionMs": 1000,
+      "size": 46,
+      "reactionMs": 2400,
       "reactionKind": "jupiter"
     },
     {
