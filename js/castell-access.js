@@ -61,10 +61,10 @@
     releaseMapUi();
   }
 
-  function open() {
+  function open(focusTarget) {
     if (frame) return;
     const gen = ++liveGen;
-    previousFocus = app.querySelector('[data-hotspot="' + id + '"]');
+    previousFocus = focusTarget || app.querySelector('[data-hotspot="' + id + '"]');
     previousInert = app.inert;
     const el = document.createElement('iframe');
     el.title = 'EL CASTELL DE LA MÀGIA';
@@ -138,6 +138,12 @@
   hotspot = function (idTouched) {
     if (state.place === 'map' && idTouched === id) return open();
     return original.apply(this, arguments);
+  };
+  // Same protected iframe, same origin checks and cleanup; retain telescope arrival under it.
+  window.nostreOpenCastellFromTelescope = () => {
+    if (state.place !== 'telescope' || typeof tel === 'undefined' || tel.phase !== 'journey' || tel.journeyStep !== 2) return;
+    const button = app.querySelector('[data-action="tel-journey-enter"]');
+    if (button) open(button);
   };
   window.addEventListener('message', e => {
     if (frame && e.source === frame.contentWindow && e.origin === location.origin && e.data === 'nostre-castell-tornar-mapa') close();
