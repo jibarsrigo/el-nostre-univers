@@ -1,11 +1,6 @@
 'use strict';
 /* Castell de la màgia. Load after all existing deferred scripts. */
 (() => {
-  const id = 'castell-magia';
-  if (hotspots.map.some(h => h[0] === id)) return;
-  hotspots.map.push([id, 'EL CASTELL DE LA MÀGIA', 'rect', [1200, 12, 1405, 145]]);
-  FIREFLY.map[id] = [1300, 106];
-  const original = hotspot;
   let frame = null;
   let previousFocus = null;
   let previousInert = false;
@@ -61,14 +56,15 @@
     releaseMapUi();
   }
 
-  function open() {
+  function open(focusTarget) {
     if (frame) return;
+    const fromJourney = !!focusTarget;
     const gen = ++liveGen;
-    previousFocus = app.querySelector('[data-hotspot="' + id + '"]');
+    previousFocus = focusTarget || null;
     previousInert = app.inert;
     const el = document.createElement('iframe');
     el.title = 'EL CASTELL DE LA MÀGIA';
-    el.src = 'castell/index.html?v=castell04';
+    el.src = 'castell/index.html?v=tel10';
     el.setAttribute('allowfullscreen', '');
     el.setAttribute('allow', 'fullscreen');
     el.style.cssText =
@@ -101,6 +97,8 @@
             clearTimeout(sess.loadTimer);
             sess.loadTimer = null;
           }
+          // Visual handover only after the actual hub is ready; loading/return stays usable.
+          if (fromJourney && !matchMedia('(prefers-reduced-motion: reduce)').matches) el.animate([{opacity:.55},{opacity:1}], {duration:420,easing:'ease-out'});
           return;
         }
       } catch (e) {
@@ -135,12 +133,13 @@
     el.focus();
   }
 
-  hotspot = function (idTouched) {
-    if (state.place === 'map' && idTouched === id) return open();
-    return original.apply(this, arguments);
+  // Same protected iframe, same origin checks and cleanup; retain telescope arrival under it.
+  window.nostreOpenCastellFromTelescope = () => {
+    if (state.place !== 'telescope' || typeof tel === 'undefined' || tel.phase !== 'journey' || tel.journeyStep !== 2) return;
+    const button = app.querySelector('[data-action="tel-journey-enter"]');
+    if (button) open(button);
   };
   window.addEventListener('message', e => {
     if (frame && e.source === frame.contentWindow && e.origin === location.origin && e.data === 'nostre-castell-tornar-mapa') close();
   });
-  if (state.place === 'map') render();
 })();

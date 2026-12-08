@@ -45,11 +45,26 @@
         { "id": "s7", "x": 473, "y": 447 }
       ]
     },
+    "telescope_saturn": {
+      "sprite": [512, 512],
+      "zones": [
+        { "id": "ring-left", "x": 94, "y": 329 },
+        { "id": "ring-right", "x": 433, "y": 185 }
+      ]
+    },
+    "telescope_cometa": {
+      "sprite": [512, 512],
+      "zones": [
+        { "id": "tail-middle", "x": 265, "y": 239 },
+        { "id": "tail-tip", "x": 417, "y": 142 }
+      ]
+    },
     "telescope_nau": {
       "sprite": [512, 512],
       "halos": [
         { "id": "antenna", "x": 200, "y": 97 },
-        { "id": "light", "x": 62, "y": 343 }
+        { "id": "light", "x": 62, "y": 343 },
+        { "id": "motor", "x": 432, "y": 232 }
       ]
     }
   },
@@ -59,7 +74,7 @@
       "label": "LA LLUNA",
       "asset": "imagenes/telescopi/telescope-obj-lluna.webp",
       "invite": "TOCA LA LLUNA!",
-      "fact": "LA LLUNA TÉ CRÀTERS!",
+      "fact": "VEUS ELS CRÀTERS DE LA LLUNA?",
       "sky": 5,
       "size": 55,
       "reactionMs": 800,
@@ -81,9 +96,9 @@
       "label": "UN COMETA",
       "asset": "imagenes/telescopi/telescope-obj-cometa.webp",
       "invite": "TOCA EL COMETA!",
-      "fact": "MIRA QUINA COA QUE TÉ EL COMETA!",
+      "fact": "MIRA QUINA COA MÉS LLARGA!",
       "sky": 42,
-      "size": 72,
+      "size": 86,
       "reactionMs": 1000,
       "reactionKind": "cometa"
     },
@@ -92,7 +107,7 @@
       "label": "LA CONSTEL·LACIÓ D’EN ROSSET",
       "asset": "imagenes/telescopi/telescope-constel-lacio-rosset.webp",
       "invite": "TOCA LES ESTRELLES!",
-      "fact": "HEM INVENTAT LA CONSTEL·LACIÓ D’EN ROSSET!",
+      "fact": "HEM DIBUIXAT EN ROSSET AMB ESTRELLES!",
       "sky": 58,
       "size": 82,
       "reactionMs": 900,
@@ -103,10 +118,10 @@
       "label": "JÚPITER",
       "asset": "imagenes/telescopi/telescope-obj-jupiter.webp",
       "invite": "TOCA JÚPITER!",
-      "fact": "JÚPITER ÉS UN PLANETA GEGANT!",
+      "fact": "JÚPITER ÉS EL PLANETA MÉS GROS DEL SISTEMA SOLAR!",
       "sky": 77,
-      "size": 59,
-      "reactionMs": 1000,
+      "size": 46,
+      "reactionMs": 2400,
       "reactionKind": "jupiter"
     },
     {
@@ -114,7 +129,7 @@
       "label": "UNA NAU",
       "asset": "imagenes/telescopi/telescope-obj-nau.webp",
       "invite": "TOCA LA NAU!",
-      "fact": "QUI DEU VIATJAR DINS AQUESTA NAU?",
+      "fact": "ENS FA LLUMS! ON DEU ANAR?",
       "sky": 95,
       "size": 63,
       "reactionMs": 1200,

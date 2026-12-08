@@ -19,11 +19,28 @@ def touch(page, loc, x, y):
 def enter_map(page):
     page.goto(URL, wait_until="domcontentloaded")
     page.locator(".welcome-start").tap()
-    page.locator('[data-hotspot="castell-magia"]').wait_for()
+    page.wait_for_function("state.place==='map'")
+    assert page.locator('[data-hotspot="castell-magia"]').count() == 0
+
+
+def arrival_enter_ready(page):
+    return page.evaluate(
+        """() => state.place==='telescope' && tel?.phase==='journey' && tel.journeyStep===2
+        && !!document.querySelector('[data-action="tel-journey-enter"]')"""
+    )
 
 
 def open_castell(page):
-    touch(page, page.locator(".hit-layer"), 1300, 106)
+    if not arrival_enter_ready(page):
+        page.locator('[data-hotspot="tower"]').tap()
+        page.locator('[data-hotspot="telescope"]').tap()
+        page.wait_for_function(
+            "state.place==='telescope' && typeof tel !== 'undefined' && tel.phase && tel.phase !== 'loading'",
+            timeout=30000,
+        )
+        page.evaluate("() => { tel.phase = 'journey'; tel.journeyStep = 2; render(); }")
+        page.wait_for_function("() => !!document.querySelector('[data-action=\"tel-journey-enter\"]')", timeout=10000)
+    page.locator('[data-action="tel-journey-enter"]').tap()
     page.locator(IFRAME).wait_for(state="attached", timeout=5000)
 
 
@@ -31,7 +48,7 @@ def snap(page):
     return {
         "iframe_count": page.locator(IFRAME).count(),
         "inert": page.locator("#app").evaluate("e => e.inert"),
-        "hotspot": page.locator('[data-hotspot="castell-magia"]').count() == 1,
+        "map_castell_hotspot": page.locator('[data-hotspot="castell-magia"]').count(),
     }
 
 
@@ -67,7 +84,7 @@ with sync_playwright() as pw:
         page.wait_for_function(f"() => !document.querySelector('{IFRAME}')", timeout=25000)
         end = snap(page)
         page.close()
-        assert end["iframe_count"] == 0 and not end["inert"] and end["hotspot"]
+        assert end["iframe_count"] == 0 and not end["inert"] and end["map_castell_hotspot"] == 0
         return {"after_open": after_open, "end": end}
 
     def test_slow_ready_then_ok():
