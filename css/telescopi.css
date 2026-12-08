@@ -525,3 +525,35 @@
 @keyframes tel10-flame { 0%,100% {opacity:.25;} 25%,75% {opacity:1;} }
 @media (max-height:500px) { .tel9-journey-bottom {padding-bottom:6px;gap:2px;} .tel9-journey-progress {font-size:13px;} .tel9-journey-cta {min-height:44px;padding:5px 12px;} }
 @media (prefers-reduced-motion:reduce) { .tel-opening--shift::after,.tel10-launch,.tel10-launch-flame {animation:none!important;} .tel10-launch {opacity:1;transform:translate(-50%,-50%) scale(.75);} }
+
+/* TEL11 — no native tap flash or image selection inside the telescope activity. */
+.tel-game,
+.tel9-journey,
+.dif-ready--tel-entry,
+.tel-frame,
+.tel-opening,
+.tel-board {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+.tel-game img,
+.tel9-journey img,
+.tel9-prep-preview img,
+.tel-prep-demo {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.tel-object,
+.tel-arrow,
+.tel9-castle-target {
+  -webkit-tap-highlight-color: transparent;
+}
+.tel-object:active,
+.tel9-castle-target:active {
+  background: transparent;
+}
+.tel-object:focus-visible {
+  outline: 2px solid #fff4ad;
+  outline-offset: 2px;
+}

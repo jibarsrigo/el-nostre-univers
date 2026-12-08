@@ -1,5 +1,5 @@
 'use strict';
-const TEL_URL = 'data/telescopi.json?v=tel10';
+const TEL_URL = 'data/telescopi.json?v=tel11';
 // TEL8: durations include the last staggered particle/wave.
 const TEL8_FX_MS = Object.freeze({ rosset: 6800, rings: 4800, comet: 5000, radio: 3600, motor: 3200 });
 const TEL8_REDUCED_FX_MS = 2200;

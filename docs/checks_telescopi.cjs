@@ -178,7 +178,7 @@ async function checkSecretsV15() {
 function checkDiscoverSizes() {
   const cometa = telCfg.discovers.find((d) => d.id === 'telescope_cometa');
   const jup = telCfg.discovers.find((d) => d.id === 'telescope_jupiter');
-  assert(cometa.size >= 84 && cometa.size <= 87, `cometa size ~+19%: ${cometa.size}`);
+  assert(cometa.size >= 68 && cometa.size <= 70, `cometa size ~−20% (86→68.8): ${cometa.size}`);
   assert.strictEqual(jup.size, 46, 'TEL7: Jupiter starts at 46%');
   assert.strictEqual(jup.reactionMs, 2400, 'TEL7: Jupiter growth hold and return');
 }
