@@ -98,8 +98,8 @@
       "invite": "TOCA EL COMETA!",
       "fact": "MIRA QUINA COA MÉS LLARGA!",
       "sky": 42,
-      "size": 86,
-      "reactionMs": 1000,
+      "size": 68.8,
+      "reactionMs": 5000,
       "reactionKind": "cometa"
     },
     {

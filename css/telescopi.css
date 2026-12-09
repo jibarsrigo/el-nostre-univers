@@ -21,6 +21,11 @@
   height: 100%;
   min-height: 0;
   padding: 8px 12px;
+  background-color: #201537;
+  background-image: radial-gradient(circle at 40% 25%, #433069, #201537 80%);
+  isolation: isolate;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
 .tel-game {
   display: grid;
@@ -30,6 +35,7 @@
   gap: 5px;
   width: 100%;
   height: 100%;
+  isolation: isolate;
 }
 .tel-board {
   width: 100%;
@@ -38,11 +44,14 @@
   container-type: size;
   display: grid;
   place-items: center;
+  isolation: isolate;
+  z-index: 1;
 }
 .tel-frame {
   position: relative;
   width: min(100cqw, 177.77cqh);
   aspect-ratio: 16 / 9;
+  isolation: isolate;
 }
 .tel-ring, .tel-opening-wrap, .tel-opening, .tel-object-wrap, .tel-object, .tel-arrow, .tel-spark { position: absolute; }
 .tel-opening-wrap {
@@ -50,6 +59,8 @@
   top: 10.8%;
   width: 48.5%;
   height: 80.8%;
+  isolation: isolate;
+  contain: paint;
 }
 .tel-ring { inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
 .tel-opening {
@@ -59,9 +70,20 @@
   border-radius: 50%;
   overflow: hidden;
   isolation: isolate;
+  contain: paint;
+  background: #0a0618;
 }
 .tel-view, .tel-shift-layer, .tel-shift-pane, .tel-sky, .tel-castle-layer { position: absolute; inset: 0; }
-.tel-shift-pane { overflow: hidden; }
+.tel-shift-layer { isolation: isolate; z-index: 1; }
+.tel-shift-layer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #0a0618;
+  z-index: 0;
+  pointer-events: none;
+}
+.tel-shift-pane { overflow: hidden; z-index: 1; }
 .tel-sky, .tel-castle-layer { width: 100%; height: 100%; }
 .tel-sky {
   overflow: hidden;
@@ -222,7 +244,7 @@
 
 .tel-wrap--react.tel-wrap--lluna { animation: tel-react-lluna 800ms ease-in-out; }
 .tel-wrap--react.tel-wrap--saturn { animation: tel-react-saturn 1000ms ease-in-out; }
-.tel-wrap--react.tel-wrap--cometa { animation: tel-react-cometa 1000ms ease-in-out; }
+.tel-wrap--react.tel-wrap--cometa { animation: tel-react-cometa 5000ms linear both; }
 .tel-wrap--react.tel-wrap--constel { animation: tel-react-constel 900ms ease-in-out; }
 .tel-wrap--react.tel-wrap--jupiter { animation: tel-react-jupiter 1000ms ease-in-out; }
 .tel-wrap--react.tel-wrap--nau { animation: tel-react-nau 1200ms ease-in-out; }
@@ -247,10 +269,16 @@
   0%, 100% { transform: translate(-50%, -50%) rotate(0deg); }
   50% { transform: translate(-50%, -50%) rotate(8deg); }
 }
+/* TEL14: fade from rest, fly once, reset only while invisible, fade into rest. */
 @keyframes tel-react-cometa {
-  0%, 100% { transform: translate(-50%, -50%) translate(0, 0); }
-  45% { transform: translate(-50%, -50%) translate(7%, -4%); }
-  75% { transform: translate(-50%, -50%) translate(-2.5%, 1.2%); }
+  0% { transform: translate(-50%, -50%); opacity: 1; }
+  5% { transform: translate(-50%, -50%); opacity: 0; }
+  6% { transform: translate(-50%, -50%) translate(44%, -36%); opacity: 0; }
+  14% { transform: translate(-50%, -50%) translate(34%, -27.82%); opacity: 1; }
+  74% { transform: translate(-50%, -50%) translate(-44%, 36%); opacity: 1; }
+  84% { transform: translate(-50%, -50%) translate(-56%, 45.82%); opacity: 0; }
+  85% { transform: translate(-50%, -50%); opacity: 0; }
+  100% { transform: translate(-50%, -50%); opacity: 1; }
 }
 @keyframes tel-react-constel {
   0%, 100% { transform: translate(-50%, -50%); opacity: 1; filter: brightness(1); }
@@ -269,7 +297,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .tel-wrap--react { animation: none !important; }
-  .tel-secret-fx--nau-halo { animation: none !important; }
+  .tel-secret-fx--nau-halo, .tel-secret-fx--nau-antenna-hint { animation: none !important; }
   .tel-secret-fx--rosset-hint { animation: none !important; }
   .tel-secrets--rosset-burst::after { animation: none !important; }
   .tel-veil { display: none !important; }
@@ -325,15 +353,20 @@
 .tel-secrets[data-tel7-fx="comet"] .tel7-comet-dust { visibility: visible; opacity: 1; }
 .tel7-comet-dust circle { fill: #fff4bf; opacity: 0; filter: drop-shadow(0 0 5px #9ae9ff); }
 .tel7-comet-dust circle:nth-child(3n) { fill: #b6f1ff; }
+.tel-wrap--react.tel-wrap--cometa .tel7-comet-dust { visibility: visible; animation: tel14-comet-dust-flight 5000ms linear both; }
+@keyframes tel14-comet-dust-flight {
+  0%, 74% { opacity: 1; }
+  84%, 100% { opacity: 0; }
+}
 .tel-secrets[data-tel7-fx="comet"] .tel7-comet-dust circle {
-  animation: tel7-comet-particle 4000ms ease-out both;
-  animation-delay: calc(var(--i) * 125ms);
+  animation: tel7-comet-particle 5000ms ease-out both;
+  animation-delay: calc(var(--i) * 138ms);
 }
 @keyframes tel7-comet-particle {
-  0% { opacity: 0; transform: translate(0,0); }
+  0% { opacity: 0; transform: translate(0, 0); }
   16% { opacity: .95; }
   72% { opacity: .85; }
-  100% { opacity: 0; transform: translate(35px,-34px); }
+  100% { opacity: 0; transform: translate(35px, -34px); }
 }
 /* TEL8: three slow, conspicuous crescendos; no rapid flashing.
    Individual gold halos follow the eight stars, not a rectangular overlay. */
@@ -499,7 +532,19 @@
 .tel-opening.tel10-roll-prev::after { animation:tel10-roll-prev 460ms ease-in-out both; }
 @keyframes tel10-roll-next { 0% { transform:translateX(-55%) scale(1.05);opacity:0; } 45% { opacity:1; } 100% { transform:translateX(55%) scale(1.05);opacity:0; } }
 @keyframes tel10-roll-prev { 0% { transform:translateX(55%) scale(1.05);opacity:0; } 45% { opacity:1; } 100% { transform:translateX(-55%) scale(1.05);opacity:0; } }
+.tel13-nau-invite, .tel13-nau-invite--more { display:block; font-size:.75em; line-height:1.2; margin-top:4px; color:#614527; }
 .tel10-nau-invite { display:block; font-size:.75em; line-height:1.2; margin-top:4px; color:#614527; }
+.tel-secret-fx--nau-antenna-hint {
+  animation: tel-nau-antenna-hint 2.4s ease-in-out infinite;
+  border: 1.5px solid rgba(198,247,255,.95);
+  box-shadow: 0 0 16px rgba(126,224,255,.9);
+  opacity: .9;
+}
+@keyframes tel-nau-antenna-hint {
+  0%, 100% { opacity: .55; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.12); }
+}
+.tel-game:has(.tel13-nau-invite) [data-action="tel-secret--antenna"] + .tel-secret-fx--nau-halo { box-shadow:0 0 16px 6px #b8efffaa; border-color:#d8f7ff; }
 .tel-game:has(.tel10-nau-invite) [data-action="tel-secret--motor"] + .tel-secret-fx--nau-halo { box-shadow:0 0 14px 5px #ffe0a6a0; border-color:#ffe8b1; }
 /* Journey owns the viewport, not the inherited grid/stage sizing. Picture and controls are separate layers. */
 .scene:has(.tel9-journey) { padding:0; overflow:hidden; background:#0b1536!important; }
@@ -525,3 +570,37 @@
 @keyframes tel10-flame { 0%,100% {opacity:.25;} 25%,75% {opacity:1;} }
 @media (max-height:500px) { .tel9-journey-bottom {padding-bottom:6px;gap:2px;} .tel9-journey-progress {font-size:13px;} .tel9-journey-cta {min-height:44px;padding:5px 12px;} }
 @media (prefers-reduced-motion:reduce) { .tel-opening--shift::after,.tel10-launch,.tel10-launch-flame {animation:none!important;} .tel10-launch {opacity:1;transform:translate(-50%,-50%) scale(.75);} }
+
+/* TEL12 — opaque exterior panel during telSetViewIndex; animated layers stay inside the ocular. */
+
+/* TEL11 — no native tap flash or image selection inside the telescope activity. */
+.tel-game,
+.tel9-journey,
+.dif-ready--tel-entry,
+.tel-frame,
+.tel-opening,
+.tel-board {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+.tel-game img,
+.tel9-journey img,
+.tel9-prep-preview img,
+.tel-prep-demo {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.tel-object,
+.tel-arrow,
+.tel9-castle-target {
+  -webkit-tap-highlight-color: transparent;
+}
+.tel-object:active,
+.tel9-castle-target:active {
+  background: transparent;
+}
+.tel-object:focus-visible {
+  outline: 2px solid #fff4ad;
+  outline-offset: 2px;
+}

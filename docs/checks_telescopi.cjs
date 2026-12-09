@@ -178,9 +178,34 @@ async function checkSecretsV15() {
 function checkDiscoverSizes() {
   const cometa = telCfg.discovers.find((d) => d.id === 'telescope_cometa');
   const jup = telCfg.discovers.find((d) => d.id === 'telescope_jupiter');
-  assert(cometa.size >= 84 && cometa.size <= 87, `cometa size ~+19%: ${cometa.size}`);
+  assert(cometa.size >= 68 && cometa.size <= 70, `cometa size ~−20% (86→68.8): ${cometa.size}`);
   assert.strictEqual(jup.size, 46, 'TEL7: Jupiter starts at 46%');
   assert.strictEqual(jup.reactionMs, 2400, 'TEL7: Jupiter growth hold and return');
+  assert.strictEqual(cometa.reactionMs, 5000, 'TEL13: comet diagonal sweep ~5s');
+}
+
+function checkTel13CometCss() {
+  const css = fs.readFileSync('css/telescopi.css', 'utf8');
+  assert(css.includes('tel-react-cometa 5000ms'), 'TEL13 comet reaction duration');
+  assert(css.includes('translate(44%, -36%)'), 'TEL13 comet enters top-right');
+  assert(css.includes('translate(-44%, 36%)'), 'TEL13 comet exits bottom-left');
+}
+
+function checkTel13NauMessage() {
+  store.clear();
+  run('memCompleted.clear(); state.unlocked = {}; tel.secrets = null; tel.data = ' + JSON.stringify(telCfg) + '; tel.ready = true;');
+  run('tel.phase = "explore"; tel.index = 5; tel.found = new Set(["telescope_nau"]); telSecretsEnsure(); render();');
+  assert.equal(run('telCaptionText()'), 'HEM REBUT UN MISSATGE!');
+  assert(run('telNauCaptionExtra()').includes('TOCA S') && run('telNauCaptionExtra()').includes('ANTENA'));
+  assert(!run('telNauCaptionExtra()').includes('CASTELL'));
+  run('telSecret("antenna"); render();');
+  assert(run('tel.secrets.nau.messageReceived'));
+  assert.equal(run('telCaptionText()'), 'HEM TROBAT UNA COSA MOLT ESPECIAL!');
+  run('tel.found = new Set(telCfg().discovers.map(d=>d.id)); render();');
+  assert(run('telNauJourneyReady()'));
+  assert(run('telNauCaptionExtra()').includes('TOCA ES MOTOR PER PARTIR!'));
+  run('tel.secrets = null; telSecretsEnsure();');
+  assert.equal(run('tel.secrets.nau.messageReceived'), false, 'fresh session resets nau message');
 }
 
 const TEL_APPROVED_FACTS = {
@@ -209,6 +234,13 @@ function checkSkyCss() {
   const css = fs.readFileSync('css/telescopi.css', 'utf8');
   assert(css.includes('width: 320%'), 'panorama overscan for sky cover');
   assert(!css.includes('#2a1848'), 'no lila gradient substitute on .tel-sky');
+}
+
+function checkShiftPanelOpaque() {
+  const css = fs.readFileSync('css/telescopi.css', 'utf8');
+  assert(css.includes('TEL12'), 'TEL12 fons shift block');
+  assert(/\.stage:has\(\.tel-game\)[\s\S]*background-color:\s*#201537/.test(css), 'stage lila opaque during explore');
+  assert(css.includes('.tel-shift-layer::before'), 'shift layer sky backing inside ocular');
 }
 
 function checkSecretProximityPick() {
@@ -288,7 +320,10 @@ function checkFirstDiscoveryObserve() {
 
 (async () => {
   checkDiscoverSizes();
+  checkTel13CometCss();
+  checkTel13NauMessage();
   checkSkyCss();
+  checkShiftPanelOpaque();
   checkCastleBtnTwoLines();
   checkNauRepeatSpriteLayer();
   checkShiftAnimGenIndependent();
