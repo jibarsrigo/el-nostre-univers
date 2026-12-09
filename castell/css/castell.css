@@ -60,3 +60,7 @@ button,.hit{touch-action:manipulation}
 .castell .pill:hover { background:#344e80; }
 .castell .footer { background:#1c3057e8; }
 .castell .firefly circle:first-child { fill:#c6c4ff; }
+
+/* CASTELL07A: full-viewport school background; preserve the approved board geometry. */
+.cm-game { background:linear-gradient(#1b102fcb,#251838f2),url('../imagenes/castell-magia.webp') center/cover no-repeat; }
+.cm-board { background:transparent; }

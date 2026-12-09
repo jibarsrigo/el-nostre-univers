@@ -30,13 +30,27 @@ const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 const star=(x,y,s=8)=>`<path class="cm-star" d="M${x} ${y-s}Q${x+2} ${y-2} ${x+s} ${y}Q${x+2} ${y+2} ${x} ${y+s}Q${x-2} ${y+2} ${x-s} ${y}Q${x-2} ${y-2} ${x} ${y-s}Z" fill="#ffe4a2"/>`;
 const fsButton=()=>'<button class="pill" data-full aria-label="Pantalla completa">⛶</button>';
 const turn=()=>'<div class="cm-turn">GIRA SA TAULETA EN HORITZONTAL</div>';
-function full(){if(document.fullscreenElement){document.exitFullscreen?.().catch(()=>{});}else{document.documentElement.requestFullscreen?.().catch(()=>{});}}
+// The same-origin castle iframe shares the fullscreen state of the main page.
+function fullDocument(){return window.parent!==window?window.parent.document:document;}
+function syncFull(){const active=!!fullDocument().fullscreenElement;app.querySelectorAll('[data-full],[data-cp-full]').forEach(b=>{b.textContent=active?'⤢':'⛶';b.setAttribute('aria-label',active?'Sortir de pantalla completa':'Pantalla completa');});}
+function full(){
+ const failed=e=>{console.warn('Pantalla completa del castell:',e);syncFull();};
+ try {
+  const doc=fullDocument();
+  // Call synchronously from the native click to preserve transient user activation.
+  const operation=doc.fullscreenElement?doc.exitFullscreen():doc.documentElement.requestFullscreen();
+  Promise.resolve(operation).then(syncFull,failed);
+ } catch(e){failed(e);}
+}
+window.nostreCastellFullscreen=Object.freeze({toggle:full,sync:syncFull});
+document.addEventListener('fullscreenchange',syncFull);
 // Pointer-up activation for touch/pen controls: click remains for mouse and keyboard.
 // A touch that starts elsewhere or is cancelled cannot activate a button.
 function bindButton(el,run){let start=null,lastTouch=-Infinity;el.addEventListener('pointerdown',e=>{if(e.isPrimary&&(e.pointerType==='touch'||e.pointerType==='pen')&&!el.disabled)start={id:e.pointerId,x:e.clientX,y:e.clientY};});el.addEventListener('pointercancel',()=>{start=null;});el.addEventListener('pointerup',e=>{if(start?.id!==e.pointerId)return;const p=start;start=null;const r=el.getBoundingClientRect();if(el.disabled||Math.hypot(e.clientX-p.x,e.clientY-p.y)>18||e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return;lastTouch=performance.now();e.preventDefault();run();});el.addEventListener('click',e=>{if(e.detail!==0&&(e.pointerType==='touch'||e.pointerType==='pen'||(!e.pointerType&&performance.now()-lastTouch<500)))return;if(!el.disabled)run();});}
 function bindClickOnly(el,run){el.addEventListener('click',()=>{if(!el.disabled)run();});}
-function bindFull(){app.querySelector('[data-full]')?.addEventListener('click',full);}
-function returnMap(){if(window.parent!==window)window.parent.postMessage('nostre-castell-tornar-mapa',location.origin);else showHub();}
+function bindFull(){app.querySelector('[data-full]')?.addEventListener('click',full);syncFull();}
+function returnMap(){if(window.parent!==window)window.parent.postMessage('nostre-castell-sortir-al-mapa',location.origin);else showHub();}
+function returnArrival(){if(window.parent!==window)window.parent.postMessage('nostre-castell-tornar-mapa',location.origin);}
 function showHub(){view='hub';active=null;const zones=ZONES.map(z=>{const [x,y,x2,y2]=z.rect,[cx,cy]=z.dot;return `<rect tabindex="0" role="button" class="hit" data-hotspot="${z.id}" aria-label="${z.name}" x="${x}" y="${y}" width="${x2-x}" height="${y2-y}"><title>${z.name}</title></rect><g class="firefly" aria-hidden="true"><circle cx="${cx}" cy="${cy}" r="20"/><circle cx="${cx}" cy="${cy}" r="9"/></g>`;}).join('');app.innerHTML=`<div class="world castell"><div class="art"><img src="imagenes/castell-magia.webp" alt="EL CASTELL DE LA MÀGIA" draggable="false"><svg class="hit-layer" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid meet">${zones}</svg></div><div class="topbar"><div><button class="pill" data-home>${window.parent!==window?'← TORNAR':'⌂ CASTELL'}</button></div><div>${fsButton()}</div></div><div class="footer">EL CASTELL DE LA MÀGIA · TOCA ELS OBJECTES</div></div>${turn()}`;bindFull();const home=app.querySelector('[data-home]');if(window.parent!==window)bindClickOnly(home,returnMap);else bindButton(home,returnMap);app.querySelectorAll('[data-hotspot]').forEach(el=>{const run=()=>{const z=ZONES.find(x=>x.id===el.dataset.hotspot);if(z.id==='encanteris'){tapMode=false;showBook();}else if(z.id==='pocions'&&window.CPLaboratori){window.CPLaboratori.enter(app,showHub);}else showPending(z,el);};el.addEventListener('click',run);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();run();}});});}
 function showPending(z,el){if(app.querySelector('.cm-pending'))return;const overlay=document.createElement('div');overlay.className='cm-pending';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label',z.name);overlay.innerHTML=`<div><h2>${z.name}</h2><p>AQUEST RACÓ ENCARA NO ESTÀ PREPARAT.</p><button class="pill">TORNAR</button></div>`;app.querySelector('.world').append(overlay);const art=app.querySelector('.art'),bar=app.querySelector('.topbar');art.inert=true;bar.inert=true;const close=()=>{overlay.remove();art.inert=false;bar.inert=false;el.focus();};overlay.querySelector('button').onclick=close;overlay.addEventListener('keydown',e=>{if(e.key==='Escape')close();});overlay.querySelector('button').focus();}
 // Regions are percentages of the original approved 1448x1086 book image.
@@ -74,6 +88,6 @@ function down(e){if(success||active!==null||!e.isPrimary||(e.pointerType==='mous
 function move(e){if(e.pointerId!==active||success)return;e.preventDefault();const p=toPoint(e);segment(last,p);last=p;showTip(p);}
 function stop(e){if(e.pointerId!==active)return;if(e.type==='pointerup'&&!success&&last)segment(last,toPoint(e));active=null;last=null;showTip(null);if(!success)app.querySelector('.cm-cartela').textContent='CONTINUA DES PUNT QUE BRILLA!';}
 svg.addEventListener('pointerdown',down);svg.addEventListener('pointermove',move);for(const type of ['pointerup','pointercancel','lostpointercapture'])svg.addEventListener(type,stop);}
-if(window.parent!==window){app.innerHTML='<div class="world"><button class="pill" data-loading-back style="position:absolute;top:12px;left:12px">← TORNAR</button><p>SA MÀGIA JA ARRIBA...</p></div>';bindButton(app.querySelector('[data-loading-back]'),returnMap);}
-Promise.all([...ASSETS,...Object.values(REWARD),...Object.values(ELF),...Object.values(MAGIC)].map(src=>{const image=new Image();image.src=src;return image.decode();})).then(showHub).catch(()=>{app.innerHTML='<div class="world"><p>NO PUC CARREGAR ES CASTELL.</p><button class="pill" data-load-retry>TORNAR A PROVAR</button>'+(window.parent!==window?'<button class="pill" data-loading-back>← TORNAR</button>':'')+'</div>';bindButton(app.querySelector('[data-load-retry]'),()=>location.reload());const back=app.querySelector('[data-loading-back]');if(back)bindButton(back,returnMap);});
+if(window.parent!==window){app.innerHTML='<div class="world"><button class="pill" data-loading-back style="position:absolute;top:12px;left:12px">← TORNAR</button><p>SA MÀGIA JA ARRIBA...</p></div>';bindClickOnly(app.querySelector('[data-loading-back]'),returnArrival);}
+Promise.all([...ASSETS,...Object.values(REWARD),...Object.values(ELF),...Object.values(MAGIC)].map(src=>{const image=new Image();image.src=src;return image.decode();})).then(showHub).catch(()=>{app.innerHTML='<div class="world"><p>NO PUC CARREGAR ES CASTELL.</p><button class="pill" data-load-retry>TORNAR A PROVAR</button>'+(window.parent!==window?'<button class="pill" data-loading-back>← TORNAR</button>':'')+'</div>';bindButton(app.querySelector('[data-load-retry]'),()=>location.reload());const back=app.querySelector('[data-loading-back]');if(back)bindClickOnly(back,returnArrival);});
 })();
