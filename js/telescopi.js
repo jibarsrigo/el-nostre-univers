@@ -368,7 +368,7 @@ function telBindArt(root) {
     const decoded = telDecoded.get(slot.dataset.telArt);
     if (!decoded) continue;
     // Journey must never inherit a finished WAAPI transform from the telescope sky.
-    const freshJourney = slot.classList.contains('tel9-journey-sky') || slot.classList.contains('tel9-journey-castle') || slot.classList.contains('tel10-launch-ship') || slot.classList.contains('tel-panorama');
+    const freshJourney = slot.classList.contains('tel9-journey-sky') || slot.classList.contains('tel9-journey-castle') || slot.classList.contains('tel-porta-art') || slot.classList.contains('tel10-launch-ship') || slot.classList.contains('tel-panorama');
     const img = freshJourney || decoded.isConnected ? decoded.cloneNode(true) : decoded;
     img.className = slot.className;
     img.alt = slot.dataset.alt || '';
@@ -945,8 +945,15 @@ function telArrow(dir, label) {
 const TEL9_JOURNEY = Object.freeze([
   ['COMENÇA ES VIATGE!', 'Viatjam cap a les estrelles'],
   ['TRAVESSAM UN MAR D’ESTRELLES!', 'Un camí de llum entre estrelles'],
-  ['JA HEM ARRIBAT! ENTRAM AL CASTELL?', 'El castell entre els núvols'],
+  ['JA HEM ARRIBAT! TOCA SA PORTA PER ENTRAR!', 'El castell entre els núvols'],
 ]);
+
+// SA PORTA MÀGICA: original 1920 × 1080 artwork, one shared camera for art and touch.
+function telPortaHtml(src, alt) {
+  const sparks = [[39,92],[128,79],[75,30],[111,44],[61,64],[89,113]].map(([x,y],i) =>
+    `<path class="tel-porta-spark" style="--i:${i}" d="M${x} ${y-4}l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/>`).join('');
+  return `<div class="tel-porta-flight"><div class="tel9-journey-castle tel-porta-approach"><div class="tel-porta-plane">${telArt(src, 'tel-porta-art', alt)}<button type="button" class="tel-porta-hit" data-action="tel-journey-enter" aria-label="ENTRA PER SA PORTA"><svg viewBox="0 0 170 145" aria-hidden="true"><path class="tel-porta-halo" d="M32 116V65Q32 27 86 13Q140 27 140 65V116"/><path class="tel-porta-outline" d="M32 116V65Q32 27 86 13Q140 27 140 65V116"/>${sparks}</svg></button></div></div></div><span class="tel-porta-wash" aria-hidden="true"></span>`;
+}
 
 function telJourneyScene() {
   const cfg = telCfg();
@@ -962,11 +969,13 @@ function telJourneyScene() {
     const y2 = 281 + Math.sin(a) * (r + 80 + i % 4 * 19) * .65;
     return `<path d="M${x.toFixed(1)} ${y.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}" style="--i:${i % 7}"/>`;
   }).join('');
-  const sky = step === 2 ? telArt(cfg.castell.revealAsset, 'tel9-journey-castle', alt) : telArt(cfg.panorama, 'tel9-journey-sky', alt);
+  const sky = step === 2 ? telPortaHtml(cfg.castell.revealAsset, alt) : telArt(cfg.panorama, 'tel9-journey-sky', alt);
   const launch = step === 0 && tel.journeyOrigin === 'ship' ? `<div class="tel10-launch" aria-hidden="true">${telArt(cfg.discovers.find(d=>d.id==='telescope_nau').asset,'tel10-launch-ship')}<svg class="tel10-launch-flame" viewBox="0 0 512 512"><defs><linearGradient id="tel10-flame"><stop stop-color="#e4faff"/><stop offset=".55" stop-color="#7be1ff"/><stop offset="1" stop-color="#8d8cff" stop-opacity="0"/></linearGradient></defs><path d="M405 240 Q455 193 551 192 Q512 242 413 267 Q437 246 405 240Z" fill="url(#tel10-flame)"/><path d="M418 241 Q466 213 518 208 Q474 249 418 253Z" fill="#e4faff"/></svg></div>` : '';
   const fx = step < 2 ? `<div class="tel9-journey-tunnel" aria-hidden="true"><span></span><span></span><span></span></div><svg class="tel9-journey-rays" viewBox="0 0 1000 562" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${rays}</svg><span class="tel9-journey-star" aria-hidden="true">✦</span>` : '<span class="tel9-arrival-light" aria-hidden="true"></span>';
-  const act = step === 2 ? 'tel-journey-enter' : `tel-journey-next-${step}`;
-  return sceneFrame(`<div class="tel9-journey" data-tel9-step="${step}"><div class="tel9-journey-art tel9-journey-art--${step}">${sky}${fx}${launch}</div><div class="tel9-journey-bottom"><div class="tel9-journey-progress" aria-label="${step+1} de 3">${[0,1,2].map(i=>`<span class="${i===step?'is-current':''}">✦</span>`).join('')}</div><button type="button" class="tel-caption tel9-journey-cta" data-action="${act}">${copy}<span aria-hidden="true">→</span></button></div></div>`, 'torre');
+  const caption = step === 2
+    ? `<p class="tel-caption tel9-journey-cta tel-porta-caption" role="status">${copy}</p>`
+    : `<button type="button" class="tel-caption tel9-journey-cta" data-action="tel-journey-next-${step}">${copy}<span aria-hidden="true">→</span></button>`;
+  return sceneFrame(`<div class="tel9-journey" data-tel9-step="${step}"><div class="tel9-journey-art tel9-journey-art--${step}">${sky}${fx}${launch}</div><div class="tel9-journey-bottom"><div class="tel9-journey-progress" aria-label="${step+1} de 3">${[0,1,2].map(i=>`<span class="${i===step?'is-current':''}">✦</span>`).join('')}</div>${caption}</div></div>`, 'torre');
 }
 
 function telStartJourney(origin = 'castle') {

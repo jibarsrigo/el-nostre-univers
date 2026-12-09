@@ -604,3 +604,36 @@
   outline: 2px solid #fff4ad;
   outline-offset: 2px;
 }
+
+/* SA PORTA MÀGICA — the same camera and cover crop for original art and hotspot. */
+.tel-porta-flight { position:absolute; inset:0; transform-origin:var(--porta-origin-x,50%) var(--porta-origin-y,50%); }
+.tel9-journey-castle.tel-porta-approach { container-type:size; }
+.tel-porta-plane { position:absolute; left:72%; top:50%; width:max(100cqw,177.7777778cqh); height:max(100cqh,56.25cqw); transform:translate(-72%,-50%); }
+.tel-porta-art { position:absolute; inset:0; width:100%; height:100%; object-fit:fill; pointer-events:none; max-width:none; }
+.tel-porta-hit { position:absolute; left:60.3125%; top:41.4814815%; width:8.8541667%; height:13.4259259%; padding:0; border:0; background:transparent; cursor:pointer; touch-action:manipulation; border-radius:20%; animation:tel-porta-reveal .25s 2.2s both; }
+.tel-porta-hit:focus-visible { outline:3px solid #fff3b1; outline-offset:3px; }
+.tel-porta-hit svg { display:block; width:100%; height:100%; overflow:visible; pointer-events:none; }
+.tel-porta-halo,.tel-porta-outline { fill:none; stroke-linejoin:round; stroke-linecap:round; }
+.tel-porta-halo { stroke:#ffce61; stroke-width:9; opacity:.5; filter:blur(4px); animation:tel-porta-pulse 2.5s ease-in-out infinite; }
+.tel-porta-outline { stroke:#fff4af; stroke-width:3; opacity:.8; animation:tel-porta-pulse 2.5s ease-in-out infinite; }
+.tel-porta-spark { fill:#fff1b2; opacity:0; animation:tel-porta-spark 2.9s ease-out infinite; animation-delay:calc(var(--i)*-.47s); }
+.tel9-journey[data-tel9-step="2"] .tel9-journey-bottom { pointer-events:none; }
+.tel-porta-caption { cursor:default; pointer-events:auto; animation:tel-porta-reveal .25s 2.2s both; }
+@keyframes tel-porta-reveal { from {visibility:hidden;opacity:0;} to {visibility:visible;opacity:1;} }
+@keyframes tel-porta-pulse { 0%,100% {opacity:.42;} 50% {opacity:1;} }
+@keyframes tel-porta-spark { 0% {opacity:0;transform:translateY(8px) scale(.9);} 30% {opacity:.9;} 100% {opacity:0;transform:translateY(-28px);} }
+.tel-porta-wash { position:absolute; inset:0; pointer-events:none; opacity:0; background:radial-gradient(ellipse at center,#fff4d3 0%,#ffe4a3 45%,#eac58c 100%); }
+.tel-porta-entering .tel-porta-flight { animation:tel-porta-cross 1650ms cubic-bezier(.35,.05,.22,1) both; }
+.tel-porta-entering .tel-porta-wash { animation:tel-porta-wash 1650ms ease-in-out both; }
+.tel-porta-entering .tel9-journey-bottom { opacity:0; pointer-events:none; }
+.scene:has(.tel-porta-entering) .topbar { visibility:hidden; }
+.tel-porta-entering .tel-porta-hit { pointer-events:none; }
+@keyframes tel-porta-cross { from {transform:translate(0,0) scale(1);} to {transform:translate(var(--porta-dx),var(--porta-dy)) scale(3.8);} }
+@keyframes tel-porta-wash { 0%,28% {opacity:0;} 82%,100% {opacity:1;} }
+.tel-porta-wait { position:fixed; z-index:2147483641; bottom:max(12px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); text-align:center; max-width:90vw; pointer-events:none; }
+.tel-porta-cancel { position:fixed; z-index:2147483641; top:max(12px,env(safe-area-inset-top)); left:max(12px,env(safe-area-inset-left)); }
+@media (prefers-reduced-motion:reduce) {
+  .tel-porta-hit,.tel-porta-caption,.tel-porta-halo,.tel-porta-outline,.tel-porta-spark,.tel-porta-entering .tel-porta-flight,.tel-porta-entering .tel-porta-wash { animation:none; }
+  .tel-porta-hit,.tel-porta-caption { visibility:visible; opacity:1; }
+  .tel-porta-spark { opacity:.65; }
+}
