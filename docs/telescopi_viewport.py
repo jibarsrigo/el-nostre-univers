@@ -61,16 +61,23 @@ def exercise(browser, url, width, height, touch, out, offline=False):
     invites = [d["invite"] for d in tel_cfg["discovers"]]
 
     def ensure_discover(di):
+        d_id = tel_cfg["discovers"][di]["id"]
         want = invites[di]
         for _ in range(7):
-            if page.locator(".tel-caption").inner_text() == want:
+            if d_id == "telescope_nau":
+                if page.evaluate("telDiscoverAt(tel.index).id === 'telescope_nau'"):
+                    cap = page.locator(".tel-caption").inner_text()
+                    if "TOCA S'ANTENA!" in cap or "TOCA ES MOTOR" in cap:
+                        return
+            elif page.locator(".tel-caption").inner_text() == want:
                 return
             act("tel-next")
         raise AssertionError(f"discover {di} not reached, want {want}")
 
     count(0)
     act("tel-prev")
-    expect(page.locator(".tel-caption")).to_have_text("TOCA LA NAU!")
+    expect(page.locator(".tel-caption")).to_contain_text("HEM REBUT UN MISSATGE!")
+    expect(page.locator(".tel-caption")).to_contain_text("TOCA S'ANTENA!")
     act("tel-next")
     for _ in range(6):
         act("tel-next")
@@ -89,9 +96,19 @@ def exercise(browser, url, width, height, touch, out, offline=False):
             page.screenshot(path=out / "telescopi-rosset.png")
         if i == 1:
             before = page.locator(".tel-ring").bounding_box()
+        if i == 5:
+            nsw, nsh = tel_cfg["secrets"]["telescope_nau"]["sprite"]
+            ant = next(h for h in tel_cfg["secrets"]["telescope_nau"]["halos"] if h["id"] == "antenna")
+            sprite = page.locator(".tel-object-wrap .tel-sprite").first
+            sb = sprite.bounding_box()
+            tap(sb["x"] + (ant["x"] / nsw) * sb["width"], sb["y"] + (ant["y"] / nsh) * sb["height"])
+            page.wait_for_function("tel.secrets.nau.messageReceived")
         hit('[data-action="tel-observe"]', .45 if touch else .5, .5)
         count(n)
-        expect(page.locator(".tel-caption")).to_have_text(FACTS[i])
+        if i == 5:
+            expect(page.locator(".tel-caption")).to_contain_text("HEM TROBAT UNA COSA MOLT ESPECIAL!")
+        else:
+            expect(page.locator(".tel-caption")).to_have_text(FACTS[i])
         sky_ok = page.evaluate("""() => {
           const img = document.querySelector('.tel-opening .tel-panorama');
           const sky = document.querySelector('.tel-opening .tel-sky');
@@ -121,12 +138,9 @@ def exercise(browser, url, width, height, touch, out, offline=False):
                 page.wait_for_timeout(50)
             expect(page.locator(".tel-secrets--rosset-all, .tel-secrets--rosset-burst")).to_have_count(1, timeout=3000)
         if i == 5:
-            nsw, nsh = tel_cfg["secrets"]["telescope_nau"]["sprite"]
-            ant = next(h for h in tel_cfg["secrets"]["telescope_nau"]["halos"] if h["id"] == "antenna")
             far = next(h for h in tel_cfg["secrets"]["telescope_nau"]["halos"] if h["id"] == "light")
             sprite = page.locator(".tel-object-wrap .tel-sprite").first
             sb = sprite.bounding_box()
-            tap(sb["x"] + (ant["x"] / nsw) * sb["width"], sb["y"] + (ant["y"] / nsh) * sb["height"])
             tap(sb["x"] + (far["x"] / nsw) * sb["width"], sb["y"] + (far["y"] / nsh) * sb["height"])
             for _ in range(3):
                 hit('[data-action="tel-observe"]', .5, .5)
@@ -205,8 +219,11 @@ def exercise(browser, url, width, height, touch, out, offline=False):
           const stage=document.querySelector('.stage:has(.tel9-journey)'), art=document.querySelector('.tel9-journey-art'), btn=document.querySelector('.tel9-journey-cta');
           const a=art.getBoundingClientRect(), b=btn.getBoundingClientRect(), s=stage.getBoundingClientRect();
           const hit=document.elementFromPoint(b.x+b.width/2,b.y+b.height/2);
+          const door=document.querySelector('.tel-porta-hit'), img=document.querySelector('.tel-porta-art');
+          const doorRect=door?.getBoundingClientRect(), imageRect=img?.getBoundingClientRect();
+          const doorOK=!door||(doorRect.width>=44&&doorRect.height>=44&&doorRect.x>=0&&doorRect.y>=0&&doorRect.right<=innerWidth+1&&doorRect.bottom<=innerHeight+1&&document.elementFromPoint(imageRect.left+imageRect.width*1244/1920,imageRect.top+imageRect.height*520/1080)===door&&!btn.dataset.action&&btn.tagName==='P');
           const topbar=[...document.querySelectorAll('.topbar button')].map(e=>e.getBoundingClientRect());
-          return {width:innerWidth,height:innerHeight,stage:[s.x,s.y,s.width,s.height],art:[a.x,a.y,a.width,a.height],button:[b.x,b.y,b.right,b.bottom],hit:btn.contains(hit),topbar:topbar.every(r=>r.x>=0&&r.right<=innerWidth+1&&r.y>=0&&r.bottom<=innerHeight+1)};
+          return {width:innerWidth,height:innerHeight,stage:[s.x,s.y,s.width,s.height],art:[a.x,a.y,a.width,a.height],button:[b.x,b.y,b.right,b.bottom],hit:btn.contains(hit)&&doorOK,topbar:topbar.every(r=>r.x>=0&&r.right<=innerWidth+1&&r.y>=0&&r.bottom<=innerHeight+1)};
         }""")
         w,h=data['width'],data['height']; x,y,bw,bh=data['button']
         assert data['stage'][0:2]==[0,0] and abs(data['stage'][2]-w)<2 and abs(data['stage'][3]-h)<2, data
@@ -215,6 +232,9 @@ def exercise(browser, url, width, height, touch, out, offline=False):
         print('TEL10 journey geometry', data, flush=True)
     sizes=[(width,height),(1307,1184),(800,450),(1920,1080),(1024,768)]
     for step in range(3):
+        if step==2:
+            page.locator('.tel-porta-hit').wait_for(state='visible')
+            page.wait_for_timeout(280)
         for w,h in sizes:
             page.set_viewport_size({'width':w,'height':h})
             page.wait_for_timeout(80)
