@@ -12,7 +12,7 @@
  const target=(r,cls='')=>img(A[r.id],`cp-object ${cls}`);
  let cached=null;
  function preload(){if(!cached){cached=Promise.all([...Object.values(A),...Object.values(art)].map(src=>{const i=new Image();i.src=src;return i.decode();})).catch(e=>{cached=null;throw e;});}return cached;}
- function load(s){s.host.innerHTML=`<section class="cp-world"><div class="cp-loading">${header('ES LABORATORI MÀGIC')}${card('PREPARAM ES LABORATORI...')}</div></section>`;on('[data-cp-back]',exit);on('[data-cp-full]',fullscreen);const timeout=new Promise((_,reject)=>{s.timer=setTimeout(()=>reject(new Error('timeout')),18000);});Promise.race([preload(),timeout]).then(()=>{if(session!==s)return;clearMotion(s);render();}).catch(()=>{if(session!==s)return;clearMotion(s);s.host.innerHTML=`<section class="cp-world"><div class="cp-loading">${header('ES LABORATORI MÀGIC')}${card('NO HEM POGUT PREPARAR ES LABORATORI.')}<button class="cp-gold" data-cp-reload>TORNA-HO A PROVAR</button></div></section>`;on('[data-cp-back]',exit);on('[data-cp-full]',fullscreen);on('[data-cp-reload]',()=>{cached=null;load(s);});});}
+ function load(s){s.host.innerHTML=`<section class="cp-world"><div class="cp-loading">${header('ES LABORATORI MÀGIC')}${card('PREPARAM ES LABORATORI...')}</div></section>`;on('[data-cp-back]',exit);bindFullscreen();const timeout=new Promise((_,reject)=>{s.timer=setTimeout(()=>reject(new Error('timeout')),18000);});Promise.race([preload(),timeout]).then(()=>{if(session!==s)return;clearMotion(s);render();}).catch(()=>{if(session!==s)return;clearMotion(s);s.host.innerHTML=`<section class="cp-world"><div class="cp-loading">${header('ES LABORATORI MÀGIC')}${card('NO HEM POGUT PREPARAR ES LABORATORI.')}<button class="cp-gold" data-cp-reload>TORNA-HO A PROVAR</button></div></section>`;on('[data-cp-back]',exit);bindFullscreen();on('[data-cp-reload]',()=>{cached=null;load(s);});});}
  const art={happy:'imagenes/castell-elf-felic.webp',surprised:'imagenes/castell-elf-sorpres.webp',celebrate:'imagenes/castell-elf-celebra.webp',book:'imagenes/castell-elf-llibre.webp'};
  const persist=()=>{try{localStorage.setItem(D.key,JSON.stringify({version:1,discovered:session.discovered}));}catch{}};
  const read=()=>{try{return E.cleanSaved(localStorage.getItem(D.key));}catch{return [];}};
@@ -57,10 +57,11 @@
  function countLabel(a){const n=E.sum(a);return n===D.maxTotal?'SA SAFATA ÉS PLENA':n===1?'1 INGREDIENT':`${n} INGREDIENTS`;}
  function updateTray(){const s=session,g=s.game;const tray=el('[data-cp-tray]');if(!tray)return;tray.innerHTML=trayMarkup(g.amounts);tray.querySelectorAll('[data-cp-remove]').forEach(b=>b.onclick=()=>send({type:'adjust',index:+b.dataset.cpRemove,delta:-1}));el('.cp-stir').classList.toggle('cp-filled',E.sum(g.amounts)>0);el('[data-cp-count]').textContent=countLabel(g.amounts);el('[data-cp-mix]').disabled=E.sum(g.amounts)===0;el('[data-cp-reset]').disabled=E.sum(g.amounts)===0;s.host.querySelectorAll('[data-cp-add]').forEach((b,i)=>b.disabled=E.sum(g.amounts)>=D.maxTotal||g.amounts[i]>=D.maxEach);}
  function on(sel,fn){const b=el(sel);if(b)b.addEventListener('click',fn);}
- function fullscreen(){if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});else document.documentElement.requestFullscreen?.().catch(()=>{});}
+ function fullscreen(){root.nostreCastellFullscreen.toggle();}
+ function bindFullscreen(){on('[data-cp-full]',fullscreen);root.nostreCastellFullscreen.sync();}
  function bind(){const s=session,g=s.game;
   on('[data-cp-back]',()=>{if(s.screen==='hub')exit();else if(s.screen==='book')change('hub');else change(g.recipe?'book':'hub');});
-  on('[data-cp-full]',fullscreen);
+  bindFullscreen();
   on('[data-cp-recipes]',()=>change('book'));on('[data-cp-free]',()=>choose(null));
   s.host.querySelectorAll('[data-cp-recipe]').forEach(b=>b.onclick=()=>choose(D.recipes.find(r=>r.id===b.dataset.cpRecipe)));
   on('[data-cp-advance]',()=>send({type:'start'}));on('[data-cp-reset]',()=>send({type:'reset'}));on('[data-cp-mix]',()=>send({type:'mix'}));on('[data-cp-adjust]',()=>send({type:'adjustAgain'}));on('[data-cp-apply]',()=>send({type:'apply'}));on('[data-cp-retry]',()=>send({type:'retry'}));on('[data-cp-other]',()=>change(g.recipe?'book':'hub'));

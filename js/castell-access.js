@@ -64,7 +64,7 @@
     previousInert = app.inert;
     const el = document.createElement('iframe');
     el.title = 'EL CASTELL DE LA MÀGIA';
-    el.src = 'castell/index.html?v=lab04';
+    el.src = 'castell/index.html?v=castell07a';
     el.setAttribute('allowfullscreen', '');
     el.setAttribute('allow', 'fullscreen');
     el.style.cssText =
@@ -133,13 +133,25 @@
     el.focus();
   }
 
-  // Same protected iframe, same origin checks and cleanup; retain telescope arrival under it.
+  // Retain arrival while the iframe is open or when loading fails. Explicit hub exit goes to the map.
   window.nostreOpenCastellFromTelescope = () => {
     if (state.place !== 'telescope' || typeof tel === 'undefined' || tel.phase !== 'journey' || tel.journeyStep !== 2) return;
     const button = app.querySelector('[data-action="tel-journey-enter"]');
     if (button) open(button);
   };
+  document.addEventListener('fullscreenchange', () => {
+    frame?.contentWindow?.nostreCastellFullscreen?.sync();
+  });
   window.addEventListener('message', e => {
-    if (frame && e.source === frame.contentWindow && e.origin === location.origin && e.data === 'nostre-castell-tornar-mapa') close();
+    if (!frame || e.source !== frame.contentWindow || e.origin !== location.origin) return;
+    if (e.data === 'nostre-castell-tornar-mapa') {
+      close(); // Loading cancellation / recovery: keep the arrival scene.
+    } else if (e.data === 'nostre-castell-sortir-al-mapa') {
+      close();
+      cancelFocusRaf();
+      // Use the existing INICI action: it cancels telescope timers and clears history.
+      action('home');
+      app.querySelector('[data-hotspot="tower"]')?.focus({preventScroll:true});
+    }
   });
 })();
