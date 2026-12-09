@@ -99,7 +99,7 @@
       "fact": "MIRA QUINA COA MÉS LLARGA!",
       "sky": 42,
       "size": 68.8,
-      "reactionMs": 1000,
+      "reactionMs": 5000,
       "reactionKind": "cometa"
     },
     {

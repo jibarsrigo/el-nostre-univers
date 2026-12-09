@@ -82,9 +82,10 @@ with sync_playwright() as pw:
   go(2);assert page.locator('[data-tel7-fx]').count()==0;observe(3);effect('comet','.tel7-comet-dust');lifetime('comet');assert page.locator('.tel7-comet-dust circle').count()==9;page.wait_for_timeout(420);shot('03-cometa');endfx()
   before=opening_png();secret('tail-tip');effect('comet','.tel7-comet-dust');lifetime('comet')
   if not a.reduced:
-   x=sample('comet',3200,'.tel7-comet-dust circle');assert sum(i['opacity']>.35 for i in x['items'])>=6 and all(i['duration']=='4s' for i in x['items']),x;result['metrics']['comet_late_sample']=x
+   x=sample('comet',3200,'.tel7-comet-dust circle');assert sum(i['opacity']>.35 for i in x['items'])>=6 and all(i['duration']=='5s' for i in x['items']),x;result['metrics']['comet_late_sample']=x
+   wrap_anim=page.locator('.tel-opening .tel-object-wrap').evaluate("el=>getComputedStyle(el).animationDuration");assert wrap_anim in ('5s','5000ms'),wrap_anim;result['metrics']['comet_wrap_duration']=wrap_anim
   else:static_effect('.tel7-comet-dust circle')
-  pixel_change(before,'comet');shot('03b-cometa-late');secret('tail-middle');effect('comet','.tel7-comet-dust');ok('comet: nine visible particles over five seconds; both targets and prior cancellation')
+  pixel_change(before,'comet');shot('03b-cometa-late');secret('tail-middle');effect('comet','.tel7-comet-dust');ok('comet: diagonal 5s sweep, nine particles, both targets and prior cancellation')
   go(3);observe(4);page.wait_for_timeout(950 if not a.reduced else 30)
   for i in range(8):
    secret('s'+str(i));wait(f"tel.secrets.rosset.lit.has('s{i}')");assert page.locator('.tel-secret-fx--rosset-lit').count()==i+1
@@ -100,11 +101,12 @@ with sync_playwright() as pw:
   go(4);go(5);observe(5);page.wait_for_timeout(1260 if not a.reduced else 30)
   for id in ('antenna','motor'):
    hit=page.locator(f'[data-action="tel-secret--{id}"]');b=hit.bounding_box();assert b['width']>=55 and b['height']>=55;assert hit.evaluate("e=>getComputedStyle(e.nextElementSibling).borderTopWidth!=='0px'")
-  before=opening_png();secret('antenna');effect('radio','.tel7-radio');lifetime('radio');assert page.locator('.tel7-radio circle').count()==3
+  assert 'HEM REBUT UN MISSATGE!' in page.locator('.tel-caption').inner_text()
+  secret('antenna');wait("tel.secrets.nau.messageReceived&&document.querySelector('.tel-secrets')?.dataset.tel7Fx==='radio'");before=opening_png();lifetime('radio');assert page.locator('.tel7-radio circle').count()==3
   if not a.reduced:
    x=sample('radio',2400,'.tel7-radio circle');assert sum(i['opacity']>.5 for i in x['items'])>=1 and all(i['duration']=='2.4s' for i in x['items']),x;result['metrics']['radio_late_sample']=x
   else:static_effect('.tel7-radio circle')
-  pixel_change(before,'radio');shot('07-nau-antena');endfx();before=opening_png();initial=page.locator('.tel-object-wrap').bounding_box();secret('motor');effect('motor','.tel7-engine');lifetime('motor')
+  pixel_change(before,'radio');shot('07-nau-antena');endfx();before=opening_png();initial=page.locator('.tel-object-wrap').bounding_box();secret('motor');wait("document.querySelector('.tel-secrets')?.dataset.tel7Fx==='motor'");lifetime('motor')
   if not a.reduced:
    x=sample('motor',2100,'.tel7-engine');assert x['items'][0]['opacity']>.85 and x['items'][0]['duration']=='3.2s',x;lift=initial['y']-page.locator('.tel-object-wrap').bounding_box()['y'];assert lift>initial['height']*.075,(lift,initial);result['metrics']['motor_lift_px']=lift
   else:static_effect('.tel7-engine');assert abs(initial['y']-page.locator('.tel-object-wrap').bounding_box()['y'])<2
