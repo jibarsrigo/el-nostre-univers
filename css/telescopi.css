@@ -21,6 +21,11 @@
   height: 100%;
   min-height: 0;
   padding: 8px 12px;
+  background-color: #201537;
+  background-image: radial-gradient(circle at 40% 25%, #433069, #201537 80%);
+  isolation: isolate;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
 .tel-game {
   display: grid;
@@ -30,6 +35,7 @@
   gap: 5px;
   width: 100%;
   height: 100%;
+  isolation: isolate;
 }
 .tel-board {
   width: 100%;
@@ -38,11 +44,14 @@
   container-type: size;
   display: grid;
   place-items: center;
+  isolation: isolate;
+  z-index: 1;
 }
 .tel-frame {
   position: relative;
   width: min(100cqw, 177.77cqh);
   aspect-ratio: 16 / 9;
+  isolation: isolate;
 }
 .tel-ring, .tel-opening-wrap, .tel-opening, .tel-object-wrap, .tel-object, .tel-arrow, .tel-spark { position: absolute; }
 .tel-opening-wrap {
@@ -50,6 +59,8 @@
   top: 10.8%;
   width: 48.5%;
   height: 80.8%;
+  isolation: isolate;
+  contain: paint;
 }
 .tel-ring { inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
 .tel-opening {
@@ -59,9 +70,20 @@
   border-radius: 50%;
   overflow: hidden;
   isolation: isolate;
+  contain: paint;
+  background: #0a0618;
 }
 .tel-view, .tel-shift-layer, .tel-shift-pane, .tel-sky, .tel-castle-layer { position: absolute; inset: 0; }
-.tel-shift-pane { overflow: hidden; }
+.tel-shift-layer { isolation: isolate; z-index: 1; }
+.tel-shift-layer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #0a0618;
+  z-index: 0;
+  pointer-events: none;
+}
+.tel-shift-pane { overflow: hidden; z-index: 1; }
 .tel-sky, .tel-castle-layer { width: 100%; height: 100%; }
 .tel-sky {
   overflow: hidden;
@@ -525,6 +547,8 @@
 @keyframes tel10-flame { 0%,100% {opacity:.25;} 25%,75% {opacity:1;} }
 @media (max-height:500px) { .tel9-journey-bottom {padding-bottom:6px;gap:2px;} .tel9-journey-progress {font-size:13px;} .tel9-journey-cta {min-height:44px;padding:5px 12px;} }
 @media (prefers-reduced-motion:reduce) { .tel-opening--shift::after,.tel10-launch,.tel10-launch-flame {animation:none!important;} .tel10-launch {opacity:1;transform:translate(-50%,-50%) scale(.75);} }
+
+/* TEL12 — opaque exterior panel during telSetViewIndex; animated layers stay inside the ocular. */
 
 /* TEL11 — no native tap flash or image selection inside the telescope activity. */
 .tel-game,

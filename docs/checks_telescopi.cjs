@@ -211,6 +211,13 @@ function checkSkyCss() {
   assert(!css.includes('#2a1848'), 'no lila gradient substitute on .tel-sky');
 }
 
+function checkShiftPanelOpaque() {
+  const css = fs.readFileSync('css/telescopi.css', 'utf8');
+  assert(css.includes('TEL12'), 'TEL12 fons shift block');
+  assert(/\.stage:has\(\.tel-game\)[\s\S]*background-color:\s*#201537/.test(css), 'stage lila opaque during explore');
+  assert(css.includes('.tel-shift-layer::before'), 'shift layer sky backing inside ocular');
+}
+
 function checkSecretProximityPick() {
   const root = makeNode();
   const mkHit = (id, x, y, w, h) => {
@@ -289,6 +296,7 @@ function checkFirstDiscoveryObserve() {
 (async () => {
   checkDiscoverSizes();
   checkSkyCss();
+  checkShiftPanelOpaque();
   checkCastleBtnTwoLines();
   checkNauRepeatSpriteLayer();
   checkShiftAnimGenIndependent();
