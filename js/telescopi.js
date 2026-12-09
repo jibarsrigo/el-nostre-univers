@@ -1,5 +1,5 @@
 'use strict';
-const TEL_URL = 'data/telescopi.json?v=tel13';
+const TEL_URL = 'data/telescopi.json?v=tel14';
 // TEL8: durations include the last staggered particle/wave.
 const TEL8_FX_MS = Object.freeze({ rosset: 6800, rings: 4800, comet: 5000, radio: 3600, motor: 3200 });
 const TEL8_REDUCED_FX_MS = 2200;
@@ -142,18 +142,13 @@ function telRossetSecretHtml(cfg) {
   return `<div class="tel-secrets tel-secrets--rosset${all}" role="group" aria-label="ESTRELLES D’EN ROSSET">${glow}${stars}</div>`;
 }
 
-function telNauAntennaHintHtml(cfg) {
-  const h = (cfg.halos || []).find((x) => x.id === 'antenna');
-  if (!h) return '';
-  const pos = telZonePct(h.x, h.y, ...cfg.sprite);
-  return `<span class="tel-secret-fx tel-secret-fx--nau-halo tel-secret-fx--nau-antenna-hint" style="left:${pos.left};top:${pos.top}" aria-hidden="true"></span>`;
-}
-
 function telNauSecretHtml(cfg) {
   telSecretsEnsure();
   const msgPending = !tel.secrets.nau.messageReceived;
   const [sw, sh] = cfg.sprite;
-  const halos = (cfg.halos || []).map((h) => {
+  // The invited antenna is a real target even before the ship is discovered.
+  const available = tel.found.has('telescope_nau') ? (cfg.halos || []) : (cfg.halos || []).filter(h => h.id === 'antenna');
+  const halos = available.map((h) => {
     const pos = telZonePct(h.x, h.y, sw, sh);
     const hit = `<button type="button" class="tel-secret-hit tel-secret-hit--nau" data-action="tel-secret--${h.id}" aria-label="${({antenna: 'ANTENA', light: 'LLUM', motor: 'MOTOR'})[h.id] || 'SECRET'}" style="left:${pos.left};top:${pos.top}"></button>`;
     const hint = h.id === 'antenna' && msgPending ? ' tel-secret-fx--nau-antenna-hint' : '';
@@ -189,7 +184,7 @@ function tel7JupiterHtml() {
 }
 
 function telSecretsHtml(d) {
-  if (!tel.found.has(d.id)) return '';
+  if (!tel.found.has(d.id) && d.id !== 'telescope_nau') return '';
   if (d.id === 'telescope_jupiter') return tel7JupiterHtml();
   const cfg = telSecretsCfg(d.id);
   if (!cfg) return '';
@@ -398,7 +393,6 @@ function telCaptionText() {
     telSecretsEnsure();
     const st = tel.secrets.nau;
     if (!st.messageReceived) return 'HEM REBUT UN MISSATGE!';
-    if (telNauJourneyReady()) return d.fact;
     return 'HEM TROBAT UNA COSA MOLT ESPECIAL!';
   }
   return tel.found.has(d.id) ? d.fact : d.invite;
@@ -417,14 +411,15 @@ function telNauCaptionExtra() {
   telSecretsEnsure();
   if (!tel.secrets.nau.messageReceived) return '<span class="tel13-nau-invite">TOCA S\'ANTENA!</span>';
   if (telNauJourneyReady()) return '<span class="tel10-nau-invite">TOCA ES MOTOR PER PARTIR!</span>';
-  return '';
+  return '<span class="tel13-nau-invite--more">ENCARA QUEDEN SECRETS PER DESCOBRIR!</span>';
 }
 
 function telSyncCaption() {
   const cap = app.querySelector('.tel-caption');
   if (!cap) return;
   const castle = tel.phase === 'castle';
-  cap.innerHTML = strip(telCaptionText()) + (castle ? '<span class="tel9-castle-invite">TOCA ES CASTELL PER ANAR-HI!</span>' : telNauCaptionExtra());
+  cap.textContent = strip(telCaptionText());
+  cap.insertAdjacentHTML('beforeend', castle ? '<span class="tel9-castle-invite">TOCA ES CASTELL PER ANAR-HI!</span>' : telNauCaptionExtra());
 }
 
 function telSyncCount() {
@@ -437,13 +432,11 @@ function telViewHtml(d) {
   const cfg = telCfg();
   const found = tel.found.has(d.id);
   const sparkCls = found ? 'tel-spark tel-spark--seen' : 'tel-spark';
-  const nauHint = d.id === 'telescope_nau' && !found && telSecretsCfg(d.id)
-    ? telNauAntennaHintHtml(telSecretsCfg(d.id)) : '';
   const object = `<div class="tel-object-wrap" style="width:${d.size}%">
     <button type="button" class="tel-object" data-action="tel-observe" aria-label="${strip(d.label)}">
       ${telArt(d.asset, 'tel-sprite')}${telArt(cfg.ui.destell, sparkCls)}
     </button>
-    ${nauHint}${telSecretsHtml(d)}
+    ${telSecretsHtml(d)}
   </div>`;
   return `<div class="tel-view" data-tel-discover="${strip(d.id)}">
     <div class="tel-sky" style="--tel-sky-x:${d.sky}%">${telArt(cfg.panorama, 'tel-panorama')}</div>
@@ -688,8 +681,20 @@ function telSecretHalo(id) {
   if (id === 'motor' && telNauJourneyReady()) return telStartJourney('ship');
   if (id === 'antenna') {
     telSecretsEnsure();
-    tel.secrets.nau.messageReceived = true;
     telCancelReaction();
+    const first = !tel.found.has('telescope_nau');
+    tel.secrets.nau.messageReceived = true;
+    if (first) {
+      // One antenna touch both discovers the ship and receives the message.
+      tel.found.add('telescope_nau');
+      if (tel.found.size === telCfg().discovers.length) render();
+      else {
+        telSyncCount();
+        telRefreshObjectLayer();
+      }
+    } else {
+      app.querySelector('.tel-secret-fx--nau-antenna-hint')?.classList.remove('tel-secret-fx--nau-antenna-hint');
+    }
     telSyncCaption();
     return tel7Effect('radio');
   }
@@ -704,9 +709,9 @@ function telSecretHalo(id) {
 }
 
 function telSecret(zoneId) {
-  if (tel.shiftBusy) return;
+  if (tel.shiftBusy || tel.phase !== 'explore') return;
   const d = telDiscoverAt(tel.index);
-  if (!tel.found.has(d.id)) return;
+  if (!tel.found.has(d.id) && !(d.id === 'telescope_nau' && zoneId === 'antenna')) return;
   telCancelSubAnims();
   if (d.id === 'telescope_lluna') return telSecretCrater(zoneId);
   if (d.id === 'telescope_constel') return telSecretStar(zoneId);
