@@ -102,11 +102,16 @@ with sync_playwright() as pw:
   for id in ('antenna','motor'):
    hit=page.locator(f'[data-action="tel-secret--{id}"]');b=hit.bounding_box();assert b['width']>=55 and b['height']>=55;assert hit.evaluate("e=>getComputedStyle(e.nextElementSibling).borderTopWidth!=='0px'")
   assert 'HEM REBUT UN MISSATGE!' in page.locator('.tel-caption').inner_text()
-  secret('antenna');wait("tel.secrets.nau.messageReceived&&document.querySelector('.tel-secrets')?.dataset.tel7Fx==='radio'");before=opening_png();lifetime('radio');assert page.locator('.tel7-radio circle').count()==3
+  before=opening_png();secret('antenna');wait("tel.secrets.nau.messageReceived&&document.querySelector('.tel-secrets')?.dataset.tel7Fx==='radio'");lifetime('radio');assert page.locator('.tel7-radio circle').count()==3
   if not a.reduced:
    x=sample('radio',2400,'.tel7-radio circle');assert sum(i['opacity']>.5 for i in x['items'])>=1 and all(i['duration']=='2.4s' for i in x['items']),x;result['metrics']['radio_late_sample']=x
   else:static_effect('.tel7-radio circle')
-  pixel_change(before,'radio');shot('07-nau-antena');endfx();before=opening_png();initial=page.locator('.tel-object-wrap').bounding_box();secret('motor');wait("document.querySelector('.tel-secrets')?.dataset.tel7Fx==='motor'");lifetime('motor')
+  pixel_change(before,'radio');shot('07-nau-antena');endfx()
+  ant_hl=page.locator('[data-action="tel-secret--antenna"]').evaluate("e=>getComputedStyle(e.nextElementSibling).borderTopWidth")
+  secret('antenna');effect('radio');lifetime('radio');endfx()
+  assert page.locator('[data-action="tel-secret--antenna"]').evaluate("e=>getComputedStyle(e.nextElementSibling).borderTopWidth")==ant_hl
+  assert page.locator('.tel-secret-fx--nau-antenna-hint').count()==0;ok('antenna radio repeats after first effect without highlight change')
+  before=opening_png();initial=page.locator('.tel-object-wrap').bounding_box();secret('motor');wait("document.querySelector('.tel-secrets')?.dataset.tel7Fx==='motor'");lifetime('motor')
   if not a.reduced:
    x=sample('motor',2100,'.tel7-engine');assert x['items'][0]['opacity']>.85 and x['items'][0]['duration']=='3.2s',x;lift=initial['y']-page.locator('.tel-object-wrap').bounding_box()['y'];assert lift>initial['height']*.075,(lift,initial);result['metrics']['motor_lift_px']=lift
   else:static_effect('.tel7-engine');assert abs(initial['y']-page.locator('.tel-object-wrap').bounding_box()['y'])<2
