@@ -33,7 +33,7 @@ function optionGroup3(label,prop,values,chosen){return `<div class="f3-choice"><
 function creator3(){let d=f3.draft;let colors=palette3.map(c=>color3('body',c,c===d.body)).join('');return hero3('EL TALLER DE CRIATURES','COM SERÀ LA TEVA CRIATURA?','f3-creator') .replace('<div class="f3-body" id="f3-slot"></div>',`<div class="f3-body f3-columns"><div class="f3-preview"><div class="f3-svg-holder" id="f3-creature-art">${creatureSVG3(d)}</div><label class="f3-name-label" for="f3-name">COM ES DIU?</label><input id="f3-name" class="f3-name" maxlength="22" autocomplete="off" placeholder="NOM DE LA CRIATURA" value="${safe3(d.name)}"></div><div class="f3-controls">${optionGroup3('QUI ÉS?','species',['drac','conill','monstret'],d.species)}<div class="f3-choice"><span class="f3-label">COLOR</span><div class="f3-row">${colors}</div></div>${optionGroup3('ORELLES O BANYES','ears',['banyes','orelles','punxes'],d.ears)}${optionGroup3('ALES','wings',['ales','papallona','cap'],d.wings)}${optionGroup3('COA','tail',['llarga','rodona','punxa'],d.tail)}${optionGroup3('DIBUIXOS','mark',['estrelles','cors','taques'],d.mark)}<div class="f3-row f3-footer">${button3('✦ DESA LA CRIATURA','save-creature')}${button3('↻ UNA ALTRA','new-creature')}${button3('← TALLER','exit')}</div><p class="f3-help" id="f3-feedback" role="status"></p></div></div>`)}
 function maker3(){let d=f3.object;return hero3('ELS OBJECTES MÀGICS','INVENTA UN OBJECTE AMB PODERS!','f3-maker').replace('<div class="f3-body" id="f3-slot"></div>',`<div class="f3-body f3-columns"><div class="f3-preview"><div class="f3-svg-holder" id="f3-object-art">${objectSVG3(d)}</div><label class="f3-name-label" for="f3-object-name">POSA-LI NOM</label><input class="f3-name" id="f3-object-name" maxlength="22" placeholder="NOM DE L’OBJECTE" value="${safe3(d.name)}"></div><div class="f3-controls">${optionGroup3('QUÈ INVENTAM?','shape',['vareta','escut','cristall'],d.shape)}<div class="f3-choice"><span class="f3-label">COLOR MÀGIC</span><div class="f3-row">${palette3.map(c=>color3('gem',c,d.gem===c)).join('')}</div></div>${optionGroup3('QUIN PODER TÉ?','power',['llum','protecció','curar'],d.power)}<p class="f3-description" id="f3-powertext">${powerText3(d.power)}</p><div class="f3-row f3-footer">${button3('✦ DESA L’OBJECTE','save-object')}${button3('↻ UN ALTRE','new-object')}${button3('← TALLER','exit')}</div><p class="f3-help" id="f3-feedback" role="status"></p></div></div>`)}
 function powerText3(p){return ({llum:'IL·LUMINA ELS LLOCS FOSCOS.',protecció:'CUIDA ELS AMICS DEL BOSC.',curar:'AJUDA LES CRIATURES A RECUPERAR-SE.'})[p]||''}
-function draw3(){return hero3('EL QUADERN MÀGIC','DIBUIXA AMB EL DIT O EL LLAPIS!','f3-drawing').replace('<div class="f3-body" id="f3-slot"></div>',`<div class="f3-body f3-drawbody"><div class="f3-drawing-tools"><span class="f3-label">PINTURES</span><div class="f3-row">${palette3.map(c=>`<button class="f3-swatch ${f3.color===c&&!f3.eraser?'chosen':''}" type="button" data-f3-ink="${c}" style="--swatch:${c}" aria-label="Pintar de color ${c}"></button>`).join('')}</div><div class="f3-row">${button3('🖌️ PINZELL','brush')}${button3('◯ GOMA','eraser')}${button3('↶ DESFER','undo')}${button3('✧ NETEJA','clear')}</div></div><div class="f3-canvas-wrap"><canvas id="f3-canvas" width="800" height="480" aria-label="Espai per dibuixar amb el dit o amb llapis digital"></canvas></div><div class="f3-save-strip"><label class="f3-name-label" for="f3-drawing-name">NOM DEL DIBUIX</label><input id="f3-drawing-name" class="f3-name" maxlength="22" placeholder="EL MEU DIBUIX"><div class="f3-row">${button3('✦ DESA EL DIBUIX','save-drawing')}${button3('← TALLER','exit')}</div><p class="f3-help" id="f3-feedback" role="status"></p></div></div>`)}
+function draw3(){return QuadernUI.html(topbar(state.place))}
 function gallery3(){const shown=f3.gallery.slice(-F3_GALLERY_UI_MAX);let out=shown.length?`<div class="f3-gallery-grid">${[...shown].reverse().map(x=>`<article class="f3-card">${x.kind==='drawing'?`<img src="${x.image}" alt="Dibuix ${safe3(x.name)}" loading="lazy">`:x.kind==='object'?objectSVG3(x):creatureSVG3(x,true)}<h3>${safe3(x.name)}</h3><small>${formats3[x.kind]}</small><div class="f3-row">${x.kind!=='drawing'?button3('✎ CANVIA','edit-'+x.id):''}${button3('✕ ESBORRA','delete-'+x.id)}</div></article>`).join('')}</div>`:`<div class="f3-empty">✨<p>AQUÍ GUARDARÀS LES TEVES CREACIONS!</p></div>`;
  return hero3('EL MEU RACÓ','LES COSES QUE HAS INVENTAT','f3-gallery').replace('<div class="f3-body" id="f3-slot"></div>',`<div class="f3-body">${out}<div class="f3-row f3-bottom-actions">${button3('🐉 CREA UNA CRIATURA','creator')}${button3('🖌️ DIBUIXA','draw')}${button3('← TALLER','exit')}</div><p class="f3-help" id="f3-feedback" role="status"></p></div>`)}
 Object.assign(SCENES,{f3creator:creator3,f3maker:maker3,f3draw:draw3,f3gallery:gallery3});
@@ -46,10 +46,10 @@ const hotspotF2=hotspot;hotspot=function(id){if(state.place==='workshop'){
  }return hotspotF2(id)};
 // Manté visibles les escenes aprovades i canvia només les accions del taller.
 const actionF2=action;
-action=function(id){if(id==='finish-atelier'){nav('f3draw');return}if(id==='finish-dragon'){nav('f3creator');return}return actionF2(id)};
+action=function(id){if(id==='back'&&state.place==='f3draw'&&state.history[state.history.length-1]==='f3gallery'){state.history.pop();return nav('f3gallery')}if(id==='finish-atelier'){nav('f3draw');return}if(id==='finish-dragon'){nav('f3creator');return}return actionF2(id)};
 // També es pot tornar a entrar en una creació de l'àlbum.
 const renderF2=render;
-render=function(){renderF2();f3bind();f3Continuity()};
+render=function(){QuadernUI.unmount();renderF2();f3bind();f3Continuity()};
 function f3Continuity(){
  const kind=state.place;
  const latest=f3.gallery.findLast(x=>x.kind==='creature');const craft=f3.gallery.findLast(x=>x.kind==='object');
@@ -72,10 +72,12 @@ function f3Continuity(){
 
 }
 function f3Save(x){
- try{const raw=JSON.parse(localStorage.getItem(F3_KEY)||'[]');f3.gallery=f3NormalizeGallery(raw)}catch{f3.gallery=f3NormalizeGallery(f3.gallery)}
- let old=f3.gallery.findIndex(a=>a.id===x.id);if(old>=0)f3.gallery.splice(old,1);
- f3.gallery.push(x);
- try{localStorage.setItem(F3_KEY,JSON.stringify(f3.gallery))}catch(e){f3.gallery.pop();throw e}
+ // Commit storage before publishing the replacement gallery in memory.
+ const serialized=localStorage.getItem(F3_KEY);
+ const raw=serialized===null?[]:JSON.parse(serialized);
+ if(!Array.isArray(raw))throw Error('Galeria no vàlida');
+ const next=raw.slice();const old=next.findIndex(a=>a&&a.id===x.id);if(old>=0)next.splice(old,1);
+ next.push(x);localStorage.setItem(F3_KEY,JSON.stringify(next));f3.gallery=f3NormalizeGallery(next);
  remember(x.kind==='creature'?'f3-creature':x.kind==='drawing'?'f3-drawing':'f3-object');
 }
 function f3Name(v,defaultName){const name=String(v||'').trim().replace(/\s+/g,' ').slice(0,22);return name||defaultName}
@@ -83,7 +85,7 @@ function f3Message(t){const el=app.querySelector('#f3-feedback');if(el)el.textCo
 function f3NavBack(){state.history=[];nav('workshop')}
 function f3Event(act){
  if(act==='exit'){f3NavBack();return}
- if(act==='creator'||act==='draw'||act==='maker'||act==='gallery'){if(act==='draw')f3.draftData='';go(({creator:'f3creator',draw:'f3draw',maker:'f3maker',gallery:'f3gallery'})[act]);return}
+ if(act==='creator'||act==='draw'||act==='maker'||act==='gallery'){go(({creator:'f3creator',draw:'f3draw',maker:'f3maker',gallery:'f3gallery'})[act]);return}
  if(act==='new-creature'){f3.draft=newCreature3();nav('f3creator');return}
  if(act==='new-object'){f3.object=newObject3();nav('f3maker');return}
  if(act==='save-creature'||act==='save-object'){
@@ -91,16 +93,17 @@ function f3Event(act){
   try{f3Save({...obj});notify('✦ CREACIÓ DESADA!');go('f3gallery')}catch{f3Message('NO HI HA ESPAI PER DESAR. REVISA ELS DIBUIXOS ANTICS.')}return
  }
  if(act==='save-drawing'){
-  const cv=app.querySelector('#f3-canvas');if(!cv)return;
-  const img=cv.toDataURL('image/jpeg',.78);
-  let x={kind:'drawing',name:f3Name(app.querySelector('#f3-drawing-name')?.value,'EL MEU DIBUIX'),image:img,id:'dibuix-'+Date.now()};
-  try{f3Save(x);notify('✦ DIBUIX DESAT!');f3.draftData='';go('f3gallery')}catch{f3Message('NO HI HA ESPAI PER DESAR. ESBORRA ALGUN DIBUIX ANTIC.')}return
+  if(!QuadernUI.ready())return;
+  try{
+   const img=QuadernUI.exportJPEG();
+   const x={kind:'drawing',name:f3Name(app.querySelector('#f3-drawing-name')?.value,'EL MEU DIBUIX'),image:img,id:'dibuix-'+Date.now()+'-'+Math.random().toString(36).slice(2,9)};
+   f3Save(x);
+  }catch{f3Message('NO S’HA POGUT DESAR. ES DIBUIX ENCARA ÉS AQUÍ.');return}
+  QuadernUI.saved();notify('✦ DIBUIX DESAT!');go('f3gallery');return;
  }
  if(act.startsWith('delete-')){const id=act.slice(7);if(!window.confirm('VOLS ESBORRAR AQUESTA CREACIÓ?'))return;f3.gallery=f3.gallery.filter(x=>x.id!==id);try{localStorage.setItem(F3_KEY,JSON.stringify(f3.gallery))}catch{}nav('f3gallery');return}
  if(act.startsWith('edit-')){let x=f3.gallery.find(x=>x.id===act.slice(5));if(!x)return;if(x.kind==='creature'){f3.draft={...x};nav('f3creator')}else if(x.kind==='object'){f3.object={...x};nav('f3maker')}return}
- if(['brush','eraser'].includes(act)){f3.eraser=act==='eraser';f3MarkTool();return}
- if(act==='clear'){if(!window.confirm('VOLS NETEJAR EL DIBUIX?'))return;f3canvasClear();return}
- if(act==='undo'){f3Undo();return}
+
 }
 function f3bind(){
  app.querySelectorAll('[data-f3]').forEach(el=>el.addEventListener('click',()=>f3Event(el.dataset.f3)));
@@ -108,26 +111,8 @@ function f3bind(){
  app.querySelectorAll('[data-f3-color]').forEach(el=>el.addEventListener('click',()=>{const obj=state.place==='f3maker'?f3.object:f3.draft;obj[el.dataset.f3Color]=el.dataset.f3Value;f3UpdatePreview();for(let b of app.querySelectorAll(`[data-f3-color="${el.dataset.f3Color}"]`)){b.classList.toggle('chosen',b===el);b.setAttribute('aria-pressed',b===el)}}));
  if(state.place==='f3creator'){let el=app.querySelector('#f3-name');el?.addEventListener('input',()=>f3.draft.name=el.value)}
  if(state.place==='f3maker'){let el=app.querySelector('#f3-object-name');el?.addEventListener('input',()=>f3.object.name=el.value)}
- if(state.place==='f3draw')f3CanvasInit();
+ if(state.place==='f3draw')QuadernUI.mount(app.querySelector('.qm-scene'));
 }
 function f3ChoiceSelected(prop,v){app.querySelectorAll(`[data-f3-option="${prop}"]`).forEach(b=>{const a=b.dataset.f3Value===v;b.classList.toggle('active',a);b.setAttribute('aria-pressed',a)})}
 function f3UpdatePreview(){let elem=app.querySelector(state.place==='f3maker'?'#f3-object-art':'#f3-creature-art');if(elem)elem.innerHTML=state.place==='f3maker'?objectSVG3(f3.object):creatureSVG3(f3.draft);let pt=app.querySelector('#f3-powertext');if(pt)pt.textContent=powerText3(f3.object.power)}
-let f3UndoStack=[];
-function f3CanvasInit(){const c=app.querySelector('#f3-canvas');if(!c)return;const ctx=c.getContext('2d');if(!ctx)return;
- const backdrop=()=>{ctx.fillStyle='#fff9e8';ctx.fillRect(0,0,c.width,c.height)};
- const fromData=(data)=>{let image=new Image();image.onload=()=>{ctx.clearRect(0,0,c.width,c.height);ctx.drawImage(image,0,0,c.width,c.height)};image.src=data};
- if(f3.draftData)fromData(f3.draftData);else backdrop();
- f3UndoStack=[];let painting=false,last=null;
- const pt=e=>{let r=c.getBoundingClientRect();return {x:(e.clientX-r.left)*c.width/r.width,y:(e.clientY-r.top)*c.height/r.height}};
- const line=(a,b)=>{ctx.strokeStyle=f3.eraser?'#fff9e8':f3.color;ctx.lineWidth=f3.eraser?36:f3.brush;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()};
- c.addEventListener('pointerdown',e=>{if(e.button!==0&&e.pointerType==='mouse')return;e.preventDefault();if(f3UndoStack.length>=12)f3UndoStack.shift();f3UndoStack.push(ctx.getImageData(0,0,c.width,c.height));painting=true;last=pt(e);c.setPointerCapture(e.pointerId);line(last,last)});
- c.addEventListener('pointermove',e=>{if(!painting)return;e.preventDefault();const p=pt(e);line(last,p);last=p});
- for(const ev of ['pointerup','pointercancel','lostpointercapture'])c.addEventListener(ev,()=>{if(painting)f3.draftData=c.toDataURL('image/jpeg',.7);painting=false;last=null});
- app.querySelectorAll('[data-f3-ink]').forEach(b=>b.addEventListener('click',()=>{f3.color=b.dataset.f3Ink;f3.eraser=false;app.querySelectorAll('[data-f3-ink]').forEach(x=>x.classList.toggle('chosen',x===b));f3MarkTool()}));
- window.f3CanvasUndo=()=>{let prev=f3UndoStack.pop();if(prev){ctx.putImageData(prev,0,0);f3.draftData=c.toDataURL('image/jpeg',.7)}};
- window.f3CanvasClear=()=>{f3UndoStack.push(ctx.getImageData(0,0,c.width,c.height));backdrop();f3.draftData=c.toDataURL('image/jpeg',.7)};
-}
-function f3MarkTool(){let b=app.querySelector('[data-f3="eraser"]');if(b)b.setAttribute('aria-pressed',f3.eraser?'true':'false');b=app.querySelector('[data-f3="brush"]');if(b)b.setAttribute('aria-pressed',f3.eraser?'false':'true')}
-function f3Undo(){if(typeof window.f3CanvasUndo==='function')window.f3CanvasUndo()}
-function f3canvasClear(){if(typeof window.f3CanvasClear==='function')window.f3CanvasClear()}
 render();
