@@ -86,17 +86,31 @@
   }
   function mountEntry() {
     if (state.place !== 'library') { if (session) close(); return; }
-    const bar = app.querySelector('.world > .topbar');
-    if (!bar || bar.querySelector('#'+entryId)) return;
-    const group = document.createElement('div');
-    const button = document.createElement('button');
-    button.id=entryId; button.type='button'; button.className='pill';
-    button.textContent='✦ SA PLOMA MÀGICA';
-    button.style.cssText='background:#f0c77b;color:#382446;border-color:#ffe9ad;';
-    button.addEventListener('click',open);
-    group.append(button); bar.insertBefore(group,bar.lastElementChild);
+    const layer = app.querySelector('.world > .art > svg.hit-layer');
+    if (!layer || layer.querySelector('#'+entryId)) return;
+    // Coordinates in biblioteca.webp (1672 x 941), not viewport pixels.
+    const ns = 'http://www.w3.org/2000/svg';
+    const make = (tag, attrs) => {
+      const node = document.createElementNS(ns, tag);
+      for (const [k,v] of Object.entries(attrs)) node.setAttribute(k, v);
+      return node;
+    };
+    const hit = make('path', {
+      id:entryId, class:'hit', role:'button', tabindex:'0',
+      'aria-label':'SA PLOMA MÀGICA', fill:'transparent',
+      'pointer-events':'all',
+      d:'M1544 675 L1544 651 L1557 629 L1581 604 L1611 585 L1659 572 L1659 592 L1647 617 L1626 641 L1602 660 L1573 677 L1562 699 L1580 699 L1589 708 L1589 744 L1581 754 L1532 758 L1520 747 L1517 715 L1523 703 L1546 696 L1553 681 Z'
+    });
+    const title = make('title',{}); title.textContent='SA PLOMA MÀGICA'; hit.append(title);
+    hit.addEventListener('click',open);
+    hit.addEventListener('keydown',e=>{
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)open();}
+    });
+    const dot = make('g',{class:'firefly','aria-hidden':'true','pointer-events':'none'});
+    dot.append(make('circle',{cx:'1592',cy:'631',r:'20'}),make('circle',{cx:'1592',cy:'631',r:'9'}));
+    layer.append(hit,dot);
   }
-  // Match the existing render wrapper architecture. No changes to state/history or hotspots.
+  // Match existing render wrapper architecture. No changes to state/history.
   const previousRender = render;
   render = function () { const value = previousRender.apply(this,arguments); mountEntry(); return value; };
   mountEntry();
