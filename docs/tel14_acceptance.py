@@ -1,4 +1,4 @@
-"""TEL14 independent regression: full site + original artwork, real touch coordinates.
+"""TEL14 regression updated for TEL15D: full site + original artwork, real touch coordinates.
 Usage: python docs/tel14_acceptance.py http://127.0.0.1:8006/ --out /path/to/evidence
 Add --reduced for reduced motion. Requires Playwright Chromium.
 This test does not alter production files or storage outside its fresh browser context.
@@ -49,9 +49,9 @@ with sync_playwright() as pw:
   shift('next',0);observe(2);shift('next',1);observe(3);shift('next',2);observe(4);shift('next',3);observe(5);shift('next',4);observe(6);shift('next',5);ship_msg(True);ok('message persists through other discoveries; 6/6 exact copy and motor invitation')
   secret_pos('motor');wait("tel.phase==='journey'&&tel.journeyStep===0&&tel.journeyOrigin==='ship'");page.wait_for_timeout(500);assert page.evaluate('tel.journeyStep')==0;act('back');wait("tel.phase==='explore'&&tel.index===5");ship_msg(True);ok('engine starts manual journey, back retains received message')
   reset();assert not page.evaluate('tel.secrets.nau.messageReceived');observe(1);shift('next',1);observe(2);shift('next',2);observe(3);shift('next',3);observe(4);shift('next',4);observe(5);shift('next',5);assert page.evaluate('tel.found.size')==5
-  secret_pos('antenna');wait('tel.found.size===6&&tel.secrets.nau.messageReceived');fx('radio');ship_msg(True);assert page.locator('.tel-count').inner_text()=='6/6';assert page.locator('[data-action="tel-castle"]').count()==1;ok('first antenna as sixth discovery counts once; both departure paths available');page.screenshot(path=str(out/'02-ready-message.png'))
+  secret_pos('antenna');wait('tel.found.size===6&&tel.secrets.nau.messageReceived');fx('radio');ship_msg(True);assert page.locator('.tel-count').inner_text()=='6/6';assert page.locator('[data-action="tel-castle"]').count()==0;ok('first antenna as sixth discovery counts once; ship is sole departure path');page.screenshot(path=str(out/'02-ready-message.png'))
   reset();shift('prev',5);body=page.locator('.tel-sprite').bounding_box();page.touchscreen.tap(body['x']+body['width']*.55,body['y']+body['height']*.72);wait('tel.found.size===1');assert 'HEM REBUT UN MISSATGE!' in caption(),caption();secret_pos('motor');fx('motor');assert not page.evaluate('tel.secrets.nau.messageReceived');shift('next',0);observe(2);shift('next',1);observe(3);shift('next',2);observe(4);shift('next',3);observe(5);shift('next',4);observe(6);shift('next',5);secret_pos('motor');fx('motor');assert page.evaluate("tel.phase==='explore'&&!tel.secrets.nau.messageReceived&&tel.found.size===6");ok('motor blocked from travel even at 6/6 without message')
-  act('tel-castle');wait("tel.phase==='castle'&&tel.castleVeilsOpen");ok('cloud reveal remains available without radio message')
+  assert page.locator('[data-action="tel-castle"]').count()==0;page.evaluate("action('tel-castle');action('tel-journey-start');telStartJourney('castle');telStartJourney('ship')");assert page.evaluate("tel.phase==='explore'&&!tel.secrets.nau.messageReceived");secret_pos('antenna');fx('radio');ship_msg(True);secret_pos('motor');wait("tel.phase==='journey'&&tel.journeyOrigin==='ship'");ok('cloud path rejected; antenna and six discoveries required for motor departure')
   reset();shift('next',1);shift('next',2);observe(1);fx('comet');assert page.locator('.tel7-comet-dust circle').count()==9
   if mode=='normal':
    # Sample CSS animation at known times using the browser's real animation engine.

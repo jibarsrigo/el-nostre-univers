@@ -108,7 +108,9 @@ def exercise(browser, url, width, height, touch, out, offline=False):
         if i == 5:
             expect(page.locator(".tel-caption")).to_contain_text("HEM TROBAT UNA COSA MOLT ESPECIAL!")
         else:
-            expect(page.locator(".tel-caption")).to_have_text(FACTS[i])
+            expect(page.locator(".tel-caption")).to_contain_text(FACTS[i])
+            if n == 6:
+                expect(page.locator(".tel-caption")).to_contain_text("TORNA A SA NAU!")
         sky_ok = page.evaluate("""() => {
           const img = document.querySelector('.tel-opening .tel-panorama');
           const sky = document.querySelector('.tel-opening .tel-sky');
@@ -158,62 +160,26 @@ def exercise(browser, url, width, height, touch, out, offline=False):
     if touch:
         page.wait_for_timeout(15000)
     count(6)
-    castle_btn = page.locator('.tel-castle-cta [data-action="tel-castle"]')
-    expect(castle_btn).to_be_visible()
-    expect(page.locator(".tel-caption")).to_have_text("SATURN TÉ ANELLS!")
+    expect(page.locator('[data-action="tel-castle"],.tel-castle-cta,[data-action="tel-journey-start"]')).to_have_count(0)
+    expect(page.locator(".tel-count-title")).to_have_text("SECRETS")
+    expect(page.locator(".tel-caption")).to_contain_text("SATURN TÉ ANELLS!")
+    expect(page.locator(".tel-caption")).to_contain_text("TORNA A SA NAU!")
     assert before == page.locator(".tel-ring").bounding_box()
-    cb = castle_btn.bounding_box()
-    nb = page.locator(".tel-next").bounding_box()
-    assert cb["y"] > nb["y"] + 8, "castle CTA below next arrow"
-    cb_cx = cb["x"] + cb["width"] / 2
-    nb_cx = nb["x"] + nb["width"] / 2
-    assert abs(cb_cx - nb_cx) <= 36, "castle CTA centered under right arrow"
-    expect(castle_btn).to_contain_text("MIRA ENTRE")
-    expect(castle_btn).to_contain_text("ELS NÚVOLS!")
-    castle_fit = page.evaluate("""(vp) => {
-      const btn = document.querySelector('.tel-castle-cta [data-action="tel-castle"]');
-      const board = document.querySelector('.tel-board');
-      if (!btn || !board) return { ok: false, reason: 'missing' };
-      const b = btn.getBoundingClientRect();
-      const panel = board.getBoundingClientRect();
-      const twoLines = btn.innerHTML.includes('<br>');
-      const fits = b.width <= panel.width + 4 && b.bottom <= vp.h - 2 && b.right <= vp.w - 2;
-      return {
-        ok: twoLines && fits,
-        twoLines,
-        fits,
-        w: b.width,
-        h: b.height,
-        panelW: panel.width,
-        bottom: b.bottom,
-        right: b.right,
-        vpW: vp.w,
-        vpH: vp.h,
-      };
-    }""", {"w": width, "h": height})
-    assert castle_fit.get("ok"), f"TEL-15 castle btn 2-line + panel fit: {castle_fit}"
-    if width == 1180 and out:
-        page.screenshot(path=out / "tel6-castle-btn-1180.png", full_page=False)
-    act("tel-castle")
-    mid_castle = page.evaluate("""() => {
-      const el = document.querySelector('.tel-opening--castle:not(.tel-opening--veils-open) .tel-castle');
-      return el ? Number(getComputedStyle(el).opacity) : 0;
-    }""")
-    assert mid_castle >= 0.3, "castle visible under veils before open"
-    expect(page.locator(".tel-caption")).to_contain_text("HAS TROBAT EL CASTELL ENTRE ELS NÚVOLS!")
-    expect(page.locator(".tel9-castle-invite")).to_have_text("TOCA ES CASTELL PER ANAR-HI!")
-    if out and not touch:
-        page.screenshot(path=out / "telescopi-castell.png")
-    for el in page.locator(".tel-actions button, .tel-caption, .tel-ring").all():
+    ensure_discover(5)
+    count(6)
+    expect(page.locator(".tel-caption")).to_contain_text("TOCA ES MOTOR PER PARTIR!")
+    for el in page.locator(".tel-caption, .tel-ring, .tel-count-group").all():
         b = el.bounding_box()
         assert 0 <= b["x"] and b["x"] + b["width"] <= width + 1
         assert 0 <= b["y"] and b["y"] + b["height"] <= height + 1
+    motor = next(h for h in tel_cfg["secrets"]["telescope_nau"]["halos"] if h["id"] == "motor")
+    sw, sh = tel_cfg["secrets"]["telescope_nau"]["sprite"]
+    sb = page.locator(".tel-object-wrap .tel-sprite").first.bounding_box()
+    tap(sb["x"] + motor["x"] * sb["width"] / sw, sb["y"] + motor["y"] * sb["height"] / sh)
+    page.wait_for_function("tel.phase==='journey' && tel.journeyOrigin==='ship' && tel.journeyStep===0")
     assert page.evaluate("JSON.parse(localStorage.getItem('nostre-fase1-records')).telescope")
     assert page.evaluate("JSON.parse(localStorage.getItem('nostre-activitats-sessions-v1')).telescopi.completedSessionIds.length") == 1
-    # The desktop report was a clipped CTA, not simply a two-line caption.
-    # Exercise all three scenes through real taps/clicks at varied viewport sizes.
-    page.wait_for_function("tel.castleVeilsOpen")
-    act("tel-journey-start")
+    # Retain geometry checks of all three journey scenes, including PORTA01.
     def assert_journey_geometry():
         data = page.evaluate("""() => {
           const stage=document.querySelector('.stage:has(.tel9-journey)'), art=document.querySelector('.tel9-journey-art'), btn=document.querySelector('.tel9-journey-cta');
@@ -246,9 +212,9 @@ def exercise(browser, url, width, height, touch, out, offline=False):
         if step<2: act(f'tel-journey-next-{step}')
     for _ in range(3):
         act('back')
-    page.wait_for_function("tel.phase==='castle'")
-    act("tel-replay")
-    count(0)
+    page.wait_for_function("tel.phase==='explore' && tel.index===5")
+    count(6)
+    assert page.evaluate("tel.secrets.nau.messageReceived")
     act("back")
     expect(page.locator('[data-action="telescope-go"]' if touch else '[data-hotspot="telescope"]')).to_be_visible()
     assert not errors, errors

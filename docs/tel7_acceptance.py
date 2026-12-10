@@ -126,13 +126,13 @@ with sync_playwright() as pw:
   for m in page.locator('.tel7-moon').all():
    b=m.bounding_box();assert b and b['width']>=8;xx=(b['x']+b['width']/2-opening['x'])/opening['width'];yy=(b['y']+b['height']/2-opening['y'])/opening['height'];assert ((xx-.5)/.4)**2+((yy-.5)/.4)**2<1,(xx,yy)
   shot('06-jupiter-llunes');ok('Jupiter growth, return, four moons inside central aperture')
-  act('tel-castle');wait("tel.phase==='castle' && tel.castleVeilsOpen");assert 'HAS TROBAT EL CASTELL ENTRE ELS NÚVOLS!' in page.locator('.tel-caption').inner_text();assert 'TOCA ES CASTELL PER ANAR-HI!' in page.locator('.tel-caption').inner_text();assert page.locator('[data-tel7-fx]').count()==0;assert page.evaluate("JSON.parse(localStorage.getItem('nostre-fase1-records')).telescope");shot('09-castell');ok('castle and progress recording, previous effect cleared')
-  act('tel-replay');wait("tel.phase==='explore'&&tel.found.size===0");assert page.evaluate('tel.secrets.lluna.marked.size===0 && tel.secrets.rosset.lit.size===0');observe(1);page.wait_for_timeout(850 if not a.reduced else 30);secret('c0');go(1);go(0,'prev');assert page.locator('.tel7-crater-marked').count()==1;ok('replay resets marks, revisit retains marks in session')
+  assert page.locator('[data-action="tel-castle"]').count()==0;assert 'TORNA A SA NAU!' in page.locator('.tel-caption').inner_text();go(5);secret('motor');wait("tel.phase==='journey' && tel.journeyOrigin==='ship'");assert page.locator('[data-tel7-fx]').count()==0;assert page.evaluate("JSON.parse(localStorage.getItem('nostre-fase1-records')).telescope");shot('09-viaje');ok('ship-only journey and progress recording, previous effect cleared')
+  act('home');wait("state.place==='map'");open_tel();assert page.evaluate('tel.secrets.lluna.marked.size===0 && tel.secrets.rosset.lit.size===0');observe(1);page.wait_for_timeout(850 if not a.reduced else 30);secret('c0');go(1);go(0,'prev');assert page.locator('.tel7-crater-marked').count()==1;ok('replay resets marks, revisit retains marks in session')
   go(1);observe(2);effect('rings');act('home');wait("state.place==='map'");assert page.evaluate('!tel.subAnim && !tel.reactAnim && !tel.shiftBusy');ok('home during effect cleans animation state')
   open_tel();observe(1);go(1);observe(2);effect('rings');act('back');wait("state.place==='tower'");assert page.evaluate('!tel.subAnim && !tel.reactAnim && !tel.shiftBusy');ok('back during effect cleans animation state')
   open_tel();observe(1)
   for i in range(1,6):go(i);observe(i+1)
-  act('tel-castle');wait("tel.phase==='castle'&&tel.castleVeilsOpen");ok('six discoveries and castle without optional secret taps')
+  assert page.locator('[data-action="tel-castle"]').count()==0;secret('motor');effect('motor');assert page.evaluate("tel.phase==='explore'&&!tel.secrets.nau.messageReceived");secret('antenna');effect('radio');secret('motor');wait("tel.phase==='journey'&&tel.journeyOrigin==='ship'");ok('six discoveries plus radio unlock ship journey without optional secret taps')
   assert not result['errors'],result['errors']
   required=[cfg['panorama'],cfg['ocular'],cfg['ui']['destell'],cfg['castell']['revealAsset'],*[d['asset'] for d in cfg['discovers']]]
   if a.offline:

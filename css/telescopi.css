@@ -16,6 +16,12 @@
   padding: 66px 10px 12px;
   overflow: hidden;
 }
+/* TEL15B: an explicit, stationary scene grid, independent of generated content. */
+.scene.tel-panel-scene {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  isolation: isolate;
+}
 .stage:has(.tel-game) {
   width: min(1120px, 98%);
   height: 100%;
@@ -24,12 +30,41 @@
   background-color: #201537;
   background-image: radial-gradient(circle at 40% 25%, #433069, #201537 80%);
   isolation: isolate;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
+  grid-area: 1 / 1;
+  z-index: 1;
+}
+/* TEL15B: real DOM sibling, not ::after. The room must never be exposed
+   when the primary stage background alone is lost. No hit targets here. */
+.scene.tel-panel-scene > .tel-panel-shield {
+  display: block;
+  position: relative;
+  grid-area: 1 / 1;
+  align-self: stretch;
+  justify-self: center;
+  width: min(1120px, 98%);
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
+  border: 6px solid transparent;
+  border-radius: 28px;
+  background-color: #201537;
+  background-image: radial-gradient(circle at 40% 25%, #433069, #201537 80%);
+  background-origin: padding-box;
+  background-clip: padding-box;
+  opacity: 1;
+  visibility: visible;
+  z-index: 0;
+  pointer-events: none;
+}
+@media (max-width: 680px) {
+  .scene.tel-panel-scene > .tel-panel-shield { border-width: 3px; }
 }
 .tel-game {
   display: grid;
-  grid-template-rows: minmax(0, 1fr) auto 66px;
+  /* TEL15D-QA: reserve caption space from the formerly empty actions row.
+     A new hint must not resize the ocular or its animated sprite. */
+  grid-template-rows: minmax(0, 1fr) clamp(100px, 10.6vw, 126px);
   align-items: center;
   justify-items: center;
   gap: 5px;
@@ -201,33 +236,19 @@
 .tel-arrow[aria-disabled="true"] { opacity: 0.55; pointer-events: none; }
 .tel-prev { left: 5%; }
 .tel-next { right: 5%; }
-.tel-castle-cta {
-  position: absolute;
-  left: calc(100% - 5% - clamp(27px, 3vw, 40px));
-  top: calc(50% + clamp(46px, 6.5vw, 58px));
-  transform: translate(-50%, 0);
-  z-index: 5;
-  display: flex;
-  justify-content: center;
-  max-width: min(122px, 28cqw);
-}
-.tel-castle-cta .tel-castle-btn {
-  white-space: normal;
-  max-width: clamp(84px, 10.5vw, 122px);
-  line-height: 1.12;
-  text-align: center;
-  font-size: clamp(12px, 1.35vw, 16px);
-  padding: 6px 8px;
-}
-.tel-shift-layer .tel-panorama { width: 340%; height: 142%; }
-.tel-opening--shift .tel-sky { background: #0a0618; }
 .tel-story, .tel-actions { display: flex; justify-content: center; align-items: center; gap: 12px; }
-.tel-game:has(.tel-castle-cta) .tel-actions { min-height: 0; visibility: hidden; height: 0; overflow: hidden; margin: 0; padding: 0; }
+.tel-game > .tel-story { align-self: start; max-width: 100%; min-width: 0; }
+.tel-game > .tel-actions { display: none; }
 .tel-caption {
   margin: 0; padding: 9px 18px; border: 3px solid #d6ae5d; border-radius: 16px;
   background: #fff3da; color: #34243b; font-size: clamp(18px, 2.2vw, 28px); font-weight: bold;
 }
-.tel-count { color: #fff1d2; font-weight: bold; font-variant-numeric: tabular-nums; }
+.tel-count-group {
+  display: flex; flex-direction: column; align-items: center;
+  flex: 0 0 auto; gap: 3px; min-width: 5.2em; color: #fff1d2; line-height: 1.1;
+}
+.tel-count-title { font-size: clamp(14px, 1.5vw, 19px); font-weight: bold; }
+.tel-count { color: #fff1d2; font-size: clamp(18px, 2.4vw, 27px); font-weight: bold; font-variant-numeric: tabular-nums; }
 
 .tel-actions button { min-width: max-content; white-space: nowrap; }
 
@@ -604,6 +625,13 @@
   outline: 2px solid #fff4ad;
   outline-offset: 2px;
 }
+
+/* TEL15D: repaint positions, not independently animated layers (Lenovo fullscreen). */
+.tel-opening--paint-shift::after { display: none; }
+.tel-opening--paint-shift .tel-shift-pane,
+.tel-opening--paint-shift .tel-panorama { will-change: auto; }
+.tel-opening--paint-shift .tel-shift-layer * { animation: none !important; transition: none !important; }
+.tel-paint-reflection { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
 
 /* SA PORTA MÀGICA — the same camera and cover crop for original art and hotspot. */
 .tel-porta-flight { position:absolute; inset:0; transform-origin:var(--porta-origin-x,50%) var(--porta-origin-y,50%); }

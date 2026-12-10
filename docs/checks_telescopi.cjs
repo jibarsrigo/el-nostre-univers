@@ -73,6 +73,7 @@ const ctx = vm.createContext({
   ResizeObserver: class { observe() {} },
   setTimeout(cb, ms) { if (ms >= 5000) return; cb(); },
   clearTimeout() {},
+  performance: { now: () => 1000 },
   Promise,
   Math,
   JSON,
@@ -110,12 +111,25 @@ async function checkSession(withCatalog) {
     assert.equal(run('tel.found.size'), i + 1);
     run('action("tel-next")');
   }
-  assert(telBtnTextNorm(root.innerHTML).includes('MIRA ENTRE ELS NÚVOLS!'));
-  run('action("tel-castle"); action("tel-castle"); render();');
-  assert(root.innerHTML.includes('HAS TROBAT EL CASTELL ENTRE ELS NÚVOLS!'));
+  run('render();');
+  assert(root.innerHTML.includes('SECRETS'));
+  assert(root.innerHTML.includes('6/6'));
+  assert(!root.innerHTML.includes('data-action="tel-castle"'));
+  assert(root.innerHTML.includes('TORNA A SA NAU!'));
+  run('action("tel-castle"); action("tel-journey-start"); telStartJourney("castle"); telStartJourney("ship");');
+  assert.equal(run('tel.phase'), 'explore');
+  run('action("tel-prev"); action("tel-secret--motor");');
+  assert.equal(run('tel.phase'), 'explore', 'radio message required even with six secrets');
+  run('action("tel-secret--antenna"); action("tel-secret--motor");');
+  assert.equal(run('tel.phase'), 'journey');
+  assert.equal(run('tel.journeyOrigin'), 'ship');
+  assert(root.innerHTML.includes('COMENÇA ES VIATGE!'));
+  run('action("back"); action("tel-secret--motor");');
+  assert.equal(run('tel.phase'), 'journey');
   assert(JSON.parse(store.get('nostre-fase1-records')).telescope);
   assert.equal(JSON.parse(store.get('nostre-activitats-sessions-v1')).telescopi.completedSessionIds.length, 1);
-  await run('action("tel-replay")');
+  run('action("back"); action("back"); hotspot("telescope");');
+  await run('action("tel-prep-begin")');
   assert(root.innerHTML.includes('0/6'));
 }
 
@@ -303,10 +317,11 @@ function checkNauRepeatSpriteLayer() {
   assert(!/wrap\.animate\(seq/.test(src), 'TEL-16: do not animate object-wrap transform');
 }
 
-function checkCastleBtnTwoLines() {
+function checkSecretCounterAndPaint() {
   const css = fs.readFileSync('css/telescopi.css', 'utf8');
-  assert(css.includes('.tel-castle-btn'), 'castle CTA button class');
-  assert(css.includes('white-space: normal'), 'castle CTA allows two lines');
+  assert(css.includes('.tel-count-group') && css.includes('.tel-count-title'));
+  assert(!css.includes('.tel-castle-cta'), 'no obsolete cloud CTA');
+  assert(run('telPaintShiftEnabled()'), 'paint is the only shift motor');
 }
 
 function checkFirstDiscoveryObserve() {
@@ -324,7 +339,7 @@ function checkFirstDiscoveryObserve() {
   checkTel13NauMessage();
   checkSkyCss();
   checkShiftPanelOpaque();
-  checkCastleBtnTwoLines();
+  checkSecretCounterAndPaint();
   checkNauRepeatSpriteLayer();
   checkShiftAnimGenIndependent();
   checkSecretProximityPick();
