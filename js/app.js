@@ -47,6 +47,7 @@ function nav(place){state.place=place;state.step=0;render()}
 function go(id){state.previous=state.place;state.history.push(state.place);nav(id)}
 function leaveTo(place){const idx=state.history.lastIndexOf(place);if(idx>=0)state.history=state.history.slice(0,idx);state.previous=state.place;nav(place)}
 const NAV_PARENT={
+  mapstudy:'tower',
   jocsMaquinaFrases:'monsterHub',
   jocsMonstreMenja:'monsterHub',
   monsterHub:'library',
@@ -135,7 +136,15 @@ function atticView(){if(typeof llibresXiuxiuegenAtticScene==='function')return l
 function letterView(){return sceneFrame(`<h2>✉️ LA CARTA MISTERIOSA</h2><div class="scroll"><p>HOLA, EXPLORADORA!</p><p>HE VIST UNA PORTA MOLT PETITA.</p><p>LA CERCAM?</p></div><div class="actions">${B('🚪 CERCAM LA PORTA','secret-door')}${B('← BIBLIOTECA','back')}</div>`,'biblioteca')}
 function boxView(){return sceneFrame(`<h2>🎁 LA CAIXA DE LES SORPRESES</h2><div class="drawer"><div class="inside">${state.step?'🌈 🦋 ✨':'🎁'}</div></div><p>${state.step?'UNA PAPALLONA DE COLORS!':'QUÈ HI TROBAREM?'}</p><div class="actions">${state.step?B('🦋 VISCA!','finish-atelier'):A('OBRIM LA CAIXA')}${B('← TALLER','back')}</div>`,'taller')}
 function stairsView(){return sceneFrame(`<h2>🌀 LES ESCALES</h2><div class="stair">🌀🏰</div><p>ON ENS PORTARAN?</p><div class="actions">${B('🦉 SEGUIM EL MUSSOL','owl-go')}${B('🔭 VEIM EL CEL','telescope-go')}${B('← TORRE','back')}</div>`,'torre')}
-function mapView(){return sceneFrame(`<h2>🗺️ EL MAPA MISTERIÓS</h2><div class="portal"><img src="${IMG('mapa')}" alt="Mapa del món fantàstic"></div><p>TRES LLOCS PER EXPLORAR!</p><div class="actions">${B('📖 LLEGIM!','library-go')}${B('🎨 INVENTEM!','workshop-go')}${B('← TORRE','back')}</div>`,'torre')}
+/* MAPA-07: same-origin activity document; isolate its CSS, SVG ids and timers. */
+function mapView(){return `<div style="position:relative;width:100%;height:100%;background:#272034"><iframe data-mapa07-frame title="LES GRANS EXPEDICIONS" src="grans-expedicions.html?v=mapa101" style="position:absolute;inset:0;width:100%;height:100%;border:0;display:block"></iframe><button type="button" class="pill" data-action="back" data-mapa07-back style="position:absolute;z-index:2;top:8px;left:8px">← TORNAR</button></div>`}
+window.addEventListener('message',function(event){
+  if(state.place!=='mapstudy'||event.origin!==location.origin)return;
+  const frame=app.querySelector('[data-mapa07-frame]');
+  if(!frame||event.source!==frame.contentWindow)return;
+  if(event.data==='nostre:mapa:ready:v1'){const fallback=app.querySelector('[data-mapa07-back]');if(fallback)fallback.hidden=true;}
+  else if(event.data==='nostre:mapa:exit:v1')leaveTo('tower');
+});
 function crystalView(){return sceneFrame(`<h2>🔮 LA BOLA MÀGICA</h2><div class="portal"><div class="door">${state.step?'🌟':'🔮'}</div></div><p>${state.step?'UNA ESTRELLA ENS GUIA!':'VEUS UNA LLUM A DINS?'}</p><div class="actions">${state.step?B('✨ RECORDAM LA LLUM','finish-crystal'):A('TOCA LA BOLA')} ${B('← TORNAR','back')}</div>`,'torre')}
 function atelierView(){return sceneFrame(`<h2>🎨 EL RACÓ DEL TALLER</h2><div class="drawer" style="background:linear-gradient(145deg,#8e5d7d,#432b73)"><div class="inside">${state.step===0?'🎨 🖌️ 🌈':state.step===1?'💛 💜 💙':'✨ 🎨 ✨'}</div></div><p>${state.step===0?'QUÈ PODEM INVENTAR?':state.step===1?'QUINS COLORS TAN BONICS!':'HEM OMPLERT EL TALLER DE COLORS!'}</p><div class="actions">${state.step<2?A(state.step?'PINTAM!':'OBRIM LES PINTURES'):B('✨ QUINA MERAVELLA!','finish-atelier')} ${B('← TALLER','back')}</div><small class="hint">EL TALLER CREATIU COMPLET ARRIBARÀ A LA FASE 3</small>`,'taller')}
 function dragonView(){return sceneFrame(`<h2>🐉 EL PETIT DRAC</h2><div class="owl">🐉</div><p>${state.step?'EL DRAC ENS HA VIST!':'MIRA QUI ENS ESPERA!'}</p><div class="actions">${state.step?B('⭐ BON DIA, DRAC!','finish-dragon'):A('SALUDEM EL DRAC')} ${B('← TALLER','back')}</div>`,'taller')}

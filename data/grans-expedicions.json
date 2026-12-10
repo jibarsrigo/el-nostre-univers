@@ -1,0 +1,1184 @@
+{
+  "_LEEME_sceneArt": "MAPA-08C: fons independents, coordenades pròpies 1600×900; no modificar les del mapa.",
+  "sceneArtFuture": {
+    "bassa": "imagenes/mapa-expedicions/mapa-bassa-detall.webp",
+    "bosque": "imagenes/mapa-expedicions/mapa-bosc-detall.webp",
+    "jardin": "imagenes/mapa-expedicions/mapa-jardi-detall.webp",
+    "cova": "imagenes/mapa-expedicions/mapa-cova-detall.webp"
+  },
+  "version": "mapa10",
+  "designSize": [
+    1600,
+    900
+  ],
+  "artSize": [
+    2400,
+    1350
+  ],
+  "background": "imagenes/mapa-expedicions/mapa-expedicions-vall.webp",
+  "nodes": {
+    "campament": {
+      "label": "ES CAMPAMENT",
+      "hit": [
+        175,
+        620,
+        325,
+        170
+      ],
+      "anchor": [
+        365,
+        765
+      ],
+      "priority": "P0"
+    },
+    "bosc": {
+      "label": "ES BOSC SECRET",
+      "hit": [
+        95,
+        170,
+        210,
+        165
+      ],
+      "anchor": [
+        236,
+        335
+      ],
+      "priority": "P2"
+    },
+    "cascada": {
+      "label": "SA CASCADA",
+      "hit": [
+        565,
+        126,
+        235,
+        222
+      ],
+      "anchor": [
+        469,
+        302
+      ],
+      "priority": "P0"
+    },
+    "cova": {
+      "label": "SA COVA",
+      "hit": [
+        870,
+        155,
+        192,
+        155
+      ],
+      "anchor": [
+        955,
+        304
+      ],
+      "priority": "P2"
+    },
+    "pont": {
+      "label": "ES PONT",
+      "hit": [
+        640,
+        477,
+        266,
+        84
+      ],
+      "anchor": [
+        789,
+        527
+      ],
+      "priority": "P1"
+    },
+    "bassa": {
+      "label": "SA BASSA",
+      "hit": [
+        1100,
+        360,
+        260,
+        103
+      ],
+      "anchor": [
+        1090,
+        477
+      ],
+      "priority": "P0"
+    },
+    "jardi": {
+      "label": "ES JARDÍ",
+      "hit": [
+        1150,
+        551,
+        233,
+        128
+      ],
+      "anchor": [
+        1096,
+        775
+      ],
+      "priority": "P0"
+    },
+    "arbre": {
+      "label": "S’ARBRE GRAN",
+      "hit": [
+        1318,
+        87,
+        205,
+        151
+      ],
+      "anchor": [
+        1328,
+        245
+      ],
+      "priority": "P2"
+    }
+  },
+  "junctions": {
+    "oest": [
+      593,
+      558
+    ],
+    "est": [
+      944,
+      547
+    ]
+  },
+  "edges": [
+    {
+      "a": "campament",
+      "b": "oest",
+      "points": [
+        [
+          365,
+          765
+        ],
+        [
+          390,
+          750
+        ],
+        [
+          431,
+          746
+        ],
+        [
+          451,
+          730
+        ],
+        [
+          450,
+          697
+        ],
+        [
+          442,
+          670
+        ],
+        [
+          452,
+          648
+        ],
+        [
+          480,
+          616
+        ],
+        [
+          520,
+          598
+        ],
+        [
+          555,
+          574
+        ],
+        [
+          593,
+          558
+        ]
+      ],
+      "magicSegments": []
+    },
+    {
+      "a": "oest",
+      "b": "pont",
+      "points": [
+        [
+          593,
+          558
+        ],
+        [
+          624,
+          552
+        ],
+        [
+          651,
+          539
+        ],
+        [
+          690,
+          524
+        ],
+        [
+          736,
+          520
+        ],
+        [
+          789,
+          527
+        ]
+      ],
+      "magicSegments": []
+    },
+    {
+      "a": "pont",
+      "b": "est",
+      "points": [
+        [
+          789,
+          527
+        ],
+        [
+          835,
+          531
+        ],
+        [
+          874,
+          536
+        ],
+        [
+          912,
+          546
+        ],
+        [
+          944,
+          547
+        ]
+      ],
+      "magicSegments": []
+    },
+    {
+      "a": "oest",
+      "b": "bosc",
+      "points": [
+        [
+          593,
+          558
+        ],
+        [
+          566,
+          548
+        ],
+        [
+          548,
+          530
+        ],
+        [
+          530,
+          507
+        ],
+        [
+          516,
+          476
+        ],
+        [
+          484,
+          441
+        ],
+        [
+          432,
+          411
+        ],
+        [
+          369,
+          391
+        ],
+        [
+          319,
+          374
+        ],
+        [
+          279,
+          353
+        ],
+        [
+          236,
+          335
+        ]
+      ],
+      "magicSegments": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "a": "bosc",
+      "b": "cascada",
+      "points": [
+        [
+          236,
+          335
+        ],
+        [
+          276,
+          350
+        ],
+        [
+          320,
+          340
+        ],
+        [
+          364,
+          324
+        ],
+        [
+          412,
+          300
+        ],
+        [
+          448,
+          284
+        ],
+        [
+          469,
+          302
+        ]
+      ],
+      "magicSegments": []
+    },
+    {
+      "a": "est",
+      "b": "jardi",
+      "points": [
+        [
+          944,
+          547
+        ],
+        [
+          969,
+          560
+        ],
+        [
+          999,
+          575
+        ],
+        [
+          1017,
+          603
+        ],
+        [
+          1025,
+          635
+        ],
+        [
+          1034,
+          666
+        ],
+        [
+          1044,
+          700
+        ],
+        [
+          1058,
+          740
+        ],
+        [
+          1096,
+          775
+        ]
+      ],
+      "magicSegments": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "a": "est",
+      "b": "bassa",
+      "points": [
+        [
+          944,
+          547
+        ],
+        [
+          973,
+          526
+        ],
+        [
+          995,
+          506
+        ],
+        [
+          1012,
+          481
+        ],
+        [
+          1037,
+          468
+        ],
+        [
+          1064,
+          476
+        ],
+        [
+          1090,
+          477
+        ]
+      ],
+      "magicSegments": [
+        2
+      ]
+    },
+    {
+      "a": "bassa",
+      "b": "cova",
+      "points": [
+        [
+          1090,
+          477
+        ],
+        [
+          1067,
+          453
+        ],
+        [
+          1033,
+          431
+        ],
+        [
+          1019,
+          404
+        ],
+        [
+          996,
+          376
+        ],
+        [
+          972,
+          348
+        ],
+        [
+          947,
+          329
+        ],
+        [
+          955,
+          304
+        ]
+      ],
+      "magicSegments": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "a": "cova",
+      "b": "arbre",
+      "points": [
+        [
+          955,
+          304
+        ],
+        [
+          1001,
+          311
+        ],
+        [
+          1053,
+          305
+        ],
+        [
+          1105,
+          294
+        ],
+        [
+          1158,
+          282
+        ],
+        [
+          1200,
+          275
+        ],
+        [
+          1241,
+          255
+        ],
+        [
+          1283,
+          246
+        ],
+        [
+          1328,
+          245
+        ]
+      ],
+      "magicSegments": [
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "water": {
+    "source": {
+      "hit": [
+        615,
+        135,
+        150,
+        185
+      ],
+      "center": [
+        700,
+        232
+      ]
+    },
+    "bassa": {
+      "hit": [
+        1000,
+        426,
+        110,
+        93
+      ],
+      "center": [
+        1051,
+        475
+      ],
+      "path": "M 992 340 Q 968 353 929 365 Q 920 379 966 394 Q 985 408 989 429 Q 1004 443 1043 448 Q 1064 453 1092 454"
+    },
+    "jardi": {
+      "hit": [
+        1101,
+        480,
+        118,
+        73
+      ],
+      "center": [
+        1156,
+        520
+      ],
+      "path": "M 1196 476 Q 1183 488 1158 493 Q 1118 505 1122 523 Q 1134 540 1157 553"
+    },
+    "pondShape": "M 1128 386 Q 1151 371 1180 374 Q 1214 378 1246 373 Q 1295 375 1324 393 Q 1333 410 1313 428 Q 1278 443 1233 446 Q 1198 446 1164 440 Q 1135 436 1118 423 Q 1108 406 1128 386 Z",
+    "wateringCan": {
+      "hit": [
+        1375,
+        649,
+        89,
+        80
+      ],
+      "center": [
+        1420,
+        686
+      ]
+    },
+    "gardenPlots": [
+      [
+        1221,
+        641
+      ],
+      [
+        1287,
+        653
+      ],
+      [
+        1350,
+        605
+      ],
+      [
+        1444,
+        581
+      ]
+    ],
+    "secret": {
+      "hit": [
+        700,
+        55,
+        100,
+        75
+      ],
+      "center": [
+        746,
+        93
+      ]
+    },
+    "pondArt": {
+      "asset": "imagenes/mapa-expedicions/mapa-expedicions-bassa-plena.webp",
+      "box": [
+        1020,
+        315,
+        460,
+        180
+      ]
+    },
+    "gates": {
+      "bassa": {
+        "center": [
+          1046,
+          453
+        ],
+        "angle": -32
+      },
+      "jardi": {
+        "center": [
+          1161,
+          500
+        ],
+        "angle": -28
+      }
+    }
+  },
+  "heroAsset": "imagenes/personatges/personatge-guineu.webp",
+  "nature": {
+    "pond": {
+      "viewBox": [
+        0,
+        0,
+        1600,
+        900
+      ],
+      "stages": [
+        {
+          "asset": "imagenes/mirador-bosc/mirador-capgros.webp",
+          "name": "CAPGRÒS",
+          "line": "MIRA! UN CAPGRÒS NEDA DINS SA BASSA!",
+          "hit": [
+            589,
+            465,
+            283,
+            130
+          ],
+          "box": [
+            605,
+            405,
+            250,
+            250
+          ]
+        },
+        {
+          "asset": "imagenes/mirador-bosc/mirador-capgros-potes.webp",
+          "name": "CAPGRÒS AMB POTES",
+          "line": "LI HAN SORTIT POTES!",
+          "hit": [
+            579,
+            450,
+            301,
+            146
+          ],
+          "box": [
+            597,
+            385,
+            265,
+            265
+          ]
+        },
+        {
+          "asset": "imagenes/mirador-bosc/mirador-granota-jove.webp",
+          "name": "GRANOTA JOVE",
+          "line": "JA PAREIX UNA GRANOTA! ENCARA TÉ COA.",
+          "hit": [
+            605,
+            413,
+            249,
+            182
+          ],
+          "box": [
+            554,
+            344,
+            280,
+            280
+          ]
+        },
+        {
+          "asset": "imagenes/mirador-bosc/mirador-granota.webp",
+          "name": "GRANOTA",
+          "line": "JA ÉS UNA GRANOTA! MIRA COM BOTA!",
+          "hit": [
+            1095,
+            491,
+            240,
+            209
+          ],
+          "box": [
+            996,
+            392,
+            320,
+            320
+          ]
+        }
+      ],
+      "mapBox": [
+        1265,
+        419,
+        45,
+        45
+      ],
+      "background": "imagenes/mapa-expedicions/mapa-bassa-detall.webp"
+    },
+    "garden": {
+      "viewBox": [
+        0,
+        0,
+        1600,
+        900
+      ],
+      "plants": [
+        "imagenes/mirador-bosc/mirador-planta-petita.webp",
+        "imagenes/mirador-bosc/mirador-planta-capolls.webp",
+        "imagenes/mirador-bosc/mirador-planta-florida.webp"
+      ],
+      "insects": [
+        "imagenes/mirador-bosc/mirador-eruga.webp",
+        "imagenes/mirador-bosc/mirador-crisalide.webp",
+        "imagenes/mirador-bosc/mirador-papallona-blava.webp",
+        "imagenes/mirador-bosc/mirador-papallona-lila.webp",
+        "imagenes/mirador-bosc/mirador-papallona-taronja.webp"
+      ],
+      "plantBox": [
+        1361,
+        289,
+        196,
+        196
+      ],
+      "potHit": [
+        1400,
+        465,
+        110,
+        110
+      ],
+      "canHit": [
+        1155,
+        455,
+        270,
+        205
+      ],
+      "plantHit": [
+        1370,
+        290,
+        185,
+        225
+      ],
+      "insectBox": [
+        1060,
+        248,
+        200,
+        200
+      ],
+      "insectHit": [
+        1060,
+        248,
+        200,
+        200
+      ],
+      "mapPlantBox": [
+        1452,
+        550,
+        130,
+        130
+      ],
+      "mapButterflyBox": [
+        1358,
+        560,
+        48,
+        48
+      ],
+      "background": "imagenes/mapa-expedicions/mapa-jardi-detall.webp",
+      "insectBoxes": [
+        [
+          870,
+          310,
+          185,
+          185
+        ],
+        [
+          1440,
+          180,
+          145,
+          145
+        ],
+        [
+          1015,
+          165,
+          190,
+          190
+        ]
+      ],
+      "insectHits": [
+        [
+          870,
+          310,
+          185,
+          185
+        ],
+        [
+          1450,
+          180,
+          125,
+          155
+        ],
+        [
+          1015,
+          165,
+          190,
+          190
+        ]
+      ],
+      "plantBoxes": [
+        [
+          1362,
+          289,
+          196,
+          196
+        ],
+        [
+          1361,
+          289,
+          196,
+          196
+        ],
+        [
+          1361,
+          289,
+          196,
+          196
+        ]
+      ]
+    },
+    "nest": {
+      "background": "imagenes/mirador-bosc/mirador-raco-niu.webp",
+      "twigs": "imagenes/mirador-bosc/mirador-rametes.webp",
+      "bird": "imagenes/mirador-bosc/mirador-ocell-posat.webp",
+      "flight": "imagenes/mirador-bosc/mirador-ocell-volant.webp",
+      "stages": [
+        "imagenes/mirador-bosc/mirador-niu-construccio.webp",
+        "imagenes/mirador-bosc/mirador-niu-acabat.webp",
+        "imagenes/mirador-bosc/mirador-niu-ous.webp",
+        "imagenes/mirador-bosc/mirador-niu-eclosio.webp",
+        "imagenes/mirador-bosc/mirador-niu-pollets.webp"
+      ],
+      "collections": [
+        {
+          "node": "campament",
+          "name": "ES CAMPAMENT",
+          "box": [
+            397,
+            644,
+            100,
+            100
+          ],
+          "hit": [
+            400,
+            699,
+            94,
+            53
+          ]
+        },
+        {
+          "node": "bosc",
+          "name": "ES BOSC",
+          "box": [
+            257,
+            286,
+            100,
+            100
+          ],
+          "hit": [
+            260,
+            341,
+            94,
+            53
+          ]
+        },
+        {
+          "node": "pont",
+          "name": "ES PONT",
+          "box": [
+            894,
+            492,
+            100,
+            100
+          ],
+          "hit": [
+            897,
+            547,
+            94,
+            53
+          ]
+        }
+      ],
+      "nestBox": [
+        480,
+        8,
+        560,
+        373.3333
+      ],
+      "nestHit": [
+        500,
+        141,
+        520,
+        230
+      ],
+      "birdBox": [
+        985,
+        100,
+        260,
+        260
+      ],
+      "birdHit": [
+        995,
+        143,
+        245,
+        210
+      ],
+      "twigsBox": [
+        525,
+        220,
+        220,
+        220
+      ],
+      "twigsHit": [
+        530,
+        345,
+        210,
+        89
+      ],
+      "mapNestBox": [
+        1355,
+        75,
+        105,
+        70
+      ],
+      "mapBirdBox": [
+        1455,
+        87,
+        56,
+        56
+      ]
+    },
+    "life": {
+      "dragonfly": {
+        "asset": "imagenes/mirador-bosc/mirador-libellula.webp",
+        "box": [
+          522,
+          365,
+          74,
+          74
+        ],
+        "label": "LIBÈL·LULA",
+        "line": "MIRA COM VOLA SA LIBÈL·LULA!"
+      },
+      "hedgehog": {
+        "asset": "imagenes/mirador-bosc/mirador-erico.webp",
+        "alternate": "imagenes/mirador-bosc/mirador-erico-bolla.webp",
+        "box": [
+          241,
+          375,
+          76,
+          76
+        ],
+        "label": "ERIÇÓ",
+        "line": "S’ERIÇÓ S’HA FET UNA BOLLA!"
+      },
+      "frog": {
+        "sprite": "frogOnMap",
+        "box": [
+          1265,
+          419,
+          45,
+          45
+        ],
+        "label": "GRANOTA",
+        "line": "MIRA COM BOTA SA GRANOTA!"
+      },
+      "butterfly": {
+        "sprite": "butterflyOnMap",
+        "box": [
+          1358,
+          560,
+          48,
+          48
+        ],
+        "label": "PAPALLONA",
+        "line": "SA PAPALLONA BALLA!"
+      },
+      "bird": {
+        "sprite": "birdOnMap",
+        "box": [
+          1455,
+          87,
+          56,
+          56
+        ],
+        "label": "OCELLET",
+        "line": "S’OCELLET FA UNA VOLTA!"
+      }
+    }
+  },
+  "heroWalkAsset": "imagenes/mapa-expedicions/mapa-rosset-caminant.webp",
+  "heroWalkAspect": 1.3740458015267176,
+  "secrets": {
+    "cova": {
+      "viewBox": [
+        0,
+        0,
+        1600,
+        900
+      ],
+      "center": [
+        1300,
+        287
+      ],
+      "radius": 95,
+      "symbol": "sol",
+      "title": "QUÈ BRILLA DINS SA COVA?",
+      "hint": "MIRA SA PARET DE ROCA DE SA DRETA!",
+      "found": "HAS TROBAT ES SÍMBOL DES SOL!",
+      "intro": "MOU ES FANALET PER SA COVA. HI HA UN SECRET!",
+      "background": "imagenes/mapa-expedicions/mapa-cova-detall.webp",
+      "markSize": 156,
+      "beamRadius": 235,
+      "lensRadius": 170
+    },
+    "bosc": {
+      "viewBox": [
+        0,
+        0,
+        1600,
+        900
+      ],
+      "center": [
+        1088,
+        403
+      ],
+      "radius": 95,
+      "symbol": "fulla",
+      "title": "SECRETS DES BOSC",
+      "hint": "MIRA SA SOCA DE S’ARBRE DE SA DRETA!",
+      "found": "HAS TROBAT ES SÍMBOL DE SA FULLA!",
+      "intro": "PASSA SA LUPA PER DAMUNT ES BOSC!",
+      "background": "imagenes/mapa-expedicions/mapa-bosc-detall.webp",
+      "markSize": 156,
+      "beamRadius": 235,
+      "lensRadius": 170
+    },
+    "campament": {
+      "viewBox": [
+        65,
+        520,
+        480,
+        270
+      ],
+      "center": [
+        250,
+        740
+      ],
+      "radius": 36,
+      "title": "ES TRESOR AMAGAT",
+      "intro": "HEM TROBAT SES TRES PISTES! TOCA ES MAPA DAMUNT SA SOCA!"
+    }
+  },
+  "emblems": {
+    "sol": "imagenes/mapa-expedicions/mapa-simbol-sol.webp",
+    "fulla": "imagenes/mapa-expedicions/mapa-simbol-fulla.webp",
+    "cristall": "imagenes/mapa-expedicions/mapa-simbol-cristall.webp",
+    "medalla": "imagenes/mapa-expedicions/mapa-simbol-medalla.webp"
+  },
+  "lensAsset": "imagenes/mapa-expedicions/mapa-lupa.webp",
+  "campInteriors": {
+    "tenda": {
+      "background": "imagenes/mapa-expedicions/mapa-tenda-interior.webp",
+      "quadern": {
+        "hitPolygon": [
+          [
+            235,
+            605
+          ],
+          [
+            390,
+            565
+          ],
+          [
+            517,
+            663
+          ],
+          [
+            515,
+            717
+          ],
+          [
+            326,
+            748
+          ],
+          [
+            237,
+            669
+          ]
+        ]
+      },
+      "motxilla": {
+        "hitPolygon": [
+          [
+            1242,
+            344
+          ],
+          [
+            1422,
+            317
+          ],
+          [
+            1495,
+            356
+          ],
+          [
+            1541,
+            575
+          ],
+          [
+            1490,
+            611
+          ],
+          [
+            1260,
+            601
+          ],
+          [
+            1220,
+            531
+          ]
+        ]
+      }
+    },
+    "caseta": {
+      "background": "imagenes/mapa-expedicions/mapa-caseta-interior.webp",
+      "erico": {
+        "asset": "imagenes/mapa-expedicions/mapa-erico-ajudant.webp",
+        "box": [
+          775,
+          382,
+          390,
+          390
+        ],
+        "hitBox": [
+          788,
+          400,
+          365,
+          350
+        ],
+        "footAnchor": [
+          965,
+          746
+        ]
+      },
+      "futureObjects": {
+        "mapa": [
+          864,
+          167,
+          242,
+          187
+        ],
+        "taula": [
+          90,
+          529,
+          450,
+          190
+        ]
+      }
+    }
+  }
+}
