@@ -3,7 +3,7 @@
 (() => {
   const S = window.MussolSelector;
   const KEY = 'nostre-mussols-v1';
-  const URL = 'data/mussol-catalogue.json?v=mussol01';
+  const URL = 'data/mussol-catalogue.json?v=mussol01fix02';
   const $ = (id) => document.getElementById(id);
   const worlds = { L: { dot: [129, 128] }, I: { dot: [694, 170] } };
   const LEGACY_ICON_CARTA =
@@ -98,7 +98,7 @@
 
   function store(s) {
     mussolState = s;
-    try { localStorage.setItem(KEY, JSON.stringify(state)); storageOK = true; return true; }
+    try { localStorage.setItem(KEY, JSON.stringify(s)); storageOK = true; return true; }
     catch { storageOK = false; return false; }
   }
 
