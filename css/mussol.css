@@ -1,0 +1,214 @@
+/* MUSSOL01 — bocadillo (àmbit #mussol-overlay). */
+#mussol-overlay.mussol-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  touch-action: manipulation;
+  background: radial-gradient(ellipse var(--vd-glow-x, 65px) var(--vd-glow-y, 70px) at var(--vd-beak-x, 50%) var(--vd-beak-y, 50%), rgba(255, 218, 122, 0.14) 0%, rgba(255, 218, 122, 0.06) 38%, transparent 100%), rgba(22, 14, 30, 0.1);
+}
+#mussol-overlay.mussol-overlay[data-active] {
+  background: radial-gradient(circle at var(--mussol-owl-x, 50%) var(--mussol-owl-y, 50%), transparent 0, transparent var(--mussol-owl-r, 40px), rgba(21, 12, 30, 0.17) calc(var(--mussol-owl-r, 40px) + 52px));
+}
+#mussol-vd-tail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: visible;
+}
+#mussol-fx.mussol-fx {
+  position: fixed;
+  left: var(--mussol-owl-x);
+  top: var(--mussol-owl-y);
+  z-index: 1;
+  pointer-events: none;
+  font-size: clamp(28px, 4.7vw, 72px);
+  color: #fff4bf;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 0 9px #f4cf77);
+  animation: mussol-spark 0.58s ease-out both;
+}
+@keyframes mussol-spark {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+  35% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -68%) scale(1.35); }
+}
+#mussol-dialog.mussol-paper {
+  position: absolute;
+  left: var(--vd-left, 20px) !important;
+  top: var(--vd-top, 65px) !important;
+  width: min(calc(var(--vd-width, 450px) * 1.15), calc(100vw - var(--vd-left, 20px) - 12px)) !important;
+  max-height: var(--vd-height, 350px) !important;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-rows: auto auto auto;
+  gap: 2px 4px;
+  align-items: center;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 2px 14px 4px;
+  border: 2px solid #c79d55;
+  border-radius: 20px;
+  background: #fff3dc;
+  box-shadow: 0 5px 14px #39271e33;
+  outline: none;
+}
+#mussol-dialog .mussol-paper-top,
+#mussol-dialog .mussol-message-area {
+  display: contents;
+}
+#mussol-headline {
+  grid-column: 1;
+  grid-row: 1;
+  text-align: left;
+  font-size: clamp(9px, 0.92vw, 12px);
+  font-weight: 520;
+  letter-spacing: 0.06em;
+  color: #9a7850;
+}
+#mussol-dialog[data-world="I"] #mussol-headline {
+  color: #704e81;
+}
+#mussol-favorite {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 48px;
+  min-height: 48px;
+  border: 0;
+  background: transparent;
+  color: #95713e;
+  font-size: 25px;
+  cursor: pointer;
+}
+#mussol-favorite[aria-pressed="true"] {
+  color: #b27618;
+  background: #f6e1a3;
+  border-radius: 16px;
+}
+#mussol-close {
+  grid-column: 3;
+  grid-row: 1;
+  min-width: 48px;
+  min-height: 48px;
+  border: 0;
+  background: transparent;
+  color: #8a7358;
+  font-size: clamp(15px, 1.05vw, 18px);
+  cursor: pointer;
+}
+#mussol-message {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  text-align: left;
+  margin: 0;
+  font-size: clamp(16px, calc(var(--vd-font, 22px) * 0.6935), 23px);
+  font-weight: 500;
+  line-height: 1.32;
+  color: #493729;
+}
+#mussol-message .ve-key {
+  font-weight: 650;
+}
+#mussol-dialog .mussol-actions {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 4px 8px;
+  align-items: end;
+}
+#mussol-legacy.mussol-legacy {
+  justify-self: start;
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 0;
+  background: transparent;
+  color: #8a7358;
+  font-size: clamp(10px, 0.9vw, 12px);
+  font-weight: 520;
+  letter-spacing: 0.04em;
+  opacity: 0.75;
+  cursor: pointer;
+}
+#mussol-legacy.mussol-legacy:focus-visible {
+  opacity: 1;
+  outline: 2px solid #9a6aca;
+}
+#mussol-more {
+  justify-self: start;
+  min-height: 48px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+#mussol-dialog[data-side="main"] #mussol-more:not([hidden]) {
+  font-size: 0;
+  color: transparent;
+}
+#mussol-dialog[data-side="main"] #mussol-more:not([hidden])::after {
+  content: "SABER MÉS";
+  font-size: clamp(11px, 1vw, 14px);
+  color: #654776;
+  font-weight: 520;
+}
+#mussol-dialog[data-side="more"] #mussol-more:not([hidden]) {
+  color: #654776;
+  font-size: clamp(10px, 0.95vw, 13px);
+  max-width: min(70%, 320px);
+  text-align: left;
+}
+#mussol-next {
+  justify-self: end;
+  min-width: 48px;
+  min-height: 48px;
+  border: 0;
+  background: transparent;
+  font-size: 0;
+  color: transparent;
+  cursor: pointer;
+}
+#mussol-next::after {
+  content: "→";
+  font-size: clamp(17px, 1.25vw, 20px);
+  color: #745321;
+  font-weight: 520;
+}
+#mussol-saved {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#mussol-saved[data-vd-error] {
+  position: static !important;
+  grid-column: 1 / -1;
+  width: auto;
+  height: auto;
+  clip-path: none;
+  font-size: 12px;
+}
+#mussol-overlay[data-vd-enter] #mussol-dialog,
+#mussol-overlay[data-vd-enter] #mussol-vd-tail {
+  animation: mussol-speak 0.3s ease-out both;
+}
+@keyframes mussol-speak {
+  from { opacity: 0; translate: -5px 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+.world[inert] .hit-layer {
+  pointer-events: none;
+}
+@media (max-width: 600px) {
+  #mussol-dialog.mussol-paper { padding: 4px 10px 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #mussol-overlay[data-vd-enter] #mussol-dialog,
+  #mussol-overlay[data-vd-enter] #mussol-vd-tail,
+  #mussol-fx.mussol-fx {
+    animation: none !important;
+  }
+}
