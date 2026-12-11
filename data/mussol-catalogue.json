@@ -419,7 +419,7 @@
     "topic": "Animales",
     "type": "S",
     "text": "ELS POPS TENEN TRES CORS!",
-    "more": "DOS ENVEN SANG A SES BRÀNQUIES, QUE LI SERVEIXEN PER RESPIRAR. S'ALTRE, A LA RESTA DES COS.",
+    "more": "DOS ENVIEN SANG A SES BRÀNQUIES, QUE LI SERVEIXEN PER RESPIRAR. S'ALTRE, A LA RESTA DES COS.",
     "source": "https://ocean.si.edu/ocean-life/invertebrates/octopuses-squids-and-relatives",
     "note": "Tres corazones ilustrados simbólicamente; anatomía exacta si se hace diagrama.",
     "status": "candidate",
@@ -4596,11 +4596,11 @@
     "editorial": {
       "batch": "MUSSOL00R1",
       "level": "shortlist",
-      "evidence": "direct_or_creative",
+      "evidence": "specific_web",
       "final_language": "pending",
       "tablet": "pending",
       "approval": "pending",
-      "evidence_note": "Conventional opposite faces 1+6, 2+5, 3+4; not every die."
+      "evidence_note": "MathWorld Dice: opposite faces sum to seven (1+6, 2+5, 3+4); not every die."
     },
     "revealLabel": "EN VULL SABER MÉS!"
   },
