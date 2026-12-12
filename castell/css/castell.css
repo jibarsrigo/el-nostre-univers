@@ -64,3 +64,14 @@ button,.hit{touch-action:manipulation}
 /* CASTELL07A: full-viewport school background; preserve the approved board geometry. */
 .cm-game { background:linear-gradient(#1b102fcb,#251838f2),url('../imagenes/castell-magia.webp') center/cover no-repeat; }
 .cm-board { background:transparent; }
+
+/* PORTA02 — telescope welcome bubbles (ombres-prep-bubble reference). */
+.castell-welcome-overlay { position:absolute; inset:0; z-index:8; touch-action:manipulation; }
+.castell-welcome-anchor { position:absolute; transform:translate(-8%,-72%); max-width:min(52%,320px); pointer-events:auto; }
+.castell-welcome-guide { display:flex; align-items:flex-end; gap:clamp(6px,1.4vw,10px); }
+.castell-welcome-friend { margin:0; flex:0 0 clamp(48px,11vw,72px); }
+.castell-welcome-friend img { display:block; width:100%; height:auto; filter:drop-shadow(0 3px 6px #120a22); pointer-events:none; }
+.castell-welcome-bubble { position:relative; margin:0; padding:clamp(8px,1.8vw,12px) clamp(10px,2.2vw,14px); border-radius:16px; border:2px solid #ffe08a; background:#fff6d8; color:#2a1028; font-size:clamp(13px,1.85vw,16px); font-weight:800; line-height:1.22; text-align:left; max-width:min(62%,240px); box-shadow:0 0 14px rgba(255,216,106,.45); flex:1 1 auto; text-transform:uppercase; }
+.castell-welcome-bubble::after { content:''; position:absolute; left:-8px; bottom:18px; border:7px solid transparent; border-right-color:#fff6d8; filter:drop-shadow(-2px 0 0 #ffe08a); }
+.castell-welcome-next { font-weight:900; margin-left:.15em; }
+.world.castell:has(.castell-welcome-overlay) .hit-layer { pointer-events:none; }
