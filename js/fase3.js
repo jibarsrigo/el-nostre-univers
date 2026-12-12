@@ -39,7 +39,9 @@ function learn3(){return `<div class="f3-learn-scene" aria-label="APRENEM A DIBU
 let q02Detach=null;
 function q02Unmount(){q02Detach?.();q02Detach=null;}
 function q02LoadGallery(){const serialized=localStorage.getItem(F3_KEY);if(serialized===null)return [];const raw=JSON.parse(serialized);if(!Array.isArray(raw))throw Error('Galeria no vàlida');return raw;}
-function q02ParentBack(){const frame=app.querySelector('#quadern02-frame');if(frame?.contentWindow)frame.contentWindow.postMessage({channel:'quadern02-v1',type:'parent-back'},location.origin);else nav('f3quadernhub');}
+function q02ReturnHub(){q02Unmount();leaveTo('f3quadernhub');}
+function q02ParentBack(){const frame=app.querySelector('#quadern02-frame');if(frame?.contentWindow)frame.contentWindow.postMessage({channel:'quadern02-v1',type:'parent-back'},location.origin);else q02ReturnHub();}
+function q02SavedToGallery(){f3LoadGalleryFromStorage();q02Unmount();notify('✦ DIBUIX DESAT!');state.history=state.history.filter(p=>p!=='f3learn');if(state.history.lastIndexOf('f3gallery')>=0){leaveTo('f3gallery');return}const hubIdx=state.history.lastIndexOf('f3quadernhub');if(hubIdx>=0)state.history=state.history.slice(0,hubIdx);state.previous=state.place;nav('f3gallery');}
 function q02Mount(){
  if(state.place!=='f3learn')return;
  const frame=app.querySelector('#quadern02-frame');
@@ -48,12 +50,8 @@ function q02Mount(){
   save:f3Save,
   load:q02LoadGallery,
   normalizeName:f3Name,
-  onSaved(){
-   f3LoadGalleryFromStorage();q02Unmount();
-   state.history=state.history.filter(p=>p!=='f3learn'&&p!=='f3quadernhub');
-   notify('✦ DIBUIX DESAT!');go('f3gallery');
-  },
-  onExit(){q02Unmount();nav('f3quadernhub');}
+  onSaved(){q02SavedToGallery();},
+  onExit(){q02ReturnHub();}
  });
 }
 function gallery3(){const shown=f3.gallery.slice(-F3_GALLERY_UI_MAX);let out=shown.length?`<div class="f3-gallery-grid">${[...shown].reverse().map(x=>`<article class="f3-card">${x.kind==='drawing'?`<img src="${x.image}" alt="Dibuix ${safe3(x.name)}" loading="lazy">`:x.kind==='object'?objectSVG3(x):creatureSVG3(x,true)}<h3>${safe3(x.name)}</h3><small>${formats3[x.kind]}</small><div class="f3-row">${x.kind!=='drawing'?button3('✎ CANVIA','edit-'+x.id):''}${button3('✕ ESBORRA','delete-'+x.id)}</div></article>`).join('')}</div>`:`<div class="f3-empty">✨<p>AQUÍ GUARDARÀS LES TEVES CREACIONS!</p></div>`;
@@ -68,9 +66,9 @@ const hotspotF2=hotspot;hotspot=function(id){if(state.place==='workshop'){
  }return hotspotF2(id)};
 // Manté visibles les escenes aprovades i canvia només les accions del taller.
 const backF3=back;
-back=function(){if(state.place==='f3learn'){q02ParentBack();return}return backF3()};
+back=function(){if(state.place==='f3learn'){q02ParentBack();return}if(state.place==='f3draw'){leaveTo('f3quadernhub');return}return backF3()};
 const actionF2=action;
-action=function(id){if(id==='back'&&state.place==='f3draw'&&state.history[state.history.length-1]==='f3gallery'){state.history.pop();return nav('f3gallery')}if(id==='finish-atelier'){nav('f3draw');return}if(id==='finish-dragon'){nav('f3creator');return}return actionF2(id)};
+action=function(id){if(id==='back'&&state.place==='f3draw'&&state.history[state.history.length-1]==='f3gallery'){state.history.pop();return nav('f3gallery')}if(id==='back'&&state.place==='f3draw'){leaveTo('f3quadernhub');return}if(id==='finish-atelier'){nav('f3draw');return}if(id==='finish-dragon'){nav('f3creator');return}return actionF2(id)};
 // També es pot tornar a entrar en una creació de l'àlbum.
 const renderF2=render;
 render=function(){QuadernUI.unmount();q02Unmount();renderF2();f3bind();f3Continuity();q02Mount();};
