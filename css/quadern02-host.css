@@ -1,0 +1,5 @@
+/* QUADERN02C-C — hub i iframe integrat (només fase3). */
+.f3-quadern-hub{display:flex;flex-direction:column;align-items:center;gap:clamp(14px,2.5vw,28px);padding:clamp(12px,2vw,24px);}
+.f3-quadern-hub .f3-btn{font-size:clamp(1.05rem,2.2vw,1.35rem);min-width:min(92vw,420px);padding:clamp(14px,2vw,20px) clamp(18px,3vw,28px);}
+.f3-learn-scene{position:fixed;inset:0;z-index:50;background:#1d1338;display:flex;flex-direction:column;}
+.f3-learn-scene .q02-frame{flex:1 1 auto;width:100%;min-height:0;border:0;display:block;background:#fffdf8;}

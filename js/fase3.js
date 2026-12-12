@@ -34,22 +34,46 @@ function creator3(){let d=f3.draft;let colors=palette3.map(c=>color3('body',c,c=
 function maker3(){let d=f3.object;return hero3('ELS OBJECTES MÀGICS','INVENTA UN OBJECTE AMB PODERS!','f3-maker').replace('<div class="f3-body" id="f3-slot"></div>',`<div class="f3-body f3-columns"><div class="f3-preview"><div class="f3-svg-holder" id="f3-object-art">${objectSVG3(d)}</div><label class="f3-name-label" for="f3-object-name">POSA-LI NOM</label><input class="f3-name" id="f3-object-name" maxlength="22" placeholder="NOM DE L’OBJECTE" value="${safe3(d.name)}"></div><div class="f3-controls">${optionGroup3('QUÈ INVENTAM?','shape',['vareta','escut','cristall'],d.shape)}<div class="f3-choice"><span class="f3-label">COLOR MÀGIC</span><div class="f3-row">${palette3.map(c=>color3('gem',c,d.gem===c)).join('')}</div></div>${optionGroup3('QUIN PODER TÉ?','power',['llum','protecció','curar'],d.power)}<p class="f3-description" id="f3-powertext">${powerText3(d.power)}</p><div class="f3-row f3-footer">${button3('✦ DESA L’OBJECTE','save-object')}${button3('↻ UN ALTRE','new-object')}${button3('← TALLER','exit')}</div><p class="f3-help" id="f3-feedback" role="status"></p></div></div>`)}
 function powerText3(p){return ({llum:'IL·LUMINA ELS LLOCS FOSCOS.',protecció:'CUIDA ELS AMICS DEL BOSC.',curar:'AJUDA LES CRIATURES A RECUPERAR-SE.'})[p]||''}
 function draw3(){return QuadernUI.html(topbar(state.place))}
+function quadernHub3(){return hero3('EL QUADERN MÀGIC','TRIA UNA AVENTURA DE DIBUIX','f3-quadern-hub').replace('<div class="f3-body" id="f3-slot"></div>',`<div class="f3-body f3-quadern-hub">${button3('🖌️ DIBUIX LLIURE','quadern-free')}${button3('📖 APRENEM A DIBUIXAR','quadern-learn')}${button3('← TALLER','exit')}<p class="f3-help" id="f3-feedback" role="status"></p></div>`)}
+function learn3(){return `<div class="f3-learn-scene" aria-label="APRENEM A DIBUIXAR"><iframe id="quadern02-frame" class="q02-frame" title="APRENEM A DIBUIXAR" src="quadern02/index.html?integrat=1&v=quadern02c" allowfullscreen></iframe></div>`}
+let q02Detach=null;
+function q02Unmount(){q02Detach?.();q02Detach=null;}
+function q02LoadGallery(){const serialized=localStorage.getItem(F3_KEY);if(serialized===null)return [];const raw=JSON.parse(serialized);if(!Array.isArray(raw))throw Error('Galeria no vàlida');return raw;}
+function q02ParentBack(){const frame=app.querySelector('#quadern02-frame');if(frame?.contentWindow)frame.contentWindow.postMessage({channel:'quadern02-v1',type:'parent-back'},location.origin);else nav('f3quadernhub');}
+function q02Mount(){
+ if(state.place!=='f3learn')return;
+ const frame=app.querySelector('#quadern02-frame');
+ if(!frame||q02Detach)return;
+ q02Detach=Quadern02Host.attach(frame,{
+  save:f3Save,
+  load:q02LoadGallery,
+  normalizeName:f3Name,
+  onSaved(){
+   f3LoadGalleryFromStorage();q02Unmount();
+   state.history=state.history.filter(p=>p!=='f3learn'&&p!=='f3quadernhub');
+   notify('✦ DIBUIX DESAT!');go('f3gallery');
+  },
+  onExit(){q02Unmount();nav('f3quadernhub');}
+ });
+}
 function gallery3(){const shown=f3.gallery.slice(-F3_GALLERY_UI_MAX);let out=shown.length?`<div class="f3-gallery-grid">${[...shown].reverse().map(x=>`<article class="f3-card">${x.kind==='drawing'?`<img src="${x.image}" alt="Dibuix ${safe3(x.name)}" loading="lazy">`:x.kind==='object'?objectSVG3(x):creatureSVG3(x,true)}<h3>${safe3(x.name)}</h3><small>${formats3[x.kind]}</small><div class="f3-row">${x.kind!=='drawing'?button3('✎ CANVIA','edit-'+x.id):''}${button3('✕ ESBORRA','delete-'+x.id)}</div></article>`).join('')}</div>`:`<div class="f3-empty">✨<p>AQUÍ GUARDARÀS LES TEVES CREACIONS!</p></div>`;
- return hero3('EL MEU RACÓ','LES COSES QUE HAS INVENTAT','f3-gallery').replace('<div class="f3-body" id="f3-slot"></div>',`<div class="f3-body">${out}<div class="f3-row f3-bottom-actions">${button3('🐉 CREA UNA CRIATURA','creator')}${button3('🖌️ DIBUIXA','draw')}${button3('← TALLER','exit')}</div><p class="f3-help" id="f3-feedback" role="status"></p></div>`)}
-Object.assign(SCENES,{f3creator:creator3,f3maker:maker3,f3draw:draw3,f3gallery:gallery3});
+ return hero3('EL MEU RACÓ','LES COSES QUE HAS INVENTAT','f3-gallery').replace('<div class="f3-body" id="f3-slot"></div>',`<div class="f3-body">${out}<div class="f3-row f3-bottom-actions">${button3('🐉 CREA UNA CRIATURA','creator')}${button3('🖌️ DIBUIXA','quadern-hub')}${button3('← TALLER','exit')}</div><p class="f3-help" id="f3-feedback" role="status"></p></div>`)}
+Object.assign(SCENES,{f3creator:creator3,f3maker:maker3,f3draw:draw3,f3gallery:gallery3,f3quadernhub:quadernHub3,f3learn:learn3});
 // Un sol taller: objectes de la imatge, no tres menús de "posar nom".
 const hotspotF2=hotspot;hotspot=function(id){if(state.place==='workshop'){
  if(id==='creature')return go('f3creator');
- if(id==='colors')return go('f3draw');
+ if(id==='colors')return go('f3quadernhub');
  if(id==='stars')return go('f3maker');
  if(id==='chest')return go('f3gallery');
  }return hotspotF2(id)};
 // Manté visibles les escenes aprovades i canvia només les accions del taller.
+const backF3=back;
+back=function(){if(state.place==='f3learn'){q02ParentBack();return}return backF3()};
 const actionF2=action;
 action=function(id){if(id==='back'&&state.place==='f3draw'&&state.history[state.history.length-1]==='f3gallery'){state.history.pop();return nav('f3gallery')}if(id==='finish-atelier'){nav('f3draw');return}if(id==='finish-dragon'){nav('f3creator');return}return actionF2(id)};
 // També es pot tornar a entrar en una creació de l'àlbum.
 const renderF2=render;
-render=function(){QuadernUI.unmount();renderF2();f3bind();f3Continuity()};
+render=function(){QuadernUI.unmount();q02Unmount();renderF2();f3bind();f3Continuity();q02Mount();};
 function f3Continuity(){
  const kind=state.place;
  const latest=f3.gallery.findLast(x=>x.kind==='creature');const craft=f3.gallery.findLast(x=>x.kind==='object');
@@ -85,6 +109,9 @@ function f3Message(t){const el=app.querySelector('#f3-feedback');if(el)el.textCo
 function f3NavBack(){state.history=[];nav('workshop')}
 function f3Event(act){
  if(act==='exit'){f3NavBack();return}
+ if(act==='quadern-hub'){go('f3quadernhub');return}
+ if(act==='quadern-free'){go('f3draw');return}
+ if(act==='quadern-learn'){go('f3learn');return}
  if(act==='creator'||act==='draw'||act==='maker'||act==='gallery'){go(({creator:'f3creator',draw:'f3draw',maker:'f3maker',gallery:'f3gallery'})[act]);return}
  if(act==='new-creature'){f3.draft=newCreature3();nav('f3creator');return}
  if(act==='new-object'){f3.object=newObject3();nav('f3maker');return}

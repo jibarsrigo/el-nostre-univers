@@ -97,8 +97,8 @@ const NAV_PARENT={
   racopapa:'map',
   f3creator:'workshop',
   f3maker:'workshop',
-  f3draw:'workshop',
   f3gallery:'workshop',
+  f3learn:'f3quadernhub',
   library:'map'
 };
 function trimHistoryForLibraryExit(){while(state.history.length&&state.history[state.history.length-1]!=='map')state.history.pop();if(state.history[state.history.length-1]==='map')state.history.pop()}
