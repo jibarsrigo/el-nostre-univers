@@ -18,7 +18,7 @@
   "background": "imagenes/mapa-expedicions/mapa-expedicions-vall.webp",
   "nodes": {
     "campament": {
-      "label": "ES CAMPAMENT",
+      "label": "EL CAMPAMENT",
       "hit": [
         175,
         620,
@@ -32,7 +32,7 @@
       "priority": "P0"
     },
     "bosc": {
-      "label": "ES BOSC SECRET",
+      "label": "EL BOSC SECRET",
       "hit": [
         95,
         170,
@@ -46,7 +46,7 @@
       "priority": "P2"
     },
     "cascada": {
-      "label": "SA CASCADA",
+      "label": "LA CASCADA",
       "hit": [
         565,
         126,
@@ -60,7 +60,7 @@
       "priority": "P0"
     },
     "cova": {
-      "label": "SA COVA",
+      "label": "LA COVA",
       "hit": [
         870,
         155,
@@ -74,7 +74,7 @@
       "priority": "P2"
     },
     "pont": {
-      "label": "ES PONT",
+      "label": "EL PONT",
       "hit": [
         640,
         477,
@@ -88,7 +88,7 @@
       "priority": "P1"
     },
     "bassa": {
-      "label": "SA BASSA",
+      "label": "LA BASSA",
       "hit": [
         1100,
         360,
@@ -102,7 +102,7 @@
       "priority": "P0"
     },
     "jardi": {
-      "label": "ES JARDÍ",
+      "label": "EL JARDÍ",
       "hit": [
         1150,
         551,
@@ -116,7 +116,7 @@
       "priority": "P0"
     },
     "arbre": {
-      "label": "S’ARBRE GRAN",
+      "label": "L’ARBRE GRAN",
       "hit": [
         1318,
         87,
@@ -637,7 +637,7 @@
         {
           "asset": "imagenes/mirador-bosc/mirador-capgros.webp",
           "name": "CAPGRÒS",
-          "line": "MIRA! UN CAPGRÒS NEDA DINS SA BASSA!",
+          "line": "MIRA! UN CAPGRÒS NEDA DINS LA BASSA!",
           "hit": [
             589,
             465,
@@ -855,7 +855,7 @@
       "collections": [
         {
           "node": "campament",
-          "name": "ES CAMPAMENT",
+          "name": "EL CAMPAMENT",
           "box": [
             397,
             644,
@@ -871,7 +871,7 @@
         },
         {
           "node": "bosc",
-          "name": "ES BOSC",
+          "name": "EL BOSC",
           "box": [
             257,
             286,
@@ -887,7 +887,7 @@
         },
         {
           "node": "pont",
-          "name": "ES PONT",
+          "name": "EL PONT",
           "box": [
             894,
             492,
@@ -961,7 +961,7 @@
           74
         ],
         "label": "LIBÈL·LULA",
-        "line": "MIRA COM VOLA SA LIBÈL·LULA!"
+        "line": "MIRA COM VOLA LA LIBÈL·LULA!"
       },
       "hedgehog": {
         "asset": "imagenes/mirador-bosc/mirador-erico.webp",
@@ -973,7 +973,7 @@
           76
         ],
         "label": "ERIÇÓ",
-        "line": "S’ERIÇÓ S’HA FET UNA BOLLA!"
+        "line": "L’ERIÇÓ S’HA FET UNA BOLLA!"
       },
       "frog": {
         "sprite": "frogOnMap",
@@ -984,7 +984,7 @@
           45
         ],
         "label": "GRANOTA",
-        "line": "MIRA COM BOTA SA GRANOTA!"
+        "line": "MIRA COM BOTA LA GRANOTA!"
       },
       "butterfly": {
         "sprite": "butterflyOnMap",
@@ -995,7 +995,7 @@
           48
         ],
         "label": "PAPALLONA",
-        "line": "SA PAPALLONA BALLA!"
+        "line": "LA PAPALLONA BALLA!"
       },
       "bird": {
         "sprite": "birdOnMap",
@@ -1006,7 +1006,7 @@
           56
         ],
         "label": "OCELLET",
-        "line": "S’OCELLET FA UNA VOLTA!"
+        "line": "L’OCELLET FA UNA VOLTA!"
       }
     }
   },
@@ -1026,10 +1026,10 @@
       ],
       "radius": 95,
       "symbol": "sol",
-      "title": "QUÈ BRILLA DINS SA COVA?",
-      "hint": "MIRA SA PARET DE ROCA DE SA DRETA!",
-      "found": "HAS TROBAT ES SÍMBOL DES SOL!",
-      "intro": "MOU ES FANALET PER SA COVA. HI HA UN SECRET!",
+      "title": "QUÈ BRILLA DINS LA COVA?",
+      "hint": "MIRA LA PARET DE ROCA DE LA DRETA!",
+      "found": "HAS TROBAT EL SÍMBOL DEL SOL!",
+      "intro": "MOU EL FANALET PER LA COVA. HI HA UN SECRET!",
       "background": "imagenes/mapa-expedicions/mapa-cova-detall.webp",
       "markSize": 156,
       "beamRadius": 235,
@@ -1048,10 +1048,10 @@
       ],
       "radius": 95,
       "symbol": "fulla",
-      "title": "SECRETS DES BOSC",
-      "hint": "MIRA SA SOCA DE S’ARBRE DE SA DRETA!",
-      "found": "HAS TROBAT ES SÍMBOL DE SA FULLA!",
-      "intro": "PASSA SA LUPA PER DAMUNT ES BOSC!",
+      "title": "SECRETS DEL BOSC",
+      "hint": "MIRA LA SOCA DE L’ARBRE DE LA DRETA!",
+      "found": "HAS TROBAT EL SÍMBOL DE LA FULLA!",
+      "intro": "PASSA LA LUPA PER DAMUNT EL BOSC!",
       "background": "imagenes/mapa-expedicions/mapa-bosc-detall.webp",
       "markSize": 156,
       "beamRadius": 235,
@@ -1069,8 +1069,8 @@
         740
       ],
       "radius": 36,
-      "title": "ES TRESOR AMAGAT",
-      "intro": "HEM TROBAT SES TRES PISTES! TOCA ES MAPA DAMUNT SA SOCA!"
+      "title": "EL TRESOR AMAGAT",
+      "intro": "HEM TROBAT LES TRES PISTES! TOCA EL MAPA DAMUNT LA SOCA!"
     }
   },
   "emblems": {
