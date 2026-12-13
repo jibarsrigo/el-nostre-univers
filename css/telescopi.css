@@ -658,10 +658,22 @@
 .tel-porta-entering .tel-porta-hit { pointer-events:none; }
 @keyframes tel-porta-cross { from {transform:translate(0,0) scale(1);} to {transform:translate(var(--porta-dx),var(--porta-dy)) scale(3.8);} }
 @keyframes tel-porta-wash { 0%,28% {opacity:0;} 82%,100% {opacity:1;} }
-.tel-porta-wait { position:fixed; z-index:2147483641; bottom:max(12px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); text-align:center; max-width:90vw; pointer-events:none; }
-.tel-porta-cancel { position:fixed; z-index:2147483641; top:max(12px,env(safe-area-inset-top)); left:max(12px,env(safe-area-inset-left)); }
+.tel-porta-wait { position:fixed; z-index:2147483643; bottom:max(12px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); text-align:center; max-width:90vw; pointer-events:none; }
+.tel-porta-cancel { position:fixed; z-index:2147483643; top:max(12px,env(safe-area-inset-top)); left:max(12px,env(safe-area-inset-left)); }
+/* PORTA02 — continuous golden veil and soft particles over the decoded castle iframe. */
+.tel-castell-veil { position:fixed; inset:0; z-index:2147483642; pointer-events:none; opacity:0; visibility:hidden; isolation:isolate; }
+.tel-castell-veil.is-active { visibility:visible; }
+.tel-castell-veil-gold,.tel-castell-veil-dust { position:absolute; inset:0; }
+.tel-castell-veil-gold { background:radial-gradient(ellipse at center,#fff4d3 0%,#ffe4a3 45%,#eac58c 100%); }
+.tel-castell-veil-dust { overflow:hidden; opacity:0; transition:opacity .35s ease; }
+.tel-castell-veil.is-sparkling .tel-castell-veil-dust { opacity:1; }
+.tel-castell-mote { position:absolute; left:var(--x); top:var(--y); width:var(--size); height:var(--size); color:var(--color); filter:drop-shadow(0 0 4px #fff3bc); animation:tel-castell-mote-drift var(--duration) linear infinite; animation-delay:var(--delay); }
+.tel-castell-mote svg { display:block; width:100%; height:100%; fill:currentColor; stroke:#d9a64a88; stroke-width:.7; stroke-linejoin:round; }
+@keyframes tel-castell-mote-drift { 0% { opacity:0; transform:translate(0,12px) scale(.75); } 20% { opacity:.9; } 75% { opacity:.7; } 100% { opacity:0; transform:translate(var(--dx),-42px) scale(.9); } }
 @media (prefers-reduced-motion:reduce) {
   .tel-porta-hit,.tel-porta-caption,.tel-porta-halo,.tel-porta-outline,.tel-porta-spark,.tel-porta-entering .tel-porta-flight,.tel-porta-entering .tel-porta-wash { animation:none; }
   .tel-porta-hit,.tel-porta-caption { visibility:visible; opacity:1; }
   .tel-porta-spark { opacity:.65; }
+  .tel-castell-mote { animation:none!important; opacity:.5; }
+  .tel-castell-veil-dust { transition:none; opacity:.45; }
 }

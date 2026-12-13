@@ -38,6 +38,60 @@ const REWARD={llum:'imagenes/castell-result-llum.webp',vola:'imagenes/castell-re
 const ELF={happy:'imagenes/castell-elf-felic.webp',surprised:'imagenes/castell-elf-sorpres.webp',celebrate:'imagenes/castell-elf-celebra.webp',book:'imagenes/castell-elf-llibre.webp'};
 const MAGIC={target:'imagenes/castell-fx-punt.webp',burst:'imagenes/castell-fx-celebracio.webp'};
 const tol=26; let step=0,visited=0,success=false,active=null,last=null,ink=[],view='hub',tapMode=false;
+let expectedWelcomeEntry=null,pendingWelcomeEntry=null,welcomedEntry=null,welcomeStep=0;
+// Positions relative to the original 1672 x 941 artwork; no extra character sprites.
+const WELCOME_LINES=[
+ {speaker:'nena',line:'JA SOM AS CASTELL DE SA MÀGIA!',anchor:[635,386]},
+ {speaker:'rosset',line:'PODEM FER ENCANTERIS I PREPARAR POCIONS! EXPLORAM?',anchor:[819,508]}
+];
+function dismissWelcome(){
+ app.querySelector('.castell-welcome-overlay')?.remove();
+ const hits=app.querySelector('.world.castell .hit-layer');
+ if(hits){hits.removeAttribute('inert');hits.removeAttribute('aria-hidden');}
+ welcomeStep=0;
+}
+function showWelcomeDialog(which){
+ const world=app.querySelector('.world.castell'),art=world?.querySelector('.art');
+ if(!art||which<1||which>2)return false;
+ const spec=WELCOME_LINES[which-1],[ax,ay]=spec.anchor;
+ welcomeStep=which;
+ let overlay=art.querySelector('.castell-welcome-overlay');
+ if(!overlay){
+  overlay=document.createElement('div');overlay.className='castell-welcome-overlay';
+  overlay.innerHTML='<button type="button" class="castell-welcome-bubble"><span class="castell-welcome-text"></span><span class="castell-welcome-next" aria-hidden="true"> →</span></button>';
+  art.append(overlay);
+  const button=overlay.querySelector('button');
+  button.addEventListener('click',e=>{
+   e.preventDefault();e.stopPropagation();
+   if(welcomeStep===1)showWelcomeDialog(2);
+   else if(welcomeStep===2)dismissWelcome();
+  });
+ }
+ const button=overlay.querySelector('button');
+ overlay.dataset.speaker=spec.speaker;
+ button.style.left=`${ax/1672*100}%`;button.style.top=`${ay/941*100}%`;
+ button.querySelector('.castell-welcome-text').textContent=spec.line;
+ const hits=world.querySelector('.hit-layer');
+ if(hits){hits.setAttribute('inert','');hits.setAttribute('aria-hidden','true');}
+ button.focus({preventScroll:true});
+ return true;
+}
+function tryStartWelcome(){
+ if(window.parent===window||pendingWelcomeEntry!==expectedWelcomeEntry||!pendingWelcomeEntry||welcomedEntry!==null||view!=='hub')return;
+ if(!showWelcomeDialog(1))return;
+ welcomedEntry=pendingWelcomeEntry;pendingWelcomeEntry=null;
+ const world=app.querySelector('.world.castell');
+ world.classList.remove('castell-porta-staging');world.classList.add('castell-porta-arrived');
+ window.parent.postMessage({type:'nostre-porta02',phase:'welcome-ready',entry:welcomedEntry},location.origin);
+}
+window.addEventListener('message',e=>{
+ if(e.origin!==location.origin||window.parent===window||e.source!==window.parent)return;
+ const d=e.data;
+ if(!d||d.type!=='nostre-porta02'||!Number.isSafeInteger(d.entry)||d.entry<=0)return;
+ if(d.phase==='entry'&&expectedWelcomeEntry===null){expectedWelcomeEntry=d.entry;return;}
+ if(d.phase==='salon-visible'&&d.entry===expectedWelcomeEntry&&welcomedEntry===null){pendingWelcomeEntry=d.entry;tryStartWelcome();}
+});
+
 const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 const star=(x,y,s=8)=>`<path class="cm-star" d="M${x} ${y-s}Q${x+2} ${y-2} ${x+s} ${y}Q${x+2} ${y+2} ${x} ${y+s}Q${x-2} ${y+2} ${x-s} ${y}Q${x-2} ${y-2} ${x} ${y-s}Z" fill="#ffe4a2"/>`;
 const fsButton=()=>'<button class="pill" data-full aria-label="Pantalla completa">⛶</button>';
@@ -102,7 +156,7 @@ function bindSchoolControl(el,run){
 function bindFull(){app.querySelector('[data-full]')?.addEventListener('click',full);syncFull();}
 function returnMap(){if(window.parent!==window)window.parent.postMessage('nostre-castell-sortir-al-mapa',location.origin);else showHub();}
 function returnArrival(){if(window.parent!==window)window.parent.postMessage('nostre-castell-tornar-mapa',location.origin);}
-function showHub(){view='hub';active=null;const zones=ZONES.map(z=>{const [x,y,x2,y2]=z.rect,[cx,cy]=z.dot;return `<rect tabindex="0" role="button" class="hit" data-hotspot="${z.id}" aria-label="${z.name}" x="${x}" y="${y}" width="${x2-x}" height="${y2-y}"><title>${z.name}</title></rect><g class="firefly" aria-hidden="true"><circle cx="${cx}" cy="${cy}" r="20"/><circle cx="${cx}" cy="${cy}" r="9"/></g>`;}).join('');app.innerHTML=`<div class="world castell"><div class="art"><img src="imagenes/castell-magia.webp" alt="EL CASTELL DE LA MÀGIA" draggable="false"><svg class="hit-layer" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid meet">${zones}</svg></div><div class="topbar"><div><button class="pill" data-home>${window.parent!==window?'← TORNAR':'⌂ CASTELL'}</button></div><div>${fsButton()}</div></div><div class="footer">EL CASTELL DE LA MÀGIA · TOCA ELS OBJECTES</div></div>${turn()}`;bindFull();const home=app.querySelector('[data-home]');if(window.parent!==window)bindClickOnly(home,returnMap);else bindButton(home,returnMap);app.querySelectorAll('[data-hotspot]').forEach(el=>{const run=()=>{const z=ZONES.find(x=>x.id===el.dataset.hotspot);if(z.id==='encanteris'){tapMode=false;bookPage=0;showSchoolWelcome();}else if(z.id==='pocions'&&window.CPLaboratori){window.CPLaboratori.enter(app,showHub);}else showPending(z,el);};el.addEventListener('click',run);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();run();}});});}
+function showHub(){view='hub';active=null;const zones=ZONES.map(z=>{const [x,y,x2,y2]=z.rect,[cx,cy]=z.dot;return `<rect tabindex="0" role="button" class="hit" data-hotspot="${z.id}" aria-label="${z.name}" x="${x}" y="${y}" width="${x2-x}" height="${y2-y}"><title>${z.name}</title></rect><g class="firefly" aria-hidden="true"><circle cx="${cx}" cy="${cy}" r="20"/><circle cx="${cx}" cy="${cy}" r="9"/></g>`;}).join('');app.innerHTML=`<div class="world castell"><div class="art"><img src="imagenes/castell-magia.webp" alt="EL CASTELL DE LA MÀGIA" draggable="false"><svg class="hit-layer" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid meet">${zones}</svg></div><div class="topbar"><div><button class="pill" data-home>${window.parent!==window?'← TORNAR':'⌂ CASTELL'}</button></div><div>${fsButton()}</div></div><div class="footer">EL CASTELL DE LA MÀGIA · TOCA ELS OBJECTES</div></div>${turn()}`;bindFull();const home=app.querySelector('[data-home]');if(window.parent!==window)bindClickOnly(home,returnMap);else bindButton(home,returnMap);app.querySelectorAll('[data-hotspot]').forEach(el=>{const run=()=>{if(welcomeStep||(expectedWelcomeEntry!==null&&welcomedEntry===null))return;const z=ZONES.find(x=>x.id===el.dataset.hotspot);if(z.id==='encanteris'){tapMode=false;bookPage=0;showSchoolWelcome();}else if(z.id==='pocions'&&window.CPLaboratori){window.CPLaboratori.enter(app,showHub);}else showPending(z,el);};el.addEventListener('click',run);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();run();}});});tryStartWelcome();}
 function showPending(z,el){if(app.querySelector('.cm-pending'))return;const overlay=document.createElement('div');overlay.className='cm-pending';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label',z.name);overlay.innerHTML=`<div><h2>${z.name}</h2><p>AQUEST RACÓ ENCARA NO ESTÀ PREPARAT.</p><button class="pill">TORNAR</button></div>`;app.querySelector('.world').append(overlay);const art=app.querySelector('.art'),bar=app.querySelector('.topbar');art.inert=true;bar.inert=true;const close=()=>{overlay.remove();art.inert=false;bar.inert=false;el.focus();};overlay.querySelector('button').onclick=close;overlay.addEventListener('keydown',e=>{if(e.key==='Escape')close();});overlay.querySelector('button').focus();}
 // Percent hits per spell id (layout visual del llibre, independent de l’ordre SEGÜENT ENCANTERI).
 const BOOK_HIT_1={llum:{hit:[13,12,34,21]},vola:{hit:[12,33,35,23]},gel:{hit:[12,56,35,23]},alohomora:{hit:[55,12,33,32]},accio:{hit:[54,44,34,35]}};
