@@ -1,0 +1,84 @@
+/* ENCANTERIS11 — only practice effect geometry, no layout or control changes. */
+.pl11-stage{position:absolute;inset:0;container-type:size;isolation:isolate;overflow:hidden;pointer-events:none;min-width:0;min-height:0}
+.pl11-frame{position:absolute;left:50%;top:50%;width:min(94cqw,calc(92cqh * 16 / 10));aspect-ratio:16/10;transform:translate(-50%,-50%);isolation:isolate;pointer-events:none}
+.pl11-frame img{display:block;position:absolute;object-fit:contain;pointer-events:none;max-width:none;max-height:none;user-select:none}
+.pl11-frame .pl11-vector{position:absolute;inset:5% 10%;opacity:1;transition:opacity .45s}
+.pl11-frame .pl11-vector svg{display:block;width:100%;height:100%;overflow:visible}
+.pl11-frame .pl11-final{inset:4% 5%;width:90%;height:92%;opacity:0;transform:scale(.94);z-index:3;transition:opacity .45s,transform .6s}
+.is-magic .pl11-stage .pl11-final{opacity:1;transform:none}
+.is-magic .pl11-stage .pl11-vector{opacity:0}
+.is-magic.pl-casting .pl11-stage .pl11-vector{transition-delay:1.05s}
+.is-magic.pl-casting .pl11-stage .pl11-final{transition-delay:1s}
+/* Re-entering a completed spell is a settled state, not a second cast. */
+.is-magic:not(.pl-casting) .pl11-stage .pl11-final,.is-magic:not(.pl-casting) .pl11-stage .pl11-vector{transition:none}
+.pl11-burst{inset:12% 18%;width:64%;height:76%;opacity:0;z-index:4}
+.is-magic.pl-casting .pl11-burst{animation:pl11-spark 1.65s .62s ease-out both}
+@keyframes pl11-spark{0%,100%{opacity:0;transform:scale(.6)}35%{opacity:.68;transform:scale(1)}70%{opacity:.22;transform:scale(1.05)}}
+/* LUMOS and LEVIOSA: centered and fit the whole source image, including the halo. */
+.pl11-object{left:50%;top:50%;width:57%;height:76%;transform:translate(-50%,-50%);filter:brightness(.5) saturate(.72);z-index:2;transition:filter .9s,transform .9s}
+.pl11-aura{position:absolute;inset:3% 12%;background:radial-gradient(ellipse,#ffe39a99,#ffc55c28 35%,transparent 71%);opacity:0;transition:opacity 1.15s;z-index:0}
+.pl11-shadow{position:absolute;left:33%;right:33%;bottom:8%;height:6%;border-radius:50%;background:#10071966;filter:blur(5px);opacity:0;transition:opacity .8s,transform .8s;z-index:0}
+.is-magic [data-pl11-spell="llum"] .pl11-object{filter:brightness(1.1) saturate(1) drop-shadow(0 0 18px #ffcf69)}
+.is-magic [data-pl11-spell="llum"] .pl11-aura{opacity:1}
+[data-pl11-spell="vola"] .pl11-object{top:61%;width:65%;height:63%;filter:brightness(.72) saturate(.85)}
+[data-pl11-spell="vola"] .pl11-shadow{opacity:.8}
+.is-magic [data-pl11-spell="vola"] .pl11-object{transform:translate(-50%,-76%);filter:brightness(1.05) saturate(1)}
+.is-magic [data-pl11-spell="vola"] .pl11-shadow{transform:scale(.65);opacity:.4}
+.is-magic.pl-casting [data-pl11-spell="vola"] .pl11-object{animation:pl11-lift 2.6s ease-in-out both}
+@keyframes pl11-lift{0%{transform:translate(-50%,-50%)}35%{transform:translate(-50%,-78%) rotate(-3deg)}65%{transform:translate(-50%,-84%) rotate(3deg)}100%{transform:translate(-50%,-76%)}}
+/* ACCIO: gems start far from bag, travel individually, then disappear inside the opening. */
+.pl11-bag{left:3%;bottom:6%;width:44%;height:auto;z-index:2}
+.pl11-bag-front{clip-path:polygon(0 43%,31% 39%,43% 42%,59% 43%,70% 39%,100% 35%,100% 100%,0 100%);z-index:4}
+.pl11-gem{left:var(--sx);top:var(--sy);width:12%;height:24%;transform:translate(-50%,-50%) rotate(var(--rot));z-index:3;filter:drop-shadow(0 0 6px #ffe2a850)}
+.is-magic .pl11-gem{left:var(--ex);top:var(--ey);transform:translate(-50%,-50%) scale(.12);opacity:0}
+.is-magic.pl-casting .pl11-gem{animation:pl11-gem-fly 1.5s var(--delay) cubic-bezier(.36,.02,.28,1) both}
+@keyframes pl11-gem-fly{0%{left:var(--sx);top:var(--sy);transform:translate(-50%,-50%) rotate(var(--rot));opacity:1}50%{left:var(--mx);top:var(--my);transform:translate(-50%,-50%) rotate(8deg) scale(1.03);opacity:1}86%{opacity:1}100%{left:var(--ex);top:var(--ey);transform:translate(-50%,-50%) rotate(-18deg) scale(.12);opacity:0}}
+.pl11-trails{position:absolute;inset:0;width:100%;height:100%;z-index:1;opacity:0;overflow:hidden}
+.pl11-trails path{fill:none;stroke:#ffe09a;stroke-width:6;stroke-linecap:round;stroke-dasharray:13 20;filter:drop-shadow(0 0 4px #ffcb6a)}
+.is-magic.pl-casting .pl11-trails{animation:pl11-trails 1.95s ease-out both}
+@keyframes pl11-trails{0%,100%{opacity:0}20%,75%{opacity:.94}}
+.pl11-mouth-glow{position:absolute;left:16%;top:43%;width:26%;height:30%;border-radius:50%;background:radial-gradient(ellipse,#fff5c2d0,#ffc35c60 40%,transparent 73%);opacity:0;z-index:5}
+.is-magic .pl11-mouth-glow{opacity:.27}
+.is-magic.pl-casting .pl11-mouth-glow{animation:pl11-mouth 1s 1.15s ease-out both}
+@keyframes pl11-mouth{0%{opacity:0;transform:scale(.7)}45%{opacity:1;transform:scale(1.25)}100%{opacity:.27;transform:scale(1)}}
+/* GLACIUS: visibly expanding freeze and true pictorial ice result, not a recolor. */
+.pl11-ice-base{position:absolute;inset:0;z-index:1;transition:opacity .6s}
+.pl11-ice-crystal{left:var(--x);top:var(--y);width:var(--w);height:54%;transform:translate(-50%,-50%) rotate(var(--rot));filter:drop-shadow(0 6px 6px #140b29)}
+.is-magic .pl11-ice-base{opacity:0}
+.is-magic.pl-casting .pl11-ice-base{transition-delay:1.15s}
+[data-pl11-spell="gel"] .pl11-final{width:90%;height:90%;inset:5%;clip-path:inset(100% 0 0);transition:clip-path 1.25s ease-in-out,opacity .45s,transform .6s}
+.is-magic [data-pl11-spell="gel"] .pl11-final{clip-path:inset(0)}
+.is-magic.pl-casting [data-pl11-spell="gel"] .pl11-final{transition-delay:.18s,.12s,.12s}
+.pl11-freeze-ring{position:absolute;left:20%;right:20%;bottom:11%;height:29%;border:3px solid #d6f7ff;border-radius:50%;background:radial-gradient(ellipse,#d8fbff8c,#85c8ed70 40%,transparent 70%);box-shadow:0 0 16px #aeeaff,inset 0 0 15px #e6fbff;opacity:0;z-index:2}
+.is-magic.pl-casting .pl11-freeze-ring{animation:pl11-freeze-ring 1.65s ease-out both}
+@keyframes pl11-freeze-ring{0%{opacity:0;transform:scale(.15)}30%{opacity:.9}100%{opacity:0;transform:scale(1.45)}}
+.pl11-freeze-sweep{position:absolute;left:19%;right:19%;bottom:7%;height:16%;background:linear-gradient(transparent,#c6f4ff85 20%,#e9ffff 50%,#aee7ff70 80%,transparent);filter:blur(3px);opacity:0;z-index:4}
+.is-magic.pl-casting .pl11-freeze-sweep{animation:pl11-sweep 1.35s .12s ease-in-out both}
+@keyframes pl11-sweep{0%{bottom:7%;opacity:0}20%,75%{opacity:.85}100%{bottom:86%;opacity:0}}
+.pl11-flake{width:10%;height:16%;left:var(--x);top:var(--y);opacity:0;z-index:4;filter:drop-shadow(0 0 8px #c5f6ff)}
+.is-magic.pl-casting .pl11-flake{animation:pl11-flake 1.5s var(--delay) ease-out both}
+@keyframes pl11-flake{0%,100%{opacity:0;transform:scale(.45) rotate(-30deg)}40%{opacity:.95;transform:scale(1) rotate(25deg)}}
+/* PROTEGO: preserve 09A pictorial character and shield, now bounded in the panel. */
+.pl11-elf{left:30%;top:10%;width:40%;height:82%;z-index:2}
+.pl11-shield-back,.pl11-shield-front{position:absolute;inset:4% 24% 4%;border-radius:50%;opacity:0;transform:scale(.65);transition:opacity .65s,transform .85s;pointer-events:none}
+.pl11-shield-back{z-index:1;background:radial-gradient(ellipse at 42% 45%,#c2a8ff18 15%,#a88af33b 65%,#e0dbff78 88%,#f6f7ffa0 99%);box-shadow:0 0 14px #b9a2ff96,inset 0 0 25px #e1dcff7a}
+.pl11-shield-front{z-index:3;border:2px solid #f4edff;box-shadow:0 0 7px #eee0ff,0 0 22px #bb9effa0,inset 0 0 12px #fff3d0b0;background:radial-gradient(ellipse at 29% 14%,#fff5ce68 0%,transparent 20%),radial-gradient(ellipse at 88% 73%,#ad9aff46,transparent 30%)}
+.pl11-shield-front:before,.pl11-shield-front:after{content:'';position:absolute;border-radius:50%;inset:19% -2%;border:1.5px solid #fff4d8c0;border-top-color:transparent;border-left-color:#e2c6ff70;transform:rotate(-25deg)}
+.pl11-shield-front:before{inset:12% 1%;transform:rotate(31deg);border-bottom-color:transparent;opacity:.7}
+.pl11-shield-star{width:11%;height:15%;left:var(--x);top:var(--y);z-index:4;opacity:0;transform:scale(.6);transition:opacity .6s .35s,transform .65s .35s}
+.is-magic .pl11-shield-back,.is-magic .pl11-shield-front{opacity:1;transform:scale(1)}
+.is-magic .pl11-shield-star{opacity:.9;transform:scale(1)}
+.is-magic.pl-casting .pl11-shield-front{animation:pl11-shield-pulse 1.15s .85s ease-out both}
+@keyframes pl11-shield-pulse{0%,100%{filter:none}45%{filter:brightness(1.45) drop-shadow(0 0 7px #fff2c2)}}
+/* ALOHOMORA: the existing guided leaves open before the approved interior appears. */
+[data-pl11-spell="alohomora"] .pl11-final{border-radius:16px;filter:drop-shadow(0 3px 6px #180c29)}
+.is-magic.pl-casting [data-pl11-spell="alohomora"] .pl11-vector{transition-delay:1.35s}
+.is-magic.pl-casting [data-pl11-spell="alohomora"] .pl11-final{transition-delay:1.25s}
+/* Approved final pictorial art, with finite spell-specific flourishes. */
+.is-magic.pl-casting [data-pl11-spell="riddikulus"] .pl11-final{animation:pl11-skate 2s 1.5s ease-in-out both}
+@keyframes pl11-skate{0%,100%{transform:none}20%{transform:translateX(-4%) rotate(-4deg)}48%{transform:translateX(4%) rotate(4deg)}75%{transform:translateX(-2%) rotate(-2deg)}}
+.is-magic.pl-casting [data-pl11-spell="stupefy"] .pl11-final{animation:pl11-red-glow 1.6s 1.5s ease-out both}
+@keyframes pl11-red-glow{0%,100%{filter:none}25%{filter:drop-shadow(0 0 12px #ff8a86) brightness(1.12)}}
+.is-magic.pl-casting [data-pl11-spell="obliviate"] .pl11-final{animation:pl11-silver-glow 2s 1.5s ease-out both}
+@keyframes pl11-silver-glow{0%,100%{filter:none}30%{filter:drop-shadow(0 0 13px #e4dfff) brightness(1.14)}}
+@media(prefers-reduced-motion:reduce){.pl11-stage *{animation:none!important;transition:none!important}.pl11-burst,.pl11-trails,.pl11-freeze-ring,.pl11-freeze-sweep,.pl11-flake{display:none!important}}

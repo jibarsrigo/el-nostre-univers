@@ -1,0 +1,41 @@
+/* ENCANTERIS14 — entrada i llibre. No modifica les pàgines ni els motors. */
+#app, #app * { -webkit-tap-highlight-color: transparent; }
+#app { -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+#app img, #app svg { -webkit-user-drag:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+#app :is(input,textarea,[contenteditable="true"]) { -webkit-user-select:text; user-select:text; -webkit-touch-callout:default; }
+#app :is(button,[role="button"]):focus:not(:focus-visible) { outline:none; }
+/* El focus de teclat continua visible, en daurat, no blau natiu. */
+#app :is(button,[role="button"]):focus-visible { outline:3px solid #f5ca74; outline-offset:2px; }
+@media (hover:none) {
+ #app .cm-book-hit:not(:disabled):hover:not(:focus-visible) { box-shadow:none; }
+}
+.cm-board.cm-book-board {
+ grid-template-rows:auto minmax(0,1fr) auto;
+ gap:clamp(5px,1.1dvh,12px);
+ padding:clamp(8px,1.4dvh,16px) clamp(12px,2vw,26px);
+}
+.cm-book-board .cm-book-content { grid-template-columns:minmax(0,1fr); gap:0; }
+.cm-book-board .cm-book-space { height:100%; width:100%; }
+.cm-book-board .cm-actions { min-height:44px; }
+.cm-board.cm-school-welcome {
+ width:min(100vw,calc(100dvh / .69)); height:min(100dvh,calc(100vw * .69));
+ grid-template-rows:auto minmax(0,1fr); gap:1.5%;
+ padding:clamp(10px,2dvh,22px) clamp(16px,3vw,38px);
+}
+.cm-welcome-content { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:3%; align-items:center; min-height:0; }
+.cm-welcome-guide { width:100%;height:100%;min-height:0;object-fit:contain;object-position:center bottom;pointer-events:none;filter:drop-shadow(0 8px 18px #130a25); }
+.cm-welcome-dialog { min-width:0; display:grid; gap:clamp(10px,2.2dvh,22px); justify-items:center; }
+.cm-welcome-dialog .cm-cartela.cm-welcome-lines {
+ width:100%; padding:clamp(12px,2.2vw,24px);
+ font-size:clamp(14px,2.1vw,26px); line-height:1.2;
+ display:grid; gap:clamp(4px,0.8dvh,10px); text-align:center;
+}
+.cm-welcome-play {
+ position:relative; display:flex; align-items:center; justify-content:center;
+ width:clamp(64px,12vmin,88px); height:clamp(64px,12vmin,88px);
+ min-width:72px; min-height:72px; padding:0; border-radius:50%;
+ border:2px solid #ffe0a6; background:linear-gradient(145deg,#fff0bd,#e4b75d);
+ color:#43254e; touch-action:manipulation; cursor:pointer;
+ box-shadow:0 6px 20px #160c29aa, 0 0 22px #e8c56a55;
+}
+.cm-welcome-play-icon { font-size:clamp(22px,4.5vmin,34px); line-height:1; margin-left:4%; }

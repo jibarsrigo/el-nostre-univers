@@ -8,13 +8,14 @@ button,.hit{touch-action:manipulation}
 /* Llibre il·lustrat: regions relatives a la mateixa imatge (sense pintar indicadors). */
 .cm-book-content{min-height:0;display:grid;grid-template-columns: minmax(0,1fr) 25%;gap:2%;align-items:stretch}
 .cm-book-space{min-width:0;min-height:0;display:grid;place-items:center;container-type:size}
-.cm-book-art{position:relative;width:min(100cqw,calc(100cqh * 4 / 3));height:auto;aspect-ratio:4/3;max-height:100%;isolation:isolate}
-.cm-book-art img{width:100%;height:100%;display:block;object-fit:contain;pointer-events:none;user-select:none;filter:drop-shadow(0 6px 12px #10071e)}
+.cm-book-art{position:relative;width:min(100cqw,calc(100cqh * 4 / 3));height:auto;aspect-ratio:4/3;max-height:100%;isolation:isolate;overflow:hidden;background:transparent}
+.cm-book-art img,.cm-book-art>img{width:100%;height:100%;display:block;object-fit:contain;object-position:center;pointer-events:none;user-select:none;filter:drop-shadow(0 6px 12px #10071e)}
 .cm-book-hit{position:absolute;background:transparent;border:0;border-radius:12px;padding:0;color:#ffefb5;touch-action:manipulation;box-shadow:none}
 .cm-book-hit span{position:absolute;right:2%;top:3%;display:grid;place-items:center;width:clamp(23px,2.7vw,34px);aspect-ratio:1;border:1.5px solid #e8ba70;border-radius:50%;background:#492458e8;font-size:clamp(16px,2vw,26px);box-shadow:0 0 9px #ffdaa366}
 .cm-book-hit:disabled{cursor:default;background:#301c4526}.cm-book-hit:disabled span{opacity:.55}.cm-book-hit.learned span{background:#785023;color:#fff4b7}.cm-book-hit:not(:disabled):hover,.cm-book-hit:focus-visible{box-shadow:inset 0 0 0 3px #f7d58d,inset 0 0 30px #fff3ae30}
 .cm-elf-guide{min-height:0;display:grid;grid-template-rows:1fr auto;justify-items:center;align-items:end;gap:4px}.cm-elf-guide img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 4px 9px #090613);pointer-events:none}.cm-elf-guide p{margin:0;padding:7px;background:#fff0d6;color:#44254e;border:2px solid #bd935c;border-radius:12px;text-align:center;font-size:clamp(12px,1.5vw,19px);font-weight:900;line-height:1.15}
 .cm-spell-name.cm-long{font-size:clamp(13px,1.85vw,26px);letter-spacing:0;white-space:nowrap}.cm-spell-elf{position:absolute;bottom:13%;right:1%;width:19%;height:39%;object-fit:contain;object-position:center bottom;pointer-events:none;filter:drop-shadow(0 3px 4px #180d29);z-index:1}.cm-result p{z-index:2;align-self:center;line-height:1.1}.cm-progress{white-space:nowrap}
+.cm-practice-wrap{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 25%;gap:2%;align-items:stretch}
 .cm-practice-list{min-height:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1%;align-items:stretch}.cm-practice-card{min-height:0;min-width:0;border:2px solid #bc935e;border-radius:17px;background:#3b2555;color:#ffedc5;padding:5px;display:grid;grid-template-rows:1fr auto;align-items:center;justify-items:center;gap:5px}.cm-practice-card svg{height:100%;width:100%;min-height:0}.cm-practice-card strong{font-size:clamp(11px,1.4vw,19px);overflow-wrap:anywhere;line-height:1.15;text-align:center;padding:0 3px 5px}
 /* Effects are visual only: the state change and next action are immediate and manual. */
 .cm-result.is-magic .cm-fx{opacity:1}.cm-result.is-magic .cm-glow{filter:drop-shadow(0 0 22px #ffcf6e)}.cm-result.is-magic .cm-float{animation:cm-leviosa 2.8s ease-in-out infinite alternate;transform:translateY(-42px) rotate(-8deg)}@keyframes cm-leviosa{from{transform:translateY(-42px) rotate(-8deg)}to{transform:translateY(-64px) rotate(4deg)}}.cm-door-left,.cm-door-right{transition:transform .65s ease;transform-box:fill-box}.cm-door-left{transform-origin:left center}.cm-door-right{transform-origin:right center}.cm-result.is-magic .cm-door-left,.cm-result.is-magic .cm-door-right{transform:scaleX(.22)}.cm-accio-gem{transition:transform .7s cubic-bezier(.15,.7,.35,1)}.cm-result.is-magic .cm-accio-gem{transform:translate(var(--dx),var(--dy)) scale(1);}.cm-gem-1{transition-delay:.12s}.cm-gem-2{transition-delay:.24s}.cm-result.is-magic .cm-fx .cm-star{filter:drop-shadow(0 0 5px #ffe0a6)}.cm-result.is-magic .cm-ice{filter:drop-shadow(0 0 6px #b5ebff)}
@@ -64,3 +65,68 @@ button,.hit{touch-action:manipulation}
 /* CASTELL07A: full-viewport school background; preserve the approved board geometry. */
 .cm-game { background:linear-gradient(#1b102fcb,#251838f2),url('../imagenes/castell-magia.webp') center/cover no-repeat; }
 .cm-board { background:transparent; }
+
+/* ENCANTERIS02: two illustrated spreads and additive spell effects. */
+.cm-book-page{position:absolute;z-index:3;border:0;padding:0;background:transparent;box-shadow:none;touch-action:manipulation;width:9%;height:16%;top:37%;border-radius:16px}
+.cm-book-page-prev{left:4.7%}.cm-book-page-next{right:4.7%}
+.cm-book-page-overlay{right:2.5%;top:37%;width:9%;height:16%}
+.cm-book-page-overlay img{filter:none;object-fit:contain;pointer-events:none}
+.cm-book-page:focus-visible{outline:3px solid #fff0b0;outline-offset:1px}
+.cm-book-page:disabled,.cm-book-page.cm-book-page-disabled{opacity:.32;cursor:default;pointer-events:none;box-shadow:none}
+.cm-book-page:disabled:focus-visible,.cm-book-page.cm-book-page-disabled:focus-visible{outline:none}
+.cm-book-page-number{position:absolute;bottom:1%;right:2%;font-size:clamp(12px,1.3vw,18px);font-weight:900;color:#ffe4a8;text-shadow:0 2px 3px #24152f;pointer-events:none}
+.cm-practice-list.cm-practice-expanded{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:1%}
+.cm-result[data-spell="patronum"].is-magic .cm-patronum-light{animation:cm-patronum-light .95s ease-out both}
+.cm-result[data-spell="patronum"].is-magic .cm-patronum-mist{animation:cm-mist-away .85s ease-out both}
+@keyframes cm-patronum-light{0%{opacity:0;transform:scale(.3);transform-origin:center}50%{opacity:1}100%{opacity:.8;transform:scale(1.15);transform-origin:center}}
+@keyframes cm-mist-away{to{opacity:0;transform:translateX(-22px)}}
+.cm-extra-wand{transform-origin:220px 145px}
+.cm-result.is-magic .cm-extra-wand{animation:cm-disarm 1s .13s ease-out both}
+@keyframes cm-disarm{0%{transform:translate(0,0) rotate(0)}38%{transform:translate(40px,-52px) rotate(125deg)}100%{transform:translate(90px,85px) rotate(240deg)}}
+.cm-result.is-magic .cm-extra-red{animation:cm-extra-flash .9s ease-out both}
+@keyframes cm-extra-flash{0%{opacity:0;transform:scale(.65)}20%{opacity:1;transform:scale(1)}100%{opacity:.12;transform:scale(1.04)}}
+.cm-result.is-magic .cm-extra-spider{animation:cm-skate .9s ease-in-out both}
+@keyframes cm-skate{0%,100%{transform:translate(200px,163px)}35%{transform:translate(175px,163px) rotate(-8deg)}70%{transform:translate(228px,163px) rotate(8deg)}}
+.cm-result.is-magic .cm-extra-shield{animation:cm-extra-shield .85s ease-out both;transform-origin:200px 157px}
+@keyframes cm-extra-shield{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+.cm-extra-dummy{animation:cm-dummy-turn 1.8s ease-in-out infinite alternate;transform-origin:200px 185px}
+@keyframes cm-dummy-turn{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}
+.cm-result.is-magic .cm-extra-dummy{animation:none;transform:none}
+.cm-result.is-magic .cm-memory-bubble{animation:cm-memory-fade .6s calc(var(--i)*.11s) ease-out both}
+@keyframes cm-memory-fade{to{opacity:0;transform:translateY(-28px)}}
+@media(prefers-reduced-motion:reduce){.cm-result.is-magic .cm-extra-wand{transform:translate(60px,45px) rotate(140deg)}.cm-result.is-magic .cm-patronum-mist,.cm-result.is-magic .cm-memory-bubble{opacity:0}}
+/* P2 badges: same diameter/position as p1; centers from inline % in castell.js */
+.cm-book-art-second .cm-book-hit span{right:auto;top:auto;transform:translate(-50%,-50%)}
+
+/* ENCANTERIS04: Riddikulus, isolated painted reward; finite skating flourish. */
+.cm-result[data-spell="riddikulus"] .cm-reward-art{left:6.5%;top:5%;width:72%;height:78%}
+@media (prefers-reduced-motion:no-preference){
+ .cm-result[data-spell="riddikulus"].is-magic .cm-reward-art{animation:cm-riddikulus-skating 2s 1.5s ease-in-out both;transform-origin:50% 70%}
+ @keyframes cm-riddikulus-skating{0%,100%{transform:translateX(0) rotate(0)}20%{transform:translateX(-4%) rotate(-5deg)}48%{transform:translateX(5%) rotate(5deg)}75%{transform:translateX(-2%) rotate(-3deg)}}
+}
+
+/* ENCANTERIS05: Protego, painted shield reward; finite protective glow. */
+.cm-result[data-spell="protego"] .cm-reward-art{left:5%;top:3%;width:75%;height:80%}
+@media (prefers-reduced-motion:no-preference){
+ .cm-result[data-spell="protego"].is-magic .cm-reward-art{animation:cm-protego-shimmer 2s 1.5s ease-in-out backwards}
+ @keyframes cm-protego-shimmer{0%,100%{filter:none}25%{filter:drop-shadow(0 0 7px #cbd6ff) brightness(1.13)}55%{filter:drop-shadow(0 0 3px #cbd6ff) brightness(1.03)}78%{filter:drop-shadow(0 0 6px #ead6ff) brightness(1.09)}}
+}
+
+/* ENCANTERIS06: Stupefy; the target stays still, only the red-gold light fades. */
+.cm-result[data-spell="stupefy"] .cm-reward-art{left:4%;top:3%;width:77%;height:81%}
+@media (prefers-reduced-motion:no-preference){
+ .cm-result[data-spell="stupefy"].is-magic .cm-reward-art{animation:cm-stupefy-afterglow 1.6s 1.5s ease-out backwards}
+ @keyframes cm-stupefy-afterglow{0%,100%{filter:none}25%{filter:drop-shadow(0 0 7px #ff8a86) brightness(1.11)}60%{filter:drop-shadow(0 0 3px #ffd6a0) brightness(1.04)}}
+}
+
+/* ENCANTERIS07-UX: pràctica sense guia inicial; pista breu. */
+.cm-spell-practice .cm-guide{opacity:0;transition:opacity .35s ease}
+.cm-spell-practice.cm-hint-on .cm-guide{opacity:.82}
+.cm-hint-btn{min-height:36px;padding:6px 14px;font-size:clamp(12px,1.4vw,18px)!important}
+
+/* ENCANTERIS07: Obliviate, empty memories dissolve into a finite silver afterglow. */
+.cm-result[data-spell="obliviate"] .cm-reward-art{left:4%;top:3%;width:77%;height:81%}
+@media (prefers-reduced-motion:no-preference){
+ .cm-result[data-spell="obliviate"].is-magic .cm-reward-art{animation:cm-obliviate-afterglow 2s 1.5s ease-out backwards}
+ @keyframes cm-obliviate-afterglow{0%,100%{filter:none}25%{filter:drop-shadow(0 0 7px #e4dfff) brightness(1.12)}65%{filter:drop-shadow(0 0 3px #d4c8ff) brightness(1.04)}}
+}
