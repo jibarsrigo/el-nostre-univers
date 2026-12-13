@@ -120,8 +120,8 @@ function f3Event(act){
  if(act==='save-drawing'){
   if(!QuadernUI.ready())return;
   try{
-   const img=QuadernUI.exportJPEG();
-   const x={kind:'drawing',name:f3Name(app.querySelector('#f3-drawing-name')?.value,'EL MEU DIBUIX'),image:img,id:'dibuix-'+Date.now()+'-'+Math.random().toString(36).slice(2,9)};
+   const img=QuadernUI.exportImage();
+   const x={kind:'drawing',name:f3Name(app.querySelector('#f3-drawing-name')?.value,'EL MEU DIBUIX'),image:img,id:QuadernUI.saveId()};
    f3Save(x);
   }catch{f3Message('NO S’HA POGUT DESAR. ES DIBUIX ENCARA ÉS AQUÍ.');return}
   QuadernUI.saved();notify('✦ DIBUIX DESAT!');go('f3gallery');return;
