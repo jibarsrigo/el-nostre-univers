@@ -1,0 +1,30 @@
+/* UI-PONT-01B — només #frame.pont-ui-master. Carregar DESPRÉS de kit i estil local. */
+#frame.pont-ui-master {container-type:inline-size;--ui-gold-ink:#482052;--ui-cream:#fff2d6;--ui-title-h:clamp(58px,7.1cqw,104px);--ui-nav-h:clamp(34px,4.3cqw,64px);--ui-msg-h:clamp(50px,5.6cqw,86px);--ui-secondary-h:clamp(34px,3.8cqw,56px)}
+#frame.pont-ui-master header{top:1.6%;left:1.5%;right:1.5%}
+#frame.pont-ui-master footer{bottom:3.1%;left:1.5%;right:1.5%}
+#frame.pont-ui-master h1,#frame.pont-ui-master .mission,#frame.pont-ui-master :is(#back,#hint,#retry,#full,#mission-continue){border:0;background:transparent;box-shadow:none;border-radius:0;text-shadow:none}
+#frame.pont-ui-master h1:before,#frame.pont-ui-master h1:after,#frame.pont-ui-master .mission:before,#frame.pont-ui-master .mission:after{display:none}
+#frame.pont-ui-master h1{margin:0;box-sizing:border-box;width:min(56%,600px);max-width:56%;min-height:var(--ui-title-h);padding:clamp(7px,1cqw,14px) clamp(18px,3.1cqw,44px) clamp(13px,1.75cqw,26px);grid-template-columns:clamp(22px,3.05cqw,40px) minmax(0,1fr) clamp(22px,3.05cqw,40px);gap:6px;align-items:center;border-image:url('../assets/ui-cartela-titol.webp') 0 180 fill / 0 calc(var(--ui-title-h)*.845) / 0 stretch;color:var(--ui-gold-ink);font:900 clamp(12px,2.05cqw,28px)/1.05 Georgia,serif;pointer-events:none;filter:drop-shadow(0 3px 2px #29140155)}
+#frame.pont-ui-master h1 small{font-size:clamp(7px,.76cqw,11px);letter-spacing:.042em;line-height:1.12;margin:0 0 2px;color:#794322;white-space:nowrap}
+#frame.pont-ui-master h1 .title-gear,#frame.pont-ui-master h1 .title-flower{width:100%;height:auto;max-width:40px;object-fit:contain;filter:drop-shadow(0 1px 1px #5c321b55)}
+#frame.pont-ui-master .title-text{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;width:100%;line-height:1.05}
+#frame.pont-ui-master .title-text .title-main{display:block;white-space:nowrap;font-size:clamp(10.5px,1.82cqw,26px);line-height:1.06;letter-spacing:-.015em;max-width:100%}
+#frame.pont-ui-master :is(#back,#hint,#retry){min-height:var(--ui-nav-h);padding:6px clamp(15px,1.65cqw,25px);display:inline-flex;align-items:center;justify-content:center;gap:6px;font:900 clamp(11px,1.65cqw,23px)/1 Georgia,serif;color:var(--ui-cream);border-image:url('../assets/ui-boto-lila.webp') 0 138 fill / 0 calc(var(--ui-nav-h)*.92) / 0 stretch;filter:drop-shadow(0 3px 2px #29140166);text-shadow:0 2px 1px #47204a}
+#frame.pont-ui-master :is(#back,#hint,#retry) .pont-icon{width:1.18em;height:1.18em;flex:none}
+#frame.pont-ui-master #full,#frame.pont-ui-master #mission-continue{display:grid;place-items:center;flex:none;min-height:0;padding:0;aspect-ratio:1;width:var(--ui-nav-h);min-width:0;height:var(--ui-nav-h);background:url('../assets/ui-boto-circular-lila.webp') center/contain no-repeat;filter:drop-shadow(0 3px 2px #29140166)}
+#frame.pont-ui-master #full .pont-icon,#frame.pont-ui-master #mission-continue .pont-icon{width:48%;height:48%}
+#frame.pont-ui-master .narrative-slot{width:min(52%,560px);max-width:min(52%,560px);gap:4px;pointer-events:none}
+#frame.pont-ui-master #mission{min-height:var(--ui-msg-h);padding:clamp(10px,1.25cqw,18px) clamp(29px,4.2cqw,56px);font:900 clamp(12px,1.6cqw,22px)/1.15 Georgia,serif;color:var(--ui-gold-ink);border-image:url('../assets/ui-cartela-instruccio.webp') 0 192 fill / 0 calc(var(--ui-msg-h)*.936) / 0 stretch;filter:drop-shadow(0 3px 2px #29140155);pointer-events:none}
+#frame.pont-ui-master #mission-text{white-space:pre-line}
+#frame.pont-ui-master #mission.has-continue{padding-right:clamp(45px,5.5cqw,80px)}
+#frame.pont-ui-master #mission-continue{position:absolute;right:0;top:50%;transform:translate(12%,-50%);width:clamp(44px,6.4cqw,90px);height:auto;min-width:0;background-image:url('../assets/ui-boto-circular-daurat.webp');pointer-events:auto}
+#frame.pont-ui-master #secondary.mission.mission-lila{min-height:var(--ui-secondary-h);padding:6px clamp(20px,2.4cqw,36px);color:var(--ui-cream);background:transparent;box-shadow:none;border-image:url('../assets/ui-cartela-secundaria.webp') 0 70 fill / 0 calc(var(--ui-secondary-h)*.556) / 0 stretch;font:800 clamp(10px,1.3cqw,18px)/1.15 Georgia,serif;text-shadow:0 1px 1px #42204f;filter:drop-shadow(0 2px 2px #29140155);pointer-events:none}
+#frame.pont-ui-master #secondary .secondary-art{display:none} /* no phantom bubble */
+#frame.pont-ui-master [hidden]{display:none!important}
+#frame.pont-ui-master button:active{filter:brightness(.91)}
+#frame.pont-ui-master button:focus-visible{outline:3px solid #fff4bb;outline-offset:3px;border-radius:22px}
+/* Els overlays específics del joc es conserven; no es redissenyen en aquest lot. */
+@container (max-width: 700px){#frame.pont-ui-master h1{padding-inline:22px;gap:3px}#frame.pont-ui-master .narrative-slot{width:52%;max-width:52%}#frame.pont-ui-master header .right{gap:3px}}
+#frame.pont-ui-master #mission.has-continue{pointer-events:auto;cursor:pointer}
+#frame.pont-ui-master #secondary.mission.collectible-tip:before{display:block;position:absolute;content:"";left:clamp(10px,1.1cqw,17px);top:50%;width:clamp(17px,2.35cqw,34px);height:clamp(17px,2.35cqw,34px);background:url('../assets/ui-icon-llumeta.svg') center/contain no-repeat;transform:translateY(-50%);box-shadow:none;border:0;border-radius:0;filter:drop-shadow(0 0 4px #ffdc72)}
+#frame.pont-ui-master #secondary.mission.collectible-tip{padding-left:clamp(29px,3.8cqw,54px)}

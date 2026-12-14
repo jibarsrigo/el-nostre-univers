@@ -1,0 +1,92 @@
+<!doctype html><html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><title>EL LABERINT MECÀNIC — PONT02C-R5</title><link rel="stylesheet" href="../css/ui-pont-kit.css">
+<link rel="stylesheet" href="../css/ui-pont-art.css?v=fix02">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../comu/reunion.css">
+<link rel="stylesheet" href="../comu/lot.css">
+<link rel="stylesheet" href="../comu/motion.css"></head>
+<body><main id="app"><section id="frame" class="pont-ui-master" aria-label="El laberint mecànic">
+<header><button id="back" class="secondary"><img class="pont-icon" src="../assets/ui-icon-fletxa.svg" alt="">TORNAR</button><h1><img class="title-gear" src="../assets/ui-icon-engranatge.webp" alt=""><span class="title-text"><small>EL LABERINT ENCANTAT · ENGINY</small>EL LABERINT MECÀNIC</span><img class="title-gear" src="../assets/ui-icon-engranatge.webp" alt=""></h1><div class="right"><button id="hint" class="secondary"><img class="pont-icon" src="../assets/ui-icon-bombeta.svg" alt="">PISTA</button><button id="full" class="secondary" aria-label="Pantalla completa"><img class="pont-icon" src="../assets/ui-icon-fullscreen.svg" alt=""></button></div></header>
+<div id="board"><svg id="stage" viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Laberint: camins de pedra, manivela i comporta">
+<defs>
+ <pattern id="stoneTop" width="65" height="42.5" patternUnits="userSpaceOnUse"><image href="pedra-top.webp" width="65" height="42.5"/></pattern>
+ <pattern id="stoneSide" width="50" height="25" patternUnits="userSpaceOnUse"><image href="pedra-cant.webp" width="50" height="25"/></pattern>
+ <linearGradient id="stoneShade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f9d99b" stop-opacity=".15"/><stop offset="1" stop-color="#32241b" stop-opacity=".66"/></linearGradient>
+ <clipPath id="gateSlot"><rect x="-28" y="-35" width="56" height="70" rx="2"/></clipPath>
+
+ <pattern id="brassPaint" width="40" height="40" patternUnits="userSpaceOnUse"><image href="metall.webp" width="40" height="40" preserveAspectRatio="none"/></pattern>
+ <pattern id="woodPaint" width="50" height="50" patternUnits="userSpaceOnUse"><image href="fusta.webp" width="50" height="50" preserveAspectRatio="none"/></pattern>
+ <linearGradient id="bronze" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffde8e"/><stop offset=".35" stop-color="#b9752d"/><stop offset=".62" stop-color="#f3c769"/><stop offset="1" stop-color="#684019"/></linearGradient>
+ <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#694426"/><stop offset=".42" stop-color="#c48a4a"/><stop offset=".72" stop-color="#8d5b31"/><stop offset="1" stop-color="#59351f"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#fff5a8" stop-opacity=".85"/><stop offset="1" stop-color="#ffe694" stop-opacity="0"/></radialGradient>
+ <filter id="shade" x="-40%" y="-50%" width="180%" height="220%"><feDropShadow dx="1.5" dy="3" stdDeviation="2.5" flood-color="#1b160c" flood-opacity=".6"/></filter>
+<filter id="mecActionBlur" x="-50%" y="-70%" width="200%" height="240%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<image href="laberint-fons.webp" x="0" y="0" width="1200" height="675" pointer-events="none"/>
+<!-- Shaft attached to the masonry face. It drives the only gate. -->
+<g id="drive" pointer-events="none" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M463 537L490 537 504 511V402Q504 389 520 388H888Q900 388 906 402L925 429Q932 435 950 435H1008V423" stroke="#2b291e" stroke-width="10" opacity=".8"/>
+ <path d="M463 537L490 537 504 511V402Q504 389 520 388H888Q900 388 906 402L925 429Q932 435 950 435H1008V423" stroke="#79502b" stroke-width="8"/>
+ <path d="M463 537L490 537 504 511V402Q504 389 520 388H888Q900 388 906 402L925 429Q932 435 950 435H1008V423" stroke="url(#brassPaint)" stroke-width="6.5"/>
+ <path d="M463 535L490 535 504 509V400Q504 387 520 386H888Q900 386 906 400L925 427Q932 433 950 433H1008V423" stroke="#edc27a" stroke-width="1.3" opacity=".8"/>
+<g transform="translate(490 537) rotate(0)"><rect x="-4" y="-6" width="8" height="12" rx="2" fill="url(#brassPaint)" stroke="#5d3c20" stroke-width="1"/><path d="M-2 -5V5" stroke="#fbd58b" stroke-width="1"/></g><g transform="translate(504 466) rotate(90)"><rect x="-4" y="-6" width="8" height="12" rx="2" fill="url(#brassPaint)" stroke="#5d3c20" stroke-width="1"/><path d="M-2 -5V5" stroke="#fbd58b" stroke-width="1"/></g><g transform="translate(610 388) rotate(0)"><rect x="-4" y="-6" width="8" height="12" rx="2" fill="url(#brassPaint)" stroke="#5d3c20" stroke-width="1"/><path d="M-2 -5V5" stroke="#fbd58b" stroke-width="1"/></g><g transform="translate(690 388) rotate(0)"><rect x="-4" y="-6" width="8" height="12" rx="2" fill="url(#brassPaint)" stroke="#5d3c20" stroke-width="1"/><path d="M-2 -5V5" stroke="#fbd58b" stroke-width="1"/></g><g transform="translate(770 388) rotate(0)"><rect x="-4" y="-6" width="8" height="12" rx="2" fill="url(#brassPaint)" stroke="#5d3c20" stroke-width="1"/><path d="M-2 -5V5" stroke="#fbd58b" stroke-width="1"/></g><g transform="translate(850 388) rotate(0)"><rect x="-4" y="-6" width="8" height="12" rx="2" fill="url(#brassPaint)" stroke="#5d3c20" stroke-width="1"/><path d="M-2 -5V5" stroke="#fbd58b" stroke-width="1"/></g><g transform="translate(917 419) rotate(50)"><rect x="-4" y="-6" width="8" height="12" rx="2" fill="url(#brassPaint)" stroke="#5d3c20" stroke-width="1"/><path d="M-2 -5V5" stroke="#fbd58b" stroke-width="1"/></g><g transform="translate(975 435) rotate(0)"><rect x="-4" y="-6" width="8" height="12" rx="2" fill="url(#brassPaint)" stroke="#5d3c20" stroke-width="1"/><path d="M-2 -5V5" stroke="#fbd58b" stroke-width="1"/></g>
+ <path id="driveLight" d="M463 537L490 537 504 511V402Q504 389 520 388H888Q900 388 906 402L925 429Q932 435 950 435H1008V423" stroke="#fff0ad" stroke-width="2" stroke-dasharray="6 16" opacity="0"/>
+</g>
+<g id="transmission" pointer-events="none" transform="translate(525 390)">
+ <path d="M-24 -17L39 -18 50 -11 48 14 36 20 -25 19 -31 10 -31 -7Z" fill="#3a2c20" opacity=".55" transform="translate(2 5)"/>
+ <path d="M-25 -18L40 -18 48 -11 47 12 38 18 -25 18 -30 11 -30 -9Z" fill="url(#stoneSide)" stroke="#574029" stroke-width="2"/>
+ <path d="M-25 -18L40 -18 48 -11 47 12 38 18 -25 18 -30 11 -30 -9Z" fill="url(#stoneShade)"/>
+ <path d="M-20 1H43" stroke="#50361d" stroke-width="8" stroke-linecap="round"/><path d="M-20 -1H43" stroke="#ad783e" stroke-width="4" stroke-linecap="round"/>
+ <image href="suport.webp" x="-17" y="-17" width="34" height="34"/>
+ <image href="suport.webp" x="18" y="-13" width="26" height="26"/>
+ <g id="transGearA"><image href="engranatge.webp" x="-21" y="-21" width="42" height="42"/></g><g transform="translate(31 0)"><g id="transGearB"><image href="engranatge.webp" x="-15" y="-15" width="30" height="30"/></g></g>
+</g>
+<!-- The crank's handle and wheel rotate independently of its fixed base. -->
+<g id="station" transform="translate(463 537)" class="clickable hot" tabindex="0" role="button" aria-label="Gira sa manivela">
+ <ellipse cx="2" cy="21" rx="47" ry="23" fill="#30241b" opacity=".40"/>
+ <path d="M-39 -14Q-41 -27 -22 -32Q3 -41 27 -29Q43 -24 42 -10L42 15Q37 32 4 35Q-27 35 -40 19Z" fill="url(#stoneSide)" stroke="#725130" stroke-width="1.5"/>
+ <path d="M-39 -14Q-41 -27 -22 -32Q3 -41 27 -29Q43 -24 42 -10L42 15Q37 32 4 35Q-27 35 -40 19Z" fill="url(#stoneShade)"/>
+ <path d="M-39 -14Q-41 -27 -22 -32Q3 -41 27 -29Q43 -24 42 -10Q42 8 8 13Q-24 13 -39 -1Z" fill="url(#stoneTop)" stroke="#b08a55" stroke-width="2"/>
+ <path d="M-38 0Q-25 16 6 16Q30 15 42 1" fill="none" stroke="#f0c77e" stroke-width="1.6" opacity=".7"/>
+ <path d="M-31 13L-31 25M-12 17V32M13 18V32M31 12V24" stroke="#674728" stroke-width="1.2" opacity=".7"/>
+ <circle class="stationAura" r="58" fill="url(#halo)"/>
+ <image href="suport.webp" x="-34" y="-33" width="68" height="64" filter="url(#shade)"/>
+ <g id="crankGear"><image href="engranatge.webp" x="-29" y="-29" width="58" height="58"/></g>
+ <circle r="9" fill="url(#bronze)" stroke="#795028" stroke-width="2"/>
+ <g id="handle" filter="url(#shade)"><image href="manivela.webp" x="-6.1" y="-23.45" width="41.58" height="29.96"/></g>
+ <circle id="turnRing" r="39" fill="none" stroke="#ffdd81" stroke-width="3" stroke-dasharray="0 245" stroke-linecap="round" transform="rotate(-90)" opacity=".92"/>
+ <circle r="48" fill="transparent"/>
+</g>
+<!-- A movable wooden barrier across the only approach to the final landing. -->
+<g id="gate" transform="translate(1008 398)" pointer-events="none" role="img" aria-label="Comporta tancada">
+ <path d="M-26 -34L23 -34 26 36 -20 36Z" fill="#251b12" opacity=".27" transform="translate(3 5)"/>
+ <g id="gateFrameBack">
+  <path d="M-27 -43L21 -43 26 -36 24 -25 -26 -25 -30 -33Z" fill="url(#stoneSide)" stroke="#765130" stroke-width="1.5"/>
+  <path d="M-27 -43L21 -43 26 -36 -24 -34 -30 -38Z" fill="url(#stoneTop)" stroke="#c59c5e" stroke-width="1.2"/>
+  <path d="M-22 -35H22V-26H-22Z" fill="url(#brassPaint)" stroke="#654019" stroke-width="1.4"/>
+  <path d="M-20 -29V30M20 -29V30" stroke="#49331f" stroke-width="5"/><path d="M-20 -29V30M20 -29V30" stroke="url(#brassPaint)" stroke-width="3"/>
+  <path d="M-19 -28V29M21 -28V29" stroke="#e8b96d" stroke-width=".9" opacity=".75"/>
+ </g>
+ <g clip-path="url(#gateSlot)"><g id="door" class="gateMotion" filter="url(#shade)"><image href="comporta.webp" x="-18" y="-33" width="36" height="66" preserveAspectRatio="none"/></g></g>
+ <g id="gateFrameFront">
+  <path d="M-26 27L23 27 27 32 25 43 -22 44 -30 38Z" fill="url(#stoneSide)" stroke="#705031" stroke-width="1.4"/>
+  <path d="M-26 27L23 27 27 32 -22 35 -30 32Z" fill="url(#stoneTop)" stroke="#b68c51" stroke-width="1.2"/>
+  <path d="M-18 29H18V36H-18Z" fill="url(#brassPaint)" stroke="#694722" stroke-width="1.2"/>
+  <circle cx="-13" cy="32" r="2" fill="#f0c478" stroke="#7a502b"/><circle cx="13" cy="32" r="2" fill="#f0c478" stroke="#7a502b"/>
+ </g>
+</g>
+<g id="goal" pointer-events="none"><g id="friend" transform="translate(1108 392)"><ellipse cy="12" rx="19" ry="6" fill="#493623" opacity=".32"/><g class="friend-body"><image href="meli-model.webp" x="-31.15" y="-48.42" width="56.64" height="64.42"/></g></g></g>
+<polyline id="trace" points="" fill="none" stroke="#e9b880" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".6" pointer-events="none"/>
+<polyline id="guide" points="" fill="none" stroke="#fff5bc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 14" filter="url(#shade)" pointer-events="none"/>
+<g id="mecActionMarker" pointer-events="none" aria-hidden="true"><ellipse class="mec-action-light" cx="462" cy="499" rx="17" ry="9" fill="none" stroke="#fff6c8" stroke-width="5" filter="url(#mecActionBlur)"/><ellipse class="mec-action-ring" cx="462" cy="499" rx="17" ry="9" fill="none" stroke="#fffbe7" stroke-width="2.3"/></g>
+<g id="player" pointer-events="none" transform="translate(125 291)"><ellipse cy="12" rx="19" ry="6" fill="#503827" opacity=".35"/><g id="mouseFace"><g class="mouse-body"><image href="tinet-model.webp" x="-28.47" y="-48.42" width="60.76" height="64.42"/></g></g></g>
+<g id="effects" pointer-events="none"/>
+</svg><div id="tip" class="tip" hidden></div></div>
+<footer><span id="status" class="sr-only" role="status"></span><div class="narrative-slot"><div id="mission" class="mission" aria-live="polite"><span id="mission-text"></span><button id="mission-continue" class="mission-continue" hidden aria-label="Continua"><img class="pont-icon" src="../assets/ui-icon-play.svg" alt=""></button></div><div id="secondary" class="mission mission-lila" hidden></div></div><button id="retry" class="secondary"><img class="pont-icon" src="../assets/ui-icon-repetir.svg" alt="">REPETIR</button></footer>
+<div id="intro" class="overlay"><div class="panel"><img src="tinet-model.webp" alt=""><h2>EL LABERINT MECÀNIC</h2><p>NA MELI ÉS A S’ALTRE COSTAT.<br>AJUDA EN TINET A OBRIR SA COMPORTA!</p><p style="font-size:.86em">PER FER FUNCIONAR UNA MÀQUINA, POSA ES RATOLET DINS ES CERCLE BLANC.</p><button id="start">COMENÇAM! →</button></div></div>
+<div id="win" class="overlay" hidden><div class="panel"><div><img src="tinet-model.webp" alt=""><img src="meli-model.webp" alt=""></div><h2>JA SOM JUNTS!</h2><p>HAS FET FUNCIONAR SA MÀQUINA!</p><div class="actions"><button id="again">TORNAM A JUGAR</button><button id="finish" class="secondary">TORNAR</button></div></div></div>
+<section id="reunion" hidden aria-label="Trobada d’en Tinet i na Meli"><div class="reunion-light"></div><img id="salutacio" class="reunion-pose" src="../comu/tinet-meli-salutacio.webp" alt="En Tinet i na Meli se saluden" hidden><img id="regal-flor" class="reunion-pose" src="../comu/tinet-meli-regal-flor.webp" alt="En Tinet regala una flor a na Meli" hidden><img id="abracada" class="reunion-pose" src="../comu/tinet-meli-abracada.webp" alt="En Tinet i na Meli s’abracen" hidden><img id="celebracio" class="reunion-pose" src="../comu/tinet-meli-celebracio.webp" alt="En Tinet i na Meli celebren" hidden></section><div id="leave" class="overlay" hidden><div class="panel"><h2>EL LABERINT ENCANTAT</h2><p>EL LABERINT MECÀNIC</p><button id="resume">TORNAM-HI! →</button><p class="muted">PROTOTIP PONT02C-R5</p></div></div>
+</section></main><script src="engine.js"></script><script>UIPont={};</script><script src="../js/ui-pont-kit.js"></script><script>UIPont.mount({wireFullscreen:true});</script><script src="../comu/story.js"></script><script src="game.js"></script><script src="../comu/motion.js"></script><script>
+document.getElementById('back').addEventListener('click',e=>{e.stopImmediatePropagation();location.href='../aventures.html?v=fix02-musica01#jocs'},true);
+const fin=document.getElementById('finish');if(fin)fin.addEventListener('click',e=>{e.stopImmediatePropagation();location.href='../aventures.html?v=fix02-musica01#jocs'},true);
+document.getElementById('back').addEventListener('click',()=>{try{window.parent?.postMessage('nostre-pont-game-tornar','*')}catch(err){}},{capture:false});
+</script></body></html>

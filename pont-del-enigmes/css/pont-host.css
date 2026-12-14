@@ -1,0 +1,26 @@
+/* PONT-INTEGRACIO-FIX01 — chrome host sobre PONT01C (kit, sense capçalera tècnica). */
+body.pont-host-mode main>header{display:none!important}
+body.pont-host-mode .caption{bottom:clamp(52px,9vh,88px)!important}
+#pont-host-toolbar{position:fixed;top:clamp(6px,1.2vh,14px);left:clamp(8px,1.5vw,18px);right:clamp(8px,1.5vw,18px);z-index:10001;display:flex;align-items:center;justify-content:space-between;gap:8px;pointer-events:none}
+#pont-host-toolbar .cluster{display:flex;flex-wrap:wrap;align-items:center;gap:6px;pointer-events:auto}
+#pont-host-toolbar .pont-kit-btn{min-height:clamp(34px,4.3vw,52px);padding:6px clamp(12px,1.4vw,20px);display:inline-flex;align-items:center;justify-content:center;gap:6px;font:900 clamp(11px,1.5vw,20px)/1 Georgia,serif;color:#fff2d6;border:0;background:transparent;cursor:pointer;border-image:url('../assets/ui-boto-lila.webp') 0 138 fill / 0 clamp(31px,4vw,48px) / 0 stretch;filter:drop-shadow(0 3px 2px #29140166);text-shadow:0 2px 1px #47204a}
+#pont-host-toolbar .pont-kit-btn .ico{width:1.15em;height:1.15em}
+#pont-host-toolbar .pont-kit-round{width:clamp(38px,4.3vw,52px);height:clamp(38px,4.3vw,52px);padding:0;display:grid;place-items:center;border:0;background:url('../assets/ui-boto-circular-lila.webp') center/contain no-repeat;filter:drop-shadow(0 3px 2px #29140166);cursor:pointer}
+#pont-host-toolbar .pont-kit-round svg{width:48%;height:48%}
+#pont-narrative-slot{position:fixed;left:50%;bottom:clamp(10px,2.2vh,28px);transform:translateX(-50%);width:min(92vw,560px);z-index:10000;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:6px}
+#pont-narrative-slot .cartela{pointer-events:auto;position:relative;min-height:clamp(50px,5.6vw,78px);width:100%;padding:clamp(10px,1.25vw,16px) clamp(48px,6vw,72px) clamp(10px,1.25vw,16px) clamp(29px,4.2vw,48px);font:900 clamp(12px,1.55vw,20px)/1.18 Georgia,serif;color:#482052;border-image:url('../assets/ui-cartela-instruccio.webp') 0 192 fill / 0 clamp(46px,5vw,72px) / 0 stretch;filter:drop-shadow(0 3px 2px #29140155);text-align:center;white-space:pre-line}
+#pont-narrative-slot .cartela[hidden]{display:none!important}
+#pont-narrative-slot .cartela-advance{position:absolute;right:0;top:50%;transform:translate(8%,-50%);width:clamp(40px,5.5vw,64px);aspect-ratio:1;border:0;background:url('../assets/ui-boto-circular-daurat.webp') center/contain no-repeat;cursor:pointer;filter:drop-shadow(0 2px 2px #29140155)}
+#pont-narrative-slot .cartela-advance svg{width:46%;height:46%}
+body.pont-host-mode main{gap:0;padding-top:0}
+/* FIX02: the welcome shade affects only the world; characters retain their colors. */
+#pont-welcome-layer{position:fixed;inset:0;z-index:9999;background:rgba(30,18,40,.44);display:grid;place-items:center;pointer-events:auto}
+#pont-welcome-layer img{width:min(70vw,78vh);height:57vh;object-fit:contain;transform:translateY(-7vh);filter:drop-shadow(0 8px 8px #0006)}
+body.pont-welcome #pont-host-toolbar,body.pont-welcome #status{visibility:hidden}
+body.pont-welcome #pont-narrative-slot{width:min(78vw,900px);bottom:5vh}
+body.pont-welcome #pont-story-cartela{font-size:clamp(15px,2.1vw,29px);min-height:clamp(90px,13vh,140px);padding-left:clamp(32px,5vw,70px);padding-right:clamp(64px,8vw,110px);display:grid;place-items:center}
+
+#pont-narrative-slot .cartela-advance{padding:0;display:grid;place-items:center;min-height:0}
+#pont-narrative-slot .cartela-advance svg{width:50%;height:50%;filter:drop-shadow(0 1px 1px #8f4c10)}
+body.pont-welcome #pont-host-toolbar{visibility:visible}
+body.pont-welcome #pont-host-toolbar .cluster:last-child{visibility:hidden}

@@ -1,0 +1,596 @@
+<!doctype html><html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>EL LABERINT QUE CANVIA · PONT02F-FIX02</title><link rel="stylesheet" href="../css/ui-pont-kit.css">
+<link rel="stylesheet" href="../css/ui-pont-art.css?v=fix02">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../comu/reunion.css">
+<link rel="stylesheet" href="../comu/lot.css">
+<link rel="stylesheet" href="../comu/motion.css"></head><body>
+<main id="app"><section id="frame" class="pont-ui-master" aria-label="El laberint que canvia">
+<header><button id="back" class="secondary"><img class="pont-icon" src="../assets/ui-icon-fletxa.svg" alt="">TORNAR</button><h1><img class="title-gear" src="../assets/ui-icon-engranatge.webp" alt=""><span class="title-text"><small>EL LABERINT ENCANTAT · ENGINY</small>EL LABERINT QUE CANVIA</span><img class="title-gear" src="../assets/ui-icon-engranatge.webp" alt=""></h1><div class="right"><button id="hint" class="secondary"><img class="pont-icon" src="../assets/ui-icon-bombeta.svg" alt="">PISTA</button><button id="full" class="secondary" aria-label="Pantalla completa"><img class="pont-icon" src="../assets/ui-icon-fullscreen.svg" alt=""></button></div></header>
+<div id="board"><svg id="stage" viewBox="0 0 1672 940" role="group" aria-label="Camins de pedra, pont giratori i una casa"><defs><filter id="shade" x="-50%" y="-50%" width="200%" height="220%"><feDropShadow dx="2" dy="5" stdDeviation="3" flood-color="#193e35" flood-opacity=".75"/></filter><linearGradient id="metal" x2="0" y2="1"><stop stop-color="#ffde8c"/><stop offset=".4" stop-color="#b87b31"/><stop offset="1" stop-color="#74471e"/></linearGradient><radialGradient id="halo"><stop stop-color="#fff5b4" stop-opacity=".75"/><stop offset="1" stop-color="#ffd975" stop-opacity="0"/></radialGradient><filter id="actionBlur" x="-50%" y="-65%" width="200%" height="230%"><feGaussianBlur stdDeviation="3.2"/></filter></defs>
+<image href="canvia-fons.webp" width="1672" height="940"/>
+<!-- MEC-02: separate painted orientation views; projected arm uses original shared geometry. -->
+<g id="bridge" pointer-events="none">
+ <path d="M10 0H82" stroke="#50371f" stroke-width="15" opacity=".55" transform="translate(0 5)"/>
+ <path d="M10 0H82" stroke="#92612f" stroke-width="11"/><path d="M10 -2H82" stroke="#e9b86c" stroke-width="3"/>
+ <g id="bridgeEast"><image href="mec02-pont-east.webp" x="65" y="-49" width="261" height="99" preserveAspectRatio="none" filter="url(#shade)"/><!-- Same painted brass end fitting, seen across the entry in the east orientation. Crop of the north art; no new paving texture. --><g id="eastJoint" transform="translate(77 0) rotate(90)"><svg x="-36" y="-7.5" width="72" height="15" viewBox="96 626 224 47" preserveAspectRatio="none" overflow="hidden"><image href="mec02-pont-north.webp" width="412" height="685"/></svg></g></g>
+ <g id="bridgeNorth" transform="matrix(0 1 -1.388888888888889 0 0 0)"><image href="mec02-pont-north.webp" x="-49" y="-235" width="98" height="190" preserveAspectRatio="none" filter="url(#shade)"/></g>
+</g>
+<g pointer-events="none"><ellipse cx="824" cy="459" rx="25" ry="17" fill="#50351d" opacity=".35"/><path d="M824 467V530" stroke="#67401e" stroke-width="12" stroke-linecap="round"/><path d="M824 467V530" stroke="#c58c42" stroke-width="8" stroke-linecap="round"/><path d="M822 470V527" stroke="#ffe0a2" stroke-width="2"/><ellipse cx="824" cy="458" rx="24" ry="17" fill="url(#metal)" stroke="#795023" stroke-width="2"/><image href="mec01-eix.webp" x="810" y="446" width="28" height="24"/></g>
+<g id="actionMarker" pointer-events="none" aria-hidden="true"><ellipse class="action-light" cx="770" cy="490" rx="24" ry="16" fill="none" stroke="#fff6c8" stroke-width="6" filter="url(#actionBlur)"/><ellipse class="action-ring" cx="770" cy="490" rx="24" ry="16" fill="none" stroke="#fffdf1" stroke-width="2.6"/></g>
+<g id="wheel" role="button" tabindex="0" aria-label="Gira es pont" class="hot"><ellipse class="wheel-glow" cx="824" cy="530" rx="65" ry="50" fill="url(#halo)" opacity="0"/><ellipse cx="824" cy="553" rx="38" ry="14" fill="#48371f" opacity=".34"/><g id="wheelArt"><image href="mec01-roda.webp" x="780" y="476" width="82" height="99.6"/></g><image href="mec01-suport.webp" x="780" y="476" width="82" height="99.6" pointer-events="none"/><path class="turn-arrow" d="M865 485 Q891 493 891 518 L882 510 M891 518 L897 505" stroke="#fff0ad" fill="none" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#shade)"/><ellipse cx="824" cy="530" rx="48" ry="39" fill="transparent"/></g>
+<g id="flower" role="button" tabindex="0" aria-label="Agafa sa flor" class="hot"><ellipse class="flower-glow" cx="822" cy="205" rx="39" ry="38" fill="url(#halo)"/><image href="flor-regal.webp" x="802" y="180" width="40" height="43"/><path class="collectible-star" d="M822 153 Q824 168 837 170 Q824 173 822 186 Q820 173 807 170 Q820 168 822 153Z"/><circle cx="822" cy="205" r="37" fill="transparent"/></g>
+<g id="friend" pointer-events="none" transform="translate(1532 400)"><ellipse rx="22" ry="6" fill="#563b22" opacity=".36"/><g class="friend-body"><image href="meli-model.webp" x="-40.190" y="-81.517" width="73.081" height="83.128"/></g></g>
+<polyline id="guide" points="" fill="none" stroke="#fff6bb" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 18" filter="url(#shade)" pointer-events="none"/>
+<g id="player" pointer-events="none"><ellipse rx="22" ry="6" fill="#583b20" opacity=".36"/><g id="mouseFace"><g class="mouse-body"><image href="tinet-model.webp" x="-36.741" y="-81.511" width="78.394" height="83.117"/><image id="carriedFlower" href="flor-regal.webp" x="12" y="-58" width="26" height="32" opacity="0"/></g></g></g><g id="effects" pointer-events="none"/></svg></div>
+<footer><span id="status" class="sr-only" role="status"></span><div class="narrative-slot"><div id="mission" class="mission" aria-live="polite"><span id="mission-text"></span><button id="mission-continue" class="mission-continue" hidden aria-label="Continua"><img class="pont-icon" src="../assets/ui-icon-play.svg" alt=""></button></div><div id="secondary" class="mission mission-lila" hidden></div></div><button id="retry" class="secondary"><img class="pont-icon" src="../assets/ui-icon-repetir.svg" alt="">REPETIR</button></footer>
+<div id="win" class="overlay" hidden><div class="panel"><div><img src="tinet-model.webp" alt="En Tinet"><img id="endFlower" src="flor-regal.webp" alt="" hidden><img src="meli-model.webp" alt="Na Meli"></div><h2>HAS CREAT ES CAMÍ!</h2><p id="winText">JA SOM A CA NOSTRA!</p><div class="actions"><button id="again">TORNAM A JUGAR</button><button id="finish" class="secondary">TORNAR</button></div></div></div>
+<section id="reunion" hidden aria-label="Trobada d’en Tinet i na Meli"><div class="reunion-light"></div><img id="salutacio" class="reunion-pose" src="../comu/tinet-meli-salutacio.webp" alt="En Tinet i na Meli se saluden" hidden><img id="regal-flor" class="reunion-pose" src="../comu/tinet-meli-regal-flor.webp" alt="En Tinet regala una flor a na Meli" hidden><img id="abracada" class="reunion-pose" src="../comu/tinet-meli-abracada.webp" alt="En Tinet i na Meli s’abracen" hidden><img id="celebracio" class="reunion-pose" src="../comu/tinet-meli-celebracio.webp" alt="En Tinet i na Meli celebren" hidden></section><div id="leave" class="overlay" hidden><div class="panel"><h2>EL LABERINT ENCANTAT</h2><p>EL LABERINT QUE CANVIA</p><button id="resume">TORNAM-HI! →</button><p class="muted">PROTOTIP PONT02F</p></div></div></section></main><script>window.CanviaGeometry={
+  "W": 1672,
+  "H": 940,
+  "pivot": [
+    824,
+    458
+  ],
+  "ratio": 0.72,
+  "arm": {
+    "inner": 70,
+    "outer": 322,
+    "halfWidth": 36
+  },
+  "start": [
+    145,
+    464
+  ],
+  "goal": [
+    1532,
+    400
+  ],
+  "flower": [
+    822,
+    205
+  ],
+  "gear": [
+    824,
+    530
+  ],
+  "regions": {
+    "west": [
+      [
+        42,
+        459
+      ],
+      [
+        62,
+        417
+      ],
+      [
+        101,
+        398
+      ],
+      [
+        153,
+        389
+      ],
+      [
+        171,
+        360
+      ],
+      [
+        181,
+        326
+      ],
+      [
+        150,
+        299
+      ],
+      [
+        154,
+        286
+      ],
+      [
+        217,
+        275
+      ],
+      [
+        302,
+        280
+      ],
+      [
+        316,
+        309
+      ],
+      [
+        283,
+        345
+      ],
+      [
+        265,
+        374
+      ],
+      [
+        257,
+        410
+      ],
+      [
+        700,
+        442
+      ],
+      [
+        700,
+        478
+      ],
+      [
+        676,
+        478
+      ],
+      [
+        468,
+        480
+      ],
+      [
+        458,
+        503
+      ],
+      [
+        460,
+        615
+      ],
+      [
+        492,
+        636
+      ],
+      [
+        525,
+        660
+      ],
+      [
+        530,
+        698
+      ],
+      [
+        513,
+        722
+      ],
+      [
+        476,
+        735
+      ],
+      [
+        405,
+        735
+      ],
+      [
+        355,
+        711
+      ],
+      [
+        334,
+        686
+      ],
+      [
+        342,
+        655
+      ],
+      [
+        378,
+        631
+      ],
+      [
+        408,
+        615
+      ],
+      [
+        414,
+        500
+      ],
+      [
+        402,
+        481
+      ],
+      [
+        260,
+        482
+      ],
+      [
+        232,
+        511
+      ],
+      [
+        196,
+        530
+      ],
+      [
+        145,
+        537
+      ],
+      [
+        92,
+        522
+      ],
+      [
+        58,
+        494
+      ]
+    ],
+    "island": [
+      [
+        677,
+        450
+      ],
+      [
+        692,
+        407
+      ],
+      [
+        728,
+        371
+      ],
+      [
+        780,
+        351
+      ],
+      [
+        832,
+        350
+      ],
+      [
+        883,
+        360
+      ],
+      [
+        931,
+        388
+      ],
+      [
+        961,
+        423
+      ],
+      [
+        972,
+        460
+      ],
+      [
+        965,
+        502
+      ],
+      [
+        940,
+        539
+      ],
+      [
+        895,
+        560
+      ],
+      [
+        836,
+        569
+      ],
+      [
+        777,
+        560
+      ],
+      [
+        727,
+        540
+      ],
+      [
+        692,
+        507
+      ]
+    ],
+    "north": [
+      [
+        721,
+        252
+      ],
+      [
+        716,
+        228
+      ],
+      [
+        696,
+        211
+      ],
+      [
+        680,
+        199
+      ],
+      [
+        705,
+        184
+      ],
+      [
+        755,
+        178
+      ],
+      [
+        779,
+        155
+      ],
+      [
+        857,
+        155
+      ],
+      [
+        882,
+        176
+      ],
+      [
+        942,
+        184
+      ],
+      [
+        958,
+        199
+      ],
+      [
+        929,
+        213
+      ],
+      [
+        910,
+        232
+      ],
+      [
+        906,
+        252
+      ]
+    ],
+    "east": [
+      [
+        1098,
+        449
+      ],
+      [
+        1111,
+        422
+      ],
+      [
+        1140,
+        410
+      ],
+      [
+        1181,
+        406
+      ],
+      [
+        1216,
+        413
+      ],
+      [
+        1255,
+        434
+      ],
+      [
+        1288,
+        444
+      ],
+      [
+        1329,
+        441
+      ],
+      [
+        1347,
+        418
+      ],
+      [
+        1355,
+        383
+      ],
+      [
+        1378,
+        353
+      ],
+      [
+        1422,
+        341
+      ],
+      [
+        1480,
+        348
+      ],
+      [
+        1525,
+        366
+      ],
+      [
+        1567,
+        386
+      ],
+      [
+        1597,
+        404
+      ],
+      [
+        1618,
+        417
+      ],
+      [
+        1595,
+        437
+      ],
+      [
+        1555,
+        440
+      ],
+      [
+        1490,
+        433
+      ],
+      [
+        1458,
+        442
+      ],
+      [
+        1431,
+        473
+      ],
+      [
+        1405,
+        495
+      ],
+      [
+        1350,
+        505
+      ],
+      [
+        1301,
+        503
+      ],
+      [
+        1260,
+        485
+      ],
+      [
+        1227,
+        482
+      ],
+      [
+        1190,
+        493
+      ],
+      [
+        1149,
+        496
+      ],
+      [
+        1118,
+        483
+      ]
+    ]
+  },
+  "points": {
+    "start": [
+      145,
+      464
+    ],
+    "west": [
+      220,
+      460
+    ],
+    "benchbend": [
+      230,
+      391
+    ],
+    "bench": [
+      228,
+      300
+    ],
+    "cross": [
+      440,
+      460
+    ],
+    "lower1": [
+      435,
+      580
+    ],
+    "lower2": [
+      437,
+      687
+    ],
+    "dock": [
+      650,
+      460
+    ],
+    "center": [
+      824,
+      458
+    ],
+    "northDock": [
+      824,
+      239
+    ],
+    "flower": [
+      822,
+      205
+    ],
+    "eastDock": [
+      1146,
+      458
+    ],
+    "eastBend": [
+      1255,
+      464
+    ],
+    "eastBend2": [
+      1362,
+      467
+    ],
+    "homebend": [
+      1420,
+      399
+    ],
+    "goal": [
+      1532,
+      400
+    ]
+  },
+  "edges": [
+    [
+      "start",
+      "west"
+    ],
+    [
+      "west",
+      "benchbend"
+    ],
+    [
+      "benchbend",
+      "bench"
+    ],
+    [
+      "west",
+      "cross"
+    ],
+    [
+      "cross",
+      "lower1"
+    ],
+    [
+      "lower1",
+      "lower2"
+    ],
+    [
+      "cross",
+      "dock"
+    ],
+    [
+      "dock",
+      "center"
+    ],
+    [
+      "center",
+      "northDock",
+      "north"
+    ],
+    [
+      "northDock",
+      "flower"
+    ],
+    [
+      "center",
+      "eastDock",
+      "east"
+    ],
+    [
+      "eastDock",
+      "eastBend"
+    ],
+    [
+      "eastBend",
+      "eastBend2"
+    ],
+    [
+      "eastBend2",
+      "homebend"
+    ],
+    [
+      "homebend",
+      "goal"
+    ]
+  ]
+};</script><script src="engine.js"></script><script>UIPont={};</script><script src="../js/ui-pont-kit.js"></script><script>UIPont.mount({wireFullscreen:true});</script><script src="../comu/story.js"></script><script src="game.js"></script><script src="../comu/motion.js"></script><script>
+document.getElementById('back').addEventListener('click',e=>{e.stopImmediatePropagation();location.href='../aventures.html?v=fix02-musica01#jocs'},true);
+const fin=document.getElementById('finish');if(fin)fin.addEventListener('click',e=>{e.stopImmediatePropagation();location.href='../aventures.html?v=fix02-musica01#jocs'},true);
+document.getElementById('back').addEventListener('click',()=>{try{window.parent?.postMessage('nostre-pont-game-tornar','*')}catch(err){}},{capture:false});
+</script></body></html>

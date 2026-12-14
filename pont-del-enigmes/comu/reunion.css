@@ -1,0 +1,18 @@
+/* PONT-RAT03D: local preview only; reuse master graphics. */
+#frame.pont-ui-master h1{width:44%;max-width:44%;height:var(--ui-title-h);min-height:var(--ui-title-h);grid-template-columns:clamp(18px,2.7cqw,39px) minmax(0,1fr) clamp(18px,2.7cqw,39px);padding:clamp(9px,1.1cqw,15px) clamp(23px,3.8cqw,52px) clamp(11px,1.6cqw,22px);font-size:clamp(10px,1.77cqw,25px)}
+#frame.pont-ui-master h1 .title-text{white-space:nowrap}#frame.pont-ui-master h1 .title-gear{max-width:39px}
+#frame.pont-ui-master .mission{position:relative;left:auto;transform:none;width:100%;max-width:100%;min-width:0}#frame.pont-ui-master .narrative-slot{gap:4px}#frame.pont-ui-master #secondary{margin:0}
+#reunion{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,#15262212 0%,#10292d88 63%,#11272fc2 100%);overflow:hidden}
+#reunion .reunion-light{position:absolute;inset:5% 14% 12%;background:radial-gradient(ellipse,#ffe2a34a 0%,#ffe4a018 40%,transparent 72%)}
+#reunion .reunion-pose{position:absolute;left:50%;bottom:18%;transform:translateX(-50%);width:80%;height:auto;max-height:76%;object-fit:contain;filter:drop-shadow(0 6px 6px #28180e88);animation:reunion-in .45s ease-out both}
+/* The hug was a closer drawing: normalize its visible height against the other scenes. */
+#reunion #abracada{width:66%;max-height:63%;bottom:18.5%}
+#stage.reunion-active :is(#player,#friend,#homeFlower,#trace,#guide){visibility:hidden}
+#frame.reunion-mode #hint{opacity:.55;cursor:default}
+#frame.pont-ui-master #mission.has-continue{pointer-events:auto;cursor:pointer}
+@keyframes reunion-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#reunion .reunion-pose{animation:none}}
+
+/* The enlarged poses are a story insert, not a second map location. */
+#stage.reunion-active{filter:blur(2px) brightness(.77)}
+#frame.pont-ui-master #mission.has-continue{touch-action:manipulation}

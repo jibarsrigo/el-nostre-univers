@@ -1,0 +1,423 @@
+{
+  "version": "PONT01A-v1",
+  "status": "proposal; not runtime",
+  "source": {
+    "name": "mundo_puente_engranajes_y_cascadas.png",
+    "width": 1672,
+    "height": 941,
+    "sha256": "74fdc908a50564f2aba3e0e1900325237db6f80ab59e7587a774b9dc97237933"
+  },
+  "coordinateSystem": "SVG viewBox 0 0 1672 941; scale from rendered image rect, never entire viewport",
+  "zones": [
+    {
+      "number": 1,
+      "id": "laberint",
+      "label": "SA TORRE DES LABERINTS",
+      "kind": "activity",
+      "polygon": [
+        [
+          110,
+          105
+        ],
+        [
+          345,
+          105
+        ],
+        [
+          383,
+          196
+        ],
+        [
+          381,
+          294
+        ],
+        [
+          320,
+          403
+        ],
+        [
+          192,
+          410
+        ],
+        [
+          147,
+          306
+        ],
+        [
+          109,
+          245
+        ]
+      ],
+      "sample": [
+        250,
+        237
+      ],
+      "action": "EL LABERINT ENCANTAT"
+    },
+    {
+      "number": 2,
+      "id": "pont-trencat",
+      "label": "EL PONT TRENCAT",
+      "kind": "activity",
+      "polygon": [
+        [
+          594,
+          617
+        ],
+        [
+          790,
+          623
+        ],
+        [
+          856,
+          666
+        ],
+        [
+          901,
+          661
+        ],
+        [
+          977,
+          616
+        ],
+        [
+          1094,
+          622
+        ],
+        [
+          1094,
+          779
+        ],
+        [
+          937,
+          790
+        ],
+        [
+          812,
+          792
+        ],
+        [
+          733,
+          767
+        ],
+        [
+          592,
+          754
+        ]
+      ],
+      "sample": [
+        780,
+        701
+      ],
+      "action": "EL PONT TRENCAT"
+    },
+    {
+      "number": 3,
+      "id": "caniques",
+      "label": "SA SALA DE SES MÀQUINES",
+      "kind": "activity",
+      "polygon": [
+        [
+          1280,
+          174
+        ],
+        [
+          1382,
+          118
+        ],
+        [
+          1519,
+          119
+        ],
+        [
+          1598,
+          161
+        ],
+        [
+          1598,
+          270
+        ],
+        [
+          1502,
+          328
+        ],
+        [
+          1451,
+          397
+        ],
+        [
+          1280,
+          415
+        ]
+      ],
+      "sample": [
+        1390,
+        275
+      ],
+      "action": "SES CANIQUES MÀGIQUES"
+    },
+    {
+      "number": 4,
+      "id": "campana",
+      "label": "SA CAMPANA",
+      "kind": "ambient",
+      "polygon": [
+        [
+          1104,
+          218
+        ],
+        [
+          1181,
+          218
+        ],
+        [
+          1181,
+          335
+        ],
+        [
+          1104,
+          335
+        ]
+      ],
+      "sample": [
+        1140,
+        291
+      ],
+      "action": "Balanceig i so"
+    },
+    {
+      "number": 5,
+      "id": "manivela",
+      "label": "SA MANIVELA",
+      "kind": "ambient",
+      "polygon": [
+        [
+          445,
+          478
+        ],
+        [
+          609,
+          478
+        ],
+        [
+          609,
+          613
+        ],
+        [
+          445,
+          613
+        ]
+      ],
+      "sample": [
+        546,
+        554
+      ],
+      "action": "Gira roda i manivela"
+    },
+    {
+      "number": 6,
+      "id": "ratolet",
+      "label": "ES RATOLET",
+      "kind": "ambient",
+      "polygon": [
+        [
+          1490,
+          378
+        ],
+        [
+          1656,
+          378
+        ],
+        [
+          1656,
+          506
+        ],
+        [
+          1490,
+          506
+        ]
+      ],
+      "sample": [
+        1587,
+        456
+      ],
+      "action": "Asoma / s’amaga"
+    },
+    {
+      "number": 7,
+      "id": "granota",
+      "label": "SA GRANOTA",
+      "kind": "ambient",
+      "polygon": [
+        [
+          1212,
+          711
+        ],
+        [
+          1329,
+          711
+        ],
+        [
+          1329,
+          802
+        ],
+        [
+          1212,
+          802
+        ]
+      ],
+      "sample": [
+        1270,
+        755
+      ],
+      "action": "Bot curt"
+    },
+    {
+      "number": 8,
+      "id": "anecs",
+      "label": "ETS ÀNECS",
+      "kind": "ambient",
+      "polygon": [
+        [
+          387,
+          766
+        ],
+        [
+          642,
+          766
+        ],
+        [
+          657,
+          872
+        ],
+        [
+          387,
+          872
+        ]
+      ],
+      "sample": [
+        573,
+        820
+      ],
+      "action": "Neden i tornen"
+    },
+    {
+      "number": 9,
+      "id": "aigua",
+      "label": "S’AIGUA",
+      "kind": "ambient",
+      "polygon": [
+        [
+          674,
+          803
+        ],
+        [
+          803,
+          807
+        ],
+        [
+          930,
+          806
+        ],
+        [
+          1075,
+          806
+        ],
+        [
+          1092,
+          833
+        ],
+        [
+          1050,
+          870
+        ],
+        [
+          986,
+          895
+        ],
+        [
+          888,
+          880
+        ],
+        [
+          827,
+          858
+        ],
+        [
+          768,
+          866
+        ],
+        [
+          700,
+          910
+        ],
+        [
+          663,
+          884
+        ],
+        [
+          668,
+          833
+        ]
+      ],
+      "sample": [
+        750,
+        831
+      ],
+      "action": "Ones al punt tocat"
+    },
+    {
+      "number": 10,
+      "id": "caniques-exterior",
+      "label": "SES CANIQUES EXTERIORS",
+      "kind": "ambient",
+      "polygon": [
+        [
+          1347,
+          486
+        ],
+        [
+          1421,
+          488
+        ],
+        [
+          1469,
+          530
+        ],
+        [
+          1521,
+          551
+        ],
+        [
+          1604,
+          577
+        ],
+        [
+          1628,
+          655
+        ],
+        [
+          1531,
+          663
+        ],
+        [
+          1461,
+          614
+        ],
+        [
+          1370,
+          575
+        ],
+        [
+          1340,
+          535
+        ]
+      ],
+      "sample": [
+        1470,
+        568
+      ],
+      "action": "Demostració de canica"
+    }
+  ]
+}
