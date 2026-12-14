@@ -1,5 +1,85 @@
 'use strict';
 const TEL_URL = 'data/telescopi.json?v=tel15d';
+
+// TEL-MUSICA-01: audio is optional and independent of story, rendering and portal timing.
+const telJourneyAudio = (() => {
+  const SRC = 'audio/es-viatge-cap-al-castell.mp3';
+  const LEVEL = 0.72;
+  const WAIT_LEVEL = 0.15;
+  let session = null;
+
+  function cancelFade(s) {
+    if (s.raf !== null) cancelAnimationFrame(s.raf);
+    s.raf = null;
+  }
+  function silence(s) {
+    cancelFade(s);
+    const a = s.audio;
+    if (!a) return;
+    s.audio = null;
+    a.removeEventListener('error', s.onError);
+    try { a.pause(); a.removeAttribute('src'); a.load(); } catch { /* optional audio */ }
+  }
+  function leave(restore = true) {
+    const s = session;
+    if (!s) return;
+    session = null;
+    silence(s);
+    s.general?.removeEventListener('play', s.guard);
+    // Restore only music that was playing before the launch; never start muted music.
+    if (restore && s.resumeGeneral && !document.hidden && s.general?.paused && !s.general.ended) {
+      try { s.general.play()?.catch(() => {}); } catch { /* autoplay can be denied */ }
+    }
+  }
+  function start() {
+    if (session || document.hidden) return;
+    try {
+      const a = new Audio();
+      const general = document.getElementById('music');
+      const s = { audio: a, general, resumeGeneral: !!general && !general.paused && !general.ended,
+        raf: null, guard: null, onError: null };
+      s.guard = () => { if (session === s) general.pause(); };
+      s.onError = () => { if (session === s && s.audio === a) leave(); };
+      session = s;
+      if (general) { general.addEventListener('play', s.guard); general.pause(); }
+      a.loop = true;
+      a.playsInline = true;
+      a.preload = 'none';
+      a.volume = LEVEL;
+      a.addEventListener('error', s.onError);
+      a.src = SRC;
+      // Called synchronously within the valid motor tap, never from render().
+      const pending = a.play();
+      if (pending && typeof pending.then === 'function') pending.then(() => {
+        if (session !== s || s.audio !== a) a.pause();
+      }).catch(() => { if (session === s && s.audio === a) leave(); });
+    } catch { leave(); }
+  }
+  function fade(target, ms) {
+    const s = session;
+    const a = s?.audio;
+    if (!a) return;
+    cancelFade(s);
+    const from = a.volume;
+    const started = performance.now();
+    function tick(now) {
+      if (session !== s || s.audio !== a) return;
+      const p = Math.min(1, Math.max(0, (now - started) / Math.max(1, ms)));
+      try { a.volume = from + (target - from) * p; } catch { /* unsupported volume */ }
+      s.raf = p < 1 ? requestAnimationFrame(tick) : null;
+    }
+    s.raf = requestAnimationFrame(tick);
+  }
+  function portal(ms) { fade(WAIT_LEVEL, ms); }
+  function reveal(ms) { fade(0, ms); }
+  function finish() { if (session) silence(session); }
+  function sync() {
+    if (session && (state.place !== 'telescope' || tel.phase !== 'journey')) leave();
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) leave(false); });
+  window.addEventListener('pagehide', () => leave(false));
+  return Object.freeze({ start, portal, reveal, finish, leave, sync });
+})();
 // TEL8: durations include the last staggered particle/wave.
 const TEL8_FX_MS = Object.freeze({ rosset: 6800, rings: 4800, comet: 5000, radio: 3600, motor: 3200 });
 const TEL8_REDUCED_FX_MS = 2200;
@@ -63,6 +143,7 @@ function telEnabled() {
 }
 
 function telResetSession() {
+  telJourneyAudio.leave();
   tel.phase = 'prep';
   tel.index = 0;
   tel.found.clear();
@@ -836,6 +917,7 @@ function telBindPanelShield() {
 
 const telBindPrevious = bindExtras;
 bindExtras = function telBindExtras() {
+  telJourneyAudio.sync();
   telBindPrevious();
   if (state.place !== 'telescope') return;
   telBindPanelShield();
@@ -959,6 +1041,7 @@ function telStartJourney(origin) {
   tel.phase = 'journey';
   tel.journeyStep = 0;
   tel.journeyTapAt = performance.now();
+  telJourneyAudio.start();
   render();
 }
 
@@ -1004,12 +1087,14 @@ action = function(id) {
   if (id === 'telescope-go') return telEnter();
   if (state.place !== 'telescope' || !telEnabled()) return actionTel(id);
   if (id === 'home') {
+    telJourneyAudio.leave();
     ++tel.entry;
     telCancelShift();
     telCancelReaction();
     return actionTel(id);
   }
   if (id === 'back' && tel.phase === 'journey') {
+    telJourneyAudio.leave();
     if (tel.journeyStep > 0) tel.journeyStep -= 1;
     else { tel.phase = 'explore'; }
     tel.journeyTapAt = performance.now();
@@ -1017,6 +1102,7 @@ action = function(id) {
     return;
   }
   if (id === 'back') {
+    telJourneyAudio.leave();
     ++tel.entry;
     telCancelShift();
     telCancelReaction();

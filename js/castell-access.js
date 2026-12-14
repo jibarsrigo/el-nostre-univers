@@ -169,6 +169,7 @@
     if (!frame) return;
     const closing = frame;
     const sess = closing._castellLoad;
+    if (sess?.fromJourney && typeof telJourneyAudio !== 'undefined') telJourneyAudio.leave();
     liveGen += 1;
     disposeLoadSession(sess, closing);
     closing._castellLoad = null;
@@ -237,6 +238,7 @@
       el.style.opacity = '0';
       el.style.pointerEvents = 'none';
       el.inert = true;
+      if (typeof telJourneyAudio !== 'undefined') telJourneyAudio.portal(reduced ? PORTA_REDUCED_MS : PORTA_MS);
       beginPortal(sess, focusTarget);
       mountVeil(sess, reduced);
     }
@@ -273,6 +275,7 @@
 
     const finishReveal = () => {
       if (!stillActive() || sess.presented || sess.awaitingWelcome) return;
+      if (sess.fromJourney && typeof telJourneyAudio !== 'undefined') telJourneyAudio.finish();
       clearVeil(sess);
       sess.portalWait?.remove();
       sess.portalWait = null;
@@ -286,6 +289,7 @@
       if (!stillActive() || !sess.revealing || sess.presented) return;
       const veil = sess.veilEl;
       if (!veil) { finishReveal(); return; }
+      if (sess.fromJourney && typeof telJourneyAudio !== 'undefined') telJourneyAudio.reveal(reduced ? VEIL_REVEAL_REDUCED_MS : VEIL_REVEAL_MS);
       sess.veilFadeAnim = veil.animate([{opacity:1},{opacity:0}], {
         duration: reduced ? VEIL_REVEAL_REDUCED_MS : VEIL_REVEAL_MS,
         easing: reduced ? 'linear' : 'ease-in-out', fill:'forwards'
