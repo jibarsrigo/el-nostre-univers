@@ -287,6 +287,11 @@
 
     function applyTraductorSceneBg(sceneEl) {
       if (!sceneEl) return;
+      if (sceneEl.classList.contains("univers-vidre-prep") && typeof universVidreSceneBg === "function") {
+        const uv = universVidreSceneBg("biblioteca");
+        sceneEl.setAttribute("style", uv);
+        return;
+      }
       const bg = bibliotecaSceneBgStyle();
       sceneEl.style.background = bg.background;
       sceneEl.style.backgroundImage = bg.backgroundImage;
@@ -304,6 +309,7 @@
       if (p5Bar) p5Bar.classList.remove("is-visible");
       const scene = root.closest(".f2-scene--traductor");
       if (scene) {
+        scene.classList.toggle("univers-vidre-prep", name === "p1");
         scene.classList.toggle("f2-scene--traductor-acces", acces);
         scene.classList.toggle("f2-scene--traductor-stage-full", fullStage);
         applyTraductorSceneBg(scene);
@@ -629,10 +635,14 @@
       const foxSrc = resolveAsset(
         "imagenes/personatges/personatge-guineu.webp"
       );
+      const tmChrome =
+        (typeof universVidreCloseBtn === "function" ? universVidreCloseBtn("traductor-library") : "") +
+        (typeof universVidreHeading === "function" ? universVidreHeading("EL TRADUCTOR MÀGIC") : "");
       el.innerHTML =
         '<div class="dif-ready dif-ready--traductor-entry" role="region" aria-labelledby="tm-prep-title">' +
-        '<div class="dif-ready-card">' +
-        '<p id="tm-prep-title" class="dif-ready-title">EL TRADUCTOR MÀGIC</p>' +
+        '<div class="dif-ready-card univers-vidre-prep-card">' +
+        tmChrome +
+        '<p id="tm-prep-title" class="dif-ready-title visually-hidden">EL TRADUCTOR MÀGIC</p>' +
         '<div class="tm-prep-thumb-wrap" aria-hidden="true"><img class="dif-prep-scene tm-prep-thumb" src="' +
         thumbSrc +
         '" alt="" decoding="async" draggable="false"></div>' +
@@ -649,6 +659,13 @@
       el.querySelector(".tm-btn-comencar").addEventListener("click", () => {
         setScreen("p2");
       });
+      const uvClose = el.querySelector(".univers-vidre-close");
+      if (uvClose) {
+        uvClose.addEventListener("click", (e) => {
+          e.preventDefault();
+          if (typeof action === "function") action("traductor-library");
+        });
+      }
       return el;
     }
 

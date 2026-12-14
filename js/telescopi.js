@@ -250,8 +250,8 @@ function telPrepScene() {
   // A new preview composed from the approved original sky, moon and optical frame.
   const stage = `<div class="tel9-prep-preview" role="img" aria-label="EL CEL ESTRELLAT VIST PES TELESCOPI"><img class="tel9-preview-sky" src="${c.panorama}" alt="" draggable="false"><div class="tel9-preview-frame"><div class="tel9-preview-opening"><img src="${c.discovers[0].asset}" alt="" draggable="false"></div><img class="tel9-preview-ring" src="${c.ocular}" alt="" draggable="false"></div><span class="tel9-preview-spark" aria-hidden="true">✦</span></div>`;
   const guide = `<div class="ombres-prep-guide ombres-prep-guide--entry"><div class="ombres-prep-guide-row"><figure class="ombres-prep-friend f2-pairs-friend f2-pairs-friend--mid" aria-hidden="true"><img src="${rosset}" alt="" decoding="async" draggable="false"></figure><p class="ombres-prep-bubble" role="note">${hint}</p></div></div>`;
-  const inner = `<div class="dif-ready dif-ready--tel-entry dif-ready--ombres-entry" role="region" aria-labelledby="tel-prep-title"><div class="dif-ready-card"><p id="tel-prep-title" class="dif-ready-title">${title}</p><span class="visually-hidden">EL TELESCOPI</span><div class="ombres-prep-core">${stage}</div>${guide}<div class="dif-ready-btns ombres-level-btns ombres-level-btns--entry"><div class="ombres-level-btns-primary">${primary}</div></div></div></div>`;
-  return sceneFrame(inner, 'torre');
+  const inner = `<div class="dif-ready dif-ready--tel-entry dif-ready--ombres-entry" role="region" aria-labelledby="tel-prep-title"><div class="dif-ready-card"><p id="tel-prep-title" class="visually-hidden">${title}</p><span class="visually-hidden">EL TELESCOPI</span><div class="ombres-prep-core">${stage}</div>${guide}<div class="dif-ready-btns ombres-level-btns ombres-level-btns--entry"><div class="ombres-level-btns-primary">${primary}</div></div></div></div>`;
+  return universVidrePrepScene(title, inner, 'torre', 'univers-vidre-prep--tel f2-scene--tel-prep');
 }
 
 const telImages = new Map();

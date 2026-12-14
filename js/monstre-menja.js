@@ -125,12 +125,25 @@ function mmGaVictoryHtml(){
   return typeof gaMissioVictoryHtml==='function'?`<div class="monstre-menja-done monstre-menja-done--ga">${gaMissioVictoryHtml('EL MONSTRET TÉ LA PANXA CONTENTA!')}</div>`:'';
 }
 
-function mmF2Wrap(stage,actions,prep){
+function mmF2WrapOriginal(stage,actions,prep){
   const prepCls=prep?' f2-scene--monstre-menja-prep':'';
   const title=prep?'':mmGaActive()?'MONSTRET · LA GRAN AVENTURA':'EL MONSTRET MENJA PARAULES';
   const titleHtml=title?`<h2 class="monstre-menja-title">${title}</h2>`:'';
   const bg=MM_BIB_BG;
   return `<div class="f2-scene f2-scene--monstre-menja f2-scene--monstre-lm${prepCls}" style="${bg}">${topbar(state.place)}<div class="f2-window f2-window--monstre-menja">${titleHtml}<div class="f2-illustrated f2-illustrated--monstre-menja f2-illustrated--monstre-lm">${stage}</div><div class="f2-actions f2-actions--monstre-menja">${actions}</div></div></div>`;
+}
+
+function mmF2Wrap(stage,actions,prep){
+  if (jocs.monstreMenja.phase==='pickLevel') return mmF2WrapOriginal(stage,mmPrepHubBtn(),prep);
+  if(prep){
+    const ph=jocs.monstreMenja.phase;
+    const head=ph==='pickLevel'?'EL MONSTRET MENJA PARAULES':'DONA MENJAR AL MONSTRET';
+    return universVidrePrepScene(head,stage,'biblioteca','f2-scene--monstre-menja f2-scene--monstre-lm f2-scene--monstre-menja-prep');
+  }
+  const title=mmGaActive()?'MONSTRET · LA GRAN AVENTURA':'EL MONSTRET MENJA PARAULES';
+  const titleHtml=`<h2 class="monstre-menja-title">${title}</h2>`;
+  const bg=MM_BIB_BG;
+  return `<div class="f2-scene f2-scene--monstre-menja f2-scene--monstre-lm" style="${bg}">${topbar(state.place)}<div class="f2-window f2-window--monstre-menja">${titleHtml}<div class="f2-illustrated f2-illustrated--monstre-menja f2-illustrated--monstre-lm">${stage}</div><div class="f2-actions f2-actions--monstre-menja">${actions}</div></div></div>`;
 }
 
 function mmHubThumbHtml(){
@@ -154,16 +167,16 @@ function jocsMonstreMenjaScene(){
   }
   mmEnsureSession();
   const ph=mm.phase;
-  let stage='',actions='',prep=ph==='prep'||ph==='pickLevel';
+  let stage='',actions='',prep=false;
   if(mmNeedsPrep()&&ph==='pickLevel')mm.phase='prep';
-  if(ph==='prep'){stage=mmPrepReadyHtml();actions=mmPrepHubBtn()}
-  else if(ph==='pickLevel'){stage=mmPickLevelHtml();actions=mmPrepHubBtn()}
+  if(ph==='prep'){stage=mmPrepReadyHtml();prep=true}
+  else if(ph==='pickLevel'){stage=mmPickLevelHtml();prep=true}
   else if(ph==='levelDone'){stage=mmLevelDoneHtml();actions=''}
   else if(ph==='gaVictory'){stage=mmGaVictoryHtml();actions=''}
   else stage=`<div class="mmpt-prod-host" data-mm-lm-host>${typeof mmLmBuildStageHtml==='function'?mmLmBuildStageHtml():''}</div>`;
   if(ph==='playing'&&!mmGaActive())actions=f2btn('← MENÚ MONSTRET','monster-hub-go');
   else if(ph==='playing'&&mmGaActive())actions=typeof ombresLevelBtn==='function'?ombresLevelBtn('TORNA A L\'AVENTURA','ga-return-hub','secondary'):'';
-  return mmF2Wrap(stage,actions,prep||ph==='levelDone'||ph==='gaVictory');
+  return mmF2Wrap(stage,actions,prep);
 }
 
 window.mmLmOnNeedRender=function(){if(state.place==='jocsMonstreMenja')render()};

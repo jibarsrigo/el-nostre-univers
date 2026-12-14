@@ -221,10 +221,9 @@ function mfPrepGuideHtml() {
 
 function mfPrepReadyHtml() {
   const titleId = 'mf-prep-title';
-  const head = 'INVENTA FRASES BOGES';
   const game = 'LA MÀQUINA DE FER FRASES';
   const primary = ombresLevelBtn('COMENÇAR', 'mf-prep-begin', 'primary');
-  return `<div class="dif-ready dif-ready--mf-entry" role="region" aria-labelledby="${titleId}"><div class="dif-ready-card"><p class="dif-ready-game">${game}</p><p id="${titleId}" class="dif-ready-title">${head}</p>${mfPrepThumbHtml()}${mfPrepGuideHtml()}<div class="dif-ready-btns ombres-level-btns ombres-level-btns--entry"><div class="ombres-level-btns-primary">${primary}</div></div></div></div>`;
+  return `<div class="dif-ready dif-ready--mf-entry" role="region" aria-labelledby="${titleId}"><div class="dif-ready-card"><p id="${titleId}" class="dif-ready-title visually-hidden">${game}</p>${mfPrepThumbHtml()}${mfPrepGuideHtml()}<div class="dif-ready-btns ombres-level-btns ombres-level-btns--entry"><div class="ombres-level-btns-primary">${primary}</div></div></div></div>`;
 }
 
 function mfInventLabel(count) {
@@ -283,11 +282,17 @@ function mfPlayHtml() {
 }
 
 function mfF2Wrap(stage, actions, prep) {
-  const prepCls = prep ? ' f2-scene--mf-prep' : '';
-  const title = prep ? '' : 'LA MÀQUINA DE FER FRASES';
-  const titleHtml = title ? `<h2 class="mf-title">${title}</h2>` : '';
+  if (prep) {
+    return universVidrePrepScene(
+      'LA MÀQUINA DE FER FRASES',
+      stage,
+      'biblioteca',
+      'f2-scene--maquina-frases f2-scene--mf-prep'
+    );
+  }
+  const titleHtml = `<h2 class="mf-title">LA MÀQUINA DE FER FRASES</h2>`;
   const bg = `background-image:linear-gradient(90deg,#1d1536c4,#1d1536b8),url('${IMG('biblioteca')}');background-size:cover;background-position:center`;
-  return `<div class="f2-scene f2-scene--maquina-frases${prepCls}" style="${bg}">${topbar(state.place)}<div class="f2-window f2-window--maquina-frases">${titleHtml}<div class="f2-illustrated f2-illustrated--maquina-frases">${stage}</div><div class="f2-actions f2-actions--maquina-frases">${actions}</div></div></div>`;
+  return `<div class="f2-scene f2-scene--maquina-frases" style="${bg}">${topbar(state.place)}<div class="f2-window f2-window--maquina-frases">${titleHtml}<div class="f2-illustrated f2-illustrated--maquina-frases">${stage}</div><div class="f2-actions f2-actions--maquina-frases">${actions}</div></div></div>`;
 }
 
 function jocsMaquinaFrasesScene() {
@@ -298,7 +303,7 @@ function jocsMaquinaFrasesScene() {
   if (!mf.accessSeen && mf.phase === 'play') mf.phase = 'prep';
   if (mf.phase === 'prep') {
     stage = mfPrepReadyHtml();
-    actions = typeof ombresLevelBtn === 'function' ? ombresLevelBtn('↩ MENÚ MONSTRET', 'monster-hub-go', 'secondary') : f2back();
+    actions = '';
     prep = true;
   } else {
     stage = mfPlayHtml();

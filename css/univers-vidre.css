@@ -1,0 +1,364 @@
+/* MEJORA01 — R5/R6 + FIX01 hubs + FIX02 accesos: un sol panell compacte (card interior). */
+#app .f2-scene.univers-vidre-hub,
+#app .f2-scene.univers-vidre-prep {
+  background-size: cover;
+  background-position: center;
+}
+#app .f2-scene.univers-vidre-hub > .topbar,
+#app .f2-scene.univers-vidre-prep > .topbar,
+#app .scene.univers-vidre-prep > .topbar {
+  display: none !important;
+}
+
+/* —— Hubs (congelats): marc al .f2-window —— */
+#app .f2-scene.univers-vidre-hub > .f2-window.univers-vidre-panel {
+  background: linear-gradient(135deg,rgba(56,36,86,.58),rgba(35,25,61,.58));
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 5px solid #cba568;
+  border-radius: 30px;
+  box-shadow: 0 15px 60px #000a;
+  position: relative;
+}
+#app .f2-scene.univers-vidre-hub > .f2-window > .f2-illustrated {
+  background: transparent;
+  box-shadow: none;
+}
+/* FIX05-LLEGIM: a single glass panel. The wrappers must not paint or clip the cards. */
+#app .f2-scene.univers-vidre-hub.qcf-hub > .f2-window.univers-vidre-panel,
+#app .f2-scene.univers-vidre-hub.jocs-chest-hub > .f2-window.univers-vidre-panel,
+#app .f2-scene.univers-vidre-hub:has(.jocs-lupa-menu--monster) > .f2-window.univers-vidre-panel {
+  overflow: auto;
+  gap: clamp(6px, 1.2vh, 10px);
+  align-items: stretch;
+}
+#app .f2-scene.univers-vidre-hub.qcf-hub > .f2-window > .f2-illustrated,
+#app .f2-scene.univers-vidre-hub.jocs-chest-hub > .f2-window > .f2-illustrated,
+#app .f2-scene.univers-vidre-hub:has(.jocs-lupa-menu--monster) > .f2-window > .f2-illustrated {
+  overflow: visible;
+  border: none;
+  border-radius: 0;
+  margin: 0;
+  flex: 0 0 auto;
+  min-height: 0;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  align-self: stretch;
+  background: transparent;
+  box-shadow: none;
+}
+#app .f2-scene.univers-vidre-hub.qcf-hub .jocs-lupa-card,
+#app .f2-scene.univers-vidre-hub.jocs-chest-hub .jocs-lupa-card,
+#app .f2-scene.univers-vidre-hub:has(.jocs-lupa-menu--monster) .jocs-lupa-card {
+  overflow: hidden;
+  box-shadow: none;
+}
+#app .f2-scene.univers-vidre-hub.qcf-hub > .f2-window > .univers-vidre-footer,
+#app .f2-scene.univers-vidre-hub.jocs-chest-hub > .f2-window > .univers-vidre-footer,
+#app .f2-scene.univers-vidre-hub:has(.jocs-lupa-menu--monster) > .f2-window > .univers-vidre-footer {
+  margin-top: 0;
+}
+/* The original portrait puzzle is too tall at 1024x600. Preserve its aspect ratio. */
+@media (max-height: 660px) {
+  #app .f2-scene.univers-vidre-hub.jocs-chest-hub .jocs-lupa-card {
+    max-width: min(320px, max(180px, calc(100dvh - 350px)));
+  }
+}
+/* FIX04: sense banda lila sota files de cartes (override jocs-lupa padding) */
+#app .f2-scene.univers-vidre-hub.jocs-lupa > .f2-window > .f2-illustrated {
+  padding: 0;
+}
+#app .f2-scene.univers-vidre-hub .jocs-lupa-menu {
+  padding-bottom: clamp(4px, 0.7vh, 6px);
+}
+#app .f2-scene.univers-vidre-hub.bm-scene--hub .bm-hub-glow {
+  background: transparent;
+  box-shadow: none;
+}
+
+/* —— Accesos: habitació nítida; vidre només al card central —— */
+#app .f2-scene.univers-vidre-prep {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(44px,8vh,56px) clamp(8px,2vw,14px) clamp(10px,2vh,16px);
+  box-sizing: border-box;
+  min-height: 0;
+}
+#app .f2-scene.univers-vidre-prep > .dif-ready,
+#app .f2-scene.univers-vidre-prep > .tm-mount,
+#app .f2-scene.f2-scene--traductor.univers-vidre-prep > .tm-mount {
+  flex: 0 1 auto;
+  width: 100%;
+  max-width: min(1080px,98%);
+  min-height: 0;
+  padding: 0;
+  margin: 0 auto;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+#app .f2-scene.univers-vidre-prep .dif-ready {
+  min-height: 0;
+  height: auto;
+  padding: 0;
+  background: transparent;
+}
+#app .f2-scene.jocs-diferencies--prep.univers-vidre-prep:not(.jocs-diferencies--gran-missio) .dif-ready--dif-entry > .dif-ready-card,
+#app .f2-scene.f2-scene--detectiu-prep.univers-vidre-prep .dif-ready--detectiu-entry:not(.dif-ready--detectiu-pick) > .dif-ready-card,
+#app .f2-scene.f2-scene--ombres-prep.univers-vidre-prep:not(.f2-scene--gran-missio) .dif-ready--ombres-entry:has(> .dif-ready-card > #ombres-prep-title) > .dif-ready-card,
+#app .f2-scene.f2-pairs--prep.univers-vidre-prep .dif-ready--cartes-entry > .dif-ready-card,
+#app .f2-scene.f2-scene--monstre-menja-prep.univers-vidre-prep .dif-ready--monstre-entry > .dif-ready-card,
+#app .f2-scene.f2-scene--mf-prep.univers-vidre-prep .dif-ready--mf-entry > .dif-ready-card,
+#app .f2-scene.f2-scene--traductor-acces.univers-vidre-prep .dif-ready--traductor-entry > .dif-ready-card,
+#app .f2-scene.f2-scene--qcf-prep.univers-vidre-prep .dif-ready--entremaliades-entry > .dif-ready-card,
+#app .f2-scene.bm-scene--prep.univers-vidre-prep .dif-ready--bm-entry > .dif-ready-card,
+#app .f2-scene.univers-vidre-prep--tel .dif-ready--tel-entry > .dif-ready-card,
+#app .f2-scene.univers-vidre-prep--mb .dif-ready--mb-entry > .dif-ready-card,
+#app .dif-ready.univers-vidre-prep > .dif-ready-card,
+#app .f2-scene.univers-vidre-prep .univers-vidre-prep-card {
+  position: relative;
+  background: linear-gradient(135deg,rgba(56,36,86,.58),rgba(35,25,61,.58));
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 5px solid #cba568;
+  border-radius: 30px;
+  box-shadow: 0 15px 60px #000a;
+}
+#app .f2-scene.univers-vidre-prep .dif-ready-card:has(> .univers-vidre-heading) > .dif-ready-title:not(.visually-hidden) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+#app .f2-scene.univers-vidre-prep .dif-ready-game {
+  display: none;
+}
+#app .f2-scene.f2-scene--qcf-prep.univers-vidre-prep .f2-illustrated,
+#app .f2-scene.bm-scene--prep.univers-vidre-prep .f2-illustrated {
+  min-height: auto;
+}
+#app .f2-scene.bm-scene--prep.univers-vidre-prep .dif-ready--ombres-entry {
+  padding: 0;
+  min-height: 0;
+}
+#app .f2-scene.bm-scene--prep.univers-vidre-prep .dif-ready--ombres-entry,
+#app .f2-scene.bm-scene--prep.univers-vidre-prep .dif-ready--bm-entry {
+  background: transparent;
+}
+
+/* Traductor p1 accés: compacte (no escenari ple) + X clickable */
+#app .f2-scene--traductor-acces.univers-vidre-prep.f2-scene--traductor-stage-full {
+  align-items: center;
+  justify-content: center;
+  padding: clamp(44px,8vh,56px) clamp(8px,2vw,14px);
+  overflow: visible;
+}
+#app .f2-scene--traductor-acces.univers-vidre-prep .tm-stage-wrap--acces {
+  flex: 0 1 auto;
+  height: auto;
+  min-height: 0;
+}
+#app .f2-scene--traductor-acces.univers-vidre-prep .tm-stage-wrap--acces .tm-p1--access {
+  width: auto;
+  height: auto;
+  min-height: 0;
+}
+#app .f2-scene--traductor-acces.univers-vidre-prep .tm-p1--access .dif-ready {
+  position: relative;
+  inset: auto;
+  height: auto;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+#app .f2-scene--traductor-acces.univers-vidre-prep .univers-vidre-close {
+  z-index: 8;
+}
+
+#app .univers-vidre-close {
+  position: absolute;
+  top: clamp(6px,1.2vw,10px);
+  right: clamp(6px,1.2vw,10px);
+  z-index: 4;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  border: 2px solid #cba568;
+  border-radius: 50%;
+  background: rgba(42,28,64,.45);
+  color: #e8c878;
+  font: 600 22px/1 'Trebuchet MS',Verdana,sans-serif;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px #160d2440;
+}
+#app .univers-vidre-close:focus {
+  outline: none;
+}
+#app .univers-vidre-close:focus-visible {
+  outline: 2px solid #ffe8a0;
+  outline-offset: 2px;
+}
+#app .univers-vidre-heading {
+  width: 100%;
+  padding-right: 48px;
+  box-sizing: border-box;
+}
+/* FIX03: títol accés (ref. Bola Màgica / Telescopi) */
+#app .f2-scene.univers-vidre-prep .univers-vidre-heading h2,
+#app .f2-scene.univers-vidre-hub .univers-vidre-heading h2 {
+  margin: clamp(2px, 0.5vh, 5px) 0 clamp(4px, 0.8vh, 8px);
+  font-size: clamp(20px, 2.4vw, 26px);
+  line-height: 1.1;
+}
+#app .f2-scene.univers-vidre-prep .univers-vidre-heading .f2-kicker,
+#app .f2-scene.univers-vidre-hub .univers-vidre-heading .f2-kicker {
+  font-size: clamp(9px, 1vw, 12px);
+  letter-spacing: 0.16em;
+}
+#app .f2-scene.univers-vidre-prep .univers-vidre-prep-card {
+  padding-top: clamp(10px, 1.8vh, 16px);
+}
+
+#app .univers-vidre-footer {position:relative;width:100%;min-width:0;flex:0 0 auto;}
+#app .univers-vidre-footer--reserve {display:flex;flex-direction:column;align-items:center;gap:10px;}
+#app .univers-vidre-footer .univers-vidre-space {visibility:hidden!important;pointer-events:none!important;}
+#app .univers-vidre-guide {
+  display:flex;align-items:center;justify-content:center;gap:clamp(7px,1vw,12px);
+  width:100%;min-width:0;min-height:clamp(58px,9vh,84px);box-sizing:border-box;
+  pointer-events:none;margin:0;padding:0 12px;
+}
+#app .univers-vidre-footer--reserve > .univers-vidre-guide {
+  position:absolute;inset:0;min-height:0;
+}
+#app .univers-vidre-guide img {
+  display:block;flex:0 0 auto;width:clamp(58px,8vw,100px);height:clamp(58px,10vh,100px);
+  object-fit:contain;object-position:center bottom;user-select:none;filter:drop-shadow(0 3px 4px #160d24aa);
+}
+#app .univers-vidre-footer--reserve > .univers-vidre-guide img {height:100%;max-height:100px;}
+#app .univers-vidre-bubble {
+  position:relative;max-width:calc(100% - 115px);min-width:0;margin:0;padding:clamp(8px,1.3vh,14px) clamp(14px,2.1vw,25px);
+  font:800 clamp(16px,1.85vw,24px)/1.2 'Trebuchet MS',Verdana,sans-serif;
+  color:#513422;background:linear-gradient(120deg,#fff1d4,#f6dfb4);border:2px solid #bd8c45;border-radius:16px;
+  box-shadow:0 3px 12px #271a2259,inset 0 0 0 2px #fff4d29c;text-align:center;
+}
+#app .univers-vidre-bubble::before {
+  content:'';position:absolute;left:-9px;top:50%;width:14px;height:14px;transform:translateY(-50%) rotate(45deg);
+  background:#fff1d4;border-left:2px solid #bd8c45;border-bottom:2px solid #bd8c45;
+}
+@media(max-width:700px){
+  #app .univers-vidre-footer--reserve{gap:6px;}
+  #app .univers-vidre-bubble{font-size:clamp(13px,3vw,16px);max-width:calc(100% - 80px);padding:7px 10px;}
+  #app .univers-vidre-guide{padding:0 8px;}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  #app .f2-scene.univers-vidre-hub > .f2-window.univers-vidre-panel,
+  #app .f2-scene.jocs-diferencies--prep.univers-vidre-prep:not(.jocs-diferencies--gran-missio) .dif-ready--dif-entry > .dif-ready-card,
+  #app .f2-scene.f2-scene--detectiu-prep.univers-vidre-prep .dif-ready--detectiu-entry:not(.dif-ready--detectiu-pick) > .dif-ready-card,
+  #app .f2-scene.f2-scene--ombres-prep.univers-vidre-prep:not(.f2-scene--gran-missio) .dif-ready--ombres-entry:has(> .dif-ready-card > #ombres-prep-title) > .dif-ready-card,
+  #app .f2-scene.f2-pairs--prep.univers-vidre-prep .dif-ready--cartes-entry > .dif-ready-card,
+  #app .f2-scene.f2-scene--monstre-menja-prep.univers-vidre-prep .dif-ready--monstre-entry > .dif-ready-card,
+  #app .f2-scene.f2-scene--mf-prep.univers-vidre-prep .dif-ready--mf-entry > .dif-ready-card,
+  #app .f2-scene.f2-scene--traductor-acces.univers-vidre-prep .dif-ready--traductor-entry > .dif-ready-card,
+  #app .f2-scene.f2-scene--qcf-prep.univers-vidre-prep .dif-ready--entremaliades-entry > .dif-ready-card,
+  #app .f2-scene.bm-scene--prep.univers-vidre-prep .dif-ready--bm-entry > .dif-ready-card,
+  #app .f2-scene.univers-vidre-prep--tel .dif-ready--tel-entry > .dif-ready-card,
+  #app .f2-scene.univers-vidre-prep--mb .dif-ready--mb-entry > .dif-ready-card,
+  #app .dif-ready.univers-vidre-prep > .dif-ready-card,
+  #app .f2-scene.univers-vidre-prep .univers-vidre-prep-card {
+    background:linear-gradient(135deg,rgba(56,36,86,.91),rgba(35,25,61,.91));
+  }
+}
+/* FIX05-LLEGIM: legacy prep CSS hides .f2-heading. Show ONLY the injected card header. */
+#app .f2-scene.univers-vidre-prep:is(.f2-scene--qcf-prep,.f2-scene--mf-prep) .univers-vidre-prep-card > .univers-vidre-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 0 0 auto;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0 36px;
+  overflow: visible;
+  visibility: visible;
+  opacity: 1;
+}
+#app .f2-scene.univers-vidre-prep:is(.f2-scene--qcf-prep,.f2-scene--mf-prep) .univers-vidre-prep-card > .univers-vidre-heading > :is(.f2-kicker,h2) {
+  display: block;
+  visibility: visible;
+  opacity: 1;
+  max-width: 100%;
+  overflow-wrap: normal;
+  text-align: center;
+}
+
+/* FIX06 — INVESTIGUEM only: inherited prep rules hide the injected header.
+   Same repair proven on LLEGIM. No edits to game scenes or accepted hubs. */
+#app .f2-scene.univers-vidre-prep:is(.jocs-diferencies--prep,.f2-pairs--prep) .univers-vidre-prep-card > .univers-vidre-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 0 0 auto;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0 36px;
+  overflow: visible;
+  visibility: visible;
+  opacity: 1;
+  min-height: 44px;
+}
+#app .f2-scene.univers-vidre-prep:is(.jocs-diferencies--prep,.f2-pairs--prep) .univers-vidre-prep-card > .univers-vidre-heading > :is(.f2-kicker,h2) {
+  display: block;
+  visibility: visible;
+  opacity: 1;
+  max-width: 100%;
+  overflow-wrap: normal;
+  text-align: center;
+}
+/* Lupa: remove the original solid purple offset shadow, not the card border. */
+#app .f2-scene.univers-vidre-hub.jocs-lupa:not(:has(.jocs-lupa-menu--monster)) .jocs-lupa-card {
+  box-shadow: none;
+  overflow: hidden;
+}
+/* Ombres preview: inset decorative line does not resize or move the animated light. */
+#app .f2-scene.univers-vidre-prep.f2-scene--ombres-prep .univers-vidre-prep-card .ombres-prep-stage .dif-prep-scene {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  outline: 2px solid #e6bb7d;
+  outline-offset: -2px;
+  border-radius: 12px;
+}
+/* FIX07: same small visual circle in every hub and access; full 44px hit area.
+   Header takes a full row, so X cannot overlay the preview. */
+#app .f2-scene:is(.univers-vidre-hub,.univers-vidre-prep) :is(.univers-vidre-panel,.univers-vidre-prep-card) > .univers-vidre-close {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 18px;
+  isolation: isolate;
+}
+#app .f2-scene:is(.univers-vidre-hub,.univers-vidre-prep) :is(.univers-vidre-panel,.univers-vidre-prep-card) > .univers-vidre-close::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 2px solid #cba568;
+  background: rgba(42,28,64,.45);
+  border-radius: 50%;
+  z-index: -1;
+  pointer-events: none;
+}

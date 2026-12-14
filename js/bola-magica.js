@@ -174,8 +174,8 @@ function bmPrepScene() {
   }
   const title = strip(bm.data.prep?.title || bm.data.hub?.title || 'LA BOLA MÀGICA');
   const primary = bmBtn(strip(bm.data.prep?.startBtn || 'COMENÇAR'), 'bm-prep-begin', 'primary');
-  const inner = `<div class="dif-ready dif-ready--bm-entry dif-ready--ombres-entry" role="region" aria-labelledby="bm-prep-title"><div class="dif-ready-card"><p id="bm-prep-title" class="dif-ready-title">${title}</p><span class="visually-hidden">LA BOLA MÀGICA</span><div class="ombres-prep-core">${bmPrepStageHtml()}</div>${bmPrepGuideHtml()}<div class="dif-ready-btns ombres-level-btns ombres-level-btns--entry"><div class="ombres-level-btns-primary">${primary}</div></div></div></div>`;
-  return f2Scene('', inner, '', bmTowerBack(), 'torre', 'bm-scene bm-scene--prep');
+  const inner = `<div class="dif-ready dif-ready--bm-entry dif-ready--ombres-entry" role="region" aria-labelledby="bm-prep-title"><div class="dif-ready-card"><p id="bm-prep-title" class="visually-hidden">${title}</p><span class="visually-hidden">LA BOLA MÀGICA</span><div class="ombres-prep-core">${bmPrepStageHtml()}</div>${bmPrepGuideHtml()}<div class="dif-ready-btns ombres-level-btns ombres-level-btns--entry"><div class="ombres-level-btns-primary">${primary}</div></div></div></div>`;
+  return universVidrePrepScene(title, inner, 'torre', 'bm-scene bm-scene--prep');
 }
 
 function bmResetModeState() {

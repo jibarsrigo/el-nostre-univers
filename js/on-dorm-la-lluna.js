@@ -181,10 +181,10 @@ function odllPrepHtml(){
   const titleId='odll-prep-title';
   const primary=qcfBtnPri('COMENÇAR','odll-prep-begin');
   const demo=`<div class="qcf-prep-demo-wrap" aria-hidden="true"><img class="qcf-prep-demo-img" src="${ODLL_PREP_IMG}" alt="" decoding="async" draggable="false"></div>`;
-  return `<div class="dif-ready dif-ready--entremaliades-entry dif-ready--odll-entry" role="region" aria-labelledby="${titleId}"><div class="dif-ready-card"><p class="dif-ready-game">EN PROVA</p><p id="${titleId}" class="dif-ready-title">ON DORM LA LLUNA?</p>${demo}${qcfGuideHtml('MIRA ON ÉS CADA CARTA ABANS DE LA BONA NIT!')}<div class="dif-ready-btns ombres-level-btns ombres-level-btns--entry"><div class="ombres-level-btns-primary">${primary}</div></div></div></div>`;
+  return `<div class="dif-ready dif-ready--entremaliades-entry dif-ready--odll-entry" role="region" aria-labelledby="${titleId}"><div class="dif-ready-card"><p id="${titleId}" class="visually-hidden">ON DORM LA LLUNA?</p>${demo}${qcfGuideHtml('MIRA ON ÉS CADA CARTA ABANS DE LA BONA NIT!')}<div class="dif-ready-btns ombres-level-btns ombres-level-btns--entry"><div class="ombres-level-btns-primary">${primary}</div></div></div></div>`;
 }
 function odllPrepScene(){
-  return f2Scene('',odllPrepHtml(),'',qcfBtnSec('← HUB CARTES','qcf-hub'),'biblioteca','f2-scene--qcf-prep f2-scene--odll-prep');
+  return universVidrePrepScene('ON DORM LA LLUNA?',odllPrepHtml(),'biblioteca','f2-scene--qcf-prep f2-scene--odll-prep');
 }
 function jocsOnDormLlunaScene(){
   const q=jocs.onDormLluna;

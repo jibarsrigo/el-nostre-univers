@@ -114,7 +114,7 @@ function qcfPrepReadyHtml(){
   const titleId='qcf-prep-title';
   const head='LES CARTES ENTREMALIADES';
   const primary=qcfBtnPri('COMENÇAR','qcf-prep-begin');
-  return `<div class="dif-ready dif-ready--entremaliades-entry" role="region" aria-labelledby="${titleId}"><div class="dif-ready-card"><p class="dif-ready-game">EN PROVA</p><p id="${titleId}" class="dif-ready-title">${head}</p>${qcfPrepDemoHtml()}${qcfGuideHtml()}<div class="dif-ready-btns ombres-level-btns ombres-level-btns--entry"><div class="ombres-level-btns-primary">${primary}</div></div></div></div>`;
+  return `<div class="dif-ready dif-ready--entremaliades-entry" role="region" aria-labelledby="${titleId}"><div class="dif-ready-card"><p id="${titleId}" class="visually-hidden">${head}</p>${qcfPrepDemoHtml()}${qcfGuideHtml()}<div class="dif-ready-btns ombres-level-btns ombres-level-btns--entry"><div class="ombres-level-btns-primary">${primary}</div></div></div></div>`;
 }
 
 function qcfHubThumbHtml(){
@@ -124,11 +124,11 @@ function quinaCartaHubScene(){
   const mancaThumb=typeof qcfMancaHubThumbHtml==='function'?qcfMancaHubThumbHtml():'';
   const odllThumb=typeof odllHubThumbHtml==='function'?odllHubThumbHtml():'';
   const menu=`<div class="jocs-lupa-menu">${jocsLupaCard('qcf-open','LES CARTES ENTREMALIADES',qcfHubThumbHtml())}${jocsLupaCard('qcf-manca-open','QUINA CARTA FALTA?',mancaThumb)}${jocsLupaCard('odll-open','ON DORM LA LLUNA?',odllThumb)}</div>`;
-  return f2Scene('LES CARTES',menu,'<p>TRIA UNA AVENTURA!</p>',bibBackBtn(),'biblioteca','jocs-lupa qcf-hub');
+  return f2Scene('LES CARTES',menu,'<p>TRIA UNA AVENTURA!</p>','','biblioteca','jocs-lupa qcf-hub');
 }
 
 function qcfPrepScene(){
-  return f2Scene('',qcfPrepReadyHtml(),'',qcfBtnSec('← HUB CARTES','qcf-hub'),'biblioteca','f2-scene--qcf-prep');
+  return universVidrePrepScene('LES CARTES ENTREMALIADES',qcfPrepReadyHtml(),'biblioteca','f2-scene--qcf-prep');
 }
 
 function qcfHintLine(){

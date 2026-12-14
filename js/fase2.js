@@ -25,7 +25,98 @@ hotspots.workshop.push(['search','LA CAPSA DE JOCS','rect',[1235,310,1455,445]])
 function hotspot(id){if(state.place==='library'&&id==='owl'){if(typeof mussolTryOwl==='function'&&mussolTryOwl('L'))return;return hotspotOld(id)}if(state.place==='tower'&&id==='owl'){if(typeof mussolTryOwl==='function'&&mussolTryOwl('I'))return;return go('school')}if(state.place==='library'&&id==='ladder'){if(typeof lxOnLadder==='function')lxOnLadder();return goF2('attic')}if(state.place==='library'&&id==='chest')return state.unlocked['library-chest']?go('libraryChestHub'):go('libraryChest');if(state.place==='library'&&id==='window')return goF2('libraryForest');if(state.place==='library'&&id==='cards'){go('quinaCartaHub');return}if(state.place==='library'&&id==='monster'){f2.pieces.clear();go('monsterHub');return}if(state.place==='library'&&id==='rabbit')return go('rabbit');if(state.place==='tower'&&['school','pairs','words'].includes(id))return go(id);if(state.place==='workshop'&&id==='search')return go(id);return hotspotOld(id)}
 function goF2(place){if(place==='rabbit')f2.rabbitCau={found:false,wrong:null};go(place)}
 function art2(file,alt='',cls='story-illustration'){return `<img class="${cls}" src="imagenes/${file}" alt="${esc2(alt)}">`}
-function f2Scene(title,artHTML,caption,actions,bg='biblioteca',cls=''){const background=IMG(bg);return `<div class="f2-scene ${cls}" style="background-image:linear-gradient(90deg,#1d1536c4,#1d1536b8),url('${background}')">${topbar(state.place)}<div class="f2-window"><div class="f2-heading"><span class="f2-kicker">✦ EL NOSTRE UNIVERS ✦</span><h2>${title}</h2></div><div class="f2-illustrated">${artHTML}</div><div class="f2-story" aria-live="polite">${caption}</div><div class="f2-actions">${actions}</div></div></div>`}
+/* MEJORA01 + FIX01: marc vidre, capçalera i X d’accés/hub. No toca state ni action/back globals. */
+function universVidreSceneBg(bg) {
+  return `background-image:url('${IMG(bg)}');background-size:cover;background-position:center`;
+}
+function universVidreCloseBtn(action) {
+  if (!action) return '';
+  return `<button type="button" class="univers-vidre-close" data-action="${action}" aria-label="Tancar">×</button>`;
+}
+function universVidreHeading(title) {
+  const t = strip(title || '');
+  return `<div class="f2-heading univers-vidre-heading"><span class="f2-kicker">✦ EL NOSTRE UNIVERS ✦</span>${t ? `<h2>${t}</h2>` : ''}</div>`;
+}
+function universVidreHubCloseAction() {
+  const map = {
+    jocsLupa: 'end-jocs-lupa',
+    bolaMagicaHub: 'bm-exit-tower',
+    quinaCartaHub: 'back',
+    monsterHub: 'back',
+    libraryChestHub: 'library-chest-hub-exit',
+    jocs: 'back',
+  };
+  return map[state.place] || null;
+}
+function universVidrePrepCloseAction(explicit) {
+  if (explicit) return explicit;
+  const p = state.place;
+  if (p === 'jocsDetectiu') return 'pd-back-lupa';
+  if (p === 'pairs') return 'end-pairs';
+  if (p === 'jocsQuinaCarta' || p === 'jocsQuinaCartaManca' || p === 'jocsOnDormLluna') return 'qcf-hub';
+  if (p === 'jocsMonstreMenja' || p === 'jocsMaquinaFrases') return 'monster-hub-go';
+  if (p === 'jocsTraductorMagic') return 'traductor-library';
+  if (p === 'bolaMagicaPrep') return 'bm-exit-tower';
+  if (p === 'miradorBoscPrep') return 'mb-exit-tower';
+  if (p === 'telescope') return 'back';
+  if (p === 'jocsOmbres') return 'end-jocs-ombres';
+  if (p === 'jocsDiferencies') return 'end-jocs-diferencies';
+  return null;
+}
+function universVidrePrepInjectChrome(innerHtml, title, closeAction) {
+  const act = universVidrePrepCloseAction(closeAction);
+  const chrome = universVidreCloseBtn(act) + universVidreHeading(title);
+  const cardOpen = /<div class="dif-ready-card(?:\s[^"]*)?">/;
+  if (cardOpen.test(innerHtml)) {
+    return innerHtml.replace(cardOpen, (open) => {
+      const tagged = open.includes('univers-vidre-prep-card')
+        ? open
+        : open.replace('dif-ready-card', 'dif-ready-card univers-vidre-prep-card');
+      return tagged.replace(/>$/, `>${chrome}`);
+    });
+  }
+  return `<div class="dif-ready dif-ready--uv-fallback"><div class="dif-ready-card univers-vidre-prep-card">${chrome}${innerHtml}</div></div>`;
+}
+function universVidrePrepScene(title, innerHtml, bg, extraCls, closeAction) {
+  const body = universVidrePrepInjectChrome(innerHtml, title, closeAction);
+  const cls = `f2-scene univers-vidre-prep ${extraCls || ''}`.trim();
+  return `<div class="${cls}" style="${universVidreSceneBg(bg || 'biblioteca')}">${body}</div>`;
+}
+function universVidreHubFooter(cls, artHTML, caption, actions) {
+  const tokens = new Set(String(cls).split(/\s+/));
+  const kind = state.place;
+  const rules = {
+    jocsLupa: { cls:'jocs-lupa', menu:'jocs-lupa-menu', back:'end-jocs-lupa', msg:'TRIA UNA AVENTURA DE LA TORRE!' },
+    quinaCartaHub: { cls:'qcf-hub', menu:'jocs-lupa-menu', back:'back', msg:'TRIA UNA AVENTURA!' },
+    monsterHub: { cls:'jocs-lupa', menu:'jocs-lupa-menu', back:null, msg:'TRIA UNA AVENTURA!' },
+    libraryChestHub: { cls:'jocs-chest-hub', menu:'jocs-lupa-menu', back:null, msg:'TRIA UN JOC DEL COFRE!' },
+    bolaMagicaHub: { cls:'bm-scene--hub', menu:'bm-hub-menu', back:'bm-exit-tower', msg:null },
+    jocs: { cls:'jocs-hub', menu:'jocs-menu', back:'back', msg:'TRIA UN JOC!' }
+  };
+  const r = Object.hasOwn(rules, kind) ? rules[kind] : null;
+  if (!r || !tokens.has(r.cls) || !String(artHTML).includes(r.menu)) return null;
+  // Preserve all unexpected caption markup / actions (future changes fail closed).
+  const c = String(caption || '').trim(), a = String(actions || '').trim();
+  const simple = c.match(/^<p>([^<>]+)<\/p>$/);
+  if (c && !simple) return null;
+  if (r.msg && simple && simple[1] !== r.msg) return null;
+  const text = simple ? simple[1] : r.msg;
+  if (!text) return null;
+  const ids = [...a.matchAll(/\bdata-action="([^"]+)"/g)].map(m=>m[1]);
+  // A return is removed only for one expected original button; real actions stay intact.
+  const simpleBack = a.match(/^<button\b[^<>]*>[^<>]*<\/button>$/);
+  const reserve = !!(c && r.back && simpleBack && ids.length === 1 && ids[0] === r.back &&
+    (a.match(/<button\b/g)||[]).length === 1);
+  const guide = `<div class="univers-vidre-guide"><img src="imagenes/personatges/personatge-guineu.webp" alt="EN ROSSET" draggable="false" decoding="async"><p class="univers-vidre-bubble" role="note">${text}</p></div>`;
+  if (reserve) {
+    // Keep the approved R5 geometry. These hidden boxes have NO action and are inert.
+    const spacer = a.replace(/\sdata-action="[^"]*"/g,'');
+    return `<div class="univers-vidre-footer univers-vidre-footer--reserve"><div class="f2-story univers-vidre-space" inert aria-hidden="true">${c}</div><div class="f2-actions univers-vidre-space" inert aria-hidden="true">${spacer}</div>${guide}</div>`;
+  }
+  // Hubs previously without enough footer space use a normal flow row, not overlap.
+  return `<div class="univers-vidre-footer">${guide}</div>${a ? `<div class="f2-actions">${a}</div>` : ''}`;
+}
+function f2Scene(title,artHTML,caption,actions,bg='biblioteca',cls=''){const vidre=universVidreHubFooter(cls,artHTML,caption,actions);if(vidre){const closeAct=universVidreHubCloseAction();return `<div class="f2-scene ${cls} univers-vidre-hub" style="${universVidreSceneBg(bg)}"><div class="f2-window univers-vidre-panel">${universVidreCloseBtn(closeAct)}${universVidreHeading(title)}<div class="f2-illustrated">${artHTML}</div>${vidre}</div></div>`}const background=IMG(bg);return `<div class="f2-scene ${cls}" style="background-image:linear-gradient(90deg,#1d1536c4,#1d1536b8),url('${background}')">${topbar(state.place)}<div class="f2-window"><div class="f2-heading"><span class="f2-kicker">✦ EL NOSTRE UNIVERS ✦</span><h2>${title}</h2></div><div class="f2-illustrated">${artHTML}</div><div class="f2-story" aria-live="polite">${caption}</div><div class="f2-actions">${actions}</div></div></div>`}
 const f2btn=(txt,act)=>`<button type="button" class="f2-btn" data-action="${act}">${txt}</button>`;
 const f2back=()=>f2btn('← TORNAM','back');
 const PAIRS_STAR='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 2 37 22 52 12 42 27 62 32 42 37 52 52 37 42 32 62 27 42 12 52 22 37 2 32 22 27 12 12 27 22Z"/></svg>';
@@ -97,7 +188,7 @@ function pairsTxtSubstitute(s,n){return strip(String(s||'').replaceAll('{n}',Str
 function setupPairs(){if(f2.pairsTimer){clearTimeout(f2.pairsTimer);f2.pairsTimer=0}if(typeof jocsSetupPairsRound==='function')jocsSetupPairsRound();const p=typeof jocsPairIds==='function'?jocsPairIds():['🐇','🦊','🐉'];f2.match=[...p,...p];for(let i=f2.match.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[f2.match[i],f2.match[j]]=[f2.match[j],f2.match[i]];}f2.flipped=[];f2.matched=[];f2.busy=false;f2.attempts=0;const gmSid=f2.granMissio?.activitatId==='cartes'?f2.granMissio.sessionId:null;f2.sessionId=gmSid||(typeof activitatsSessionId==='function'?activitatsSessionId():`p${Date.now().toString(36)}`)}
 function ensurePairsReady(cb){if(typeof ensurePersonatges==='function'){ensurePersonatges(()=>{if(typeof jocsCartesEnsureAdventure==='function')jocsCartesEnsureAdventure();cb()});return}cb()}
 function pairCardFace(val){const meta=typeof jocsPairMeta==='function'?jocsPairMeta(val):null;const front=meta?`<img class="f2-card-img" src="${meta.img}" alt="" draggable="false"><span class="f2-card-name">${strip(meta.label)}</span>`:`<span class="f2-card-emoji">${val}</span>`;return `<span class="f2-card-inner"><span class="f2-card-face f2-card-back" aria-hidden="true">${PAIRS_STAR}</span><span class="f2-card-face f2-card-front" aria-hidden="true">${front}</span></span>`}
-function pairsScene(){if(!jocs.personatges){ensurePairsReady(()=>{if(state.place==='pairs')render()});return f2Scene('CARTES DE L’UNIVERS','<p class="conte-wait">CARREGANT...</p>','',f2back(),'torre','f2-pairs')}if(typeof jocsCartesEnsureAdventure==='function')jocsCartesEnsureAdventure();const inGa=!!(f2.granMissio?.activitatId==='cartes');if(!inGa&&typeof cartesNeedsPrep==='function'&&cartesNeedsPrep())return f2Scene('',typeof cartesReadyHtml==='function'?cartesReadyHtml():'','',typeof prepTorreBtn==='function'?prepTorreBtn('end-pairs'):'','torre',typeof cartesPairsSceneCls==='function'?cartesPairsSceneCls(inGa,true):'f2-pairs f2-pairs--prep');if(!f2.match.length)setupPairs();const t=typeof jocsPairTexts==='function'?jocsPairTexts():{},anim=f2.pairsAnim||{},total=f2.match.length/2,got=(f2.matched||[]).length/2,done=total>0&&got===total;f2.pairsAnim={};const cards=f2.match.map((em,i)=>{const matched=f2.matched?.includes(i),revealed=matched||f2.flipped.includes(i);const label=revealed&&(typeof jocsPairMeta==='function'?jocsPairMeta(em)?.label:em)||'Carta amagada';const cls=['f2-card',revealed?'revealed':'',matched?'f2-card--matched':'',anim.flip?.includes(i)?'f2-card--flip':'',anim.unflip?.includes(i)?'f2-card--unflip':'',anim.match?.includes(i)?'f2-card--pop':''].filter(Boolean).join(' ');return `<button type="button" class="${cls}" data-card="${i}" aria-label="${strip(label)}" ${revealed?'disabled':''}>${pairCardFace(em)}</button>`}).join('');const levels=typeof jocsPairLevels==='function'?jocsPairLevels():[],lvlIdx=typeof jocsPairLevelIndex==='function'?jocsPairLevelIndex():0,grid=pairsGridLayout(lvlIdx),dense=lvlIdx>=2;const maxUnl=typeof jocsPairLevelUnlocked==='function'?jocsPairLevelUnlocked():levels.length-1;const lvl=!inGa&&levels.length?`<div class="f2-pairs-levels" role="group" aria-label="Nivell">${levels.map((l,i)=>i>maxUnl?'':`<button type="button" class="f2-btn f2-pairs-level${i===lvlIdx?' f2-pairs-level--on':''}" data-action="pairs-level-${i}" aria-pressed="${i===lvlIdx}" aria-label="Nivell ${i+1}, ${strip(l.label)}">NIVELL ${i+1}</button>`).join('')}</div>`:'';const stars=`<div class="f2-pairs-stars" aria-hidden="true">${Array.from({length:total},(_,i)=>`<span class="f2-pairs-star${i<got?' on':''}">${PAIRS_STAR}</span>`).join('')}</div>`;const progress=strip((t.progress||'{n} DE {t} PARELLES').replace('{n}',got).replace('{t}',total));const partyBtns=done&&typeof cartesPartyBtnsHtml==='function'?cartesPartyBtnsHtml(lvlIdx):'';const party=done?(inGa&&typeof gaMissioVictoryHtml==='function'?`<div class="f2-pairs-party f2-pairs-party--gran-missio">${gaMissioVictoryHtml('JA HAS TROBAT LES PARELLES!')}</div>`:inGa?`<div class="f2-pairs-party f2-pairs-party--gran-missio" role="region"><div class="cartes-party-card cartes-party-card--gran-missio"><span class="ga-sobre-star f2-pairs-party-star" aria-hidden="true">${PAIRS_STAR}</span><p class="cartes-party-title">MISSIÓ FETA!</p><p class="cartes-party-sub">JA HAS TROBAT LES PARELLES!</p>${partyBtns||''}</div></div>`:(typeof jocsPairPartyHtml==='function'?jocsPairPartyHtml(lvlIdx,partyBtns):'')):'';const caption=done?'':`${stars}<p>${progress}</p><small>${strip(t.hint||'TROBA DUES CARTES IGUALS!')}</small>`;const novaTxt=strip(t.novaAventuraBtn||'✨ NOVA AVENTURA');const actions=done?'':inGa?'':f2btn('↻ TORNA A JUGAR','reset-pairs')+f2btn(novaTxt,'pairs-nova-aventura')+f2back();const board=`<div class="f2-pairs-board${dense?' f2-pairs-board--dense':''}${done?' f2-pairs-board--won':''}"><div class="f2-cards f2-cards--contes" style="--cols:${grid.cols};--rows:${grid.rows}">${cards}</div>${party}</div>`;const compact=done&&!inGa,prep=compact||(!inGa&&typeof cartesNeedsPrep==='function'&&cartesNeedsPrep()),pairCls=`${typeof cartesPairsSceneCls==='function'?cartesPairsSceneCls(inGa,prep):`f2-pairs${inGa?' f2-pairs--gran-missio':''}`}${done?' f2-pairs--won':''}`,headTitle=inGa?'CARTES · LA GRAN AVENTURA':(compact?'':'CARTES DE L’UNIVERS');return f2Scene(headTitle,`${done?'':lvl}${board}`,caption,actions,'torre',pairCls)}
+function pairsScene(){if(!jocs.personatges){ensurePairsReady(()=>{if(state.place==='pairs')render()});return f2Scene('CARTES DE L’UNIVERS','<p class="conte-wait">CARREGANT...</p>','',f2back(),'torre','f2-pairs')}if(typeof jocsCartesEnsureAdventure==='function')jocsCartesEnsureAdventure();const inGa=!!(f2.granMissio?.activitatId==='cartes');if(!inGa&&typeof cartesNeedsPrep==='function'&&cartesNeedsPrep()){const pj=jocs.personatges||{},head=strip(pj.title||'CARTES DE L\'UNIVERS').toUpperCase();const inner=typeof cartesReadyHtml==='function'?cartesReadyHtml():'';const cls=typeof cartesPairsSceneCls==='function'?cartesPairsSceneCls(inGa,true):'f2-pairs f2-pairs--prep';return universVidrePrepScene(head,inner,'torre',cls)} if(!f2.match.length)setupPairs();const t=typeof jocsPairTexts==='function'?jocsPairTexts():{},anim=f2.pairsAnim||{},total=f2.match.length/2,got=(f2.matched||[]).length/2,done=total>0&&got===total;f2.pairsAnim={};const cards=f2.match.map((em,i)=>{const matched=f2.matched?.includes(i),revealed=matched||f2.flipped.includes(i);const label=revealed&&(typeof jocsPairMeta==='function'?jocsPairMeta(em)?.label:em)||'Carta amagada';const cls=['f2-card',revealed?'revealed':'',matched?'f2-card--matched':'',anim.flip?.includes(i)?'f2-card--flip':'',anim.unflip?.includes(i)?'f2-card--unflip':'',anim.match?.includes(i)?'f2-card--pop':''].filter(Boolean).join(' ');return `<button type="button" class="${cls}" data-card="${i}" aria-label="${strip(label)}" ${revealed?'disabled':''}>${pairCardFace(em)}</button>`}).join('');const levels=typeof jocsPairLevels==='function'?jocsPairLevels():[],lvlIdx=typeof jocsPairLevelIndex==='function'?jocsPairLevelIndex():0,grid=pairsGridLayout(lvlIdx),dense=lvlIdx>=2;const maxUnl=typeof jocsPairLevelUnlocked==='function'?jocsPairLevelUnlocked():levels.length-1;const lvl=!inGa&&levels.length?`<div class="f2-pairs-levels" role="group" aria-label="Nivell">${levels.map((l,i)=>i>maxUnl?'':`<button type="button" class="f2-btn f2-pairs-level${i===lvlIdx?' f2-pairs-level--on':''}" data-action="pairs-level-${i}" aria-pressed="${i===lvlIdx}" aria-label="Nivell ${i+1}, ${strip(l.label)}">NIVELL ${i+1}</button>`).join('')}</div>`:'';const stars=`<div class="f2-pairs-stars" aria-hidden="true">${Array.from({length:total},(_,i)=>`<span class="f2-pairs-star${i<got?' on':''}">${PAIRS_STAR}</span>`).join('')}</div>`;const progress=strip((t.progress||'{n} DE {t} PARELLES').replace('{n}',got).replace('{t}',total));const partyBtns=done&&typeof cartesPartyBtnsHtml==='function'?cartesPartyBtnsHtml(lvlIdx):'';const party=done?(inGa&&typeof gaMissioVictoryHtml==='function'?`<div class="f2-pairs-party f2-pairs-party--gran-missio">${gaMissioVictoryHtml('JA HAS TROBAT LES PARELLES!')}</div>`:inGa?`<div class="f2-pairs-party f2-pairs-party--gran-missio" role="region"><div class="cartes-party-card cartes-party-card--gran-missio"><span class="ga-sobre-star f2-pairs-party-star" aria-hidden="true">${PAIRS_STAR}</span><p class="cartes-party-title">MISSIÓ FETA!</p><p class="cartes-party-sub">JA HAS TROBAT LES PARELLES!</p>${partyBtns||''}</div></div>`:(typeof jocsPairPartyHtml==='function'?jocsPairPartyHtml(lvlIdx,partyBtns):'')):'';const caption=done?'':`${stars}<p>${progress}</p><small>${strip(t.hint||'TROBA DUES CARTES IGUALS!')}</small>`;const novaTxt=strip(t.novaAventuraBtn||'✨ NOVA AVENTURA');const actions=done?'':inGa?'':f2btn('↻ TORNA A JUGAR','reset-pairs')+f2btn(novaTxt,'pairs-nova-aventura')+f2back();const board=`<div class="f2-pairs-board${dense?' f2-pairs-board--dense':''}${done?' f2-pairs-board--won':''}"><div class="f2-cards f2-cards--contes" style="--cols:${grid.cols};--rows:${grid.rows}">${cards}</div>${party}</div>`;const compact=done&&!inGa,prep=compact||(!inGa&&typeof cartesNeedsPrep==='function'&&cartesNeedsPrep()),pairCls=`${typeof cartesPairsSceneCls==='function'?cartesPairsSceneCls(inGa,prep):`f2-pairs${inGa?' f2-pairs--gran-missio':''}`}${done?' f2-pairs--won':''}`,headTitle=inGa?'CARTES · LA GRAN AVENTURA':(compact?'':'CARTES DE L’UNIVERS');return f2Scene(headTitle,`${done?'':lvl}${board}`,caption,actions,'torre',pairCls)}
 function clickCard(i){if(f2.busy||f2.flipped.includes(i)||f2.matched?.includes(i))return;f2.flipped.push(i);f2.pairsAnim={flip:[i]};const visible=f2.flipped.filter(k=>!f2.matched?.includes(k));if(visible.length===2){const [a,b]=visible;f2.attempts++;if(f2.match[a]===f2.match[b]){f2.matched=[...(f2.matched||[]),a,b];f2.pairsAnim.match=[a,b];if(f2.matched.length===f2.match.length){const gm=f2.granMissio,detail={sessionId:f2.sessionId,nivell:pairsNivellActual()};if(gm?.activitatId==='cartes'){detail.mode='missio';detail.missioId=gm.missioId}if(typeof activitatCompleta==='function')activitatCompleta('cartes',detail);else remember('pairs');if(typeof jocsCartesOnWin==='function')jocsCartesOnWin()}}else{f2.busy=true;render();f2.pairsTimer=setTimeout(()=>{f2.pairsTimer=0;f2.flipped=f2.flipped.filter(k=>k!==a&&k!==b);f2.busy=false;f2.pairsAnim={unflip:[a,b]};if(state.place==='pairs')render()},1500);return}}render()}
 const PARAULES_URL='data/paraules.json';let wordsRecent=[];
 function ensureParaules(cb){if(f2.paraules)return cb();if(f2.paraulesLoad){f2.paraulesLoad.then(cb);return}f2.paraulesLoad=fetch(PARAULES_URL).then(r=>r.json()).then(d=>{f2.paraules=d;cb()}).catch(()=>{notify('NO PUC CARREGAR LES PARAULES');cb()})}

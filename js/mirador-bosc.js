@@ -194,8 +194,8 @@ function mbPrepScene() {
   const primary = mbBtn(strip(p.startBtn || 'COMENÇAR'), 'mb-prep-begin', 'primary');
   const stage = `<div class="ombres-prep-stage mb-prep-stage"><img class="dif-prep-scene ombres-briefing-preview" src="${sala}" alt="" decoding="async" draggable="false">${demo ? `<img class="mb-prep-demo" src="${demo}" alt="" decoding="async" draggable="false" aria-hidden="true">` : ''}</div>`;
   const guide = `<div class="ombres-prep-guide ombres-prep-guide--entry"><div class="ombres-prep-guide-row"><figure class="ombres-prep-friend f2-pairs-friend f2-pairs-friend--mid" aria-hidden="true"><img src="${rosset}" alt="" decoding="async" draggable="false"></figure><p class="ombres-prep-bubble" role="note">${hint}</p></div></div>`;
-  const inner = `<div class="dif-ready dif-ready--mb-entry dif-ready--ombres-entry" role="region" aria-labelledby="mb-prep-title"><div class="dif-ready-card"><p id="mb-prep-title" class="dif-ready-title">${title}</p><div class="ombres-prep-core">${stage}</div>${guide}<div class="dif-ready-btns ombres-level-btns ombres-level-btns--entry"><div class="ombres-level-btns-primary">${primary}</div></div></div></div>`;
-  return sceneFrame(`${inner}${mbBtn('← TORRE', 'mb-exit-tower', 'secondary')}`, 'torre');
+  const inner = `<div class="dif-ready dif-ready--mb-entry dif-ready--ombres-entry" role="region" aria-labelledby="mb-prep-title"><div class="dif-ready-card"><p id="mb-prep-title" class="visually-hidden">${title}</p><div class="ombres-prep-core">${stage}</div>${guide}<div class="dif-ready-btns ombres-level-btns ombres-level-btns--entry"><div class="ombres-level-btns-primary">${primary}</div></div></div></div>`;
+  return universVidrePrepScene(title, inner, 'torre', 'univers-vidre-prep--mb f2-scene--mb-prep');
 }
 
 function mbEnvBtns() {

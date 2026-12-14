@@ -71,7 +71,7 @@ function pdPrepEntryHtml() {
     typeof ombresLevelBtn === 'function'
       ? ombresLevelBtn('COMENÇAR', 'pd-comencar', 'primary')
       : `<button type="button" class="f2-btn ombres-level-btn ombres-level-btn--primary" data-action="pd-comencar">COMENÇAR</button>`;
-  return `<div class="dif-ready dif-ready--detectiu-entry dif-ready--ombres-entry" role="region" aria-labelledby="${titleId}"><div class="dif-ready-card"><p id="${titleId}" class="dif-ready-title">EL PETIT DETECTIU</p><span class="visually-hidden">EL PETIT DETECTIU</span>${pdPrepStageHtml()}${pdPrepGuideHtml()}<div class="dif-ready-btns ombres-level-btns ombres-level-btns--entry"><div class="ombres-level-btns-primary">${primary}</div></div></div></div>`;
+  return `<div class="dif-ready dif-ready--detectiu-entry dif-ready--ombres-entry" role="region" aria-labelledby="${titleId}"><div class="dif-ready-card"><p id="${titleId}" class="dif-ready-title visually-hidden">EL PETIT DETECTIU</p>${pdPrepStageHtml()}${pdPrepGuideHtml()}<div class="dif-ready-btns ombres-level-btns ombres-level-btns--entry"><div class="ombres-level-btns-primary">${primary}</div></div></div></div>`;
 }
 function pdPickAdventureHtml() {
   const defs = pdCfg().aventures || [
@@ -558,7 +558,7 @@ function pdDetectiuPrepActions() {
     ? ombresLevelBtn('↩ TORNA A LA LUPA', 'pd-back-lupa', 'secondary')
     : f2btn('↩ TORNA A LA LUPA', 'pd-back-lupa');
 }
-function jocsDetectiuF2Scene(stageHtml, hint, prog, prep) {
+function jocsDetectiuF2SceneOriginal(stageHtml, hint, prog, prep) {
   const access = prep === true || prep === 'access' || pdIsAccessPhase();
   const prepCls = access ? ' f2-scene--detectiu-prep' : '';
   const veil = 'linear-gradient(90deg,#1d1536c4,#1d1536b8)';
@@ -572,6 +572,25 @@ function jocsDetectiuF2Scene(stageHtml, hint, prog, prep) {
   const actions = access ? pdDetectiuPrepActions() : pdFooterActions();
   const storyCls = access ? ' f2-story--detectiu-prep' : '';
   return `<div class="f2-scene f2-scene--detectiu jocs-detectiu${prepCls}"${sceneBg}>${topbar(state.place)}<div class="f2-window f2-window--detectiu">${head}<div class="f2-illustrated f2-illustrated--detectiu">${stageHtml}</div><div class="f2-story${storyCls}" aria-live="polite">${cap}</div><div class="f2-actions f2-actions--detectiu">${actions}</div></div></div>`;
+}
+
+function jocsDetectiuF2Scene(stageHtml, hint, prog, prep) {
+  if (jocs.detectiu.phase === 'pickAdventure') return jocsDetectiuF2SceneOriginal(stageHtml,hint,prog,prep);
+  const access = prep === true || prep === 'access' || pdIsAccessPhase();
+  if (access) {
+    return universVidrePrepScene(
+      'EL PETIT DETECTIU',
+      stageHtml,
+      'torre',
+      'f2-scene--detectiu jocs-detectiu f2-scene--detectiu-prep'
+    );
+  }
+  const veil = 'linear-gradient(90deg,#1d1536c4,#1d1536b8)';
+  const sceneBg = ` style="background-image:${veil},url('${IMG('biblioteca')}');background-size:cover;background-position:center"`;
+  const progHtml = prog ? `<span class="pd-head-prog">${strip(prog)}</span>` : '';
+  const head = `<div class="pd-head"><span class="pd-head-title">EL PETIT DETECTIU</span>${progHtml}</div>`;
+  const cap = hint ? `<p>${strip(hint)}</p>` : '';
+  return `<div class="f2-scene f2-scene--detectiu jocs-detectiu"${sceneBg}>${topbar(state.place)}<div class="f2-window f2-window--detectiu">${head}<div class="f2-illustrated f2-illustrated--detectiu">${stageHtml}</div><div class="f2-story" aria-live="polite">${cap}</div><div class="f2-actions f2-actions--detectiu">${pdFooterActions()}</div></div></div>`;
 }
 function jocsDetectiuScene() {
   if (!jocs.detectiu.data) {

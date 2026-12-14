@@ -224,6 +224,19 @@
   min-height: calc(100dvh - 118px);
   background: transparent;
 }
+.f2-scene--traductor-acces.univers-vidre-prep .tm-stage-wrap--acces:has(.tm-p1--access) {
+  flex: 0 1 auto;
+  height: auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.f2-scene--traductor-acces.univers-vidre-prep .tm-stage-wrap--acces:has(.tm-p1--access) .tm-p1 {
+  width: auto;
+  height: auto;
+  min-height: 0;
+}
 
 .tm-stage-wrap--acces .tm-p1,
 .tm-stage-wrap--acces .tm-p2,
@@ -1106,4 +1119,10 @@
   .tm-glob {
     transition: opacity 0.2s linear;
   }
+}
+/* MEJORA01 cierre: the approved compact P1 has the same layout as FIX07.
+   Original game wrappers and controls resume for P2/P3. */
+#app .f2-scene--traductor.univers-vidre-prep > .f2-window--traductor,
+#app .f2-scene--traductor.univers-vidre-prep > .f2-window--traductor > .f2-illustrated--traductor {
+  display: contents;
 }

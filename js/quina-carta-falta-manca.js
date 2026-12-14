@@ -89,10 +89,10 @@ function qcfMancaHubThumbHtml(){
 function qcfMancaPrepHtml(){
   const titleId='qcf-manca-prep-title';
   const primary=qcfBtnPri('COMENÇAR','qcf-manca-prep-begin');
-  return `<div class="dif-ready dif-ready--entremaliades-entry dif-ready--manca-entry" role="region" aria-labelledby="${titleId}"><div class="dif-ready-card"><p class="dif-ready-game">EN PROVA</p><p id="${titleId}" class="dif-ready-title">QUINA CARTA FALTA?</p><div class="qcf-prep-demo-wrap" aria-hidden="true"><img class="qcf-prep-demo-img" src="${QCF_MANCA_DEMO_IMG}" alt="" decoding="async" draggable="false"></div>${qcfGuideHtml('MIRA LA SÈRIE. QUINA CARTA HI FALTA?')}<div class="dif-ready-btns ombres-level-btns ombres-level-btns--entry"><div class="ombres-level-btns-primary">${primary}</div></div></div></div>`;
+  return `<div class="dif-ready dif-ready--entremaliades-entry dif-ready--manca-entry" role="region" aria-labelledby="${titleId}"><div class="dif-ready-card"><p id="${titleId}" class="visually-hidden">QUINA CARTA FALTA?</p><div class="qcf-prep-demo-wrap" aria-hidden="true"><img class="qcf-prep-demo-img" src="${QCF_MANCA_DEMO_IMG}" alt="" decoding="async" draggable="false"></div>${qcfGuideHtml('MIRA LA SÈRIE. QUINA CARTA HI FALTA?')}<div class="dif-ready-btns ombres-level-btns ombres-level-btns--entry"><div class="ombres-level-btns-primary">${primary}</div></div></div></div>`;
 }
 function qcfMancaPrepScene(){
-  return f2Scene('',qcfMancaPrepHtml(),'',qcfBtnSec('← HUB CARTES','qcf-hub'),'biblioteca','f2-scene--qcf-prep f2-scene--qcf-manca-prep');
+  return universVidrePrepScene('QUINA CARTA FALTA?',qcfMancaPrepHtml(),'biblioteca','f2-scene--qcf-prep f2-scene--qcf-manca-prep');
 }
 function qcfMancaObserveRowHtml(){
   const q=jocs.quinaCartaManca;
