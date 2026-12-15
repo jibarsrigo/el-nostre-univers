@@ -422,7 +422,7 @@ const actionMb = action;
 action = function mbActionWrap(id) {
   switch (id) {
     case 'mb-prep-begin':
-      go('miradorBoscHub');
+      if(state.place==='miradorBoscPrep')universPending('EL MIRADOR DEL BOSC',app.querySelector('[data-action="mb-prep-begin"]'));
       return;
     case 'mb-exit-tower':
       mb.corner = null;

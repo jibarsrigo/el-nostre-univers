@@ -239,7 +239,7 @@ function renderBruna(){
 }
 function conteBar(label,id){
  const full=document.fullscreenElement?'⤢':'⛶';
- return `<div class="topbar"><div><button type="button" class="pill" data-action="${id}">${label}</button><button type="button" class="pill" data-action="home">⌂ INICI</button></div><div><button type="button" class="pill icon" data-action="help" aria-label="Com es juga?">?</button><button type="button" class="pill icon" data-action="fullscreen" aria-label="Pantalla completa">${full}</button></div></div>`;
+ return `<div class="topbar"><div><button type="button" class="pill" data-action="${id}">${label}</button><button type="button" class="pill" data-action="home">⌂ INICI</button></div><div><button type="button" class="pill icon" data-action="fullscreen" aria-label="Pantalla completa">${full}</button></div></div>`;
 }
 function conteRoom(inner,label,id){
  return `<div class="conte-room" style="background-image:linear-gradient(#140e22c4,#140e22d0),url('${IMG('biblioteca')}')">${conteBar(label,id)}${inner}</div>`;

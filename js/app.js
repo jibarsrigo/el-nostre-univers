@@ -104,7 +104,7 @@ const NAV_PARENT={
 const MEJORA01_ROOM_PLACES=new Set(['library','tower','workshop']);
 function trimHistoryForMapFromRoom(){while(state.history.length&&state.history[state.history.length-1]!=='map')state.history.pop();if(state.history[state.history.length-1]==='map')state.history.pop()}
 function back(){if(MEJORA01_ROOM_PLACES.has(state.place)){trimHistoryForMapFromRoom();return nav('map')}if(state.place==='jocsPuzle'&&typeof jocsEnteredViaChestHub==='function'&&jocsEnteredViaChestHub())return leaveTo('libraryChestHub');const parent=NAV_PARENT[state.place];if(parent)return leaveTo(parent);nav(state.history.pop()||'map')}
-function topbar(place){return `<div class="topbar"><div>${place!=='map'&&place!=='welcome'?`<button class="pill icon" data-action="back" aria-label="Tornar enrere">← TORNAR</button>`:''}<button class="pill" data-action="home">⌂ INICI</button></div><div><button class="pill icon" data-action="help" aria-label="Com es juga?">?</button><button class="pill icon" data-action="fullscreen" aria-label="Pantalla completa">${document.fullscreenElement?'⤢':'⛶'}</button></div></div>`}
+function topbar(place){return `<div class="topbar"><div>${place!=='map'&&place!=='welcome'?`<button class="pill icon" data-action="back" aria-label="Tornar enrere">← TORNAR</button>`:''}<button class="pill" data-action="home">⌂ INICI</button></div><div><button class="pill icon" data-action="fullscreen" aria-label="Pantalla completa">${document.fullscreenElement?'⤢':'⛶'}</button></div></div>`}
 const FIREFLY={
 map:{library:[431,405],tower:[989,333],workshop:[1450,477],secret:[1254,712],bridge:[940,614]},
 library:{book:[790,760],chest:[1325,575],window:[1430,265],cards:[1330,760],owl:[129,128],ladder:[360,380],monster:[395,792],rabbit:[215,820]},
@@ -151,7 +151,29 @@ function atelierView(){return sceneFrame(`<h2>🎨 EL RACÓ DEL TALLER</h2><div 
 function dragonView(){return sceneFrame(`<h2>🐉 EL PETIT DRAC</h2><div class="owl">🐉</div><p>${state.step?'EL DRAC ENS HA VIST!':'MIRA QUI ENS ESPERA!'}</p><div class="actions">${state.step?B('⭐ BON DIA, DRAC!','finish-dragon'):A('SALUDEM EL DRAC')} ${B('← TALLER','back')}</div>`,'taller')}
 const SCENES={bridge:bridgeView,attic:atticView,letter:letterView,box:boxView,book:bookView,chest:chestView,secret:secretView,telescope:telescopeView,owl:owlView,window:windowView,stairs:stairsView,mapstudy:mapView,orb:crystalView,atelier:atelierView,dragon:dragonView};
 function renderScene(){const f=SCENES[state.place];app.innerHTML=f?f():sceneFrame(`<h2>UN SECRET PER DESCOBRIR</h2>${B('← TORNAR','back')}`);}
+// MILLORA-RAPIDA-01: avis temporal, mateix format que showPending del castell.
+function universPending(title,trigger){
+  if(app.querySelector('.mr-pending'))return;
+  const previous=trigger||document.activeElement;
+  const overlay=document.createElement('div');
+  overlay.className='mr-pending';
+  overlay.setAttribute('role','dialog');
+  overlay.setAttribute('aria-modal','true');
+  overlay.setAttribute('aria-label',title);
+  overlay.innerHTML=`<div><h2>${strip(title)}</h2><p>AQUEST RACÓ ENCARA NO ESTÀ PREPARAT.</p><button type="button" class="pill">TORNAR</button></div>`;
+  const siblings=Array.from(app.children).map(el=>[el,el.inert]);
+  siblings.forEach(([el])=>{el.inert=true});
+  app.append(overlay);
+  const button=overlay.querySelector('button');
+  const close=()=>{overlay.remove();siblings.forEach(([el,was])=>{if(el.isConnected)el.inert=was});if(previous?.isConnected)previous.focus({preventScroll:true});};
+  button.addEventListener('click',close);
+  overlay.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close()}else if(e.key==='Tab'){e.preventDefault();button.focus()}});
+  button.focus({preventScroll:true});
+}
 function hotspotF1(id){const place=state.place;
+ if(place==='map'&&id==='secret')return universPending('LA PORTA DIMINUTA',app.querySelector('[data-hotspot="secret"]'));
+ if(place==='tower'&&id==='chest')return universPending('EL COFRE ANTIC',app.querySelector('[data-hotspot="chest"]'));
+ if(place==='tower'&&id==='stairs')return universPending('LES ESCALES',app.querySelector('[data-hotspot="stairs"]'));
  if(place==='map')return go(({library:'library',tower:'tower',workshop:'workshop',secret:'secret',bridge:'bridge'})[id]||'map');
  if(place==='library')return go(({book:'book',chest:'chest',window:'window',cards:'letter',owl:'owl',ladder:'attic'})[id]);
  if(place==='tower')return go(({telescope:'telescope',orb:'orb',chest:'chest',map:'mapstudy','small-door':'secret',stairs:'stairs',owl:'owl'})[id]);

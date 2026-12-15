@@ -50,7 +50,7 @@
     const wrap = document.createElement('div');
     wrap.innerHTML = `<div id="mussol-overlay" class="mussol-overlay" hidden>
 <div id="mussol-fx" class="mussol-fx" aria-hidden="true" hidden><span>✦</span></div>
-<section id="mussol-dialog" role="dialog" aria-modal="true" aria-labelledby="mussol-message" class="mussol-paper" tabindex="-1">
+<section id="mussol-dialog" role="dialog" aria-modal="false" aria-labelledby="mussol-message" class="mussol-paper" tabindex="-1">
 <div class="mussol-paper-top"><span id="mussol-saved" class="mussol-saved" aria-live="polite"></span>
 <button id="mussol-favorite" class="mussol-small mussol-star" type="button" aria-label="MARCAR COM A PREFERIT" aria-pressed="false">☆</button>
 <button id="mussol-close" class="mussol-small mussol-dismiss" type="button" aria-label="TANCAR">×</button></div>
@@ -58,7 +58,7 @@
 <div class="mussol-actions"><button id="mussol-legacy" class="mussol-legacy" type="button" hidden></button><button id="mussol-more" class="mussol-secondary" type="button"></button><button id="mussol-next" class="mussol-primary" type="button" aria-label="UN ALTRE SECRET">→</button></div>
 </section></div>`;
     document.body.append(wrap.firstElementChild);
-    $('mussol-close').addEventListener('click', close);
+    $('mussol-close').addEventListener('click', () => close(true));
     $('mussol-more').addEventListener('click', () => { if (!open || !allowed()) return; expanded = !expanded; display(); });
     $('mussol-next').addEventListener('click', () => { if (open && allowed()) revealNext(); });
     $('mussol-favorite').addEventListener('click', () => {
@@ -75,18 +75,13 @@
       if (world === 'L') go('owl');
       else if (world === 'I') go('school');
     });
-    document.addEventListener('keydown', (e) => {
-      if (!open) return;
-      const dlg = $('mussol-dialog');
-      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
-      if (e.key === 'Tab' && dlg) {
-        const b = [...dlg.querySelectorAll('button:not([hidden]):not(:disabled)')];
-        const first = b[0];
-        const last = b.at(-1);
-        const a = document.activeElement;
-        if (e.shiftKey && (a === first || a === dlg)) { e.preventDefault(); last.focus(); }
-        else if (!e.shiftKey && (a === last || a === dlg)) { e.preventDefault(); first.focus(); }
-      }
+    // A touch outside the speech bubble dismisses it without swallowing the action.
+    const outside = e => { if (open && !$('mussol-dialog').contains(e.target)) close(); };
+    document.addEventListener('pointerdown', outside, true);
+    document.addEventListener('click', outside, true);
+    document.addEventListener('focusin', outside, true);
+    document.addEventListener('keydown', e => {
+      if (open && e.key === 'Escape') { e.preventDefault(); close(true); }
     });
   }
 
@@ -221,18 +216,12 @@
     return true;
   }
 
-  function setRoomInert(on) {
-    const world = document.querySelector('.world');
-    if (world) world.inert = on;
-  }
-
   function enter() {
     if (open) return;
     open = true;
     const o = $('mussol-overlay');
     o.hidden = false;
     o.dataset.active = 'true';
-    setRoomInert(true);
     const fx = $('mussol-fx');
     if (fx) { fx.hidden = false; fx.getAnimations().forEach((x) => x.cancel()); }
     openDialog();
@@ -240,7 +229,7 @@
     $('mussol-dialog').focus({ preventScroll: true });
   }
 
-  function close() {
+  function close(restoreFocus = false) {
     if (!open) return;
     open = false;
     current = null;
@@ -248,14 +237,15 @@
     const o = $('mussol-overlay');
     o.hidden = true;
     delete o.dataset.active;
-    setRoomInert(false);
     $('mussol-fx').hidden = true;
     clearTimeout(savedTimer);
     const saved = $('mussol-saved');
     saved.replaceChildren();
     saved.classList.remove('mussol-saved--hint');
     lastAction = -Infinity;
-    position();
+    if (restoreFocus && state.place === (w === 'L' ? 'library' : 'tower')) {
+      document.querySelector('.world [data-hotspot="owl"]')?.focus({ preventScroll: true });
+    }
   }
 
   function ensureData() {
@@ -291,10 +281,9 @@
   };
 
   window.mussolOnRender = () => {
-    if (open) {
-      position();
-      setRoomInert(true);
-    }
+    if (!open) return;
+    if (state.place !== (w === 'L' ? 'library' : 'tower')) close();
+    else position();
   };
 
   window.mussolTest = { ready: () => ready, failed: () => failed, cardCount: () => cards.length, key: KEY };
