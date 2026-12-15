@@ -155,7 +155,7 @@ const BIB_CABIN_IMG='imagenes/biblioteca-finestra-cabana.webp';
 const BIB_BIRD_IMG='imagenes/biblioteca-finestra-ocellera.webp';
 const BIB_WATER_IMG='imagenes/biblioteca-finestra-cascada.webp';
 const BIB_FOREST_SUB_FULL='f2-scene--bib-forest f2-scene--bib-forest-full f2-scene--bib-forest-sub-full';
-const BIB_FOREST_HOTSPOTS=[['cabin','LA CABANA DE FUSTA',[45,190,220,385,178,292]],['water','LA CASCADA',[385,75,645,335,558,218]],['bird','L’OCELLERA',[688,268,918,398,888,328]]];
+const BIB_FOREST_HOTSPOTS=[['cabin','LA CABANA DE FUSTA',[212,162,336,258,274,206]],['water','LA CASCADA',[478,88,704,348,591,224]],['bird','L’OCELLERA',[842,152,972,258,906,200]]];
 const BIB_FOREST_PAR='xMidYMid slice';
 // Posicions clau % (art 2400×1350; escala ladder ~880×450 dins wrap)
 const BIB_KEY_ANCHOR_POOLS={
