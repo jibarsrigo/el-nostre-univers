@@ -1,0 +1,75 @@
+'use strict';
+/* NADAL access proposal. No automatic registration or changes to shell routes. */
+(() => {
+  const origin = location.origin;
+  let active = null;
+  const TIMEOUT = 25000;
+  function close(reason = '', exitToWorkshop = false) {
+    const s = active;
+    if (!s) return false;
+    active = null;
+    clearTimeout(s.timer);
+    s.overlay.remove();
+    s.app.inert = s.priorInert;
+    const restoreFocus = () => {
+      if (!active && s.trigger?.isConnected) s.trigger.focus({preventScroll:true});
+    };
+    restoreFocus();
+    // Removing a focused child frame can reset parent focus after the message handler.
+    requestAnimationFrame(() => {
+      if (document.activeElement === document.body || document.activeElement === s.app) restoreFocus();
+    });
+    if (s.resume && s.music?.isConnected && s.music.paused && !s.music.ended) {
+      try { Promise.resolve(s.music.play()).catch(()=>{}); } catch {}
+    }
+    if (reason) s.app.dispatchEvent(new CustomEvent('nostre-nadal-unavailable',{detail:reason}));
+    if(!s.pageHiding) s.onClosed?.({soundEnabled:s.soundEnabled,exitToWorkshop});
+    return true;
+  }
+  function open(trigger = document.activeElement, options = {}) {
+    const app = document.getElementById('app');
+    if (active || !app || app.inert || !/^https?:$/.test(location.protocol)) return false;
+    const overlay = document.createElement('section');
+    overlay.setAttribute('aria-label','TONIET, TENIM VISITA!');
+    overlay.style.cssText='position:fixed;inset:0;z-index:2147483640;background:#171129;display:grid;place-items:center';
+    const loading = document.createElement('div');
+    loading.style.cssText='position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:20px;color:#fff4dc;font:700 20px system-ui;text-align:center;padding:24px';
+    const text = document.createElement('p'); text.setAttribute('role','status'); text.textContent='PREPARAM LA CASA...';
+    const back = document.createElement('button'); back.type='button'; back.textContent='← TORNAR';
+    back.style.cssText='min-height:48px;padding:12px 24px;border:2px solid #d5ab61;border-radius:20px;background:#573b77;color:#fff4dc;font:700 18px system-ui;cursor:pointer';
+    loading.append(text,back);
+    const frame = document.createElement('iframe');
+    frame.title='TONIET, TENIM VISITA!';
+    frame.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden';
+    const music = document.getElementById('music');
+    const s = {app,overlay,frame,loading,trigger,music,priorInert:app.inert,resume:!!music&&!music.paused&&!music.ended,timer:null,ready:false,soundEnabled:!!options.soundEnabled,onClosed:typeof options.onClosed==='function'?options.onClosed:null,pageHiding:false};
+    active = s;
+    app.inert=true;
+    if (s.resume) music.pause();
+    back.addEventListener('click',()=>{if(active===s)close()});
+    s.fail = reason=>{
+      if(active!==s || s.failed) return;
+      s.failed=true; clearTimeout(s.timer); frame.remove();
+      text.textContent='NO HEM POGUT CARREGAR SA CASA. TORNA-HO A PROVAR.';
+      back.focus({preventScroll:true});
+      s.app.dispatchEvent(new CustomEvent('nostre-nadal-unavailable',{detail:reason}));
+    };
+    frame.addEventListener('error',()=>s.fail('load'));
+    frame.src='nadal/index.html?nostre=1&v=toniet-musica01fix03';
+    overlay.append(frame,loading);
+    (document.fullscreenElement || document.body).append(overlay);
+    s.timer=setTimeout(()=>s.fail('timeout'),TIMEOUT);
+    back.focus({preventScroll:true});
+    return true;
+  }
+  window.addEventListener('message', e=>{
+    const s=active;
+    if(!s || s.failed || e.source!==s.frame.contentWindow || e.origin!==origin || !e.data || typeof e.data!=='object')return;
+    if(e.data.type==='nostre-nadal-ready'&&!s.ready){s.ready=true;clearTimeout(s.timer);s.loading.remove();s.frame.style.visibility='visible';s.frame.focus();s.frame.contentWindow.postMessage({type:'nostre-nadal-sound-init',enabled:s.soundEnabled},origin)}
+    else if(e.data.type==='nostre-nadal-sound'&&s.ready&&typeof e.data.enabled==='boolean')s.soundEnabled=e.data.enabled;
+    else if(e.data.type==='nostre-nadal-error'&&!s.ready)s.fail('resource');
+    else if(e.data.type==='nostre-nadal-exit'&&s.ready)close('',true);
+  });
+  window.addEventListener('pagehide',()=>{if(active){active.resume=false;active.pageHiding=true;close()}});
+  window.nostreOpenNadal=open;
+})();

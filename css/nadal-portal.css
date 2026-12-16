@@ -1,0 +1,35 @@
+/* All selectors scoped to the explicit portal root. No global scene changes. */
+.nadal-portal { position:relative; isolation:isolate; display:grid; grid-template-rows:auto minmax(0,1fr) auto; gap:8px; box-sizing:border-box; width:100%; height:100%; min-height:0; overflow:hidden; padding:clamp(8px,2vh,20px) clamp(12px,3vw,32px); background:radial-gradient(ellipse at 50% 42%,#53517a,#26203d 55%,#191428 100%); color:#fff1cf; font:700 clamp(16px,2.4vh,24px)/1.25 Georgia,serif; text-align:center; }
+.nadal-portal * {box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+.nadal-portal__top {display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.nadal-portal__sound {min-width:72px}
+.nadal-portal__top h2 {margin:0; font-size:clamp(18px,3.4vh,30px);letter-spacing:.045em;}
+.nadal-portal__btn {font:700 clamp(15px,2.5vh,20px)/1.2 system-ui,sans-serif; padding:9px 18px; min-height:48px; border:2px solid #d5ab61; border-radius:20px; background:#573b77;color:#fff4dc;cursor:pointer; touch-action:manipulation;}
+.nadal-portal__btn:focus-visible,.nadal-portal__globe:focus-visible {outline:3px solid #fff4cb;outline-offset:3px}
+.nadal-portal__btn:disabled {opacity:.55;cursor:default}
+.nadal-portal__stage {min-height:0; display:grid; place-items:center; overflow:hidden;}
+.nadal-portal__globe {display:block;position:relative; width:auto;height:100%;max-width:100%;aspect-ratio:1; padding:0;border:0;background:transparent;cursor:pointer;touch-action:manipulation; transform-origin:49% 45%;transition:transform .75s cubic-bezier(.38,.05,.22,1);}
+.nadal-portal__globe img {display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 10px 12px #100a2560)}
+.nadal-portal__snow {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .5s;}
+.nadal-portal.is-awake .nadal-portal__snow {opacity:1}
+.nadal-portal__flake {animation:np-fall var(--dur) linear var(--delay) infinite;}
+@keyframes np-fall {from{transform:translate(0,-920px)}to{transform:translate(var(--drift),960px)}}
+.nadal-portal.is-entering .nadal-portal__globe {transform:scale(2.5)}
+.nadal-portal__bottom {display:grid;justify-items:center;gap:6px;min-height:0;z-index:1;}
+.nadal-portal__cartela {display:flex;align-items:center;justify-content:center;gap:18px; background:#fff1d2;color:#3b254b;border:3px solid #cfa65b;border-radius:20px;min-height:58px;width:min(760px,100%);padding:10px 20px;font:inherit;}
+button.nadal-portal__cartela {cursor:pointer;touch-action:manipulation;}
+.nadal-portal [hidden]{display:none!important}
+.nadal-portal__cartela:focus-visible {outline:3px solid #fff4cb;outline-offset:3px}
+.nadal-portal__cartela span {font-size:1.55em;line-height:1}
+@media (prefers-reduced-motion:reduce){.nadal-portal__globe,.nadal-portal__snow{transition:none}.nadal-portal__flake{animation:none}}
+.nadal-portal__cartela {margin:0}
+.nadal-portal__globe img {visibility:hidden}
+.nadal-portal.is-loaded .nadal-portal__globe img {visibility:visible}
+/* Explicit size container prevents a square's intrinsic width from enlarging the grid track. */
+.nadal-portal__stage {container-type:size}
+.nadal-portal__globe {width:min(100cqw,100cqh);height:auto;max-height:100%;aspect-ratio:1}
+
+/* NADAL-09: two snowfall intensities, third touch crosses the glass. */
+.nadal-portal__flake.np-extra{opacity:0}.nadal-portal.is-storm .nadal-portal__flake.np-extra{opacity:.85}.nadal-portal.is-storm .nadal-portal__flake{animation-duration:calc(var(--dur) * .55)}
+.nadal-portal__globe{transform-origin:49% 45%;transition:transform 1.45s cubic-bezier(.45,.02,.28,1)}.nadal-portal.is-entering .nadal-portal__globe{transform:scale(4.4)}.nadal-portal::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 49% 45%,#fff9ee 5%,#f2f7ff 42%,#c9d6ec 100%);z-index:3}.nadal-portal.is-entering::after{animation:np-through09 1.45s ease both}@keyframes np-through09{0%,32%{opacity:0}70%{opacity:.62}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.nadal-portal.is-entering::after{animation:none}.nadal-portal__globe{transition:none}}
