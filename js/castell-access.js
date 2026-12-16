@@ -193,7 +193,7 @@
     previousInert = app.inert;
     const el = document.createElement('iframe');
     el.title = 'EL CASTELL DE LA MÀGIA';
-    el.src = 'castell/index.html?v=encanteris14porta02fix01';
+    el.src = 'castell/index.html?v=encanteris14porta02fix01-nav01r2';
     el.setAttribute('allowfullscreen', '');
     el.setAttribute('allow', 'fullscreen');
     el.style.cssText =

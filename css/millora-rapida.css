@@ -10,6 +10,4 @@
 /* The rest of the room remains interactive. Existing dialog controls stay active. */
 #mussol-overlay.mussol-overlay{pointer-events:none}
 #mussol-dialog.mussol-paper{pointer-events:auto}
-#mussol-overlay[data-active] #mussol-close{color:#a12743;font-size:26px;font-weight:900;animation:mr-close-pulse 1.4s ease-in-out 3}
-@keyframes mr-close-pulse{0%,100%{text-shadow:none}50%{text-shadow:0 0 6px #db8394}}
-@media(prefers-reduced-motion:reduce){#mussol-overlay[data-active] #mussol-close{animation:none}}
+#mussol-overlay[data-active] #mussol-close{color:#8a7358;font-size:16px;font-weight:750;animation:none;min-width:44px;min-height:44px}

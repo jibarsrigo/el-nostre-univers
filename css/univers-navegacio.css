@@ -1,0 +1,49 @@
+/* MILLORA-NAVEGACIO-01-R2: shared chrome and two explicit conventional hubs. */
+/* Keep the 44px target; the gold ring itself is only 30px. */
+#app .univers-vidre-close,
+#app .f2-scene:is(.univers-vidre-hub,.univers-vidre-prep) :is(.univers-vidre-panel,.univers-vidre-prep-card) > .univers-vidre-close {
+  right:clamp(6px,1.2vw,10px);left:auto;
+  border:0;background:transparent;box-shadow:none;
+  font-size:16px;isolation:isolate;
+}
+#app .univers-vidre-close::before,
+#app .f2-scene:is(.univers-vidre-hub,.univers-vidre-prep) :is(.univers-vidre-panel,.univers-vidre-prep-card) > .univers-vidre-close::before,
+#app button.univers-nav-close::before {
+  content:'';position:absolute;inset:7px;box-sizing:border-box;
+  border:2px solid #cba568;background:rgba(42,28,64,.45);
+  border-radius:50%;z-index:-1;pointer-events:none;
+}
+#app .univers-vidre-heading {padding-inline:48px !important;}
+#app button.univers-nav-close {
+  position:relative;width:44px;height:44px;min-width:44px;min-height:44px;
+  padding:0;margin:0;border:0;border-radius:50%;background:transparent;
+  box-shadow:none;color:#e8c878;font:600 16px/1 'Trebuchet MS',Verdana,sans-serif;
+  display:flex;align-items:center;justify-content:center;isolation:isolate;
+}
+#app button.univers-nav-close[hidden]{display:none;}
+#app button.univers-nav-close:focus-visible {outline:2px solid #ffe8a0;outline-offset:2px;}
+/* Scope: these two hubs only. No rules for editor/reader/missions/partidas. */
+#app .f2-scene.nav-school-hub,
+#app .f3-scene.nav-quadern-hub {padding:clamp(8px,2vh,18px) 14px;}
+#app .f2-scene.nav-school-hub > .f2-window {gap:clamp(5px,1vh,10px);}
+#app .f2-scene.nav-school-hub .f2-school-links {background:transparent;}
+#app .f2-scene.nav-school-hub .f2-school-art > svg {max-height:30dvh;}
+#app .f3-scene.nav-quadern-hub > .f3-panel.univers-vidre-panel {
+  position:relative;overflow:auto;align-items:center;text-align:center;
+  background:linear-gradient(135deg,rgba(56,36,86,.58),rgba(35,25,61,.58));
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border:5px solid #cba568;border-radius:30px;box-shadow:0 15px 60px #000a;
+}
+#app .f3-scene.nav-quadern-hub > .f3-panel > .univers-vidre-heading {min-height:44px;}
+#app .f3-scene.nav-quadern-hub > .f3-panel > .f3-body {width:100%;}
+/* Keep school links visible even with the existing optional saved-creature row. */
+#app .f2-scene.nav-school-hub .f2-illustrated {flex:0 0 auto;overflow:visible;}
+@media (max-height:700px) {
+  #app .nav-school-hub > .f2-window:has(.f3-companion) .f2-school-art > svg {max-height:19dvh;}
+  #app .nav-school-hub > .f2-window:has(.f3-companion) .f3-companion {max-height:56px;margin:0;}
+  #app .nav-school-hub > .f2-window:has(.f3-companion) .f3-companion svg {max-height:52px;}
+  #app .nav-school-hub > .f2-window:has(.f3-companion) .univers-vidre-guide {min-height:52px;}
+  #app .nav-school-hub > .f2-window:has(.f3-companion) .univers-vidre-guide img {width:52px;height:52px;}
+  #app .nav-school-hub > .f2-window:has(.f3-companion) .f2-story p {font-size:18px;}
+  #app .nav-school-hub > .f2-window:has(.f3-companion) .f3-return-creations {margin-top:4px;}
+}

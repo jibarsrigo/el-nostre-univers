@@ -87,7 +87,7 @@
       sync();
       right.append(so);
     }
-    if (full) {
+    if (full && !full.hidden) {
       const fs = mkIconBtn('Pantalla completa', () => full.click(), true);
       fs.innerHTML =
         '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff3c9" d="M4 9V4h5v2H6v3H4zm16 0V6h-3V4h5v5h-2zm-5 11h5v-5h-2v3h-3v2zM4 15h2v3h3v2H4v-5z"/></svg>';
@@ -179,7 +179,7 @@
         poly.setAttribute('aria-label', z.label || 'SA TORRE DES LABERINTS');
         poly.setAttribute('points', polygonPoints(z));
         const goTower = () => {
-          location.href = 'aventures.html?v=fix02-musica01';
+          location.href = 'aventures.html?v=fix02-musica01-nav01r2';
         };
         poly.addEventListener('click', goTower);
         poly.addEventListener('keydown', (e) => {

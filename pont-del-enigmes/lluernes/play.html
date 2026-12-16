@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="../comu/lot.css">
 <link rel="stylesheet" href="../comu/motion.css"></head><body>
 <main id="app"><section id="frame" class="pont-ui-master" aria-label="El laberint de ses lluernes">
-<header><button id="back" class="secondary"><img class="pont-icon" src="../assets/ui-icon-fletxa.svg" alt="">TORNAR</button><h1><img class="title-gear" src="../assets/ui-icon-engranatge.webp" alt=""><span class="title-text"><small>EL LABERINT ENCANTAT · ENGINY</small>EL LABERINT DE SES LLUERNES</span><img class="title-gear" src="../assets/ui-icon-engranatge.webp" alt=""></h1><div class="right"><button id="hint" class="secondary"><img class="pont-icon" src="../assets/ui-icon-bombeta.svg" alt="">PISTA</button><button id="full" class="secondary" aria-label="Pantalla completa"><img class="pont-icon" src="../assets/ui-icon-fullscreen.svg" alt=""></button></div></header>
+<header><button id="back" class="secondary"><img class="pont-icon" src="../assets/ui-icon-fletxa.svg" alt="">TORNAR</button><h1><img class="title-gear" src="../assets/ui-icon-engranatge.webp" alt=""><span class="title-text"><small>EL LABERINT ENCANTAT · ENGINY</small>EL LABERINT DE SES LLUERNES</span><img class="title-gear" src="../assets/ui-icon-engranatge.webp" alt=""></h1><div class="right"><button id="hint" class="secondary"><img class="pont-icon" src="../assets/ui-icon-bombeta.svg" alt="">PISTA</button><button id="full" class="secondary" aria-label="Pantalla completa" hidden style="display:none!important"><img class="pont-icon" src="../assets/ui-icon-fullscreen.svg" alt=""></button></div></header>
 <div id="board"><svg id="stage" viewBox="0 0 1672 940" role="group" aria-label="Camins de pedra, pont giratori i una casa"><defs><filter id="shade" x="-50%" y="-50%" width="200%" height="220%"><feDropShadow dx="2" dy="5" stdDeviation="3" flood-color="#193e35" flood-opacity=".75"/></filter><linearGradient id="metal" x2="0" y2="1"><stop stop-color="#ffde8c"/><stop offset=".4" stop-color="#b87b31"/><stop offset="1" stop-color="#74471e"/></linearGradient><radialGradient id="halo"><stop stop-color="#fff5b4" stop-opacity=".75"/><stop offset="1" stop-color="#ffd975" stop-opacity="0"/></radialGradient><filter id="actionBlur" x="-50%" y="-65%" width="200%" height="230%"><feGaussianBlur stdDeviation="3.2"/></filter></defs>
 <image href="canvia-fons.webp" width="1672" height="940"/>
 <!-- MEC-02: separate painted orientation views; projected arm uses original shared geometry. -->
@@ -590,7 +590,7 @@
     ]
   ]
 };</script><script src="engine.js"></script><script>UIPont={};</script><script src="../js/ui-pont-kit.js"></script><script>UIPont.mount({wireFullscreen:true});</script><script src="../comu/story.js"></script><script src="game.js"></script><script src="../comu/motion.js"></script><script>
-document.getElementById('back').addEventListener('click',e=>{e.stopImmediatePropagation();location.href='../aventures.html?v=fix02-musica01#jocs'},true);
-const fin=document.getElementById('finish');if(fin)fin.addEventListener('click',e=>{e.stopImmediatePropagation();location.href='../aventures.html?v=fix02-musica01#jocs'},true);
+document.getElementById('back').addEventListener('click',e=>{e.stopImmediatePropagation();location.href='../aventures.html?v=fix02-musica01-nav01r2#jocs'},true);
+const fin=document.getElementById('finish');if(fin)fin.addEventListener('click',e=>{e.stopImmediatePropagation();location.href='../aventures.html?v=fix02-musica01-nav01r2#jocs'},true);
 document.getElementById('back').addEventListener('click',()=>{try{window.parent?.postMessage('nostre-pont-game-tornar','*')}catch(err){}},{capture:false});
 </script></body></html>

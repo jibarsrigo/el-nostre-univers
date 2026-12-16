@@ -104,7 +104,7 @@ const NAV_PARENT={
 const MEJORA01_ROOM_PLACES=new Set(['library','tower','workshop']);
 function trimHistoryForMapFromRoom(){while(state.history.length&&state.history[state.history.length-1]!=='map')state.history.pop();if(state.history[state.history.length-1]==='map')state.history.pop()}
 function back(){if(MEJORA01_ROOM_PLACES.has(state.place)){trimHistoryForMapFromRoom();return nav('map')}if(state.place==='jocsPuzle'&&typeof jocsEnteredViaChestHub==='function'&&jocsEnteredViaChestHub())return leaveTo('libraryChestHub');const parent=NAV_PARENT[state.place];if(parent)return leaveTo(parent);nav(state.history.pop()||'map')}
-function topbar(place){return `<div class="topbar"><div>${place!=='map'&&place!=='welcome'?`<button class="pill icon" data-action="back" aria-label="Tornar enrere">← TORNAR</button>`:''}<button class="pill" data-action="home">⌂ INICI</button></div><div><button class="pill icon" data-action="fullscreen" aria-label="Pantalla completa">${document.fullscreenElement?'⤢':'⛶'}</button></div></div>`}
+function topbar(place){const closeBtn=place!=='map'&&place!=='welcome'&&!MEJORA01_ROOM_PLACES.has(place)?`<button type="button" class="pill icon univers-nav-close" data-action="back" aria-label="Tancar">×</button>`:'';return `<div class="topbar"><div><button class="pill" data-action="home">⌂ INICI</button></div><div>${closeBtn}</div></div>`}
 const FIREFLY={
 map:{library:[431,405],tower:[989,333],workshop:[1450,477],secret:[1254,712],bridge:[940,614]},
 library:{book:[790,760],chest:[1325,575],window:[1430,265],cards:[1330,760],owl:[129,128],ladder:[360,380],monster:[395,792],rabbit:[215,820]},
@@ -138,7 +138,7 @@ function letterView(){return sceneFrame(`<h2>✉️ LA CARTA MISTERIOSA</h2><div
 function boxView(){return sceneFrame(`<h2>🎁 LA CAIXA DE LES SORPRESES</h2><div class="drawer"><div class="inside">${state.step?'🌈 🦋 ✨':'🎁'}</div></div><p>${state.step?'UNA PAPALLONA DE COLORS!':'QUÈ HI TROBAREM?'}</p><div class="actions">${state.step?B('🦋 VISCA!','finish-atelier'):A('OBRIM LA CAIXA')}${B('← TALLER','back')}</div>`,'taller')}
 function stairsView(){return sceneFrame(`<h2>🌀 LES ESCALES</h2><div class="stair">🌀🏰</div><p>ON ENS PORTARAN?</p><div class="actions">${B('🦉 SEGUIM EL MUSSOL','owl-go')}${B('🔭 VEIM EL CEL','telescope-go')}${B('← TORRE','back')}</div>`,'torre')}
 /* MAPA-07: same-origin activity document; isolate its CSS, SVG ids and timers. */
-function mapView(){return `<div style="position:relative;width:100%;height:100%;background:#272034"><iframe data-mapa07-frame title="LES GRANS EXPEDICIONS" src="grans-expedicions.html?v=mapa1161" style="position:absolute;inset:0;width:100%;height:100%;border:0;display:block"></iframe><button type="button" class="pill" data-action="back" data-mapa07-back style="position:absolute;z-index:2;top:8px;left:8px">← TORNAR</button></div>`}
+function mapView(){return `<div style="position:relative;width:100%;height:100%;background:#272034"><iframe data-mapa07-frame title="LES GRANS EXPEDICIONS" src="grans-expedicions.html?v=mapa1161" style="position:absolute;inset:0;width:100%;height:100%;border:0;display:block"></iframe><button type="button" class="pill icon univers-nav-close" data-action="back" data-mapa07-back aria-label="Tancar" style="position:absolute;z-index:2;top:8px;right:8px">×</button></div>`}
 window.addEventListener('message',function(event){
   if(state.place!=='mapstudy'||event.origin!==location.origin)return;
   const frame=app.querySelector('[data-mapa07-frame]');

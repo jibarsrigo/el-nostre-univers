@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="../comu/lot.css">
 <link rel="stylesheet" href="../comu/motion.css"></head>
 <body><main id="app"><section id="frame" class="pont-ui-master" aria-label="El jardí encantat">
-<header><button id="back" class="secondary"><img class="pont-icon" src="../assets/ui-icon-fletxa.svg" alt="">TORNAR</button><h1><img class="title-gear" src="../assets/ui-icon-flor.webp" alt=""><span class="title-text"><small>EL LABERINT ENCANTAT · DESCOBRIM</small>EL JARDÍ ENCANTAT</span><img class="title-gear" src="../assets/ui-icon-flor.webp" alt=""></h1><div class="right"><button id="hint" class="secondary"><img class="pont-icon" src="../assets/ui-icon-bombeta.svg" alt="">PISTA</button><button id="full" class="secondary" aria-label="Pantalla completa"><img class="pont-icon" src="../assets/ui-icon-fullscreen.svg" alt=""></button></div></header>
+<header><button id="back" class="secondary"><img class="pont-icon" src="../assets/ui-icon-fletxa.svg" alt="">TORNAR</button><h1><img class="title-gear" src="../assets/ui-icon-flor.webp" alt=""><span class="title-text"><small>EL LABERINT ENCANTAT · DESCOBRIM</small>EL JARDÍ ENCANTAT</span><img class="title-gear" src="../assets/ui-icon-flor.webp" alt=""></h1><div class="right"><button id="hint" class="secondary"><img class="pont-icon" src="../assets/ui-icon-bombeta.svg" alt="">PISTA</button><button id="full" class="secondary" aria-label="Pantalla completa" hidden style="display:none!important"><img class="pont-icon" src="../assets/ui-icon-fullscreen.svg" alt=""></button></div></header>
 <div id="board"><svg id="stage" viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Jardí: camins de pedra, dos ponts i una caseta">
 <defs><filter id="shade" x="-50%" y="-50%" width="200%" height="220%"><feDropShadow dx="1" dy="2" stdDeviation="2.5" flood-color="#49371d" flood-opacity=".6"/></filter><radialGradient id="warm"><stop stop-color="#ffdf79" stop-opacity=".8"/><stop offset="1" stop-color="#ffdc71" stop-opacity="0"/></radialGradient><radialGradient id="bloomHalo"><stop offset=".2" stop-color="#fff5a8" stop-opacity=".1"/><stop offset=".8" stop-color="#ffe694" stop-opacity=".45"/><stop offset="1" stop-color="#fff8c7" stop-opacity="0"/></radialGradient></defs>
 <image id="landscape" href="jardi-fons.webp" width="1200" height="675" preserveAspectRatio="none"/>
@@ -1385,7 +1385,7 @@
     ]
   ]
 };</script><script src="engine.js"></script><script>UIPont={};</script><script src="../js/ui-pont-kit.js"></script><script>UIPont.mount({wireFullscreen:true});</script><script src="game.js"></script><script src="../comu/motion.js"></script><script>
-document.getElementById('back').addEventListener('click',e=>{e.stopImmediatePropagation();location.href='../aventures.html?v=fix02-musica01#jocs'},true);
-const fin=document.getElementById('finish');if(fin)fin.addEventListener('click',e=>{e.stopImmediatePropagation();location.href='../aventures.html?v=fix02-musica01#jocs'},true);
+document.getElementById('back').addEventListener('click',e=>{e.stopImmediatePropagation();location.href='../aventures.html?v=fix02-musica01-nav01r2#jocs'},true);
+const fin=document.getElementById('finish');if(fin)fin.addEventListener('click',e=>{e.stopImmediatePropagation();location.href='../aventures.html?v=fix02-musica01-nav01r2#jocs'},true);
 document.getElementById('back').addEventListener('click',()=>{try{window.parent?.postMessage('nostre-pont-game-tornar','*')}catch(err){}},{capture:false});
 </script></body></html>

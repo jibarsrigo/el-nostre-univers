@@ -188,7 +188,7 @@
     previousInert = app.inert;
     const el = document.createElement('iframe');
     el.title = 'EL PONT DELS ENIGMES';
-    el.src = 'pont-del-enigmes/pont01c.html?host=1&v=fix02-musica01';
+    el.src = 'pont-del-enigmes/pont01c.html?host=1&v=fix02-musica01-nav01r2';
     el.setAttribute('allowfullscreen', '');
     el.setAttribute('allow', 'fullscreen; autoplay');
     el.style.cssText =
