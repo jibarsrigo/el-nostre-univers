@@ -40,10 +40,30 @@ function racopapaDiskPanel(){
   }catch(e){if(e.name!=='AbortError')racopapaSetStatus(e.message||'NO S’HA POGUT ENLLAÇAR ES FITXER.');}
   if(state.place==='racopapa')render();
  }
+ let racopapaCreatures=null;
+ function racopapaCreatureDisk(){return racopapaCreatures||(racopapaCreatures=makeUniversCriatures(InventemModel));}
+ function racopapaSeedCreatures(){return InventemModel.read(localStorage).items.filter(x=>x.kind==='creature');}
+ function racopapaCreaturePanel(){
+  const o=racopapaCreatureDisk().info();
+  const status=o.loaded?(o.writable?'FITXER ACTIU':'FITXER EN LECTURA. REACTIVA EL PERMÍS.'):(o.enabled?'RECUPERA EL FITXER EXISTENT.':'LES CRIATURES ENCARA ES DESEN AL NAVEGADOR.');
+  const buttons=o.supported?((o.enabled?'':f2btn('CREA EL FITXER DE CRIATURES','raco-creature-create'))+f2btn('RECUPERA EL FITXER DE CRIATURES','raco-creature-open')+(o.handle&&!o.writable?f2btn('PERMET DESAR','raco-creature-allow'):'')):'';
+  return '<section aria-label="Criatures al dispositiu"><h3>CRIATURES A LA TAULETA</h3><p>'+status+'</p><p>Un fitxer per a totes les criatures d’INVENTEM. No inclou invents ni records.</p>'+buttons+'</section>';
+ }
+ async function racopapaCreatureAction(id){
+  if(!racopapaAdultOk())return;
+  const disk=racopapaCreatureDisk();
+  try{
+   if(id==='raco-creature-create')await disk.create(racopapaSeedCreatures);
+   if(id==='raco-creature-open')await disk.open(racopapaSeedCreatures);
+   if(id==='raco-creature-allow')await disk.allow();
+   racopapaSetStatus(disk.info().writable?'FITXER DE CRIATURES ENLLAÇAT. JA POTS DESAR.':'FITXER DE CRIATURES LLEGIT. ACTIVA EL PERMÍS PER DESAR.');
+  }catch(e){if(e.name!=='AbortError')racopapaSetStatus(e.message||'NO S’HA POGUT ENLLAÇAR EL FITXER.');}
+  if(state.place==='racopapa')render();
+ }
  function racopapaPanelScene(){
   const msg=strip(racopapa.status||'');
   const estrella=typeof racopapaEstrellaSectionHtml==='function'?racopapaEstrellaSectionHtml():'';
-  return f2Scene('EL RACÓ DE PAPA',`<p class="raco-lead">DESA I RECUPERA EL PROGRÉS DEL DISPOSITIU.</p>${racopapaDiskPanel()}${estrella}<textarea id="raco-json" class="raco-textarea" rows="9" spellcheck="false" placeholder="Enganxa aquí el JSON de la còpia de seguretat..." aria-label="JSON de la còpia">${strip(racopapa.draft)}</textarea><label class="raco-check"><input type="checkbox" id="raco-replace-ok"> <span>ENTENC QUE SUBSTITUIRÉ TOTES LES DADES LOCALS DEL JOC</span></label>`,`<p id="raco-panel-msg" class="raco-msg" role="status">${msg}</p>`,f2btn('📤 EXPORTAR CÒPIA','raco-export')+f2btn('📥 FUSIONAR','raco-import-merge')+f2btn('⚠️ SUBSTITUIR TOT','raco-import-replace')+f2btn('SORTIR','raco-exit'),'mapa','raco-panel')
+  return f2Scene('EL RACÓ DE PAPA',`<p class="raco-lead">DESA I RECUPERA EL PROGRÉS DEL DISPOSITIU.</p><div class="raco-device-files">${racopapaDiskPanel()}${racopapaCreaturePanel()}</div>${estrella}<textarea id="raco-json" class="raco-textarea" rows="9" spellcheck="false" placeholder="Enganxa aquí el JSON de la còpia de seguretat..." aria-label="JSON de la còpia">${strip(racopapa.draft)}</textarea><label class="raco-check"><input type="checkbox" id="raco-replace-ok"> <span>ENTENC QUE SUBSTITUIRÉ TOTES LES DADES LOCALS DEL JOC</span></label>`,`<p id="raco-panel-msg" class="raco-msg" role="status">${msg}</p>`,f2btn('📤 EXPORTAR CÒPIA','raco-export')+f2btn('📥 FUSIONAR','raco-import-merge')+f2btn('⚠️ SUBSTITUIR TOT','raco-import-replace')+f2btn('SORTIR','raco-exit'),'mapa','raco-panel')
 }
 
 function racopapaSetStatus(t){racopapa.status=String(t||'')}
@@ -115,6 +135,7 @@ action=function(id){
     case'raco-gate-enter':racopapaTryEnter();return;
     case'raco-gate-cancel':racopapaSetAdult(false);back();return;
     case'raco-disk-create':case'raco-disk-open':case'raco-disk-allow':void racopapaDiskAction(id);return;
+    case'raco-creature-create':case'raco-creature-open':case'raco-creature-allow':void racopapaCreatureAction(id);return;
     case'raco-export':racopapaExport();render();return;
     case'raco-import-merge':racopapaImport('merge');render();return;
     case'raco-import-replace':racopapaImport('replace');render();return;
