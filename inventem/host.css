@@ -1,0 +1,7 @@
+.iv-host{width:100%;height:100%;position:relative;background:#392b44}.iv-host-frame{display:block;border:0;width:100%;height:100%;background:#392b44}.iv-host-loading{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:14px;background:#392b44;color:#fff0d6;font-weight:bold;z-index:8}.iv-room-actor{cursor:pointer;outline:none}.iv-room-actor:focus-visible rect{stroke:#fff4bb;stroke-width:3}.iv-room-actor .iv-eye{animation:iv-host-blink 5s infinite;transform-box:fill-box;transform-origin:center}.iv-room-actor .iv-character{transform-origin:180px 300px;animation:iv-host-breathe 3s ease-in-out infinite}@keyframes iv-host-blink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.08)}}@keyframes iv-host-breathe{0%,100%{scale:1}50%{scale:1.02 1.035}}@media(prefers-reduced-motion:reduce){.iv-room-actor *{animation:none!important}}
+
+.f3-workshop-footer .iv-menu-open{min-height:44px;min-width:110px;padding:5px 12px;color:#56354c;background:linear-gradient(#fff3b8,#e6b96b);border:2px solid #deb876;font-size:clamp(12px,1.3vw,16px);box-shadow:0 2px 6px #35214180;white-space:nowrap}
+.iv-room-actor > svg{transform-box:fill-box;transform-origin:center 85%;overflow:visible}
+
+/* Workshop mascot is artwork/touch target, not a document image. */
+.iv-room-actor,.iv-room-actor *,.iv-menu-open{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;}
