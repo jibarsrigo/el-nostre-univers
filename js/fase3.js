@@ -4,7 +4,10 @@
 const F3_KEY='nostre-creacions-v3';
 const F3_GALLERY_UI_MAX=12;
 function f3NormalizeGallery(a){return(Array.isArray(a)?a:[]).filter(x=>x&&['creature','drawing','object'].includes(x.kind))}
-function f3LoadGalleryFromStorage(data){f3.gallery=f3NormalizeGallery(data!=null?data:JSON.parse(localStorage.getItem(F3_KEY)||'[]'))}
+function f3DiskGallery(data){const raw=f3NormalizeGallery(data);return UniversDibuixos.active()?[...raw.filter(x=>x.kind!=='drawing'),...UniversDibuixos.list()]:raw}
+function f3LoadGalleryFromStorage(data){f3.gallery=f3DiskGallery(data!=null?data:JSON.parse(localStorage.getItem(F3_KEY)||'[]'))}
+function f3LegacyDrawings(){return f3RawGallery().filter(x=>x?.kind==='drawing')}
+window.addEventListener('univers-dibuixos-canvi',()=>{try{f3LoadGalleryFromStorage();if(state.place==='f3gallery'&&!f3DrawingBusy)render()}catch{}});
 const f3={gallery:[],draft:null,object:null,selected:null,color:'#7652c8',brush:8,eraser:false,paintDirty:false};
 const palette3=['#7b57d5','#ffab4b','#63bdd0','#ef6ca0','#76c36c','#e7c873','#e8e1f5','#393452'];
 const formats3={creature:'CRIATURA',drawing:'DIBUIX',object:'OBJECTE MÀGIC'};
@@ -38,7 +41,8 @@ function quadernHub3(){return `<div class="f3-scene f3-quadern-hub nav-quadern-h
 function learn3(){return `<div class="f3-learn-scene" aria-label="APRENEM A DIBUIXAR"><iframe id="quadern02-frame" class="q02-frame" title="APRENEM A DIBUIXAR" src="quadern02/index.html?integrat=1&v=quadern02c-nav01r2" allowfullscreen></iframe></div>`}
 let q02Detach=null;
 function q02Unmount(){q02Detach?.();q02Detach=null;}
-function q02LoadGallery(){const serialized=localStorage.getItem(F3_KEY);if(serialized===null)return [];const raw=JSON.parse(serialized);if(!Array.isArray(raw))throw Error('Galeria no vàlida');return raw;}
+function f3RawGallery(){const serialized=localStorage.getItem(F3_KEY);if(serialized===null)return [];const raw=JSON.parse(serialized);if(!Array.isArray(raw))throw Error('Galeria no vàlida');return raw;}
+function q02LoadGallery(){return f3DiskGallery(f3RawGallery());}
 function q02ReturnHub(){q02Unmount();leaveTo('f3quadernhub');}
 function q02ParentBack(){const frame=app.querySelector('#quadern02-frame');if(frame?.contentWindow)frame.contentWindow.postMessage({channel:'quadern02-v1',type:'parent-back'},location.origin);else q02ReturnHub();}
 function q02SavedToGallery(){f3LoadGalleryFromStorage();q02Unmount();notify('✦ DIBUIX DESAT!');state.history=state.history.filter(p=>p!=='f3learn');if(state.history.lastIndexOf('f3gallery')>=0){leaveTo('f3gallery');return}const hubIdx=state.history.lastIndexOf('f3quadernhub');if(hubIdx>=0)state.history=state.history.slice(0,hubIdx);state.previous=state.place;nav('f3gallery');}
@@ -54,8 +58,8 @@ function q02Mount(){
   onExit(){q02ReturnHub();}
  });
 }
-function gallery3(){const shown=f3.gallery.slice(-F3_GALLERY_UI_MAX);let out=shown.length?`<div class="f3-gallery-grid">${[...shown].reverse().map(x=>`<article class="f3-card">${x.kind==='drawing'?`<img src="${x.image}" alt="Dibuix ${safe3(x.name)}" loading="lazy">`:x.kind==='object'?objectSVG3(x):creatureSVG3(x,true)}<h3>${safe3(x.name)}</h3><small>${formats3[x.kind]}</small><div class="f3-row">${x.kind!=='drawing'?button3('✎ CANVIA','edit-'+x.id):''}${button3('✕ ESBORRA','delete-'+x.id)}</div></article>`).join('')}</div>`:`<div class="f3-empty">✨<p>AQUÍ GUARDARÀS LES TEVES CREACIONS!</p></div>`;
- return hero3('EL MEU RACÓ','LES COSES QUE HAS INVENTAT','f3-gallery').replace('<div class="f3-body" id="f3-slot"></div>',`<div class="f3-body">${out}<div class="f3-row f3-bottom-actions">${button3('🐉 CREA UNA CRIATURA','creator')}${button3('🖌️ DIBUIXA','quadern-hub')}${button3('← TALLER','exit')}</div><p class="f3-help" id="f3-feedback" role="status"></p></div>`)}
+function gallery3(){const disk=UniversDibuixos.info(),diskNote=disk.enabled&&!disk.loaded?'<p class="f3-help">Recupera el fitxer de dibuixos al Racó de Papà.</p>':'';const shown=f3.gallery.slice(-F3_GALLERY_UI_MAX);let out=shown.length?`<div class="f3-gallery-grid">${[...shown].reverse().map(x=>`<article class="f3-card">${x.kind==='drawing'?`<img src="${x.image}" alt="Dibuix ${safe3(x.name)}" loading="lazy">`:x.kind==='object'?objectSVG3(x):creatureSVG3(x,true)}<h3>${safe3(x.name)}</h3><small>${formats3[x.kind]}</small><div class="f3-row">${x.kind!=='drawing'?button3('✎ CANVIA','edit-'+x.id):''}${button3('✕ ESBORRA','delete-'+x.id)}</div></article>`).join('')}</div>`:`<div class="f3-empty">✨<p>AQUÍ GUARDARÀS LES TEVES CREACIONS!</p></div>`;
+ return hero3('EL MEU RACÓ','LES COSES QUE HAS INVENTAT','f3-gallery').replace('<div class="f3-body" id="f3-slot"></div>',`<div class="f3-body">${diskNote}${out}<div class="f3-row f3-bottom-actions">${button3('🐉 CREA UNA CRIATURA','creator')}${button3('🖌️ DIBUIXA','quadern-hub')}${button3('← TALLER','exit')}</div><p class="f3-help" id="f3-feedback" role="status"></p></div>`)}
 Object.assign(SCENES,{f3creator:creator3,f3maker:maker3,f3draw:draw3,f3gallery:gallery3,f3quadernhub:quadernHub3,f3learn:learn3});
 // Un sol taller: objectes de la imatge, no tres menús de "posar nom".
 const hotspotF2=hotspot;hotspot=function(id){if(state.place==='workshop'){
@@ -94,18 +98,45 @@ function f3Continuity(){
 
 }
 function f3Save(x){
+ if(x.kind==='drawing')return (async()=>{
+  if(await UniversDibuixos.browserWrite(()=>f3SaveBrowser(x)))return;
+  await UniversDibuixos.save(x);f3LoadGalleryFromStorage();remember('f3-drawing');
+ })();
+ return f3SaveBrowser(x);
+}
+function f3SaveBrowser(x){
  // Commit storage before publishing the replacement gallery in memory.
  const serialized=localStorage.getItem(F3_KEY);
  const raw=serialized===null?[]:JSON.parse(serialized);
  if(!Array.isArray(raw))throw Error('Galeria no vàlida');
  const next=raw.slice();const old=next.findIndex(a=>a&&a.id===x.id);if(old>=0)next.splice(old,1);
- next.push(x);localStorage.setItem(F3_KEY,JSON.stringify(next));f3.gallery=f3NormalizeGallery(next);
+ next.push(x);localStorage.setItem(F3_KEY,JSON.stringify(next));f3.gallery=f3DiskGallery(next);
  remember(x.kind==='creature'?'f3-creature':x.kind==='drawing'?'f3-drawing':'f3-object');
 }
 function f3Name(v,defaultName){const name=String(v||'').trim().replace(/\s+/g,' ').slice(0,22);return name||defaultName}
 function f3Message(t){const el=app.querySelector('#f3-feedback');if(el)el.textContent=t;else notify(t)}
 function f3NavBack(){state.history=[];nav('workshop')}
-function f3Event(act){
+let f3DrawingBusy=false;
+function f3DrawingFileUI(){
+ const group=app.querySelector('[data-f3-file-help]');if(!group)return;
+ const info=UniversDibuixos.info(),needs=info.enabled&&!info.writable;
+ group.style.display=needs?'flex':'none';
+ group.querySelector('[data-f3="file-permission"]').hidden=!info.handle;
+ if(needs&&!app.querySelector('#f3-feedback')?.textContent)f3Message(info.handle?'Falta permís per guardar al fitxer. El dibuix continua obert.':'Recupera el fitxer per poder guardar. El dibuix continua obert.');
+}
+async function f3DrawingFileAction(act){
+ if(f3DrawingBusy)return;
+ const scene=app.querySelector('.qm-scene'),again=scene?.querySelector('[data-f3="save-drawing"]');
+ f3DrawingBusy=true;
+ try{
+  if(act==='file-permission')await UniversDibuixos.allow();else await UniversDibuixos.open(f3LegacyDrawings);
+  if(!scene?.isConnected)return;
+  f3Message(UniversDibuixos.info().writable?'Fitxer connectat. Ara prem Desa.':'Fitxer obert. Prem «Permet guardar» per poder desar.');
+ }catch(e){if(scene?.isConnected&&e.name!=='AbortError')f3Message(e.message||'No s’ha pogut obrir el fitxer. El dibuix continua obert.');}
+ finally{f3DrawingBusy=false;if(again?.isConnected)again.disabled=false;f3DrawingFileUI();}
+}
+async function f3Event(act){
+ if(act==='file-permission'||act==='file-open'){await f3DrawingFileAction(act);return;}
  if(act==='exit'){f3NavBack();return}
  if(act==='quadern-hub'){go('f3quadernhub');return}
  if(act==='quadern-free'){go('f3draw');return}
@@ -118,15 +149,36 @@ function f3Event(act){
   try{f3Save({...obj});notify('✦ CREACIÓ DESADA!');go('f3gallery')}catch{f3Message('NO HI HA ESPAI PER DESAR. REVISA ELS DIBUIXOS ANTICS.')}return
  }
  if(act==='save-drawing'){
-  if(!QuadernUI.ready())return;
+  if(f3DrawingBusy||!QuadernUI.ready())return;
+  f3DrawingBusy=true;
+  const screen=app.querySelector('.qm-scene'),button=screen?.querySelector('[data-f3="save-drawing"]');
+  if(button)button.disabled=true;
   try{
    const img=QuadernUI.exportImage();
    const x={kind:'drawing',name:f3Name(app.querySelector('#f3-drawing-name')?.value,'EL MEU DIBUIX'),image:img,id:QuadernUI.saveId()};
-   f3Save(x);
-  }catch{f3Message('NO S’HA POGUT DESAR. ES DIBUIX ENCARA ÉS AQUÍ.');return}
-  QuadernUI.saved();notify('✦ DIBUIX DESAT!');go('f3gallery');return;
+   await f3Save(x);
+   if(!screen?.isConnected)return;
+   QuadernUI.saved();notify('✦ DIBUIX DESAT!');go('f3gallery');
+  }catch(e){if(screen?.isConnected){f3Message(UniversDibuixos.active()?e.message:'No s’ha pogut desar. El dibuix continua obert.');f3DrawingFileUI();}}
+  finally{f3DrawingBusy=false;if(button?.isConnected)button.disabled=false;}
+  return;
  }
- if(act.startsWith('delete-')){const id=act.slice(7);if(!window.confirm('VOLS ESBORRAR AQUESTA CREACIÓ?'))return;f3.gallery=f3.gallery.filter(x=>x.id!==id);try{localStorage.setItem(F3_KEY,JSON.stringify(f3.gallery))}catch{}nav('f3gallery');return}
+ if(act.startsWith('delete-')){
+   const id=act.slice(7),item=f3.gallery.find(x=>x.id===id);
+   if(!item||f3DrawingBusy)return;
+   if(item.kind==='drawing'&&UniversDibuixos.active()&&!UniversDibuixos.info().writable){f3Message('Per esborrar-lo, activa el permís al Racó de Papà. No s’ha esborrat res.');return;}
+   if(!window.confirm('VOLS ESBORRAR AQUESTA CREACIÓ?'))return;
+   f3DrawingBusy=true;
+   try{
+    const fromBrowser=()=>localStorage.setItem(F3_KEY,JSON.stringify(f3RawGallery().filter(x=>x?.id!==id)));
+    if(item.kind==='drawing'){
+     if(!await UniversDibuixos.browserWrite(fromBrowser))await UniversDibuixos.remove(id);
+    }else fromBrowser();
+    f3LoadGalleryFromStorage();if(state.place==='f3gallery')nav('f3gallery');
+   }catch(e){if(state.place==='f3gallery')f3Message(e.message||'NO S’HA POGUT ESBORRAR.');}
+   finally{f3DrawingBusy=false;}
+   return;
+ }
  if(act.startsWith('edit-')){let x=f3.gallery.find(x=>x.id===act.slice(5));if(!x)return;if(x.kind==='creature'){f3.draft={...x};nav('f3creator')}else if(x.kind==='object'){f3.object={...x};nav('f3maker')}return}
 
 }

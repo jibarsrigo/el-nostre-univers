@@ -11,7 +11,7 @@ const Quadern02Host = (() => {
  }
  function attach(iframe,{save,load,normalizeName,onSaved,onExit}){
   let closed=false;
-  const receive=e=>{
+  const receive=async e=>{
    if(closed||!iframe.isConnected||e.source!==iframe.contentWindow||e.origin!==location.origin||e.data?.channel!==CHANNEL)return;
    const d=e.data;
    if(d.type==='exit'){onExit();return;}
@@ -23,10 +23,10 @@ const Quadern02Host = (() => {
    try{
     const existing=load().find(x=>x?.id===record.id);
     if(existing&&!match(existing)){reply(false);return;}
-    if(!existing){try{save(record);}catch(err){if(!load().some(match))throw err;}}
+    if(!existing){try{await save(record);}catch(err){if(!load().some(match))throw err;}}
     if(!load().some(match))throw Error('Desament no confirmat');
    }catch{reply(false);return;}
-   reply(true);onSaved(record);
+   if(!closed&&iframe.isConnected){reply(true);onSaved(record);}
   };
   window.addEventListener('message',receive);
   return ()=>{closed=true;window.removeEventListener('message',receive);};

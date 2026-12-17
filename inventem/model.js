@@ -62,7 +62,15 @@ function remove(storage,key,record=false){return write(storage,d=>{if(record)d.r
 function remember(storage,c,o,scene,pos,objectPos={x:770,y:450},sceneArt='legacy',mounted=false,garden){return write(storage,d=>{d.records.push({id:id(),name:cleanName(c.name,'SA MEVA CRIATURA'),at:Date.now(),scene,creature:copy(c),object:o?copy(o):null,pos:{x:pos.x,y:pos.y},objectPos:{x:objectPos.x,y:objectPos.y},...(sceneArt==='art02'?{sceneArt}: {}),...(mounted?{mounted:true}:{}),...(garden!==undefined?{garden:copy(garden)}:{})});return d;});}
 function attachPhoto(storage,key,photo){if(!validPhoto(photo))throw Error('IMATGE NO VÀLIDA');return write(storage,d=>{const r=d.records.find(x=>x.id===key);if(r&&r.photo===undefined)r.photo=photo;return d;});}
 const active=(d,k)=>d.items.find(x=>x.id===d.active[k])||null;
-function legacy(storage){try{const d=JSON.parse(storage.getItem(LEGACY)||'[]');if(!Array.isArray(d))return [];return d.filter(x=>x&&['drawing','object','creature'].includes(x.kind));}catch{return [];}}
+function legacy(storage){
+  try{
+   const d=JSON.parse(storage.getItem(LEGACY)||'[]');
+   const all=(Array.isArray(d)?d:[]).filter(x=>x&&['drawing','object','creature'].includes(x.kind));
+   let disk;
+   try{if(typeof window!=='undefined'&&storage===window.localStorage&&window.parent.location.origin===window.location.origin)disk=window.parent.UniversDibuixosView;}catch{}
+   return disk?.active()?[...all.filter(x=>x.kind!=='drawing'),...disk.list()]:all;
+  }catch{return [];}
+ }
 const canonical=x=>x===null||typeof x!=='object'?JSON.stringify(x):Array.isArray(x)?'['+x.map(canonical).join(',')+']':'{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+canonical(x[k])).join(',')+'}';
 function merge(storage,imported){if(!validate(imported))throw Error('CÒPIA NO VÀLIDA');return write(storage,d=>{for(const k of ['items','records']){const ids=new Map(d[k].map(x=>[x.id,x]));for(const x of imported[k]){if(!ids.has(x.id)){d[k].push(copy(x));ids.set(x.id,x);}else if(canonical(ids.get(x.id))!==canonical(x))throw Error('HI HA DUES VERSIONS DE SA MATEIXA CREACIÓ');}}for(const k of ['creature','object'])if(!d.active[k]&&imported.active[k])d.active[k]=imported.active[k];return d;});}
 const driveMotion=d=>({wheel:'roll',wood:'roll',tracks:'track',spring:'bounce',balloon:'fly',propeller:'propeller',hover:'hover'})[d]||'roll';
