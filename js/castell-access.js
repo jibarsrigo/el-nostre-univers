@@ -93,6 +93,50 @@
     return veil;
   }
 
+  const BOOK_PORTAL_MS = 6200, BOOK_PORTAL_REDUCED_MS = 120;
+  const BOOK_PORTAL_VIDEO = 'imagenes/llibre-viatge.webm';
+  let bookPortalImage = null;
+  function prewarmBookPortal() {
+    if (bookPortalImage) return;
+    bookPortalImage = new Image();
+    bookPortalImage.src = 'imagenes/llibre-castell.webp';
+    bookPortalImage.decode().catch(() => {});
+  }
+
+  function mountBookPortal(sess, reduced) {
+    const veil = document.createElement('div');
+    veil.className = 'nostre-book-portal';
+    veil.setAttribute('aria-hidden', 'true');
+    prewarmBookPortal();
+    if (!reduced) {
+      const film = document.createElement('video');
+      film.className = 'nostre-book-portal-film';
+      film.muted = film.defaultMuted = true;
+      film.playsInline = true;
+      film.preload = 'auto';
+      film.poster = 'imagenes/llibre-inici.webp';
+      film.src = BOOK_PORTAL_VIDEO;
+      sess.bookFilm = film;
+      veil.append(film);
+    }
+    document.body.append(veil);
+    sess.veilEl = veil;
+    const cancel = document.createElement('button');
+    cancel.type = 'button';
+    cancel.className = 'pill tel-porta-cancel';
+    cancel.textContent = '← TORNAR';
+    cancel.addEventListener('click', close, {once:true});
+    document.body.append(cancel);
+    sess.portalCancel = cancel;
+    const wait = document.createElement('p');
+    wait.className = 'tel-caption tel-porta-wait';
+    wait.textContent = 'El castell ja és a prop…';
+    wait.setAttribute('role','status');
+    wait.hidden = true;
+    document.body.append(wait);
+    sess.portalWait = wait;
+  }
+
   function clearVeil(sess) {
     if (sess?.veilSparkTimer) {
       clearTimeout(sess.veilSparkTimer);
@@ -104,6 +148,8 @@
       sess.veilCrossAnim = null;
       sess.veilFadeAnim = null;
     }
+    sess?.bookFilm?.pause();
+    if (sess) sess.bookFilm = null;
     sess?.veilEl?.remove();
     if (sess) sess.veilEl = null;
   }
@@ -185,15 +231,15 @@
     return { hub, img };
   }
 
-  function open(focusTarget) {
-    if (frame) return;
-    const fromJourney = !!focusTarget;
+  function open(focusTarget, bookWorld = null) {
+    if (frame) return false;
+    const fromJourney = !bookWorld && !!focusTarget;
     const gen = ++liveGen;
     previousFocus = focusTarget || null;
     previousInert = app.inert;
     const el = document.createElement('iframe');
     el.title = 'EL CASTELL DE LA MÀGIA';
-    el.src = 'castell/index.html?v=encanteris14porta02fix01-nav01r2';
+    el.src = 'castell/index.html?v=encanteris14porta02fix01-nav01r2-llibre07' + (bookWorld ? '&entrada=llibre' : '');
     el.setAttribute('allowfullscreen', '');
     el.setAttribute('allow', 'fullscreen');
     el.style.cssText =
@@ -223,6 +269,7 @@
       presented: false,
       revealing: false,
       fromJourney,
+      bookWorld,
       entryId,
       veilEl: null,
       veilCrossAnim: null,
@@ -241,6 +288,11 @@
       if (typeof telJourneyAudio !== 'undefined') telJourneyAudio.portal(reduced ? PORTA_REDUCED_MS : PORTA_MS);
       beginPortal(sess, focusTarget);
       mountVeil(sess, reduced);
+    } else if (bookWorld) {
+      el.style.opacity = '0';
+      el.style.pointerEvents = 'none';
+      el.inert = true;
+      mountBookPortal(sess, reduced);
     }
 
     const scheduleWaitHint = () => {
@@ -255,6 +307,8 @@
     const finishPresent = () => {
       if (!stillActive() || sess.presented) return;
       sess.presented = true;
+      if (sess.fromJourney && !state.unlocked['castle-visited-v1']) remember('castle-visited-v1');
+      if (sess.fromJourney) prewarmBookPortal();
       sess.awaitingWelcome = false;
       el.style.opacity = '1';
       el.style.pointerEvents = '';
@@ -267,6 +321,7 @@
       sess.loadTimer = null;
       el.focus();
       el.contentDocument?.querySelector('.castell-welcome-bubble')?.focus({preventScroll:true});
+      if (sess.bookWorld) window.nostreOpenSharedFavoriteBook?.(sess.bookWorld);
     };
 
     sess.ackWelcome = (entry) => {
@@ -291,7 +346,7 @@
       if (!veil) { finishReveal(); return; }
       if (sess.fromJourney && typeof telJourneyAudio !== 'undefined') telJourneyAudio.reveal(reduced ? VEIL_REVEAL_REDUCED_MS : VEIL_REVEAL_MS);
       sess.veilFadeAnim = veil.animate([{opacity:1},{opacity:0}], {
-        duration: reduced ? VEIL_REVEAL_REDUCED_MS : VEIL_REVEAL_MS,
+        duration: reduced ? VEIL_REVEAL_REDUCED_MS : (sess.bookWorld ? 420 : VEIL_REVEAL_MS),
         easing: reduced ? 'linear' : 'ease-in-out', fill:'forwards'
       });
       sess.veilFadeAnim.finished.then(finishReveal).catch(() => {
@@ -306,6 +361,7 @@
         return;
       }
       sess.revealing = true;
+      if (sess.bookWorld) { finishPresent(); return; }
       if (sess.waitHintTimer) clearTimeout(sess.waitHintTimer);
       sess.waitHintTimer = null;
       if (sess.portalWait) sess.portalWait.hidden = true;
@@ -377,23 +433,35 @@
 
     app.inert = true;
     document.body.append(el);
-    if (fromJourney) {
-      sess.portalTimer = setTimeout(() => {
+    if (fromJourney || bookWorld) {
+      const endJourneyVisual = () => {
+        if (sess.portalTimer) clearTimeout(sess.portalTimer);
         sess.portalTimer = null;
-        if (!stillActive()) return;
+        if (!stillActive() || sess.portalElapsed) return;
         sess.portalElapsed = true;
-        try {
-          maybeReveal();
-        } catch {
-          abort();
-        }
-      }, reduced ? PORTA_REDUCED_MS : PORTA_MS);
+        try { maybeReveal(); } catch { abort(); }
+      };
+      sess.portalTimer = setTimeout(endJourneyVisual, bookWorld ? (reduced ? BOOK_PORTAL_REDUCED_MS : BOOK_PORTAL_MS) : (reduced ? PORTA_REDUCED_MS : PORTA_MS));
+      if (sess.bookFilm) {
+        sess.bookFilm.addEventListener('ended',endJourneyVisual,{once:true});
+        sess.bookFilm.addEventListener('error',endJourneyVisual,{once:true});
+        sess.bookFilm.play().catch(endJourneyVisual);
+      }
     } else {
       sess.portalElapsed = true;
     }
     if (sess.portalCancel) sess.portalCancel.focus({ preventScroll: true });
     else el.focus();
+    return true;
   }
+
+  if (state.unlocked?.['castle-visited-v1'] === true) prewarmBookPortal();
+
+  window.nostreFastCastellBook = (world) => {
+    const place = world === 'L' ? 'library' : world === 'I' ? 'tower' : null;
+    if (!place || frame || state.place !== place || state.unlocked?.['castle-visited-v1'] !== true) return false;
+    return open(app.querySelector('.world [data-hotspot="owl"]'), world);
+  };
 
   window.nostreOpenCastellFromTelescope = () => {
     if (state.place !== 'telescope' || typeof tel === 'undefined' || tel.phase !== 'journey' || tel.journeyStep !== 2) return;
@@ -409,10 +477,16 @@
       frame._castellLoad?.ackWelcome?.(e.data.entry);
       return;
     }
+    if (e.data === 'nostre-castell-llibre-favorits') {
+      if (frame._castellLoad?.presented) window.nostreOpenSharedFavoriteBook?.();
+      return;
+    }
     if (e.data === 'nostre-castell-tornar-mapa') {
       close(); // Loading cancellation / recovery: keep the arrival scene.
     } else if (e.data === 'nostre-castell-sortir-al-mapa') {
+      const returnToOwlRoom = !!frame._castellLoad?.bookWorld;
       close();
+      if (returnToOwlRoom) return;
       cancelFocusRaf();
       action('home');
       app.querySelector('[data-hotspot="tower"]')?.focus({ preventScroll: true });

@@ -6,22 +6,10 @@
   const URL = 'data/mussol-catalogue.json?v=mussol01fix02';
   const $ = (id) => document.getElementById(id);
   const worlds = { L: { dot: [129, 128] }, I: { dot: [694, 170] } };
-  const LEGACY_ICON_CARTA =
-    '<svg class="mussol-legacy-icon" viewBox="0 0 32 32" width="27" height="27" aria-hidden="true">' +
-    '<path d="M6 9h20a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1z" fill="none" stroke="#b8924a" stroke-width="1.4"/>' +
-    '<path d="M6 10l10 8 10-8" fill="none" stroke="#c69a50" stroke-width="1.4" stroke-linecap="round"/>' +
-    '<circle cx="16" cy="21" r="4.5" fill="#8f6234" opacity=".92"/>' +
-    '<circle cx="16" cy="21" r="3" fill="none" stroke="#d4a85c" stroke-width=".9"/>' +
-    '<path d="M16 18.5v5M14 20.5h4" fill="none" stroke="#c69a50" stroke-width=".7" stroke-linecap="round" opacity=".85"/>' +
-    '</svg>';
-  const LEGACY_ICON_ESCOLA =
-    '<svg class="mussol-legacy-icon" viewBox="0 0 32 32" width="27" height="27" aria-hidden="true">' +
-    '<path d="M3 15 16 7l13 8" fill="none" stroke="#c69a50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>' +
-    '<rect x="7" y="15" width="18" height="11" rx=".8" fill="none" stroke="#b8924a" stroke-width="1.4"/>' +
-    '<rect x="13" y="19" width="6" height="7" fill="#9a6b3a" opacity=".45" stroke="#b8924a" stroke-width=".8"/>' +
-    '<line x1="27" y1="11" x2="27" y2="7" stroke="#c69a50" stroke-width="1.3" stroke-linecap="round"/>' +
-    '<path d="M27 7h4l-2 2.2z" fill="#d4a85c" stroke="#b8924a" stroke-width=".6" stroke-linejoin="round"/>' +
-    '</svg>';
+  const BOOK_ICON = '<svg class="mussol-legacy-icon" viewBox="0 0 32 32" width="27" height="27" aria-hidden="true"><path d="M16 9C12 6 7 6 3.5 8v15.5C8 21.5 12 22 16 25c4-3 8-3.5 12.5-1.5V8C25 6 20 6 16 9Zm0 0v16M7 12c2-.6 4-.5 6 .5m6.5 0c2-1 4-1.1 6-.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const BOOK_LOCKED = 'Encara has de trobar el camí secret cap al castell.';
+  const BOOK_SECTIONS = ['L', 'I', 'P'];
+  let bookWorld = 'L';
   let catalogFull = [];
   let cards = [];
   let w = 'L';
@@ -69,19 +57,24 @@
       if (!ok) feedback(false, false);
     });
     $('mussol-legacy').addEventListener('click', () => {
-      if (!open || !allowed()) return;
-      const world = w;
-      close();
-      if (world === 'L') go('owl');
-      else if (world === 'I') go('school');
+      if (!open) return;
+      if (!bookUnlocked()) {
+        const saved = $('mussol-saved');
+        clearTimeout(savedTimer);
+        saved.classList.add('mussol-saved--hint');
+        saved.textContent = BOOK_LOCKED;
+        savedTimer = setTimeout(() => saved.replaceChildren(), 5500);
+        return;
+      }
+      if (window.nostreFastCastellBook?.(w)) close();
     });
     // A touch outside the speech bubble dismisses it without swallowing the action.
-    const outside = e => { if (open && !$('mussol-dialog').contains(e.target)) close(); };
+    const outside = e => { if (open && !$('mussol-book')?.open && !$('mussol-dialog').contains(e.target)) close(); };
     document.addEventListener('pointerdown', outside, true);
     document.addEventListener('click', outside, true);
     document.addEventListener('focusin', outside, true);
     document.addEventListener('keydown', e => {
-      if (open && e.key === 'Escape') { e.preventDefault(); close(true); }
+      if (open && !$('mussol-book')?.open && e.key === 'Escape') { e.preventDefault(); close(true); }
     });
   }
 
@@ -117,21 +110,77 @@
     if (typeof window.mussolVdLayout === 'function') window.mussolVdLayout();
   }
 
-  function updateLegacy() {
-    const leg = $('mussol-legacy');
-    if (!leg) return;
-    if (w === 'L') {
-      leg.hidden = false;
-      leg.innerHTML = LEGACY_ICON_CARTA;
-      leg.setAttribute('aria-label', 'Obrir la carta antiga del mussol');
-      leg.setAttribute('title', 'Carta');
-    } else if (w === 'I') {
-      leg.hidden = false;
-      leg.innerHTML = LEGACY_ICON_ESCOLA;
-      leg.setAttribute('aria-label', "Anar a l'escola de la llum");
-      leg.setAttribute('title', 'Escola');
-    } else leg.hidden = true;
+  function updateBookButton() {
+    const button = $('mussol-legacy');
+    button.hidden = false;
+    button.innerHTML = BOOK_ICON;
+    button.setAttribute('aria-label', 'Obrir El meu llibre');
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.title = 'El meu llibre';
   }
+
+  function bookUnlocked() {
+    return typeof state !== 'undefined' && state.unlocked?.['castle-visited-v1'] === true;
+  }
+
+  function padrinaBookItems() {
+    try {
+      const entries = window.nostrePadrinaFavoriteMessages?.();
+      if (Array.isArray(entries)) return entries.filter(text => typeof text === 'string' && text.trim()).slice(0, 80).map(text => ({text}));
+    } catch {}
+    return [];
+  }
+
+  function renderBook() {
+    const dialog = $('mussol-book');
+    const list = $('mussol-book-list');
+    for (const button of dialog.querySelectorAll('[data-book-world]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.bookWorld === bookWorld));
+    }
+    const ids = read().favorites.filter(id => id.startsWith(bookWorld)).reverse();
+    const matching = new Map(catalogFull.filter(f => f.id.startsWith(bookWorld)).map(f => [f.id, f]));
+    const items = bookWorld === 'P' ? padrinaBookItems() : ids.map(id => matching.get(id)).filter(Boolean);
+    list.replaceChildren();
+    if (!items.length) {
+      const empty = document.createElement('p');
+      empty.className = 'mussol-book-empty';
+      empty.textContent = bookWorld === 'P'
+        ? 'Aquí trobaràs els missatges de la Padrina que marquis amb una estrella.'
+        : 'Toca l’estrella d’un secret del mussol i el trobaràs aquí.';
+      list.append(empty);
+    } else for (const card of items) {
+      const p = document.createElement('p');
+      p.className = 'mussol-book-item';
+      p.textContent = card.text;
+      list.append(p);
+    }
+    list.scrollTop = 0;
+  }
+
+  function openBook(world) {
+    if (!bookUnlocked() || !BOOK_SECTIONS.includes(world)) return;
+    let dialog = $('mussol-book');
+    if (!dialog) {
+      dialog = document.createElement('dialog');
+      dialog.id = 'mussol-book';
+      dialog.setAttribute('aria-labelledby', 'mussol-book-title');
+      dialog.innerHTML = `<div class="mussol-book-scene"><header><h2 id="mussol-book-title">El meu llibre</h2><button class="mussol-book-close" type="button" aria-label="Tancar el llibre" autofocus>×</button></header>
+<div class="mussol-book-sections" role="group" aria-label="Mussols"><button type="button" data-book-world="L">Llegim</button><button type="button" data-book-world="I">Investiguem</button><button type="button" data-book-world="P">La Padrina</button></div>
+<div class="mussol-book-list" id="mussol-book-list" tabindex="0" aria-label="Secrets preferits" aria-live="polite"></div></div>`;
+      dialog.querySelector('.mussol-book-close').addEventListener('click', () => dialog.close());
+      for (const button of dialog.querySelectorAll('[data-book-world]')) {
+        button.addEventListener('click', () => { bookWorld = button.dataset.bookWorld; renderBook(); });
+      }
+      document.body.append(dialog);
+      window.addEventListener('storage', event => { if (dialog.open && event.key === KEY) renderBook(); });
+    }
+    bookWorld = world;
+    if (!dialog.open) dialog.showModal();
+    renderBook();
+    if (!ready && !failed) ensureData()?.then(() => { if (dialog.open) renderBook(); });
+  }
+
+  window.nostreOpenSharedFavoriteBook = (world = 'L') => openBook(world);
 
   function display() {
     const f = current;
@@ -145,7 +194,7 @@
     $('mussol-favorite').setAttribute('aria-label', mussolState.favorites.includes(f.id) ? 'TREURE DES PREFERITS' : 'MARCAR COM A PREFERIT');
     $('mussol-favorite').textContent = mussolState.favorites.includes(f.id) ? '★' : '☆';
     $('mussol-dialog').dataset.cardId = f.id;
-    updateLegacy();
+    updateBookButton();
     position();
   }
 

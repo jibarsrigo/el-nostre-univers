@@ -221,3 +221,34 @@
     animation: none !important;
   }
 }
+/* MUSSOL-LLIBRE01 — un llibre compartit, sense guardar dades noves. */
+#app ~ #mussol-book, #mussol-book {
+  box-sizing:border-box; width:100vw; height:100dvh; max-width:none; max-height:none;
+  padding:0; border:0; margin:0; overflow:hidden; background:#1b1024; color:#40261c;
+  position:fixed; inset:0; place-items:center;
+}
+#mussol-book[open] { display:grid; }
+#mussol-book::backdrop { background:#1b1024; }
+.mussol-book-scene {
+  width:min(100vw,177.7777778dvh); aspect-ratio:16/9; position:relative;
+  background:url('../imagenes/llibre-castell.webp') center / 100% 100% no-repeat;
+  container-type:inline-size;
+}
+#mussol-book header { position:absolute; inset:22% 55% auto 16%; text-align:center; }
+#mussol-book h2 { margin:0; color:#522a2a; font:bold clamp(18px,4.0cqw,56px)/1.08 Georgia,serif; text-wrap:balance; }
+#mussol-book button { cursor:pointer; padding:4px 8px; min-height:44px; border:1px solid #986d3a; color:#3e281b; background:#fff0d3; border-radius:12px; font:700 clamp(12px,1.8cqw,22px)/1.04 system-ui,sans-serif; }
+#mussol-book button:focus-visible,#mussol-book-list:focus-visible { outline:3px solid #73488b; outline-offset:2px; }
+#mussol-book .mussol-book-close { position:fixed; right:max(8px,env(safe-area-inset-right)); top:max(8px,env(safe-area-inset-top)); width:46px; height:46px; font-size:26px; z-index:2; }
+#mussol-book .mussol-book-sections { position:absolute; inset:38% 55% auto 17%; display:grid; gap:5px; }
+#mussol-book .mussol-book-sections button { min-width:0; }
+#mussol-book [aria-pressed="true"] { background:#edc879; color:#41271b; border-color:#795332; }
+#mussol-book-list { position:absolute; inset:25% 15% 28% 55%; overflow:auto; overscroll-behavior:contain; padding:3px; }
+#mussol-book .mussol-book-item,#mussol-book .mussol-book-empty { margin:0 0 7px; padding:9px 10px; border:1px solid #b98c535f; border-radius:10px; background:#fff7e2c9; font:700 clamp(13px,1.85cqw,24px)/1.35 Georgia,serif; color:#3c2920; }
+@media (orientation:portrait) and (max-width:620px) {
+  .mussol-book-scene { width:100%; min-height:min(67dvh,520px); background-size:cover; background-position:center; }
+  #mussol-book header { inset:12% 9% auto; }
+  #mussol-book .mussol-book-sections { inset:27% 7% auto; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; }
+  #mussol-book-list { inset:47% 10% 12%; }
+}
+.nostre-book-portal { position:fixed; inset:0; z-index:2147483642; pointer-events:none; overflow:hidden; display:grid; place-items:center; background:#1b1024 url('../imagenes/llibre-castell.webp') center / contain no-repeat; }
+.nostre-book-portal-film { width:100%; height:100%; object-fit:contain; display:block; }
