@@ -1,8 +1,7 @@
-.estrella-map-anchor{position:absolute;left:22%;top:5.5%;z-index:5;width:min(12vw,7.5%);aspect-ratio:1;pointer-events:none}
-.estrella-map-hit{position:relative;width:100%;height:100%;min-width:52px;min-height:52px;margin:0;padding:0;border:none;background:transparent;cursor:pointer;pointer-events:auto;display:grid;place-items:center}
-.estrella-map-glyph{font-size:clamp(28px,4.2vw,46px);line-height:1;color:#ffd86a;text-shadow:0 0 12px #fff6b8,0 0 28px #ffce4dbb;filter:drop-shadow(0 2px 4px #1a0e30aa)}
-.estrella-map-glow{position:absolute;inset:-35%;border-radius:50%;background:radial-gradient(circle,#fff8c455 0%,transparent 68%);pointer-events:none;animation:estrella-sky-pulse 3.2s ease-in-out infinite}
-@keyframes estrella-sky-pulse{0%,100%{opacity:.45;transform:scale(.92)}50%{opacity:1;transform:scale(1.05)}}
+/* Centre (92,153) del mapa. La zona de toc creix sense deformar el contorn. */
+.estrella-map-anchor{position:absolute;left:5.502392%;top:16.259299%;transform:translate(-50%,-50%);z-index:5;width:4.784689%;aspect-ratio:1;pointer-events:none}
+.estrella-map-hit{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:100%;height:100%;min-width:52px;min-height:52px;margin:0;padding:0;border:none;border-radius:50%;background:transparent;cursor:pointer;pointer-events:auto;touch-action:manipulation}
+.estrella-map-glow{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(0 0 2px #fff8ac) drop-shadow(0 0 4px #ffcd36);opacity:.42}
 .estrella-overlay{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:1rem}
 .estrella-overlay-backdrop{position:absolute;inset:0;border:none;margin:0;padding:0;background:#0a0518cc;cursor:pointer}
 .estrella-card{position:relative;z-index:1;width:min(92vw,420px);padding:1.6rem 1.25rem 1.8rem;border-radius:28px;text-align:center;background:linear-gradient(165deg,#4a2d7a 0%,#2a1848 55%,#1a102e 100%);border:3px solid #e8c860;box-shadow:0 0 40px #ffd86a55,0 18px 50px #080415aa;animation:estrella-card-in .45s ease}
@@ -17,4 +16,33 @@
 .estrella-title{margin:0 0 .35rem;font-size:clamp(1.05rem,3.2vw,1.35rem);letter-spacing:.04em;color:#ffe8a8;text-shadow:0 2px 8px #1a0e30}
 .estrella-msg{margin:0;font-size:clamp(1rem,2.8vw,1.2rem);font-weight:800;color:#fff6df}
 .estrella-msg--full{margin:0;padding:0.35rem 0.15rem 0;font-size:clamp(0.82rem,2.4vw,0.98rem);font-weight:700;line-height:1.45;color:#fff6df;text-wrap:balance}
-@media(prefers-reduced-motion:reduce){.estrella-map-glow,.estrella-card{animation:none}.estrella-map-glow{opacity:.7}}
+@media(prefers-reduced-motion:reduce){.estrella-card{animation:none}}
+/* PADRINA-01-R2 · visita petita devora l'estrella, sense panell. */
+.estrella-padrina.estrella-overlay{display:block;padding:0;outline:none;overflow:hidden;touch-action:manipulation;isolation:isolate}
+.estrella-padrina .estrella-overlay-backdrop{background:rgba(22,14,30,.045);width:100%;height:100%;border-radius:0;outline:none}
+.estrella-padrina .estrella-scene{--visit-x:25.75%;--visit-y:12.163%;position:absolute;pointer-events:none;overflow:hidden}
+.estrella-personatge{position:absolute;left:calc(var(--visit-x) + .5%);top:max(2%,calc(var(--visit-y) - 6.7%));width:8.2%;height:14.6%;display:grid;place-items:center;opacity:0;transform:translateY(-4%) scale(.96);transform-origin:20% 60%}
+.estrella-personatge img{position:relative;display:block;width:100%;height:100%;min-height:0;min-width:0;object-fit:contain;object-position:center top;pointer-events:none;user-select:none;mask-image:linear-gradient(to bottom,#000 0%,#000 88%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 88%,transparent 100%)}
+.estrella-visible .estrella-personatge{animation:padrina-apareix .40s ease-out both}
+@keyframes padrina-apareix{from{opacity:0;transform:translateY(-4%) scale(.96)}to{opacity:1;transform:none}}
+.estrella-cartela{position:absolute;left:calc(var(--visit-x) + 9.1%);top:max(3%,calc(var(--visit-y) - 6.9%));width:max-content;max-width:21.5%;min-height:38px;max-height:45%;border:2px solid #c79d55;border-radius:10px;background:#fff3dc;color:#493729;box-shadow:0 3px 11px #39271e35;display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:start;gap:0;pointer-events:auto;overflow:visible}
+.estrella-cua{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none}
+.estrella-cartela[hidden]{display:none}
+.estrella-text{min-width:0;min-height:36px;overflow:auto;overscroll-behavior:contain;align-self:stretch;display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px;border:0;background:transparent;color:#493729;text-align:left;padding:5px 0 5px 8px;font:500 clamp(14px,1.13vw,17px)/1.23 Trebuchet MS,Verdana,sans-serif;text-transform:none;cursor:pointer}
+.estrella-text:focus:not(:focus-visible),.estrella-favorit:focus:not(:focus-visible){outline:none}
+.estrella-text:focus-visible,.estrella-favorit:focus-visible{outline:2px solid #bd8f42;outline-offset:-3px;border-radius:10px}
+.estrella-arrow{color:#946b35;font-size:clamp(17px,1.55vw,22px);line-height:1;font-weight:600;align-self:end}
+.estrella-favorit{min-width:44px;height:44px;min-height:44px;align-self:center;position:relative;border:0;background:transparent;color:#95713e;font:500 19px/1 Trebuchet MS,sans-serif;cursor:pointer;border-radius:10px}
+.estrella-favorit[aria-pressed="true"]{color:#b27618;background:#f6e1a3}
+.estrella-visible .estrella-cartela{animation:padrina-parla .30s .12s ease both}
+@keyframes padrina-parla{from{opacity:0;transform:translateX(-5px)}to{opacity:1;transform:none}}
+.estrella-sparkles{position:absolute;inset:0;pointer-events:none}
+.estrella-sparkles i{position:absolute;left:var(--star-x,25%);top:var(--star-y,10%);font-style:normal;font-size:clamp(12px,1.4vw,20px);color:#fff2b0;filter:drop-shadow(0 0 4px #ffcf61);animation:padrina-estel .50s calc(var(--i)*25ms) ease-out both}
+@keyframes padrina-estel{0%{opacity:0;transform:translate(-50%,-50%) scale(.35)}20%{opacity:1}100%{opacity:0;transform:translate(calc((var(--i) - 3.5)*7px + 5vw),calc(2vh + (var(--i) - 3.5)*4px)) scale(.6)}}
+.estrella-sortida .estrella-personatge,.estrella-sortida .estrella-cartela{animation:padrina-surt .22s ease-in both;pointer-events:none}
+@keyframes padrina-surt{from{opacity:1}to{opacity:0;transform:translateY(-5px) scale(.99)}}
+@media(max-aspect-ratio:5/4){.estrella-personatge{left:calc(var(--visit-x) + .5%);width:10%;height:18%}.estrella-cartela{left:calc(var(--visit-x) + 11%);width:max-content;max-width:33%;top:max(3%,calc(var(--visit-y) - 6%));max-height:65%;grid-template-columns:1fr 44px}.estrella-text{font-size:clamp(13px,2vw,18px);padding:6px 0 6px 7px}}
+@media(prefers-reduced-motion:reduce){.estrella-visible .estrella-personatge,.estrella-visible .estrella-cartela,.estrella-sortida .estrella-personatge,.estrella-sortida .estrella-cartela{animation:none;opacity:1;transform:none}.estrella-sparkles{display:none}}
+
+.estrella-padrina .estrella-overlay-backdrop{background:transparent}
+.estrella-map-hit,.estrella-padrina button{-webkit-tap-highlight-color:transparent}

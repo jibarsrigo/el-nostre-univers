@@ -126,7 +126,7 @@
   function padrinaBookItems() {
     try {
       const entries = window.nostrePadrinaFavoriteMessages?.();
-      if (Array.isArray(entries)) return entries.filter(text => typeof text === 'string' && text.trim()).slice(0, 80).map(text => ({text}));
+      if (Array.isArray(entries)) return entries.filter(text => typeof text === 'string' && text.trim()).slice(0, 100).map(text => ({text}));
     } catch {}
     return [];
   }
