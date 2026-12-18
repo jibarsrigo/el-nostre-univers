@@ -121,6 +121,7 @@ function renderF1(){document.body?.classList.toggle('welcome-open',state.place==
  if(place==='welcome')app.innerHTML=`<div class="world welcome"><div class="art"><img src="${IMG('benvinguda')}" alt="El nostre univers. Un món que creix amb tu" draggable="false"><button class="welcome-start" data-action="start" aria-label="COMENCEM!"></button>${welcomeCorners()}</div></div>`;
  else if(screens[place])app.innerHTML=`<div class="world${place==='map'?' is-map':''}">${art(place)}${topbar(place)}<div class="footer">${place==='map'?'🦊 TOCA UN LLOC I DESCOBREIX QUÈ AMAGA':`🦊 ${rooms[place]} · TOCA ELS OBJECTES`}</div></div>`;
  else renderScene();
+ if(place==='map')window.PD02Mirador?.onMap();
  bindF1(); if(typeof bindExtras==='function')bindExtras();}
 function sceneFrame(inner,bg='biblioteca'){if(['biblioteca','torre','taller'].includes(screens[state.previous]) && state.place!=='book')bg=screens[state.previous];if(!bg||bg==='benvinguda')bg='mapa';return `<div class="scene" style="background-image:url('${IMG(bg)}')">${topbar(state.place)}<section class="stage">${inner}</section></div>`}
 const A=(label,id='next')=>`<button class="choice" data-action="${id}">${label}</button>`;
@@ -171,7 +172,7 @@ function universPending(title,trigger){
   button.focus({preventScroll:true});
 }
 function hotspotF1(id){const place=state.place;
- if(place==='map'&&id==='secret')return universPending('LA PORTA DIMINUTA',app.querySelector('[data-hotspot="secret"]'));
+ if(place==='map'&&id==='secret')return window.PD02Mirador ? window.PD02Mirador.open() : universPending('LA PORTA DIMINUTA',app.querySelector('[data-hotspot="secret"]'));
  if(place==='tower'&&id==='chest')return universPending('EL COFRE ANTIC',app.querySelector('[data-hotspot="chest"]'));
  if(place==='tower'&&id==='stairs')return universPending('LES ESCALES',app.querySelector('[data-hotspot="stairs"]'));
  if(place==='map')return go(({library:'library',tower:'tower',workshop:'workshop',secret:'secret',bridge:'bridge'})[id]||'map');
