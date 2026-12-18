@@ -36,38 +36,50 @@ let data,storageError='',creatureBusy=false,editorOriginal=null, stableDraftId=n
 function load(){try{const d=M.read(localStorage);if(creatureDisk.active()){const creatures=creatureDisk.list(), selection=localStorage.getItem(activeCreatureKey)??d.active.creature;d.items=[...d.items.filter(x=>x.kind!=='creature'),...creatures];d.active.creature=creatures.some(x=>x.id===selection)?selection:null;}if(inventDisk.active()){const items=inventDisk.list(), selection=localStorage.getItem(activeInventKey)??d.active.object;d.items=[...d.items.filter(x=>x.kind!=='object'),...items];d.active.object=items.some(x=>x.id===selection)?selection:null;}if(recordDisk.active())d.records=recordDisk.list();data=d;storageError='';}catch{data=M.empty();storageError='NO ES PODEN LLEGIR SES CREACIONS. NO LES ESBORRAREM.';}}
 function seedCreatures(){return M.read(localStorage).items.filter(x=>x.kind==='creature');}
 async function creatureFileAction(action){if(creatureBusy)return;creatureBusy=true;try{if(action==='files-open')await creatureDisk.open(seedCreatures);else await creatureDisk.allow();load();S.message=creatureDisk.info().writable?'FITXER DE CRIATURES LLEST.':'FITXER LLEGIT. ACTIVA EL PERMÍS PER DESAR.';render();}catch(e){if(e.name!=='AbortError')caption(e.message||'NO S’HA POGUT ENLLAÇAR EL FITXER.');}finally{creatureBusy=false;refreshCreatureControls();}}
+function fileRecoveryActions(i,stem,type,pending=false){
+ const name=type==='invents'?'D’INVENTS':'DE '+type.toUpperCase();
+ const open=btn('RECUPERA EL MATEIX FITXER '+name,stem+'-open');
+ if(!i.handle)return open;
+ return btn(pending?'PERMET DESAR EL RECORD':'PERMET DESAR',stem+'-allow')+
+  '<details><summary>Si no pots donar permís</summary>'+open+'</details>';
+}
 function creatureControls(){
  const i=creatureDisk.info();
  if(!i.enabled||i.writable)return '';
  const status=i.loaded?'FALTA PERMÍS PER DESAR LES CRIATURES':'RECUPERA EL MATEIX FITXER DE CRIATURES';
- return '<aside class="row creature-file" aria-label="Fitxer de criatures"><small>'+status+'</small>'+btn('RECUPERA EL FITXER','files-open')+(i.handle?btn('PERMET DESAR','files-allow'):'')+'</aside>';
+ return '<aside class="row creature-file creature-file-criatures" aria-label="Fitxer de criatures"><small>'+status+'</small>'+fileRecoveryActions(i,'files','criatures')+'</aside>';
 }
-function refreshCreatureControls(){root.querySelector('.creature-file')?.remove();if(['home','creature','gallery'].includes(S.view))root.querySelector('.shell')?.insertAdjacentHTML('beforeend',creatureControls());refreshInventControls();refreshRecordControls();}
+function refreshCreatureControls(){root.querySelector('.creature-file-criatures')?.remove();if(['home','creature','gallery'].includes(S.view))root.querySelector('.shell')?.insertAdjacentHTML('beforeend',creatureControls());refreshInventControls();refreshRecordControls();}
 function refreshInventControls(){
  root.querySelector('.invent-file')?.remove();
  if(!['home','object','gallery'].includes(S.view))return;
  const i=inventDisk.info();if(!i.enabled||i.writable)return;
  const status=i.loaded?'FALTA PERMÍS PER DESAR ELS INVENTS':'RECUPERA EL MATEIX FITXER D’INVENTS';
- root.querySelector('.shell')?.insertAdjacentHTML('beforeend','<aside class="row creature-file invent-file" aria-label="Fitxer d’invents"><small>'+status+'</small>'+btn('RECUPERA EL FITXER D’INVENTS','invents-open')+(i.handle?btn('PERMET DESAR','invents-allow'):'')+'</aside>');
+ root.querySelector('.shell')?.insertAdjacentHTML('beforeend','<aside class="row creature-file invent-file" aria-label="Fitxer d’invents"><small>'+status+'</small>'+fileRecoveryActions(i,'invents','invents')+'</aside>');
 }
 function refreshRecordControls(){
  root.querySelector('.record-file')?.remove();
  if(!['home','gallery','play','record'].includes(S.view))return;
  const i=recordDisk.info();if(!pendingRecord&&(!i.enabled||i.writable))return;
- const status=pendingRecord?'RECORD PENDENT DE DESAR':i.loaded?'FALTA PERMÍS PER DESAR ELS RECORDS':'RECUPERA EL MATEIX FITXER DE RECORDS';
- const reconnect=i.enabled&&!i.writable?btn('RECUPERA EL FITXER DE RECORDS','records-open')+(i.handle?btn('PERMET DESAR','records-allow'):''):'';
- const retry=pendingRecord?btn('TORNA A DESAR EL RECORD','records-retry')+btn('DESCARTA EL RECORD PENDENT','records-discard'):'';
- root.querySelector('.shell')?.insertAdjacentHTML('beforeend','<aside class="row creature-file record-file" aria-label="Fitxer de records"><small>'+status+'</small>'+reconnect+retry+'</aside>');
+ const blocked=i.enabled&&!i.writable;
+ const status=pendingRecord?(blocked?'La foto encara no s’ha desat. '+(i.handle?'Dona permís a Chrome per desar-la.':'Recupera el mateix fitxer per desar-la.'):'La foto encara no s’ha desat. Pots tornar-ho a provar.'):(i.handle?'Dona permís a Chrome per desar els records.':'Recupera el mateix fitxer de records.');
+ const reconnect=blocked?fileRecoveryActions(i,'records','records',!!pendingRecord):'';
+ const retry=pendingRecord?(!blocked?btn('TORNA A DESAR EL RECORD','records-retry'):'')+'<details><summary>Més opcions</summary>'+btn('DESCARTA EL RECORD PENDENT','records-discard')+'</details>':'';
+ root.querySelector('.shell')?.insertAdjacentHTML('beforeend','<aside class="row creature-file record-file" aria-label="Fitxer de records"><small role="status">'+status+'</small>'+reconnect+retry+'</aside>');
 }
 function seedRecords(){return M.read(localStorage).records;}
 async function recordFileAction(action){
  if(creatureBusy)return;creatureBusy=true;
+ let retry=false;
  try{
   if(action==='records-open')await recordDisk.open(seedRecords);else await recordDisk.allow();
-  load();S.message=recordDisk.info().writable?'FITXER DE RECORDS LLEST.':'FITXER LLEGIT. ACTIVA EL PERMÍS PER DESAR.';
-  if(['home','gallery','record'].includes(S.view))render();else caption(S.message);
+  load();const info=recordDisk.info();
+  retry=info.writable&&!!pendingRecord;
+  S.message=info.writable?'FITXER DE RECORDS LLEST.':'FITXER LLEGIT. ACTIVA EL PERMÍS PER DESAR.';
+  if(!retry){if(['home','gallery','record'].includes(S.view))render();else caption(S.message);}
  }catch(e){if(e.name!=='AbortError')caption(e.message||'NO S’HA POGUT ENLLAÇAR EL FITXER.');}
- finally{creatureBusy=false;refreshCreatureControls();}
+ finally{creatureBusy=false;if(!retry)refreshCreatureControls();}
+ if(retry)await commitRecord();
 }
 function appendBrowserRecord(r){
  const write=x=>M.write(localStorage,d=>{if(!d.records.some(v=>v.id===x.id))d.records.push(x);return d;});
