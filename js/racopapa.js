@@ -222,6 +222,7 @@ const renderRacoGate=render;
 render=function(){
   if(state.place==='racopapa'&&!racopapaAdultOk()){nav('racopapa-gate');return}
   const out=renderRacoGate();
+  if(state.place==='racopapa'&&racopapaAdultOk())window.VeusLocals?.panel(app.querySelector('.raco-device-files'));
   if(state.place==='map'){
     const foot=app.querySelector('.footer');
     if(foot&&!foot.dataset.racoBound){foot.dataset.racoBound='1';foot.addEventListener('click',racopapaFooterTap)}

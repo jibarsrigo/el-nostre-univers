@@ -1,0 +1,10 @@
+/* Cap canvi en la geometria del llibre, la portada o les fletxes. */
+.conte-stage .cv-layer{position:absolute;z-index:3;pointer-events:none}
+.cv-layer button{position:absolute;cursor:pointer;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;padding:0}
+.cv-voice{display:grid;place-items:center;right:4%;bottom:12%;width:clamp(54px,10.8dvh,88px);aspect-ratio:1;border:3px solid #ffedb9;border-radius:50%;background:linear-gradient(145deg,#a775c9,#542678);color:#fffadd;box-shadow:0 0 0 2px #a66330,0 4px 0 3px #643353,0 8px 14px #20123280}
+.cv-voice svg{display:block;width:94%;height:94%}
+.cv-voice:active{filter:brightness(.91)}
+.cv-word,.cv-spot{background:transparent;box-shadow:none;border:0;border-radius:22px;min-height:44px}
+.cv-word:before{content:'';position:absolute;inset:6% 3%;border-radius:50%;background:radial-gradient(ellipse,#ffcf4673 24%,#ffce4442 62%,transparent 73%);mix-blend-mode:multiply;pointer-events:none}
+.cv-spot:after{content:'✦';position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:grid;place-items:center;width:clamp(21px,3.8dvh,31px);aspect-ratio:1;border:2px solid #fffdf2;border-radius:50%;font:700 clamp(16px,2.7dvh,24px)/1 serif;color:white;background:#f8ad39dc;box-shadow:0 0 7px 3px #fff3ac,0 0 16px 6px #f7a43899;pointer-events:none}
+.cv-layer button:focus-visible{outline:4px solid #7d458d;outline-offset:3px}

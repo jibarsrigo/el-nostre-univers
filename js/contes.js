@@ -274,14 +274,20 @@ function renderReader(){
  app.innerHTML=conteRoom(`<div class="conte-stage">${body}${controls}</div>`,'← CONTES','contes-shelf');
  conteMotion='';
 }
-function renderContes(){if(state.place==='contes')renderShelf();else renderReader();bindF1()}
+function renderContes(){
+ if(state.place==='contes')renderShelf();else renderReader();
+ bindF1();
+ if(state.place==='lector'&&(conteId==='boira'||conteId==='bosc')){
+  window.VeusContes?.mount(app,conteId,contePage+1,()=>action('contes-open'));
+ }
+}
 const hotspotContesPrev=hotspot;
 hotspot=function(id){if(state.place==='library'&&id==='contes')return openShelf();if(state.place==='contes'&&id)return openBook(id);return hotspotContesPrev(id)};
 const actionContesPrev=action;
 action=function(id){
  if(id==='contes-library'){leaveShelf();return}
  if(id==='contes-shelf'||id==='contes-close'){pipaObert=false;soparObert=false;boscObert=false;boiraObert=false;trocObert=false;nusObert=false;brunaObert=false;backToShelf();return}
- if(id==='contes-open'){if(conteId==='sopar')soparObert=true;else if(conteId==='bosc')boscObert=true;else if(conteId==='boira')boiraObert=true;else if(conteId==='troc')trocObert=true;else if(conteId==='nus')nusObert=true;else if(conteId==='bruna')brunaObert=true;else pipaObert=true;contePage=0;conteMotion='forward';render();return}
+ if(id==='contes-open'){if(conteId==='sopar')soparObert=true;else if(conteId==='bosc')boscObert=true;else if(conteId==='boira')boiraObert=true;else if(conteId==='troc')trocObert=true;else if(conteId==='nus')nusObert=true;else if(conteId==='bruna')brunaObert=true;else pipaObert=true;contePage=window.VeusContes?.firstPage(conteId)??0;conteMotion='forward';render();return}
  if(id==='contes-prev'){turnPage(-1);return}
  if(id==='contes-next'){turnPage(1);return}
  if(id==='contes-flap'){const page=SOPAR_PAGINES[contePage];if(conteId!=='sopar'||!page||!page.solapa)return;solapaOberta=!solapaOberta;conteMotion='';render();return}
