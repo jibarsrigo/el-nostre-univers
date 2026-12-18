@@ -110,10 +110,29 @@ function racopapaDiskPanel(){
   }catch(e){if(e.name!=='AbortError')racopapa.fileStatus['raco-record']=e.message||'No s’ha pogut enllaçar el fitxer.';}
   if(state.place==='racopapa')render();
  }
+ // The parent page outlives the Conill iframe. Never persist its unsaved photo.
+ const racopapaConillPhotoSession={pending:null,saving:false,fileBusy:false};
+ function racopapaConillPhotoDraft(){return racopapaConillPhotoSession;}
+ let racopapaConillPhotos=null;
+ function racopapaConillPhotoDisk(){return racopapaConillPhotos||(racopapaConillPhotos=makeUniversConillPhotos());}
+ function racopapaConillPanel(){
+  return racopapaFileCard(racopapaConillPhotoDisk().info(),{key:'raco-conill',label:'Fotos del Conill al dispositiu',title:'FOTOS DEL CONILL A LA TAULETA',create:'CREA EL FITXER DE FOTOS',description:'Només les fotos de l’àlbum del Conill. No inclou els records d’INVENTEM.'});
+ }
+ async function racopapaConillAction(id){
+  if(!racopapaAdultOk())return;
+  const disk=racopapaConillPhotoDisk();
+  racopapaSetStatus('');racopapa.fileStatus['raco-conill']='';
+  try{
+   if(id==='raco-conill-create')await disk.create(readConillLegacyAlbum);
+   if(id==='raco-conill-open')await disk.open(readConillLegacyAlbum);
+   if(id==='raco-conill-allow')await disk.allow();
+  }catch(e){if(e.name!=='AbortError')racopapa.fileStatus['raco-conill']=e.message||'No s’ha pogut enllaçar el fitxer.';}
+  if(state.place==='racopapa')render();
+ }
  function racopapaPanelScene(){
   const msg=strip(racopapa.status||'');
   const estrella=typeof racopapaEstrellaSectionHtml==='function'?racopapaEstrellaSectionHtml():'';
-  return f2Scene('EL RACÓ DE PAPA',`<p class="raco-lead">DESA I RECUPERA EL PROGRÉS DEL DISPOSITIU.</p><div class="raco-device-files">${racopapaDiskPanel()}${racopapaCreaturePanel()}${racopapaInventPanel()}${racopapaRecordPanel()}</div>${estrella}<textarea id="raco-json" class="raco-textarea" rows="9" spellcheck="false" placeholder="Enganxa aquí el JSON de la còpia de seguretat..." aria-label="JSON de la còpia">${strip(racopapa.draft)}</textarea><label class="raco-check"><input type="checkbox" id="raco-replace-ok"> <span>ENTENC QUE SUBSTITUIRÉ TOTES LES DADES LOCALS DEL JOC</span></label>`,`<p id="raco-panel-msg" class="raco-msg" role="status">${msg}</p>`,f2btn('📤 EXPORTAR CÒPIA','raco-export')+f2btn('📥 FUSIONAR','raco-import-merge')+f2btn('⚠️ SUBSTITUIR TOT','raco-import-replace')+f2btn('SORTIR','raco-exit'),'mapa','raco-panel')
+  return f2Scene('EL RACÓ DE PAPA',`<p class="raco-lead">DESA I RECUPERA EL PROGRÉS DEL DISPOSITIU.</p><div class="raco-device-files">${racopapaDiskPanel()}${racopapaCreaturePanel()}${racopapaInventPanel()}${racopapaRecordPanel()}${racopapaConillPanel()}</div>${estrella}<textarea id="raco-json" class="raco-textarea" rows="9" spellcheck="false" placeholder="Enganxa aquí el JSON de la còpia de seguretat..." aria-label="JSON de la còpia">${strip(racopapa.draft)}</textarea><label class="raco-check"><input type="checkbox" id="raco-replace-ok"> <span>ENTENC QUE SUBSTITUIRÉ TOTES LES DADES LOCALS DEL JOC</span></label>`,`<p id="raco-panel-msg" class="raco-msg" role="status">${msg}</p>`,f2btn('📤 EXPORTAR CÒPIA','raco-export')+f2btn('📥 FUSIONAR','raco-import-merge')+f2btn('⚠️ SUBSTITUIR TOT','raco-import-replace')+f2btn('SORTIR','raco-exit'),'mapa','raco-panel')
 }
 
 function racopapaSetStatus(t){racopapa.status=String(t||'')}
@@ -188,6 +207,7 @@ action=function(id){
     case'raco-creature-create':case'raco-creature-open':case'raco-creature-allow':void racopapaCreatureAction(id);return;
     case'raco-invent-create':case'raco-invent-open':case'raco-invent-allow':void racopapaInventAction(id);return;
     case'raco-record-create':case'raco-record-open':case'raco-record-allow':void racopapaRecordAction(id);return;
+    case'raco-conill-create':case'raco-conill-open':case'raco-conill-allow':void racopapaConillAction(id);return;
     case'raco-export':racopapaExport();render();return;
     case'raco-import-merge':racopapaImport('merge');render();return;
     case'raco-import-replace':racopapaImport('replace');render();return;

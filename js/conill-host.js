@@ -52,7 +52,7 @@
   beginAmbient();
   const id=`c${Date.now().toString(36)}_${++seq}`;
   let craft=false;try{craft=typeof f3!=='undefined'&&f3.gallery.findLast(x=>x.kind==='object')?.power==='curar'}catch{}
-  return `<div data-conill-host style="position:relative;width:100%;height:100%;min-height:0;background:#302438;overflow:hidden"><iframe title="EL CAU DEL CONILL" data-conill-session="${id}" allow="fullscreen; camera 'self'" allowfullscreen src="conill/index.html?v=conill01r31-mr01-nav01r2&host=1&s=${id}${craft?'&craft=1':''}" style="display:block;position:absolute;inset:0;width:100%;height:100%;border:0"></iframe><button type="button" class="pill" data-conill-fallback style="position:absolute;left:8px;top:8px;z-index:2">← TORNAR</button></div>`
+  return `<div data-conill-host style="position:relative;width:100%;height:100%;min-height:0;background:#302438;overflow:hidden"><iframe title="EL CAU DEL CONILL" data-conill-session="${id}" allow="fullscreen; camera 'self'" allowfullscreen src="conill/index.html?v=conill01r31-mr01-nav01r2-papa-conill01r2&host=1&s=${id}${craft?'&craft=1':''}" style="display:block;position:absolute;inset:0;width:100%;height:100%;border:0"></iframe><button type="button" class="pill" data-conill-fallback style="position:absolute;left:8px;top:8px;z-index:2">← TORNAR</button></div>`
  }
  SCENES.rabbit=scene;
  app.addEventListener('click',e=>{if(state.place==='rabbit'&&e.target.closest('[data-conill-fallback]'))exit()});

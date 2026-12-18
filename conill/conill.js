@@ -135,11 +135,117 @@ function renderBasket(){const b=$('modal-body');const tabs=[['adorns','ADORNS'],
 const ALBUM_DB='nostre-conill-album-v1', MAX_PHOTOS=20;
 let dbPromise;function albumDB(){if(!dbPromise)dbPromise=new Promise((resolve,reject)=>{if(!window.indexedDB){reject(Error('IndexedDB unavailable'));return}const r=indexedDB.open(ALBUM_DB,1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('photos'))r.result.createObjectStore('photos',{keyPath:'id'})};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error('blocked'))});return dbPromise}
 async function dbOp(mode,fn){const db=await albumDB();return new Promise((resolve,reject)=>{let v;const tx=db.transaction('photos',mode);const r=fn(tx.objectStore('photos'));r.onsuccess=()=>{v=r.result};tx.oncomplete=()=>resolve(v);tx.onerror=()=>reject(tx.error||r.error);tx.onabort=()=>reject(tx.error||Error('aborted'))})}
-const readPhotos=()=>dbOp('readonly',s=>s.getAll());const deletePhoto=id=>dbOp('readwrite',s=>s.delete(id));
-async function putPhoto(data,label){if(!/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(data)||data.length>1200000)throw Error('image too large');const db=await albumDB();return new Promise((resolve,reject)=>{const tx=db.transaction('photos','readwrite'),st=tx.objectStore('photos'),c=st.count();let limit=false;c.onsuccess=()=>{if(c.result>=MAX_PHOTOS){limit=true;tx.abort();return}st.add({id:crypto.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`,data,label,when:Date.now()})};tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error||Error('storage'));tx.onabort=()=>reject(Error(limit?'limit':'storage'))})}
+let photosDisk,photoSession={pending:null,saving:false,fileBusy:false};
+try{
+ if(hosted&&typeof parent.racopapaConillPhotoDisk==='function'){
+  photosDisk=parent.racopapaConillPhotoDisk();
+  if(typeof parent.racopapaConillPhotoDraft==='function')photoSession=parent.racopapaConillPhotoDraft();
+ }
+}catch{}
+if(!photosDisk)photosDisk=makeUniversConillPhotos();
+async function readPhotos(){
+ await photosDisk.ready;
+ if(!photosDisk.active())return readConillLegacyAlbum();
+ if(!photosDisk.info().loaded)throw Error('Recupera el fitxer de fotos del Conill.');
+ return photosDisk.list();
+}
+async function deletePhoto(id){
+ await photosDisk.ready;
+ const expected=photosDisk.list().find(p=>p.id===id);
+ if(!await photosDisk.browserWrite(()=>dbOp('readwrite',s=>s.delete(id))))await photosDisk.remove(id,expected);
+}
+function putBrowserPhoto(item){return albumDB().then(db=>new Promise((resolve,reject)=>{
+ const tx=db.transaction('photos','readwrite'),st=tx.objectStore('photos'),c=st.count();
+ let limit=false;
+ c.onsuccess=()=>{if(c.result>=MAX_PHOTOS){limit=true;tx.abort();return;}st.add(item);};
+ tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error||Error('storage'));tx.onabort=()=>reject(Error(limit?'limit':'storage'));
+}));}
+async function putPhoto(data,label){
+ if(photoSession.saving||photoSession.fileBusy||photoSession.pending)throw Error('pending');
+ if(!/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(data)||data.length>1200000)throw Error('image too large');
+ const item={id:crypto.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`,data,label,when:Date.now()};
+ photoSession.saving=true;
+ try{
+  await photosDisk.ready;
+  if(await photosDisk.browserWrite(()=>putBrowserPhoto(item)))return;
+  photoSession.pending=item;
+  await saveSamePendingPhoto();
+ }finally{photoSession.saving=false;}
+}
+async function saveSamePendingPhoto(){
+ const item=photoSession.pending;
+ if(!item)return false;
+ await photosDisk.save(item);
+ if(photoSession.pending===item)photoSession.pending=null;
+ return true;
+}
+async function resumePhotoAfterReturn(){
+ if(!photoSession.pending||photoSession.saving||photoSession.fileBusy)return;
+ photoSession.fileBusy=true;
+ let saved=false,error='';
+ try{
+  await photosDisk.ready;
+  if(S.disposed)return;
+  if(photosDisk.info().writable)saved=await saveSamePendingPhoto();
+ }catch(e){error=e.message==='limit'?'L’àlbum és ple.':e.message||'No s’ha pogut desar la foto.';}
+ finally{photoSession.fileBusy=false;}
+ if(S.disposed||(!saved&&!photoSession.pending))return;
+ openModal('album');
+ if(saved)say('FOTO DESADA A L’ÀLBUM.');
+ else if(error){
+  const target=$('modal-body').querySelector('[data-photo-recovery] [role="status"]')||$('album-status');
+  if(target)target.textContent=error;
+ }
+}
+function showPhotoRecovery(){
+ const b=$('modal-body');b.querySelector('[data-photo-recovery]')?.remove();
+ if(!modal.open&&S.modal!=='album')return;
+ const i=photosDisk.info(),blocked=i.enabled&&!i.writable;
+ if(!blocked&&!photoSession.pending)return;
+ const box=document.createElement('div');box.dataset.photoRecovery='';box.className='album-actions';
+ const msg=document.createElement('p');msg.setAttribute('role','status');
+ msg.textContent=photoSession.pending?'La foto encara no s’ha desat.':i.handle?'Chrome necessita permís per desar les fotos.':'Recupera el mateix fitxer de fotos.';
+ box.append(msg);
+ const button=(label,kind,container=box)=>{
+  const el=document.createElement('button');el.type='button';el.textContent=label;el.dataset.photoFile=kind;container.append(el);
+ };
+ if(blocked){
+  if(i.handle){
+   button('PERMET DESAR','allow');
+   const d=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Si no pots donar permís';
+   d.append(summary);button('RECUPERA EL MATEIX FITXER','open',d);box.append(d);
+  }else button('RECUPERA EL MATEIX FITXER','open');
+ }else button('TORNA A DESAR LA FOTO','retry');
+ if(photoSession.pending){
+  const d=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Més opcions';
+  d.append(summary);button('DESCARTA LA FOTO PENDENT','discard',d);box.append(d);
+ }
+ b.append(box);
+}
+async function conillPhotoFileAction(kind){
+ if(photoSession.fileBusy||photoSession.saving)return;
+ photoSession.fileBusy=true;
+ try{
+  if(kind==='discard'){photoSession.pending=null;showPhotoRecovery();return;}
+  if(kind==='allow')await photosDisk.allow();
+  if(kind==='open')await photosDisk.open(readConillLegacyAlbum);
+  if(photoSession.pending&&photosDisk.info().writable){
+   await saveSamePendingPhoto();
+   if(modal.open)openModal('album');return;
+  }
+  if(modal.open&&S.modal==='album')await renderAlbum();else showPhotoRecovery();
+ }catch(e){
+  if(e.name!=='AbortError'&&modal.open){
+   showPhotoRecovery();
+   const message=e.message==='limit'?'L’àlbum és ple.':e.message||'No s’ha pogut desar la foto.';
+   const target=$('modal-body').querySelector('[data-photo-recovery] [role="status"]')||$('album-status');
+   if(target)target.textContent=message;
+  }
+ }finally{photoSession.fileBusy=false;}
+}
 function makeCard(grid,data,label,id){const c=document.createElement('article');c.className='photo-card';const im=document.createElement('img');im.src=data;im.alt=label;c.append(im);const l=document.createElement('span');l.textContent=label;c.append(l);if(id){const del=document.createElement('button');del.dataset.deletePhoto=id;del.textContent='ESBORRA';del.setAttribute('aria-label','Esborra aquesta foto');c.append(del)}grid.append(c)}
-async function renderAlbum(){const b=$('modal-body');b.innerHTML='<div class="album-actions"><button class="primary" data-modal="camera">📷 FOTO JUNTS!</button><button data-modal="photo">RETRAT DES CONILL</button></div><p class="small-note">SES FOTOS QUEDEN NOMÉS EN AQUEST DISPOSITIU. POTS ESBORRAR-LES.</p><div id="album-status" role="status" class="modal-copy">OBRIM S’ÀLBUM…</div><div id="album-photos" class="photo-grid"></div>';const grid=$('album-photos'),status=$('album-status');try{const photos=await readPhotos();if(!grid.isConnected||S.modal!=='album')return;status.textContent=photos.length?'': 'FEIM ES NOSTRE PRIMER RECORD?';for(const p of photos.sort((a,b)=>b.when-a.when)){if(typeof p.data==='string'&&p.data.startsWith('data:image/jpeg;base64,'))makeCard(grid,p.data,p.label,p.id)}}catch{if(grid.isConnected)status.textContent='NO PODEM OBRIR ES DESAMENT DE FOTOS.'}if(!grid.isConnected||S.modal!=='album')return;if(prefs.toy){makeCard(grid,prefs.toy,'SA DARRERA JUGUETA');const saveDraw=document.createElement('button');saveDraw.dataset.modal='album-drawing';saveDraw.textContent='DESA ES DIBUIX';grid.lastElementChild.append(saveDraw)}if(prefs.mem.includes('flor')){const c=document.createElement('article');c.className='photo-card';c.innerHTML=`<svg viewBox="-64 -100 128 140" aria-label="Una flor des conill">${$('gift').innerHTML.replace(/<rect class="hit"[^>]*\/>/,'')}</svg><span>SA FLOR QUE M’HA REGALAT</span>`;grid.append(c)}}
-async function saveAlbumDrawing(btn){btn.disabled=true;const source=prefs.toy,token=S.cameraToken;try{const im=await loadImg(source),c=document.createElement('canvas');c.width=640;c.height=480;const cx=c.getContext('2d');cx.fillStyle='#fff3d8';cx.fillRect(0,0,640,480);const scale=Math.min(560/im.naturalWidth,400/im.naturalHeight);const w=im.naturalWidth*scale,h=im.naturalHeight*scale;cx.drawImage(im,(640-w)/2,(480-h)/2,w,h);if(!modal.open||S.modal!=='album'||token!==S.cameraToken)return;await putPhoto(c.toDataURL('image/jpeg',.84),'SA MEVA JUGUETA');if(modal.open&&S.modal==='album'&&token===S.cameraToken)renderAlbum()}catch(e){if(btn.isConnected){btn.disabled=false;$('album-status').textContent=e.message==='limit'?'S’ÀLBUM ÉS PLE.':'NO S’HA POGUT DESAR ES DIBUIX.'}}}
+async function renderAlbum(){const b=$('modal-body');b.innerHTML='<div class="album-actions"><button class="primary" data-modal="camera">📷 FOTO JUNTS!</button><button data-modal="photo">RETRAT DES CONILL</button></div><p class="small-note">SES FOTOS QUEDEN NOMÉS EN AQUEST DISPOSITIU. POTS ESBORRAR-LES.</p><div id="album-status" role="status" class="modal-copy">OBRIM S’ÀLBUM…</div><div id="album-photos" class="photo-grid"></div>';const grid=$('album-photos'),status=$('album-status');try{const photos=await readPhotos();if(!grid.isConnected||S.modal!=='album')return;status.textContent=photos.length?'': 'FEIM ES NOSTRE PRIMER RECORD?';for(const p of photos.sort((a,b)=>b.when-a.when)){if(typeof p.data==='string'&&p.data.startsWith('data:image/jpeg;base64,'))makeCard(grid,p.data,p.label,p.id)}}catch{if(grid.isConnected)status.textContent='NO PODEM OBRIR ES DESAMENT DE FOTOS.'}if(!grid.isConnected||S.modal!=='album')return;showPhotoRecovery();if(prefs.toy){makeCard(grid,prefs.toy,'SA DARRERA JUGUETA');const saveDraw=document.createElement('button');saveDraw.dataset.modal='album-drawing';saveDraw.textContent='DESA ES DIBUIX';grid.lastElementChild.append(saveDraw)}if(prefs.mem.includes('flor')){const c=document.createElement('article');c.className='photo-card';c.innerHTML=`<svg viewBox="-64 -100 128 140" aria-label="Una flor des conill">${$('gift').innerHTML.replace(/<rect class="hit"[^>]*\/>/,'')}</svg><span>SA FLOR QUE M’HA REGALAT</span>`;grid.append(c)}}
+async function saveAlbumDrawing(btn){btn.disabled=true;const source=prefs.toy,token=S.cameraToken;try{const im=await loadImg(source),c=document.createElement('canvas');c.width=640;c.height=480;const cx=c.getContext('2d');cx.fillStyle='#fff3d8';cx.fillRect(0,0,640,480);const scale=Math.min(560/im.naturalWidth,400/im.naturalHeight);const w=im.naturalWidth*scale,h=im.naturalHeight*scale;cx.drawImage(im,(640-w)/2,(480-h)/2,w,h);if(!modal.open||S.modal!=='album'||token!==S.cameraToken)return;await putPhoto(c.toDataURL('image/jpeg',.84),'SA MEVA JUGUETA');if(modal.open&&S.modal==='album'&&token===S.cameraToken)renderAlbum()}catch(e){if(btn.isConnected){btn.disabled=false;$('album-status').textContent=e.message==='limit'?'S’ÀLBUM ÉS PLE.':'NO S’HA POGUT DESAR ES DIBUIX.';showPhotoRecovery();}}}
 function loadImg(src){return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(Error('image'));im.src=src})}
 function cameraActive(token){return !S.disposed&&modal.open&&S.modal==='camera'&&token===S.cameraToken}
 let camera={stream:null,source:null,side:'right',frame:true,busy:false};
@@ -154,8 +260,8 @@ async function startCamera(){if(camera.busy||!window.isSecureContext||!navigator
 async function captureLive(){const v=$('live-video');if(!camera.stream||!v?.videoWidth)return;try{camera.source=boundedSource(v);stopLive();$('snap').hidden=true;await updateCameraPreview();camStatus('QUINA FOTO MÉS GUAPA!')}catch{camStatus('TORNA A PROVAR SA FOTO.')}}
 async function drawPhotoRabbit(ctx,im,x,y,h,face=1,hat='cap'){const w=h*im.naturalWidth/im.naturalHeight;ctx.save();ctx.translate(x,y);ctx.scale(face,1);ctx.drawImage(im,-w/2,-h,w,h);if(hat!=='cap'){try{const a=await loadImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-54 -54 108 108">${hatMarkup(hat)}</svg>`));ctx.drawImage(a,w*.065-h*.08,-h*.765-h*.08,h*.16,h*.16)}catch{}}ctx.restore()}
 let renderSeq=0;async function updateCameraPreview(){for(const b of modal.querySelectorAll('[data-camera-side]'))b.setAttribute('aria-pressed',String(b.dataset.cameraSide===camera.side));for(const b of modal.querySelectorAll('[data-camera-frame]'))b.setAttribute('aria-pressed',String((b.dataset.cameraFrame==='1')===camera.frame));livePosition();if(!camera.source)return;const token=S.cameraToken,seq=++renderSeq,source=camera.source,side=camera.side,frame=camera.frame,canvas=$('camera-canvas');$('camera-save').disabled=true;try{const im=await loadImg(pathArt('seu'));if(!cameraActive(token)||seq!==renderSeq)return;const temp=document.createElement('canvas');temp.width=960;temp.height=720;const ctx=temp.getContext('2d');const scale=Math.min(960/source.width,720/source.height);const w=source.width*scale,h=source.height*scale;ctx.fillStyle='#332636';ctx.fillRect(0,0,960,720);ctx.drawImage(source,(960-w)/2,(720-h)/2,w,h);await drawPhotoRabbit(ctx,im,side==='left'?192:768,692,300,side==='left'?-1:1,prefs.hat);if(frame){ctx.strokeStyle='#e7c589';ctx.lineWidth=18;ctx.strokeRect(12,12,936,696);ctx.fillStyle='#fff0c8';ctx.font='bold 22px Georgia';ctx.fillText('JO I ES MEU CONILL',30,42)}if(!cameraActive(token)||seq!==renderSeq)return;canvas.getContext('2d').drawImage(temp,0,0);canvas.hidden=false;$('camera-placeholder').hidden=true;$('camera-save').disabled=false}catch{if(cameraActive(token))camStatus('NO PODEM PREPARAR SA FOTO.')}}
-async function saveCamera(){if(camera.busy||!camera.source||$('camera-save').disabled)return;const token=S.cameraToken;camera.busy=true;$('camera-save').disabled=true;try{await putPhoto($('camera-canvas').toDataURL('image/jpeg',.84),'JO I ES MEU CONILL');if(cameraActive(token))openModal('album')}catch(e){if(cameraActive(token)){camStatus(e.message==='limit'?'S’ÀLBUM ÉS PLE. ESBORRA UNA FOTO SI VOLS.':'NO S’HA POGUT DESAR SA FOTO.');$('camera-save').disabled=false}}finally{if(cameraActive(token))camera.busy=false}}
-async function roomPhoto(){const token=++S.cameraToken,kind=S.modal,b=$('modal-body');if(b.dataset.saving==='1')return;b.dataset.saving='1';const btn=b.querySelector('[data-modal="photo"]');if(btn)btn.disabled=true;try{const bg=await loadImg($('background').getAttribute('href')),pose=S.mode==='free'?S.pose:'seu',im=await loadImg(pathArt(pose));const c=document.createElement('canvas');c.width=960;c.height=540;const ctx=c.getContext('2d');ctx.drawImage(bg,0,0,960,540);const x=S.mode==='free'?S.x:1250,y=S.mode==='free'?S.y:1120,h=pose==='seu'?425:pose==='ensuma'?250:181;await drawPhotoRabbit(ctx,im,x*.4,y*.4,h*.4,S.face,pose==='seu'?prefs.hat:'cap');if(S.disposed||!modal.open||S.modal!==kind||S.cameraToken!==token)return;await putPhoto(c.toDataURL('image/jpeg',.84),'ES MEU CONILL AS CAU');if(!S.disposed&&modal.open&&S.modal===kind&&S.cameraToken===token)openModal('album')}catch(e){if(modal.open&&S.modal===kind){let t=b.querySelector('.album-error');if(!t){t=document.createElement('p');t.className='album-error';b.append(t)}t.textContent=e.message==='limit'?'S’ÀLBUM ÉS PLE. ESBORRA UNA FOTO SI VOLS.':'NO S’HA POGUT DESAR ES RETRAT.'}}finally{delete b.dataset.saving;if(btn?.isConnected)btn.disabled=false}}
+async function saveCamera(){if(camera.busy||!camera.source||$('camera-save').disabled)return;const token=S.cameraToken;camera.busy=true;$('camera-save').disabled=true;try{await putPhoto($('camera-canvas').toDataURL('image/jpeg',.84),'JO I ES MEU CONILL');if(cameraActive(token))openModal('album')}catch(e){if(cameraActive(token)){camStatus(e.message==='limit'?'S’ÀLBUM ÉS PLE. ESBORRA UNA FOTO SI VOLS.':'NO S’HA POGUT DESAR SA FOTO.');$('camera-save').disabled=false;showPhotoRecovery();}}finally{if(cameraActive(token))camera.busy=false}}
+async function roomPhoto(){const token=++S.cameraToken,kind=S.modal,b=$('modal-body');if(b.dataset.saving==='1')return;b.dataset.saving='1';const btn=b.querySelector('[data-modal="photo"]');if(btn)btn.disabled=true;try{const bg=await loadImg($('background').getAttribute('href')),pose=S.mode==='free'?S.pose:'seu',im=await loadImg(pathArt(pose));const c=document.createElement('canvas');c.width=960;c.height=540;const ctx=c.getContext('2d');ctx.drawImage(bg,0,0,960,540);const x=S.mode==='free'?S.x:1250,y=S.mode==='free'?S.y:1120,h=pose==='seu'?425:pose==='ensuma'?250:181;await drawPhotoRabbit(ctx,im,x*.4,y*.4,h*.4,S.face,pose==='seu'?prefs.hat:'cap');if(S.disposed||!modal.open||S.modal!==kind||S.cameraToken!==token)return;await putPhoto(c.toDataURL('image/jpeg',.84),'ES MEU CONILL AS CAU');if(!S.disposed&&modal.open&&S.modal===kind&&S.cameraToken===token)openModal('album')}catch(e){if(modal.open&&S.modal===kind){let t=b.querySelector('.album-error');if(!t){t=document.createElement('p');t.className='album-error';b.append(t)}t.textContent=e.message==='limit'?'S’ÀLBUM ÉS PLE. ESBORRA UNA FOTO SI VOLS.':'NO S’HA POGUT DESAR ES RETRAT.';showPhotoRecovery();}}finally{delete b.dataset.saving;if(btn?.isConnected)btn.disabled=false}}
 
 function openModal(kind){stopCamera();resetGestures();endTrail();if(modal.open)modal.close();cancelActions();S.modal=kind;const b=$('modal-body');b.replaceChildren();const t=$('modal-title');
  if(kind==='profile'){t.textContent=prefs.chosen?'EL MEU CONILL':'QUIN CONILL T’AGRADA?';b.innerHTML=`<div class="choice-row">${['negre','blanc'].map(coat=>`<button class="coat-choice" data-coat="${coat}" aria-pressed="${coat===prefs.coat}"><img src="${pathArt('seu',coat)}" alt=""><span>${coat.toUpperCase()}</span></button>`).join('')}</div><div class="name-line"><label for="pet-name">COM LI VOLS DIR?</label><input id="pet-name" maxlength="20" autocomplete="off" placeholder="CONILLET"></div><p class="modal-copy">POTS CANVIAR DE CONILL SEMPRE QUE VULGUIS.</p><div class="modal-buttons"><button data-modal="photo">FEIM UN RETRAT</button><button data-modal="save-profile" class="primary">JUGAM!</button></div>`;$('pet-name').value=prefs.name}
@@ -172,12 +278,13 @@ function setupDraw(){const canvas=$('draw-canvas'),ctx=canvas.getContext('2d',{a
 }
 function saveProfile(){const inp=$('pet-name');if(inp)prefs.name=cleanName(inp.value);prefs.chosen=true;save();modal.close();say(storageFailed?'PODEM JUGAR, PERÒ NO S’HA POGUT DESAR ES NOM.':S.mode==='hidden'?'ON S’HA FICAT? CERCA SES ORELLES!':S.mode==='peek'?'T’HE TROBAT! DIGUES-LI VINE!':hello())}
 function modalAction(e){const btn=e.target.closest('button');if(!btn)return;
+ if(btn.dataset.photoFile){void conillPhotoFileAction(btn.dataset.photoFile);return;}
  if(btn.dataset.coat){prefs.coat=btn.dataset.coat;prefs.chosen=true;save();for(const a of modal.querySelectorAll('[data-coat]'))a.setAttribute('aria-pressed',String(a===btn));drawRabbit();if(S.mode!=='free')updatePeek();return}
  if(btn.dataset.tab){S.basketTab=btn.dataset.tab;renderBasket();return}
  if(btn.dataset.hat){prefs.hat=btn.dataset.hat;save();modal.close();makeFree();spark(S.x,S.y-290,'star',3);say(prefs.hat==='cap'?'JA NO DU CAP ADORN.':'QUIN ADORN MÉS GUAPO!');return}
  if(btn.dataset.food){modal.close();feed(btn.dataset.food);return}
  if(btn.dataset.toy){const k=btn.dataset.toy;modal.close();if(k==='ball'){if(!S.ball)ballToggle();else say('SA PILOTA JA ÉS AQUÍ!')}else if(k==='drawing'){S.toy=!S.toy;prefs.toyVisible=S.toy;save();toyPos();say(S.toy?'SA TEVA JUGUETA!':'HEM GUARDAT SA JUGUETA.')}else{S.extra=S.extra===k?null:k;toyPos();say(S.extra?'JUGAM AMB SA JUGUETA!':'HEM GUARDAT SA JUGUETA.')}return}
- if(btn.dataset.deletePhoto){const id=btn.dataset.deletePhoto;btn.disabled=true;deletePhoto(id).then(()=>{if(modal.open&&S.modal==='album')renderAlbum()}).catch(()=>{btn.disabled=false;say('NO S’HA POGUT ESBORRAR SA FOTO.')});return}
+ if(btn.dataset.deletePhoto){const id=btn.dataset.deletePhoto;btn.disabled=true;deletePhoto(id).then(()=>{if(modal.open&&S.modal==='album')renderAlbum()}).catch(()=>{btn.disabled=false;say('NO S’HA POGUT ESBORRAR SA FOTO.');if(modal.open&&S.modal==='album')showPhotoRecovery()});return}
  if(btn.dataset.cameraSide){if(camera.busy)return;camera.side=btn.dataset.cameraSide;updateCameraPreview();return}
  if(btn.dataset.cameraFrame){if(camera.busy)return;camera.frame=btn.dataset.cameraFrame==='1';updateCameraPreview();return}
  if(btn.dataset.ink!==undefined&&S.draftToy){S.draftToy.ink=COLORS[Number(btn.dataset.ink)];for(const a of modal.querySelectorAll('[data-ink]'))a.setAttribute('aria-pressed',String(a===btn));return}
@@ -206,7 +313,7 @@ function dispose(){stopCamera();clearInterval(idleTimer);S.disposed=true;resetGe
 function leave(kind){dispose();if(hosted){post(kind);return}location.href='../index.html'}
 async function preload(){const urls=['../imagenes/cau-conill-fons.webp'];for(const c of ['negre','blanc'])for(const p of ['seu','ensuma','dorm','cap'])urls.push(pathArt(p,c));const results=await Promise.allSettled(urls.map(async src=>{const img=new Image();img.src=src;await img.decode();if(!img.naturalWidth)throw Error(src);return img}));const bad=results.findIndex(r=>r.status==='rejected');if(bad>=0)throw Error(urls[bad]);}
 function visit(){prefs.visits++;save();const n=(prefs.visits-1)%5;S.mode='free';S.pose='seu';if(n===0||n===3){startHide(true)}else if(n===1){S.x=491;S.y=831;S.pose='dorm';drawRabbit();say('ES CONILL DESCANSA. TOCA’L PER SALUDAR-LO.')}else if(n===2){S.x=1260;S.y=1115;drawRabbit();say(hello())}else{S.x=1720;S.y=1090;S.pose='ensuma';S.face=-1;drawRabbit();say('HOLA, JA ETS AQUÍ!')}if(prefs.toy){S.toy=prefs.toyVisible;toyPos()}renderWater();updateGuide()}
-async function init(){bind();rainInit();show(rabbit,false,true);for(const id of ['ball','drawing-toy','gift','butterfly'])show($(id),false,true);$('load-note').hidden=false;try{await preload();if(S.disposed)return;S.ready=true;$('load-note').hidden=true;visit();post('ready');if(!prefs.chosen)openModal('profile')}catch(e){$('load-note').textContent='NO HEM POGUT OBRIR ES CAU. TORNA-HO A PROVAR.';say('POTS TORNAR ENRERE.');console.error('CONILL load:',e.message)}}
+async function init(){bind();rainInit();show(rabbit,false,true);for(const id of ['ball','drawing-toy','gift','butterfly'])show($(id),false,true);$('load-note').hidden=false;try{await preload();if(S.disposed)return;S.ready=true;$('load-note').hidden=true;visit();post('ready');if(photoSession.pending)void resumePhotoAfterReturn();else if(!prefs.chosen)openModal('profile')}catch(e){$('load-note').textContent='NO HEM POGUT OBRIR ES CAU. TORNA-HO A PROVAR.';say('POTS TORNAR ENRERE.');console.error('CONILL load:',e.message)}}
 const idleTimer=setInterval(()=>{if(!S.ready||S.disposed||document.hidden||modal.open||S.mode!=='free'||S.moving||S.pet||S.drag||S.trail||S.pose!=='seu'||timeouts.size||performance.now()-S.idleAt<13000)return;S.idleAt=performance.now();const phase=S.idlePhase++%3;if(phase===1){S.idleSniff=true;S.pose='ensuma';drawRabbit();rabbit.classList.add('nibbling');later(()=>{S.idleSniff=false;S.pose='seu';rabbit.classList.remove('nibbling');drawRabbit()},1400)}else if(phase===2&&!reduced.matches){const [x,y]=safe(S.x+(S.face===1?-55:55),S.y);pathMove([[x,y]],()=>{})}else{rabbit.classList.add('curious');later(()=>rabbit.classList.remove('curious'),1200)}},2000);
 init();
 })();
