@@ -80,10 +80,30 @@ function racopapaDiskPanel(){
   }catch(e){if(e.name!=='AbortError')racopapaSetStatus(e.message||'NO S’HA POGUT ENLLAÇAR EL FITXER.');}
   if(state.place==='racopapa')render();
  }
+ let racopapaRecords=null;
+ function racopapaRecordDisk(){return racopapaRecords||(racopapaRecords=makeUniversRecords(InventemModel));}
+ function racopapaSeedRecords(){return InventemModel.read(localStorage).records;}
+ function racopapaRecordPanel(){
+  const o=racopapaRecordDisk().info();
+  const status=o.loaded?(o.writable?'FITXER ACTIU':'FITXER EN LECTURA. REACTIVA EL PERMÍS.'):(o.enabled?'RECUPERA EL FITXER EXISTENT.':'ELS RECORDS ENCARA ES DESEN AL NAVEGADOR.');
+  const buttons=o.supported?((o.enabled?'':f2btn('CREA EL FITXER DE RECORDS','raco-record-create'))+f2btn('RECUPERA EL FITXER DE RECORDS','raco-record-open')+(o.handle&&!o.writable?f2btn('PERMET DESAR','raco-record-allow'):'')):'';
+  return '<section aria-label="Records al dispositiu"><h3>RECORDS A LA TAULETA</h3><p>'+status+'</p><p>Desa els records d’INVENTEM amb la seva foto. No inclou l’àlbum del Conill.</p>'+buttons+'</section>';
+ }
+ async function racopapaRecordAction(id){
+  if(!racopapaAdultOk())return;
+  const disk=racopapaRecordDisk();
+  try{
+   if(id==='raco-record-create')await disk.create(racopapaSeedRecords);
+   if(id==='raco-record-open')await disk.open(racopapaSeedRecords);
+   if(id==='raco-record-allow')await disk.allow();
+   racopapaSetStatus(disk.info().writable?'FITXER DE RECORDS ENLLAÇAT. JA POTS DESAR.':'FITXER DE RECORDS LLEGIT. ACTIVA EL PERMÍS PER DESAR.');
+  }catch(e){if(e.name!=='AbortError')racopapaSetStatus(e.message||'NO S’HA POGUT ENLLAÇAR EL FITXER.');}
+  if(state.place==='racopapa')render();
+ }
  function racopapaPanelScene(){
   const msg=strip(racopapa.status||'');
   const estrella=typeof racopapaEstrellaSectionHtml==='function'?racopapaEstrellaSectionHtml():'';
-  return f2Scene('EL RACÓ DE PAPA',`<p class="raco-lead">DESA I RECUPERA EL PROGRÉS DEL DISPOSITIU.</p><div class="raco-device-files">${racopapaDiskPanel()}${racopapaCreaturePanel()}${racopapaInventPanel()}</div>${estrella}<textarea id="raco-json" class="raco-textarea" rows="9" spellcheck="false" placeholder="Enganxa aquí el JSON de la còpia de seguretat..." aria-label="JSON de la còpia">${strip(racopapa.draft)}</textarea><label class="raco-check"><input type="checkbox" id="raco-replace-ok"> <span>ENTENC QUE SUBSTITUIRÉ TOTES LES DADES LOCALS DEL JOC</span></label>`,`<p id="raco-panel-msg" class="raco-msg" role="status">${msg}</p>`,f2btn('📤 EXPORTAR CÒPIA','raco-export')+f2btn('📥 FUSIONAR','raco-import-merge')+f2btn('⚠️ SUBSTITUIR TOT','raco-import-replace')+f2btn('SORTIR','raco-exit'),'mapa','raco-panel')
+  return f2Scene('EL RACÓ DE PAPA',`<p class="raco-lead">DESA I RECUPERA EL PROGRÉS DEL DISPOSITIU.</p><div class="raco-device-files">${racopapaDiskPanel()}${racopapaCreaturePanel()}${racopapaInventPanel()}${racopapaRecordPanel()}</div>${estrella}<textarea id="raco-json" class="raco-textarea" rows="9" spellcheck="false" placeholder="Enganxa aquí el JSON de la còpia de seguretat..." aria-label="JSON de la còpia">${strip(racopapa.draft)}</textarea><label class="raco-check"><input type="checkbox" id="raco-replace-ok"> <span>ENTENC QUE SUBSTITUIRÉ TOTES LES DADES LOCALS DEL JOC</span></label>`,`<p id="raco-panel-msg" class="raco-msg" role="status">${msg}</p>`,f2btn('📤 EXPORTAR CÒPIA','raco-export')+f2btn('📥 FUSIONAR','raco-import-merge')+f2btn('⚠️ SUBSTITUIR TOT','raco-import-replace')+f2btn('SORTIR','raco-exit'),'mapa','raco-panel')
 }
 
 function racopapaSetStatus(t){racopapa.status=String(t||'')}
@@ -157,6 +177,7 @@ action=function(id){
     case'raco-disk-create':case'raco-disk-open':case'raco-disk-allow':void racopapaDiskAction(id);return;
     case'raco-creature-create':case'raco-creature-open':case'raco-creature-allow':void racopapaCreatureAction(id);return;
     case'raco-invent-create':case'raco-invent-open':case'raco-invent-allow':void racopapaInventAction(id);return;
+    case'raco-record-create':case'raco-record-open':case'raco-record-allow':void racopapaRecordAction(id);return;
     case'raco-export':racopapaExport();render();return;
     case'raco-import-merge':racopapaImport('merge');render();return;
     case'raco-import-replace':racopapaImport('replace');render();return;
