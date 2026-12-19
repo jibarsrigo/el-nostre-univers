@@ -11,28 +11,28 @@ const TROC_PORTADA='troc-portada.webp';
 const NUS_PORTADA='nus-portada.webp';
 const BRUNA_PORTADA='bruna-portada.webp';
 const PIPA_PAGINES=[
- 'PIPA-PAGINAS-SIN-CUBIERTA-PARA-CURSOR/pipa-01-nomes-pagines.webp',
- 'PIPA-02-MATEIX-TAMANY-PER-CURSOR/pipa-02-mateix-tamany.webp',
- 'PIPA-8-PAGINAS-PARA-CURSOR/PIPA-PAGINAS-SIN-CUBIERTA-PARA-CURSOR/pipa-03-nomes-pagines.webp',
- 'PIPA-8-PAGINAS-PARA-CURSOR/PIPA-PAGINAS-SIN-CUBIERTA-PARA-CURSOR/pipa-04-nomes-pagines.webp',
- 'PIPA-8-PAGINAS-PARA-CURSOR/PIPA-PAGINAS-SIN-CUBIERTA-PARA-CURSOR/pipa-05-nomes-pagines.webp',
- 'PIPA-8-PAGINAS-PARA-CURSOR/PIPA-PAGINAS-SIN-CUBIERTA-PARA-CURSOR/pipa-06-nomes-pagines.webp',
- 'PIPA-8-PAGINAS-PARA-CURSOR/PIPA-PAGINAS-SIN-CUBIERTA-PARA-CURSOR/pipa-07-nomes-pagines.webp',
- 'PIPA-8-PAGINAS-PARA-CURSOR/PIPA-PAGINAS-SIN-CUBIERTA-PARA-CURSOR/pipa-08-nomes-pagines.webp'
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/pipa-01-nomes-pagines.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/pipa-02-mateix-tamany.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/pipa-03-nomes-pagines.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/pipa-04-nomes-pagines.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/pipa-05-nomes-pagines.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/pipa-06-nomes-pagines.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/pipa-07-nomes-pagines.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/pipa-08-nomes-pagines.webp'
 ];
 const SOPAR_PAGINES=[
- {src:'sopar-01-nomes-pagines.webp'},
- {src:'sopar-02-nomes-pagines.webp',solapa:{text:"GELAT DE CERA D'ORELLA!",x:30,y:60,w:16,h:26}},
- {src:'sopar-03-nomes-pagines.webp',solapa:{text:"QUI L'HA AGAFAT?",x:70,y:56,w:13,h:14}},
- {src:'sopar-04-nomes-pagines.webp',solapa:{text:'NOMÉS ERA SOPA!',x:11,y:38,w:15,h:16}},
- {src:'sopar-05-nomes-pagines.webp'},
- {src:'sopar-06-nomes-pagines.webp'},
- {src:'sopar-07-nomes-pagines.webp'},
- {src:'sopar-08-nomes-pagines.webp'},
- {src:'sopar-09-nomes-pagines.webp'},
- {src:'sopar-10-nomes-pagines.webp'},
- {src:'sopar-11-nomes-pagines.webp',solapa:{text:"ME L'HE BEGUT!",x:28,y:73,w:16,h:11}},
- {src:'sopar-12-nomes-pagines.webp'}
+ {src:'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/sopar-01-nomes-pagines.webp'},
+ {src:'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/sopar-02-nomes-pagines.webp',solapa:{text:"GELAT DE CERA D'ORELLA!",x:30,y:60,w:16,h:26}},
+ {src:'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/sopar-03-nomes-pagines.webp',solapa:{text:"QUI L'HA AGAFAT?",x:70,y:56,w:13,h:14}},
+ {src:'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/sopar-04-nomes-pagines.webp',solapa:{text:'NOMÉS ERA SOPA!',x:11,y:38,w:15,h:16}},
+ {src:'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/sopar-05-nomes-pagines.webp'},
+ {src:'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/sopar-06-nomes-pagines.webp'},
+ {src:'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/sopar-07-nomes-pagines.webp'},
+ {src:'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/sopar-08-nomes-pagines.webp'},
+ {src:'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/sopar-09-nomes-pagines.webp'},
+ {src:'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/sopar-10-nomes-pagines.webp'},
+ {src:'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/sopar-11-nomes-pagines.webp',solapa:{text:"ME L'HE BEGUT!",x:28,y:73,w:16,h:11}},
+ {src:'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/sopar-12-nomes-pagines.webp'}
 ];
 const BOSC_PAGINES=[
  'bosc-01-nomes-pagines.webp',
@@ -63,18 +63,18 @@ const BOIRA_PAGINES=[
  'boira-12-nomes-pagines.webp'
 ];
 const TROC_PAGINES=[
- 'troc-01-amb-lletres.webp',
- 'troc-02-amb-lletres.webp',
- 'troc-03-amb-lletres.webp',
- 'troc-04-amb-lletres.webp',
- 'troc-05-amb-lletres.webp',
- 'troc-06-amb-lletres.webp',
- 'troc-07-amb-lletres.webp',
- 'troc-08-amb-lletres.webp',
- 'troc-09-amb-lletres.webp',
- 'troc-10-amb-lletres.webp',
- 'troc-11-amb-lletres.webp',
- 'troc-12-amb-lletres.webp'
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/troc-01-amb-lletres.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/troc-02-amb-lletres.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/troc-03-amb-lletres.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/troc-04-amb-lletres.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/troc-05-amb-lletres.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/troc-06-amb-lletres.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/troc-07-amb-lletres.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/troc-08-amb-lletres.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/troc-09-amb-lletres.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/troc-10-amb-lletres.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/troc-11-amb-lletres.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/troc-12-amb-lletres.webp'
 ];
 const NUS_PAGINES=[
  'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/nus-01-amb-lletres.webp',
@@ -91,18 +91,18 @@ const NUS_PAGINES=[
  'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/nus-12-amb-lletres.webp'
 ];
 const BRUNA_PAGINES=[
- 'bruna-01-nomes-pagines.webp',
- 'bruna-02-nomes-pagines.webp',
- 'bruna-03-nomes-pagines.webp',
- 'bruna-04-nomes-pagines.webp',
- 'bruna-05-nomes-pagines.webp',
- 'bruna-06-nomes-pagines.webp',
- 'bruna-07-nomes-pagines.webp',
- 'bruna-08-nomes-pagines.webp',
- 'bruna-09-nomes-pagines.webp',
- 'bruna-10-nomes-pagines.webp',
- 'bruna-11-nomes-pagines.webp',
- 'bruna-12-nomes-pagines.webp'
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/bruna-01-nomes-pagines.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/bruna-02-nomes-pagines.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/bruna-03-nomes-pagines.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/bruna-04-nomes-pagines.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/bruna-05-nomes-pagines.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/bruna-06-nomes-pagines.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/bruna-07-nomes-pagines.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/bruna-08-nomes-pagines.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/bruna-09-nomes-pagines.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/bruna-10-nomes-pagines.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/bruna-11-nomes-pagines.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/bruna-12-nomes-pagines.webp'
 ];
 const SHELF=[
  ['sopar','EL SOPAR DELS EMBULLS',340,228,592,547],
