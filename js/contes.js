@@ -77,18 +77,18 @@ const TROC_PAGINES=[
  'troc-12-amb-lletres.webp'
 ];
 const NUS_PAGINES=[
- 'nus-01-amb-lletres.webp',
- 'nus-02-amb-lletres.webp',
- 'nus-03-amb-lletres.webp',
- 'nus-04-amb-lletres.webp',
- 'nus-05-amb-lletres.webp',
- 'nus-06-amb-lletres.webp',
- 'nus-07-amb-lletres.webp',
- 'nus-08-amb-lletres.webp',
- 'nus-09-amb-lletres.webp',
- 'nus-10-amb-lletres.webp',
- 'nus-11-amb-lletres.webp',
- 'nus-12-amb-lletres.webp'
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/nus-01-amb-lletres.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/nus-02-amb-lletres.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/nus-03-amb-lletres.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/nus-04-amb-lletres.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/nus-05-amb-lletres.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/nus-06-amb-lletres.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/nus-07-amb-lletres.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/nus-08-amb-lletres.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/nus-09-amb-lletres.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/nus-10-amb-lletres.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/nus-11-amb-lletres.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/nus-12-amb-lletres.webp'
 ];
 const BRUNA_PAGINES=[
  'bruna-01-nomes-pagines.webp',
