@@ -460,3 +460,12 @@
 #app :is(.bm-scene--amaga,.bm-scene--disbarats) .f2-actions:empty{display:none}
 
 #app .bm-scene--amaga .bm-cartela--advance{animation:none;touch-action:manipulation;box-shadow:0 0 16px #f8cb6788}
+
+/* Finestra del taller i cofre abans d'obrir-lo */
+.access02-art .ac03-map {
+ height:100%;width:auto;max-width:100%;border-radius:16px;
+ outline:2px solid #efca7b;outline-offset:1px;
+}
+.ac03-lock {display:flex;align-items:center;justify-content:center;height:100%;gap:3%}
+.ac03-lock img {height:100%;max-width:48vw}
+.access02-art .ac03-lock img+img {height:76%;max-width:30vw;filter:brightness(1.25) drop-shadow(0 0 10px #ffe599ad)}
