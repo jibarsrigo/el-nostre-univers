@@ -243,6 +243,10 @@
 #mussol-book .mussol-book-sections button { min-width:0; }
 #mussol-book [aria-pressed="true"] { background:#edc879; color:#41271b; border-color:#795332; }
 #mussol-book-list { position:absolute; inset:25% 15% 28% 55%; overflow:auto; overscroll-behavior:contain; padding:3px; }
+#mussol-book .mussol-book-item { display:grid; grid-template-columns:minmax(0,1fr) 44px; align-items:center; gap:6px; }
+#mussol-book .mussol-book-item-text { overflow-wrap:anywhere; }
+#mussol-book .mussol-book-unfavorite { width:44px; min-width:44px; height:44px; min-height:44px; padding:0; border-radius:50%; font-size:24px; color:#80520e; background:#fff0c1; }
+#mussol-book .mussol-book-error { margin:0 0 7px; color:#642120; background:#fff7e2; padding:6px; border-radius:8px; }
 #mussol-book .mussol-book-item,#mussol-book .mussol-book-empty { margin:0 0 7px; padding:9px 10px; border:1px solid #b98c535f; border-radius:10px; background:#fff7e2c9; font:700 clamp(13px,1.85cqw,24px)/1.35 Georgia,serif; color:#3c2920; }
 @media (orientation:portrait) and (max-width:620px) {
   .mussol-book-scene { width:100%; min-height:min(67dvh,520px); background-size:cover; background-position:center; }

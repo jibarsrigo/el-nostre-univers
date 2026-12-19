@@ -140,8 +140,22 @@ function estrellaPaintFavorite(button,id){
   button.setAttribute('aria-label',selected?'Llevar de favorits':'Guardar com a favorit');
   button.textContent=selected?'★':'☆';
 }
+window.nostrePadrinaFavoriteEntries=function(){
+  return estrellaReadFavorites().slice().reverse().map(id=>({id,text:estrellaCatalog.get(id).text}));
+};
 window.nostrePadrinaFavoriteMessages=function(){
-  return estrellaReadFavorites().slice().reverse().map(id=>estrellaCatalog.get(id).text);
+  return window.nostrePadrinaFavoriteEntries().map(entry=>entry.text);
+};
+window.nostreRemovePadrinaFavorite=function(id){
+  if(!estrellaCatalog.has(id))return false;
+  try{
+    const ids=JSON.parse(localStorage.getItem(ESTRELLA_FAVORITS_LS)||'[]');
+    if(!Array.isArray(ids))return false;
+    const next=ids.filter(i=>i!==id);
+    if(next.length!==ids.length)localStorage.setItem(ESTRELLA_FAVORITS_LS,JSON.stringify(next));
+    estrellaFavorites=null;
+    return true;
+  }catch{return false;}
 };
 window.addEventListener('storage',e=>{
   if(e.key===ESTRELLA_ROTACIO_LS||e.key===null)estrellaRotation=null;

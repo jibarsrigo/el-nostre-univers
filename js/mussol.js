@@ -125,8 +125,8 @@
 
   function padrinaBookItems() {
     try {
-      const entries = window.nostrePadrinaFavoriteMessages?.();
-      if (Array.isArray(entries)) return entries.filter(text => typeof text === 'string' && text.trim()).slice(0, 100).map(text => ({text}));
+      const entries = window.nostrePadrinaFavoriteEntries?.();
+      if (Array.isArray(entries)) return entries.filter(entry => typeof entry?.id === 'string' && typeof entry.text === 'string' && entry.text.trim()).slice(0, 100);
     } catch {}
     return [];
   }
@@ -148,13 +148,59 @@
         ? 'Aquí trobaràs els missatges de la Padrina que marquis amb una estrella.'
         : 'Toca l’estrella d’un secret del mussol i el trobaràs aquí.';
       list.append(empty);
-    } else for (const card of items) {
-      const p = document.createElement('p');
-      p.className = 'mussol-book-item';
+    } else for (const [index, card] of items.entries()) {
+      const row = document.createElement('div');
+      row.className = 'mussol-book-item';
+      const p = document.createElement('span');
+      p.className = 'mussol-book-item-text';
       p.textContent = card.text;
-      list.append(p);
+      const star = document.createElement('button');
+      star.type = 'button';
+      star.className = 'mussol-book-unfavorite';
+      star.title = 'Treu dels favorits';
+      star.setAttribute('aria-label', 'Treu dels favorits: ' + card.text);
+      star.textContent = '★';
+      star.addEventListener('click', () => removeBookFavorite(card.id, index, row));
+      row.append(p, star);
+      list.append(row);
     }
     list.scrollTop = 0;
+  }
+
+  function removeBookFavorite(id, index, row) {
+    const list = $('mussol-book-list');
+    let ok;
+    if (bookWorld === 'P') {
+      ok = window.nostreRemovePadrinaFavorite?.(id);
+    } else {
+      try {
+        const raw = JSON.parse(localStorage.getItem(KEY) || 'null');
+        const stored = S.normalize(raw);
+        if (!stored.favorites.includes(id)) ok = true;
+        else {
+          const next = S.favorite(stored, id, false);
+          localStorage.setItem(KEY, JSON.stringify(next));
+          mussolState = next;
+          storageOK = true;
+          ok = true;
+        }
+      } catch { ok = false; }
+    }
+    if (!ok) {
+      list.querySelector('.mussol-book-error')?.remove();
+      const error = document.createElement('p');
+      error.className = 'mussol-book-error';
+      error.setAttribute('role', 'status');
+      error.textContent = 'No s’ha pogut treure el favorit. Torna-ho a provar.';
+      row.after(error);
+      error.scrollIntoView({block:'nearest'});
+      return;
+    }
+    const offset = list.scrollTop;
+    renderBook();
+    list.scrollTop = offset;
+    const buttons = list.querySelectorAll('.mussol-book-unfavorite');
+    (buttons[Math.min(index, buttons.length - 1)] || list).focus({preventScroll:true});
   }
 
   function openBook(world) {
@@ -165,14 +211,19 @@
       dialog.id = 'mussol-book';
       dialog.setAttribute('aria-labelledby', 'mussol-book-title');
       dialog.innerHTML = `<div class="mussol-book-scene"><header><h2 id="mussol-book-title">El meu llibre</h2><button class="mussol-book-close" type="button" aria-label="Tancar el llibre" autofocus>×</button></header>
-<div class="mussol-book-sections" role="group" aria-label="Mussols"><button type="button" data-book-world="L">Llegim</button><button type="button" data-book-world="I">Investiguem</button><button type="button" data-book-world="P">La Padrina</button></div>
+<div class="mussol-book-sections" role="group" aria-label="Seccions de favorits"><button type="button" data-book-world="L">Llegim</button><button type="button" data-book-world="I">Investiguem</button><button type="button" data-book-world="P">La Padrina</button></div>
 <div class="mussol-book-list" id="mussol-book-list" tabindex="0" aria-label="Secrets preferits" aria-live="polite"></div></div>`;
       dialog.querySelector('.mussol-book-close').addEventListener('click', () => dialog.close());
       for (const button of dialog.querySelectorAll('[data-book-world]')) {
         button.addEventListener('click', () => { bookWorld = button.dataset.bookWorld; renderBook(); });
       }
       document.body.append(dialog);
-      window.addEventListener('storage', event => { if (dialog.open && event.key === KEY) renderBook(); });
+      window.addEventListener('storage', event => {
+        if (dialog.open && (event.key === KEY || event.key === 'nostre-padrina-favorits-v1' || event.key === null)) {
+          // The Padrina's own storage listener invalidates its cache first.
+          setTimeout(() => { if (dialog.open) renderBook(); }, 0);
+        }
+      });
     }
     bookWorld = world;
     if (!dialog.open) dialog.showModal();
