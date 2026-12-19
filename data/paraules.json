@@ -25,6 +25,21 @@
     { "word": "CULLERA", "img": "imagenes/univers-assets/obj-cullera-daurada.webp" },
     { "word": "BOMBETA", "img": "imagenes/univers-assets/obj-bombeta-llum.webp" },
     { "word": "ESTRELLA", "img": "imagenes/univers-assets/obj-estrella-fil.webp" },
-    { "word": "PASTANAGA", "img": "imagenes/univers-assets/obj-pastanaga.webp" }
+    { "word": "PASTANAGA", "img": "imagenes/univers-assets/obj-pastanaga.webp" },
+    { "word": "CONILL", "img": "imagenes/personatges/personatge-conill.webp" },
+    { "word": "CLAU", "img": "imagenes/univers-assets/obj-clau-cofre-biblioteca.webp" },
+    { "word": "PANY", "img": "imagenes/univers-assets/obj-pany-cofre-biblioteca.webp" },
+    { "word": "PASTISSET", "img": "imagenes/univers-assets/obj-pastisset.webp" },
+    { "word": "MAGDALENA", "img": "imagenes/univers-assets/obj-magdalena.webp" },
+    { "word": "ANEGUET", "img": "imagenes/univers-assets/obj-aneguet-goma.webp" },
+    { "word": "BARRET", "img": "imagenes/jocs-pocio/jocs-pocio-barret.png" },
+    { "word": "BOLET", "img": "imagenes/bola-magica/disbarat-2-obj-bolet.webp" },
+    { "word": "PEIX", "img": "imagenes/bola-magica/disbarat-3-obj-peix.webp" },
+    { "word": "GLOBUS", "img": "imagenes/bola-magica/disbarat-3-obj-globus.webp" },
+    { "word": "LUPA", "img": "imagenes/jocs-ombres/jocs-ombres-lupa-prop.webp" },
+    { "word": "FLOR", "img": "imagenes/jocs-cartes/carta-flor-cara.webp" },
+    { "word": "LLUNA", "img": "imagenes/jocs-cartes/carta-lluna-cara.webp" },
+    { "word": "MONSTRE", "img": "imagenes/personatges/personatge-monstret.webp" },
+    { "word": "CLAUER", "img": "imagenes/univers-assets/obj-clauer-misterios.webp" }
   ]
 }

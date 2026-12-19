@@ -63,7 +63,7 @@ const NAV_PARENT={
   bibForestCabin:'libraryForest',
   bibForestBird:'libraryForest',
   bibForestWater:'libraryForest',
-  jocsPocio:'workshop',
+  jocsPocio:'bolaMagicaHub',
   jocsTraductorMagic:'library',
   jocsQuinaCarta:'quinaCartaHub',
   jocsQuinaCartaManca:'quinaCartaHub',

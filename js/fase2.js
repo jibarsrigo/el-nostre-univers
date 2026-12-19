@@ -193,19 +193,142 @@ function ensurePairsReady(cb){if(typeof ensurePersonatges==='function'){ensurePe
 function pairCardFace(val){const meta=typeof jocsPairMeta==='function'?jocsPairMeta(val):null;const front=meta?`<img class="f2-card-img" src="${meta.img}" alt="" draggable="false"><span class="f2-card-name">${strip(meta.label)}</span>`:`<span class="f2-card-emoji">${val}</span>`;return `<span class="f2-card-inner"><span class="f2-card-face f2-card-back" aria-hidden="true">${PAIRS_STAR}</span><span class="f2-card-face f2-card-front" aria-hidden="true">${front}</span></span>`}
 function pairsScene(){if(!jocs.personatges){ensurePairsReady(()=>{if(state.place==='pairs')render()});return f2Scene('CARTES DE L’UNIVERS','<p class="conte-wait">CARREGANT...</p>','',f2back(),'torre','f2-pairs')}if(typeof jocsCartesEnsureAdventure==='function')jocsCartesEnsureAdventure();const inGa=!!(f2.granMissio?.activitatId==='cartes');if(!inGa&&typeof cartesNeedsPrep==='function'&&cartesNeedsPrep()){const pj=jocs.personatges||{},head=strip(pj.title||'CARTES DE L\'UNIVERS').toUpperCase();const inner=typeof cartesReadyHtml==='function'?cartesReadyHtml():'';const cls=typeof cartesPairsSceneCls==='function'?cartesPairsSceneCls(inGa,true):'f2-pairs f2-pairs--prep';return universVidrePrepScene(head,inner,'torre',cls)} if(!f2.match.length)setupPairs();const t=typeof jocsPairTexts==='function'?jocsPairTexts():{},anim=f2.pairsAnim||{},total=f2.match.length/2,got=(f2.matched||[]).length/2,done=total>0&&got===total;f2.pairsAnim={};const cards=f2.match.map((em,i)=>{const matched=f2.matched?.includes(i),revealed=matched||f2.flipped.includes(i);const label=revealed&&(typeof jocsPairMeta==='function'?jocsPairMeta(em)?.label:em)||'Carta amagada';const cls=['f2-card',revealed?'revealed':'',matched?'f2-card--matched':'',anim.flip?.includes(i)?'f2-card--flip':'',anim.unflip?.includes(i)?'f2-card--unflip':'',anim.match?.includes(i)?'f2-card--pop':''].filter(Boolean).join(' ');return `<button type="button" class="${cls}" data-card="${i}" aria-label="${strip(label)}" ${revealed?'disabled':''}>${pairCardFace(em)}</button>`}).join('');const levels=typeof jocsPairLevels==='function'?jocsPairLevels():[],lvlIdx=typeof jocsPairLevelIndex==='function'?jocsPairLevelIndex():0,grid=pairsGridLayout(lvlIdx),dense=lvlIdx>=2;const maxUnl=typeof jocsPairLevelUnlocked==='function'?jocsPairLevelUnlocked():levels.length-1;const lvl=!inGa&&levels.length?`<div class="f2-pairs-levels" role="group" aria-label="Nivell">${levels.map((l,i)=>i>maxUnl?'':`<button type="button" class="f2-btn f2-pairs-level${i===lvlIdx?' f2-pairs-level--on':''}" data-action="pairs-level-${i}" aria-pressed="${i===lvlIdx}" aria-label="Nivell ${i+1}, ${strip(l.label)}">NIVELL ${i+1}</button>`).join('')}</div>`:'';const stars=`<div class="f2-pairs-stars" aria-hidden="true">${Array.from({length:total},(_,i)=>`<span class="f2-pairs-star${i<got?' on':''}">${PAIRS_STAR}</span>`).join('')}</div>`;const progress=strip((t.progress||'{n} DE {t} PARELLES').replace('{n}',got).replace('{t}',total));const partyBtns=done&&typeof cartesPartyBtnsHtml==='function'?cartesPartyBtnsHtml(lvlIdx):'';const party=done?(inGa&&typeof gaMissioVictoryHtml==='function'?`<div class="f2-pairs-party f2-pairs-party--gran-missio">${gaMissioVictoryHtml('JA HAS TROBAT LES PARELLES!')}</div>`:inGa?`<div class="f2-pairs-party f2-pairs-party--gran-missio" role="region"><div class="cartes-party-card cartes-party-card--gran-missio"><span class="ga-sobre-star f2-pairs-party-star" aria-hidden="true">${PAIRS_STAR}</span><p class="cartes-party-title">MISSIÓ FETA!</p><p class="cartes-party-sub">JA HAS TROBAT LES PARELLES!</p>${partyBtns||''}</div></div>`:(typeof jocsPairPartyHtml==='function'?jocsPairPartyHtml(lvlIdx,partyBtns):'')):'';const caption=done?'':`${stars}<p>${progress}</p><small>${strip(t.hint||'TROBA DUES CARTES IGUALS!')}</small>`;const novaTxt=strip(t.novaAventuraBtn||'✨ NOVA AVENTURA');const actions=done?'':inGa?'':f2btn('↻ TORNA A JUGAR','reset-pairs')+f2btn(novaTxt,'pairs-nova-aventura')+f2back();const board=`<div class="f2-pairs-board${dense?' f2-pairs-board--dense':''}${done?' f2-pairs-board--won':''}"><div class="f2-cards f2-cards--contes" style="--cols:${grid.cols};--rows:${grid.rows}">${cards}</div>${party}</div>`;const compact=done&&!inGa,prep=compact||(!inGa&&typeof cartesNeedsPrep==='function'&&cartesNeedsPrep()),pairCls=`${typeof cartesPairsSceneCls==='function'?cartesPairsSceneCls(inGa,prep):`f2-pairs${inGa?' f2-pairs--gran-missio':''}`}${done?' f2-pairs--won':''}`,headTitle=inGa?'CARTES · LA GRAN AVENTURA':(compact?'':'CARTES DE L’UNIVERS');return f2Scene(headTitle,`${done?'':lvl}${board}`,caption,actions,'torre',pairCls)}
 function clickCard(i){if(f2.busy||f2.flipped.includes(i)||f2.matched?.includes(i))return;f2.flipped.push(i);f2.pairsAnim={flip:[i]};const visible=f2.flipped.filter(k=>!f2.matched?.includes(k));if(visible.length===2){const [a,b]=visible;f2.attempts++;if(f2.match[a]===f2.match[b]){f2.matched=[...(f2.matched||[]),a,b];f2.pairsAnim.match=[a,b];if(f2.matched.length===f2.match.length){const gm=f2.granMissio,detail={sessionId:f2.sessionId,nivell:pairsNivellActual()};if(gm?.activitatId==='cartes'){detail.mode='missio';detail.missioId=gm.missioId}if(typeof activitatCompleta==='function')activitatCompleta('cartes',detail);else remember('pairs');if(typeof jocsCartesOnWin==='function')jocsCartesOnWin()}}else{f2.busy=true;render();f2.pairsTimer=setTimeout(()=>{f2.pairsTimer=0;f2.flipped=f2.flipped.filter(k=>k!==a&&k!==b);f2.busy=false;f2.pairsAnim={unflip:[a,b]};if(state.place==='pairs')render()},1500);return}}render()}
-const PARAULES_URL='data/paraules.json';let wordsRecent=[];
+// MILLORA-ACCESSOS-02: presentació comuna, sense iniciar la partida.
+function access02Scene(title,bg,preview,hint,start,close){
+ const body=`<div class="dif-ready"><div class="dif-ready-card">
+  <div class="access02-art" aria-hidden="true">${preview}</div>
+  ${universNavGuide(hint)}
+  <button type="button" class="f2-btn ombres-level-btn ombres-level-btn--primary" data-action="${start}">COMENÇAR</button>
+ </div></div>`;
+ return universVidrePrepScene(title,body,bg,'access02',close);
+}
+function wordsPrep(){
+ const e=wordsCfg().eater,cat=wordsCfg().words.find(x=>x.word==='GAT');
+ const preview=`<div class="access02-troc"><img src="${strip(e.img)}" alt="">
+ <div>${`<img src="${strip(e.treat)}" alt="">`.repeat(3)}</div></div>
+ <div class="access02-clue"><img src="${strip(cat?.img||'imagenes/personatges/personatge-gat.webp')}" alt="">
+ <div><b>G</b><b>?</b><b>T</b></div></div>`;
+ return access02Scene('PARAULES SECRETES','torre',preview,
+  'TRIA LLETRES I ENDEVINA SA PARAULA ABANS QUE EN TROC ES MENGI TOTES SES MAGDALENES!',
+  'words-begin','end-words');
+}
+function wordsFinish(){
+ if(f2.wg?.stars)remember('words');
+ f2.wg=null;
+}
+const PARAULES_URL='data/paraules.json?v=34r4';let wordsRecent=[];
 function ensureParaules(cb){if(f2.paraules)return cb();if(f2.paraulesLoad){f2.paraulesLoad.then(cb);return}f2.paraulesLoad=fetch(PARAULES_URL).then(r=>r.json()).then(d=>{f2.paraules=d;cb()}).catch(()=>{notify('NO PUC CARREGAR LES PARAULES');cb()})}
 function wordsCfg(){return f2.paraules||{words:[]}}
 function wordsMax(){return wordsCfg().maxErrors||6}
 function wordsPick(n){const all=wordsCfg().words||[],fresh=all.filter(w=>!wordsRecent.includes(w.word)),pool=[...(fresh.length>=n?fresh:all)];for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}const pick=pool.slice(0,n);wordsRecent=[...wordsRecent,...pick.map(w=>w.word)].slice(-Math.max(0,all.length-n));return pick}
 function setupWords(){f2.wg={list:wordsPick(wordsCfg().perSession||3),idx:0,stars:0,found:[],done:false};setupWord()}
-function setupWord(){const e=f2.wg?.list[f2.wg.idx];f2.word=e?.word||'';f2.wordImg=e?.img||'';f2.letters=new Set()}
+function setupWord(){const e=f2.wg?.list[f2.wg.idx];f2.word=e?.word||'';f2.wordImg=e?.img||'';f2.wg.hint=false;f2.wg.suggested='';f2.wg.bites=[];f2.letters=new Set()}
 function wordsState(){const uniq=[...new Set(f2.word)],hits=uniq.filter(x=>f2.letters.has(x)).length,missed=[...f2.letters].filter(x=>!f2.word.includes(x)).length;return {missed,won:uniq.length>0&&hits===uniq.length,lost:missed>=wordsMax(),reveal:uniq.length?hits/uniq.length:0}}
-function wordsGuess(l){const st=wordsState();if(f2.letters.has(l)||st.won||st.lost)return;f2.letters.add(l);if(wordsState().won){f2.wg.stars++;f2.wg.found.push(f2.word)}}
+function wordsGuess(l){const st=wordsState();if(f2.letters.has(l)||st.won||st.lost)return;f2.letters.add(l);
+ if(!f2.word.includes(l))f2.wg.bites.push(performance.now());
+ if(wordsState().won){f2.wg.stars++;f2.wg.found.push(f2.word)}}
 function wordsStarsHtml(){const n=f2.wg.list.length;return `<div class="w-stars" aria-label="${f2.wg.stars} de ${n} estrelles">${[...Array(n)].map((_,i)=>`<span class="w-star${i<f2.wg.stars?' w-star--on':''}">★</span>`).join('')}</div>`}
+// El teclat es torna a crear a cada toc. Repren només els mossets en curs.
+function wordsBites(){
+ const bites=f2.wg?.bites, now=performance.now(), duration=1050;
+ if(!bites?.length||now-bites[bites.length-1]>=duration||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const box=app.querySelector('.w-playing .w-eater');
+ if(!box?.animate)return;
+ const troc=box.querySelector('.w-eater-char'), treats=box.querySelectorAll('.w-treat');
+ box.style.position='relative';
+ const size=troc.offsetWidth, x=troc.offsetLeft+size*.57, y=troc.offsetTop+troc.offsetHeight*.55;
+ function play(node,frames,age,ms=duration){
+  const a=node.animate(frames,{duration:ms,easing:'linear',fill:node===troc?'none':'forwards'});
+  a.currentTime=age;
+  if(node!==troc)a.onfinish=()=>node.remove();
+ }
+ bites.forEach((start,i)=>{
+  const age=now-start;
+  if(age>=duration)return;
+  const snack=treats[treats.length-1-i],w=snack.offsetWidth,h=snack.offsetHeight;
+  const dx=snack.offsetLeft+w/2-x,dy=snack.offsetTop+h/2-y;
+  function sprite(tag){
+   const el=document.createElement(tag);
+   el.setAttribute('aria-hidden','true');
+   el.style.cssText=`position:absolute;pointer-events:none;left:${x}px;top:${y}px;z-index:2`;
+   return el;
+  }
+  if(age<620){
+   const cake=sprite('img');
+   cake.src=snack.src;
+   cake.style.width=w+'px';cake.style.height=h+'px';
+   box.append(cake);
+   const pose=(offset,a,b,r,k)=>({offset,transform:`translate(-50%,-50%) translate(${a}px,${b}px) rotate(${r}deg) scale(${k})`});
+   play(cake,[pose(0,dx,dy,0,1),pose(.15,dx,dy-6,12,1.18),
+    pose(.44,dx*.58,-size*.39,-12,1.08),pose(.62,dx*.28,-size*.32,-28,1.04),
+    pose(.8,0,0,-45,.94),pose(.9,0,0,-48,.78),pose(1,0,0,-50,0)],age,620);
+  }
+  for(const [a,b] of [[-.35,-.19],[.32,-.27],[.43,.04],[-.26,.15],[.19,.21]]){
+   const crumb=sprite('span');
+   Object.assign(crumb.style,{width:'6px',height:'6px',borderRadius:'50%',background:'#ffda74',boxShadow:'0 0 5px #ffae32'});
+   box.append(crumb);
+   play(crumb,[{opacity:0},{offset:.53,opacity:0,transform:'translate(0,0)'},{offset:.72,opacity:1,transform:`translate(${a*size}px,${b*size}px)`},{opacity:0,transform:`translate(${a*size*1.25}px,${(b+.22)*size}px)`}],age);
+  }
+ });
+ const age=now-bites[bites.length-1];
+ play(troc,[{transform:'none'},{offset:.32,transform:'rotate(7deg) scale(1.05)'},{offset:.49,transform:'scale(1.06,1.12)'},{offset:.59,transform:'scale(1.14,.83)'},{offset:.7,transform:'scale(.96,1.07)'},{offset:.82,transform:'scale(1.07,.93)'},{transform:'none'}],age);
+}
 function wordsEaterHtml(missed){const e=wordsCfg().eater||{},max=wordsMax();return `<div class="w-eater"><img class="w-eater-char" src="${strip(e.img||'')}" alt="${strip(e.name||'')}" draggable="false"><div class="w-treats" aria-label="${max-missed} magdalenes">${[...Array(max)].map((_,i)=>`<img class="w-treat${i>=max-missed?' w-treat--eaten':''}" src="${strip(e.treat||'')}" alt="" draggable="false">`).join('')}</div></div>`}
-function wordsDoneScene(){const wg=f2.wg,e=wordsCfg().eater||{};const found=wg.list.map(w=>`<figure class="w-done-word${wg.found.includes(w.word)?'':' w-done-word--missed'}"><img src="${strip(w.img)}" alt="" draggable="false"><figcaption>${strip(w.word)}</figcaption></figure>`).join('');return f2Scene('PARAULES SECRETES',`<div class="w-done"><img class="w-done-char" src="${strip(e.img||'')}" alt="${strip(e.name||'')}" draggable="false"><div class="w-done-body"><h3 class="w-done-title">HAS TROBAT ${wg.stars} DE ${wg.list.length} PARAULES!</h3>${wordsStarsHtml()}<div class="w-done-words">${found}</div></div></div>`,'',f2btn('↻ TORNA A JUGAR','reset-word')+f2btn('↩ TORNAR A LA TORRE','end-words'),'torre','f2-words')}
-function wordsScene(){if(!f2.paraules){ensureParaules(()=>{if(state.place==='words')render()});return f2Scene('PARAULES SECRETES','<p class="conte-wait">CARREGANT...</p>','',f2btn('↩ TORNAR A LA TORRE','end-words'),'torre','f2-words')}if(!f2.wg)setupWords();if(f2.wg.done)return wordsDoneScene();const {missed,won,lost,reveal}=wordsState(),over=won||lost,e=wordsCfg().eater||{},last=f2.wg.idx>=f2.wg.list.length-1;const slots=[...f2.word].map(x=>`<span class="f2-letter${lost&&!f2.letters.has(x)?' f2-letter--shown':''}">${f2.letters.has(x)||lost?x:'_'}</span>`).join('');const keys='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(x=>{const used=f2.letters.has(x),hit=used&&f2.word.includes(x);return `<button class="f2-key${hit?' f2-key--hit':used?' f2-key--miss':''}" data-letter="${x}" ${used||over?'disabled':''} aria-label="${x}${hit?', hi és':used?', no hi és':''}">${x}</button>`}).join('');const blur=over?0:Math.round(14*(1-reveal));const msg=won?'MOLT BÉ! PARAULA TROBADA!':lost?`${strip((e.name||'').toUpperCase())} S’HA MENJAT TOTES LES MAGDALENES! ERA ${f2.word}`:'QUINA PARAULA S’AMAGA?';const actions=(over?f2btn(last?'VEURE LES ESTRELLES ➜':'SEGÜENT PARAULA ➜','next-word'):'')+f2btn('↩ TORNAR A LA TORRE','end-words');return f2Scene('PARAULES SECRETES',`<div class="f2-word-game"><div class="w-top">${wordsEaterHtml(missed)}<img class="w-hint" src="${strip(f2.wordImg)}" alt="Pista" draggable="false" style="filter:blur(${blur}px)"></div><div class="f2-slots">${slots}</div><div class="f2-keyboard">${keys}</div></div>`,`<p>${msg}</p><div class="w-caption">${wordsStarsHtml()}<small>PARAULA ${f2.wg.idx+1} DE ${f2.wg.list.length} · ${f2.word.length} LLETRES</small></div>`,actions,'torre','f2-words')}
+function wordsDoneScene(){const wg=f2.wg,e=wordsCfg().eater||{};const found=wg.list.map(w=>`<figure class="w-done-word${wg.found.includes(w.word)?'':' w-done-word--missed'}"><img src="${strip(w.img)}" alt="" draggable="false"><figcaption>${strip(w.word)}</figcaption></figure>`).join('');return f2Scene('PARAULES SECRETES',`<div class="w-done"><img class="w-done-char" src="${strip(e.img||'')}" alt="${strip(e.name||'')}" draggable="false"><div class="w-done-body"><h3 class="w-done-title">HAS TROBAT ${wg.stars} DE ${wg.list.length} PARAULES!</h3>${wordsStarsHtml()}<div class="w-done-words">${found}</div></div></div>`,'',f2btn('↻ TORNA A JUGAR','reset-word'),'torre','f2-words')}
+const wordClues={
+ CONILL:'TENC ORELLES LLARGUES I FAIG BOTS.',
+ CLAU:'GIR DINS ES PANY I OBR SA PORTA.',
+ PANY:'SOM A SA PORTA I HI FIQUES SA CLAU.',
+ PASTISSET:'SOM PETIT I DOLÇ, AMB UNA CIRERA.',
+ MAGDALENA:'EN TROC EM MENJA SI FALLES UNA LLETRA.',
+ ANEGUET:'FAIG QUAC I SUR DINS SA BANYERA.',
+ BARRET:'EM POSES DAMUNT ES CAP DE SA BRUIXA.',
+ BOLET:'TENC UN PEU I UN CAPELL AMB PIQUETS.',
+ PEIX:'TENC ALETES I NED DINS LA MAR.',
+ GLOBUS:'EM BUFES I EM FAIG GROS.',
+ LUPA:'SI MIRES A TRAVÉS MEU, HO VEUS MÉS GROS.',
+ FLOR:'TENC PÈTALS I AGRAD A SES ABELLES.',
+ LLUNA:'DE NIT EM VEUS RODONA O COM UNA FALÇ.',
+ MONSTRE:'SOM PELUT I LILA I M’ENCANTEN ES LLIBRES.',
+ CLAUER:'DUC UN GRAPAT DE CLAUS PENJADES.',
+
+ GAT:'FAIG MÈU I TENC BIGOTIS.', DRAC:'TENC ALES I TREC FOC PER SA BOCA.',
+ SETA:'DUC UN CAPELL I CRESC DINS ES BOSC.', NENA:'SOM UNA AL·LOTA PETITA.',
+ MUSSOL:'FAIG UH-UH QUAN ÉS DE NIT.', GUINEU:'SOM ASTUTA I TENC SA COA VERMELLOSA.',
+ OLLA:'TENC DUES ANSES I SERVESC PER FER SOPA.', MAPA:'T’ENSENY ES CAMÍ FINS AL TRESOR.',
+ FULLA:'VISC A S’ARBRE I CAIC A LA TARDOR.', TASSA:'TENC UNA ANSA I HI BEUS SA LLET.',
+ PLOMA:'SOM D’UN OCELL I SERVESC PER ESCRIURE.', CORONA:'EL REI EM DU DAMUNT ES CAP.',
+ SABATA:'ME DUS AL PEU QUAN CAMINES.', PILOTA:'BOT I RODOL QUAN EM XUTES.',
+ TARONJA:'SOM UNA FRUITA AMB SUC I DON NOM A UN COLOR.',
+ CULLERA:'AMB MI ET MENGES SA SOPA.', BOMBETA:'FAIG LLUM QUAN PITGES S’INTERRUPTOR.',
+ ESTRELLA:'BRILL EN EL CEL DE NIT.', PASTANAGA:'CRESC DAVALL TERRA I AGRAD ALS CONILLS.'
+};
+function wordsScene(){if(!f2.paraules){ensureParaules(()=>{if(state.place==='words')render()});return f2Scene('PARAULES SECRETES','<p class="conte-wait">CARREGANT...</p>','','','torre','f2-words')}if(!f2.wg)return wordsPrep();if(f2.wg.done)return wordsDoneScene();
+ const {missed,won,lost,reveal}=wordsState(),over=won||lost,last=f2.wg.idx===f2.wg.list.length-1;
+ const slots=[...f2.word].map(x=>`<span class="f2-letter${lost&&!f2.letters.has(x)?' f2-letter--shown':''}">${f2.letters.has(x)||lost?x:'_'}</span>`).join('');
+ const suggested=over||f2.letters.has(f2.wg.suggested)?'':f2.wg.suggested;
+ const keys='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(x=>{const used=f2.letters.has(x),hit=used&&f2.word.includes(x);return `<button class="f2-key${x===suggested?' w-suggested':''}${hit?' f2-key--hit':used?' f2-key--miss':''}" data-letter="${x}" ${used||over?'disabled':''} aria-label="${x}${hit?', hi és':used?', no hi és':''}">${x}</button>`}).join('');
+ const clue=wordClues[f2.word],blur=over?0:Math.round((f2.wg.hint?5:14)*(1-reveal));
+ const left=[...f2.word].filter(x=>!f2.letters.has(x)).length;
+ const recent=[...f2.letters].pop();
+ const feedback=!recent?'TRIA UNA LLETRA':f2.word.includes(recent)?'MOLT BÉ! '+recent+' HI ÉS!':recent+' NO HI ÉS. TORNA-HO A PROVAR!';
+ const msg=won?'MOLT BÉ! HAS TROBAT '+f2.word+'!':lost?'ERA '+f2.word+'. SEGUIM JUGANT!':feedback;
+ const help=over?f2btn(last?'VEURE LES ESTRELLES ➜':'SEGÜENT PARAULA ➜','next-word'):
+   f2.wg.hint?`<span role="status">${clue}</span>`:clue?'<button class="w-ask" data-action="words-hint">✦ UNA PISTA</button>':'';
+ return f2Scene('PARAULES SECRETES',`
+ <div class="f2-word-game">
+  <div class="w-top">
+   ${wordsEaterHtml(missed)}
+   <div class="w-guide">
+    <div class="w-caption">${wordsStarsHtml()} ${!over&&f2.wg.hint&&!f2.wg.suggested?'<button class="w-ask w-more" data-action="words-letter">UNA LLETRA</button>':suggested?'PROVA LA '+suggested:`PARAULA ${f2.wg.idx+1} DE ${f2.wg.list.length}`}</div>
+    <div class="w-help">${help}</div>
+   </div>
+   <div class="w-orb"><img class="w-hint" src="${strip(f2.wordImg)}" alt="${over?f2.word:'Pista'}" draggable="false" style="filter:blur(${blur}px)"></div>
+  </div>
+  <div class="f2-slots">${slots}</div>
+  <div class="f2-keyboard">${keys}</div>
+ </div>`,`<p>${msg}${over?'':` · ${left===1?'FALTA 1 LLETRA':'FALTEN '+left+' LLETRES'}`}</p>`,'','torre','f2-words w-playing')
+}
 function searchScene(){const found=f2.find.size;const objects=[['⭐',15,19],['🔑',67,61],['🐇',43,77],['🦋',79,24],['🍄',23,65]];const nodes=objects.map(([e,x,y],i)=>`<button type="button" class="f2-hidden ${f2.find.has(i)?'found':''}" style="left:${x}%;top:${y}%" data-find="${i}" aria-label="Trobar ${e}" ${f2.find.has(i)?'disabled':''}>${f2.find.has(i)?'✓':e}</button>`).join('');return f2Scene('EL BOSC AMAGAT',`<div class="f2-findland">${nodes}</div>`,`<p>${found===5?'HAS DESCOBERT ELS 5 SECRETS!':`BUSCA ELS OBJECTES! ${found} / 5`}</p>`,(found===5?f2btn('✨ SECRET TROBAT!','end-search'):'')+f2btn('↻ TORNAM A CERCAR','reset-search')+f2back(),'taller','f2-search')}
 const questMarks=[['book','UN LLIBRE MÀGIC','📖'],['monster','EL MONSTRET','🐛'],['spell','LA MÀGIA DE LA LLUM','✨'],['rabbit','EL CONILL','🐇'],['nest','EL NIU','🪺'],['pairs','LES PARELLES','🃏']];
 function questScene(){let n=questMarks.filter(([k])=>state.unlocked[k]).length;let rows=questMarks.map(([key,label,icon])=>`<div class="f2-quest-item ${state.unlocked[key]?'ok':''}"><span>${icon}</span><strong>${label}</strong><span>${state.unlocked[key]?'★':'○'}</span></div>`).join('');return f2Scene('LA LLUM DEL BOSC',`<div class="f2-quest-board">${rows}</div>`,`<p>${n===6?'LA LLUM HA TORNAT!':`ENS FALTEN ${6-n} ESTRELLES!`}</p><small>LES TROBAM EXPLORANT ELS MONS.</small>`,(n===6?f2btn('🌠 CELEBREM-HO!','open-finale'):f2btn('🗺️ SEGUIM EXPLORANT','map-go'))+f2back(),'mapa','f2-quest')}
@@ -226,7 +349,16 @@ case'end-rabbit':remember('rabbit');nav('school');return;
 case'end-nest':remember('nest');nav('school');return;
 case'end-spell':remember('spell');nav('school');return;
 case'end-pairs':if(typeof jocsCartesSave==='function')jocsCartesSave();if(typeof jocsReturnToTower==='function')jocsReturnToTower();else nav('tower');return;
-case'end-words':if(f2.wg?.stars)remember('words');f2.wg=null;if(typeof jocsReturnToTower==='function')jocsReturnToTower();else nav('tower');return;
+case'words-letter':
+ if(state.place==='words'&&f2.wg?.hint&&!f2.wg.done&&!f2.wg.suggested&&!wordsState().lost){
+  f2.wg.suggested=[...f2.word].find(l=>!f2.letters.has(l))||'';render();
+ }
+ return;
+case'words-hint':
+ if(state.place==='words'&&f2.wg&&!f2.wg.done&&!wordsState().won&&!wordsState().lost){f2.wg.hint=true;render()}
+ return;
+case'words-begin':if(state.place==='words'&&!f2.wg){setupWords();render()}return;
+case'end-words':wordsFinish();if(typeof jocsReturnToTower==='function')jocsReturnToTower();else nav('tower');return;
 case'next-word':f2.wg.idx++;if(f2.wg.idx>=f2.wg.list.length)f2.wg.done=true;else setupWord();render();return;
 case'end-search':remember('search');nav('workshop');return;
 case'pairs-begin':if(typeof cartesOnSessionBegin==='function')cartesOnSessionBegin();setupPairs();f2.matched=[];render();return;
@@ -237,7 +369,8 @@ case'pairs-level-0':case'pairs-level-1':case'pairs-level-2':case'pairs-level-3':
 case'reset-word':setupWords();render();return;
 case'reset-search':f2.find.clear();render();return;
 case'finish-library-key':f2.libraryKeySession=true;notify('HAS AGAFAT LA CLAU DAURADA!');back();return;
-case'back':if(state.place==='attic'&&typeof lxHandleBack==='function'&&lxHandleBack())return;if(state.place==='attic'&&typeof lxOnLeaveAttic==='function')lxOnLeaveAttic();back();return;
+case'home':if(state.place==='words')wordsFinish();break;
+case'back':if(state.place==='words')return action('end-words');if(state.place==='attic'&&typeof lxHandleBack==='function'&&lxHandleBack())return;if(state.place==='attic'&&typeof lxOnLeaveAttic==='function')lxOnLeaveAttic();back();return;
 case'library-ladder-go':goF2('attic');return;
 case'bib-forest-go':goF2('libraryForest');return;
 case'bib-forest-back':goF2('libraryForest');return;
@@ -251,7 +384,7 @@ case'rabbit-cau-replay':f2.rabbitCau={found:false,wrong:null};render();return;
 case'lx-shelf':case'lx-drac-replay':case'lx-drac-farina-replay':case'lx-eric-replay':case'lx-eric-eruga-replay':case'lx-peix-replay':case'lx-peix-pedreta-replay':if(typeof lxAction==='function'&&lxAction(id))return;break;
 }return actionOld(id)}
 function bibForestTap(id){if(id==='key')return action('bib-forest-take-key');if(id==='cabin')return goF2('bibForestCabin');if(id==='bird')return goF2('bibForestBird');if(id==='water')return goF2('bibForestWater');}
-function bindExtras(){app.querySelectorAll('[data-piece]').forEach(el=>el.addEventListener('click',()=>{f2.pieces.add(Number(el.dataset.piece));if(f2.pieces.size>=3)state.step=3;render()}));app.querySelectorAll('[data-spark]').forEach(el=>el.addEventListener('click',()=>{f2.starlit.add(Number(el.dataset.spark));state.step=f2.starlit.size;render()}));app.querySelectorAll('[data-card]').forEach(el=>el.addEventListener('click',()=>clickCard(Number(el.dataset.card))));app.querySelectorAll('[data-letter]').forEach(el=>el.addEventListener('click',()=>{wordsGuess(el.dataset.letter);render()}));app.querySelectorAll('[data-find]').forEach(el=>el.addEventListener('click',()=>{f2.find.add(Number(el.dataset.find));render()}));app.querySelectorAll('[data-bib-forest]').forEach(el=>{const run=()=>{bibForestTap(el.dataset.bibForest);render()};el.addEventListener('click',run);el.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();run()}})});app.querySelectorAll('[data-bib-forest-key]').forEach(el=>{const run=()=>{action('bib-forest-take-key');render()};el.addEventListener('click',run);el.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();run()}})});app.querySelectorAll('[data-conill-cau]').forEach(el=>{const run=()=>{conillCauTap(el.dataset.conillCau);render()};el.addEventListener('click',run);el.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();run()}})});if(state.place==='attic'&&typeof lxBindExtras==='function')lxBindExtras();if(typeof mussolOnRender==='function')mussolOnRender()}
+function bindExtras(){if(state.place==='words')wordsBites();app.querySelectorAll('[data-piece]').forEach(el=>el.addEventListener('click',()=>{f2.pieces.add(Number(el.dataset.piece));if(f2.pieces.size>=3)state.step=3;render()}));app.querySelectorAll('[data-spark]').forEach(el=>el.addEventListener('click',()=>{f2.starlit.add(Number(el.dataset.spark));state.step=f2.starlit.size;render()}));app.querySelectorAll('[data-card]').forEach(el=>el.addEventListener('click',()=>clickCard(Number(el.dataset.card))));app.querySelectorAll('[data-letter]').forEach(el=>el.addEventListener('click',()=>{wordsGuess(el.dataset.letter);render()}));app.querySelectorAll('[data-find]').forEach(el=>el.addEventListener('click',()=>{f2.find.add(Number(el.dataset.find));render()}));app.querySelectorAll('[data-bib-forest]').forEach(el=>{const run=()=>{bibForestTap(el.dataset.bibForest);render()};el.addEventListener('click',run);el.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();run()}})});app.querySelectorAll('[data-bib-forest-key]').forEach(el=>{const run=()=>{action('bib-forest-take-key');render()};el.addEventListener('click',run);el.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();run()}})});app.querySelectorAll('[data-conill-cau]').forEach(el=>{const run=()=>{conillCauTap(el.dataset.conillCau);render()};el.addEventListener('click',run);el.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();run()}})});if(state.place==='attic'&&typeof lxBindExtras==='function')lxBindExtras();if(typeof mussolOnRender==='function')mussolOnRender()}
 // Campanya visible des del mapa (no substitueix cap altre hotspot de la il·lustració).
 const navBibOrig=nav;
 nav=function(place){if(place==='library')bibOnEnterLibrary();navBibOrig(place)};

@@ -161,8 +161,8 @@ function setupJocsPuzle(size){const n=size!=null?Math.max(2,Math.min(4,Math.floo
 function jocsPuzleEnsure(){const n=jocs.puzle.gridSize||2;if(!jocs.puzle.order.length||jocs.puzle.order.length!==n*n)setupJocsPuzle(n)}
 function jocsPuzleLevelBtn(n){const cur=jocs.puzle.gridSize||2,on=cur===n;const labels={2:'Puzzle de portada 2 per 2',3:'Puzzle de portada 3 per 3',4:'Puzzle de portada 4 per 4'};return `<button type="button" class="f2-btn jocs-puzle-level jocs-puzle-level-${n}${on?' jocs-puzle-level--active':''}" data-action="jocs-puzle-level-${n}" aria-label="${labels[n]}" aria-pressed="${on}">${n}</button>`}
 function jocsPuzleVictoryHtml(){const head='OH, HO HAS ACONSEGUIT!',primary=ombresLevelBtn('UNA ALTRA?','reset-jocs-puzle','primary');return `<div class="jocs-puzle-win" role="region" aria-labelledby="jocs-puzle-win-title"><div class="jocs-puzle-win-scrim" aria-hidden="true"></div><div class="dif-done-card jocs-puzle-win-card"><p id="jocs-puzle-win-title" class="dif-done-headline">${head}</p><div class="ombres-level-btns dif-done-btns"><div class="ombres-level-btns-primary">${primary}</div></div></div></div>`}
-function jocsPuzleActionsHtml(won){const levels=`<div class="jocs-puzle-levels" role="group" aria-label="Mida del puzzle">${[2,3,4].map(jocsPuzleLevelBtn).join('')}</div>`;const right=won?'':`<div class="jocs-puzle-actions-right">${f2btn('↻ UN ALTRE','reset-jocs-puzle')}</div>`;return levels+right}
-function jocsMenuScene(){return f2Scene('LA CAPSA DE JOCS','<div class="jocs-menu">'+[['jocs-pocio','🧪 LA POCIÓ EQUIVOCADA'],['jocs-search','🌲 EL BOSC AMAGAT'],['jocs-count','🔢 COMPTEM JUNTS']].map(([a,t])=>`<button type="button" class="f2-btn jocs-menu-btn" data-action="${a}">${t}</button>`).join('')+'</div>','<p>TRIA UN JOC!</p>',f2back(),'taller','jocs-hub')}
+function jocsPuzleActionsHtml(won){const levels=`<div class="jocs-puzle-levels" role="group" aria-label="Mida del puzzle">${[2,3,4].map(jocsPuzleLevelBtn).join('')}</div>`;const right=won?'':`<div class="jocs-puzle-actions-right">${f2btn('↻ UNA ALTRA','reset-jocs-puzle')}</div>`;return levels+right}
+function jocsMenuScene(){return f2Scene('LA CAPSA DE JOCS','<div class="jocs-menu">'+[['jocs-search','🌲 EL BOSC AMAGAT'],['jocs-count','🔢 COMPTEM JUNTS']].map(([a,t])=>`<button type="button" class="f2-btn jocs-menu-btn" data-action="${a}">${t}</button>`).join('')+'</div>','<p>TRIA UN JOC!</p>',f2back(),'taller','jocs-hub')}
 function jocsEnteredViaChestHub(){return !!(jocs.puzle.viaChestHub||state.history.includes('libraryChestHub'))}
 function jocsChestPuzleThumbHtml(){const img='pipa-portada.webp';const grid=[0,1,2,3].map(o=>{const row=Math.floor(o/2),col=o%2;return `<span class="jocs-puzle-piece jocs-chest-puzle-mini" style="background-image:url('${img}');background-size:200% 200%;background-position:${col?'100%':'0%'} ${row?'100%':'0%'}" aria-hidden="true"></span>`}).join('');return `<span class="jocs-lupa-card-thumb jocs-chest-puzle-thumb" aria-hidden="true"><span class="jocs-puzle-grid jocs-chest-puzle-grid" style="--n:2">${grid}</span></span>`}
 function libraryChestHubScene(){const menu=`<div class="jocs-lupa-menu">${jocsLupaCard('jocs-chest-puzle','PUZZLE DE PORTADA',jocsChestPuzleThumbHtml())}</div>`;return f2Scene('EL COFRE DE JOCS',menu,'<p>TRIA UN JOC DEL COFRE!</p>','','biblioteca','jocs-lupa jocs-chest-hub')}
@@ -181,25 +181,54 @@ function ensurePocio(cb){
  if(jocs.pocio.load){jocs.pocio.load.then(cb);return}
  jocs.pocio.load=fetch(POCIO_URL).then(r=>r.json()).then(d=>{jocs.pocio.data=d;cb()}).catch(()=>{notify('NO PUC CARREGAR LA POCIÓ');cb()});
 }
-function resetPocio(){jocs.pocio.sel=[];jocs.pocio.mixing=false;jocs.pocio.result=null}
+function pocioPrep(d){
+ const ingredient=id=>{
+  const item=d.ingredients.find(x=>x.id===id);
+  return item?`<img class="access02-ingredient" src="${strip(item.img)}" alt="">`:'';
+ };
+ const preview=`${ingredient('barret')}<img class="access02-pot" src="${strip(d.caldero)}" alt="">${ingredient('ploma')}`;
+ return access02Scene('LA POCIÓ EQUIVOCADA','torre',preview,
+  'TRIA DOS INGREDIENTS I MESCLA’LS. QUINA SORPRESA T’ESPERA?',
+  'pocio-begin','pocio-close');
+}
+function pocioExit(){
+ resetPocio();
+ const i=state.history.lastIndexOf('bolaMagicaHub');
+ if(i>=0)state.history.length=i;
+ nav('bolaMagicaHub');
+}
+function resetPocio(){clearTimeout(jocs.pocio.timer);jocs.pocio.sel=[];jocs.pocio.mixing=false;jocs.pocio.result=null}
+// Receptes descobertes durant aquesta sessió de joc.
+const pocioBook=new Set();
 function jocsPocioScene(){
  const d=jocs.pocio.data;
- if(!d){ensurePocio(()=>{if(state.place==='jocsPocio')render()});return f2Scene('LA POCIÓ EQUIVOCADA','<p class="conte-wait">CARREGANT...</p>','','',f2back(),'taller','jocs-pocio')}
+ if(!d){ensurePocio(()=>{if(state.place==='jocsPocio')render()});return f2Scene('LA POCIÓ EQUIVOCADA','<p class="conte-wait">CARREGANT...</p>','','','torre','jocs-pocio')}
+ if(!jocs.pocio.playing)return pocioPrep(d);
+ const {sel,mixing,result}=jocs.pocio;
+ const count=Object.keys(d.reaccions).length;
+ const recipe=sel.map(id=>d.ingredients.find(ing=>ing.id===id));
+ const known=sel.length===2&&pocioBook.has(pocioKey(...sel));
+ const progress=`${pocioBook.size} DE ${count} POCIONS`;
+ const hint=mixing?'XUP-XUP…':!sel.length?'TRIA DOS INGREDIENTS.':sel.length===1?'TRIA’N UN ALTRE.':known?'JA LA CONEIXES. LA REPETIM?':'UNA MESCLA NOVA!';
  let art='';
  if(jocs.pocio.result){
   const r=jocs.pocio.result;
-  art=`<div class="pocio-stage"><img class="pocio-fx" src="${strip(r.img)}" alt=""><p class="pocio-text">${strip(r.text)}</p></div>`;
+  art=`<div class="pocio-stage"><div class="pocio-recipe">${recipe.map(o=>strip(o.nom)).join(" + ")}</div><img class="pocio-fx" src="${strip(r.img)}" alt=""><p class="pocio-text">${strip(r.text)}</p></div>`;
  }else{
-  const cal=d.caldero?`<img class="pocio-caldero" src="${strip(d.caldero)}" alt="Calderó">`:'';
-  const ings=d.ingredients.map(ing=>{const on=jocs.pocio.sel.includes(ing.id);
-   return `<button type="button" class="pocio-ing ${on?'chosen':''}" data-pocio-ing="${ing.id}" aria-pressed="${on}"><img src="${strip(ing.img)}" alt=""><span>${strip(ing.nom)}</span></button>`}).join('');
-  art=`<div class="pocio-stage ${jocs.pocio.mixing?'pocio-stage--mix':''}">${cal}<div class="pocio-ing-wrap">${ings}</div><p class="pocio-hint">${jocs.pocio.sel.length===2?'PREM MESCLAR!':'TRIA DOS INGREDIENTS.'}</p></div>`;
+  const drops=mixing?recipe.map(o=>`<img class="pocio-drop" src="${strip(o.img)}" alt="">`).join(''):'';
+  const cal=d.caldero?`<div class="pocio-brew"><img class="pocio-caldero" src="${strip(d.caldero)}" alt="Calderó">${drops}</div>`:'';
+  const freshIds=d.ingredients.filter(o=>sel.length===1&&o.id!==sel[0]&&!pocioBook.has(pocioKey(sel[0],o.id))).map(o=>o.id);
+  const tip=sel.length!==1?hint:freshIds.length?'✦ MESCLA NOVA · '+hint:'JA HAS PROVAT TOTES SES MESCLES AMB AQUEST INGREDIENT.';
+  const ings=d.ingredients.map(ing=>{const on=sel.includes(ing.id);
+   const fresh=freshIds.includes(ing.id);
+   return `<button type="button" class="pocio-ing ${on?'chosen':''}" data-pocio-ing="${ing.id}" aria-pressed="${on}" ${mixing?'disabled':''}>${fresh?'<span class="pocio-new" aria-label="Mescla nova">✦</span>':''}<img src="${strip(ing.img)}" alt=""><span>${strip(ing.nom)}</span></button>`}).join('');
+  art=`<div class="pocio-stage ${jocs.pocio.mixing?'pocio-stage--mix':''}">${cal}<div class="pocio-ing-wrap">${ings}</div><p class="pocio-hint">${tip}</p></div>`;
  }
- const actions=jocs.pocio.result?(f2btn('↻ UN ALTRE','reset-jocs-pocio')+f2btn('✨ GENIAL!','end-jocs-pocio')):(jocs.pocio.sel.length===2?f2btn('🧪 MESCLAR!','jocs-pocio-mix'):'')+f2btn('↻ NETEJA','reset-jocs-pocio');
- return f2Scene('LA POCIÓ EQUIVOCADA',art,`<p>${jocs.pocio.result?'QUINA SORPRESA!':'MIXA SENSE POR. ÉS UN JOC!'}</p>`,actions+f2back(),'taller','jocs-pocio');
+ const actions=jocs.pocio.result?(f2btn('↻ UNA ALTRA','reset-jocs-pocio')+f2btn('✨ GENIAL!','end-jocs-pocio')):`<button class="f2-btn" data-action="jocs-pocio-mix" ${sel.length!==2||mixing?'disabled':''}>MESCLAR!</button>`+f2btn('↻ NETEJA','reset-jocs-pocio');
+ return f2Scene('LA POCIÓ EQUIVOCADA',art,`<p>${pocioBook.size===count?'✦ HAS DESCOBERT TOTES LES POCIONS!':result&&jocs.pocio.discovery?'✦ NOVA! · '+progress:progress}</p>`,actions,'torre','jocs-pocio');
 }
 function pocioPick(id){
- if(jocs.pocio.result||!jocs.pocio.data)return;
+ if(jocs.pocio.mixing||jocs.pocio.result||!jocs.pocio.data)return;
  const i=jocs.pocio.sel.indexOf(id);
  if(i>=0){jocs.pocio.sel.splice(i,1);render();return}
  if(jocs.pocio.sel.length>=2)jocs.pocio.sel.shift();
@@ -207,12 +236,12 @@ function pocioPick(id){
 }
 function pocioMix(){
  const d=jocs.pocio.data;
- if(!d||jocs.pocio.sel.length!==2)return;
+ if(!d||jocs.pocio.result||jocs.pocio.mixing||jocs.pocio.sel.length!==2)return;
  const k=pocioKey(jocs.pocio.sel[0],jocs.pocio.sel[1]);
  jocs.pocio.mixing=true;render();
- setTimeout(()=>{jocs.pocio.result=d.reaccions[k]||d.defecte;jocs.pocio.mixing=false;render()},600);
+ jocs.pocio.timer=setTimeout(()=>{if(state.place!=='jocsPocio')return;jocs.pocio.discovery=!pocioBook.has(k);if(d.reaccions[k])pocioBook.add(k);jocs.pocio.result=d.reaccions[k]||d.defecte;jocs.pocio.mixing=false;render()},920);
 }
-function jocsCountScene(){if(!jocs.count.items.length)setupJocsCount();const n=jocs.count.touched.size,g=jocs.count.goal;const items=jocs.count.items.map((em,i)=>`<button type="button" class="jocs-count-item ${jocs.count.touched.has(i)?'touched':''}" data-jocs-count="${i}" aria-label="Objecte ${i+1}" ${jocs.count.touched.has(i)?'disabled':''}>${em}</button>`).join('');const opts=jocsShuffle([g,Math.max(1,g-1),g+1].filter((v,i,a)=>a.indexOf(v)===i)).slice(0,3).map(v=>`<button type="button" class="f2-btn" data-jocs-pick="${v}">${v}</button>`).join('');const won=jocs.count.picked===g;return f2Scene('COMPTEM JUNTS!',`<div class="jocs-count-stage">${items}</div><div class="jocs-count-ask"><p>QUANTS N’HI HA?</p><div class="jocs-count-opts">${opts}</div></div>`,`<p>${won?'MOLT BÉ! ERA '+g+'!':jocs.count.picked&&jocs.count.picked!==g?'PROVA UNA ALTRA XIFRA!':'TOCA CADA OBJECTE I DESPRÉS TRIA EL NÚMERO.'}</p>`,(won?f2btn('🌟 MOLT BÉ!','end-jocs-count'):'')+f2btn('↻ UN ALTRE','reset-jocs-count')+f2back(),'taller','jocs-count')}
+function jocsCountScene(){if(!jocs.count.items.length)setupJocsCount();const n=jocs.count.touched.size,g=jocs.count.goal;const items=jocs.count.items.map((em,i)=>`<button type="button" class="jocs-count-item ${jocs.count.touched.has(i)?'touched':''}" data-jocs-count="${i}" aria-label="Objecte ${i+1}" ${jocs.count.touched.has(i)?'disabled':''}>${em}</button>`).join('');const opts=jocsShuffle([g,Math.max(1,g-1),g+1].filter((v,i,a)=>a.indexOf(v)===i)).slice(0,3).map(v=>`<button type="button" class="f2-btn" data-jocs-pick="${v}">${v}</button>`).join('');const won=jocs.count.picked===g;return f2Scene('COMPTEM JUNTS!',`<div class="jocs-count-stage">${items}</div><div class="jocs-count-ask"><p>QUANTS N’HI HA?</p><div class="jocs-count-opts">${opts}</div></div>`,`<p>${won?'MOLT BÉ! ERA '+g+'!':jocs.count.picked&&jocs.count.picked!==g?'PROVA UNA ALTRA XIFRA!':'TOCA CADA OBJECTE I DESPRÉS TRIA EL NÚMERO.'}</p>`,(won?f2btn('🌟 MOLT BÉ!','end-jocs-count'):'')+f2btn('↻ UNA ALTRA','reset-jocs-count')+f2back(),'taller','jocs-count')}
 function jocsPuzlePiece(idx){const n=jocs.puzle.gridSize||2,o=jocs.puzle.order[idx],row=Math.floor(o/n),col=o%n,den=n>1?n-1:1,x=(col/den)*100,y=(row/den)*100;return `<button type="button" class="jocs-puzle-piece" data-jocs-puz="${idx}" style="background-image:url('${jocs.puzle.img}');background-size:${n*100}% ${n*100}%;background-position:${x}% ${y}%" aria-label="Peça ${idx+1}"></button>`}
 function jocsPuzleScene(){jocsPuzleEnsure();const n=jocs.puzle.gridSize||2,won=jocs.puzle.order.every((v,i)=>v===i),pieces=jocs.puzle.order.map((_,i)=>jocsPuzlePiece(i)).join(''),bg=jocsEnteredViaChestHub()?'biblioteca':'taller',cls='jocs-puzle'+(won?' jocs-puzle--won':'')+(n===4?' f2-scene--puzle-4':''),gridAria=n===4&&!won?' aria-label="Toca dues peces per canviar-les de lloc"':'',grid=`<div class="jocs-puzle-grid jocs-puzle-grid--${n}" style="--n:${n}"${gridAria}>${pieces}</div>`,art=won?`<div class="jocs-puzle-stage jocs-puzle-stage--won">${grid}${jocsPuzleVictoryHtml()}</div>`:grid,cap=won?'':n===4?'':`<p>TOCA DUES PEÇES PER CANVIAR-LES DE LLOC.</p>`;return f2Scene('PUZZLE DE PORTADA',art,cap,jocsPuzleActionsHtml(won),bg,cls)}
 let jocsPuzleSel=null;
@@ -330,9 +359,13 @@ case'jocs-puzle':jocs.puzle.viaChestHub=false;setupJocsPuzle();go('jocsPuzle');r
 case'jocs-chest-puzle':jocs.puzle.viaChestHub=true;setupJocsPuzle();go('jocsPuzle');return;
 case'library-chest-hub-exit':back();return;
 case'jocs-puzle-back-hub':leaveTo('libraryChestHub');return;
-case'jocs-pocio':resetPocio();go('jocsPocio');return;
+case'pocio-begin':if(state.place==='jocsPocio'){jocs.pocio.playing=true;render()}return;
+case'pocio-close':pocioExit();return;
+case'back':if(state.place==='jocsPocio')return pocioExit();break;
+case'home':if(state.place==='jocsPocio')resetPocio();break;
+case'jocs-pocio':resetPocio();jocs.pocio.playing=false;go('jocsPocio');return;
 case'jocs-pocio-mix':pocioMix();return;
-case'end-jocs-pocio':notify('QUINA POCIÓ!');remember('jocs-pocio');nav('workshop');return;
+case'end-jocs-pocio':remember('jocs-pocio');pocioExit();return;
 case'reset-jocs-pocio':resetPocio();render();return;
 case'end-jocs-count':notify('HAS COMPTAT MOLT BÉ!');remember('jocs-count');nav('workshop');return;
 case'end-jocs-puzle':notify('PUZZLE FET!');remember('jocs-puzle');if(jocsEnteredViaChestHub()){leaveTo('libraryChestHub');return}nav('workshop');return;

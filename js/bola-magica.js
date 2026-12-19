@@ -283,12 +283,19 @@ function bmDisbaratsNext() {
   bmAdvanceSceneOrComplete();
 }
 
+const bmRiddles = {
+ 'disbarat-1-nuvol-tassa': ['QUÈ FA PLOURE I ON BEUS SA LLET?', 1],
+ 'disbarat-2-bolet-sabata': ['QUÈ CREIX AL BOSC I QUÈ ET POSES AL PEU?', 0],
+ 'disbarat-3-peix-globus': ['QUI NEDA I QUÈ EL POT FER VOLAR?', 2]
+};
+
 function bmDisbaratsCopy(sc) {
   const c = sc.copy || {};
   if (bm.phase === 'complete') return bmModeCompleteCopy();
   if (bm.phase === 'result') return strip(c.outro || 'QUIN DISBARAT!');
-  if (bm.disbarats.picked.length >= 1) return strip(c.pick || c.intro || 'TOCA DUES COSES!');
-  return strip(c.intro || 'QUIN DISBARAT FARÀS?');
+  if (bm.disbarats.retry) return strip(c.pick);
+  const clue = bmRiddles[bm.sceneId]?.[0] || c.pick;
+  return (bm.disbarats.picked.length ? 'EN FALTA UN! ' : 'TRIA DOS. ') + strip(clue);
 }
 
 function bmAnotherScene() {
@@ -319,7 +326,11 @@ function bmHubScene() {
       'bm-scene bm-scene--hub'
     );
   }
-  const cards = bmPlayableModes().map((k) => bmHubCard(k)).join('');
+  const potion = `<button type="button" class="jocs-lupa-card bm-hub-card" data-action="jocs-pocio">
+    <span class="jocs-lupa-card-thumb access02-potion" aria-hidden="true"><img src="imagenes/jocs-pocio/jocs-pocio-caldero.png" alt=""></span>
+    <span class="jocs-lupa-card-label">LA POCIÓ EQUIVOCADA</span>
+  </button>`;
+  const cards = bmPlayableModes().map((k) => bmHubCard(k)).join('') + potion;
   const menu = `<div class="bm-hub-glow"><div class="jocs-lupa-menu bm-hub-menu">${cards || '<p class="bm-copy-line">AVIAT HI HA MÉS IMPOSSIBLES!</p>'}</div></div>`;
   const sub = strip(bm.data.hub?.subtitle || 'DINS LA BOLA HI PASSEN COSES IMPOSSIBLES!');
   return f2Scene(
@@ -350,7 +361,7 @@ function bmAmagaStageHtml(sc) {
     showHotspot && hs.w
       ? `<button type="button" class="bm-hotspot" data-bm-hotspot="1" style="left:${hs.x}%;top:${hs.y}%;width:${hs.w}%;height:${hs.h}%" aria-label="${strip(hs.label || 'Toca')}"></button>`
       : '';
-  const fogCanvas = showFog ? '<canvas class="bm-fog-canvas" data-bm-fog-canvas aria-hidden="true"></canvas>' : '';
+  const fogCanvas = showFog ? '<canvas class="bm-fog-canvas" style="background:#ae98dc" data-bm-fog-canvas aria-hidden="true"></canvas>' : '';
   const resultImg = result
     ? bmStageImg(result, 'bm-stage-img bm-stage-img--result', showResult ? '' : ' bm-stage-img--off')
     : '';
@@ -359,6 +370,7 @@ function bmAmagaStageHtml(sc) {
       ${bmStageImg(base, 'bm-stage-img bm-stage-base')}
       ${resultImg}
       ${fogCanvas}
+      ${showFog?'<progress class="bm-mist" value="0" max="100" aria-label="Boira desfeta"></progress>':''}
       ${hotspotBtn}
     </div>
     <div class="bm-glow" aria-hidden="true"></div>
@@ -377,7 +389,15 @@ function bmAmagaCopy(sc) {
   const c = sc.copy || {};
   const fogCommon = bm.data?.copy?.amagaFog || 'FREGA LA BOIRA MÀGICA!';
   if (bm.phase === 'complete') return bmModeCompleteCopy();
-  if (bm.phase === 'fog' || bm.phase === 'fading') return c.fog || fogCommon;
+  if (bm.phase === 'fog' || bm.phase === 'fading') {
+    const mystery = {
+      'amaga-bosc-bolets':'DUC SA CASA DAMUNT.',
+      'amaga-cel-castell':'TENC TORRES I VOL!',
+      'amaga-interior-tassa-drac':'TREC FOC I SOM DINS UNA TASSA.',
+      'amaga-jardi-criatura':'M’AMAG DINS UNA FLOR.'
+    };
+    return (c.fog || fogCommon) + ' ' + (mystery[bm.sceneId] || '');
+  }
   if (bm.phase === 'base') return c.base || '';
   if (bm.phase === 'invite') return c.invite || '';
   if (bm.phase === 'react') return c.outro || '';
@@ -434,9 +454,9 @@ function bmMidaStageHtml(sc) {
     bm.phase === 'complete'
       ? ''
       : `<div class="bm-mida-btns">
-      <button type="button" class="bm-mida-btn${bm.mida.scale === 'petit' ? ' bm-mida-btn--active' : ''}" data-action="bm-mida-petit">PETIT</button>
+      <button type="button" class="bm-mida-btn${bm.mida.scale === 'petit' ? ' bm-mida-btn--active' : ''}" data-action="bm-mida-petit">${bm.mida.sawPetit?'✓ ':''}PETIT</button>
       <button type="button" class="bm-mida-btn${!bm.mida.scale ? ' bm-mida-btn--active' : ''}" data-action="bm-mida-normal">NORMAL</button>
-      <button type="button" class="bm-mida-btn${bm.mida.scale === 'gran' ? ' bm-mida-btn--active' : ''}" data-action="bm-mida-gran">GRAN</button>
+      <button type="button" class="bm-mida-btn${bm.mida.scale === 'gran' ? ' bm-mida-btn--active' : ''}" data-action="bm-mida-gran">${bm.mida.sawGran?'✓ ':''}GRAN</button>
       <button type="button" class="bm-mida-btn bm-mida-btn--next${segLocked}" data-action="bm-mida-seguent"${segDisabled}>SEGÜENT ›</button>
     </div>`;
   return `<div class="bm-stage-wrap"><div class="bm-stage" data-bm-stage data-bm-mode="mida">
@@ -450,6 +470,10 @@ function bmMidaStageHtml(sc) {
 function bmMidaCopy(sc) {
   const c = sc.copy || {};
   if (bm.phase === 'complete') return bmModeCompleteCopy();
+  if (!bm.mida.sawGran && !bm.mida.sawPetit)
+    return bm.poolIndex%2 ? 'FES QUE SIGUI GEGANT I DESPRÉS PETIT!' : 'FES QUE SIGUI PETIT I DESPRÉS GEGANT!';
+  if (!bm.mida.sawGran) return strip(bm.mida.scale ? c.petit : c.normal) + ' ARA TOCA GRAN!';
+  if (!bm.mida.sawPetit) return strip(bm.mida.scale ? c.gran : c.normal) + ' ARA TOCA PETIT!';
   if (bm.mida.scale === 'gran') return strip(c.gran || '');
   if (bm.mida.scale === 'petit') return strip(c.petit || '');
   if (bm.mida.restoreMsg) return strip(c.normal || 'ARA ÉS COM ABANS!');
@@ -474,9 +498,17 @@ function bmInrevesInvertExtraCls(sceneId, showInv) {
 function bmInrevesCopy(sc) {
   const c = sc.copy || {};
   if (bm.phase === 'complete') return bmModeCompleteCopy();
-  if (bm.inreves.flipped) return strip(c.flipped || '');
+  if (bm.inreves.flipped) {
+    const search = {
+      'inreves-interior-habitacio':'ON ÉS EN ROSSET?',
+      'inreves-cel-nuvols':'QUANTS DE NÚVOLS GROSSOS HI HA?',
+      'inreves-jardi-gotes':'CAP ON VAN SES GOTES?',
+      'inreves-interior-berenar':'ON SÓN ELS PLATS?'
+    };
+    return search[bm.sceneId] || strip(c.flipped);
+  }
   if (bm.inreves.restoreMsg) return strip(c.restore || 'TOT TORNA A SER COM ABANS!');
-  return strip(c.intro || '');
+  return strip(c.intro || '') + ' TOCA SA IMATGE!';
 }
 
 function bmInrevesStageHtml(sc) {
@@ -524,7 +556,7 @@ function bmDisbaratObjHtml(o, picked) {
   const img = imgSrc
     ? `<img class="bm-disbarat-obj-img" src="${strip(imgSrc)}" alt="" decoding="async" draggable="false">`
     : '';
-  return `<button type="button" class="bm-disbarat-obj${on ? ' bm-disbarat-pick--on' : ''}" data-bm-disbarat="${strip(o.id)}" style="left:${o.x}%;top:${o.y}%;width:${o.w}%;height:${o.h}%" aria-label="${strip(o.label || o.id)}">${img}</button>`;
+  return `<button type="button" class="bm-disbarat-obj${on ? ' bm-disbarat-pick--on' : ''}" aria-pressed="${on}" data-bm-disbarat="${strip(o.id)}" style="left:${o.x}%;top:${o.y}%;width:${o.w}%;height:${o.h}%" aria-label="${strip(o.label || o.id)}">${img}</button>`;
 }
 
 function bmDisbaratsStageHtml(sc) {
@@ -532,7 +564,10 @@ function bmDisbaratsStageHtml(sc) {
   const result = bmAssetSrc(sc.assets?.resultat);
   const showResult = bm.phase === 'result' || bm.phase === 'complete';
   const picked = bm.disbarats.picked || [];
-  const objs = (sc.objects || []).map((o) => bmDisbaratObjHtml(o, picked)).join('');
+  const trio = [...sc.objects];
+  const extra = bmPlayableScenes('disbarats')[(bm.poolIndex + 1) % 3].objects[0];
+  trio.splice(bmRiddles[bm.sceneId]?.[1] ?? 2, 0, extra);
+  const objs = trio.map((o,i) => bmDisbaratObjHtml({...o,x:8+i*30,y:31,w:24,h:38}, picked)).join('');
   const objLayer = showResult ? '' : `<div class="bm-disbarat-layer">${objs}</div>`;
   const baseImg = showResult ? '' : bmStageImg(base, 'bm-stage-img bm-stage-base');
   const resultImg = result
@@ -566,20 +601,12 @@ function bmDisbaratsScene() {
   return f2Scene('LA BOLA DELS DISBARATS', stage, cartela, actions, 'torre', cls);
 }
 
-function bmFogFill(ctx, w, h, sc) {
-  const img = new Image();
-  const boiraPath = sc?.assets?.boira;
-  if (boiraPath) {
-    img.onload = () => {
-      ctx.drawImage(img, 0, 0, w, h);
-    };
-    img.src = boiraPath;
-    return;
-  }
+// Cobreix tota l'escena abans del primer fotograma, fins i tot sense xarxa.
+function bmFogFill(ctx, w, h) {
   const g = ctx.createLinearGradient(0, 0, w, h);
-  g.addColorStop(0, 'rgba(140,120,200,.92)');
-  g.addColorStop(0.45, 'rgba(200,180,240,.88)');
-  g.addColorStop(1, 'rgba(90,70,140,.94)');
+  g.addColorStop(0, 'rgb(140,120,200)');
+  g.addColorStop(0.45, 'rgb(200,180,240)');
+  g.addColorStop(1, 'rgb(90,70,140)');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, w, h);
   for (let i = 0; i < 55; i++) {
@@ -617,7 +644,7 @@ function bmFogClearRest(stage) {
     return;
   }
   const finish = () => {
-    if (bm.phase !== 'fading') return;
+    if (bm.phase !== 'fading' || !stage.isConnected) return;
     bm.phase = 'base';
     render();
   };
@@ -633,22 +660,39 @@ function bmFogBind(stage, sc) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
+  const meter = stage.querySelector('.bm-mist');
+  const texture = new Image();
+  const paintTexture = () => {
+    if (!canvas.isConnected || !texture.naturalWidth) return;
+    // Conserva l'alfa dels traços si la textura arriba després del primer toc.
+    ctx.save();
+    ctx.globalCompositeOperation = 'source-atop';
+    ctx.drawImage(texture, 0, 0, canvas.width, canvas.height);
+    ctx.restore();
+  };
   const resize = () => {
     const r = stage.getBoundingClientRect();
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     const w = Math.max(1, Math.round(r.width * dpr));
     const h = Math.max(1, Math.round(r.height * dpr));
-    if (canvas.width !== w || canvas.height !== h) {
+    if (canvas.style.background || canvas.width !== w || canvas.height !== h) {
       canvas.width = w;
       canvas.height = h;
       canvas.style.width = '100%';
       canvas.style.height = '100%';
       ctx.setTransform(1, 0, 0, 1, 0, 0);
-      bmFogFill(ctx, w, h, sc);
+      bmFogFill(ctx, w, h);
+      canvas.style.removeProperty('background');
+      paintTexture();
       bm.amaga.revealPct = 0;
+      if (meter) meter.value = 0;
     }
   };
   resize();
+  if (sc.assets?.boira) {
+    texture.onload = paintTexture;
+    texture.src = sc.assets.boira;
+  }
   const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null;
   if (ro) ro.observe(stage);
 
@@ -679,6 +723,7 @@ function bmFogBind(stage, sc) {
     if (bm.phase !== 'fog') return;
     const pct = bmFogRevealPct(ctx, canvas.width, canvas.height);
     bm.amaga.revealPct = pct;
+    if (meter) meter.value = Math.min(100, 100*pct/threshold);
     if (pct >= threshold) {
       painting = false;
       bmFogClearRest(stage);
@@ -786,6 +831,13 @@ function bmBind() {
   if (state.place === 'bolaInreves' && bm.phase === 'play') {
     const sc = bmScene(bm.sceneId);
     if (sc) bmInrevesPreload(sc);
+    const stage = app.querySelector('[data-bm-mode="inreves"]');
+    if (stage && !stage.onclick) {
+      stage.style.cursor='pointer';
+      stage.onclick=()=>action(bm.inreves.flipped?'bm-inreves-normal':'bm-inreves-capgirem');
+      if (bm.inreves.sawInvertit && stage.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+        stage.querySelector('.bm-stage-inner').animate([{transform:'rotate('+ (bm.inreves.flipped?-180:180) +'deg) scale(.5)'},{transform:'none'}],{duration:480,easing:'ease-out'});
+    }
   }
   if (state.place === 'bolaDisbarats' && bm.phase !== 'complete') {
     const sc = bmScene(bm.sceneId);
@@ -802,6 +854,12 @@ function bmBind() {
     const run = () => {
       if (bm.mode === 'amaga') bmAmagaAdvance();
     };
+    // Després de fregar la boira, el navegador pot ometre el clic sintetitzat.
+    el.addEventListener('pointerup', (e) => {
+      if (e.pointerType !== 'touch' || !e.isPrimary) return;
+      const r = el.getBoundingClientRect();
+      if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) run();
+    });
     el.addEventListener('click', run);
     el.addEventListener('keydown', (e) => {
       if (['Enter', ' '].includes(e.key)) {
@@ -833,7 +891,11 @@ function bmBind() {
       const sc = bmScene(bm.sceneId);
       if (!sc || bm.mode !== 'disbarats' || bm.phase !== 'pick') return;
       const id = el.dataset.bmDisbarat;
-      const pair = sc.pair || [];
+      if (!sc.pair.includes(id)) {
+        bm.disbarats.retry = true;
+        render();
+        return;
+      }
       let picked = [...bm.disbarats.picked];
       if (picked.includes(id)) {
         picked = picked.filter((x) => x !== id);
