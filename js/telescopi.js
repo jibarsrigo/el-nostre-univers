@@ -1,5 +1,5 @@
 'use strict';
-const TEL_URL = 'data/telescopi.json?v=tel15d';
+const TEL_URL = 'data/telescopi.json?v=tel15d-castellpistes01';
 
 // TEL-MUSICA-01: audio is optional and independent of story, rendering and portal timing.
 const telJourneyAudio = (() => {
@@ -325,7 +325,7 @@ function telCancelReaction() {
 function telPrepScene() {
   const c = telCfg();
   const title = strip(c?.prep?.title || c?.title || 'EL TELESCOPI');
-  const hint = strip(c?.prep?.hint || 'MIRA EL CEL! QUINS SECRETS HI TROBAREM?');
+  const hint = strip(c?.prep?.hint || 'TROBA SIS SECRETS I PODRÀS VIATJAR AL CASTELL!');
   const rosset = 'imagenes/jocs-detectiu/rosset-detectiu-investigant.webp';
   const primary = tel.phase === 'loading' ? '<span role="status">CARREGANT EL CEL…</span>' : telBtn(strip(c?.prep?.startBtn || 'COMENÇAR'), 'tel-prep-begin', 'primary');
   // A new preview composed from the approved original sky, moon and optical frame.

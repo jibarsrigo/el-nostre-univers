@@ -43,7 +43,7 @@ let expectedWelcomeEntry=null,pendingWelcomeEntry=null,welcomedEntry=null,welcom
 // Positions relative to the original 1672 x 941 artwork; no extra character sprites.
 const WELCOME_LINES=[
  {speaker:'nena',line:'JA SOM AS CASTELL DE SA MÀGIA!',anchor:[635,386]},
- {speaker:'rosset',line:'PODEM FER ENCANTERIS I PREPARAR POCIONS! EXPLORAM?',anchor:[819,508]}
+ {speaker:'rosset',line:'ELS TEUS FAVORITS SÓN AL LLIBRE DE LA TAULA, AL MEU COSTAT!',anchor:[819,508]}
 ];
 function dismissWelcome(){
  app.querySelector('.castell-welcome-overlay')?.remove();

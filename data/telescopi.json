@@ -6,7 +6,7 @@
     "title": "EL TELESCOPI",
     "sala": "imagenes/torre.webp",
     "demo": "imagenes/telescopi/telescope-ui-ocular.webp",
-    "hint": "MIRA EL CEL! QUINS SECRETS HI TROBAREM?",
+    "hint": "TROBA SIS SECRETS I PODRÀS VIATJAR AL CASTELL!",
     "startBtn": "COMENÇAR"
   },
   "panorama": "imagenes/telescopi/telescope-cel-panorama.webp",
