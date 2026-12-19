@@ -91,7 +91,7 @@ function mmPrepHubBtn(){
   return typeof ombresLevelBtn==='function'?ombresLevelBtn('↩ MENÚ MONSTRET','monster-hub-go','secondary'):f2back();
 }
 function mmPrepGuideHtml(){
-  const img='imagenes/personatges/personatge-guineu.webp',msg='TRIA PARAULES I ALIMENTA EL MONSTRET!';
+  const img='imagenes/personatges/personatge-guineu.webp',msg='LLEGEIX QUÈ VOL I TOCA LA PARAULA O ARROSSEGA-LA A LA BOCA.';
   return `<div class="ombres-prep-guide ombres-prep-guide--entry"><div class="ombres-prep-guide-row"><figure class="ombres-prep-friend f2-pairs-friend f2-pairs-friend--mid" aria-hidden="true"><img src="${img}" alt="" decoding="async" draggable="false"></figure><p class="ombres-prep-bubble" role="note">${msg}</p></div></div>`;
 }
 function mmPrepThumbHtml(){
@@ -106,17 +106,20 @@ function mmNeedsPrep(){return !mmGaActive()&&!jocs.monstreMenja.accessSeen}
 function mmPickLevelHtml(){
   mmEnsureSession();
   const max=f2.monstreSession?.levelUnlocked??0;
-  let btns='';
-  for(let i=0;i<=max;i++)btns+=ombresLevelBtn(`NIVELL ${i+1} · ${MM_LEVEL_NAMES[i]}`,`mm-play-level-${i}`,i===0&&!max?'primary':'secondary');
-  const sessionStars=mmStarsSessionHtml(Math.min(4,(f2.monstreSession?.levelsCompleted||[]).length));
-  return `<div class="dif-ready monstre-menja-pick" role="region"><div class="dif-ready-card"><p class="dif-ready-game">EL MONSTRET MENJA PARAULES</p><p class="dif-ready-title">TRIA EL TEU NIVELL</p><div class="monstre-menja-session-stars" aria-label="Nivells completats">${sessionStars}</div><div class="dif-ready-btns ombres-level-btns"><div class="ombres-level-btns-primary"><div class="ombres-level-pick">${btns}</div></div></div></div></div>`;
+  const levels=MM_LEVEL_NAMES.map((name,i)=>{
+    const done=f2.monstreSession.levelsCompleted.includes(i);
+    return `<button class="mos-level" data-action="mm-play-level-${i}" ${i>max?'disabled':''}>
+      <strong>${done?'★ ':''}NIVELL ${i+1}</strong>${name}
+      <small>${i>max?'SUPERA EL NIVELL '+i: (i<2?'3':'4')+' PARAULES PER TRIAR'}</small></button>`;
+  }).join('');
+  return `<div class="mos-picker"><div class="mos-grid">${levels}</div><p>ACONSEGUEIX TRES ESTRELLES A CADA NIVELL!</p></div>`;
 }
 
 function mmLevelDoneHtml(){
   const lvl=jocs.monstreMenja.playingLevel;
   const stars=mmStarsSessionHtml(lvl+1);
   const head=lvl===3?'HAS SUPERAT TOTS ELS NIVELLS!':`NIVELL ${lvl+1} SUPERAT!`;
-  const primary=ombresLevelBtn(lvl<3?`SEGÜENT NIVELL`:'NOVA AVENTURA',lvl<3?'mm-next-after-level':'mm-nova-aventura','primary');
+  const primary=ombresLevelBtn(lvl<3?`SEGÜENT NIVELL`:'TRIA NIVELL',lvl<3?'mm-next-after-level':'mos-levels','primary');
   const sec=ombresLevelBtn('TORNA A JUGAR',`mm-play-level-${lvl}`,'secondary')+ombresLevelBtn('MENÚ MONSTRET','monster-hub-go','secondary');
   return `<div class="dif-done monstre-menja-done dif-done--round" role="region"><div class="dif-done-card dif-done-card--round"><p class="dif-done-headline">${head}</p><div class="dif-done-stars">${stars}</div><div class="ombres-level-btns dif-done-btns"><div class="ombres-level-btns-primary">${primary}</div><div class="ombres-level-btns-sec">${sec}</div></div></div></div>`;
 }
@@ -134,7 +137,13 @@ function mmF2WrapOriginal(stage,actions,prep){
 }
 
 function mmF2Wrap(stage,actions,prep){
-  if (jocs.monstreMenja.phase==='pickLevel') return mmF2WrapOriginal(stage,mmPrepHubBtn(),prep);
+  if (jocs.monstreMenja.phase==='pickLevel') return universVidrePrepScene('TRIA EL TEU NIVELL',stage,'biblioteca','mos-picker-scene');
+  if (!mmGaActive() && jocs.monstreMenja.phase==='playing') {
+    const mm=jocs.monstreMenja;
+    return `<div class="f2-scene mos-board" style="${MM_BIB_BG}">${topbar(state.place)}
+      <header><button data-action="mos-levels">‹ NIVELLS</button> NIVELL ${mm.playingLevel+1} · PARAULA ${mm.stars+(mmLmState.overlay?0:1)}/3</header>
+      <div class="mos-table">${stage}</div></div>`;
+  }
   if(prep){
     const ph=jocs.monstreMenja.phase;
     const head=ph==='pickLevel'?'EL MONSTRET MENJA PARAULES':'DONA MENJAR AL MONSTRET';
@@ -203,8 +212,9 @@ action=function(id){
   case'monster-skip-story':mmHubUnlock();state.step=0;go('monsterHub');return;
   case'monster-hub-go':leaveTo('monsterHub');return;
   case'monster-hub-library':leaveTo('library');return;
+  case'mos-levels':clearGameTimers();jocs.monstreMenja.phase='pickLevel';render();return;
   case'mm-prep-begin':jocs.monstreMenja.accessSeen=true;jocs.monstreMenja.phase='pickLevel';render();return;
-  case'mm-open-joc':ensureMonstreMenja(()=>{jocs.monstreMenja.context={mode:'lliure'};jocs.monstreMenja.accessSeen=false;jocs.monstreMenja.phase='prep';go('jocsMonstreMenja')});return;
+  case'mm-open-joc':ensureMonstreMenja(()=>{if(state.place!=='monsterHub')return;jocs.monstreMenja.context={mode:'lliure'};jocs.monstreMenja.accessSeen=false;jocs.monstreMenja.phase='prep';go('jocsMonstreMenja')});return;
   case'mm-play-level-0':case'mm-play-level-1':case'mm-play-level-2':case'mm-play-level-3':{
     const n=Number(id.slice(-1));
     mmEnsureSession();
@@ -222,4 +232,8 @@ action=function(id){
 };
 
 const renderMonster=render;
-render=function(){renderMonster();mmBind()};
+render=function(){
+  if (state.place!=='jocsMonstreMenja' && app.querySelector('.mos-table')) clearGameTimers();
+  renderMonster();
+  mmBind();
+};

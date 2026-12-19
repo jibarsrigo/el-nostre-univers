@@ -147,6 +147,13 @@ function mfSurpriseSlots() {
 }
 
 function mfStartPlayPhrase() {
+  const mf = jocs.maquinaFrases;
+  clearTimeout(mf.timer);
+  mf.animating = false;
+  mf.sfxText = '';
+  mf.target = null;
+  mf.solved = false;
+  mfClearEffect();
   mfNewPhraseOrders();
   mfSurpriseSlots();
 }
@@ -215,7 +222,7 @@ function mfPrepThumbHtml() {
 }
 
 function mfPrepGuideHtml() {
-  const msg = 'TRIA PARAULES I DONA VIDA A LA FRASE!';
+  const msg = 'INVENTA UNA FRASE O COPIA LA DEL REPTE. DESPRÉS, DONA-LI VIDA!';
   return `<div class="ombres-prep-guide ombres-prep-guide--entry mf-prep-guide"><div class="ombres-prep-guide-row"><figure class="ombres-prep-friend f2-pairs-friend f2-pairs-friend--mid" aria-hidden="true"><img src="${MF_ROSSET_PREP}" alt="" decoding="async" draggable="false"><figcaption>EN ROSSET</figcaption></figure><p class="ombres-prep-bubble" role="note">${msg}</p></div></div>`;
 }
 
@@ -239,7 +246,7 @@ function mfCaseToggleHtml() {
 
 function mfSlotBtn(kind, id, label, selected) {
   const sel = selected ? ' mf-slot-btn--on' : '';
-  return `<button type="button" class="mf-slot-btn${sel}" data-mf-slot="${kind}" data-mf-id="${id}" ${jocs.maquinaFrases.animating ? 'disabled' : ''}>${strip(label)}</button>`;
+  return `<button type="button" class="mf-slot-btn${sel}" aria-pressed="${selected}" data-mf-slot="${kind}" data-mf-id="${id}" ${jocs.maquinaFrases.animating || jocs.maquinaFrases.solved ? 'disabled' : ''}>${strip(label)}</button>`;
 }
 
 function mfSlotColumn(title, kind, ids, labelFn) {
@@ -266,19 +273,57 @@ function mfStageHtml() {
   const curtain = '<div class="mf-curtain" aria-hidden="true"></div>';
   const playing = mf.animating ? ' mf-stage--play' : '';
   const held = mf.effectHeld ? ' mf-stage--hold' : '';
-  const closed = showCast ? '' : ' mf-stage--closed';
-  return `<div class="mf-stage${playing}${held}${closed}" data-mf-family="${fam || mf.slots.act}" data-mf-who="${mf.slots.who}">${curtain}${sfx}${pop}<img class="mf-char" src="${subj.img}" alt="" decoding="async" draggable="false">${objLayer}</div>`;
+  const closed = showCast ? '' : ' mf-stage--preview';
+  if (!showCast) objLayer = `<img class="mos-prop" src="${obj.img}" alt="">`;
+  return `<div class="mf-stage${playing}${held}${closed}" data-mf-family="${fam || mf.slots.act}" data-mf-who="${mf.slots.who}">${curtain}<span class="mos-tip" role="status"></span>${sfx}${pop}<img class="mf-char" src="${subj.img}" alt="" decoding="async" draggable="false">${objLayer}</div>`;
 }
 
 function mfPlayHtml() {
   const mf = jocs.maquinaFrases;
   const phrase = mfBuildPhrase();
   const order = mf.slotOrder;
-  const cols = `<div class="mf-slots">${mfSlotColumn('QUI?', 'who', order.who, mfLabelWho)}${mfSlotColumn('QUÈ FA?', 'act', order.act, mfLabelAct)}${mfSlotColumn('QUÈ?', 'obj', order.obj, id => mfObjLabels(id).sing)}</div>`;
-  const progress = `<p class="mf-progress" aria-live="polite">${strip(mfInventLabel(mf.phrasesSeen.size))}</p>`;
-  const phraseHtml = `<p class="mf-phrase" aria-live="polite">${strip(phrase)}</p>`;
-  const cta = ombresLevelBtn('DONA VIDA!', 'mf-dona-vida', 'primary');
-  return `<div class="mf-play-wrap"><div class="mf-play-inner"><div class="mf-play-top">${mfCaseToggleHtml()}${phraseHtml}</div><div class="mf-play-mid">${mfStageHtml()}${cols}</div>${progress}<div class="mf-play-btns ombres-level-btns ombres-level-btns--mf-play"><div class="ombres-level-btns-primary">${cta}</div></div></div></div>`;
+  const cols = `<div class="mf-slots">${mfSlotColumn('QUI?', 'who', order.who, mfLabelWho)}${mfSlotColumn('QUÈ FA?', 'act', order.act, mfLabelAct)}${mfSlotColumn('QUÈ?', 'obj', order.obj, id => mfObjLabels(id)[mf.slots.act === 'rain' ? 'plu' : 'sing'])}</div>`;
+  const target = mf.target;
+  const goal = target ? mfBuildPhrase(target) : mfInventLabel(mf.phrasesSeen.size);
+  const label = target ? (mf.solved ? 'MOLT BÉ!' : `REPTE ${mf.round}/3`) : 'JOC LLIURE';
+  const next = mf.solved ? (mf.round === 3 ? 'MÉS REPTES' : 'SEGÜENT REPTE') : 'DONA VIDA!';
+  const mode = target ? 'JOC LLIURE' : 'REPTES';
+  return `<section class="mos-machine">
+    <header>${mfCaseToggleHtml()}<button data-action="mf-mode">${mode}</button></header>
+    <div class="mos-goal" aria-live="polite"><b>${label}</b> ${strip(goal)}</div>
+    <div class="mos-middle">${mfStageHtml()}${cols}</div>
+    <div class="mos-line" aria-live="polite">${strip(phrase)}.</div>
+    <footer><button data-action="mf-help" ${mf.solved ? "hidden" : ""}>${target?'UNA PISTA':'SORPRÈN-ME!'}</button>
+    <button class="mos-gold" data-action="mf-dona-vida">${next}</button></footer>
+  </section>`;
+}
+
+// Cada repte comença amb una, dues o tres peces per canviar.
+function mfChallenge(round) {
+  const mf = jocs.maquinaFrases;
+  mfStartPlayPhrase();
+  mf.round = round;
+  mf.target = { ...mf.slots };
+  for (const kind of mfShuffle(Object.keys(mf.slots)).slice(0, round)) {
+    mf.slots[kind] = mf.slotOrder[kind].find(id => id !== mf.target[kind]);
+  }
+}
+
+function mfHint() {
+  const mf = jocs.maquinaFrases;
+  if (!mf.target) {
+    const old = mfComboKey();
+    mfClearEffect();
+    mfSurpriseSlots();
+    if (old === mfComboKey()) mf.slots.obj = mf.slotOrder.obj.find(id => id !== mf.slots.obj);
+    render();
+    return;
+  }
+  const key = Object.keys(mf.target).find(k => mf.slots[k] !== mf.target[k]);
+  app.querySelector('.mos-tip').textContent = key ? 'MIRA LA PARAULA QUE BRILLA!' : 'JA HO TENS! DONA VIDA A LA FRASE!';
+  if (!key) return;
+  const el = app.querySelector(`[data-mf-slot="${key}"][data-mf-id="${mf.target[key]}"]`);
+  el?.classList.add('mos-hint');
 }
 
 function mfF2Wrap(stage, actions, prep) {
@@ -290,9 +335,7 @@ function mfF2Wrap(stage, actions, prep) {
       'f2-scene--maquina-frases f2-scene--mf-prep'
     );
   }
-  const titleHtml = `<h2 class="mf-title">LA MÀQUINA DE FER FRASES</h2>`;
-  const bg = `background-image:linear-gradient(90deg,#1d1536c4,#1d1536b8),url('${IMG('biblioteca')}');background-size:cover;background-position:center`;
-  return `<div class="f2-scene f2-scene--maquina-frases" style="${bg}">${topbar(state.place)}<div class="f2-window f2-window--maquina-frases">${titleHtml}<div class="f2-illustrated f2-illustrated--maquina-frases">${stage}</div><div class="f2-actions f2-actions--maquina-frases">${actions}</div></div></div>`;
+  return `<div class="f2-scene mos-board mos-frases" style="${MM_BIB_BG}">${topbar(state.place)}${stage}</div>`;
 }
 
 function jocsMaquinaFrasesScene() {
@@ -342,8 +385,9 @@ function mfRunAnimation(after) {
   mf.animating = true;
   render();
   const ms = mfReducedMotion() ? 120 : 2200;
-  setTimeout(() => {
+  mf.timer = setTimeout(() => {
     mf.animating = false;
+    if (state.place !== 'jocsMaquinaFrases') return;
     mf.sfxText = '';
     mf.effectHeld = true;
     mf.activeFamily = mf.slots.act;
@@ -364,14 +408,24 @@ function mfDonaVida() {
   const mf = jocs.maquinaFrases;
   if (mf.animating || mf.phase !== 'play') return;
   mfClearEffect();
+  if (mf.solved) {
+    mfChallenge(mf.round % 3 + 1);
+    render();
+    return;
+  }
+  if (mf.target && mfComboKey() !== mfComboKey(mf.target)) {
+    mfHint();
+    return;
+  }
   mfRunAnimation(() => {
+    mf.solved = !!mf.target;
     mfRecordPhrase();
   });
 }
 
 function mfSetSlot(kind, id) {
   const mf = jocs.maquinaFrases;
-  if (mf.animating) return;
+  if (mf.animating || mf.solved || mf.slots[kind] === id) return;
   if (kind === 'who' && MF_SUBJECTS.some(x => x.id === id)) mf.slots.who = id;
   if (kind === 'act' && MF_ACTIONS.some(x => x.id === id)) mf.slots.act = id;
   if (kind === 'obj' && MF_OBJECTS.some(x => x.id === id)) mf.slots.obj = id;
@@ -390,7 +444,17 @@ function mfBind() {
 
 const actionMf = action;
 action = function (id) {
+  const machine = jocs.maquinaFrases;
+  if (machine.animating && typeof id === 'string' && id.startsWith('mf-') && id !== 'mf-open') return;
   switch (id) {
+    case 'mf-mode':
+      if (machine.target) mfStartPlayPhrase();
+      else mfChallenge(1);
+      render();
+      return;
+    case 'mf-help':
+      if (!machine.solved) mfHint();
+      return;
     case 'mf-open':
       mfStartPlayPhrase();
       jocs.maquinaFrases.accessSeen = false;
@@ -405,12 +469,10 @@ action = function (id) {
       return;
     case 'mf-case-upper':
       jocs.maquinaFrases.caseMode = 'upper';
-      if (!jocs.maquinaFrases.animating) mfClearEffect();
       render();
       return;
     case 'mf-case-lower':
       jocs.maquinaFrases.caseMode = 'lower';
-      if (!jocs.maquinaFrases.animating) mfClearEffect();
       render();
       return;
     case 'mf-dona-vida':

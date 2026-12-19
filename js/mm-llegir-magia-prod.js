@@ -278,7 +278,12 @@ function setupRound() {
   const d = pickDemanda() || demandesNivell(mmLmState.level + 1)[0];
   if (!d) return false;
   mmLmState.demanda = d;
-  mmLmState.slotIds = d.opcions.slice();
+  const ids = d.opcions.slice();
+  for (let i = ids.length - 1; i > 0; --i) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [ids[i], ids[j]] = [ids[j], ids[i]];
+  }
+  mmLmState.slotIds = ids;
   mmLmState.revealed = {};
   mmLmState.pistaUsed = false;
   mmLmState.posture = 'famolenc';
@@ -481,7 +486,7 @@ function mmLmBuildPlayHtml() {
     : starsHtml(mmLmState.roundStars);
 
   const hintStyle = boxStyle(L.hint);
-  const pistaHidden = !mmLmState.demandHadError;
+  const pistaHidden = mmLmState.gaMode ? !mmLmState.demandHadError : !mmLmState.demanda?.pista;
   const pistaCls = `mmpt-btn-pista mmpt-layer--interactive${pistaHidden ? ' mmpt-btn-pista--ocult' : ''}`;
 
   const stageCls = [
@@ -572,9 +577,11 @@ function inDropZone(clientX, clientY) {
 }
 
 function flyCard(btn, onDone) {
+  const round = mmLmState.slotIds;
   let settled = false;
   const finish = () => {
-    if (settled) return;
+    if (settled || round !== mmLmState.slotIds || state.place !== 'jocsMonstreMenja' ||
+        jocs.monstreMenja.phase !== 'playing') return;
     settled = true;
     onDone();
   };
@@ -686,6 +693,7 @@ function confirmChoice(wordId, btn) {
         afterSuccessCelebrationReady();
         return;
       }
+      if (!mmLmState.gaMode && mmLmState.demandHadError) mmLmState.pistaUsed = true;
       mmLmState.demandHadError = true;
       mmLmState.errorBanner = false;
       mmLmState.wrongPickCardId = wordId;
@@ -728,17 +736,18 @@ function successOverlayHtml() {
       </div>`;
   }
   const levelDone = mmLmState.overlay === 'level';
-  const headline = levelDone ? 'NIVELL SUPERAT!' : 'MOLT BÉ!';
+  const headline = levelDone ? `NIVELL ${mmLmState.level+1} SUPERAT!` : 'MOLT BÉ!';
   const sub = levelDone ? '' : 'EL MONSTRET HA MENJAT LA PARAULA:';
   const starsLit = levelDone ? 3 : mmLmState.roundStars;
   return `
     <div class="mmpt-lm-done mmpt-layer--interactive" role="dialog" aria-labelledby="mmpt-lm-title">
       <div class="mmpt-lm-done-card">
         <p class="mmpt-lm-headline" id="mmpt-lm-title">${headline}</p>
+        ${ent?.img ? `<img class="mos-reward" src="${ent.img}" alt="">` : ''}
         ${sub ? `<p class="mmpt-lm-sub">${sub}</p>` : ''}
         <p class="mmpt-lm-word">${word}</p>
         <div class="mmpt-lm-stars" aria-label="Encerts ronda">${starsHtml(starsLit)}</div>
-        <div class="mmpt-lm-btns"><button type="button" data-lm-continue>CONTINUAR</button></div>
+        <div class="mmpt-lm-btns"><button type="button" data-lm-continue>${levelDone ? (mmLmState.level<3 ? "SEGÜENT NIVELL" : "RESULTATS") : "SEGÜENT PARAULA"}</button></div>
       </div>
     </div>`;
 }
@@ -749,7 +758,7 @@ function mmLmBindPlay() {
   stage.dataset.bound = '1';
 
   const onPista = () => {
-    if (!mmLmState.pistaUsed && !mmLmState.blockInput && mmLmState.demandHadError) {
+    if (!mmLmState.pistaUsed && !mmLmState.blockInput && mmLmState.demanda?.pista) {
       mmLmState.pistaUsed = true;
       mmLmRequestRender();
     }

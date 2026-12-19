@@ -772,3 +772,40 @@
 @media (prefers-reduced-motion: reduce) {
   .mmpt-lm-err-banner { animation: none; }
 }
+
+/* Llibres mossegats */
+.mos-picker-scene .dif-ready-card.univers-vidre-prep-card {width:min(90vw,760px)!important}
+.mos-grid {display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.mos-picker {width:100%;text-align:center;color:#ffefb6}
+.mos-picker p {margin:14px 0 0}
+.mos-level,.mos-board header button,.mos-machine footer button {
+  min-height:44px;padding:6px 16px;border:2px solid #e8bf68;border-radius:16px;
+  background:linear-gradient(#513272,#241436);color:#fff3cb;font:bold clamp(14px,2.4dvh,21px) system-ui;cursor:pointer
+}
+.mos-level {display:grid;gap:4px;padding:2dvh 4px}
+.mos-level strong {font-size:1.35em}
+.mos-level small {font-size:.84em}
+.mos-level:disabled {opacity:.68;cursor:default}
+.mos-level:not(:disabled),.mos-machine footer .mos-gold {background:linear-gradient(#fff5cb,#efba50);color:#31173e}
+#app .f2-scene.mos-board {display:grid;place-items:center;align-content:center;gap:4px;padding:0;width:100%;height:100dvh;overflow:hidden}
+.mos-board>header {display:flex;align-items:center;justify-content:center;gap:2vw;color:#fff4bb;font:bold clamp(16px,3dvh,25px) system-ui}
+.mos-table {width:min(98vw,calc((100dvh - 60px)*16/9));border-radius:20px;overflow:hidden;box-shadow:0 0 0 3px #efc979}
+#app .mos-table .mmpt-prod-host {width:100%;height:auto;display:block}
+.mos-reward {display:block;margin:auto;width:15dvh;height:15dvh;object-fit:contain}
+.mos-table .mmpt-demand-text,.mos-table .mmpt-pista-text {margin:0;line-height:1.08;text-wrap:balance}
+.mos-table .mmpt-demand-box:has(.mmpt-pista-text) p {font-size:clamp(13px,min(2.6dvh,1.56vw),21px)}
+.mos-table .mmpt-pista-text {color:#853858}
+.mos-table .mmpt-stage-wrap {width:100%;max-height:none}
+.mos-table .mmpt-btn-pista {position:absolute;min-height:44px;min-width:106px}
+.mos-table .mmpt-stage {border-radius:20px}
+.mos-table .mmpt-lm-done-card {gap:1.1dvh;padding:2dvh}
+.mos-table .mmpt-demand-box {padding:0 2.2%;text-align:center;min-height:18%}
+.mos-table .mmpt-demand-box:has(.mmpt-pista-text) {height:21%!important}
+.mos-table .mmpt-demand-box:has(.mmpt-pista-text) p {font-size:clamp(12px,min(2.6dvh,1.56vw),21px)}
+.mos-table .mmpt-demand-text {font-size:clamp(14px,min(3dvh,1.85vw),24px)}
+.mos-table .mmpt-btn-pista:disabled {opacity:.5}
+.mos-table .mmpt-lm-word {white-space:normal}
+@media (max-height:520px) {
+  .mos-table .mmpt-lm-star {width:34px;height:34px}
+  .mos-table .mos-reward {height:11dvh}
+}
