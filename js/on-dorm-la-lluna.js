@@ -38,15 +38,10 @@ function odllGoalQuestion(symId){
   }
 }
 function odllBuildRound(n){
-  if(n===1)return {deal:['seta','luna','flor'],goals:['luna'],guided:true,wakeLast:false};
-  if(n<=3){
-    const deal=odllShuffle(ODLL_ALL_SYMS).slice(0,4);
-    const goals=odllShuffle([...deal]).slice(0,2);
-    return {deal,goals,guided:false,wakeLast:false};
-  }
-  const deal=odllShuffle([...ODLL_ALL_SYMS]);
-  const goals=odllShuffle([...deal]).slice(0,4);
-  return {deal,goals,guided:false,wakeLast:true};
+ const level=Math.ceil(n/3);
+ const deal=n===1?['seta','luna','flor']:odllShuffle(ODLL_ALL_SYMS).slice(0,Math.min(5,level+2));
+ const goals=n===1?['luna']:odllShuffle(deal).slice(0,level);
+ return {deal,goals,wakeLast:level===4};
 }
 function odllClearTimers(){
   const q=jocs.onDormLluna;
@@ -74,8 +69,6 @@ function odllStartRound(n){
   q.wakeLast=!!cfg.wakeLast;
   q.isNight=false;
 }
-function odllNewRound(){odllStartRound(1)}
-function odllAdvanceRound(){odllStartRound(jocs.onDormLluna.roundNum+1)}
 
 function odllFaceUp(slot){
   const q=jocs.onDormLluna;
@@ -143,7 +136,8 @@ function odllHintLine(){
 function odllWoodActionsHtml(){
   const q=jocs.onDormLluna;
   if(q.blockInput&&!q.roundWon)return '';
-  if(q.roundWon)return qcfBtnSec('UNA ALTRA?','odll-another');
+  if(q.roundWon)return lcNext(q);
+  if(q.phase==='seek')return qcfBtnSec('UNA PISTA','lc-clue');
   if(q.phase==='memorize')return qcfBtnPri('BONA NIT!','odll-bona-nit');
   return '';
 }
@@ -170,7 +164,7 @@ function odllStageHtml(){
   const dock=odllMatDockHtml();
   const matInner=`<div class="odll-mat-play"><div class="odll-row-wrap">${clueLayer}<div class="${rowCls} odll-row">${cards}</div></div></div>${dock}`;
   const announce=q.liveAnnounce?`<p class="visually-hidden" role="status" aria-live="polite">${strip(q.liveAnnounce)}</p>`:'';
-  const hubHtml=`<div class="qcf-ui-hub">${qcfBtnSec('← HUB CARTES','qcf-hub')}</div>`;
+  const hubHtml=lcBar(q);
   return `<div class="${stageCls}" role="group" aria-label="On dorm la lluna">${odllBgStackHtml()}<div class="qcf-mesa-fx"><div class="qcf-mat qcf-mat--odll">${matInner}</div>${odllLanternZoneHtml()}${announce}${hubHtml}</div></div>`;
 }
 
@@ -189,7 +183,7 @@ function odllPrepScene(){
 function jocsOnDormLlunaScene(){
   const q=jocs.onDormLluna;
   if(!q.accessSeen)return odllPrepScene();
-  if(!q.deal.length)odllNewRound();
+  if(q.phase==='levels'||q.phase==='celebrate')return lcChoice(q);
   return f2Scene('',odllStageHtml(),'','','biblioteca','f2-scene--qcf f2-scene--qcf-full f2-scene--odll-full');
 }
 
@@ -209,7 +203,7 @@ function odllBonNit(){
 function odllDawnWin(){
   const q=jocs.onDormLluna;
   q.isNight=false;
-  q.roundWon=true;
+  q.roundWon=true;lcWin(q);
   q.lanternReward=true;
   q.phase='won';
 }
@@ -282,9 +276,8 @@ const actionOdll=action;
 action=function(id){
   switch(id){
   case'odll-open':jocs.onDormLluna.accessSeen=false;odllClearTimers();go('jocsOnDormLluna');return;
-  case'odll-prep-begin':jocs.onDormLluna.accessSeen=true;odllNewRound();render();return;
-  case'odll-bona-nit':odllBonNit();render();return;
-  case'odll-another':odllAdvanceRound();render();return;
+  case'odll-prep-begin':lcMenu();return;
+  case'odll-bona-nit':odllBonNit();return;
   }
   if(id==='home'&&['jocsQuinaCarta','quinaCartaHub','jocsQuinaCartaManca','jocsOnDormLluna'].includes(state.place)&&typeof qcfBibClearAllTimers==='function')qcfBibClearAllTimers();
   if(id==='back'&&['jocsQuinaCarta','quinaCartaHub','jocsQuinaCartaManca','jocsOnDormLluna'].includes(state.place)&&typeof qcfBibClearAllTimers==='function')qcfBibClearAllTimers();

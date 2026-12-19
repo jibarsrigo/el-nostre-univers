@@ -1,22 +1,14 @@
 'use strict';
 /* EN PROVA · QUINA CARTA FALTA? — 12 seqüències (biblioteca) */
+// Cada fila indica el patró i la posició del buit. Les figures varien a cada partida.
 const QCF_MANCA_ROUNDS=[
-  {slots:['luna','estrella','luna','estrella','luna',null],gap:5,options:['estrella','flor','seta'],solution:'estrella'},
-  {slots:['flor','hoja',null,'hoja','flor','hoja'],gap:2,options:['luna','flor','hoja'],solution:'flor'},
-  {slots:['seta','seta','luna','seta',null,'luna'],gap:4,options:['hoja','luna','seta'],solution:'seta'},
-  {slots:[null,'flor','hoja','estrella','flor','hoja'],gap:0,options:['flor','estrella','seta'],solution:'estrella'},
-  {slots:['hoja','flor','hoja',null,'hoja','flor'],gap:3,options:['seta','flor','luna'],solution:'flor'},
-  {slots:[null,'estrella','seta','estrella','seta','estrella'],gap:0,options:['seta','hoja','estrella'],solution:'seta'},
-  {slots:['luna','luna','estrella','luna',null,'estrella'],gap:4,options:['estrella','flor','luna'],solution:'luna'},
-  {slots:['flor','seta',null,'flor','seta','hoja'],gap:2,options:['luna','hoja','seta'],solution:'hoja'},
-  {slots:['estrella','hoja','hoja','estrella','hoja',null],gap:5,options:['hoja','estrella','flor'],solution:'hoja'},
-  {slots:['seta',null,'flor','seta','luna','flor'],gap:1,options:['flor','seta','luna'],solution:'luna'},
-  {slots:['flor','flor','luna','luna','seta',null],gap:5,options:['luna','seta','flor'],solution:'seta'},
-  {slots:['hoja','seta','estrella',null,'seta','estrella'],gap:3,options:['hoja','seta','estrella'],solution:'hoja'}
+ ['010101',5],['010101',2],['010101',0],
+ ['001122',5],['001122',2],['001122',1],
+ ['001001',4],['011011',1],['012012',3],
+ ['01210121',6],['01020102',1],['01220122',4]
 ];
-const QCF_MANCA_ROUND_COUNT=QCF_MANCA_ROUNDS.length;
 const QCF_MANCA_DEMO_IMG='imagenes/jocs-cartes/quina-carta-falta-prep-r1.webp';
-const QCF_MANCA_SHINE_MS=320;
+const QCF_MANCA_SHINE_MS=155;
 const QCF_MANCA_WOBBLE_MS=420;
 
 if(!jocs.quinaCartaManca){
@@ -24,11 +16,21 @@ if(!jocs.quinaCartaManca){
     accessSeen:false,roundNum:1,roundWon:false,blockInput:false,timers:[],
     slots:[],gap:0,options:[],solution:'',
     filled:false,shineAt:-1,wrongOpt:null,phase:'play',
-    sessionQueue:[],lastRoundNum:0
+    similar:0
   };
 }
 
-function qcfMancaRoundCfg(n){return QCF_MANCA_ROUNDS[(n-1+QCF_MANCA_ROUND_COUNT)%QCF_MANCA_ROUND_COUNT]}
+function qcfMancaRoundCfg(n){
+ const [pattern,gap]=QCF_MANCA_ROUNDS[n-1];
+ const symbols=qcfMancaShuffle(QCF_SYMBOLS.map(s=>s.id));
+ const slots=[...pattern].map(x=>symbols[Number(x)]);
+ const solution=slots[gap];
+ slots[gap]=null;
+ const twin=n<=9?3:4;
+ const similar=n<=6?slots.indexOf(solution):(gap+twin)%slots.length;
+ const options=qcfMancaShuffle(symbols.slice(0,n<=3?2:n<=9?3:4));
+ return {slots,solution,options,gap,similar};
+}
 function qcfMancaShuffle(arr){
   const a=[...arr];
   for(let i=a.length-1;i>0;i--){
@@ -36,13 +38,6 @@ function qcfMancaShuffle(arr){
     [a[i],a[j]]=[a[j],a[i]];
   }
   return a;
-}
-function qcfMancaRefillQueue(){
-  const q=jocs.quinaCartaManca;
-  q.sessionQueue=qcfMancaShuffle([1,2,3,4,5,6,7,8,9,10,11,12]);
-  if(q.lastRoundNum>0&&q.sessionQueue[0]===q.lastRoundNum&&q.sessionQueue.length>1){
-    [q.sessionQueue[0],q.sessionQueue[1]]=[q.sessionQueue[1],q.sessionQueue[0]];
-  }
 }
 function qcfMancaClearTimers(){
   const q=jocs.quinaCartaManca;
@@ -63,26 +58,10 @@ function qcfMancaStartRound(n){
   q.wrongOpt=null;
   q.phase='play';
   q.slots=cfg.slots.map(id=>id);
-  q.gap=cfg.gap;
+  q.gap=cfg.gap;q.similar=cfg.similar;
   q.options=[...cfg.options];
   q.solution=cfg.solution;
 }
-function qcfMancaNewRound(){
-  const q=jocs.quinaCartaManca;
-  q.lastRoundNum=0;
-  qcfMancaRefillQueue();
-  const next=q.sessionQueue.shift();
-  qcfMancaStartRound(next);
-  q.lastRoundNum=next;
-}
-function qcfMancaAdvanceRound(){
-  const q=jocs.quinaCartaManca;
-  if(!q.sessionQueue.length)qcfMancaRefillQueue();
-  const next=q.sessionQueue.shift();
-  qcfMancaStartRound(next);
-  q.lastRoundNum=next;
-}
-
 function qcfMancaHubThumbHtml(){
   return `<span class="jocs-lupa-card-thumb jocs-lupa-card-thumb--qcf-manca" aria-hidden="true"><img class="jocs-lupa-card-bg jocs-lupa-card-bg--qcf" src="${QCF_MANCA_DEMO_IMG}" alt="" decoding="async" draggable="false"></span>`;
 }
@@ -98,9 +77,9 @@ function qcfMancaObserveRowHtml(){
   const q=jocs.quinaCartaManca;
   let out='';
   for(let i=0;i<q.slots.length;i++){
-    const shine=q.shineAt===i?' qcf-card--manca-shine':'';
+    const shine=q.clue&&i===q.similar&&!q.filled?' lc-lit':q.shineAt===i?' qcf-card--manca-shine':'';
     if(i===q.gap&&!q.filled){
-      out+=`<div class="f2-card qcf-card qcf-card--gap revealed${shine}" data-manca-obs="${i}"><span class="qcf-manca-gap" aria-label="Falta una carta"></span></div>`;
+      out+=`<div class="f2-card qcf-card qcf-card--gap revealed${shine}" data-manca-obs="${i}"><span class="qcf-manca-gap" aria-label="Falta una carta">?</span></div>`;
       continue;
     }
     const id=i===q.gap&&q.filled?q.solution:q.slots[i];
@@ -122,31 +101,31 @@ function qcfMancaHint(){
   const q=jocs.quinaCartaManca;
   if(q.roundWon)return 'MOLT BÉ!';
   if(q.phase==='shine')return '';
-  return 'QUINA CARTA HI FALTA?';
+  return q.clue?'CERCA LA CARTA QUE BRILLA!':q.wrongOpt!=null?'TORNA A MIRAR LA SÈRIE!':'QUINA CARTA HI FALTA?';
 }
 function qcfMancaStageHtml(){
   const q=jocs.quinaCartaManca;
   const observe=qcfMancaObserveRowHtml();
   const pick=qcfMancaPickRowHtml();
-  const matInner=`<div class="qcf-manca-rows"><p class="qcf-manca-label qcf-manca-label--obs" aria-hidden="true">SÈRIE</p><div class="f2-cards qcf-cards qcf-cards--row qcf-cards--row6 qcf-manca-row--obs">${observe}</div><p class="qcf-manca-label qcf-manca-label--pick" aria-hidden="true">TRIA</p><div class="f2-cards qcf-cards qcf-cards--row qcf-cards--row3 qcf-manca-row--pick">${pick}</div></div>`;
+  const matInner=`<div class="qcf-manca-rows" style="--slots:${q.slots.length};--opts:${q.options.length}"><p class="qcf-manca-label qcf-manca-label--obs" aria-hidden="true">SÈRIE</p><div class="f2-cards qcf-cards qcf-cards--row qcf-cards--row6 qcf-manca-row--obs">${observe}</div><p class="qcf-manca-label qcf-manca-label--pick" aria-hidden="true">TRIA</p><div class="f2-cards qcf-cards qcf-cards--row qcf-cards--row3 qcf-manca-row--pick">${pick}</div></div>`;
   const hint=strip(qcfMancaHint());
   const hintHtml=hint?`<p class="qcf-ui-hint" role="status" aria-live="polite">${hint}</p>`:'';
-  const wood=q.roundWon?qcfBtnPri('UNA ALTRA?','qcf-manca-another'):'';
+  const wood=q.roundWon?lcNext(q):q.phase==='play'?qcfBtnSec(q.clue?'AMAGA LA PISTA':'UNA PISTA','lc-clue'):'';
   const woodHtml=wood?`<div class="qcf-ui-wood">${wood}</div>`:'';
-  const hubHtml=`<div class="qcf-ui-hub">${qcfBtnSec('← HUB CARTES','qcf-hub')}</div>`;
+  const hubHtml=lcBar(q);
   return `<div class="qcf-mesa-stage qcf-mesa-stage--manca" role="group" aria-label="Quina carta falta"><img class="qcf-mesa-bg" src="${QCF_MESA_BG}" alt="" decoding="async" draggable="false"><div class="qcf-mesa-fx"><div class="qcf-mat qcf-mat--manca">${matInner}</div><div class="qcf-lantern-spot" aria-hidden="true"></div>${hintHtml}${woodHtml}${hubHtml}</div></div>`;
 }
 function jocsQuinaCartaMancaScene(){
   const q=jocs.quinaCartaManca;
   if(!q.accessSeen)return qcfMancaPrepScene();
-  if(!q.slots.length)qcfMancaNewRound();
+  if(q.phase==='levels'||q.phase==='celebrate')return lcChoice(q);
   return f2Scene('',qcfMancaStageHtml(),'','','biblioteca','f2-scene--qcf f2-scene--qcf-full f2-scene--qcf-manca-full');
 }
 function qcfMancaRunShine(from){
   const q=jocs.quinaCartaManca;
   if(from>=q.slots.length){
     q.shineAt=-1;
-    q.roundWon=true;
+    q.roundWon=true;lcWin(q);
     q.phase='won';
     q.blockInput=false;
     render();
@@ -197,8 +176,7 @@ const actionManca=action;
 action=function(id){
   switch(id){
   case'qcf-manca-open':jocs.quinaCartaManca.accessSeen=false;qcfMancaClearTimers();go('jocsQuinaCartaManca');return;
-  case'qcf-manca-prep-begin':jocs.quinaCartaManca.accessSeen=true;qcfMancaNewRound();render();return;
-  case'qcf-manca-another':qcfMancaAdvanceRound();render();return;
+  case'qcf-manca-prep-begin':lcMenu();return;
   }
   if(id==='home'&&['jocsQuinaCarta','quinaCartaHub','jocsQuinaCartaManca','jocsOnDormLluna'].includes(state.place)&&typeof qcfBibClearAllTimers==='function')qcfBibClearAllTimers();
   if(id==='back'&&['jocsQuinaCarta','quinaCartaHub','jocsQuinaCartaManca','jocsOnDormLluna'].includes(state.place)&&typeof qcfBibClearAllTimers==='function')qcfBibClearAllTimers();
