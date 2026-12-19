@@ -174,6 +174,7 @@ function universPending(title,trigger){
 function hotspotF1(id){const place=state.place;
  if(place==='map'&&id==='secret')return window.PD02Mirador ? window.PD02Mirador.open() : universPending('LA PORTA DIMINUTA',app.querySelector('[data-hotspot="secret"]'));
  if(place==='tower'&&id==='chest')return universPending('EL COFRE ANTIC',app.querySelector('[data-hotspot="chest"]'));
+ if(place==='tower'&&id==='small-door')return universPending('LA PORTA PETITA',app.querySelector('[data-hotspot="small-door"]'));
  if(place==='tower'&&id==='stairs')return universPending('LES ESCALES',app.querySelector('[data-hotspot="stairs"]'));
  if(place==='map')return go(({library:'library',tower:'tower',workshop:'workshop',secret:'secret',bridge:'bridge'})[id]||'map');
  if(place==='library')return go(({book:'book',chest:'chest',window:'window',cards:'letter',owl:'owl',ladder:'attic'})[id]);
