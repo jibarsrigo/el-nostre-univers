@@ -70,7 +70,7 @@ const hotspotF2=hotspot;hotspot=function(id){if(state.place==='workshop'){
  }return hotspotF2(id)};
 // Manté visibles les escenes aprovades i canvia només les accions del taller.
 const backF3=back;
-back=function(){if(state.place==='f3learn'){q02ParentBack();return}if(state.place==='f3draw'){leaveTo('f3quadernhub');return}return backF3()};
+back=function(){if(state.place==='f3learn'){q02ParentBack();return}if(state.place==='f3draw'){leaveTo('f3quadernhub');return}if(state.place==='f3quadernhub'){while(state.history.at(-1)==='f3quadernhub')state.history.pop();}return backF3()};
 const actionF2=action;
 action=function(id){if(id==='back'&&state.place==='f3draw'&&state.history[state.history.length-1]==='f3gallery'){state.history.pop();return nav('f3gallery')}if(id==='back'&&state.place==='f3draw'){leaveTo('f3quadernhub');return}if(id==='finish-atelier'){nav('f3draw');return}if(id==='finish-dragon'){nav('f3creator');return}return actionF2(id)};
 // També es pot tornar a entrar en una creació de l'àlbum.
