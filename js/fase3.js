@@ -38,7 +38,7 @@ function maker3(){let d=f3.object;return hero3('ELS OBJECTES MÀGICS','INVENTA U
 function powerText3(p){return ({llum:'IL·LUMINA ELS LLOCS FOSCOS.',protecció:'CUIDA ELS AMICS DEL BOSC.',curar:'AJUDA LES CRIATURES A RECUPERAR-SE.'})[p]||''}
 function draw3(){return QuadernUI.html(topbar(state.place))}
 function quadernHub3(){return `<div class="f3-scene f3-quadern-hub nav-quadern-hub" style="${universVidreSceneBg('taller')}"><div class="f3-panel univers-vidre-panel">${universVidreCloseBtn('back')}${universVidreHeading('EL QUADERN MÀGIC')}<div class="f3-body f3-quadern-hub">${button3('🖌️ DIBUIX LLIURE','quadern-free')}${button3('📖 APRENEM A DIBUIXAR','quadern-learn')}<p class="f3-help" id="f3-feedback" role="status"></p></div>${universNavGuide('TRIA UNA AVENTURA DE DIBUIX')}</div></div>`}
-function learn3(){return `<div class="f3-learn-scene" aria-label="APRENEM A DIBUIXAR"><iframe id="quadern02-frame" class="q02-frame" title="APRENEM A DIBUIXAR" src="quadern02/index.html?integrat=1&v=quadern02c-nav01r2" allowfullscreen></iframe></div>`}
+function learn3(){return `<div class="f3-learn-scene" aria-label="APRENEM A DIBUIXAR"><iframe id="quadern02-frame" class="q02-frame" title="APRENEM A DIBUIXAR" src="quadern02/index.html?integrat=1&v=quadern02c-nav01r2-aprenemart01" allowfullscreen></iframe></div>`}
 let q02Detach=null;
 function q02Unmount(){q02Detach?.();q02Detach=null;}
 function f3RawGallery(){const serialized=localStorage.getItem(F3_KEY);if(serialized===null)return [];const raw=JSON.parse(serialized);if(!Array.isArray(raw))throw Error('Galeria no vàlida');return raw;}

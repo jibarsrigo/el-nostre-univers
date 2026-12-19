@@ -1,0 +1,86 @@
+/* Same illustrated Quadern as Dibuix lliure; this sheet is local to the guided iframe. */
+:root {
+  --qd-ink: #512253;
+  --qd-gold: #dab86c;
+  --qd-paper: #fff9e8;
+  --qd-glass: rgba(57,32,73,.66);
+  --qd-control: linear-gradient(165deg,rgba(120,76,151,.96),rgba(70,38,96,.98));
+  --qd-control-on: linear-gradient(#8e62aa,#593b77);
+  --qd-title: url('../imagenes/quadern/cartell-quadern.svg');
+}
+#guide-app {
+  background:#927a4a url('../imagenes/quadern/fons-quadern-magic.webp') center / 100% 100% no-repeat;
+}
+#guide-app :is(.chooser header,.top,.paint-scene header,.finish-top) {
+  border:0;
+}
+#guide-app :is(.chooser h1,.top h1,.paint-scene h1,.finish-top h1) {
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  justify-self:center;
+  width:min(100%,clamp(345px,43vw,720px));min-height:54px;
+  margin-inline:auto;padding:6px clamp(14px,4.2vw,55px);
+  background:var(--qd-title) center / 100% 100% no-repeat;
+  color:var(--qd-ink);text-shadow:0 1px #fff3d4;
+  font:900 clamp(17px,2.4vw,36px)/1.08 Georgia,serif;letter-spacing:-.02em;
+}
+#guide-app .top h1 span {color:#663c62;font:850 clamp(10px,1.15vw,14px)/1.1 system-ui,sans-serif;letter-spacing:.055em;margin-top:3px}
+#guide-app .chooser header {width:min(94%,600px);}
+#guide-app :is(.chooser header p,.chooser small:first-child,.chooser .footnote,.paint-feedback:not(:empty)) {
+  width:fit-content;margin-inline:auto;padding:3px 11px;border-radius:20px;
+  color:#fff1cf;background:#422552ea;
+}
+#guide-app .chooser h1 {margin-block:5px}
+#guide-app :is(.practice .sheets,.practice .bottom,.paint-desk,.paint-footer,.paint-kit,.paint-right,.frame-footer,.save-footer) {
+  background:var(--qd-glass);border:1.5px solid var(--qd-gold);border-radius:16px;
+  box-shadow:inset 0 1px #ffe2aa38,0 4px 9px #46211a62;
+  backdrop-filter:blur(8px);
+}
+#guide-app :is(.sheets .paper,.paint-paper) {
+  background:var(--qd-paper);border-color:#d5a649;
+  box-shadow:0 1px 0 1px #fff0ae,inset 0 0 0 1px #f2d896,0 4px 7px #68472766;
+}
+#guide-app :is(.families button,.model-card,.top-actions button,.close-stage,.nav button,.own-controls button,.sizes button,
+  .paint-kit button,.paint-right button,.frame-footer button,.save-footer button,#frame-themes button,.levels button,.frame-arrow) {
+  background:var(--qd-control);border:2px solid #d6ad61;color:#fff4dc;
+  box-shadow:inset 0 1px 2px #fff6d746,0 1px 2px #6a482b77;
+}
+#guide-app :is(.families button,.top-actions button,.nav button,.own-controls button,.sizes button,.paint-kit button)[aria-pressed=true] {
+  background:var(--qd-control-on);border-color:#ffe69a;
+  box-shadow:0 0 0 1px #c3913a,inset 0 0 8px #f4d18c66;
+}
+#guide-app :is(.families button[aria-pressed=true], #frame-themes button[aria-pressed=true], button.primary) {
+  background:linear-gradient(#fff0b8,#dcaf61);border-color:#ffe69a;color:#392440;
+}
+#guide-app button.primary svg {stroke:currentColor;}
+#guide-app .model-card {border-radius:15px;}
+#guide-app .model-card svg {background:var(--qd-paper);outline:1px solid #d6ad61;}
+#guide-app .model-card small {color:#fff1cf;background:none;padding:0;}
+#guide-app :is(.levels button,.frame-arrow) {border-radius:50%;}
+#guide-app .colors button {border-color:#ffe4a0;box-shadow:0 2px 2px #6c421e8c;}
+#guide-app .colors button[aria-pressed=true] {border-color:#fff3c9;box-shadow:0 0 0 1px #c08b36,0 2px 3px #6c421e8c;}
+#guide-app .paint-scene .paint-kit,#guide-app .paint-scene .paint-right {background:#3c2455c7;backdrop-filter:none;}
+#guide-app #frame-name,#guide-app .save-footer label,#guide-app #save-note {color:#fff2d5;}
+@media (max-width:620px){
+  #guide-app{background-size:cover;background-attachment:local;}
+  #guide-app :is(.chooser h1,.top h1,.paint-scene h1,.finish-top h1) {
+    font-size:clamp(14px,3.8vw,22px);min-height:48px;
+  }
+}
+/* A readable step counter over the illustration, without taking room from the papers. */
+#guide-app #step-counter {
+  background:#422552f5;color:#fff4d8;border-radius:20px;
+  padding:4px 7px;font-size:clamp(9px,1vw,12px);
+}
+#guide-app .practice .top {grid-template-columns: minmax(0,1fr) minmax(250px,2.4fr) minmax(96px,1fr);}
+#guide-app .practice .model-meta {justify-content:flex-start;}
+#guide-app .paint-desk {background:transparent;backdrop-filter:none;border-color:transparent;box-shadow:none;}
+@media (max-width:620px){
+  #guide-app .practice .top {grid-template-columns: minmax(96px,1fr) minmax(0,1.8fr) minmax(96px,1fr);}
+  #guide-app .practice .model-meta {flex-wrap:wrap;}
+  #guide-app .practice .top h1 {padding-inline:10%;}
+}
+@media (prefers-reduced-transparency:reduce){
+  #guide-app :is(.practice .sheets,.practice .bottom,.paint-footer,.paint-kit,.paint-right,.frame-footer,.save-footer) {
+    background:#412b54;backdrop-filter:none;
+  }
+}
