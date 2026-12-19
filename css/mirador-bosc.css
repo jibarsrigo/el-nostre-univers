@@ -1,82 +1,78 @@
-/* EL MIRADOR DEL BOSC — hub i racons V1 */
-.f2-scene.mb-scene--prep .f2-illustrated{background:transparent}
-.mb-prep-demo{
-  position:absolute;left:50%;top:50%;width:min(92%,360px);aspect-ratio:16/9;transform:translate(-50%,-50%);
-  border-radius:12px;object-fit:cover;box-shadow:0 0 24px rgba(255,210,150,.35);pointer-events:none;
+/* El Mirador Màgic */
+.mmg-cover{position:relative;height:100%;max-width:100%}
+.mmg-cover img{height:100%;max-width:100%;border:3px solid #ffdc8d;border-radius:20px}
+.mmg-cover span{position:absolute;bottom:-4%;right:-6%;font-size:clamp(38px,9dvh,85px);transform:rotate(9deg)}
+#app .mmg{width:100%;height:100dvh;display:grid;place-items:center;background-size:cover;background-position:center;
+ color:#fff6d7;text-align:center;font-weight:800;overflow:hidden;--edge:#e5ba68;--ink:#301941;
+ font-size:clamp(14px,2.4dvh,23px)}
+.mmg-panel{position:relative;display:flex;flex-direction:column;align-items:center;gap:2dvh;padding:3dvh 2vw;
+ background:linear-gradient(145deg,#43245ec9,#201334e6);border:4px solid var(--edge);border-radius:26px;
+ box-shadow:0 12px 40px #18082891;backdrop-filter:blur(10px);width:min(94vw,1120px);max-height:96dvh}
+.mmg-panel .univers-vidre-heading{padding:0 44px}
+.mmg-panel .univers-vidre-footer{margin:0}
+.mmg-panel .univers-vidre-bubble{font-size:clamp(14px,2.45dvh,22px)}
+.mmg button:not(.univers-vidre-close){display:flex;align-items:center;justify-content:center;gap:.45em;
+ color:#ffefbd;background:linear-gradient(#543363,#261938);border:2px solid var(--edge);border-radius:15px;
+ padding:7px 1.25vw;min-height:44px;font:inherit;line-height:1.08;cursor:pointer;touch-action:manipulation;box-shadow:0 3px 0 #12092273}
+.mmg button.gold,.mmg button[aria-pressed=true]{color:var(--ink);background:linear-gradient(#fff5cb,#f4c161);
+ border-color:#fff1b1;box-shadow:0 0 12px #ffc83e88}
+.mmg button:active{transform:translateY(2px)}
+.mmg button:focus-visible{outline:3px solid white;outline-offset:2px}
+.mmg-row,.mmg-levels{display:flex;justify-content:center;gap:1vw;width:100%}
+.mmg-row button{min-width:24%}
+.mmg-levels .mmg-level{flex:1;flex-direction:column;padding:2dvh .4vw!important;font-size:clamp(13px,1.65vw,22px)!important}
+.mmg-level img{height:clamp(75px,20dvh,200px);width:100%;object-fit:contain;filter:drop-shadow(0 5px 5px #160824aa)}
+.mmg-level small,.mmg-prompt small{color:#ffe28c;letter-spacing:.11em;font-size:.73em}
+.mmg-stars{font-size:1.4em;color:#887191}
+.mmg-stars .lit{color:#ffdc61}
+.mmg-game{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:1dvh;width:100%;height:100dvh;
+ background:linear-gradient(#200f32ed,#412155aa,#1b0e2def);padding:1dvh 1vw;justify-items:center}
+.mmg-bar,.mmg-tools{display:flex;align-items:center;justify-content:center;gap:1vw;max-width:100%}
+.mmg-bar{width:min(100%,1300px)}
+.mmg-prompt{flex:1;display:flex;align-items:center;justify-content:center;gap:1.2vw;font-size:clamp(15px,1.85vw,27px);line-height:1.12}
+.mmg-prompt img{height:clamp(42px,8.5dvh,84px)}
+.mmg-prompt small{display:block;margin-bottom:3px}
+.mmg-view{position:relative;height:100%;min-height:0;max-width:100%;aspect-ratio:16/9;align-self:center;
+ border-radius:18px;overflow:hidden;box-shadow:0 0 0 3px #f4cb74,0 8px 26px #10051e99}
+.mmg-view canvas{display:block;width:100%;height:100%;touch-action:manipulation;cursor:crosshair}
+.mmg-focus{position:absolute;pointer-events:none;border:3px solid #fff9d6;border-radius:12px;
+ box-shadow:0 0 0 2px #41204199,0 0 0 1500px #10092032,inset 0 0 10px #20113566}
+.mmg-note{position:absolute;pointer-events:none;top:3%;left:50%;transform:translateX(-50%);width:max-content;
+ max-width:85%;color:#351935;background:#fff2cdf7;border:2px solid var(--edge);border-radius:14px;padding:.55em 1em;
+ box-shadow:0 4px 15px #27173466;line-height:1.18}
+.mmg-tools button span{font-size:1.55em}
+.mmg-tools button.gold{font-size:1.25em;min-width:13vw}
+.mmg-tools button:not(.univers-vidre-close){height:clamp(48px,9dvh,78px)}
+.mmg-panel h2,.mmg-panel p,.mmg-panel h3{margin:0}
+.mmg-panel h2{color:#ffe298;font:900 clamp(22px,4.6dvh,40px) Georgia}
+.mmg-print{width:min(90vw,880px)}
+.mmg-print figure{padding:1.4dvh;background:#fff4d8;color:#371937;border-radius:9px;margin:0;
+ box-shadow:0 6px 20px #160d25aa;max-width:100%}
+.mmg-print img{display:block;max-height:52dvh;max-width:100%;object-fit:contain;border-radius:4px}
+.mmg-print figcaption{padding:1dvh 0 .4dvh}
+.mmg-album .mmg-scroll{width:100%;min-height:0;overflow:auto;overscroll-behavior:contain;padding:5px}
+.mmg-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:1vw}
+.mmg-grid .mmg-thumb:not(.univers-vidre-close),.mmg-blank{aspect-ratio:4/3;width:100%;min-width:0;display:grid;
+ place-items:center;border:2px dashed #c3a9d8;border-radius:12px;padding:0;color:#ead5fa;font-size:1.3em;overflow:hidden}
+.mmg-grid .mmg-thumb:not(.univers-vidre-close){border:4px solid #fff1cd}
+.mmg-thumb img{width:100%;height:100%;object-fit:cover}
+.mmg-scroll h3{padding:2dvh}
+@media(max-width:980px){
+ .mmg-tools button:not(.univers-vidre-close){padding:4px .9vw}
+ .mmg-tools button[aria-pressed]{flex-direction:column;gap:0;min-width:9vw;font-size:12px}
+ .mmg-tools button span{font-size:18px}
 }
-.f2-scene.mb-scene .f2-window{max-width:min(980px,98%)}
-.mb-wrap{width:min(100%,920px);margin:0 auto}
-.mb-hub-stage{
-  position:relative;width:100%;aspect-ratio:16/9;max-height:min(72dvh,520px);margin:0 auto;
-  touch-action:manipulation;overflow:hidden;border-radius:12px;
+@media(prefers-reduced-motion:no-preference){
+ .mmg-print figure{animation:mmg-reveal .38s ease-out}
+ @keyframes mmg-reveal{from{transform:translateY(6%) rotate(-4deg);filter:brightness(1.7)}}
 }
-.mb-hub-bg,.mb-hub-marc{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none}
-.mb-hub-marc{z-index:3}
-.mb-hub-rain{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .35s}
-.mb-hub--rain .mb-hub-rain{opacity:1}
-.mb-hub-rain::before,.mb-hub-rain::after{
-  content:'';position:absolute;inset:-20% 0;opacity:.35;
-  background:repeating-linear-gradient(115deg,transparent,transparent 8px,rgba(200,220,255,.45) 8px,rgba(200,220,255,.45) 10px);
-  animation:mb-rain-drift 1.2s linear infinite;
-}
-.mb-hub-rain::after{animation-duration:1.8s;opacity:.22;transform:translateX(12%)}
-@keyframes mb-rain-drift{to{transform:translate(-8%,18%)}}
-@media(prefers-reduced-motion:reduce){.mb-hub-rain::before,.mb-hub-rain::after{animation:none}}
-.mb-hub--fade .mb-hub-bg{transition:opacity .5s ease}
-.mb-hub--night .mb-hub-bg--day{opacity:0}
-.mb-hub-zone{
-  position:absolute;z-index:4;border:0;padding:0;margin:0;background:transparent;cursor:pointer;
-  border-radius:18%;touch-action:manipulation;
-}
-.mb-hub-zone--found{box-shadow:inset 0 0 0 3px rgba(255,228,140,.75)}
-.mb-hub-zone:focus-visible{outline:3px solid #ffe08a;outline-offset:2px}
-.mb-env{
-  position:absolute;z-index:5;bottom:4%;display:flex;gap:clamp(6px,2vw,14px);left:50%;transform:translateX(-50%);
-}
-.mb-env-btn{
-  border:2px solid #c9a35a;background:rgba(20,12,40,.72);color:#ffe9b0;border-radius:999px;
-  padding:.35em .75em;font:inherit;cursor:pointer;touch-action:manipulation;min-width:3.2em;
-}
-.mb-env-btn--on{border-color:#ffe08a;box-shadow:0 0 12px rgba(255,220,160,.55)}
-.mb-stage{
-  position:relative;width:100%;aspect-ratio:16/9;max-height:min(72dvh,520px);margin:0 auto;
-  overflow:hidden;border-radius:12px;background:#0a0614;touch-action:manipulation;
-}
-.mb-stage-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .65s ease}
-.mb-stage-bg--deep{z-index:1;opacity:0}
-.mb-stage--deep .mb-stage-bg--deep{opacity:1}
-.mb-layer{
-  position:absolute;z-index:2;transform:translate(-50%,-50%);pointer-events:none;max-width:35%;height:auto;
-}
-.mb-layer--bottom{transform:translate(-50%,-100%)}
-.mb-layer--fly{animation:mb-fly 4.5s ease-in-out infinite}
-@keyframes mb-fly{50%{transform:translate(-40%,-65%) scale(1.05)}}
-.mb-nest{
-  position:absolute;z-index:2;left:50%;top:38%;width:16%;transform:translate(-50%,-50%);transition:opacity .35s;
-}
-.mb-ripple{
-  position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.55);pointer-events:none;z-index:3;
-  animation:mb-ripple .9s ease-out forwards;
-}
-@keyframes mb-ripple{to{transform:scale(2.8);opacity:0}}
-.mb-night-veil{position:absolute;inset:0;z-index:4;background:radial-gradient(circle at var(--lx,50%) var(--ly,50%),transparent 0,transparent 18vmin,rgba(5,8,20,.88) 42vmin);pointer-events:none}
-.mb-night-core{position:absolute;inset:0;z-index:5;touch-action:none}
-.mb-night-lantern{
-  position:absolute;width:12vmin;height:12vmin;margin:-6vmin 0 0 -6vmin;border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle,rgba(255,240,200,.55),transparent 70%);
-}
-.mb-layer--hidden{opacity:.08;filter:brightness(.35)}
-.mb-layer--lit{opacity:1;filter:none;transition:opacity .25s}
-.mb-fireflies{position:absolute;inset:0;z-index:3;pointer-events:none}
-.mb-fireflies span{
-  position:absolute;width:8px;height:8px;border-radius:50%;background:#ffe08a;box-shadow:0 0 10px #fff6c0;
-  animation:mb-glow 2.4s ease-in-out infinite;opacity:.85;
-}
-@keyframes mb-glow{50%{opacity:.2;transform:scale(.7)}}
-.mb-progress{text-align:center;font-size:.95em;margin:.35em 0;color:#e8d8ff}
-.mb-copy{text-align:center;margin:.4em 0 0;min-height:2.6em}
-.mb-complete{
-  margin:.6em auto;padding:1em;border:3px solid #e6bb7d;border-radius:16px;max-width:420px;text-align:center;
-  background:linear-gradient(145deg,rgba(255,228,180,.18),rgba(40,20,70,.5));
-}
-.mb-complete-icons{display:flex;justify-content:center;gap:12px;margin-top:8px;font-size:1.4em}
+
+.mmg-grid.secrets {grid-template-columns:repeat(3,1fr);margin:auto;width:50%}
+.mmg-grid .mmg-mystery:not(.univers-vidre-close){aspect-ratio:4/3;color:#ffdd79;border-style:dashed;font-size:1.55em}
+.mmg-game canvas{user-select:none;-webkit-touch-callout:none}
+
+.mmg-mark{position:absolute;width:15%;aspect-ratio:1;border:3px dashed #fff8cc;border-radius:50%;
+ transform:translate(-50%,-50%);box-shadow:0 0 15px #ffcf38,inset 0 0 16px #f6a620;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){.mmg-mark{animation:mmg-hint .8s ease-in-out infinite alternate}
+ @keyframes mmg-hint{to{transform:translate(-50%,-50%) scale(1.15)}}}
+@media(max-aspect-ratio: 7/5){.mmg-view{max-height:55.125vw}}

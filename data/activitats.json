@@ -180,7 +180,7 @@
     },
     {
       "id": "mirador-bosc",
-      "nom": "EL MIRADOR DEL BOSC",
+      "nom": "EL MIRADOR MÀGIC",
       "familia": "exploracio",
       "ubicacio": { "sala": "torre", "hotspot": "nest" },
       "entrada": { "tipus": "hotspot", "place": "tower", "hotspotId": "nest" },

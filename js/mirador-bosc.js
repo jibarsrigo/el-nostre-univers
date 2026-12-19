@@ -1,446 +1,424 @@
 'use strict';
-/* EL MIRADOR DEL BOSC V1 — torre hotspot nest (INVESTIGUEM!) */
-const MB_URL = 'data/mirador-bosc.json';
-
-const mb = {
-  data: null,
-  ready: false,
-  failed: false,
-  loading: null,
-  env: 'sol',
-  disc: { pap: false, estany: false, niu: false, nit: false },
-  corners: { pap: 0, estany: 0, niu: 0, nit: 0 },
-  sessionId: null,
-  completedRecorded: false,
-  corner: null,
-  deep: false,
-  flags: {},
-  lx: 50,
-  ly: 50,
-};
-
-function mbBtn(txt, act, kind) {
-  if (typeof ombresLevelBtn === 'function') return ombresLevelBtn(txt, act, kind || 'primary');
-  return `<button type="button" class="f2-btn" data-action="${act}">${strip(txt)}</button>`;
-}
-
-function mbCfg() {
-  return mb.data || {};
-}
-
-function mbStorageKey() {
-  return strip(mbCfg().storageKey || 'nostre-mirador-bosc-v1');
-}
-
-function mbLoadSave() {
-  try {
-    const raw = localStorage.getItem(mbStorageKey());
-    if (!raw) return;
-    const o = JSON.parse(raw);
-    if (!o || typeof o !== 'object') return;
-    if (o.env) mb.env = o.env;
-    if (o.disc && typeof o.disc === 'object') mb.disc = { ...mb.disc, ...o.disc };
-    if (o.corners && typeof o.corners === 'object') mb.corners = { ...mb.corners, ...o.corners };
-    if (o.sessionId) mb.sessionId = o.sessionId;
-    mb.completedRecorded = !!o.completedRecorded;
-  } catch {}
-}
-
-function mbPersist() {
-  try {
-    localStorage.setItem(
-      mbStorageKey(),
-      JSON.stringify({
-        env: mb.env,
-        disc: mb.disc,
-        corners: mb.corners,
-        sessionId: mb.sessionId,
-        completedRecorded: mb.completedRecorded,
-      })
-    );
-  } catch {}
-}
-
-function mbEnsureSession() {
-  if (!mb.sessionId && typeof activitatsSessionId === 'function') mb.sessionId = activitatsSessionId();
-  else if (!mb.sessionId) mb.sessionId = `mb${Date.now().toString(36)}`;
-}
-
-function mbDiscCount() {
-  return Object.values(mb.disc).filter(Boolean).length;
-}
-
-function mbCornerMeta(id) {
-  return mbCfg().corners?.[id] || null;
-}
-
-function mbCornerStepIndex(id) {
-  const c = mbCornerMeta(id);
-  const steps = c?.steps || [];
-  let i = mb.corners[id] || 0;
-  if (i >= steps.length) i = steps.length - 1;
-  return Math.max(0, i);
-}
-
-function mbCurrentStep() {
-  const c = mbCornerMeta(mb.corner);
-  if (!c) return null;
-  const steps = c.steps || [];
-  return steps[mbCornerStepIndex(mb.corner)] || null;
-}
-
-function mbSetDisc(key) {
-  if (!key || mb.disc[key]) return;
-  mb.disc[key] = true;
-  mbPersist();
-  mbMaybeComplete();
-}
-
-function mbMaybeComplete() {
-  if (mb.completedRecorded || mbDiscCount() < 4) return;
-  mb.completedRecorded = true;
-  mbPersist();
-  if (typeof activitatCompleta === 'function') {
-    mbEnsureSession();
-    activitatCompleta('mirador-bosc', { sessionId: mb.sessionId });
-  }
-}
-
-function mbUseV1() {
-  return mb.ready && !mb.failed && mbCfg().enabled !== false;
-}
-
-function mbEnsureData(cb) {
-  if (mb.ready && mb.data) {
-    cb();
-    return;
-  }
-  if (mb.failed) return;
-  if (mb.loading) {
-    mb.loading.then(cb).catch(() => {});
-    return;
-  }
-  mb.loading = fetch(MB_URL)
-    .then((r) => {
-      if (!r.ok) throw new Error('mb json');
-      return r.json();
-    })
-    .then((d) => {
-      mb.data = d;
-      mb.ready = true;
-      mbLoadSave();
-      mbEnsureSession();
-    })
-    .catch(() => {
-      mb.failed = true;
-    })
-    .then(() => cb());
-}
-
-function mbHubBg() {
-  const h = mbCfg().hub || {};
-  if (mb.env === 'lluna') return strip(h.hubNight || h.hubDay);
-  return strip(h.hubDay);
-}
-
-function mbHubCopy() {
-  const copy = mbCfg().hub?.copy || {};
-  if (mb.env === 'pluja') return strip(copy.hubRain || copy.hub);
-  if (mb.env === 'lluna') return strip(copy.hubNight || copy.hub);
-  return strip(copy.hub || 'TOCA UN RACÓ DEL BOSC!');
-}
-
-function mbLayerHtml(layer) {
-  if (!layer?.asset) return '';
-  const x = (layer.x ?? 0.5) * 100;
-  const y = (layer.y ?? 0.5) * 100;
-  const w = (layer.w ?? 0.1) * 100;
-  const anc = layer.anchor === 'bottom' ? ' mb-layer--bottom' : '';
-  const fly = layer.fly ? ' mb-layer--fly' : '';
-  const rev = layer.reveal ? ' mb-layer--hidden' : '';
-  const flip = layer.flip ? ' style="transform:translate(-50%,-50%) scaleX(-1)"' : '';
-  return `<img class="mb-layer${anc}${fly}${rev}" data-mb-layer="${strip(layer.id || '')}" src="${strip(layer.asset)}" alt="" decoding="async" draggable="false" style="left:${x}%;top:${y}%;width:${w}%${flip ? '' : ''}">`;
-}
-
-function mbFirefliesHtml() {
-  const pts = [
-    [0.2, 0.6],
-    [0.35, 0.75],
-    [0.5, 0.55],
-    [0.65, 0.7],
-    [0.78, 0.5],
-    [0.42, 0.48],
-    [0.58, 0.82],
-    [0.25, 0.42],
-    [0.72, 0.38],
-    [0.48, 0.65],
+// El Mirador Màgic. El visor i les fotografies comparteixen el mateix llenç.
+// L’àlbum viu només en aquesta pestanya. No llegim ni escrivim la partida antiga.
+(() => {
+  const title = 'EL MIRADOR MÀGIC';
+  const base = 'imagenes/mirador-bosc/mirador-';
+  const fox = 'imagenes/personatges/personatge-guineu.webp';
+  const levels = ['EXPLORADORA','OBSERVADORA','INVESTIGADORA','FOTÒGRAFA MÀGICA'];
+  const weather = [['sun','☀️','SOL'],['rain','🌧️','PLUJA'],['wind','🍃','VENT'],['cold','❄️','FRED'],['night','🌙','NIT']];
+  const targets = {
+    frog:[814,573,'LA GRANOTA'], hedgehog:[290,590,'L’ERIÇÓ'],
+    nest:[747,164,'EL NIU'], flower:[306,278,'LA PLANTA'], sky:[361,206,'EL CEL'],
+    pond:[967,389,'L’ESTANY'], cave:[160,412,'LA COVA']
+  };
+  // Coordenades en un paisatge de 1280 × 720. Cada repte té una pista i una condició fotogràfica.
+  const tasks = [
+    ['frog','FES UNA FOTO A LA GRANOTA','TOCA LA GRANOTA DAMUNT EL NENÚFAR I DESPRÉS LA CÀMERA.',()=>true],
+    ['hedgehog','ON ÉS L’ERIÇÓ?','MIRA EL CAMÍ, DEVORA ELS BOLETS.',()=>true],
+    ['nest','FOTOGRAFIA EL NIU','CERCA EL NIU A LA BRANCA DE L’ARBRE GROS.',()=>true],
+    ['frog','LA GRANOTA FA BOTS!','TOCA LA GRANOTA I FES LA FOTO MENTRE BOTA.',()=>jumping()],
+    ['hedgehog','UN ERIÇÓ FET UNA BOLLA','TOCA L’ERIÇÓ PERQUÈ S’AMAGUI.',()=>world.ball],
+    ['nest','ELS POLLETS HAN NASCUT!','TOCA EL NIU DUES VEGADES PER OBRIR ELS OUS.',()=>world.eggs===2],
+    ['flower','UNA PAPALLONA ENTRE LES FLORS','FES PLOURE, ATURA LA PLUJA I ENCÉN EL SOL. TOCA LES FLORS.',()=>butterflies()],
+    ['pond','NEVA DAMUNT L’ESTANY!','ENCÉN EL FRED I LA PLUJA. TOCA L’AIGUA DE LA CASCADA.',()=>snow()],
+    ['cave','LLUMETES DINS LA COVA','FES QUE SIGUI DE NIT I TOCA LA COVA.',()=>world.night && world.lights],
+    ['sky','UN ARC DE SANT MARTÍ','ENCÉN EL SOL I LA PLUJA SENSE FRED. TOCA ELS COLORS.',()=>bow()],
+    ['nest','L’OCELL VOLA DAMUNT EL NIU','FES BUFAR EL VENT DE DIA I ENFOCA EL NIU.',()=>flying()],
+    ['frog','UNA GRANOTA QUE BOTA SOTA LA NEU','AMB FRED I PLUJA, TOCA LA GRANOTA I FES LA FOTO.',()=>snow() && jumping()]
   ];
-  return `<div class="mb-fireflies" aria-hidden="true">${pts
-    .map(
-      ([x, y], i) =>
-        `<span style="left:${x * 100}%;top:${y * 100}%;animation-delay:${(i % 5) * 0.35}s"></span>`
-    )
-    .join('')}</div>`;
-}
-
-function mbPrepScene() {
-  const c = mbCfg();
-  const p = c.prep || {};
-  const title = strip(p.title || c.title || 'EL MIRADOR DEL BOSC');
-  const hint = strip(p.hint || 'MIRA QUANTES COSES PASSEN AL BOSC!');
-  const sala = strip(p.sala || 'imagenes/torre.webp');
-  const demo = strip(p.demo || mbHubBg());
-  const rosset = 'imagenes/jocs-detectiu/rosset-detectiu-investigant.webp';
-  const primary = mbBtn(strip(p.startBtn || 'COMENÇAR'), 'mb-prep-begin', 'primary');
-  const stage = `<div class="ombres-prep-stage mb-prep-stage"><img class="dif-prep-scene ombres-briefing-preview" src="${sala}" alt="" decoding="async" draggable="false">${demo ? `<img class="mb-prep-demo" src="${demo}" alt="" decoding="async" draggable="false" aria-hidden="true">` : ''}</div>`;
-  const guide = `<div class="ombres-prep-guide ombres-prep-guide--entry"><div class="ombres-prep-guide-row"><figure class="ombres-prep-friend f2-pairs-friend f2-pairs-friend--mid" aria-hidden="true"><img src="${rosset}" alt="" decoding="async" draggable="false"></figure><p class="ombres-prep-bubble" role="note">${hint}</p></div></div>`;
-  const inner = `<div class="dif-ready dif-ready--mb-entry dif-ready--ombres-entry" role="region" aria-labelledby="mb-prep-title"><div class="dif-ready-card"><p id="mb-prep-title" class="visually-hidden">${title}</p><div class="ombres-prep-core">${stage}</div>${guide}<div class="dif-ready-btns ombres-level-btns ombres-level-btns--entry"><div class="ombres-level-btns-primary">${primary}</div></div></div></div>`;
-  return universVidrePrepScene(title, inner, 'torre', 'univers-vidre-prep--mb f2-scene--mb-prep');
-}
-
-function mbEnvBtns() {
-  const on = (k) => (mb.env === k ? ' mb-env-btn--on' : '');
-  return `<div class="mb-env" role="toolbar" aria-label="Clima del bosc">
-    <button type="button" class="mb-env-btn${on('sol')}" data-mb-env="sol" aria-pressed="${mb.env === 'sol'}">☀</button>
-    <button type="button" class="mb-env-btn${on('pluja')}" data-mb-env="pluja" aria-pressed="${mb.env === 'pluja'}">🌧</button>
-    <button type="button" class="mb-env-btn${on('lluna')}" data-mb-env="lluna" aria-pressed="${mb.env === 'lluna'}">🌙</button>
-  </div>`;
-}
-
-function mbHubScene() {
-  const h = mbCfg().hub || {};
-  const day = strip(h.hubDay);
-  const night = strip(h.hubNight || day);
-  const marc = strip(h.marc);
-  const zones = (h.zones || [])
-    .map((z) => {
-      const found = mb.disc[z.id];
-      return `<button type="button" class="mb-hub-zone${found ? ' mb-hub-zone--found' : ''}" data-mb-zone="${strip(z.id)}" data-mb-place="${strip(z.place)}" style="left:${z.x * 100}%;top:${z.y * 100}%;width:${z.w * 100}%;height:${z.h * 100}%" aria-label="${strip(z.label)}"></button>`;
-    })
-    .join('');
-  const rain = mb.env === 'pluja' ? ' mb-hub--rain' : '';
-  const nightCls = mb.env === 'lluna' ? ' mb-hub--night' : '';
-  const copy = mbCfg().hub?.copy || {};
-  const prog = `${strip(copy.progress || 'DESCOBRIMENTS:')} ${mbDiscCount()} / 4`;
-  const complete =
-    mbDiscCount() >= 4
-      ? `<div class="mb-complete" role="status"><p>${strip(copy.completeTitle || 'HAS DESCOBERT EL BOSC!')}</p><p class="mb-complete-icons" aria-hidden="true">🦋 💧 🪺 🌙</p></div>`
-      : '';
-  const inner = `<div class="mb-wrap"><div class="mb-hub-stage mb-hub--fade${rain}${nightCls}">
-    <img class="mb-hub-bg mb-hub-bg--day" src="${day}" alt="" decoding="async" draggable="false">
-    <img class="mb-hub-bg mb-hub-bg--night" src="${night}" alt="" decoding="async" draggable="false">
-    <div class="mb-hub-rain" aria-hidden="true"></div>${zones}${marc ? `<img class="mb-hub-marc" src="${marc}" alt="" decoding="async" draggable="false">` : ''}${mbEnvBtns()}
-  </div><p class="mb-progress">${prog}</p><p class="mb-copy">${mbHubCopy()}</p>${complete}<div class="actions">${mbBtn('← TORRE', 'mb-exit-tower', 'secondary')}</div></div>`;
-  return sceneFrame(`<h2>🌲 ${strip(mbCfg().title || 'EL MIRADOR DEL BOSC')}</h2>${inner}`, 'torre');
-}
-
-function mbCornerScene() {
-  const id = mb.corner;
-  const c = mbCornerMeta(id);
-  if (!c) return mbHubScene();
-  const step = mbCurrentStep();
-  const copy = mbCfg().hub?.copy || {};
-  const alwaysDay = c.alwaysDay && mb.env === 'lluna';
-  const alwaysNitPath = id === 'nit' && mb.env === 'sol';
-  let line = step?.copy || '';
-  if (alwaysDay) line = strip(copy.papDay || line);
-  if (alwaysNitPath && id !== 'nit') line = strip(copy.nitPath || line);
-  const bg = strip(c.bg);
-  const bgDeep = strip(c.bgDeep || '');
-  const deepCls = mb.deep && bgDeep ? ' mb-stage--deep' : '';
-  const layers = (step?.layers || []).map(mbLayerHtml).join('');
-  const nest = step?.nest ? `<img class="mb-nest" src="${strip(step.nest)}" alt="" decoding="async" draggable="false">` : '';
-  const ff = step?.fireflies ? mbFirefliesHtml() : '';
-  const light =
-    c.lightReveal && step?.type === 'light-reveal'
-      ? `<div class="mb-night-veil" style="--lx:${mb.lx}%;--ly:${mb.ly}%"></div><div class="mb-night-core" data-mb-light></div>`
-      : '';
-  const altTap = step?.tapAlt ? mbBtn(step.tapAlt, 'mb-step-alt', 'secondary') : '';
-  const inner = `<div class="mb-wrap"><div class="mb-stage${deepCls}" data-mb-stage>
-    <img class="mb-stage-bg" src="${bg}" alt="" decoding="async" draggable="false">
-    ${bgDeep ? `<img class="mb-stage-bg mb-stage-bg--deep" src="${bgDeep}" alt="" decoding="async" draggable="false">` : ''}
-    ${nest}${layers}${ff}${light}
-  </div><p class="mb-copy">${strip(line)}</p><div class="actions">${altTap}${mbBtn(strip(copy.backHub || 'TORNAR AL MIRADOR'), 'mb-back-hub', 'secondary')} ${mbBtn(strip(copy.backTower || '← TORRE'), 'mb-exit-tower', 'secondary')}</div></div>`;
-  return sceneFrame(`<h2>🌲 ${strip(c.title || id)}</h2>${inner}`, 'torre');
-}
-
-function mbAdvanceStep() {
-  const id = mb.corner;
-  const c = mbCornerMeta(id);
-  if (!c) return;
-  const steps = c.steps || [];
-  const idx = mbCornerStepIndex(id);
-  const step = steps[idx];
-  if (step?.setDisc && c.discKey) mbSetDisc(c.discKey);
-  if (idx < steps.length - 1) {
-    mb.corners[id] = idx + 1;
-    mb.deep = false;
-    mbPersist();
+  const images = {};
+  const assets = {
+    day:'bosc-hub', night:'bosc-hub-nit', frog:'granota', pad:'nenufar', hedgehog:'erico',
+    ball:'erico-bolla', eggs:'niu-ous', hatch:'niu-eclosio', chicks:'niu-pollets',
+    bird:'ocell-volant', small:'planta-petita', buds:'planta-capolls', flower:'planta-florida',
+    blue:'papallona-blava', orange:'papallona-taronja', bug:'cuca-llum', leaf:'fulla-amagatall',
+    fish:'peix', moth:'arna', rosset:null
+  };
+  let loaded;
+  function preload(){
+    if(!loaded) loaded=Promise.all(Object.entries(assets).map(([id,name])=>{
+      const img=images[id]=new Image();
+      img.src=name?base+name+'.webp':fox;
+      return img.decode();
+    }));
+    return loaded;
   }
-  if (state.place?.startsWith('miradorBosc')) render();
-}
 
-function mbEnterCorner(place) {
-  const zones = mbCfg().hub?.zones || [];
-  const z = zones.find((x) => x.place === place);
-  if (!z) return;
-  mb.corner = z.id;
-  mb.deep = false;
-  go(place);
-}
+  const secrets=[
+    ['hedgehog','EN ROSSET AMB UN CAPELL DE FULLA','FES BUFAR EL VENT I TOCA L’ERIÇÓ. QUI S’AMAGA DARRERE ELL?',()=>world.wind && world.ball],
+    ['flower','L’ARNA DE LA NIT','ENCÉN LA NIT I FOTOGRAFIA L’ARNA DEVORA LA PLANTA.',()=>world.night],
+    ['pond','EL PEIX DE L’ARC DE SANT MARTÍ','MESCLA SOL I PLUJA SENSE FRED. TOCA L’ESTANY I FES LA FOTO!',()=>bow() && clock<world.fishUntil]
+  ];
+  const secretPhotos=new Map();
+  const album = new Map();
+  const free = [];
+  let page='menu', previousPage, inspect, task=0, world, focus, hint='', result, credited=false;
+  let clock=0, frame=0, field, ctx, sound=false, soundscape, effect, ready=false;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const photoCount=()=>album.size+free.length+secretPhotos.size;
+  const snow=()=>world.rain && world.cold;
+  const bow=()=>world.sun && world.rain && !world.cold;
+  const butterflies=()=>world.wet && world.sun && !world.cold && !world.rain;
+  const flying=()=>world.wind && !world.night;
+  const jumping=()=>clock<world.jumpUntil;
+  function stopAudio(){
+    soundscape?.pause(); effect?.pause();
+    soundscape=effect=null;
+  }
+  function play(name,background=false){
+    if(!sound || document.hidden) return;
+    const audio=new Audio('audio/mapa-expedicions/'+name+'.mp3');
+    audio.loop=background;
+    audio.volume=background ? .2 : .48;
+    if(background){soundscape?.pause();soundscape=audio}
+    else {effect?.pause();effect=audio}
+    audio.play().catch(()=>{});
+  }
+  function stop(){
+    cancelAnimationFrame(frame);
+    stopAudio();
+    field=null;
+  }
+  const button=(id,label,cls='')=>`<button type="button" class="${cls}" data-action="mmg-${id}">${label}</button>`;
+  function prep(){
+    preload().catch(()=>{loaded=null});
+    return access02Scene(title,'torre',
+      `<div class="mmg-cover"><img src="${base}bosc-hub.webp" alt=""><span>📷</span></div>`,
+      'CANVIA EL TEMPS, TOCA ELS ANIMALS I FES FOTOS DEL BOSC!', 'mb-prep-begin','mb-exit-tower');
+  }
+  const stars=n=>Array.from({length:3},(_,i)=>`<span class="${album.has(n*3+i)?'lit':''}">★</span>`).join('');
+  function menu(){
+    const choices=levels.map((name,n)=>button('level-'+n,
+      `<img src="${base}${['erico','niu-pollets','papallona-blava','cuca-llum'][n]}.webp" alt="">
+       <small>NIVELL ${n+1}</small>${name}<div class="mmg-stars">${stars(n)}</div>`,'mmg-level')).join('');
+    return `<section class="mmg-panel">${universVidreCloseBtn('mb-exit-tower')}${universVidreHeading(title)}
+      <div class="mmg-levels">${choices}</div>
+      ${universNavGuide('TRIA UN NIVELL O EXPLORA EL BOSC AL TEU AIRE!')}
+      <div class="mmg-row">${button('free','JOC LLIURE','gold')}${button('album','EL MEU ÀLBUM · '+photoCount())}</div></section>`;
+  }
+  function secretHint(){
+    const clue=secrets.find((s,i)=>!secretPhotos.has(i));
+    return clue?'FOTO SECRETA · '+clue[2]:'JA TENS LES TRES FOTOS SECRETES! ARA FES LES TEVES.';
+  }
+  function start(n){
+    task=n;focus=null;hint='';result=null;clock=0;
+    world={sun:false,rain:false,cold:false,wind:false,night:false,wet:false,lights:false,ball:false,eggs:0,jumpUntil:0,fishUntil:0};
+    show('field');
+  }
+  function show(next){page=next;render()}
+  function fieldHtml(){
+    const mission=tasks[task];
+    return `<div class="mmg-game">
+      <div class="mmg-bar">
+        ${button('menu','‹ MENÚ')}
+        <div class="mmg-prompt"><img src="${fox}" alt=""><div><small>${mission?'NIVELL '+(1+Math.floor(task/3))+'   ·   FOTO '+(1+task%3)+'/3':'JOC LLIURE'}</small>
+        ${mission?mission[1]:'QUÈ VOLS FOTOGRAFIAR?'}</div></div>
+        ${button('hint','PISTA') }${button('album','ÀLBUM')}
+      </div>
+      <div class="mmg-view">
+        <canvas width="1280" height="720" aria-label="El bosc. Toca un animal o un indret per enfocar-lo."></canvas>
+        <div class="mmg-focus" hidden></div>
+        <div class="mmg-note" role="status">PREPARAM EL BOSC…</div>
+      </div>
+      <div class="mmg-tools">
+        ${weather.map(([id,icon,name])=>`<button data-action="mmg-${id}" aria-pressed="${world[id]}"><span>${icon}</span>${name}</button>`).join('')}
+        ${button('sound',sound?'🔊 SO':'🔇 SO')}
+        ${button('snap','📷 FOTO','gold')}
+      </div></div>`;
+  }
+  function albumHtml(){
+    const tiles=tasks.map((t,i)=>album.has(i)?thumb(album.get(i),i):`<div class="mmg-blank">☆ ${i+1}</div>`).join('');
+    const badges=secrets.map((s,i)=>secretPhotos.has(i)?thumb(secretPhotos.get(i),24+i):button('secret-'+i,'✦  ?','mmg-mystery')).join('');
+    return `<section class="mmg-panel mmg-album">${universVidreCloseBtn('mmg-return')}
+      ${universVidreHeading('EL MEU ÀLBUM')}<p>${album.size} / 12 REPTES · LES FOTOS DUREN FINS QUE RECARREGUIS O TANQUIS LA PÀGINA.</p>
+      <div class="mmg-scroll"><div class="mmg-grid">${tiles}</div>
+      <h3>FOTOS SECRETES · ${secretPhotos.size} / 3</h3><div class="mmg-grid secrets">${badges}</div>
+      ${free.length?`<h3>JOC LLIURE · DARRERES 12 FOTOS</h3><div class="mmg-grid">${free.map((p,i)=>thumb(p,12+i)).join('')}</div>`:''}</div></section>`;
+  }
+  function thumb(p,n){return button('pic-'+n,`<img src="${p.url}" alt="${p.label}">`,'mmg-thumb')}
+  function printHtml(){
+    const p=page==='inspect'?inspect:result;
+    const last=task%3===2;
+    const actions=page==='inspect'?'':button('again','UNA ALTRA FOTO')+(task<0?button('album','ÀLBUM','gold'):button('next',last?(task===11?'EL MEU ÀLBUM':'SEGÜENT NIVELL'):'SEGÜENT REPTE','gold'));
+    return `<section class="mmg-panel mmg-print">${universVidreCloseBtn(page==='inspect'?'mmg-gallery':'mmg-menu')}
+      <h2>${page==='inspect'?'EL MEU ÀLBUM':p.secret?'FOTO SECRETA!':task>=0 && last?'NIVELL SUPERAT!':'QUINA FOTO!'}</h2>
+      <figure><img src="${p.url}" alt=""><figcaption>${p.label}</figcaption></figure>
+      <div class="mmg-row">${actions}</div></section>`;
+  }
+  function hub(){
+    const content=page==='menu'?menu():page==='field'?fieldHtml():page==='album'?albumHtml():printHtml();
+    return `<div class="mmg" style="background-image:linear-gradient(#21133766,#21133788),url('${IMG('torre')}')">${content}</div>`;
+  }
 
-function mbEnter() {
-  mbEnsureData(() => {
-    if (!mbUseV1()) {
-      go('nest');
+  // El visor se superpone al lienzo. Nunca se imprime en la fotografía.
+  function rect(id){
+    const [x,y]=targets[id];
+    const w=id==='sky'?650:id==='cave'?356:448,h=w*.75;
+    return [Math.max(0,Math.min(1280-w,x-w/2)),Math.max(0,Math.min(720-h,y-h/2)),w,h];
+  }
+  function guide(message){
+    hint=message;
+    app.querySelector('.mmg-mark')?.remove();
+    const el=app.querySelector('.mmg-note');
+    if(el){el.textContent=message;el.hidden=!message}
+  }
+  function giveHint(){
+    guide(tasks[task]?.[2] || secretHint());
+    const target=tasks[task]?.[0] || secrets.find((s,i)=>!secretPhotos.has(i))?.[0];
+    if(!target || !field)return;
+    const [x,y]=targets[target];
+    const mark=document.createElement('span');
+    mark.className='mmg-mark';
+    mark.style.left=x/12.8+'%';
+    mark.style.top=Math.min(84,y/7.2)+'%';
+    field.parentElement.append(mark);
+  }
+  function frameTarget(){
+    const el=app.querySelector('.mmg-focus');
+    el.hidden=!focus;
+    if(focus){
+      const [x,y,w,h]=rect(focus);
+      Object.assign(el.style,{left:x/12.8+'%',top:y/7.2+'%',width:w/12.8+'%',height:h/7.2+'%'});
+    }
+  }
+  function splash(x,y,t){
+    ctx.save();ctx.strokeStyle='#e3ffff';ctx.lineWidth=3;
+    for(let i=0;i<3;i++){
+      const p=(t*.63+i/3)%1;
+      ctx.globalAlpha=.72*(1-p);
+      ctx.beginPath();ctx.ellipse(x,y,18+p*115,4+p*21,0,0,2*Math.PI);ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function sprite(id,x,y,width,angle=0){
+    const a=images[id],h=width*a.naturalHeight/a.naturalWidth;
+    ctx.save();ctx.translate(x,y);ctx.rotate(angle);
+    ctx.drawImage(a,-width/2,-h/2,width,h);ctx.restore();
+  }
+  function glow(x,y,r,color){
+    const gradient=ctx.createRadialGradient(x,y,0,x,y,r);
+    gradient.addColorStop(0,color);gradient.addColorStop(1,'#ffec8100');
+    ctx.fillStyle=gradient;ctx.fillRect(x-r,y-r,2*r,2*r);
+  }
+  function draw(){
+    const t=reduced?0:clock, sin=Math.sin;
+    ctx.drawImage(world.night?images.night:images.day,0,0,1280,720);
+    if(world.cold || world.rain){
+      ctx.fillStyle=world.cold?'#baeaff44':'#29336644';ctx.fillRect(0,0,1280,720);
+    }
+    if(world.sun)glow(1165,52,450,'#fff7bdee');
+    if(bow()){
+      ctx.save();ctx.globalAlpha=.83;ctx.lineWidth=12;
+      ['#f74b61','#ff9039','#ffe462','#6fec91','#71dfff','#7675ff','#e689ff'].forEach((color,i)=>{
+        ctx.strokeStyle=color;ctx.beginPath();ctx.arc(362,312,246-i*11,Math.PI,2*Math.PI);ctx.stroke();
+      });
+      ctx.restore();
+      glow(145,305,65,'#fffacd');glow(573,305,65,'#fffacd');
+    }
+    const turn=world.wind ? .18*sin(t*4):0;
+    sprite(world.wet?(world.sun?'flower':'buds'):'small',270,298,148,turn);
+    if(butterflies()){
+      sprite('blue',213+26*sin(t*2),222+20*sin(t*3),88,.2*sin(t*4));
+      sprite('orange',335+18*sin(t*2.7),243+21*sin(t*2.5),72,.3*sin(t*4));
+    }
+    if(world.night)sprite('moth',367+30*sin(t),274+32*sin(t*1.6),105,turn);
+    if(world.night && world.lights){
+      for(let i=0;i<9;i++){
+        const x=161+104*sin(t*.8+i*2.3),y=432+64*sin(t*1.15+i*4);
+        glow(x,y,31+7*sin(t*2+i),'#fffca4');sprite('bug',x,y,i===0?74:33,.3*sin(t+i));
+      }
+    }
+    sprite(['eggs','hatch','chicks'][world.eggs],799,173,224);
+    if(flying())sprite('bird',691+85*sin(t*2),83+16*sin(t*4),120,.18*sin(t*3));
+    if(world.cold){
+      ctx.fillStyle='#cdf6ff9a';ctx.beginPath();ctx.ellipse(978,419,155,42,-.08,0,Math.PI*2);ctx.fill();
+    } else splash(967,417,t);
+    if(clock<world.fishUntil){
+      const arc=Math.abs(sin(t*2.7));
+      if(bow()){
+        glow(960,345,112,'#ffe273');
+        ctx.save();ctx.globalAlpha=.78;ctx.lineWidth=7;
+        ['#ff5157','#ffab49','#fff173','#68e4a5','#86adff','#c081ff'].forEach((color,i)=>{
+          ctx.strokeStyle=color;ctx.beginPath();ctx.arc(967,392,142-i*6,Math.PI,Math.PI*2);ctx.stroke();
+        });
+        ctx.restore();
+      }
+      sprite('fish',981+38*sin(t*4),404-107*arc,120,.35*sin(t*6));
+    }
+    if(task<0 && world.ball && world.wind){
+      sprite('rosset',400,532+6*sin(3*t),191);
+      sprite('leaf',424,435+6*sin(3*t),81,1.3+turn);
+    }
+    sprite(world.ball?'ball':'hedgehog',290,577,world.ball?138:183,world.ball ? .10*sin(t*4):0);
+    splash(824,645,t);
+    sprite('pad',822,638,206);
+    const jump=jumping()?(reduced?94:111*Math.abs(sin(t*3.1))):0;
+    sprite('frog',780,540-jump+3*sin(t*3),214,jump*.001);
+    if(world.wind){
+      for(let i=0;i<12;i++){
+        sprite('leaf',(i*367+240*t)%1430-70,55+(i*137)%602+42*sin(t*2+i),24+i*2,t*3+i);
+      }
+    }
+    if(world.rain){
+      ctx.fillStyle='white';ctx.strokeStyle='#d5efffbb';ctx.lineWidth=2;ctx.beginPath();
+      for(let i=0;i<154;i++){
+        const x=(i*173.7+t*(world.wind?330:20))%1320-20;
+        const y=(i*271.3+t*(snow()?82+i%49:580))%750-15;
+        if(snow()){ctx.moveTo(x,y);ctx.arc(x,y,2+i%4,0,Math.PI*2)}
+        else {ctx.moveTo(x,y);ctx.lineTo(x+(world.wind?11:1),y+18)}
+      }
+      if(snow())ctx.fill();else ctx.stroke();
+    }
+  }
+  function targetAt(x,y){
+    if(jumping() && x>710 && x<907 && y>365)return 'frog';
+    if(x>583 && x<1000 && y<285)return 'nest';
+    if(y>=305 && y<500 && x>900)return 'pond';
+    if(x>620 && y>421)return 'frog';
+    if(x<536 && y>490)return 'hedgehog';
+    if(x<283 && y>345)return 'cave';
+    if(x<440 && y>188 && (!bow() || (x>204 && x<367 && y>228)))return 'flower';
+    if(x>945 && y>220)return 'pond';
+    return 'sky';
+  }
+  function touch(e){
+    if(!ready)return;
+    const box=field.getBoundingClientRect();
+    const x=(e.clientX-box.x)*1280/box.width,y=(e.clientY-box.y)*720/box.height;
+    focus=targetAt(x,y);
+    let note='';
+    switch(focus){
+      case 'frog':if(task!==0)world.jumpUntil=clock+8;play('granota');break;
+      case 'hedgehog':if(task!==1)world.ball=!world.ball;play('punxet');break;
+      case 'nest':if(task!==2)world.eggs=Math.min(2,world.eggs+1);play(world.eggs===2?'pollets':'ocell');break;
+      case 'cave':world.lights=true;if(!world.night)note='TORNA DE NIT I VEURÀS QUI HI VIU!';break;
+      case 'pond':world.fishUntil=clock+5;play('aigua');break;
+      case 'flower':play('papallona');if(!world.wet)note='AQUESTA PLANTA TÉ SET!';break;
+    }
+    frameTarget();draw();
+    guide(task<0?(secrets.some(([id,,,test])=>focus===id && test())?'FOTO SECRETA! PITJA FOTO!':note):(tasks[task][0]===focus && tasks[task][3]()?'ARA! PITJA FOTO!':note));
+  }
+  function setWeather(id){
+    world[id]=!world[id];
+    if(world.sun && id==='sun')world.night=false;
+    if(world.night && id==='night')world.sun=false;
+    if(world.rain && !world.cold)world.wet=true;
+    for(const [key] of weather)app.querySelector('[data-action="mmg-'+key+'"]').setAttribute('aria-pressed',String(world[key]));
+    if(id==='rain' && world.rain)play('regar');
+    if(id==='wind' && flying())play('ocell');
+    guide(snow()?'NEVA!':bow()?'MIRA QUINS COLORS!':butterflies()?'HAN VENGUT LES PAPALLONES!':'');
+    draw();
+  }
+  function snap(){
+    if(!ready)return;
+    const goal=tasks[task];
+    if(goal && (!focus || focus!==goal[0] || !goal[3]())){
+      giveHint();
       return;
     }
-    mbEnsureSession();
-    go('miradorBoscPrep');
-  });
-}
-
-function mbBindHub() {
-  app.querySelectorAll('[data-mb-zone]').forEach((el) => {
-    if (el.dataset.mbBound) return;
-    el.dataset.mbBound = '1';
-    el.addEventListener('click', () => mbEnterCorner(el.dataset.mbPlace));
-  });
-  app.querySelectorAll('[data-mb-env]').forEach((el) => {
-    if (el.dataset.mbEnvBound) return;
-    el.dataset.mbEnvBound = '1';
-    el.addEventListener('click', () => {
-      mb.env = el.dataset.mbEnv;
-      mbPersist();
-      render();
-    });
-  });
-}
-
-function mbPaintLight(clientX, clientY) {
-  const stage = app.querySelector('[data-mb-stage]');
-  if (!stage) return;
-  const r = stage.getBoundingClientRect();
-  mb.lx = Math.max(4, Math.min(96, ((clientX - r.left) / r.width) * 100));
-  mb.ly = Math.max(4, Math.min(96, ((clientY - r.top) / r.height) * 100));
-  const veil = stage.querySelector('.mb-night-veil');
-  if (veil) {
-    veil.style.setProperty('--lx', `${mb.lx}%`);
-    veil.style.setProperty('--ly', `${mb.ly}%`);
-  }
-  const step = mbCurrentStep();
-  const target = step?.target;
-  app.querySelectorAll('[data-mb-layer]').forEach((img) => {
-    const id = img.dataset.mbLayer;
-    const layer = (step?.layers || []).find((l) => l.id === id);
-    if (!layer?.reveal) return;
-    const lx = (layer.x ?? 0.5) * r.width + r.left;
-    const ly = (layer.y ?? 0.5) * r.height + r.top;
-    const near = Math.hypot(clientX - lx, clientY - ly) < Math.min(r.width, r.height) * 0.16;
-    if (near || id === target) img.classList.add('mb-layer--lit');
-  });
-}
-
-function mbBindCorner() {
-  const stage = app.querySelector('[data-mb-stage]');
-  if (!stage || stage.dataset.mbCornerBound) return;
-  stage.dataset.mbCornerBound = '1';
-  stage.addEventListener('click', (e) => {
-    const step = mbCurrentStep();
-    if (!step) return;
-    if (step.type === 'light-reveal') return;
-    if (step.ripple) {
-      const r = stage.getBoundingClientRect();
-      const dot = document.createElement('span');
-      dot.className = 'mb-ripple';
-      dot.style.left = `${e.clientX - r.left}px`;
-      dot.style.top = `${e.clientY - r.top}px`;
-      dot.style.width = dot.style.height = '24px';
-      stage.appendChild(dot);
-      setTimeout(() => dot.remove(), 900);
+    const camera=document.createElement('canvas');
+    const [x,y,w,h]=focus?rect(focus):[0,0,1280,720];
+    camera.width=focus?600:896;camera.height=focus?450:504;
+    camera.getContext('2d').drawImage(field,x,y,w,h,0,0,camera.width,camera.height);
+    const secret=secrets.findIndex(([id,,,test])=>focus===id && test());
+    result={url:camera.toDataURL('image/jpeg',.9),label:goal?(task<3?targets[focus][2]:goal[1]):focus?targets[focus][2]:'EL BOSC MÀGIC'};
+    if(goal){
+      album.set(task,result);
+      if(!credited && album.size===4 && typeof activitatCompleta==='function'){
+        credited=true;
+        activitatCompleta('mirador-bosc',{sessionId:activitatsSessionId()});
+      }
+    } else if(secret>=0){
+      const index=secret;
+      result.label=secrets[index][1];
+      result.secret=true;
+      secretPhotos.set(index,result);
+    } else {
+      free.unshift(result);
+      if(free.length>12)free.pop();
     }
-    if (step.deep) mb.deep = true;
-    if (step.tapFlag) mb.flags[step.tapFlag] = true;
-    if (step.type === 'tap' || step.type === 'celebrate') mbAdvanceStep();
+    show('result');
+  }
+  function bind(){
+    stop();
+    field=app.querySelector('.mmg-view canvas');
+    if(!field)return;
+    const canvas=field;
+    ready=false;
+    ctx=field.getContext('2d');
+    field.addEventListener('click',touch);
+    preload().then(()=>{
+      if(field!==canvas)return;
+      ready=true;frameTarget();draw();guide(hint || (!focus && task===0?'TOCA LA GRANOTA PER ENFOCAR-LA.':task<0 && !focus?'TOCA EL BOSC I FES FOTOS. PITJA PISTA PER DESCOBRIR SECRETS!':''));
+      play('bosc',true);
+      let prev=performance.now();
+      function tick(now){
+        if(field!==canvas || !canvas.isConnected){stop();return}
+        if(now-prev>=(reduced?160:32)){
+          const before=jumping(), fish=clock<world.fishUntil;
+          clock+=Math.min(.2,(now-prev)/1000);prev=now;
+          if(before && !jumping() && focus==='frog' && [3,11].includes(task))guide('TOCA LA GRANOTA PER FER-LA BOTAR!');
+          if(fish && clock>=world.fishUntil && task<0 && focus==='pond' && bow())guide('TOCA L’ESTANY PER VEURE EL PEIX!');
+          draw();
+        }
+        frame=requestAnimationFrame(tick);
+      }
+      frame=requestAnimationFrame(tick);
+    }).catch(()=>{loaded=null;if(canvas===field)guide('NO S’HA POGUT CARREGAR EL BOSC. TORNA AL MENÚ I PROVA-HO DE NOU.')});
+  }
+  window.addEventListener('pagehide',stopAudio);
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden)stopAudio();
+    else if(field && ready)play('bosc',true);
   });
-  const light = stage.querySelector('[data-mb-light]');
-  if (light && !light.dataset.mbLightBound) {
-    light.dataset.mbLightBound = '1';
-    const move = (e) => mbPaintLight(e.clientX, e.clientY);
-    light.addEventListener('pointerdown', (e) => {
-      e.preventDefault();
-      move(e);
-    });
-    light.addEventListener('pointermove', (e) => {
-      if (e.buttons) move(e);
-    });
-    light.addEventListener('click', () => {
-      const step = mbCurrentStep();
-      if (step?.type === 'light-reveal') mbAdvanceStep();
-    });
-  }
-}
-
-function mbBind() {
-  if (state.place === 'miradorBoscHub') mbBindHub();
-  if (state.place?.startsWith('miradorBosc') && state.place !== 'miradorBoscPrep' && state.place !== 'miradorBoscHub') {
-    mbBindCorner();
-  }
-}
-
-Object.assign(SCENES, {
-  miradorBoscPrep: () => (mbUseV1() || mb.loading ? mbPrepScene() : nestScene()),
-  miradorBoscHub: mbHubScene,
-  miradorBoscPap: mbCornerScene,
-  miradorBoscEstany: mbCornerScene,
-  miradorBoscNiu: mbCornerScene,
-  miradorBoscNit: mbCornerScene,
-});
-
-const hotspotMb = hotspot;
-hotspot = function mbHotspotWrap(id) {
-  if (state.place === 'tower' && id === 'nest') {
-    mbEnter();
-    return;
-  }
-  return hotspotMb(id);
-};
-
-const bindExtrasMb = typeof bindExtras === 'function' ? bindExtras : null;
-bindExtras = function mbBindExtras() {
-  if (bindExtrasMb) bindExtrasMb();
-  mbBind();
-};
-
-const renderMb = render;
-render = function mbRenderWrap() {
-  renderMb();
-  mbBind();
-};
-
-const actionMb = action;
-action = function mbActionWrap(id) {
-  switch (id) {
-    case 'mb-prep-begin':
-      if(state.place==='miradorBoscPrep')universPending('EL MIRADOR DEL BOSC',app.querySelector('[data-action="mb-prep-begin"]'));
+  SCENES.miradorBoscPrep=prep;
+  SCENES.miradorBoscHub=hub;
+  const oldHotspot=hotspot, oldRender=render,oldAction=action;
+  hotspot=function(id){
+    if(state.place==='tower' && id==='nest')return go('miradorBoscPrep');
+    return oldHotspot(id);
+  };
+  render=function(){
+    oldRender();
+    if(state.place==='miradorBoscHub')bind();
+    else if(field)stop();
+  };
+  action=function(id){
+    if(id==='mb-prep-begin'){page='menu';return go('miradorBoscHub')}
+    if(id==='mb-exit-tower')return leaveTo('tower');
+    if(typeof id!=='string' || !id.startsWith('mmg-'))return oldAction(id);
+    const key=id.slice(4);
+    if(key.startsWith('level-')){
+      const first=Number(key.slice(6))*3;
+      return start([first,first+1,first+2].find(i=>!album.has(i)) ?? first);
+    }
+    if(key.startsWith('secret-')){
+      start(-1);
+      guide('FOTO SECRETA · '+secrets[Number(key.slice(7))][2]);
       return;
-    case 'mb-exit-tower':
-      mb.corner = null;
-      back();
-      return;
-    case 'mb-back-hub':
-      mb.corner = null;
-      mb.deep = false;
-      go('miradorBoscHub');
-      return;
-    case 'mb-step-alt':
-      mb.flags.watered = true;
-      mbAdvanceStep();
-      return;
-    default:
-      break;
-  }
-  return actionMb(id);
-};
-
-mbEnsureData(() => {});
+    }
+    if(key.startsWith('pic-')){
+      const n=Number(key.slice(4));
+      inspect=n<12?album.get(n):n<24?free[n-12]:secretPhotos.get(n-24);return show('inspect');
+    }
+    switch(key){
+      case 'menu':return show('menu');
+      case 'free':return start(-1);
+      case 'hint':return giveHint();
+      case 'sound':
+        sound=!sound;
+        app.querySelector('[data-action="mmg-sound"]').textContent=sound?'🔊 SO':'🔇 SO';
+        if(sound)play('bosc',true);else stopAudio();return;
+      case 'album':previousPage=page;return show('album');
+      case 'gallery':return show('album');
+      case 'return':return show(previousPage);
+      case 'again':hint='';return show('field');
+      case 'next':
+        if(task===11){previousPage='menu';return show('album')}
+        return start(task+1);
+      case 'snap':return snap();
+      default:if(ready && weather.some(([id])=>id===key))setWeather(key);
+    }
+  };
+})();
