@@ -258,3 +258,20 @@
  .mp-book header .mp-btn,.mp-concert header .mp-btn{font-size:11px;padding-inline:.6em}
  .mp-caption{font-size:1.86vw}
 }
+.mp-music .mp-fox:first-child{width:72%;left:0;top:15%}
+.mp-music b{font: bold min(7vw,10vh) Georgia;color:#ffe58a;right:9%;top:3%;text-shadow:0 0 15px #fd7}
+.mp-parade{display:flex;width:min(92vw,155vh);align-items:center;margin-bottom:4vh}
+.mp-parade .mp-friend{width:14.28%;filter:drop-shadow(0 0 12px #fff3ac)}
+.mp-gift strong{font-size:min(4vw,6vh);text-align:center}
+.mp-pair .mp-prize{background:radial-gradient(circle,#fffbdcdd,#b7fcff88 62%,transparent 70%);padding:3%;aspect-ratio:1}
+.mp-swim .mp-word span{width:min(6vw,9vh,76px)}
+@media(prefers-reduced-motion:no-preference){
+ .mp-parade .mp-friend{animation:mp-greet .6s ease both}
+ .mp-parade .mp-friend:nth-child(2){animation-delay:.23s}
+ .mp-parade .mp-friend:nth-child(3){animation-delay:.46s}
+ .mp-parade .mp-friend:nth-child(4){animation-delay:.69s}
+ .mp-parade .mp-friend:nth-child(5){animation-delay:.92s}
+ .mp-parade .mp-friend:nth-child(6){animation-delay:1.15s}
+ .mp-parade .mp-friend:nth-child(7){animation-delay:1.38s}
+ @keyframes mp-greet{from{opacity:.4;translate:0 15%}45%{translate:0 -14%;filter:drop-shadow(0 0 24px gold) brightness(1.3)}}
+}

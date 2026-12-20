@@ -1,7 +1,24 @@
 'use strict';
-// A dive lives only in this tab. The chest's unlock and the story progress belong to the host.
+// Only the concert entitlement survives a reload. Never write the host's progress.
 const marPipa=(()=>{
   const names=['POP','PEIX','CRANC','MEDUSA','BALENA','TORTUGA'];
+  const concertKey='enu.mar-pipa.canconer.v1';
+  const vocabulary=['EL POP','EL PEIX','EL CRANC','LA MEDUSA','LA BALENA','LA TORTUGA',
+    'LA MAR','EL SOL','L’ONA','LA SAL','EL ROC','EL CEL','L’ILLA','L’ALGA','EL COR','L’OR',
+    'EL CORALL','L’ARENA','LA BARCA','LA PERLA','L’ÀNCORA','EL DOFÍ','EL CARGOL','LA PETXINA','EL FAR',
+    'EL TAURÓ','L’ESTRELLA','EL CAVALLET','EL TRESOR','EL SUBMARÍ','LA SIRENA','EL CALAMAR',
+    'EL PINGÜÍ','L’ESPONJA','LA MALETA','LA BRÚIXOLA'];
+  const words=vocabulary.map(label=>label.replace(/^(EL |LA |L’)/,''));
+  const levels=[[0,1,6,7,8,9,10,11,12,13,14,15],[2,3,4,16,17,18,19,20,21,22,23,24],[5,25,26,27,28,29,30,31,32,33,34,35]];
+  let deck=[],completed=0,unlocked=false;
+  function deal(){
+    const bags=levels.map(ids=>jocsShuffle([...ids]));
+    for(let i=0;i<6;i++)for(const bag of bags)deck.push(...bag.splice(0,2));
+  }
+  function unlock(){
+    unlocked=true;
+    try{localStorage.setItem(concertKey,'1')}catch{} // Keep both choices available in this tab.
+  }
   const pipa='<img class="mp-pipa" src="imagenes/personatges/personatge-pipa.webp" alt="Na Pipa" draggable="false">';
   const friend=i=>i===6?'<span class="mp-friend mp-fox" aria-hidden="true"></span>':`<span class="mp-friend" style="--col:${i%3*50}%;--row:${i<3?0:100}%" aria-hidden="true"></span>`;
   const thumb=()=>`<span class="jocs-lupa-card-thumb mp-thumb" aria-hidden="true">${pipa}${friend(1)}${friend(0)}</span>`;
@@ -124,20 +141,23 @@ const marPipa=(()=>{
   function silence(){if(ctx){ctx.close().catch(()=>{});ctx=null}}
   function show(next){mode=next==='reef'&&count===names.length?'book':next;render()}
   function intro(){
-    mode='intro';go('marPipa');
+    try{unlocked=unlocked||localStorage.getItem(concertKey)==='1'}catch{}
+    if(unlocked)count=names.length;
+    mode=unlocked?'choice':'intro';go('marPipa');
   }
   function begin(){
     wake();
     if(round)show('swim');
-    else if(count===names.length)show('reef');
     else startRound();
   }
   function startRound(){
     const bonus=count===names.length;
-    const id=bonus?jocsShuffle(names.map((_,i)=>i).filter(i=>i!==previous))[0]:count;
-    const word=names[id],letters=[...word];
+    if(bonus&&!deck.length)deal();
+    if(completed===6)completed=0;
+    const id=bonus?deck.shift():count;
+    const word=words[id],letters=[...word];
     const other=jocsShuffle([...'MARFOSCIVENT'].filter(c=>!word.includes(c)));
-    const extras=bonus?9-letters.length:[0,1,1,2,2,2][id];
+    const extras=bonus?Math.min(1+Math.floor(completed/2),9-letters.length):[0,1,1,2,2,2][id];
     letters.push(...other.slice(0,extras));
     const cells=jocsShuffle([0,1,2,3,4,5,6,7,8]);
     const balls=letters.map((letter,i)=>{
@@ -203,20 +223,28 @@ const marPipa=(()=>{
       </footer>`;
   }
   function scene(){
+    if(mode==='choice'){
+      const music='<span class="jocs-lupa-card-thumb mp-thumb mp-music">'+friend(6)+'<b>♫</b>'+friend(0)+'</span>';
+      const card=(act,label,img)=>`<button type="button" class="jocs-lupa-card" data-mar="${act}">${img}<span class="jocs-lupa-card-label">${label}</span></button>`;
+      return `<div class="f2-scene jocs-lupa jocs-chest-hub univers-vidre-hub mp-choice" style="${universVidreSceneBg('biblioteca')}">
+        <div class="f2-window univers-vidre-panel">${close()}${universVidreHeading('LA MAR DE NA PIPA')}
+        <div class="f2-illustrated"><div class="jocs-lupa-menu">
+        ${card('words',round?'CONTINUAM AMB LES LLETRES':'JUGAM AMB LES LLETRES',thumb())}
+        ${card('album','EL CANÇONER MÀGIC',music)}</div></div></div></div>`;
+    }
     if(mode==='intro'){
       const art=`<div class="mp-preview">${pipa}<div>${[...'MAR'].map(c=>`<b>${c}</b>`).join('')}</div></div>`;
-      const full=count===names.length&&!round;
       return access02Scene('LA MAR DE NA PIPA','biblioteca',art,
-        full?'TRIA UNA CANÇÓ O INVENTA LA TEVA AMB NA PIPA!':'GUIA NA PIPA AMB EL DIT. AJUNTA LES LLETRES I DESCOBREIX QUI S’AMAGA A LA MAR!',
-        'mar-play','mar-exit',full?'CANÇONER MÀGIC':round||count?'CONTINUAR':'COMENÇAR');
+        'GUIA NA PIPA AMB EL DIT. AJUNTA LES LLETRES I DESCOBREIX QUI S’AMAGA A LA MAR!',
+        'mar-play','mar-exit',round||count?'CONTINUAR':'COMENÇAR');
     }
     const play=mode==='swim',book=mode==='book',reef=mode==='reef'||mode==='piano';
     const mist=Array.from({length:15},(_,i)=>`<i style="left:${(i*23+3)%100}%;--time:${7+i%6}s;--delay:-${i*.83}s;--size:${6+(i*7)%17}px"></i>`).join('');
     const sound=`<button class="mp-sound" data-mar="sound" aria-label="So del joc" aria-pressed="${!quiet}">${SOUND_ICON}</button>`;
     const tools=`<div class="mp-tools">${sound}${close()}</div>`;
     const top=play?`<div class="mp-word" aria-label="${round.word}">${wordBar()}</div>`:
-      `<h2>${book?'CANÇONER MÀGIC':reef?(count===names.length?(learn?lessons[songId].title:'EL PIANO DE LA MAR'):'EL MEU ESCULL'):bonusWin?'MOLT BÉ!':'UN NOU AMIC!'}</h2>`;
-    const collection=mode==='piano'?button('book','‹ CANÇONER'):book?button('next',round?'CONTINUAR':'MÉS PARAULES'):play&&count?button('reef',`ESCULL · ${count}/6`):`<b class="mp-score">AMICS · ${count}/6</b>`;
+      `<h2>${book?'CANÇONER MÀGIC':reef?(count===names.length?(learn?lessons[songId].title:'EL PIANO DE LA MAR'):'EL MEU ESCULL'):bonusWin?'MOLT BÉ!':unlocked?'ELS SET AMICS!':'UN NOU AMIC!'}</h2>`;
+    const collection=mode==='piano'?button('book','‹ CANÇONER'):book?button('choice','‹ NA PIPA'):bonusWin||unlocked&&play?`<b class="mp-score">★ ${completed+(play?1:0)}/6</b>`:play&&count?button('reef',`ESCULL · ${count}/6`):`<b class="mp-score">AMICS · ${count}/6</b>`;
     let body;
     if(book){body=bookScene()}else if(play){
       body=`<div class="mp-pool">${bubbles()}<div class="mp-swimmer">${pipa}</div></div>
@@ -228,13 +256,21 @@ const marPipa=(()=>{
       body=`<div class="mp-band">${group()}</div>
         <div class="mp-song"><span role="status"></span><div class="mp-tune">${score()}</div></div>
         <footer>${button('clear','NETEJA')}${button('music','♫ ESCOLTA')}${button('next',round?'CONTINUAR':count===names.length?'TORNA A JUGAR':'MÉS AMICS','mp-gold')}</footer>`;
+    }else if(bonusWin){
+      const art=previous<6?friend(previous):`<img class="mp-prize" src="imagenes/mar-pipa/paraules/${previous}.svg" alt="">`;
+      body=`<div class="mp-discovery"><div class="mp-pair">${pipa}${art}</div>
+        <strong>${vocabulary[previous]}</strong><p>${completed===6?'★ HAS TROBAT LES SIS PARAULES! ★':'MOLT BÉ! HO HAS ACONSEGUIT!'}</p>
+        <div>${button('choice','‹ NA PIPA')}${button('next',completed===6?'TORNAM A JUGAR':'UNA ALTRA PARAULA ›','mp-gold')}</div></div>`;
+    }else if(unlocked){
+      body=`<div class="mp-discovery mp-gift"><div class="mp-parade">${[0,1,2,3,4,5,6].map(i=>friend(i)).join('')}</div>
+        <strong>HAS DESCOBERT EL CANÇONER MÀGIC!</strong><p>ELS SET AMICS T’HAN PREPARAT UNA SORPRESA!</p>
+        <div>${button('reef','♫ DESCOBRIM-LA!','mp-gold')}</div></div>`;
     }else{
-      const title=previous<3?'EL ':'LA ';
       body=`<div class="mp-discovery">
         <div class="mp-pair">${pipa}${friend(previous)}</div>
-        <strong>${title}${names[previous]}</strong>
-        <p>${count===names.length?'EN ROSSET TÉ UNA SORPRESA!':'ARA NEDARÀ AMB TU!'}</p>
-        <div>${button('reef',count===names.length?'♫ CANÇONER MÀGIC':'♫ EL MEU ESCULL',count===names.length?'mp-gold':'')}${count<names.length?button('next','UN ALTRE AMIC ›','mp-gold'):''}</div></div>`;
+        <strong>${vocabulary[previous]}</strong>
+        <p>ARA NEDARÀ AMB TU!</p>
+        <div>${button('reef','♫ EL MEU ESCULL')}${button('next','UN ALTRE AMIC ›','mp-gold')}</div></div>`;
     }
     return `<section class="mp-sea mp-${mode} ${count===names.length?'mp-night'+(reef?' mp-concert':''):''}" aria-label="La mar de na Pipa">
       <div class="mp-air" aria-hidden="true">${mist}</div>
@@ -260,7 +296,10 @@ const marPipa=(()=>{
     const target=i=>({...round.balls[i],i});
     let x=.09,y=.5,heading=1,frame=0,last=0,finger=null;
     const queue=[];
+    let hintTimer;
     function guide(text){
+      clearTimeout(hintTimer);
+      if(!round.help)hintTimer=setTimeout(()=>{round.help=true;guide()},6000);
       const letter=round.word[round.step];
       message.textContent=text||(!round.step?'TOCA LA '+letter+' O GUIA NA PIPA AMB EL DIT':'ARA CERCA LA '+letter+'!');
       round.balls.forEach((b,i)=>{
@@ -279,7 +318,8 @@ const marPipa=(()=>{
       bar.innerHTML=wordBar();
       if(round.step===round.word.length){
         previous=round.id;bonusWin=round.bonus;
-        if(!bonusWin)count++;
+        if(bonusWin)completed++;
+        else if(++count===names.length)unlock();
         round=null;show('win');return;
       }
       round.help=round.id===0&&!round.bonus;
@@ -351,7 +391,7 @@ const marPipa=(()=>{
       wake();round.help=true;guide('CERCA LA '+round.word[round.step]+' QUE BRILLA!');note(round.step);
     };
     draw();guide();
-    return ()=>{cancelAnimationFrame(frame);queue.length=0};
+    return ()=>{clearTimeout(hintTimer);cancelAnimationFrame(frame);queue.length=0};
   }
   function bindConcert(root){
     wake();
@@ -668,6 +708,13 @@ const marPipa=(()=>{
   }
   function bind(){
     stop?.();stop=null;
+    const choice=app.querySelector('.mp-choice');
+    if(choice){
+      silence();
+      choice.querySelector('[data-mar="words"]').onclick=begin;
+      choice.querySelector('[data-mar="album"]').onclick=()=>{wake();show('book')};
+      return;
+    }
     const root=app.querySelector('.mp-sea');
     if(!root){silence();return}
     // Some touch browsers suppress the click immediately following a drag.
@@ -679,6 +726,7 @@ const marPipa=(()=>{
       e.preventDefault();
       if(button.contains(document.elementFromPoint(t.clientX,t.clientY)))button.click();
     },{passive:false});
+    root.querySelector('[data-mar="choice"]')?.addEventListener('click',e=>{e.stopPropagation();show('choice')});
     if(mode==='book'){bindBook(root);return}
     if(mode==='piano'){stop=bindConcert(root);return}
     const pending=new Set(),song=root.querySelector('.mp-song span'),music=root.querySelector('[data-mar="music"]');
@@ -703,7 +751,10 @@ const marPipa=(()=>{
     function pause(){if(document.hidden){cancel();silence()}}
     document.addEventListener('visibilitychange',pause);
     stop=()=>{cleanup?.();cancel();document.removeEventListener('visibilitychange',pause)};
-    if(mode==='win')[2,4,5].forEach((n,i)=>later(()=>note(n),135+i*135));
+    if(mode==='win'){
+      if(unlocked&&!bonusWin)pitches.forEach((hz,i)=>later(()=>piano(hz,.68),120+i*230));
+      else [2,4,5].forEach((n,i)=>later(()=>note(n),135+i*135));
+    }
     if(song)ready();
     function sing(i,idx){
       const fish=root.querySelector('[data-fish="'+i+'"]');
@@ -747,6 +798,6 @@ const marPipa=(()=>{
       }
     });
   }
-  function exit(){silence();back()}
+  function exit(){silence();if(unlocked&&mode!=='choice')show('choice');else back()}
   return {thumb,intro,begin,scene,bind,exit};
 })();
