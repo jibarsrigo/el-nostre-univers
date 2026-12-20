@@ -194,6 +194,9 @@ function upRelease(p){
  if(h.drag&&move>30&&atBoat(p.x+h.cam,p.y,true)){
    h.drag=false;h.edge=0;beginLanding();return true
  }
+ if(move<25&&!h.edge&&llavors07.tap(h.mark.x,h.mark.y)){
+   h.drag=false;return true
+ }
  if(!h.drag&&move<25){highTap(h.mark,h.edge,h.home)}
  else if(h.drag){h.target=null;h.released=true}
  h.edge=0;h.drag=false;
@@ -467,6 +470,7 @@ function airWorld(pass=false){
  if(!pass)visitaDraw(true);
  lakeLight();bayViewAbove();
  memorySky8();skyBoat(pass);
+ llavors07.plant(true);
  house();
  for(let [i,b] of bells.entries()){
   let age=t-h.lit[i];

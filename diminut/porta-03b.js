@@ -4,7 +4,7 @@
   const base = document.currentScript.src;
   const film = new URL('entrada-03b.mp4',base).href;
   const view = new URL('mirador-03.webp?v=llavor01fr4',base).href;
-  const gameURL = new URL('llavor-01f/index.html?v=trevol14r1',base).href;
+  const gameURL = new URL('world/index.html?v=formiguer14i2',base).href;
   const endPicture = 537 / 24;
   const video = document.createElement('video');
   video.playsInline = true;
@@ -69,19 +69,19 @@
       .replay{background:#352317cf;color:#fff4d2;font-size:26px;padding:0 12px}
       output{top:auto;bottom:16%;right:50%;transform:translateX(50%);padding:10px 18px;white-space:nowrap;min-height:0}
       /* Punt blanc sobre la llavor marró. Mateixa paleta que els punts del mapa. */
-      .seed,.tren{left:24.21875%;top:85.694444%;right:auto;transform:translate(-50%,-50%);
+      .seed,.tren,.ant,.invent{left:24.21875%;top:85.694444%;right:auto;transform:translate(-50%,-50%);
         width:clamp(22px,2.4vw,36px);height:clamp(22px,2.4vw,36px);min-width:0;min-height:0;
         box-sizing:border-box;padding:0;appearance:none;border:4px solid #241430;border-radius:50%;
         background:#fff;box-shadow:0 0 0 2px #fff3cc,0 0 14px 6px #ffc545;touch-action:manipulation}
-      .seed::before,.tren::before{content:"";position:absolute;inset:-22px;border-radius:50%}
-      .seed::after,.tren::after{content:"";position:absolute;inset:-13px;border:2px solid #fff4cc;
+      .seed::before,.tren::before,.ant::before,.invent::before{content:"";position:absolute;inset:-22px;border-radius:50%}
+      .seed::after,.tren::after,.ant::after,.invent::after{content:"";position:absolute;inset:-13px;border:2px solid #fff4cc;
         border-radius:50%;animation:llum 1.65s ease-in-out infinite alternate;pointer-events:none}
       @keyframes llum{0%{transform:scale(.88);opacity:.48}100%{transform:scale(1.13);opacity:1}}
       .marcat{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
-      .seed:focus-visible{outline:3px solid white;outline-offset:3px}
+      .seed:focus-visible,.tren:focus-visible,.ant:focus-visible,.invent:focus-visible{outline:3px solid white;outline-offset:3px}
       .llavor{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:5}
-      .llavor[hidden],.seed[hidden],.tren[hidden],section.playing>button,section.playing>output{display:none}
-      @media(prefers-reduced-motion:reduce){.seed::after,.tren::after{animation:none}}
+      .llavor[hidden],.seed[hidden],.tren[hidden],.ant[hidden],.invent[hidden],section.playing>button,section.playing>output{display:none}
+      @media(prefers-reduced-motion:reduce){.seed::after,.tren::after,.ant::after,.invent::after{animation:none}}
       @media(prefers-reduced-motion:reduce){.approach{animation:none}.veil{transition:none}}
     </style>
     <dialog aria-label="El món diminut"><section>
@@ -92,7 +92,7 @@
       <button class="replay" aria-label="TORNA A VEURE L’ENTRADA" hidden>↻</button>
       <button class="seed" aria-label="EL VIATGE DE LA LLAVOR" hidden>
       </button>
-      <button class="tren" style="left:32.109375%;top:48.611111%" aria-label="LA VOLTA DEL TRÈVOL" hidden></button><output hidden></output>
+      <button class="tren" style="left:32.109375%;top:48.611111%" aria-label="LA VOLTA DEL TRÈVOL" hidden></button><button class="ant" style="left:24.6%;top:64.2%" aria-label="EL FORMIGUER" hidden></button><button class="invent" data-kind="invent1" style="left:60.5%;top:58%" aria-label="EL PORT · LA VELA DE ROSELLA" hidden></button><button class="invent" data-kind="invent2" style="left:47.7%;top:25.8%" aria-label="LES CAMPANETES" hidden></button><button class="invent" data-kind="invent3" style="left:38.2%;top:38.8%" aria-label="ELS PÈSOLS SALTADORS" hidden></button><button class="invent" data-kind="invent4" style="left:12.4%;top:30.3%" aria-label="LA MADUIXA GEGANT" hidden></button><button class="invent" data-kind="invent5" style="left:60%;top:26%" aria-label="LA SÍNIA DELS GIRA-SOLS" hidden></button><output hidden></output>
     </section></dialog>`;
     const q = s=>root.querySelector(s);
     const box=q('dialog'), stage=q('section'), cover=q('.approach'), skip=q('.skip'),
@@ -115,7 +115,14 @@
         cover.classList.add('gone');note('');
       }
     }
-    const seed=q('.seed'),tren=q('.tren');let byTrain=false;
+    const seed=q('.seed'),tren=q('.tren'),ant=q('.ant'),invents=[...root.querySelectorAll('.invent')];
+    const markers=[seed,tren,ant,...invents],names=['seed','train','ants','invent1','invent2','invent3','invent4','invent5'];
+    let selected='seed';
+    function points(show){
+      let state={};try{state=JSON.parse(localStorage.getItem('enu.diminut.intercanvi.09.v1'))||{}}catch{}
+      const unlocked=[[1,4],[2,3],[3,2],[3,1],[2,0]];
+      markers.forEach((b,i)=>{const a=i>=3?state.delivered?.[unlocked[i-3][0]]:null;b.hidden=!show||(i>=3&&!(a&&(a.kind===unlocked[i-3][1]||a.crops?.includes(unlocked[i-3][1]))))})
+    }
     // La còpia de la il·lustració conserva el punt fins i tot si el botó no es pinta.
     const surface=document.createElement('canvas');
     surface.className='marcat';surface.hidden=true;surface.setAttribute('aria-hidden','true');
@@ -132,46 +139,50 @@
           c.beginPath();c.arc(310*scale,617*surface.height/720,radius*scale,0,Math.PI*2);
           c.fillStyle=color;c.fill();c.beginPath();c.arc(411*scale,350*surface.height/720,radius*scale,0,Math.PI*2);c.fill();
         }
-        if(loaded)game.contentWindow.llavor01F.paint10(c);
+        if(loaded)game.contentWindow.DiminutWorld.paint(c);
+        for(const [i,b] of markers.entries())if(i>=2&&!b.hidden){
+          const x=parseFloat(b.style.left)*surface.width/100,y=parseFloat(b.style.top)*surface.height/100;
+          for(const [radius,color] of [[17,'#fff3cc'],[15,'#241430'],[10.5,'white']]){c.beginPath();c.arc(x,y,radius*scale,0,Math.PI*2);c.fillStyle=color;c.fill()}
+        }
         surface.hidden=false;
       }
     }
     let game=null, loaded=false, waiting=false, stall, fade, tipTimer, entering=false;
     function discardGame(){
       clearTimeout(stall);
-      if(game)game.remove();
+      if(game){try{game.contentWindow.DiminutWorld?.dispose()}catch{}game.remove()}
       game=null;loaded=false;
     }
     function clearLaunch(){
       clearTimeout(tipTimer);cancelAnimationFrame(fade);
       video.volume=1;entering=false;waiting=false;
-      seed.removeAttribute('aria-busy');
+      markers.forEach(b=>b.removeAttribute('aria-busy'));
     }
     function cannotLoad(){
       const requested=waiting||entering;
       clearLaunch();discardGame();
-      if(mode==='view'&&requested)note(byTrain?'TORNA A TOCAR EL TREN':'TORNA A TOCAR LA LLAVOR');
+      if(mode==='view'&&requested)note('TORNA-HO A PROVAR');
     }
     function returnView(){
       if(mode!=='flight')return;
       game.hidden=true;
       surface.hidden=true;mode='view';stage.classList.remove('playing');
       paintSound();showView();
-      (byTrain?tren:seed).focus({preventScroll:true});
+      markers[names.indexOf(selected)]?.focus({preventScroll:true});
     }
     function enterGame(){
       if(!waiting||!loaded||entering||mode!=='view'||document.hidden)return;
       entering=true;
-      const finish=()=>{
+      const finish=async()=>{
         if(!waiting||mode!=='view')return;
         video.pause();shouldResume=false;
         if(document.hidden){entering=false;video.volume=1;return}
-        game.hidden=false;
-        let started=false;
-        try{started=game.contentWindow.llavor01F[byTrain?"train":"start"](quiet)}catch{}
+        const child=game;let started=false;
+        try{started=await child.contentWindow.DiminutWorld.start(selected,quiet)}catch{}
+        if(child!==game||!waiting||mode!=='view')return;
         if(!started){cannotLoad();return}
-        mode='flight';clearLaunch();note('');
-        seed.hidden=tren.hidden=true;stage.classList.add('playing');
+        game.hidden=false;mode='flight';clearLaunch();note('');
+        points(false);stage.classList.add('playing');
         game.focus({preventScroll:true});
       };
       // The song lasts 13 seconds longer than the picture. Fade only its live tail.
@@ -188,38 +199,39 @@
     function prepareGame(){
       if(game||mode!=='view')return;
       const child=game=document.createElement('iframe');
-      child.hidden=true;child.title='El viatge de la llavor';child.className='llavor';
-      child.addEventListener('llavor-ready',()=>{
+      child.hidden=true;child.title='El món diminut';child.className='llavor';child.allowFullscreen=true;
+      child.addEventListener('world-ready',()=>{
         if(child!==game)return;
         clearTimeout(stall);loaded=true;surface.hidden=true;paintView();enterGame();
       });
-      child.addEventListener('llavor-return',e=>{
+      child.addEventListener('world-return',e=>{
         if(child!==game||mode!=='flight')return;
-        quiet=!!e.detail;returnView();
+        quiet=!!e.detail.quiet;returnView();if(e.detail.error)note("TORNA-HO A PROVAR");
       });
       const fail=()=>{if(child===game&&mode!=='flight')cannotLoad()};
-      child.addEventListener('llavor-error',fail);
+      child.addEventListener('world-update',()=>{if(child===game&&mode==='view'){points(true);surface.hidden=true;paintView()}});
       child.addEventListener('error',fail);
       child.addEventListener('load',()=>{
         if(child!==game||loaded)return;
-        try{if(!child.contentWindow.llavor01F)fail()}catch{fail()}
+        try{if(!child.contentWindow.DiminutWorld)fail()}catch{fail()}
       });
       stall=setTimeout(fail,45000);
       child.src=gameURL;stage.append(child);
     }
-    function chooseSeed(train=false){
-      if(mode!=='view'||seed.hidden||waiting)return;
-      byTrain=train;waiting=true;seed.setAttribute('aria-busy','true');note('');
+    function chooseSeed(kind='seed'){
+      if(mode!=='view'||waiting||markers[names.indexOf(kind)]?.hidden)return;
+      selected=kind;waiting=true;markers[names.indexOf(kind)].setAttribute('aria-busy','true');note('');
       tipTimer=setTimeout(()=>{if(waiting)note('UN MOMENT…')},650);
       prepareGame();enterGame();
     }
-    seed.onclick=()=>chooseSeed();tren.onclick=()=>chooseSeed(true);
+    markers.forEach((b,i)=>b.onclick=()=>chooseSeed(names[i]));
     // The white light, the plume and its stalk use the coordinates of the painting.
     listen(stage,'click',e=>{
       if(mode!=='view'||e.target!==stage||seed.hidden)return;
       const r=stage.getBoundingClientRect();
       const x=(e.clientX-r.left)*1280/r.width,y=(e.clientY-r.top)*720/r.height;
-      if(((x-400)/106)**2+((y-380)/65)**2<1)return chooseSeed(true);
+      if(((x-400)/106)**2+((y-380)/65)**2<1)return chooseSeed('train');
+      if(((x-315)/65)**2+((y-462)/43)**2<1)return chooseSeed('ants');
       if(((x-144)/148)**2+((y-332)/114)**2<1||Math.hypot(x-147,y-416)<53||
         Math.hypot(x-316,y-619)<48||(y>410&&y<621&&Math.abs(x-(148+.77*(y-410)-20*Math.sin((y-410)/210)))<36))chooseSeed();
     });
@@ -234,7 +246,7 @@
           video.style.transition='opacity 1.15s ease-in-out';
         }
         video.style.opacity='0';
-        seed.hidden=tren.hidden=false;paintView();
+        points(true);paintView();
         if(!navigator.connection?.saveData)prepareGame();
       }else if(image.complete){
         note('TORNA-HO A PROVAR');
@@ -259,7 +271,7 @@
       });
     }
     function start(first){
-      clearLaunch();seed.hidden=tren.hidden=true;surface.hidden=true;
+      clearLaunch();points(false);surface.hidden=true;
       mode='intro';running=false;zoomed=!first||reduce;shouldResume=false;
       note('');skip.hidden=false;replay.hidden=true;
       prepare();paintSound();
@@ -293,15 +305,65 @@
     listen(window,'pagehide',close);
     listen(box,'cancel',e=>{
       e.preventDefault();
-      if(mode==='flight'){game.contentWindow.llavor01F.back();return}
-      if(waiting){clearLaunch();note('');return}
+      if(mode==='flight'){game.contentWindow.DiminutWorld.back();return}
+      if(waiting){clearLaunch();discardGame();note('');return}
       close()
     });
     q('.exit').onclick=close;
     skip.onclick=()=>arrive(true);
-    replay.onclick=()=>start(false);
+    replay.onclick=()=>{if(waiting){clearLaunch();discardGame()}start(false)};
     sound.onclick=()=>{quiet=!quiet;paintSound()};
     start(true);
   }
-  window.PD02Mirador={onMap,open};
+  // The pending festival photo survives destruction of every activity iframe.
+  // It lives only in this page's memory, never in a second persistent store.
+  const festaDraft=(()=>{
+    let row=null,target='',busy=false,savedId='',error='';
+    const canonical=x=>Array.isArray(x)?x.map(canonical):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;
+    const eq=(a,b)=>!!a&&!!b&&a.id===b.id&&JSON.stringify(canonical(a))===JSON.stringify(canonical(b));
+    function freeze(x){if(x&&typeof x==='object'){Object.values(x).forEach(freeze);Object.freeze(x)}return x}
+    function state(){return {row,target,busy,savedId,error}}
+    function hold(next){
+      const M=window.InventemModel;
+      if(busy||row)throw Error('HI HA UNA FOTO PENDENT');
+      if(!M.validPhoto(next?.photo)||!M.validate({...M.empty(),records:[next]}))throw Error('FOTO NO VÀLIDA');
+      row=freeze(M.copy(next));target='file';error='';
+      try{if(!window.racopapaRecordDisk().active())target='browser'}catch{error='permission'}
+      return row
+    }
+    function discard(id){
+      if(busy||!row||row.id!==id)return false;
+      row=null;target=error='';return true
+    }
+    async function save(id){
+      if(busy||!row||row.id!==id)return false;
+      const item=row;busy=true;error='';
+      let disk;
+      try{
+        const M=window.InventemModel;disk=window.racopapaRecordDisk();
+        if(target==='file'||disk.active()){
+          target='file';
+          if(!disk.active())throw Error('RECUPERA EL FITXER DE RECORDS');
+          await disk.save(item);
+          if(!disk.info().loaded||!disk.list().some(r=>eq(r,item)))throw Error('NO S’HA CONFIRMAT EL RECORD');
+        }else{
+          const written=await disk.browserWrite(()=>{
+            const previous=M.read(window.localStorage).records.find(r=>r.id===item.id);
+            if(previous){if(!eq(previous,item))throw Error('RECORD DIFERENT')}
+            else M.write(window.localStorage,d=>{d.records.push(M.copy(item));return d});
+            if(!M.read(window.localStorage).records.some(r=>eq(r,item)))throw Error('NO S’HA CONFIRMAT EL RECORD');
+          });
+          // Native activation may win the lock. Never write to the old browser store in that case.
+          if(!written){target='file';throw Error('RECUPERA EL FITXER DE RECORDS')}
+        }
+        savedId=item.id;row=null;target=error='';return true
+      }catch(e){
+        error='save';
+        if(target==='file')try{if(!disk||!disk.info().writable)error='permission'}catch{error='permission'}
+        console.warn('Foto de la festa pendent:',e?.message);return false
+      }finally{busy=false}
+    }
+    return Object.freeze({state,hold,discard,save})
+  })();
+  window.PD02Mirador={onMap,open,festaDraft};
 })();

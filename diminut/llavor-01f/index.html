@@ -66,7 +66,7 @@ function note(hz,dur,gain=.12,delay=0,end=hz,noise=false){
 }
 function chime(){[523,659,784,1046].forEach((n,i)=>note(n,.78,.13-i*.015,i*.105))}
 function puff(){for(let d of [0,.31]){note(1900,.54,.35,d,540,true);note(525,.46,.085,d,452);note(783,.45,.042,d,691)}}
-sound.onclick=()=>{muted=!muted;if(muted)silence();else{audio();note(659,.36)}updateSound()};
+sound.onclick=()=>{muted=!muted;if(outer)parent.enllac.quiet=muted;if(muted)silence();else{audio();note(659,.36)}updateSound()};
 function updateSound(){sound.setAttribute('aria-label',muted?'Activa el so':'Silencia el so');$('#waves').setAttribute('d',muted?'M16 9l6 6M22 9l-6 6':'M16 8q4 4 0 8M19 5q6 7 0 14')};
 // The outer page owns fullscreen, including when it was entered on the map.
 const outer = window.frameElement?.classList.contains('llavor') ? window.frameElement : null;
@@ -76,7 +76,7 @@ if(!displayDoc.fullscreenEnabled)$('#full').hidden=true;
 let frozenT=0,t=0,last=0,mode='map',transition=0,ptr=null,aim,down,at,move,dragY,dragX,x,y,vx,vy,tilt,rest,when,charge,steam,armed,fx,trail,next,ready=false,played=false,visited=false,sneeze,ring,entry,visit=0;
 function reset(){
  amicReset();
- clearSky();resetPort();surfReset();bayReset();visitaReset();guiaReset();restartFrog();
+ clearSky();resetPort();vela08.reset();surfReset();bayReset();visitaReset();guiaReset();restartFrog();
  bend=bendSpeed=roll=rollSpeed=0;boost=offX=offY=0;jump=-10;sniffAt=-12;petTap=false;sneezeCount=0;
  x=172;y=490;vx=vy=tilt=charge=next=0;rest='branch';when=t;steam=-10;armed=true;fx=[];trail=[];aim=null;ptr=null;sneeze=ring=-10;entry=t;played=false;
 }
@@ -139,8 +139,11 @@ canvas.onpointerup=e=>{
   else if(rest==='flower'&&sneeze>0&&t-sniffAt>.57){sneeze=t+.26;sniffAt=sneeze-1.67}
   return
  }
- if(!['flight','enter'].includes(mode)||move>23||t-at>.29){aim=null;return}
- dragY=dragX=0;aim=target(p);aim.until=t+2.55;
+ if(!['flight','enter'].includes(mode)||move>23){aim=null;return}
+ dragY=dragX=0;
+ if(llavors07.tap(p.x,p.y))return;
+ if(t-at>.29){aim=null;return}
+ aim=target(p);aim.until=t+2.55;
  if(p.x>293&&p.x<731&&p.y>371&&p.y<564){
   const px=p.x<429?382:p.x>594?634:509;
   aim={x:px,y:petalY(px)-53,until:t+2.7,perch:true};
@@ -178,6 +181,7 @@ function tick(dt){
   return
  }
  if(port.mode!=='air'){portTick(dt);return}
+ llavors07.visit();
  if(skyTick(dt))return;
  spring(dt);
  for(let p of fx){p.age+=dt;p.x+=dt*p.dx;p.y+=dt*p.dy;p.dy+=dt*144}
@@ -223,6 +227,7 @@ function dot(X,Y,r,col,ry=r){c.beginPath();c.ellipse(X,Y,r,ry,0,0,pi*2);c.fillSt
 function glow(X,Y,r,clr){let g=c.createRadialGradient(X,Y,0,X,Y,r);g.addColorStop(0,clr);g.addColorStop(1,'#ffec8400');dot(X,Y,r,g)}
 function point(X,Y){let a=1+Math.sin(t*3)*.14;glow(X,Y,45*a,'#fffada');c.lineWidth=2;c.strokeStyle='#fffffff0';dot(X,Y,17*a,'#ffffff3b');c.stroke();dot(X,Y,8,'#fff')}
 function paintMap(){
+ if(outer?.id==='navegar'){c.drawImage(displayDoc.getElementById('joc'),0,0,1280,720);return}
  c.drawImage(map,0,0,1280,720);
  // Mantén el mateix punt a la llavor durant la transició del mirador.
  c.save();c.translate(310,617);
@@ -304,6 +309,7 @@ function drawBed(){
  // Foreground moss occludes the root joint.
  c.save();c.scale(SX,SY);c.clip(new Path2D('M500 864Q522 880 535 856Q546 847 553 857 Q590 865 611 850 L613 900 L493 898Z'));
  c.drawImage(garden,490,840,130,64,490,840,130,64);c.restore();
+ llavors07.plant(false);
 }
 function spot(){
  // Independent ground contact of the roller skates and the fox paws.
@@ -430,7 +436,7 @@ function draw(){
 function frame(ms){
  let dt=last?Math.min(.065,(ms-last)/1000):0;last=ms;
  while(dt>0){let d=Math.min(dt,1/100);tick(d);visitaTick(d);dt-=d}
- amicFrame();draw();guiaDraw();soFrame();
+ amicFrame();draw();guiaDraw();llavors07.reward();soFrame();
  if(outer && mode==='map'){
    // No animation clock or live audio after TORNAR. Keep decoded art for re-entry.
    silence();
@@ -441,13 +447,14 @@ function frame(ms){
  }
  requestAnimationFrame(frame)
 }
-</script><script src="sky.js?v=trevol14r1"></script><script src="port.js?v=trevol14r1"></script><script src="surf.js"></script><script src="cortina.js"></script><script src="secret.js?v=trevol14r1"></script><script src="so.js"></script><script src="visita.js?v=trevol14r1"></script><script src="guia.js?v=trevol14r1"></script><script src="amic.js"></script><script>
-</script><script src="jardi10.js?v=trevol14r1"></script><script>
+</script><script src="sky.js?v=formiguer14i1"></script><script src="port.js?v=formiguer14i1"></script><script src="surf.js"></script><script src="cortina.js"></script><script src="secret.js?v=formiguer14i1"></script><script src="so.js"></script><script src="visita.js?v=formiguer14i1"></script><script src="guia.js?v=formiguer14i1"></script><script src="amic.js?v=formiguer14i1"></script><script>
+</script><script src="jardi10.js?v=formiguer14i1"></script><script src="llavors07.js"></script><script src="vela08.js"></script><script>
 reset();
 function startFlight(quiet){
  if(!outer||!ready||mode!=='map')return false;
  muted=quiet;updateSound();last=0;
  go(true);
+ llavors07.begin();
  // First paint before handing control to the iframe avoids a blank flash.
  draw();guiaDraw();
  requestAnimationFrame(frame);

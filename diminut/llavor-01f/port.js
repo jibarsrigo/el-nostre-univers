@@ -31,6 +31,7 @@ function atBoat(X,Y,drop=false){
  let b=footprint();
  if(bay.place!=='lake'&&dist(X-b.x,Y-b.y)<(drop?35:30))return true;
  if(toes.some(([a,c])=>dist(X-a,Y-c)<28))return false;
+ if(bay.place==='lake'&&vela08.art09()&&Math.abs(X-b.x+40)<29&&Math.abs(Y-b.y+28)<20)return true;
  return ((X-b.x)/(drop?40:54))**2+((Y-b.y)/(drop?30:42))**2<1 ||
   (!drop&&((X-1153)/68)**2+((Y-495)/41)**2<1)
 }
@@ -56,13 +57,14 @@ function skyBoat(pass){
   }
   c.restore();
  }
+ vela08.miniature(B);
  c.save();c.translate(B.x,B.y);c.rotate(.19+Math.sin(t*2)*.035);
  dot(1,8,24,'#062b3178',5.5);c.drawImage(buit,-28,-15.4+Math.sin(t*2)*.82,56,30);
  if(atPier())bayFrog(39,1+2*Math.sin(4*t),36,1);else if(bridge.loc==='boat')bayFrog(12,-4,25);dot(1,10,16,'#fff9cead',1.25);c.restore();
  if(pass)return;
  let u=(t*.59)%1;c.save();c.globalAlpha=.78*(1-u);c.lineWidth=2;c.strokeStyle='#fff9cd';
  dot(B.x,B.y+8,26+32*u,'#fff6b418',8+13*u);c.stroke();c.restore();
- if(!P.visits||t-P.airSince>3.7)point(B.x,B.y+(B.y<366?24:-26)+Math.sin(t*2)*2)
+ if(!P.visits||t-P.airSince>3.7)point(B.x,B.y+(B.y<366||vela08.rigged()||vela08.art09()?24:-26)+Math.sin(t*2)*2)
 }
 function releaseCanvas(){
  const id=ptr;ptr=null;
@@ -196,6 +198,7 @@ function portInput(p){
  if(P.mode!=='sail'){P.down={kind:'ignore'};return true}
  if(bay.place!=='lake'||bay.travel)return bayInput(p);
  bay.approach=false;
+ if(vela08.input(p))return true;
  const X=p.x+P.cam,Y=p.y,leaf=hitDrop(X,Y),s=P.snail;
  let kind=leaf?'leaf':'water';
  let dx=(X-P.x)*P.dir,dy=Y-P.y;
@@ -225,6 +228,7 @@ function portRelease(p){
  if(P.mode==='sail'&&(bay.place!=='lake'||bay.travel))return bayRelease(p);
  let h=P.down;P.down=null;
  if(!h||P.mode!=='sail'||h.kind==='ignore')return true;
+ if(vela08.release(h,p))return true;
  if((h.kind==='door'&&move<32)||(move>19&&bayNearDoor(p.x+P.cam,p.y)&&h.kind!=='leaf'&&h.kind!=='seed')){bayApproach();return true}
  if(move<19&&h.kind==='surf'){surfTap();return true}
  if(h.kind==='leaf'){releaseDrop(h.leaf,(p.y-h.y)/147);return true}
@@ -320,14 +324,15 @@ function updateSea(dt){
 }
 function surfaceFlow(dt){
  const P=port,g=P.down;
- if(g&&g.kind!=='ignore'&&g.kind!=='leaf'&&g.kind!=='door'){
+ if(g&&g.kind!=='ignore'&&g.kind!=='rig'&&g.kind!=='fan'&&g.kind!=='leaf'&&g.kind!=='door'){
    if(move>15||g.kind==='water'&&t-at>.2)P.aim=waterGoal(g.p.x+P.cam+g.offX,g.p.y+g.offY);
  }
  let a=P.aim;
  const ax=a?a.x-P.x:0,ay=a?a.y-P.y:0;
  const bonus=P.tad>.01?1.49:1;
- const speed=402*bonus,stretch=1/Math.max(1,dist(ax*3/speed,ay*3.4/246));
- const targetVx=a?ax*3*stretch:0,targetVy=a?ay*3.4*stretch:0;
+ const sail=vela08.force(),speed=Math.min(835,402*bonus*(1+sail)),pull=3+2.35*sail;
+ const stretch=1/Math.max(1,dist(ax*pull/speed,ay*3.4/246));
+ const targetVx=a?ax*pull*stretch:0,targetVy=a?ay*3.4*stretch:0;
  const old=P.vx;
  P.vx=soft(P.vx,targetVx,a?5.1:3.85,dt);
  P.vy=soft(P.vy,targetVy,a?5.5:4.7,dt);
@@ -384,7 +389,7 @@ function portTick(dt){
  if(P.mode!=='sail'){advancePort(dt);return}
  if(bay.travel||bay.place!=='lake'){bayTick(dt);return}
  P.waterTime+=dt;
- updateSea(dt);surfaceFlow(dt);snailStep(dt);surfTick(dt);bayLake(dt);
+ updateSea(dt);vela08.tick(dt);surfaceFlow(dt);snailStep(dt);surfTick(dt);bayLake(dt);
  if(bay.travel||bay.approach||bay.doorHelp>t)return;
  if(P.guide!==4&&t-P.first>13&&t>sky.until+.6&&!P.down){
   tip('TOCA LA LLAVOR PER VOLAR',3.3);P.guide=4
@@ -576,10 +581,11 @@ function afloat(){
  const P=port;
  c.save();c.translate(-P.cam,0);
  c.drawImage(shore,0,0,2160,720);
- visitaDraw(false);waterLife();drawLure();surfDraw();
+ visitaDraw(false);vela08.spinner();waterLife();drawLure();surfDraw();
+ vela08.rig();
  occupiedBoat(P.x,P.y,P.angle);surfDraw(true);
  if(P.snail.y>=P.y)littleCrew();
- frogDraw();drawSpray();c.restore();
+ frogDraw();drawSpray();vela08.hints();c.restore();
 
 }
 // The same hull stays in focus as the horizon moves from the footprint to water level.
@@ -610,6 +616,11 @@ function changeHeight(){
   c.restore()
  }
  const w=boatWidth(P.y),hw=mix(56,w*.92,q);
+ if(vela08.art09()&&bay.place==='lake'&&k<.42){
+   c.save();c.globalAlpha=1-ease((k-.15)/.27)
+   c.translate(wx,wy+9*(1-q));c.scale(hw/56,hw/56)
+   vela08.miniature({x:0,y:0});c.restore()
+ }
  if(k<.852){
    keepAfloat(buit,wx,wy+9*(1-q),hw,hw*.435,.806,1,.19*(1-q)+Math.sin(t*3)*.016,0);
    let r=ease(k/.855),dir=tr.dir;

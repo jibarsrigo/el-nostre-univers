@@ -156,20 +156,21 @@ const amic=(()=>{
    const attention=bay.place==='lake'&&!bay.travel&&!pick&&pull<.05&&A.meet<.2?win(t-A.spotted,0,.26,1.95,.36):0;
    const wait=pick?pulse(clamp((t-A.pick)/.52,0,1)):0;
    const wet=t-A.water,shake=win(wet,.05,.19,1.42,.57),rabbit=A.meet;
-   if(attention+shake+pull+rabbit+wait<.015&&(wet<0||wet>1.9))return false;
+   const wind=vela08.fox()*(1-Math.max(pull,rabbit,shake));
+   if(wind+attention+shake+pull+rabbit+wait<.015&&(wet<0||wet>1.9))return false;
    const lift=pull>.20?ease((pull-.20)/.8):0;
    const dir=lift>.14?A.side:rabbit>.5?A.dir:(pick||attention>.48)&&b?(b.x-port.x)*port.dir<0?-1:1:1;
    const up=lift>.015||rabbit>.5||pick;
    const bounce=win(t-A.spotted,.04,.12,1.5,.57)*Math.abs(Math.sin((t-A.spotted)*6.7));
-   const a=shake*(.21*Math.sin(wet*26)+.052*Math.cos(wet*19))+.1*attention-.073*pull-.094*rabbit;
-   const nod=2.3+7*shake*Math.sin(wet*22)+6*pull-9*wait+attention*(7-10*bounce);
+   const a=shake*(.21*Math.sin(wet*26)+.052*Math.cos(wet*19))+.1*attention-.073*pull-.094*rabbit-wind*(.16+.047*Math.sin(t*13));
+   const nod=2.3-wind*(5+3*Math.sin(t*8))+7*shake*Math.sin(wet*22)+6*pull-9*wait+attention*(7-10*bounce);
    const shocked=(!up&&attention>.45)||(wait>.7&&A.rides%2===0)||(rabbit>.55&&A.stage==='sneeze')||(shake>.68&&A.cycle%2===0);
    c.save();c.translate(-w/2,-h*line);c.scale(w/740,h/740);
    c.save();c.clip(noB,'evenodd');
    if(lift>.1)c.clip(A.side>0?noFar:noNear,'evenodd');
    c.drawImage(nou,0,0);c.restore();
    if(lift>.1)arm(lift,A.side);
-   head(false,a,nod,shocked,dir,twitch()+.16*shake*Math.cos(wet*28));
+   head(false,a,nod,shocked,dir,twitch()+.14*wind*Math.sin(t*18)+.16*shake*Math.cos(wet*28));
    spray(wet);c.restore();return true
  }
  function hop(kick,after){

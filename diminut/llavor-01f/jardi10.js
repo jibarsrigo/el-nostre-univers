@@ -7,7 +7,7 @@ function warnStorage(){
  w.style.cssText='position:fixed;left:1%;bottom:1%;background:#ffefcf;color:#632911;padding:8px;z-index:200;font:bold 13px system-ui;pointer-events:none';document.body.append(w)
 }
 const bridge=window.bridge={loc:'home',save(l){
- this.loc=l;try{localStorage.setItem(storageKey,l)}catch{warnStorage()}
+ this.loc=l;try{parent.enllac.storage.setItem(storageKey,l)}catch{warnStorage()}
 },mute10:false,quiet10(){silence()},ready10(b){
  clearTimeout(trainTimer)
  if(ac&&master&&!this.mute10&&trainFrame){
@@ -31,11 +31,11 @@ function startTrain(quiet){
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)canvas.animate([{transform:'scale(1)'},{transform:'scale(1.13)'}],{duration:760,easing:'ease-in-out',fill:'forwards'})
  const f=trainFrame=document.createElement('iframe')
  f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;background:#151408;z-index:100;opacity:0;transition:opacity .55s .52s'
- f.title='La volta del trèvol';f.allowFullscreen=true;f.src='../trevol/index.html?v=trevol14r1';document.body.append(f)
+ f.title='La volta del trèvol';f.allowFullscreen=true;f.src='../trevol/index.html?v=formiguer14i1';document.body.append(f)
  trainTimer=setTimeout(()=>bridge.exit(),30000)
  return true
 }
-try{const l=localStorage.getItem(storageKey);if(['out','in','port','pier','boat'].includes(l))bridge.loc=l}catch{warnStorage()}
+try{const l=parent.enllac.storage.getItem(storageKey);if(['out','in','port','pier','boat'].includes(l))bridge.loc=l}catch{warnStorage()}
 const atPier=()=>bridge.loc==='port'||bridge.loc==='pier';
 const pads=[[424,486],[784,596],[1238,466],[1504,570],[1772,492]];
 function restartFrog(){frog={state:atPier()?'port':'boat',x:1238,y:466,jump:null,drag:null,since:t,clock:t}}
@@ -129,11 +129,11 @@ function frogDraw(){
 }
 
 const gardenKey8='enu.jardi.viatges.08.v1',keepsake8={0:0,1:0,5:0,6:0};
-try{const m=JSON.parse(localStorage.getItem(gardenKey8));for(let id in keepsake8)if(Number.isInteger(m?.[id]))keepsake8[id]=Math.max(0,Math.min(3,m[id]))}catch{warnStorage()}
+try{const m=JSON.parse(parent.enllac.storage.getItem(gardenKey8));for(let id in keepsake8)if(Number.isInteger(m?.[id]))keepsake8[id]=Math.max(0,Math.min(3,m[id]))}catch{warnStorage()}
 window.garden8={book:keepsake8,finish(id){
  if(!Object.hasOwn(keepsake8,id))return;
  keepsake8[id]=Math.min(3,keepsake8[id]+1);
- try{localStorage.setItem(gardenKey8,JSON.stringify(keepsake8))}catch{warnStorage()}
+ try{parent.enllac.storage.setItem(gardenKey8,JSON.stringify(keepsake8))}catch{warnStorage()}
 },draw:memoryArt8};
 function memoryArt8(q,id,X,Y,k,time,count=keepsake8[id],speed=1){
  if(!count||k<=0)return;

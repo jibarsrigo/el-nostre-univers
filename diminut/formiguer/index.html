@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=contain">
+<meta name="theme-color" content="#261508"><title>El jardí de les arrels · FORMIGUER-09</title>
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;font-family:ui-rounded,'Trebuchet MS',system-ui,sans-serif}
+html,body{height:100%;margin:0;overscroll-behavior:none;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overflow:hidden}
+body{display:grid;place-items:center;background:radial-gradient(ellipse at center,#563714,#160d08 78%);color:#fff4ce}
+#scene{position:relative;width:min(100vw,177.7777778vh);width:min(100vw,177.7777778dvh);aspect-ratio:16/9;container-type:inline-size;overflow:hidden;isolation:isolate;box-shadow:0 12px 85px #000b}
+#game{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+[hidden]{display:none!important}
+button{color:inherit;position:relative;display:flex;align-items:center;justify-content:center;padding:0;border:0;cursor:pointer;touch-action:manipulation;font-family:inherit;font-weight:900;letter-spacing:.02em;transition:filter .15s,transform .15s}
+button:active{transform:translateY(.16cqw) scale(.96)}
+button:focus-visible{outline:.28cqw solid white;outline-offset:.25cqw}
+button:disabled{opacity:.55;cursor:default}
+button svg{width:53%;height:53%;overflow:visible}
+.bar{position:absolute;display:flex;gap:.65cqw;pointer-events:none}
+.bar>*{pointer-events:auto}
+#top{top:2.6%;right:1.55%}
+#home{top:2.6%;left:1.45%}
+#tools{bottom:2.9%;left:1.65%;gap:1cqw}
+#history{right:1.6%;bottom:3.2%;gap:.85cqw}
+.wood{background:linear-gradient(#67351cee,#331a0df7);border:.15cqw solid #ffdc8c;border-radius:100px;height:4.85cqw;width:4.85cqw;font-size:1.44cqw;box-shadow:inset 0 .14cqw .19cqw #fff6cf61,inset 0 -.28cqw .14cqw #260f08ae,0 .2cqw .4cqw #1c080ba8;text-shadow:0 .12cqw #2b0c00}
+#leave{width:10cqw;gap:.42cqw;font-size:1.29cqw}
+#leave svg{width:1.75cqw}
+#ring{width:5.8cqw;height:5.8cqw;margin-top:-.46cqw;border-color:#fff1b1;background:radial-gradient(circle at 50% 40%,#9f5920,#57230e 71%)}
+#ring svg{width:82%;height:82%}
+#history .wood{width:5.25cqw;height:5.25cqw}
+#new{margin-left:1cqw;background:linear-gradient(#6f4466,#341933)}
+.tool{display:flex;flex-direction:column;justify-content:flex-end;width:7.8cqw;height:7.25cqw;border:.19cqw solid #facc83;border-radius:2.05cqw;font-size:1.15cqw;padding-bottom:.58cqw;background:linear-gradient(#753c1cf7,#401c0bee 73%);box-shadow:inset 0 .22cqw .2cqw #f9cb6966,inset 0 -.35cqw .16cqw #19050645,0 .23cqw .5cqw #180609d9;text-shadow:0 .13cqw .03cqw #1a0800;line-height:1.12}
+.tool[aria-pressed=true]{color:#522307;background:linear-gradient(#fff9ce 30%,#ffd465 87%,#f7b347);border-color:#fff6bc;text-shadow:0 .07cqw #ffe989;box-shadow:0 0 .21cqw .18cqw #ffb429,inset 0 -.27cqw .11cqw #aa5307a3,0 0 1.6cqw #ffc02c77;transform:translateY(-.46cqw)}
+.tool>canvas,.tool>svg{width:5.2cqw;height:5.2cqw;position:absolute;top:-.19cqw;filter:drop-shadow(.05cqw .19cqw .12cqw #431909a8)}
+.tool#grain canvas{width:4.36cqw;height:4.36cqw;top:.35cqw}
+#toast,#hint,#savewarn{position:absolute;left:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;background:#421d0ef0;border:.13cqw solid #ffe2a5;box-shadow:0 .21cqw .5cqw #17050181;border-radius:2.5cqw;font-size:1.49cqw;font-weight:900;padding:.63cqw 1.42cqw;color:#fff4d8}
+#hint{top:37%;background:#fff1ca;color:#652e13;border:.18cqw solid #fdbd46;box-shadow:0 .15cqw #b16316,inset 0 0 .45cqw #fff8cc,0 .36cqw .55cqw #240c00a0}
+#toast{top:28%}
+#savewarn{top:6%;font-size:1.12cqw}
+.overlay{position:absolute;inset:0;display:grid;place-items:center;background:#1f0a047e;z-index:3}
+.card{background:radial-gradient(ellipse at 50% 25%,#fffbea,#ffe6af);color:#562707;max-width:76%;border:.35cqw solid #ffce64;box-shadow:0 .1cqw 0 .3cqw #7e3413,inset 0 0 0 .15cqw #bd6d1b,0 1.4cqw 5cqw #2c1105ae;text-align:center;padding:2cqw 3.2cqw 2.2cqw;border-radius:2.5cqw;font-size:1.49cqw;font-weight:800}
+h1,h2{font-family:Georgia,serif;font-size:2.8cqw;margin:.24em 0;letter-spacing:.024em}
+.card p{margin:.5cqw 0;line-height:1.45}
+.row{display:flex;justify-content:center;align-items:center;gap:1.4cqw;margin-top:1.8cqw}
+.choice{background:linear-gradient(#9261ab,#603474);color:#fff9de;border:.2cqw solid #fff3af;border-radius:6cqw;box-shadow:0 .2cqw .1cqw #4e240e88;padding:1.1cqw 2cqw;font-size:1.48cqw;min-height:4.6cqw}
+.gold{background:linear-gradient(#ffe69a,#f8ae39);color:#56240b;box-shadow:0 .18cqw .04cqw #894012,0 0 .16cqw .18cqw #dfa036}
+#map{background:50%/cover}
+#map button{position:absolute;width:8%;height:12%;border-radius:100%;background:transparent;top:64%;left:21%}
+#map button::before{content:'';border-radius:50%;width:2cqw;height:2cqw;background:white;border:.36cqw solid #281239;box-shadow:0 0 0 .11cqw white,0 0 .89cqw #ffc146,0 0 2cqw #ffe282;animation:mark 2s infinite}
+@keyframes mark{50%{box-shadow:0 0 0 .13cqw white,0 0 0 .63cqw #ffeac67a,0 0 2cqw #ffda44}}
+#map div{position:absolute;top:4.3%;left:50%;transform:translateX(-50%);text-align:center;letter-spacing:.08em;background:#411d0ce8;font-weight:900;padding:.85cqw 1.8cqw;border:.15cqw solid #ffda84;font-size:1.5cqw;border-radius:3cqw}
+#loading{background:#32190e;font-size:2.6cqw;font-weight:bold}
+#landscape{display:none}
+@media (orientation:portrait){#landscape{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:1em;background:#31180aef;font-size:4vw;text-align:center;z-index:12}#landscape svg{width:22vw}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#guide .card{padding:1.75cqw 2.45cqw;max-width:83%;font-weight:850}
+:is(#examples,#deepTips,#hortTips){display:grid;grid-template-columns:repeat(3,1fr);gap:1cqw;margin:1.4cqw 0 1.65cqw}
+:is(#examples,#deepTips,#hortTips)>div{background:linear-gradient(180deg,#eac18475,#fffbddaf);border-radius:1.4cqw;border:1px solid #ba772948;display:flex;align-items:center;padding:.5cqw 1cqw;gap:.45cqw;width:22.3cqw;min-height:7.3cqw;text-align:left;font-size:1.37cqw}
+:is(#examples,#deepTips,#hortTips) canvas{width:6.25cqw;height:6.25cqw;flex-shrink:0;filter:drop-shadow(.1cqw .19cqw .25cqw #4c240746)}
+#passengers{position:absolute;display:flex;left:50%;top:1.75%;transform:translateX(-50%);align-items:center;gap:.46cqw;pointer-events:none}
+#passengers button{width:5.82cqw;height:5.82cqw;pointer-events:auto;border:.18cqw solid #fff2aa;border-radius:50%;background:radial-gradient(ellipse at 42% 38%,#fff5b7,#ffcb66 58%,#b86a29 77%,#502807);box-shadow:0 .22cqw .38cqw #35160992,inset 0 0 0 .19cqw #975118,inset 0 -.31cqw .18cqw #82400a;transition:box-shadow .3s ease}
+#passengers canvas{width:97%;height:97%;pointer-events:none;filter:drop-shadow(0 .12cqw .08cqw #56341191)}
+#passengers #race{margin-left:.5cqw;background:radial-gradient(ellipse at 44% 34%,#bc8ccd,#703d71 70%,#452044);box-shadow:0 .2cqw .38cqw #35160992,inset 0 0 0 .15cqw #622a54}
+#passengers .sliding,#passengers #race.sliding{box-shadow:0 0 0 .23cqw #0d6779,0 0 0 .42cqw #cdffff,0 .4cqw .68cqw #041c50;transform:translateY(.25cqw)}
+#passengers .champion:after{content:"★";font-size:2cqw;line-height:1;position:absolute;right:-.14cqw;top:-.4cqw;color:#ffdf40;-webkit-text-stroke:.09cqw #813f06;text-shadow:0 .12cqw .2cqw #523411ab}
+#passengers .parallel:before{content:"";position:absolute;right:-.1cqw;bottom:0;background:#80fffb;box-shadow:0 0 .5cqw #6ffff1,0 0 .8cqw white;border-radius:50%;border:.16cqw solid #fffac1;width:.93cqw;height:.93cqw}
+#passengers.first button:first-child{animation:inviteSlide 1.7s ease-in-out 4}
+@keyframes inviteSlide{50%{box-shadow:0 0 1.65cqw white,0 0 0 .18cqw white}}
+#hint{top:29%}
+#guide .waterguide{font-size:1.34cqw;padding:1.5cqw 2cqw}
+@media(prefers-reduced-motion:reduce){#passengers.first button:first-child{animation:none}}
+#history #mill{margin-right:.48cqw;flex-direction:column;justify-content:flex-end;font-size:1.04cqw;padding-bottom:.46cqw;line-height:1;background:radial-gradient(circle at 45% 21%,#976ea8,#503166 63%,#321d31)}
+#history #mill canvas{height:3.85cqw;width:3.85cqw;position:absolute;top:-.27cqw;filter:drop-shadow(0 .08cqw .13cqw #351500af)}
+#history #mill[aria-pressed=true]{border:.2cqw solid #fff3bb;box-shadow:0 0 .45cqw #ffdb59; background:radial-gradient(circle at 45% 20%,#fff5b4,#e59527 58%,#63280c)}
+#toast,#hint {top:21.7%}
+#scene[data-cave] :is(#passengers,#ring,#toast,#hint,#grain,#mill,#new),
+#scene[data-cave]:not([data-cave=galeries]) :is(#tools,#history){display:none!important}
+#scene[data-cave] .wood{background-color:#351c33}
+
+#scene[data-hort] :is(#passengers,#ring,#toast,#hint,#tools,#mill),
+#scene[data-cave] #orchard{display:none!important}
+.tool#orchard{background:linear-gradient(180deg,#645023,#314816 60%,#1e2b14);border-color:#ffdc89}
+.tool#orchard canvas{height:5.7cqw;width:5.7cqw;top:-.48cqw}
+.tool#orchard::after{content:'';position:absolute;top:.28cqw;right:.43cqw;width:1cqw;height:1cqw;background:white;border:.21cqw solid #301428;border-radius:100%;box-shadow:0 0 0 .11cqw #fff6cf,0 0 .8cqw .15cqw #ffc744}
+#orchard.present:after{content:'';position:absolute;right:-2%;top:0;width:1.55cqw;height:1.55cqw;background:white;border-radius:50%;border:.35cqw solid #291526;box-shadow:0 0 .4cqw .25cqw #fff297}
+</style></head>
+<body><main id="scene">
+<canvas id="game" width="1536" height="864" aria-label="El formiguer. Arrossega el dit per la terra. Toca un túnel per cridar en Rosset."></canvas>
+<div id="ui">
+<div class="bar" id="home"><button class="wood" id="leave"><svg viewBox="0 0 32 32"><path d="M29 16H4m10-11L3 16l11 11" stroke="currentColor" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>TORNAR</button></div>
+<div class="bar" id="top">
+<button class="wood" id="ring" aria-label="Crida el tren"><svg viewBox="0 0 72 72"><defs><linearGradient id="bell"><stop stop-color="#944007"/><stop offset=".24" stop-color="#ffd152"/><stop offset=".39" stop-color="#fffab4"/><stop offset=".68" stop-color="#e3880b"/><stop offset="1" stop-color="#ffd25a"/></linearGradient></defs>
+<g fill="url(#bell)" stroke="#62340d" stroke-width="2"><circle cx="36" cy="12" r="6"/><path d="M10 55Q17 50 18 39C18 6 54 6 54 39Q55 50 62 55Z" stroke="#ffed87"/><ellipse cx="36" cy="55" rx="26" ry="5" fill="#84420a" stroke="#ffc252"/><circle cx="36" cy="59" r="7"/></g><path d="M21 33Q24 21 31 21" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/></svg></button>
+<button class="wood" id="sound" aria-label="So" aria-pressed="true"><svg viewBox="0 0 36 36"><path d="M4 13H10L21 5V31L10 23H4Z" fill="currentColor"/><path id="waves" d="M25 12q6 6 0 12 M29 7q11 11 0 22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+<button class="wood" id="help" aria-label="Com es juga?" style="font-size:2.9cqw">?</button>
+<button class="wood" id="full" aria-label="Pantalla completa"><svg viewBox="0 0 32 32"><path d="M4 12V4H12M20 4H28V12M4 20V28H12M20 28H28V20" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
+</div>
+<div id="passengers" role="group" aria-label="Qui es tira pel tobogan?" hidden>
+<button id="fox" aria-label="En Rosset i la fulla"><canvas width="160" height="160"></canvas></button>
+<button id="ant" aria-label="La formiga i la closca"><canvas width="160" height="160"></canvas></button>
+<button id="girl" aria-label="La nina i el flotador"><canvas width="160" height="160"></canvas></button>
+<button id="ball" aria-label="La somereta"><canvas width="160" height="160"></canvas></button>
+<button id="race" aria-label="Cursa pels canals"><canvas width="160" height="160"></canvas></button>
+</div>
+<div class="bar" id="tools">
+<button id="dig" class="tool" aria-pressed="true"><canvas id="spade" width="150" height="150"></canvas>CAVA</button>
+<button id="fill" class="tool" aria-pressed="false"><svg viewBox="0 0 86 80"><defs><linearGradient id="earth" x2="0" y2="100%"><stop stop-color="#f2ae54"/><stop offset=".55" stop-color="#b25a21"/><stop offset="1" stop-color="#6e3010"/></linearGradient></defs><g stroke="#642f13" stroke-width="2"><path fill="url(#earth)" d="M5 63Q5 52 16 53Q14 44 24 44Q24 33 33 32Q39 23 48 32Q62 28 62 41Q73 42 71 52Q82 51 82 64Q59 73 5 63Z"/><circle cx="33" cy="44" r="4" fill="#8f471c"/><circle cx="54" cy="56" r="6" fill="#dda14f"/></g><path fill="#9bde2e" stroke="#4c7118" stroke-width="2.5" d="M43 32Q22 36 20 12Q42 10 43 32Q42 6 68 6Q70 29 43 32"/><path d="M18 57l5-3m18-15 4-2m20 11 1 1M32 58l1 1" stroke="#fac169" stroke-width="3" stroke-linecap="round"/></svg>TAPA</button>
+<button class="tool" id="grain" aria-pressed="false"><canvas id="grainicon" width="150" height="150"></canvas>LLAVOR</button>
+<button class="tool" id="orchard" aria-label="Entra a l’hort"><canvas id="potIcon" width="160" height="160"></canvas>HORT</button>
+</div>
+<div class="bar" id="history">
+<button class="wood" id="mill" aria-pressed="true" aria-label="Mostra o amaga el molí"><canvas id="wheelmini" width="160" height="160"></canvas><span>MOLÍ</span></button>
+<button class="wood" id="undo" aria-label="Desfés"><svg viewBox="0 0 36 36"><path d="M15 5L3 15L15 25V19Q31 16 30 32Q40 10 15 11Z" fill="currentColor"/></svg></button>
+<button class="wood" id="redo" aria-label="Refés"><svg viewBox="0 0 36 36" style="transform:scaleX(-1)"><path d="M15 5L3 15L15 25V19Q31 16 30 32Q40 10 15 11Z" fill="currentColor"/></svg></button>
+<button class="wood" id="new" aria-label="Torna a començar"><svg viewBox="0 0 36 36"><path d="M9 10A13 13 0 1 1 5 21" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M4 2L4 16L18 15Z" fill="currentColor"/></svg></button>
+</div>
+<div id="hint" hidden>CAVA DES DE LA GOTA FINS AL LLAC</div>
+<div id="toast" hidden role="status"></div><div id="savewarn" hidden>NO ES POT DESAR EN AQUEST NAVEGADOR</div>
+</div>
+<div class="overlay" id="guide" hidden role="dialog" aria-modal="true" aria-labelledby="tips"><div class="card">
+<h2 id="tips">EL JARDÍ DE LES ARRELS</h2>
+<div id="examples">
+<div><canvas width="150" height="150"></canvas>TOCA LA GOTA PER OBRIR O TANCAR LA FONT.</div>
+<div><canvas width="150" height="150"></canvas>CAVA UN CANAL FINS A LA RODA.</div>
+<div><canvas width="150" height="150"></canvas>TOCA LA GLA PER PUJAR O BAIXAR.</div>
+<div><canvas width="150" height="150"></canvas>TOCA EL MOLÍ PER FER FARINA.</div>
+<div><canvas width="150" height="150"></canvas>PORTA LA FARINA AL FORN.</div>
+<div><canvas width="150" height="150"></canvas>TOCA LA BANDERA PER FER UNA CURSA.</div>
+</div>
+<p>TOCA EL CRISTALL LILA PER BAIXAR A LES COVES O EL TEST PER ENTRAR A L’HORT.</p>
+<div class="row"><button id="resume" class="choice gold">CONTINUA</button></div></div></div>
+<div class="overlay" id="reset" hidden role="dialog" aria-modal="true" aria-labelledby="question"><div class="card">
+<h2 id="question">VOLS TORNAR A COMENÇAR?</h2>
+<p>ELS TÚNELS DE DALT ES TORNARAN A OMPLIR DE TERRA.</p>
+<div class="row"><button id="no" class="choice gold">CONTINUA JUGANT</button><button id="yes" class="choice">COMENÇA DE NOU</button></div></div></div>
+<div class="overlay" id="map" hidden><div>EL FORMIGUER</div><button id="entry" aria-label="Entra al formiguer"></button></div>
+<div class="overlay" id="loading">EL JARDÍ DE LES ARRELS</div>
+</main><div id="landscape"><svg viewBox="0 0 90 60" fill="none" stroke="currentColor" stroke-width="5"><rect x="4" y="5" width="82" height="50" rx="9"/><path d="M77 26v8"/></svg>GIRA LA TAULETA</div>
+<!-- Crèdits dels sons del tren
+Steam Train Whistle — Daniel Simion · https://soundbible.com/2177-Steam-Train-Whistle.html · CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ · Selecció, filtratge, conversió a mono i muntatge dels xiulets.
+Ship Brass Bell — Mike Koenig · https://soundbible.com/1745-Ship-Brass-Bell.html · CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ · retall, filtratge, afinació i volum.
+Train Sound Indian Railways — Satish Madiwale · https://soundbible.com/1812-Train-Sound-Indian-Railways.html · domini públic · bucle, filtratge i variació de velocitat.
+-->
+<script src="assets.js"></script><script src="game.js"></script></body></html>
