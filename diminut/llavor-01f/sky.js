@@ -466,7 +466,7 @@ function airWorld(pass=false){
  }
  if(!pass)visitaDraw(true);
  lakeLight();bayViewAbove();
- skyBoat(pass);
+ memorySky8();skyBoat(pass);
  house();
  for(let [i,b] of bells.entries()){
   let age=t-h.lit[i];

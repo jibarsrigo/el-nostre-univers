@@ -94,7 +94,7 @@ function bayComplete(tr){
   const [a,b]=bayPools[B.slot];bayPing(a,b,87);ploc(870,.72);
   tip(B.hat?'EN ROSSET TÉ UN BARRET!':tr.kind==='hop'?'UN ALTRE SALT?':'SÓN ELS DITS DE LA PETJADA!',3.8)
  }else{
-  bayHere('lake');P.passed=true;B.lastCall=P.whoosh;P.dir=-1;P.cam=880;
+  if(bridge.loc==='boat')restartFrog();bayHere('lake');P.passed=true;B.lastCall=P.whoosh;P.dir=-1;P.cam=880;
   P.trail=[{...footprint(),col:'#fff7b2'}];P.lastTrail=t;P.vx=-100;
   if(tr.kind==='slide'){
     P.vx=-277;P.waveForce=-190;P.heave=-162;P.x=1780;P.y=562;B.slides++;
@@ -412,6 +412,7 @@ function bayPearl(x,y,r,ph=0){
  if(r>26)glint(-.66*r,-.71*r,Math.min(15,r*.17));c.restore()
 }
 function bayFrog(x,y,w,pose=0,dir=1,angle=0){
+ if(bay.place!=='lake'&&['out','in','pier','port'].includes(bridge.loc)&&mode!=='map'){glow(x,y-w*.4,w*.66,'#ffcc42');glint(x,y-w*.4,w*.26);return}
  let q=granota.width/2;
  c.save();c.translate(x,y);c.rotate(angle);c.scale(dir,1);
  c.drawImage(granota,q*(pose%2),q*(pose>>1),q,q,-w/2,-w*(pose===2?.79:.9),w,w);c.restore()

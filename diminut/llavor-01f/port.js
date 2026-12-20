@@ -58,7 +58,7 @@ function skyBoat(pass){
  }
  c.save();c.translate(B.x,B.y);c.rotate(.19+Math.sin(t*2)*.035);
  dot(1,8,24,'#062b3178',5.5);c.drawImage(buit,-28,-15.4+Math.sin(t*2)*.82,56,30);
- dot(1,10,16,'#fff9cead',1.25);c.restore();
+ if(atPier())bayFrog(39,1+2*Math.sin(4*t),36,1);else if(bridge.loc==='boat')bayFrog(12,-4,25);dot(1,10,16,'#fff9cead',1.25);c.restore();
  if(pass)return;
  let u=(t*.59)%1;c.save();c.globalAlpha=.78*(1-u);c.lineWidth=2;c.strokeStyle='#fff9cd';
  dot(B.x,B.y+8,26+32*u,'#fff6b418',8+13*u);c.stroke();c.restore();
@@ -295,7 +295,7 @@ function updateSea(dt){
  for(let q of P.falls){
   q.v+=1460*dt;q.y+=q.v*dt;
   if(q.y>=q.base){
-    ripple(q.x,q.base,825,true,q.amp);splash(q.x,q.base,39,275);ploc(269,1.22);P.dropCount++;
+    ripple(q.x,q.base,825,true,q.amp);splash(q.x,q.base,39,275);ploc(269,1.22);P.dropCount++;if(bridge.loc==='boat'&&!frog.jump&&frog.state!=='nose')jumpTo('swim',P.x-134*P.dir,P.y+45);
     note(630,.81,.19,.015,162,true);
   }
  }
@@ -579,7 +579,7 @@ function afloat(){
  visitaDraw(false);waterLife();drawLure();surfDraw();
  occupiedBoat(P.x,P.y,P.angle);surfDraw(true);
  if(P.snail.y>=P.y)littleCrew();
- drawSpray();c.restore();
+ frogDraw();drawSpray();c.restore();
 
 }
 // The same hull stays in focus as the horizon moves from the footprint to water level.

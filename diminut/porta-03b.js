@@ -4,7 +4,7 @@
   const base = document.currentScript.src;
   const film = new URL('entrada-03b.mp4',base).href;
   const view = new URL('mirador-03.webp?v=llavor01fr4',base).href;
-  const gameURL = new URL('llavor-01f/index.html?v=llavor01fr4',base).href;
+  const gameURL = new URL('llavor-01f/index.html?v=trevol14r1',base).href;
   const endPicture = 537 / 24;
   const video = document.createElement('video');
   video.playsInline = true;
@@ -69,19 +69,19 @@
       .replay{background:#352317cf;color:#fff4d2;font-size:26px;padding:0 12px}
       output{top:auto;bottom:16%;right:50%;transform:translateX(50%);padding:10px 18px;white-space:nowrap;min-height:0}
       /* Punt blanc sobre la llavor marró. Mateixa paleta que els punts del mapa. */
-      .seed{left:24.21875%;top:85.694444%;right:auto;transform:translate(-50%,-50%);
+      .seed,.tren{left:24.21875%;top:85.694444%;right:auto;transform:translate(-50%,-50%);
         width:clamp(22px,2.4vw,36px);height:clamp(22px,2.4vw,36px);min-width:0;min-height:0;
         box-sizing:border-box;padding:0;appearance:none;border:4px solid #241430;border-radius:50%;
         background:#fff;box-shadow:0 0 0 2px #fff3cc,0 0 14px 6px #ffc545;touch-action:manipulation}
-      .seed::before{content:"";position:absolute;inset:-22px;border-radius:50%}
-      .seed::after{content:"";position:absolute;inset:-13px;border:2px solid #fff4cc;
+      .seed::before,.tren::before{content:"";position:absolute;inset:-22px;border-radius:50%}
+      .seed::after,.tren::after{content:"";position:absolute;inset:-13px;border:2px solid #fff4cc;
         border-radius:50%;animation:llum 1.65s ease-in-out infinite alternate;pointer-events:none}
       @keyframes llum{0%{transform:scale(.88);opacity:.48}100%{transform:scale(1.13);opacity:1}}
       .marcat{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
       .seed:focus-visible{outline:3px solid white;outline-offset:3px}
       .llavor{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:5}
-      .llavor[hidden],.seed[hidden],section.playing>button,section.playing>output{display:none}
-      @media(prefers-reduced-motion:reduce){.seed::after{animation:none}}
+      .llavor[hidden],.seed[hidden],.tren[hidden],section.playing>button,section.playing>output{display:none}
+      @media(prefers-reduced-motion:reduce){.seed::after,.tren::after{animation:none}}
       @media(prefers-reduced-motion:reduce){.approach{animation:none}.veil{transition:none}}
     </style>
     <dialog aria-label="El món diminut"><section>
@@ -92,7 +92,7 @@
       <button class="replay" aria-label="TORNA A VEURE L’ENTRADA" hidden>↻</button>
       <button class="seed" aria-label="EL VIATGE DE LA LLAVOR" hidden>
       </button>
-      <output hidden></output>
+      <button class="tren" style="left:32.109375%;top:48.611111%" aria-label="LA VOLTA DEL TRÈVOL" hidden></button><output hidden></output>
     </section></dialog>`;
     const q = s=>root.querySelector(s);
     const box=q('dialog'), stage=q('section'), cover=q('.approach'), skip=q('.skip'),
@@ -103,7 +103,6 @@
     let mode='intro', running=false, zoomed=false, shouldResume=false, introTimer, waitTimer, frame;
     cover.src=map.currentSrc || map.src;
     stage.prepend(image,video);
-    if(location.port==='18894')document.title='R4 · El món diminut';
     box.showModal();
     function paintSound(){
       video.muted=quiet;
@@ -116,7 +115,7 @@
         cover.classList.add('gone');note('');
       }
     }
-    const seed=q('.seed');
+    const seed=q('.seed'),tren=q('.tren');let byTrain=false;
     // La còpia de la il·lustració conserva el punt fins i tot si el botó no es pinta.
     const surface=document.createElement('canvas');
     surface.className='marcat';surface.hidden=true;surface.setAttribute('aria-hidden','true');
@@ -131,8 +130,9 @@
         const scale=surface.width/1280;
         for(const [radius,color] of [[17,'#fff3cc'],[15,'#241430'],[10.5,'white']]){
           c.beginPath();c.arc(310*scale,617*surface.height/720,radius*scale,0,Math.PI*2);
-          c.fillStyle=color;c.fill();
+          c.fillStyle=color;c.fill();c.beginPath();c.arc(411*scale,350*surface.height/720,radius*scale,0,Math.PI*2);c.fill();
         }
+        if(loaded)game.contentWindow.llavor01F.paint10(c);
         surface.hidden=false;
       }
     }
@@ -150,14 +150,14 @@
     function cannotLoad(){
       const requested=waiting||entering;
       clearLaunch();discardGame();
-      if(mode==='view'&&requested)note('TORNA A TOCAR LA LLAVOR');
+      if(mode==='view'&&requested)note(byTrain?'TORNA A TOCAR EL TREN':'TORNA A TOCAR LA LLAVOR');
     }
     function returnView(){
       if(mode!=='flight')return;
       game.hidden=true;
-      mode='view';stage.classList.remove('playing');
+      surface.hidden=true;mode='view';stage.classList.remove('playing');
       paintSound();showView();
-      seed.focus({preventScroll:true});
+      (byTrain?tren:seed).focus({preventScroll:true});
     }
     function enterGame(){
       if(!waiting||!loaded||entering||mode!=='view'||document.hidden)return;
@@ -168,10 +168,10 @@
         if(document.hidden){entering=false;video.volume=1;return}
         game.hidden=false;
         let started=false;
-        try{started=game.contentWindow.llavor01F.start(quiet)}catch{}
+        try{started=game.contentWindow.llavor01F[byTrain?"train":"start"](quiet)}catch{}
         if(!started){cannotLoad();return}
         mode='flight';clearLaunch();note('');
-        seed.hidden=true;stage.classList.add('playing');
+        seed.hidden=tren.hidden=true;stage.classList.add('playing');
         game.focus({preventScroll:true});
       };
       // The song lasts 13 seconds longer than the picture. Fade only its live tail.
@@ -191,7 +191,7 @@
       child.hidden=true;child.title='El viatge de la llavor';child.className='llavor';
       child.addEventListener('llavor-ready',()=>{
         if(child!==game)return;
-        clearTimeout(stall);loaded=true;enterGame();
+        clearTimeout(stall);loaded=true;surface.hidden=true;paintView();enterGame();
       });
       child.addEventListener('llavor-return',e=>{
         if(child!==game||mode!=='flight')return;
@@ -207,18 +207,19 @@
       stall=setTimeout(fail,45000);
       child.src=gameURL;stage.append(child);
     }
-    function chooseSeed(){
+    function chooseSeed(train=false){
       if(mode!=='view'||seed.hidden||waiting)return;
-      waiting=true;seed.setAttribute('aria-busy','true');note('');
+      byTrain=train;waiting=true;seed.setAttribute('aria-busy','true');note('');
       tipTimer=setTimeout(()=>{if(waiting)note('UN MOMENT…')},650);
       prepareGame();enterGame();
     }
-    seed.onclick=chooseSeed;
+    seed.onclick=()=>chooseSeed();tren.onclick=()=>chooseSeed(true);
     // The white light, the plume and its stalk use the coordinates of the painting.
     listen(stage,'click',e=>{
       if(mode!=='view'||e.target!==stage||seed.hidden)return;
       const r=stage.getBoundingClientRect();
       const x=(e.clientX-r.left)*1280/r.width,y=(e.clientY-r.top)*720/r.height;
+      if(((x-400)/106)**2+((y-380)/65)**2<1)return chooseSeed(true);
       if(((x-144)/148)**2+((y-332)/114)**2<1||Math.hypot(x-147,y-416)<53||
         Math.hypot(x-316,y-619)<48||(y>410&&y<621&&Math.abs(x-(148+.77*(y-410)-20*Math.sin((y-410)/210)))<36))chooseSeed();
     });
@@ -233,7 +234,7 @@
           video.style.transition='opacity 1.15s ease-in-out';
         }
         video.style.opacity='0';
-        seed.hidden=false;paintView();
+        seed.hidden=tren.hidden=false;paintView();
         if(!navigator.connection?.saveData)prepareGame();
       }else if(image.complete){
         note('TORNA-HO A PROVAR');
@@ -258,7 +259,7 @@
       });
     }
     function start(first){
-      clearLaunch();seed.hidden=true;surface.hidden=true;
+      clearLaunch();seed.hidden=tren.hidden=true;surface.hidden=true;
       mode='intro';running=false;zoomed=!first||reduce;shouldResume=false;
       note('');skip.hidden=false;replay.hidden=true;
       prepare();paintSound();

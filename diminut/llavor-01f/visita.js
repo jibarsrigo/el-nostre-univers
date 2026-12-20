@@ -68,7 +68,7 @@ function visitaPuff(){
    V.push=h.X>=1330?-1:1;V.skyCount++;
    h.lean=-.18*V.push;
  }else{
-   V.boatCount++;
+   V.boatCount++;if(bridge.loc==='boat')jumpTo('nose');
    V.push=P.x>1410?-1:1;P.aim=null;
    P.waveForce=V.push*772;P.heave=-386;P.spin=-.55*V.push;
    splash(P.x,P.y,34,210);ripple(P.x,P.y,244,false);
@@ -114,7 +114,7 @@ function visitaTick(dt){
    if(!V.held&&((!V.manual&&e>14)||!visible)){V.stage='bye';V.at=t;e=0}
  }
  if(V.stage==='tickle'&&e>.91){visitaPuff();e=0}
- if(V.stage==='sneeze'&&e>1.75){V.stage='bye';V.at=t;e=0}
+ if(V.stage==='sneeze'&&e>1.75&&!(frog.state==='nose'&&e<5)){V.stage='bye';V.at=t;e=0}
  if(V.stage==='bye'){
    V.alpha=1-ease(e/1.2);
    if(e>=1.2){V.stage='quiet';V.alpha=0;V.manual=false;V.cool=t+.28;V.held=null;return}

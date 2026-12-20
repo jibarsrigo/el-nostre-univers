@@ -40,7 +40,7 @@ body.river #hint[data-band="top"]{left:44%;max-width:41%}
   nav{top:1%;gap:3px}
   #hint[data-band="top"],body.river #hint[data-band="top"]{left:50%;max-width:70%;bottom:3.3%;top:auto}
 }
-</style></head>
+body.driving10 nav,body.driving10 #hint{display:none!important}</style></head>
 <body><main><canvas width="1672" height="941" aria-label="El viatge de la llavor"></canvas>
 <nav><button id="back" aria-label="TORNAR" style="visibility:hidden"><svg viewBox="0 0 24 24"><path d="M11 5l-7 7 7 7M4 12h16"/></svg><span class="caption">TORNAR</span></button>
 <button id="fly" hidden aria-label="Torna a volar"><svg viewBox="0 0 28 28"><path d="M4 13Q12 1 24 6M5 13L15 12 9 8M15 12L14 5M15 12L19 5M15 12L24 6M15 12L19 22M17 23L20 26L21 23L19 21Z" stroke-width="1.6"/></svg><span class="caption">VOLAR</span></button>
@@ -76,7 +76,7 @@ if(!displayDoc.fullscreenEnabled)$('#full').hidden=true;
 let frozenT=0,t=0,last=0,mode='map',transition=0,ptr=null,aim,down,at,move,dragY,dragX,x,y,vx,vy,tilt,rest,when,charge,steam,armed,fx,trail,next,ready=false,played=false,visited=false,sneeze,ring,entry,visit=0;
 function reset(){
  amicReset();
- clearSky();resetPort();surfReset();bayReset();visitaReset();guiaReset();
+ clearSky();resetPort();surfReset();bayReset();visitaReset();guiaReset();restartFrog();
  bend=bendSpeed=roll=rollSpeed=0;boost=offX=offY=0;jump=-10;sniffAt=-12;petTap=false;sneezeCount=0;
  x=172;y=490;vx=vy=tilt=charge=next=0;rest='branch';when=t;steam=-10;armed=true;fx=[];trail=[];aim=null;ptr=null;sneeze=ring=-10;entry=t;played=false;
 }
@@ -106,7 +106,7 @@ canvas.onpointerdown=e=>{
  if(!ready||ptr!==null||e.button!==0||(!['map','flight'].includes(mode)&&!(mode==='enter'&&t-transition>.61)))return;
  audio();ptr=e.pointerId;canvas.setPointerCapture(ptr);at=t;down=coords(e);move=0;
  if(mode==='map')return;
- guiaPress();if(visitaPress(down))return;
+ guiaPress();if(frogTouch(down)||visitaPress(down))return;
  if(portInput(down))return;
  if(upInput(down))return;
  played=true;
@@ -120,7 +120,7 @@ canvas.onpointerdown=e=>{
 };
 canvas.onpointermove=e=>{if(e.pointerId===ptr){
  const p=coords(e);move=Math.max(move,dist(p.x-down.x,p.y-down.y));
- if(visitaMove(p))return;
+ if(frogMotion(p,false)||visitaMove(p))return;
  if(portMove(p))return;
  if(mode!=='map'&&upMove(p))return;
  if(petTap&&move>15){petTap=false;leap()}
@@ -130,7 +130,7 @@ canvas.onpointerup=e=>{
  if(e.pointerId!==ptr)return;
  ptr=null;let p=coords(e);
  if(mode==='map'){if(isSeed(down)&&isSeed(p))go(true);return}
- if(visitaRelease(p))return;
+ if(frogMotion(p,true)||visitaRelease(p))return;
  if(portRelease(p))return;
  if(upRelease(p))return;
  if(petTap){
@@ -149,7 +149,7 @@ canvas.onpointerup=e=>{
  if(p.x<285&&p.y>450)aim={x:161,y:453,until:t+2.5};
  if(dist(p.x-244,p.y-124)<78)aim={x:217,y:211,until:t+4,lens:true};
 };
-function cancel(){visitaCancel();cancelPort();sky.raw=sky.guide=sky.target=null;sky.hold=0;sky.drag=sky.enterTarget=sky.swallow=false;petTap=false;ptr=aim=null}
+function cancel(){frog.drag=null;visitaCancel();cancelPort();sky.raw=sky.guide=sky.target=null;sky.hold=0;sky.drag=sky.enterTarget=sky.swallow=false;petTap=false;ptr=aim=null}
 canvas.onpointercancel=e=>{if(ptr===e.pointerId)cancel()};canvas.onlostpointercapture=canvas.onpointercancel;
 window.onblur=()=>{cancel();silence()};document.onvisibilitychange=()=>{cancel();silence();last=0};
 function surface(x){
@@ -441,7 +441,8 @@ function frame(ms){
  }
  requestAnimationFrame(frame)
 }
-</script><script src="sky.js"></script><script src="port.js"></script><script src="surf.js"></script><script src="cortina.js"></script><script src="secret.js"></script><script src="so.js"></script><script src="visita.js"></script><script src="guia.js"></script><script src="amic.js"></script><script>
+</script><script src="sky.js?v=trevol14r1"></script><script src="port.js?v=trevol14r1"></script><script src="surf.js"></script><script src="cortina.js"></script><script src="secret.js?v=trevol14r1"></script><script src="so.js"></script><script src="visita.js?v=trevol14r1"></script><script src="guia.js?v=trevol14r1"></script><script src="amic.js"></script><script>
+</script><script src="jardi10.js?v=trevol14r1"></script><script>
 reset();
 function startFlight(quiet){
  if(!outer||!ready||mode!=='map')return false;
@@ -456,7 +457,7 @@ function exitFlight(){if(mode==='flight'||mode==='enter')go(false)}
 window.addEventListener('keydown',e=>{
  if(outer&&e.key==='Escape'){e.preventDefault();exitFlight()}
 });
-if(outer)window.llavor01F={start:startFlight,back:exitFlight};
+if(outer)window.llavor01F={start:startFlight,train:startTrain,back:()=>trainFrame?bridge.exit():exitFlight(),paint10(q){q.save();q.scale(q.canvas.width/1280,q.canvas.height/720);for(const [id,X,Y,k] of [[0,557,314,.37],[1,682,417,.38],[5,603,215,.46],[6,340,389,.35]])memoryArt8(q,id,X,Y,k,0);q.restore()}};
 Promise.all([map,garden,pair,girl,fox,clearGarden,meadow,canopy,blue,bird,shore,nou,buit,fulla,cargol,front,pas,cala,dits,granota,surfsola,surfpetal,surfros,surfsit,visitant].map(i=>i.decode())).then(()=>{ready=true;c.setTransform(canvas.width/1280,0,0,canvas.height/720,0,0);if(outer)outer.dispatchEvent(new Event('llavor-ready'));
  else requestAnimationFrame(frame)
 }).catch(()=>{

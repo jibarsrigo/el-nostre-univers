@@ -42,6 +42,7 @@ function guiaChoice(zone){
     if(V.stage==='leaves'||V.stage==='rise')return [''];
     return ['FES-LI PESSIGOLLES',V.nx-(zone==='high'?h.cam:P.cam)-35,V.ny,70,0,'tickle']
  }
+ if(zone==='garden'&&atPier()&&!G.didHigh)return pointCue('TOCA LA PAPALLONA',butterfly().x,butterfly().y);
  if(zone==='garden'){
     if(rest==='flower')G.didFlower=true;
     if(steam>=0||rest==='train')G.didTrain=true;
@@ -71,6 +72,9 @@ function guiaChoice(zone){
     return pointCue('TOCA EL MOLL',1150-h.cam,504)
  }
  if(zone==='lake'){
+ if(atPier()&&frog.x-P.cam>46&&frog.x-P.cam<1232)return pointCue('TOCA LA GRANOTA',frog.x-P.cam,frog.y-35);
+ if(bridge.loc==='boat'&&frog.state==='boat'&&!frog.tried&&P.x<1500&&!surfing())return ['ESTIRA I AMOLLA',frog.x-P.cam,frog.y-32,-88,54,'drag'];
+
    const a=P.board;
    if(B.slides>G.slides||B.visits>G.returns){
      G.cameBack=true;G.slides=B.slides;G.returns=B.visits
