@@ -110,13 +110,41 @@ function zoneMission(id){
  return 'none';
 }
 function updateSpots(){for(const [id,spot]of spotGroups){const m=zoneMission(id);spot.g.dataset.mission=m;spot.g.classList.toggle('garden-await',id==='jardi'&&state.regat&&gardenWaiting());spot.g.classList.toggle('here',mode==='travel'&&!busy&&id===state.node);spot.g.classList.toggle('destination',busy&&map.dataset.destination===id);spot.g.classList.toggle('landmark',['campament','pont','bassa'].includes(id));spot.cue.textContent=missionCueText[m];const cue=spot.cue;cue.setAttribute('aria-hidden',String(m==='none'));spot.hit.setAttribute('aria-label',spot.label+(id==='jardi'&&state.regat&&gardenWaiting()?' · plantes que ens esperen':m==='pending'?' · missió disponible':m==='done'?' · fet':''));}}
-function addSpot(parent,id,box,label,cb,water=false){const[x,y,w,h]=box;const g=el('g',water?{'data-water-zone':id,class:'water-hit'}:{'data-zone':id,'data-mission':'none'},parent);const hit=el('rect',{x,y,width:w,height:h,rx:14,class:'hot',tabindex:0,role:'button','aria-label':label},g);const ring=el('circle',{cx:x+w/2,cy:y+h/2,r:17,class:'ring'},g);el('circle',{cx:x+w/2,cy:y+h/2,r:5,class:'marker'},g);const t=el('text',{x:x+w/2,y:y+17,'text-anchor':'middle',class:'zoneLabel'},g);t.textContent=zoneLabels[id]||label;const cue=el('text',{x:x+w/2,y:y+h+16,'text-anchor':'middle',class:'missionCue','aria-hidden':'true'},g);if(!water)spotGroups.set(id,{g,hit,cue,label}); if(cb){hit.addEventListener('click',()=>{if(mode==='travel')cb()});hit.addEventListener('keydown',e=>{if(mode==='travel'&&['Enter',' '].includes(e.key)&&!e.repeat){e.preventDefault();cb()}})}return hit;}
+// The visible outer edge is the input boundary for each marked point.
+const waterRingRadius=23.5;
+function ringHit(group, x, y, radius, label, tabIndex=0) {
+ const hit=el('circle',{cx:x,cy:y,r:radius,class:'hot',tabindex:tabIndex,role:'button','aria-label':label},group);
+ return hit;
+}
+const ringContacts=new WeakMap();
+function svgPoint(svg,e) {
+ return new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+}
+for(const svg of [map,$('#campView')]){
+ svg.addEventListener('pointerdown', e=>{
+  if(e.isPrimary&&e.button===0)ringContacts.set(svg,svgPoint(svg,e));
+ },{capture:true});
+ svg.addEventListener('pointercancel',()=>ringContacts.delete(svg),{capture:true});
+}
+function bindRingClick(hit, run) {
+ hit.addEventListener('click',e=>{
+  const svg=hit.ownerSVGElement;
+  const {x,y}=ringContacts.get(svg)||svgPoint(svg,e);
+  ringContacts.delete(svg);
+  const point=hit.nextElementSibling;
+  const style=getComputedStyle(point);
+  const reach=(parseFloat(style.r)||point.r.baseVal.value)+parseFloat(style.strokeWidth)/2;
+  if(e.detail&&Math.hypot(x-hit.cx.baseVal.value,y-hit.cy.baseVal.value)>reach)return;
+  run();
+ });
+}
+function addSpot(parent,id,box,label,cb,water=false){const[x,y,w,h]=box;const g=el('g',water?{'data-water-zone':id,class:'water-hit'}:{'data-zone':id,'data-mission':'none'},parent);const hit=ringHit(g,x+w/2,y+h/2,water?waterRingRadius:20,label);const ring=el('circle',{cx:x+w/2,cy:y+h/2,r:17,class:'ring'},g);el('circle',{cx:x+w/2,cy:y+h/2,r:5,class:'marker'},g);const t=el('text',{x:x+w/2,y:y+17,'text-anchor':'middle',class:'zoneLabel'},g);t.textContent=zoneLabels[id]||label;const cue=el('text',{x:x+w/2,y:y+h+16,'text-anchor':'middle',class:'missionCue','aria-hidden':'true'},g);if(!water)spotGroups.set(id,{g,hit,cue,label}); if(cb){bindRingClick(hit,()=>{if(mode==='travel')cb()});hit.addEventListener('keydown',e=>{if(mode==='travel'&&['Enter',' '].includes(e.key)&&!e.repeat){e.preventDefault();cb()}})}return hit;}
 for(const[k,v]of Object.entries(d.nodes))addSpot($('#spots'),k,v.hit,v.label,()=>travel(k));
 const campObjects=el('g',{id:'campObjects',visibility:'hidden'},$('#spots'));
 for(const [id,box,label,action] of [['tent',[36,520,145,185],'TENDA',()=>openCamp('tenda')],['cabin',[285,465,175,145],'CASETA',()=>openCamp('caseta')]]){
- const [x,y,w,h]=box,g=el('g',{'data-camp-object':id},campObjects),hit=el('rect',{x,y,width:w,height:h,rx:14,class:'hot',role:'button',tabindex:-1,'aria-label':label},g);
+ const [x,y,w,h]=box,g=el('g',{'data-camp-object':id},campObjects),hit=ringHit(g,x+w/2,y+h/2,19,label,-1);
  el('circle',{cx:x+w/2,cy:y+h/2,r:17,class:'ring'},g);el('circle',{cx:x+w/2,cy:y+h/2,r:5,class:'marker'},g);const t=el('text',{x:x+w/2,y:y+h/2-24,'text-anchor':'middle',class:'zoneLabel'},g);t.textContent=label;
- const run=()=>{if(mode!=='travel'||busy||gathering()||$('#play').hidden)return;if(state.node==='campament')action();else walk(plan('campament'),'campament',action)};hit.addEventListener('click',run);hit.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)&&!e.repeat){e.preventDefault();run()}});
+ const run=()=>{if(mode!=='travel'||busy||gathering()||$('#play').hidden)return;if(state.node==='campament')action();else walk(plan('campament'),'campament',action)};bindRingClick(hit,run);hit.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)&&!e.repeat){e.preventDefault();run()}});
 }
 const waterOrder=['source','bassa','jardi','regat'];const waterBoxes={source:d.water.source.hit,bassa:d.water.bassa.hit,jardi:d.water.jardi.hit,regat:d.water.wateringCan.hit};
 for(const [id,label] of Object.entries({source:'LA CASCADA',bassa:'CANAL DE LA BASSA',jardi:'CANAL DEL JARDÍ',regat:'LA REGADORA'})){const e=addSpot($('#waterSpots'),id,waterBoxes[id],label,null,true);e.addEventListener('keydown',ev=>{if(['Enter',' '].includes(ev.key)){ev.preventDefault();waterAction(id)}})}
@@ -153,7 +181,10 @@ function reveal(){if(mode!=='reveal')return;if(state.revealed){setMode('travel')
 function coords(e){let p=map.createSVGPoint();p.x=e.clientX;p.y=e.clientY;let q=p.matrixTransform(map.getScreenCTM().inverse());return[q.x,q.y]}
 const inside=(p,r)=>p[0]>=r[0]&&p[0]<=r[0]+r[2]&&p[1]>=r[1]&&p[1]<=r[1]+r[3];
 function placeMapLens(p){trailLensPoint=p;$('#mapOpticCircle').setAttribute('cx',p[0]);$('#mapOpticCircle').setAttribute('cy',p[1]);$('#mapZoom').setAttribute('transform',`translate(${p[0]} ${p[1]}) scale(1.48) translate(${-p[0]} ${-p[1]})`);$('#mapMagnified').setAttribute('visibility','visible');$('#lens').setAttribute('transform',`translate(${p[0]} ${p[1]})`);$('#lens').setAttribute('visibility','visible');}
-function sample(p){if(!active)return;if(mode==='water'){const expected=active.expected;if(expected&&inside(p,waterBoxes[expected]))active.hit=true;}if(mode==='reveal'){placeMapLens(p);if(inside(p,d.water.secret.hit))active.hit=true;if(active.trail){sampleTrail(p,active.trail);trailRender(active.trail);}}}
+function sample(p){if(!active)return;if(mode==='water'){const expected=active.expected;if(expected){
+ const [x,y,w,h]=waterBoxes[expected];
+ if(Math.hypot(p[0]-x-w/2,p[1]-y-h/2)<=waterRingRadius)active.hit=true;
+ }}if(mode==='reveal'){placeMapLens(p);if(inside(p,d.water.secret.hit))active.hit=true;if(active.trail){sampleTrail(p,active.trail);trailRender(active.trail);}}}
 function sampleTo(e){const p=coords(e),old=active.last,n=Math.max(1,Math.ceil(distance(p,old)/12));for(let i=1;i<=n;i++)sample([old[0]+(p[0]-old[0])*i/n,old[1]+(p[1]-old[1])*i/n]);active.last=p}
 map.addEventListener('pointerdown',e=>{if(mode==='travel'||busy||active||e.button!==0||(mode==='water'&&!expectedWater()))return;const p=coords(e);e.preventDefault();active={id:e.pointerId,last:p,expected:expectedWater(),hit:false,trail:mode==='reveal'&&trailAvailable()?{...trailProgress}:null};map.setPointerCapture(e.pointerId);sample(p)});
 map.addEventListener('pointermove',e=>{if(active?.id===e.pointerId)sampleTo(e)});map.addEventListener('pointerup',e=>{if(active?.id!==e.pointerId)return;sampleTo(e);const a=active;cancel(mode==='reveal');if(mode==='water'){if(a.hit)waterAction(a.expected);else if(!current()?.manual)say(waterHint())}else if(mode==='reveal'){if(a.hit){reveal()}else if(a.trail)finishTrail(a.trail);else say(instructions.reveal)}});
@@ -495,8 +526,15 @@ function campMessage(){syncCampExit();const status=$('#campStatus'),talk=$('#cam
  if(state.birdCare.phase===2){status.textContent='GRÀCIES PER AJUDAR-ME A DUR MENJAR I AIGUA ALS OCELLS!';talk.hidden=false;talk.textContent='SEGÜENT ›';talk.dataset.care='finish';return;}
  const lines=['BON DIA, EXPLORADORS!','CONEC MOLTS DE SECRETS D’AQUESTA VALL.',helperHint()];status.textContent=lines[Math.min(campSpeech,2)];talk.hidden=campSpeech>=2;talk.textContent=campSpeech===0?'SEGÜENT ›':'UNA PISTA? ›';campView.dataset.doorGuide=String(campSpeech>=2&&!state.waterRestored);}
 function greetHelper(){const sprite=$('#campErico');sprite.classList.remove('greet');void sprite.getBoundingClientRect();sprite.classList.add('greet');if(campSpeech>=2)campMessage();}
-function campHit(id,attrs,label,fn){const hit=el(id==='erico'?'rect':'polygon',{...attrs,'data-interior-object':id,fill:'transparent',role:'button',tabindex:'0','aria-label':label},$('#campHits'));hit.addEventListener('click',()=>{if(!campScene.hidden&&!bag.open)fn()});hit.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)&&!e.repeat){e.preventDefault();if(!campScene.hidden&&!bag.open)fn()}});return hit;}
-async function openCamp(room){if(!mapBagAvailable()||state.node!=='campament'||!campScene.hidden)return;const token=++campLoad,origin=epoch,c=d.campInteriors[room],paths=[c.background,...(room==='caseta'?[c.erico.asset]:[])];const ok=await Promise.all(paths.map(originalAsset));if(token!==campLoad||origin!==epoch||!mapBagAvailable()||state.node!=='campament'||!campScene.hidden)return;if(!ok.every(Boolean)){say('NO PUC CARREGAR EL LLOC. TORNA-HO A PROVAR.');return}cancel();stop();campRoom=room;campSpeech=0;campFarewell=false;campView.dataset.room=room;setImage($('#campBase'),c.background,[0,0,1600,900]);$('#campHits').replaceChildren();const sprite=$('#campErico');sprite.classList.remove('greet');sprite.setAttribute('visibility',room==='caseta'?'visible':'hidden');if(room==='tenda'){for(const [id,label,fn] of [['quadern','EL QUADERN',openCampJournal],['motxilla','LA MOTXILLA',showBag]]){const pts=c[id].hitPolygon;campHit(id,{points:pts.map(p=>p.join(',')).join(' ')},label,fn);const x=pts.reduce((a,p)=>a+p[0],0)/pts.length,y=pts.reduce((a,p)=>a+p[1],0)/pts.length;el('circle',{cx:x,cy:y,r:13,class:'camp-cue','pointer-events':'none'},$('#campHits'));}}else{setImage(sprite,c.erico.asset,c.erico.box);const [x,y,width,height]=c.erico.hitBox;campHit('erico',{x,y,width,height},'EN PUNXET',greetHelper);
+function campHit(id,attrs,label,fn){
+ const hit=el(id==='erico'?'rect':id==='door'?'polygon':'circle',{...attrs,'data-interior-object':id,fill:'transparent',role:'button',tabindex:'0','aria-label':label},$('#campHits'));
+ const run=()=>{if(!campScene.hidden&&!bag.open)fn()};
+ if(hit.tagName==='circle')bindRingClick(hit,run);
+ else hit.addEventListener('click',run);
+ hit.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)&&!e.repeat){e.preventDefault();run()}});
+ return hit;
+}
+async function openCamp(room){if(!mapBagAvailable()||state.node!=='campament'||!campScene.hidden)return;const token=++campLoad,origin=epoch,c=d.campInteriors[room],paths=[c.background,...(room==='caseta'?[c.erico.asset]:[])];const ok=await Promise.all(paths.map(originalAsset));if(token!==campLoad||origin!==epoch||!mapBagAvailable()||state.node!=='campament'||!campScene.hidden)return;if(!ok.every(Boolean)){say('NO PUC CARREGAR EL LLOC. TORNA-HO A PROVAR.');return}cancel();stop();campRoom=room;campSpeech=0;campFarewell=false;campView.dataset.room=room;setImage($('#campBase'),c.background,[0,0,1600,900]);$('#campHits').replaceChildren();const sprite=$('#campErico');sprite.classList.remove('greet');sprite.setAttribute('visibility',room==='caseta'?'visible':'hidden');if(room==='tenda'){for(const [id,label,fn] of [['quadern','EL QUADERN',openCampJournal],['motxilla','LA MOTXILLA',showBag]]){const pts=c[id].hitPolygon;const x=pts.reduce((a,p)=>a+p[0],0)/pts.length,y=pts.reduce((a,p)=>a+p[1],0)/pts.length;campHit(id,{cx:x,cy:y,r:14.5},label,fn);el('circle',{cx:x,cy:y,r:13,class:'camp-cue','pointer-events':'none'},$('#campHits'));}}else{setImage(sprite,c.erico.asset,c.erico.box);const [x,y,width,height]=c.erico.hitBox;campHit('erico',{x,y,width,height},'EN PUNXET',greetHelper);
  const door='1360,590 1360,320 1370,268 1390,228 1420,200 1460,184 1500,184 1535,204 1570,230 1598,270 1598,610 1540,606 1460,592';
  el('polygon',{points:door,class:'punxet-door-halo','pointer-events':'none','aria-hidden':'true'},$('#campHits'));
  campHit('door',{points:door},'SORTIR DE LA CASETA',closeCamp);}campMessage();$('#play').hidden=true;campScene.hidden=false;sound.cue(room==='caseta'?'porta':'tenda');}
