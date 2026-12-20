@@ -13,6 +13,9 @@ body.welcome-open .turn-hint-icon{width:36px;height:52px;border-width:4px;flex:n
 .world.is-map .topbar>div:last-child{margin-right:calc(11% - 12px)}
 .corner-sound,.corner-full{margin:0;padding:0;border:3px solid #8a5a32;border-radius:50%;background:#f3ddb0;color:#5c3b28;box-shadow:0 3px 8px #17082c66;display:grid;place-items:center}
 .corner-sound{position:absolute;z-index:6;left:88.88%;top:1.17%;width:4.55%;height:8.08%}
+/* Transparent touch target aligned with the gear already painted into mapa.webp. */
+.corner-papa{position:absolute;z-index:6;left:94.43%;top:1.17%;width:4.55%;height:8.08%;margin:0;padding:0;border:0;border-radius:50%;background:transparent;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.corner-papa:active{box-shadow:inset 0 0 0 3px #ffe08a}
 .corner-sound[aria-pressed="true"]{background:#ffe7a8}
 .corner-sound.ghost,.corner-sound.ghost[aria-pressed="true"]{background:transparent;border-color:transparent;box-shadow:none}
 .corner-sound.ghost[aria-pressed="true"]{box-shadow:inset 0 0 0 3px #ffe08a}

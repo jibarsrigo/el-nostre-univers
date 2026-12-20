@@ -1,26 +1,22 @@
 'use strict';
 /* Etapa 4 — EL RACÓ DE PAPA: còpia i recuperació (només adult). */
 const RACO_PAPA_SESSION='racopapa-adult-v1';
-const RACO_PAPA_TAPS_NEEDED=7;
 const RACO_PAPA_CODE='PAPA';
-let racopapaTapCount=0;
-let racopapaTapT=0;
 const racopapa={draft:'',status:'',fileStatus:Object.create(null)};
 
 function racopapaAdultOk(){try{return sessionStorage.getItem(RACO_PAPA_SESSION)==='1'}catch{return false}}
 function racopapaSetAdult(ok){try{if(ok)sessionStorage.setItem(RACO_PAPA_SESSION,'1');else sessionStorage.removeItem(RACO_PAPA_SESSION)}catch{}}
 
-function racopapaFooterTap(){
+// Accés explícit des de l'engranatge del mapa; el codi d'adult es manté.
+function racopapaOpenGate(){
   if(state.place!=='map')return;
-  const now=Date.now();
-  if(!racopapaTapT||now-racopapaTapT>4500){racopapaTapCount=0}
-  racopapaTapT=now;
-  racopapaTapCount++;
-  if(racopapaTapCount>=RACO_PAPA_TAPS_NEEDED){racopapaTapCount=0;racopapaOpenGate()}
+  racopapaSetAdult(false);
+  state.previous='map';go('racopapa-gate');
 }
-
-function racopapaOpenGate(){state.previous='map';go('racopapa-gate')}
-
+function racopapaClose(){
+  if(state.place==='racopapa')racopapaSaveDraft();
+  racopapaSetAdult(false);racopapaSetStatus('');leaveTo('map');
+}
 function racopapaGateScene(){
   return f2Scene('ACCES RESERVAT',`<label class="raco-label" for="raco-code">CODI SECRET (4 LLETRES)</label><input id="raco-code" class="f2-name raco-input" maxlength="12" autocomplete="off" spellcheck="false" placeholder="••••"><p class="raco-hint">NOMÉS PER A PARES I MARES. LA NENA NO HA DE VEURE AQUEST LLOC.</p>`,`<p id="raco-gate-msg" role="status"></p>`,f2btn('ENTRAR','raco-gate-enter')+f2btn('← MAPA','raco-gate-cancel'),'mapa','raco-gate')
 }
@@ -200,9 +196,11 @@ function racopapaTryEnter(){
 
 const actionRaco=action;
 action=function(id){
+  if((id==='back'||id==='home')&&(state.place==='racopapa'||state.place==='racopapa-gate')){racopapaClose();return}
   switch(id){
+    case'raco-open':racopapaOpenGate();return;
     case'raco-gate-enter':racopapaTryEnter();return;
-    case'raco-gate-cancel':racopapaSetAdult(false);back();return;
+    case'raco-gate-cancel':racopapaClose();return;
     case'raco-disk-create':case'raco-disk-open':case'raco-disk-allow':void racopapaDiskAction(id);return;
     case'raco-creature-create':case'raco-creature-open':case'raco-creature-allow':void racopapaCreatureAction(id);return;
     case'raco-invent-create':case'raco-invent-open':case'raco-invent-allow':void racopapaInventAction(id);return;
@@ -211,7 +209,7 @@ action=function(id){
     case'raco-export':racopapaExport();render();return;
     case'raco-import-merge':racopapaImport('merge');render();return;
     case'raco-import-replace':racopapaImport('replace');render();return;
-    case'raco-exit':racopapaSaveDraft();racopapaSetAdult(false);racopapaSetStatus('');back();return;
+    case'raco-exit':racopapaClose();return;
   }
   return actionRaco(id)
 };
@@ -223,9 +221,5 @@ render=function(){
   if(state.place==='racopapa'&&!racopapaAdultOk()){nav('racopapa-gate');return}
   const out=renderRacoGate();
   if(state.place==='racopapa'&&racopapaAdultOk())window.VeusLocals?.panel(app.querySelector('.raco-device-files'));
-  if(state.place==='map'){
-    const foot=app.querySelector('.footer');
-    if(foot&&!foot.dataset.racoBound){foot.dataset.racoBound='1';foot.addEventListener('click',racopapaFooterTap)}
-  }
   return out
 };
