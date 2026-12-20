@@ -1,7 +1,7 @@
 'use strict';
 /* FASE 2 — aventures il·lustrades, jocs i escola màgica. Reutilitza el mapa de Fase 1. */
 const f2={match:[],flipped:[],busy:false,attempts:0,word:'',letters:new Set(),find:new Set(),pieces:new Set(),starlit:new Set(),school:0,libraryKeySession:false,bibForestKey:false,bibForestHide:'forest',bibForestKeySpot:null,bibForestKeyAnchor:null,bibForestChestPrompt:false,rabbitCau:{found:false,wrong:null}};
-const BIB_LIBRARY_CTX=new Set(['library','attic','libraryChest','libraryChestHub','book','letter','window','libraryForest','bibForestCabin','bibForestBird','bibForestWater','monsterHub','rabbit','contes','lector','monster','jocsMonstreMenja','jocsMaquinaFrases','jocsTraductorMagic','quinaCartaHub','jocsQuinaCarta','jocsQuinaCartaManca','jocsOnDormLluna']);
+const BIB_LIBRARY_CTX=new Set(['library','attic','libraryChest','libraryChestHub','marPipa','book','letter','window','libraryForest','bibForestCabin','bibForestBird','bibForestWater','monsterHub','rabbit','contes','lector','monster','jocsMonstreMenja','jocsMaquinaFrases','jocsTraductorMagic','quinaCartaHub','jocsQuinaCarta','jocsQuinaCartaManca','jocsOnDormLluna']);
 const BIB_FOREST_HIDES=['forest','cabin','bird','water'];
 const BIB_FOREST_KEY_SPOTS=[[72,448,152,518],[128,358,208,428],[248,428,328,498],[388,448,468,518],[638,372,718,442],[692,488,772,558],[872,478,952,548]];
 function bibInLibraryContext(prev){if(BIB_LIBRARY_CTX.has(prev))return true;return prev==='jocsPuzle'&&(jocs.puzle.viaChestHub||state.history.includes('libraryChestHub'))}
@@ -153,12 +153,12 @@ const f2btnSec=(txt,act)=>`<button type="button" class="f2-btn f2-btn--cartes-se
 const bibBackBtn=()=>`<button type="button" class="f2-btn f2-btn--cartes-secondary f2-btn--bib-back" data-action="back">← BIBLIOTECA</button>`;
 const BIB_KEY_ART='imagenes/univers-assets/obj-clau-cofre-biblioteca.webp';
 const BIB_LOCK_ART='imagenes/univers-assets/obj-pany-cofre-biblioteca.webp';
-const BIB_FOREST_IMG='imagenes/biblioteca-finestra-bosc.webp';
+const BIB_FOREST_IMG='imagenes/biblioteca-finestra-bosc.webp?v=finestra1';
 const BIB_CABIN_IMG='imagenes/biblioteca-finestra-cabana.webp';
 const BIB_BIRD_IMG='imagenes/biblioteca-finestra-ocellera.webp';
-const BIB_WATER_IMG='imagenes/biblioteca-finestra-cascada.webp';
+const BIB_WATER_IMG='imagenes/biblioteca-finestra-cascada.webp?v=cova2';
 const BIB_FOREST_SUB_FULL='f2-scene--bib-forest f2-scene--bib-forest-full f2-scene--bib-forest-sub-full';
-const BIB_FOREST_HOTSPOTS=[['cabin','LA CABANA DE FUSTA',[212,162,336,258,274,206]],['water','LA CASCADA',[478,88,704,348,591,224]],['bird','L’OCELLERA',[842,152,972,258,906,200]]];
+const BIB_FOREST_HOTSPOTS=[['cabin','LA CABANA DE FUSTA',274,206],['water','LA CASCADA',591,224],['bird','L’OCELLERA',906,200]];
 const BIB_FOREST_PAR='xMidYMid slice';
 // Posicions clau % (art 2400×1350; escala ladder ~880×450 dins wrap)
 const BIB_KEY_ANCHOR_POOLS={
@@ -167,13 +167,25 @@ const BIB_KEY_ANCHOR_POOLS={
   water:[{x:37,y:71},{x:51,y:59},{x:27,y:49},{x:73,y:43},{x:49,y:33},{x:63,y:69},{x:34,y:63}],
   attic:[{x:79.5,y:20},{x:62,y:38},{x:44,y:58},{x:71,y:52},{x:55,y:24},{x:35,y:42},{x:68,y:68}],
 };
-const BIB_FOREST_CHEST_MSG='Per fi has trobat les claus, anem a obrir el cofre';
-function bibForestChestPromptHtml(){if(!f2.bibForestChestPrompt||!f2.bibForestKey)return '';return `<div class="bib-forest-chest-prompt" role="region" aria-live="polite"><p>${BIB_FOREST_CHEST_MSG}</p>${f2btnPri('ANEM AL COFRE','bib-forest-go-chest')}</div>`}
+function bibForestChestPromptHtml(){
+ if(!f2.bibForestChestPrompt||!f2.bibForestKey)return '';
+ return `<div class="bib-forest-chest-prompt" role="region" aria-labelledby="bib-key-title">
+   <div class="bib-key-prize">
+     <div class="bib-key-halo" aria-hidden="true"><img src="${BIB_KEY_ART}" alt="" draggable="false"></div>
+     <h2 id="bib-key-title">HAS TROBAT LA CLAU!</h2>
+     ${f2btnPri('ANEM AL COFRE','bib-forest-go-chest')}
+   </div>
+ </div>`;
+}
 function bibForestFirefly(cx,cy){return `<g class="firefly firefly--sm bib-forest-hit" aria-hidden="true"><circle cx="${cx}" cy="${cy}" r="12"></circle><circle cx="${cx}" cy="${cy}" r="5"></circle></g>`}
 function bibForestKeyG(){if(f2.bibForestHide!=='forest'||f2.bibForestKey||bibHasLibraryKey())return '';const s=f2.bibForestKeySpot||BIB_FOREST_KEY_SPOTS[0],cx=(s[0]+s[2])/2,cy=(s[1]+s[3])/2,w=52,h=52;return `<g class="bib-forest-key-g" data-bib-forest="key" tabindex="0" role="button" aria-label="Cercar la clau amagada"><rect class="hit bib-forest-key-hit" x="${s[0]}" y="${s[1]}" width="${s[2]-s[0]}" height="${s[3]-s[1]}" rx="8"/><image class="bib-forest-key-img" href="${BIB_KEY_ART}" x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}"/></g>`}
-function bibForestStage(hint=''){const zones=BIB_FOREST_HOTSPOTS.map(([id,label,p])=>{const x=p[0],y=p[1],w=p[2]-p[0],h=p[3]-p[1],cx=p.length>=6?p[4]:x+w/2,cy=p.length>=6?p[5]:y+h/2;return `<rect tabindex="0" role="button" aria-label="${strip(label)}" data-bib-forest="${id}" class="hit" x="${x}" y="${y}" width="${w}" height="${h}"><title>${strip(label)}</title></rect>${bibForestFirefly(cx,cy)}`}).join('');const al=hint?` aria-label="${strip(hint)}"`:'';return `<div class="bib-forest-stage"${al}><img class="bib-forest-bg" src="${BIB_FOREST_IMG}" alt="Bosc vist des de la finestra de la biblioteca" draggable="false"><svg class="bib-forest-hit-layer hit-layer" viewBox="0 0 1024 576" preserveAspectRatio="${BIB_FOREST_PAR}">${zones}${bibForestKeyG()}</svg>${bibForestChestPromptHtml()}</div>`}
+function bibForestStage(hint=''){
+ const zones=BIB_FOREST_HOTSPOTS.map(([id,label,cx,cy])=>
+   `<circle tabindex="0" role="button" aria-label="${strip(label)}" data-bib-forest="${id}" class="hit" cx="${cx}" cy="${cy}" r="22.5"><title>${strip(label)}</title></circle>${bibForestFirefly(cx,cy)}`
+ ).join('');
+ const al=hint?` aria-label="${strip(hint)}"`:'';return `<div class="bib-forest-stage"${al}><img class="bib-forest-bg" src="${BIB_FOREST_IMG}" alt="Bosc vist des de la finestra de la biblioteca" draggable="false"><svg class="bib-forest-hit-layer hit-layer" viewBox="0 0 1024 576" preserveAspectRatio="${BIB_FOREST_PAR}">${window.bibWindow?.details||""}${zones}${bibForestKeyG()}</svg>${bibForestChestPromptHtml()}</div>`}
 function bibForestKeyInScene(kind){if(f2.bibForestHide!==kind||f2.bibForestKey||bibHasLibraryKey())return '';bibEnsureKeyAnchor();const a=f2.bibForestKeyAnchor;if(!a)return '';return `<button type="button" class="bib-forest-key-prop" data-bib-forest-key style="left:${a.x}%;top:${a.y}%" aria-label="Agafar la clau daurada"><span class="bib-forest-key-prop-spark" aria-hidden="true">✦</span><img src="${BIB_KEY_ART}" alt="" draggable="false"></button>`}
-function bibForestSubStage(img,alt,kind){return `<div class="bib-forest-stage bib-forest-sub-stage bib-forest-sub-stage--${kind}"><img class="bib-forest-bg" src="${img}" alt="${esc2(alt)}" draggable="false">${bibForestKeyInScene(kind)}${bibForestChestPromptHtml()}</div>`}
+function bibForestSubStage(img,alt,kind){return `<div class="bib-forest-stage bib-forest-sub-stage bib-forest-sub-stage--${kind}"><img class="bib-forest-bg" src="${img}" alt="${esc2(alt)}" draggable="false">${kind==='water'?(window.bibWindow?.cave()||''):''}${bibForestKeyInScene(kind)}${bibForestChestPromptHtml()}</div>`}
 function bibForestCabinStage(){return bibForestSubStage(BIB_CABIN_IMG,'Interior de la cabana de fusta','cabin')}
 function bibForestBirdStage(){return bibForestSubStage(BIB_BIRD_IMG,'Interior de l\'ocellera','bird')}
 function bibForestWaterStage(){return bibForestSubStage(BIB_WATER_IMG,'Cascada i cova del bosc','water')}
@@ -184,7 +196,15 @@ function bibForestWaterScene(){return f2Scene('LA CASCADA',bibForestWaterStage()
 function bibKeySparkles(){return `<span class="bib-spark bib-spark--a" aria-hidden="true">✦</span><span class="bib-spark bib-spark--b" aria-hidden="true">✧</span><span class="bib-spark bib-spark--c" aria-hidden="true">✦</span>`}
 function bibLadderArt(){return svgWrap(`<defs><linearGradient id="bibShelf" x2="0" y2="1"><stop stop-color="#6d4a32"/><stop offset="1" stop-color="#3f2818"/></linearGradient></defs><rect width="880" height="450" fill="#1a1028"/><rect x="80" y="60" width="720" height="330" rx="12" fill="url(#bibShelf)" stroke="#cba568" stroke-width="6"/><g stroke="#e8c878" stroke-width="3" opacity=".55">${[120,200,280,360,440,520,600,680].map(y=>`<line x1="100" y1="${y}" x2="780" y2="${y}"/>`).join('')}</g><g stroke="#f5d89a" stroke-width="14" stroke-linecap="round"><line x1="360" y1="380" x2="360" y2="120"/><line x1="520" y1="380" x2="520" y2="100"/><line x1="290" y1="200" x2="430" y2="200"/><line x1="310" y1="280" x2="450" y2="280"/><line x1="450" y1="160" x2="590" y2="160"/></g>${glow(700,90,.9)}`)}
 function bibChestLockArt(){return `<figure class="bib-chest-lock-art" role="img" aria-label="Panell del pany tancat del cofre de la biblioteca"><img class="bib-chest-lock-art-img" src="${BIB_LOCK_ART}" alt="" draggable="false"></figure>`}
-function bibChestArt(open,shake){return `<div class="bib-chest-wrap${shake?' bib-chest-wrap--locked':''}${open?' bib-chest-wrap--open':''}"><svg class="bib-chest-svg" viewBox="0 0 320 240" role="img" aria-label="Cofre de la biblioteca"><defs><linearGradient id="bibWood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9a6342"/><stop offset="1" stop-color="#5c3a26"/></linearGradient><linearGradient id="bibGold" x2="1"><stop stop-color="#ffe9a0"/><stop offset="1" stop-color="#c9a227"/></linearGradient></defs><rect x="36" y="118" width="248" height="102" rx="14" fill="url(#bibWood)" stroke="#e8c878" stroke-width="5"/><g class="bib-chest-lid"><path d="M36 118 Q160 28 284 118 L284 138 Q160 78 36 138 Z" fill="#b37850" stroke="#e8c878" stroke-width="5"/></g>${open?'':`<g class="bib-chest-lock"><rect x="142" y="104" width="36" height="42" rx="6" fill="url(#bibGold)" stroke="#fff2c0" stroke-width="2"/><circle cx="160" cy="118" r="7" fill="#3a2540"/></g>`}${open?`<text class="bib-chest-treasure" x="160" y="178" text-anchor="middle">📜 🎫 ✨</text>`:''}</svg></div>`}
+function bibChestTreasure(done,hasPass){
+ const art=`<div class="bib-hoard"><img src="imagenes/univers-assets/cofre-biblioteca-obert.webp" alt="" draggable="false" fetchpriority="high">
+   <i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>`;
+ const hint=done
+   ?(hasPass?'EL PASSE DE LA GRAN AVENTURA JA ÉS TEU!':'LA CARTA VELLA RECORDA UN CONTE PERDUT.')
+   :'CLIC! UNA CARTA, UNA ESTRELLA DE POLS I… UN PASSE DAURAT!';
+ return access02Scene('EL COFRE DE LA BIBLIOTECA','biblioteca',art,hint,
+   done?'library-chest-hub-go':'library-chest-done','library-chest-close',done?'ENTRAR ALS JOCS':'VEURE EL PASSE');
+}
 function atticSecretScene(){return typeof llibresXiuxiuegenAtticScene==='function'?llibresXiuxiuegenAtticScene():f2Scene('L’ESCALA SECRETA','<p class="conte-wait">CARREGANT...</p>','',bibBackBtn(),'biblioteca','f2-scene--bib-secret')}
 function libraryChestScene(){const hasKey=bibHasLibraryKey(),done=!!state.unlocked['library-chest'],open=done||state.step>=1,hasPass=bibHasGaPass();
  if(!open){
@@ -194,9 +214,8 @@ function libraryChestScene(){const hasKey=bibHasLibraryKey(),done=!!state.unlock
    hasKey?'JA TENS LA CLAU! OBRIM EL COFRE?':'CERCA LA CLAU AL BOSC QUE ES VEU PER LA FINESTRA!',
    hasKey?'library-chest-use-key':'bib-forest-go','library-chest-close',hasKey?'OBRIR EL COFRE':'MIRAR LA FINESTRA');
  }
- let art,caption,actions;
- art=bibChestArt(true,false);caption=done?`<p>JA HAS DESCOBERT EL TRESOR DEL COFRE!</p><small>${hasPass?'EL PASE DE LA GRAN AVENTURA JA ÉS TEU.':'LA CARTA VELLA RECORDA UN CONTE PERDUT.'}</small>`:'<p>CLIC! EL COFRE S’OBRE!</p><small>DINS HI HA UNA CARTA VELLA, UN PASE BRILLANT I UNA ESTRELLA DE POLS.</small>';actions=(done?f2btnPri('ENTRAR ALS JOCS','library-chest-hub-go'):f2btnPri('CONTINUAR','library-chest-done'))+bibBackBtn();if(done)caption+=`<span class="bib-secret-badge">✦ JA HO VAS DESCOBRIR</span>`
- return f2Scene('EL COFRE DE LA BIBLIOTECA',art,caption,actions,'biblioteca','f2-scene--bib-chest')}
+ if(!done&&state.step===2)return gaTicket();
+ return bibChestTreasure(done,hasPass);}
 function pairsTxtSubstitute(s,n){return strip(String(s||'').replaceAll('{n}',String(n)))}
 function setupPairs(){if(f2.pairsTimer){clearTimeout(f2.pairsTimer);f2.pairsTimer=0}if(typeof jocsSetupPairsRound==='function')jocsSetupPairsRound();const p=typeof jocsPairIds==='function'?jocsPairIds():['🐇','🦊','🐉'];f2.match=[...p,...p];for(let i=f2.match.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[f2.match[i],f2.match[j]]=[f2.match[j],f2.match[i]];}f2.flipped=[];f2.matched=[];f2.busy=false;f2.attempts=0;const gmSid=f2.granMissio?.activitatId==='cartes'?f2.granMissio.sessionId:null;f2.sessionId=gmSid||(typeof activitatsSessionId==='function'?activitatsSessionId():`p${Date.now().toString(36)}`)}
 function ensurePairsReady(cb){if(typeof ensurePersonatges==='function'){ensurePersonatges(()=>{if(typeof jocsCartesEnsureAdventure==='function')jocsCartesEnsureAdventure();cb()});return}cb()}
@@ -352,7 +371,7 @@ case'school-spell':f2.starlit.clear();goF2('spell');return;
 case'school-rabbit':goF2('rabbit');return;
 case'school-nest':goF2('nest');return;
 case'open-quest':goF2('quest');return;
-case'open-gran-aventura':if(!bibHasGaPass()){notify('PRIMER HAS DE TROBAR EL PASE DEL COFRE DE LA BIBLIOTECA!');return}if(typeof granAventuraUiEnsure==='function'){granAventuraUiEnsure(()=>go('granAventura'));return}notify('NO PUC OBRIR LA GRAN AVENTURA.');return;
+case'open-gran-aventura':if(!bibHasGaPass()){notify('PRIMER HAS DE TROBAR EL PASSE DEL COFRE DE LA BIBLIOTECA!');return}if(typeof granAventuraUiEnsure==='function'){granAventuraUiEnsure(()=>go('granAventura'));return}notify('NO PUC OBRIR LA GRAN AVENTURA.');return;
 case'open-finale':remember('finale');goF2('finale');return;
 case'end-monster':remember('monster');nav('library');return;
 case'end-rabbit':remember('rabbit');nav('school');return;
@@ -387,15 +406,30 @@ case'bib-forest-back':goF2('libraryForest');return;
 case'bib-forest-take-key':if(f2.bibForestKey||bibHasLibraryKey())return;f2.bibForestKey=true;f2.bibForestChestPrompt=true;render();return;
 case'bib-forest-go-chest':bibForestGoChest();return;
 case'library-chest-close':leaveTo('library');return
-case'library-chest-use-key':if(!bibHasLibraryKey()){notify('NECESSITES LA CLAU D’AQUESTA VISITA!');return}state.step=1;render();notify('CLIC! EL PANY CEDEIX!');return;
+case'library-chest-use-key':if(!bibHasLibraryKey()){notify('NECESSITES LA CLAU D’AQUESTA VISITA!');return}state.step=1;render();return;
 case'library-chest-open':if(!bibHasLibraryKey()){notify('NECESSITES LA CLAU D’AQUESTA VISITA!');return}state.step=1;render();return;
-case'library-chest-done':{const nouPase=!state.unlocked['library-ga-pass'];remember('library-chest');if(nouPase)remember('library-ga-pass');notify(nouPase?'HAS TROBAT EL PASE DE LA GRAN AVENTURA!':'SECRET DEL COFRE DESCOBERT!');goF2('libraryChestHub');return}
+case'library-chest-done':
+ if(state.place!=='libraryChest'||state.step!==1||!bibHasLibraryKey())return;
+ state.step=2;render();return;
+case'ga-accept':
+ if(state.place!=='libraryChest'||state.step!==2||!bibHasLibraryKey())return;
+ remember('library-chest');remember('library-ga-pass');goF2('libraryChestHub');return;
 case'library-chest-hub-go':goF2('libraryChestHub');return;
 case'rabbit-cau-replay':f2.rabbitCau={found:false,wrong:null};render();return;
 case'lx-shelf':case'lx-drac-replay':case'lx-drac-farina-replay':case'lx-eric-replay':case'lx-eric-eruga-replay':case'lx-peix-replay':case'lx-peix-pedreta-replay':if(typeof lxAction==='function'&&lxAction(id))return;break;
 }return actionOld(id)}
 function bibForestTap(id){if(id==='key')return action('bib-forest-take-key');if(id==='cabin')return goF2('bibForestCabin');if(id==='bird')return goF2('bibForestBird');if(id==='water')return goF2('bibForestWater');}
-function bindExtras(){if(state.place==='words')wordsBites();app.querySelectorAll('[data-piece]').forEach(el=>el.addEventListener('click',()=>{f2.pieces.add(Number(el.dataset.piece));if(f2.pieces.size>=3)state.step=3;render()}));app.querySelectorAll('[data-spark]').forEach(el=>el.addEventListener('click',()=>{f2.starlit.add(Number(el.dataset.spark));state.step=f2.starlit.size;render()}));app.querySelectorAll('[data-card]').forEach(el=>el.addEventListener('click',()=>clickCard(Number(el.dataset.card))));app.querySelectorAll('[data-letter]').forEach(el=>el.addEventListener('click',()=>{wordsGuess(el.dataset.letter);render()}));app.querySelectorAll('[data-find]').forEach(el=>el.addEventListener('click',()=>{f2.find.add(Number(el.dataset.find));render()}));app.querySelectorAll('[data-bib-forest]').forEach(el=>{const run=()=>{bibForestTap(el.dataset.bibForest);render()};el.addEventListener('click',run);el.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();run()}})});app.querySelectorAll('[data-bib-forest-key]').forEach(el=>{const run=()=>{action('bib-forest-take-key');render()};el.addEventListener('click',run);el.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();run()}})});app.querySelectorAll('[data-conill-cau]').forEach(el=>{const run=()=>{conillCauTap(el.dataset.conillCau);render()};el.addEventListener('click',run);el.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();run()}})});if(state.place==='attic'&&typeof lxBindExtras==='function')lxBindExtras();if(typeof mussolOnRender==='function')mussolOnRender()}
+function bindExtras(){window.bibWindow?.sync();
+ if(f2.bibForestChestPrompt){
+  const prize=app.querySelector('.bib-forest-chest-prompt');
+  if(prize){
+   prize.parentElement.querySelector('.bib-forest-hit-layer')?.setAttribute('inert','');
+   const claim=prize.querySelector('button');
+   claim.setAttribute('aria-describedby','bib-key-title');
+   claim.focus({preventScroll:true});
+  }
+ }
+ if(state.place==='words')wordsBites();app.querySelectorAll('[data-piece]').forEach(el=>el.addEventListener('click',()=>{f2.pieces.add(Number(el.dataset.piece));if(f2.pieces.size>=3)state.step=3;render()}));app.querySelectorAll('[data-spark]').forEach(el=>el.addEventListener('click',()=>{f2.starlit.add(Number(el.dataset.spark));state.step=f2.starlit.size;render()}));app.querySelectorAll('[data-card]').forEach(el=>el.addEventListener('click',()=>clickCard(Number(el.dataset.card))));app.querySelectorAll('[data-letter]').forEach(el=>el.addEventListener('click',()=>{wordsGuess(el.dataset.letter);render()}));app.querySelectorAll('[data-find]').forEach(el=>el.addEventListener('click',()=>{f2.find.add(Number(el.dataset.find));render()}));app.querySelectorAll('[data-bib-forest]').forEach(el=>{const run=()=>{bibForestTap(el.dataset.bibForest);render()};el.addEventListener('click',run);el.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();run()}})});app.querySelectorAll('[data-bib-forest-key]').forEach(el=>{const run=()=>{action('bib-forest-take-key');render()};el.addEventListener('click',run);el.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();run()}})});app.querySelectorAll('[data-conill-cau]').forEach(el=>{const run=()=>{conillCauTap(el.dataset.conillCau);render()};el.addEventListener('click',run);el.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();run()}})});if(state.place==='attic'&&typeof lxBindExtras==='function')lxBindExtras();if(typeof mussolOnRender==='function')mussolOnRender()}
 // Campanya visible des del mapa (no substitueix cap altre hotspot de la il·lustració).
 const navBibOrig=nav;
 nav=function(place){if(place==='library')bibOnEnterLibrary();navBibOrig(place)};

@@ -78,3 +78,51 @@
   .ga-carta-mask{padding-top:64px}
   .ga-carta-line{font-size:clamp(16px,4.2vw,22px)}
 }
+/* Les set estrelles */
+.ga7{position:absolute;inset:0;display:grid;place-items:center;isolation:isolate;text-align:center;color:#fff4d6;font-size:clamp(14px,2.6vh,22px)}
+.ga7:before{content:"";position:absolute;inset:0;background:#160e3599;z-index:-1}
+.ga7 .g7panel{display:flex;align-items:center;flex-direction:column;justify-content:center;gap:2.2vh;position:relative;width:min(94%,1100px);padding:4vh 4vw;background:radial-gradient(ellipse at top,#57336ae6,#1d1233f5);backdrop-filter:blur(10px);border:4px solid #deb96d;border-radius:28px;box-shadow:0 12px 48px #14052199;box-sizing:border-box}
+.ga7 h2,.ga7 p{margin:0;line-height:1.2}
+.ga7 h2{color:#ffe49e;font:bold clamp(20px,4.6vh,42px)/1.1 Georgia,serif;max-width:95%}
+.ga7 .g7label{letter-spacing:.15em;font:bold .9em Georgia,serif}
+.ga7 button{cursor:pointer;touch-action:manipulation}
+#app .ga7 .univers-vidre-close{position:absolute;top:8px;right:9px;min-height:44px;min-width:44px}
+.ga7 .g7gold{min-height:46px;color:#301530;background:linear-gradient(#fff5c8,#efb849);border:2px solid #fff0ab;border-radius:14px;padding:1.5vh 4vw;font:bold 1.08em sans-serif;box-shadow:0 4px #a86130}
+.ga7 .g7shine,.ga7 .g7sky{font-size:clamp(26px,6vh,60px);line-height:1;color:#ffdc72;text-shadow:0 0 22px #ffae24}
+.ga7 .g7sky{display:flex;gap:2vw}
+.ga7 .g7sky span:not(.lit){color:#9884b1;text-shadow:none}
+.ga7 .g7sky span.here{color:#fff4d0;text-shadow:0 0 14px #ffe071}
+.ga7 .g7ticket{display:flex;align-items:center;justify-content:space-around;position:relative;width:min(90%,108vh);padding:2vh 0;background:linear-gradient(125deg,#df922e,#ffed9d 27%,#fff5cd 49%,#ffda78 72%,#cc8122);border:4px double #854318;outline:3px solid #ffdc79;border-radius:15px;box-shadow:0 0 45px #ffb32896,inset 0 0 18px #d4831f;color:#5a261c;font:bold .95em Georgia,serif;letter-spacing:.08em;margin:2vh 0}
+.ga7 .g7ticket img{width:20%;height:21vh;object-fit:contain}
+.ga7 .g7ticket b{display:block;font-size:clamp(17px,3vw,36px);margin:2vh 0}
+.ga7 .g7ticket span{border-left:3px dashed #884a26a8;padding:4vh 2vw;font-size:7vh;color:#883a24}
+.ga7 .g7cards,.ga7 .g7books,.ga7 .g7path{display:flex;justify-content:center;align-items:center;gap:2vw;width:100%}
+.ga7 .g7cards button,.ga7 .g7books button,.ga7 .g7path button{background:linear-gradient(#553976,#291740);border:2px solid #efc874;border-radius:16px;box-shadow:0 5px #160c28;padding:1.4vh 1vw;color:#ffe4a0;font-size:inherit;width:26%}
+.ga7 .g7cards button:disabled{background:#27504e;cursor:default}
+.ga7 .g7cards small{display:block;color:white;margin-top:4px}
+.ga7 .g7cards img,.ga7 .g7books img{display:block;width:100%;height:21vh;object-fit:contain;margin-bottom:1vh}
+.ga7 .g7books img{height:28vh;margin:0}
+.ga7 .g7hero{height:17vh}
+.ga7 .g7path button{width:min(13vw,18vh);aspect-ratio:1;font-size:6vh;border-radius:50%;margin:5vh 0}
+.ga7 .g7path .lit{background:#ffe488;color:#451c50;box-shadow:0 0 23px #ffc24a}
+.ga7 .univers-vidre-guide{display:flex;align-items:center;gap:12px}
+.ga7 .univers-vidre-guide img{height:10vh;width:10vh;object-fit:contain}
+.ga7 .univers-vidre-bubble{background:#fff1cf;color:#381e32;padding:10px 16px;border-radius:15px}
+@media(prefers-reduced-motion:no-preference){
+ .ga7 .g7ticket{animation:g7gift .8s ease-out}
+ .ga7 .g7sky .lit{animation:g7gift .5s ease-out}
+ @keyframes g7gift{from{transform:translateY(4vh) scale(.5) rotate(-8deg);opacity:0}70%{transform:scale(1.05) rotate(2deg)}}
+}
+
+#ga-carta-portal .ga-carta{width:min(90vw,760px);padding:3vh 3vw;box-sizing:border-box;max-height:94dvh}
+#ga-carta-portal .ga-carta-scroll{gap:1.6vh;max-height:85dvh}
+#ga-carta-portal .ga-carta-portrait{height:21vh;width:21vh}
+#ga-carta-portal .ga-carta-text{gap:1vh;max-width:none}
+#ga-carta-portal .ga-carta-nom{font-size:clamp(18px,4vh,30px)}
+#ga-carta-portal .ga-carta-line{font-size:clamp(15px,3.2vh,24px);line-height:1.2}
+#ga-carta-portal .ga-carta-actions{padding:0;margin:1vh 0}
+#ga-carta-portal .ga-carta-actions button{min-height:44px;font-size:clamp(15px,3vh,22px)}
+.ga7 .g7ticket:before,.ga7 .g7ticket:after{content:"";position:absolute;top:calc(50% - 13px);width:15px;height:26px;background:#382046;border:2px solid #be792c}
+.ga7 .g7ticket:before{left:-8px;border-radius:0 20px 20px 0;border-left:none}
+.ga7 .g7ticket:after{right:-8px;border-radius:20px 0 0 20px;border-right:none}
+.ga7 .g7ticket span{padding:4vh 3vw}

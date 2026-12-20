@@ -1,6 +1,6 @@
 'use strict';
 /* Etapa 5a — motor d’instàncies LA GRAN AVENTURA (sense UI). */
-const GRAN_AVENTURA_DIES_URL='data/gran-aventura-dies-v1.json';
+const GRAN_AVENTURA_DIES_URL='data/gran-aventura-dies-v1.json?v=estels1';
 const GRAN_AVENTURA_V=1;
 const granAventuraCat={list:null,ready:false,failed:false};
 
@@ -132,7 +132,7 @@ function granAventuraMarcaSlotFet(instanciaId){
   bloc.aventures[clau]={...st,slots,estat:completada?'completada':st.estat==='pendent'?'en_curs':st.estat,completadaAt:completada?Date.now():st.completadaAt||0};
   if(completada){
     bloc.aventuraActiva=null;
-    if(granAventuraTotesCompletadesLap(bloc.lap,bloc))bloc.lap+=1;
+    // Keep the final celebration until the player chooses a new journey.
   }
   return granAventuraSaveBloc(bloc)?{ok:true,completada,clau,lap:bloc.lap}:{ok:false,reason:'escriptura'}
 }

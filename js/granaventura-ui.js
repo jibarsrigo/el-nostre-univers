@@ -3,11 +3,79 @@
 const gaUi={cartaSlot:null,ready:false,err:false};
 const GA_STAR='<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M32 2 37 22 52 12 42 27 62 32 42 37 52 52 37 42 32 62 27 42 12 52 22 37 2 32 22 27 12 12 27 22Z"/></svg>';
 
+function gaTicket(){
+ return `<div class="ga7" style="${universVidreSceneBg('biblioteca')}"><section class="g7panel g7prize" role="dialog" aria-labelledby="g7title">
+ <div class="g7shine">✦　★　✦</div><h2 id="g7title">HAS TROBAT EL PASSE DE LA GRAN AVENTURA!</h2>
+ <div class="g7ticket"><img src="imagenes/personatges/personatge-pipa.webp" alt="Na Pipa">
+ <div>✦ ENTRADA ESPECIAL ✦<b>LA GRAN AVENTURA</b>EL NOSTRE UNIVERS</div><span>★</span></div>
+ <p>SET ESTRELLES HAN CAIGUT DINS ELS CONTES.<br>CERCA LA GRAN AVENTURA AL MAPA I AJUDA’NS A TORNAR-LES AL CEL!</p>
+ <button class="g7gold" data-action="ga-accept">ACCEPT EL PASSE</button></section></div>`;
+}
+function gaSky(av,st){
+ const all=granAventuraDies(),i=all.indexOf(av),done=st.slots.every(Boolean);
+ const finished=granAventuraTotesCompletadesLap(granAventuraBloc().lap);
+ const route=all.map((a,k)=>`<span class="${granAventuraUiClauEstat(a).st.estat==='completada'?'lit':k===i?'here':''}">★</span>`).join('');
+ const cards=av.slots.map((s,k)=>{
+  const em=granAventuraUiEmissorMeta(s.emissorId);
+  return `<button data-ga-sobre="${s.instanciaId}" ${st.slots[k]?'disabled':''}>
+  <img src="${em.img}" alt=""><b>${strip(em.label.toUpperCase())}</b><small>${st.slots[k]?'★ MISSIÓ FETA':granAventuraUiActivitatLabel(s.plantillaMissioId)}</small></button>`;
+ }).join('');
+ const cta=finished?'TORNA A JUGAR':'CAPÍTOL SEGÜENT ›';
+ return gaPanel(`<div class="g7label">LA GRAN AVENTURA　·　${i+1} / ${all.length}</div>
+ <h2>${finished?'HAS COMPLETAT LA GRAN AVENTURA!':av.titol}</h2>
+ <div class="g7sky">${route}</div>
+ <p>${done?av.final:av.intro}</p>
+ <div class="g7cards">${cards}</div>
+ ${done?`<button class="g7gold" data-action="ga-nova-aventura">${cta}</button>`:universNavGuide('TRIA UN AMIC I OBRE LA SEVA CARTA!')}`,'map-go');
+}
+function gaPanel(body,exit){
+ return `<div class="ga7" style="${universVidreSceneBg('mapa')}"><section class="g7panel">${universVidreCloseBtn(exit)}${body}</section></div>`;
+}
+function gaMiniStart(act){
+ const books=act==='portades';
+ const ids=['pipa','bruna','troc','boira','nus','bosc'];
+ const heroes=jocsShuffle(ids).slice(0,3);
+ const rounds=heroes.map(id=>({id,choices:jocsShuffle([id,...jocsShuffle(ids.filter(x=>x!==id)).slice(0,2)])}));
+ gaUi.mini={books,rounds,pos:0,wrong:false,path:[],show:!books};
+ if(!books){
+  const n=granAventuraDies().findIndex(a=>a.id===f2.granMissio.aventuraId);
+  gaUi.mini.path=jocsShuffle([0,1,2,3,4]).slice(0,2+Math.floor(n/2));
+ }
+ render();
+}
+function gaMiniView(m){
+ const {id,choices}=m.rounds[m.books?m.pos:0],em=granAventuraUiEmissorMeta(id);
+ const progress=m.books?m.pos+'/3':m.pos+'/'+m.path.length;
+ const prompt=m.books?'DE QUIN CONTE SOM?':m.show?'MIRA EL CAMÍ I RECORDA ELS NÚMEROS.':'TOCA ELS ESTELS EN EL MATEIX ORDRE.';
+ const options=m.books?choices.map((key,i)=>`<button data-action="ga-pick-${i}"><img src="${key}-portada.webp" alt="${SHELF.find(s=>s[0]===key)[1]}"></button>`).join(''):
+ [0,1,2,3,4].map(i=>{
+  const k=m.path.indexOf(i),lit=k>=0&&(m.show||k<m.pos);
+  return `<button class="${lit?'lit':''}" aria-label="Estel ${i+1}" data-action="ga-pick-${i}" ${m.show?'disabled':''}>${lit?k+1:'✦'}</button>`;
+ }).join('');
+ return gaPanel(`<div class="g7label">LA GRAN AVENTURA · ${progress}</div>
+ <h2>${m.books?'CADA AMIC AL SEU CONTE':'EL CAMÍ DELS ESTELS'}</h2>
+ ${m.books?`<img class="g7hero" src="${em.img}" alt="${em.label}">`:''}
+ <p aria-live="polite">${m.wrong?'TORNA-HO A PROVAR! ':''}${prompt}</p>
+ <div class="${m.books?'g7books':'g7path'}">${options}</div>
+ ${m.books?'':`<button class="g7gold" data-action="ga-reveal">${m.show?'JA HO SÉ!':'TORNA A MIRAR'}</button>`}`,'ga-mini-exit');
+}
+function gaMiniTap(i){
+ const m=gaUi.mini,g=f2.granMissio;
+ if(!m||m.show||!g||state.place!=='granAventura')return;
+ const r=m.rounds[m.pos];
+ m.wrong=m.books?r.choices[i]!==r.id:m.path[m.pos]!==i;
+ if(!m.wrong&&++m.pos===(m.books?3:m.path.length)){
+  const result=missioActivitatCompleta(g.missioId,g.activitatId,{sessionId:g.sessionId,mode:'missio'});
+  if(!result.ok){m.pos--;notify('NO S’HA POGUT DESAR. TORNA-HO A PROVAR.')}
+  else{gaUi.mini=null;granAventuraUiClearMissio()}
+ }
+ render();
+}
 function granAventuraUiAventuraHub(){
   const bloc=typeof granAventuraBloc==='function'?granAventuraBloc():{};
   if(bloc.aventuraActiva){const av=typeof granAventuraById==='function'?granAventuraById(bloc.aventuraActiva):null;if(av)return av}
   const dies=typeof granAventuraDies==='function'?granAventuraDies():[];
-  for(const av of dies){
+  for(const av of [...dies].reverse()){
     if(typeof granAventuraDiaPreparat==='function'&&!granAventuraDiaPreparat(av))continue;
     const clau=typeof granAventuraClau==='function'?granAventuraClau(av.id,bloc.lap):'';
     const st=typeof granAventuraAventuraEstat==='function'?granAventuraAventuraEstat(clau):{estat:'pendent',slots:[]};
@@ -53,7 +121,7 @@ function granAventuraUiEmissorMeta(id){
 
 function granAventuraUiActivitatLabel(plantillaId){
   const def=typeof missionsById==='function'?missionsById(plantillaId):null;
-  const map={cartes:'CARTES',ombres:'OMBRES',diferencies:'DIFERÈNCIES','monstre-menja':'MONSTRET'};
+  const map={cartes:'CARTES',ombres:'OMBRES',diferencies:'DIFERÈNCIES','monstre-menja':'MONSTRET',portades:'PORTADES',constellacio:'ESTELS'};
   return map[def?.activitatId]||'MISSIÓ'
 }
 
@@ -83,8 +151,20 @@ function granAventuraUiClearMissio(){f2.granMissio=null}
 
 function granAventuraUiCartaPortalClear(){document.getElementById('ga-carta-portal')?.remove()}
 
+function gaLeaveGame(){
+  const act=f2.granMissio?.activitatId;
+  if(act==='diferencies'){difClearAuto();jocs.diferencies.context=difContextLliure()}
+  if(act==='ombres')ombresClearAuto();
+  if(act==='monstre-menja'){
+    if(mmLmState.overlay==='ga')dismissSuccessOverlay();
+    clearGameTimers();
+  }
+  if(act==='cartes')clearTimeout(f2.pairsTimer);
+  granAventuraUiAbandonMissio();
+}
 function granAventuraUiReturnHub(){
-  granAventuraUiClearMissio();
+  gaLeaveGame();
+  if(state.history.at(-1)==='granAventura')state.history.pop();
   gaUi.cartaSlot=null;
   granAventuraUiCartaPortalClear();
   gaUi.ready=typeof granAventuraDies==='function'&&granAventuraDies().length>0;
@@ -109,6 +189,7 @@ function granAventuraUiIniciaMissio(instanciaId){
   f2.granMissio={instanciaId,missioId:instanciaId,activitatId:def?.activitatId||null,sessionId:sid,aventuraId:meta.aventuraId||null};
   gaUi.cartaSlot=null;
   const act=def?.activitatId;
+  if(act==='portades'||act==='constellacio')return gaMiniStart(act);
   if(act==='cartes'){
     ensurePersonatges(()=>{
       jocsCartesEnsureAdventure();
@@ -148,30 +229,6 @@ function granAventuraUiIniciaMissio(instanciaId){
   notify('MISSIÓ DESCONEGUDA.');
 }
 
-function gaHubMissioStarHtml(done){
-  const on=done?' ombres-star--on':'';
-  return `<span class="ga-sobre-missio-star ombres-star ga-dia-star${on}" aria-hidden="true"><svg class="ombres-star-svg" viewBox="0 0 64 64"><path d="M32 5 39 25 61 27 45 42 51 63 32 52 13 63 19 42 3 27 25 25Z"/></svg></span>`;
-}
-function granAventuraUiSobreHtml(av,slot,idx,done){
-  const em=granAventuraUiEmissorMeta(slot.emissorId);
-  const star=gaHubMissioStarHtml(!!done);
-  const img=em.img?`<img class="ga-sobre-portrait" src="${strip(em.img)}" alt="" draggable="false">`:'<span class="ga-sobre-emoji" aria-hidden="true">✉️</span>';
-  const name=strip(String(em.label||'').toUpperCase());
-  const envCls=done?' ga-sobre-env--fet':'';
-  const inner=`<div class="ga-sobre-col">${star}<div class="ga-sobre-env${envCls}">${img}</div><strong class="ga-sobre-nom">${name}</strong></div>`;
-  if(done){
-    return `<div class="ga-sobre ga-sobre--fet" role="status" aria-label="Missió feta: ${name}">${inner}</div>`;
-  }
-  return `<button type="button" class="ga-sobre" data-ga-sobre="${strip(slot.instanciaId)}" aria-label="Sobre de ${name}">${inner}</button>`;
-}
-
-function granAventuraUiFestaHtml(av,slots){
-  const heroes=slots.map(s=>{const em=granAventuraUiEmissorMeta(s.emissorId);const name=strip(String(em.label||'').toUpperCase());return em.img?`<figure class="ga-festa-amic"><img src="${strip(em.img)}" alt="" draggable="false"><figcaption>${name}</figcaption></figure>`:''}).join('');
-  const n=Math.max(1,slots.length||3);
-  const stars=`<div class="ga-festa-stars ga-dia-progres-stars ga-dia-progres-stars--festa" aria-hidden="true">${gaDiaProgresStarsHtml(n,n,false)}</div>`;
-  return `<div class="ga-festa" role="region" aria-labelledby="ga-festa-intro"><div class="ga-festa-panel cartes-party-card cartes-party-card--gran-missio"><p id="ga-festa-intro" class="ga-festa-line ga-festa-line--intro">GRÀCIES PER AJUDAR-NOS!</p>${stars}<div class="ga-festa-hero">${heroes}</div><p class="ga-festa-line ga-festa-line--tanc">HAS COMPLETAT LA GRAN AVENTURA!</p></div></div>`;
-}
-
 function granAventuraUiCartaHtml(slot){
   const em=granAventuraUiEmissorMeta(slot.emissorId);
   const txt=strip(String(slot.cartaText||'').toUpperCase());
@@ -199,21 +256,8 @@ function granAventuraHubScene(){
     return f2Scene('LA GRAN AVENTURA','<p class="ga-wait">AVIAT HI HAURÀ MÉS AVENTURES!</p>','<small>ESTEM PREPARANT LES SEGÜENTS CARTES.</small>',f2btn('🗺️ EXPLORA LLIUREMENT','map-go')+f2back(),'mapa','f2-gran-aventura');
   }
   const {st}=granAventuraUiClauEstat(av);
-  const slots=av.slots||[];
-  const prog=gaDiaProgres(av,st);
-  const completada=prog.done>=prog.total&&prog.total>0;
-  const cartaOpen=!completada&&!!gaUi.cartaSlot;
-  const body=completada?granAventuraUiFestaHtml(av,slots):`<div class="ga-hub"><p class="ga-hub-titol">${strip(av.titol||'AVENTURA')}</p><div class="ga-sobres">${slots.map((s,i)=>granAventuraUiSobreHtml(av,s,i,!!st.slots[i])).join('')}</div><p class="ga-hub-hint">OBRE CADA SOBRE QUAN VULGUIS!</p></div>`;
-  const pendent=prog.total-prog.done;
-  const cap=completada?'':pendent?`<p>${pendent} MISSI${pendent===1?'Ó':'ONS'} PENDENT${pendent===1?'':'S'}!</p>`:"<p>TRES AMICS T'ESPEREN!</p>";
-  const explora=`<button type="button" class="f2-btn f2-btn--ga-map" data-action="map-go">🗺️ EXPLORA LLIUREMENT</button>`;
-  let actions=explora+f2back();
-  if(completada){
-    const nova=typeof ombresLevelBtn==='function'?ombresLevelBtn('NOVA AVENTURA','ga-nova-aventura','primary'):'';
-    actions=`<div class="ga-festa-btns ombres-level-btns"><div class="ombres-level-btns-primary">${nova}</div></div>`+actions;
-  }
-  const cls='f2-gran-aventura'+(cartaOpen?' f2-gran-aventura--carta':'');
-  return f2Scene('LA GRAN AVENTURA',body,cap,actions,'mapa',cls);
+  if(gaUi.mini)return gaMiniView(gaUi.mini);
+  return gaSky(av,st);
 }
 
 function granAventuraUiEnsure(cb){
@@ -241,13 +285,24 @@ function granAventuraUiOpen(instanciaId){
 
 const actionGaUi=action;
 action=function(id){
+  if(f2.granMissio&&!gaUi.mini){
+    if(['back','end-jocs-ombres','end-jocs-diferencies','end-pairs'].includes(id))return granAventuraUiReturnHub();
+    if(id==='home'||id==='map-go')gaLeaveGame();
+  }
+  if(gaUi.mini){
+    if(/^ga-pick-[0-4]$/.test(id))return gaMiniTap(Number(id.slice(-1)));
+    if(id==='ga-reveal'){
+      const m=gaUi.mini;m.show=!m.show;m.pos=0;m.wrong=false;render();return;
+    }
+    if(id==='ga-mini-exit'||id==='back'){gaUi.mini=null;granAventuraUiAbandonMissio();render();return}
+  }
   switch(id){
-    case'open-gran-aventura':if(typeof bibHasGaPass==='function'&&!bibHasGaPass()){notify('PRIMER HAS DE TROBAR EL PASE DEL COFRE DE LA BIBLIOTECA!');return}gaUi.cartaSlot=null;granAventuraUiCartaPortalClear();granAventuraUiEnsure(()=>go('granAventura'));return;
+    case'open-gran-aventura':if(typeof bibHasGaPass==='function'&&!bibHasGaPass()){notify('PRIMER HAS DE TROBAR EL PASSE DEL COFRE DE LA BIBLIOTECA!');return}gaUi.cartaSlot=null;granAventuraUiCartaPortalClear();granAventuraUiEnsure(()=>go('granAventura'));return;
     case'open-quest':goF2('quest');return;
     case'ga-missio-start':if(gaUi.cartaSlot)granAventuraUiIniciaMissio(gaUi.cartaSlot.instanciaId);return;
     case'ga-carta-tanca':gaUi.cartaSlot=null;granAventuraUiCartaPortalClear();render();return;
     case'ga-return-hub':granAventuraUiReturnHub();return;
-    case'ga-nova-aventura':gaUi.cartaSlot=null;granAventuraUiCartaPortalClear();granAventuraUiClearMissio();{const r=typeof granAventuraNovaLap==='function'?granAventuraNovaLap():{ok:false};if(!r.ok){notify('NO PUC COMENÇAR UNA NOVA AVENTURA ARA.');return}render();return}
+    case'ga-nova-aventura':gaUi.cartaSlot=null;granAventuraUiCartaPortalClear();granAventuraUiClearMissio();{const r=granAventuraTotesCompletadesLap(granAventuraBloc().lap)?granAventuraNovaLap():granAventuraIniciaPropera();if(!r.ok){notify('NO PUC COMENÇAR UNA NOVA AVENTURA ARA.');return}render();return}
     case'map-go':gaUi.cartaSlot=null;granAventuraUiCartaPortalClear();nav('map');return;
   }
   return actionGaUi(id);
@@ -257,7 +312,12 @@ Object.assign(SCENES,{granAventura:granAventuraHubScene});
 
 const renderGaUi=render;
 render=function(){
+  if(gaUi.mini&&state.place!=='granAventura'){gaUi.mini=null;granAventuraUiAbandonMissio()}
   const out=renderGaUi();
+  if(f2.granMissio)app.querySelectorAll('[data-action="end-jocs-ombres"],[data-action="end-jocs-diferencies"]').forEach(btn=>{
+    if(!btn.textContent.includes('TORRE'))return;
+    btn.textContent="TORNA A L’AVENTURA";
+  });
   if(state.place==='granAventura')granAventuraUiCartaPortalSync();
   else granAventuraUiCartaPortalClear();
   app.querySelectorAll('[data-ga-sobre]').forEach(el=>{

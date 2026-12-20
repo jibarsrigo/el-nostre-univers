@@ -1,6 +1,6 @@
 'use strict';
 /* Etapa 3d — registre de missions LA GRAN AVENTURA (sense UI). */
-const MISSIONS_URL='data/gran-aventura-missions-v1.json';
+const MISSIONS_URL='data/gran-aventura-missions-v1.json?v=estels1';
 const MISSIONS_REG_V=1;
 const missionsCatalog={list:null,ready:false,failed:false};
 function missionsNormalizeId(id){return String(id||'').trim()}

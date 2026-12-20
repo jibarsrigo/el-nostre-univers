@@ -157,15 +157,64 @@ const JOCS_COMPTAR_POOL=[
 ];
 function jocsShuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function setupJocsCount(){const items=JOCS_COMPTAR_POOL[Math.floor(Math.random()*JOCS_COMPTAR_POOL.length)];jocs.count={items,touched:new Set(),goal:items.length,picked:null}}
-function setupJocsPuzle(size){const n=size!=null?Math.max(2,Math.min(4,Math.floor(size))):(jocs.puzle.gridSize||2);jocs.puzle.gridSize=n;const total=n*n;jocs.puzle.order=jocsShuffle([...Array(total).keys()]);jocs.puzle.img=['pipa-portada.webp','sopar-portada.webp','bosc-portada.webp','boira-portada.webp'][Math.floor(Math.random()*4)]}
-function jocsPuzleEnsure(){const n=jocs.puzle.gridSize||2;if(!jocs.puzle.order.length||jocs.puzle.order.length!==n*n)setupJocsPuzle(n)}
-function jocsPuzleLevelBtn(n){const cur=jocs.puzle.gridSize||2,on=cur===n;const labels={2:'Puzzle de portada 2 per 2',3:'Puzzle de portada 3 per 3',4:'Puzzle de portada 4 per 4'};return `<button type="button" class="f2-btn jocs-puzle-level jocs-puzle-level-${n}${on?' jocs-puzle-level--active':''}" data-action="jocs-puzle-level-${n}" aria-label="${labels[n]}" aria-pressed="${on}">${n}</button>`}
-function jocsPuzleVictoryHtml(){const head='OH, HO HAS ACONSEGUIT!',primary=ombresLevelBtn('UNA ALTRA?','reset-jocs-puzle','primary');return `<div class="jocs-puzle-win" role="region" aria-labelledby="jocs-puzle-win-title"><div class="jocs-puzle-win-scrim" aria-hidden="true"></div><div class="dif-done-card jocs-puzle-win-card"><p id="jocs-puzle-win-title" class="dif-done-headline">${head}</p><div class="ombres-level-btns dif-done-btns"><div class="ombres-level-btns-primary">${primary}</div></div></div></div>`}
-function jocsPuzleActionsHtml(won){const levels=`<div class="jocs-puzle-levels" role="group" aria-label="Mida del puzzle">${[2,3,4].map(jocsPuzleLevelBtn).join('')}</div>`;const right=won?'':`<div class="jocs-puzle-actions-right">${f2btn('↻ UNA ALTRA','reset-jocs-puzle')}</div>`;return levels+right}
+function jocsPuzleCovers(){
+ return SHELF.map(([id,title])=>({img:id+'-portada.webp',title}));
+}
+function setupJocsPuzle(){
+ const p=jocs.puzle,tiles=Array.from({length:p.gridSize**2},(_,i)=>i);
+ p.order=jocsShuffle(tiles);
+ if(p.order.every((v,i)=>v===i))p.order.push(p.order.shift());
+ p.pick=false;p.hint=[];jocsPuzleSel=null;
+}
+function jocsPuzleHint(){
+ const p=jocs.puzle,i=p.order.findIndex((v,k)=>v!==k);
+ if(i<0)return;
+ p.hint=[i,p.order[i]];jocsPuzleSel=null;render();
+}
+function jocsPuzlePick(p,covers){
+ const books=covers.map(({img,title},i)=>`<button data-action="puz-book-${i}" aria-pressed="${img===p.img}"><img src="${img}" alt="${title}" draggable="false"></button>`).join('');
+ const levels=[2,3,4].map(n=>`<button class="pz-btn" data-action="jocs-puzle-level-${n}" aria-pressed="${n===p.gridSize}"><i style="--cells:${n}"></i>${n*n} PECES</button>`).join('');
+ return `<section class="pz-panel pz-pick">${universVidreCloseBtn('back')}${universVidreHeading('PUZZLE DE PORTADA')}
+ <div class="pz-books" role="group" aria-label="Portades">${books}</div>
+ <strong aria-live="polite">${covers.find(c=>c.img===p.img).title}</strong>
+ <div class="pz-levels" role="group" aria-label="Dificultat">${levels}</div>
+ ${universNavGuide('TRIA UNA PORTADA I QUANTES PECES VOLS.')}
+ <button class="pz-btn pz-gold" data-action="reset-jocs-puzle">COMENÇAR</button></section>`;
+}
+function jocsPuzleScene(){
+ const p=jocs.puzle,covers=jocsPuzleCovers(),n=p.gridSize;
+ const frame=body=>`<div class="puz01" style="${universVidreSceneBg(jocsEnteredViaChestHub()?'biblioteca':'taller')}">${body}</div>`;
+ if(p.pick)return frame(jocsPuzlePick(p,covers));
+ const count=p.order.filter((v,i)=>i===v).length,won=count===n*n;
+ const pieces=p.order.map((v,i)=>`<button data-jocs-puz="${i}" aria-label="Peça ${i+1}" aria-pressed="${i===jocsPuzleSel}" class="${p.hint.includes(i)?'pz-hint':''}" style="background-image:url('${p.img}');background-position:${100*(v%n)/(n-1)}% ${100*Math.floor(v/n)/(n-1)}%"></button>`).join('');
+ const title=covers.find(c=>c.img===p.img).title;
+ const guide=p.hint.length?'INTERCANVIA LES DUES PECES AMB ESTRELLA.':jocsPuzleSel===null?'TOCA DUES PECES PER CANVIAR-LES DE LLOC.':'ARA TOCA UNA ALTRA PEÇA.';
+ return frame(`<section class="pz-panel pz-game">${universVidreCloseBtn('back')}
+ <div class="pz-space"><div class="pz-board" style="--cells:${n}">${won?`<img src="${p.img}" alt="${title}">`:pieces}</div></div>
+ <div class="pz-side">${universVidreHeading(won?'HO HAS ACONSEGUIT!':'PUZZLE DE PORTADA')}
+ ${won?`<div class="pz-stars" aria-hidden="true"><span>★</span><span>★</span><span>★</span></div><strong>${title}</strong>
+ ${universNavGuide('MOLT BÉ! HAS COMPLETAT LA PORTADA!')}
+ <button class="pz-btn pz-gold" data-action="puz-next">SEGÜENT PORTADA ›</button>`:
+ `<img class="pz-model" src="${p.img}" alt="${title}"><strong aria-live="polite">${count} / ${n*n} PECES AL SEU LLOC</strong>
+ ${universNavGuide(guide)}<button class="pz-btn pz-gold" data-action="puz-hint">✦ UNA PISTA</button>`}
+ <button class="pz-btn" data-action="puz-pick">TRIA PORTADA I NIVELL</button></div></section>`);
+}
+let jocsPuzleSel=null;
+function jocsPuzleTap(i){
+ const p=jocs.puzle,a=jocsPuzleSel;
+ if(p.pick||p.order.every((v,k)=>v===k))return;
+ if(a===null)jocsPuzleSel=i;
+ else{
+  jocsPuzleSel=null;
+  [p.order[a],p.order[i]]=[p.order[i],p.order[a]];
+  p.hint=[];
+ }
+ render();
+}
 function jocsMenuScene(){return f2Scene('LA CAPSA DE JOCS','<div class="jocs-menu">'+[['jocs-search','🌲 EL BOSC AMAGAT'],['jocs-count','🔢 COMPTEM JUNTS']].map(([a,t])=>`<button type="button" class="f2-btn jocs-menu-btn" data-action="${a}">${t}</button>`).join('')+'</div>','<p>TRIA UN JOC!</p>',f2back(),'taller','jocs-hub')}
 function jocsEnteredViaChestHub(){return !!(jocs.puzle.viaChestHub||state.history.includes('libraryChestHub'))}
 function jocsChestPuzleThumbHtml(){const img='pipa-portada.webp';const grid=[0,1,2,3].map(o=>{const row=Math.floor(o/2),col=o%2;return `<span class="jocs-puzle-piece jocs-chest-puzle-mini" style="background-image:url('${img}');background-size:200% 200%;background-position:${col?'100%':'0%'} ${row?'100%':'0%'}" aria-hidden="true"></span>`}).join('');return `<span class="jocs-lupa-card-thumb jocs-chest-puzle-thumb" aria-hidden="true"><span class="jocs-puzle-grid jocs-chest-puzle-grid" style="--n:2">${grid}</span></span>`}
-function libraryChestHubScene(){const menu=`<div class="jocs-lupa-menu">${jocsLupaCard('jocs-chest-puzle','PUZZLE DE PORTADA',jocsChestPuzleThumbHtml())}</div>`;return f2Scene('EL COFRE DE JOCS',menu,'<p>TRIA UN JOC DEL COFRE!</p>','','biblioteca','jocs-lupa jocs-chest-hub')}
+function libraryChestHubScene(){const menu=`<div class="jocs-lupa-menu">${jocsLupaCard('jocs-chest-puzle','PUZZLE DE PORTADA',jocsChestPuzleThumbHtml())}${typeof marPipa!=='undefined'?jocsLupaCard('mar-pipa','LA MAR DE NA PIPA',marPipa.thumb()):''}</div>`;return f2Scene('EL COFRE DE JOCS',menu,'<p>TRIA UN JOC DEL COFRE!</p>','','biblioteca','jocs-lupa jocs-chest-hub')}
 const JOCS_LUPA_OMBRES_WALL='imagenes/jocs-ombres/jocs-ombres-paret.webp';
 const JOCS_LUPA_OMBRES_SHADOWS=[{src:'imagenes/jocs-ombres/jocs-ombres-silueta-GAT.webp',x:26,y:36,w:20},{src:'imagenes/jocs-ombres/jocs-ombres-silueta-DRAC.webp',x:66,y:54,w:24},{src:'imagenes/jocs-ombres/jocs-ombres-silueta-CONILL.webp',x:46,y:70,w:18}];
 const JOCS_LUPA_DIF_BASE='imagenes/jocs-diferencies/jocs-diferencies-torre-base.webp';
@@ -242,10 +291,6 @@ function pocioMix(){
  jocs.pocio.timer=setTimeout(()=>{if(state.place!=='jocsPocio')return;jocs.pocio.discovery=!pocioBook.has(k);if(d.reaccions[k])pocioBook.add(k);jocs.pocio.result=d.reaccions[k]||d.defecte;jocs.pocio.mixing=false;render()},920);
 }
 function jocsCountScene(){if(!jocs.count.items.length)setupJocsCount();const n=jocs.count.touched.size,g=jocs.count.goal;const items=jocs.count.items.map((em,i)=>`<button type="button" class="jocs-count-item ${jocs.count.touched.has(i)?'touched':''}" data-jocs-count="${i}" aria-label="Objecte ${i+1}" ${jocs.count.touched.has(i)?'disabled':''}>${em}</button>`).join('');const opts=jocsShuffle([g,Math.max(1,g-1),g+1].filter((v,i,a)=>a.indexOf(v)===i)).slice(0,3).map(v=>`<button type="button" class="f2-btn" data-jocs-pick="${v}">${v}</button>`).join('');const won=jocs.count.picked===g;return f2Scene('COMPTEM JUNTS!',`<div class="jocs-count-stage">${items}</div><div class="jocs-count-ask"><p>QUANTS N’HI HA?</p><div class="jocs-count-opts">${opts}</div></div>`,`<p>${won?'MOLT BÉ! ERA '+g+'!':jocs.count.picked&&jocs.count.picked!==g?'PROVA UNA ALTRA XIFRA!':'TOCA CADA OBJECTE I DESPRÉS TRIA EL NÚMERO.'}</p>`,(won?f2btn('🌟 MOLT BÉ!','end-jocs-count'):'')+f2btn('↻ UNA ALTRA','reset-jocs-count')+f2back(),'taller','jocs-count')}
-function jocsPuzlePiece(idx){const n=jocs.puzle.gridSize||2,o=jocs.puzle.order[idx],row=Math.floor(o/n),col=o%n,den=n>1?n-1:1,x=(col/den)*100,y=(row/den)*100;return `<button type="button" class="jocs-puzle-piece" data-jocs-puz="${idx}" style="background-image:url('${jocs.puzle.img}');background-size:${n*100}% ${n*100}%;background-position:${x}% ${y}%" aria-label="Peça ${idx+1}"></button>`}
-function jocsPuzleScene(){jocsPuzleEnsure();const n=jocs.puzle.gridSize||2,won=jocs.puzle.order.every((v,i)=>v===i),pieces=jocs.puzle.order.map((_,i)=>jocsPuzlePiece(i)).join(''),bg=jocsEnteredViaChestHub()?'biblioteca':'taller',cls='jocs-puzle'+(won?' jocs-puzle--won':'')+(n===4?' f2-scene--puzle-4':''),gridAria=n===4&&!won?' aria-label="Toca dues peces per canviar-les de lloc"':'',grid=`<div class="jocs-puzle-grid jocs-puzle-grid--${n}" style="--n:${n}"${gridAria}>${pieces}</div>`,art=won?`<div class="jocs-puzle-stage jocs-puzle-stage--won">${grid}${jocsPuzleVictoryHtml()}</div>`:grid,cap=won?'':n===4?'':`<p>TOCA DUES PEÇES PER CANVIAR-LES DE LLOC.</p>`;return f2Scene('PUZZLE DE PORTADA',art,cap,jocsPuzleActionsHtml(won),bg,cls)}
-let jocsPuzleSel=null;
-function jocsPuzleTap(i){if(jocs.puzle.order.every((v,idx)=>v===idx))return;if(jocsPuzleSel===null){jocsPuzleSel=i;return}if(jocsPuzleSel===i){jocsPuzleSel=null;return}const a=jocsPuzleSel;jocsPuzleSel=null;[jocs.puzle.order[a],jocs.puzle.order[i]]=[jocs.puzle.order[i],jocs.puzle.order[a]];render()}
 function resetOmbres(){ombresClearAuto();const {data,load}=jocs.ombres;if(jocs.ombres.targetId)ombresLastTargetId=jocs.ombres.targetId;ombresEnsureSession();jocs.ombres={data,load,lx:42,ly:52,found:new Set(),stars:0,missionIndex:0,phase:'pickLevel',targetId:null,usedTargets:[],activeSecrets:[],inLightWrong:new Set(),nopeShake:new Set(),wrongMsgId:null,wrongMsgTimer:null,playingLevel:0,starPop:false,sessionId:null,levelVictoryRecorded:false}}
 function difCfg(){return jocs.diferencies.data||{}}
 function difScenes(){const c=difCfg();if(Array.isArray(c.scenes)&&c.scenes.length)return c.scenes;if(c.scene)return [{id:'biblioteca',label:'La biblioteca',...c.scene}];return[]}
@@ -348,15 +393,18 @@ function trimHistoryBeforeTower(){while(state.history.length&&JOCS_TOWER_TRAIL.h
 function jocsReturnToLupa(){while(state.history.length&&state.history[state.history.length-1]!=='jocsLupa')state.history.pop();nav('jocsLupa')}
 function leaveTo(place){if(place==='jocsLupa'){jocsReturnToLupa();return}nav(place)}
 function jocsReturnToTower(){trimHistoryBeforeTower();nav('tower')}
-Object.assign(SCENES,{jocs:jocsMenuScene,jocsCount:jocsCountScene,jocsPuzle:jocsPuzleScene,jocsPocio:jocsPocioScene,jocsOmbres:jocsOmbresScene,jocsLupa:jocsLupaMenuScene,jocsDiferencies:jocsDiferenciesScene,libraryChestHub:libraryChestHubScene});
+Object.assign(SCENES,{marPipa:()=>marPipa.scene(),jocs:jocsMenuScene,jocsCount:jocsCountScene,jocsPuzle:jocsPuzleScene,jocsPocio:jocsPocioScene,jocsOmbres:jocsOmbresScene,jocsLupa:jocsLupaMenuScene,jocsDiferencies:jocsDiferenciesScene,libraryChestHub:libraryChestHubScene});
 const hotspotJocs=hotspot;
 hotspot=function(id){if(state.place==='workshop'&&id==='search'){go('jocs');return}if(state.place==='tower'&&id==='lupa'){go('jocsLupa');return}return hotspotJocs(id)};
 const actionJocs=action;
 action=function(id){switch(id){
 case'jocs-search':go('search');return;
 case'jocs-count':go('jocsCount');return;
-case'jocs-puzle':jocs.puzle.viaChestHub=false;setupJocsPuzle();go('jocsPuzle');return;
-case'jocs-chest-puzle':jocs.puzle.viaChestHub=true;setupJocsPuzle();go('jocsPuzle');return;
+case'jocs-puzle':jocs.puzle.viaChestHub=false;jocs.puzle.pick=true;go('jocsPuzle');return;
+case'mar-pipa':if(state.place==='libraryChestHub'&&state.unlocked['library-chest'])marPipa.intro();return;
+case'mar-play':if(state.place==='marPipa')marPipa.begin();return;
+case'mar-exit':if(state.place==='marPipa')marPipa.exit();return;
+case'jocs-chest-puzle':jocs.puzle.viaChestHub=true;jocs.puzle.pick=true;go('jocsPuzle');return;
 case'library-chest-hub-exit':back();return;
 case'jocs-puzle-back-hub':leaveTo('libraryChestHub');return;
 case'pocio-begin':if(state.place==='jocsPocio'){jocs.pocio.playing=true;render()}return;
@@ -370,10 +418,19 @@ case'reset-jocs-pocio':resetPocio();render();return;
 case'end-jocs-count':notify('HAS COMPTAT MOLT BÉ!');remember('jocs-count');nav('workshop');return;
 case'end-jocs-puzle':notify('PUZZLE FET!');remember('jocs-puzle');if(jocsEnteredViaChestHub()){leaveTo('libraryChestHub');return}nav('workshop');return;
 case'reset-jocs-count':setupJocsCount();jocsPuzleSel=null;render();return;
-case'jocs-puzle-level-2':setupJocsPuzle(2);jocsPuzleSel=null;render();return;
-case'jocs-puzle-level-3':setupJocsPuzle(3);jocsPuzleSel=null;render();return;
-case'jocs-puzle-level-4':setupJocsPuzle(4);jocsPuzleSel=null;render();return;
-case'reset-jocs-puzle':setupJocsPuzle(jocs.puzle.gridSize||2);jocsPuzleSel=null;render();return;
+case'jocs-puzle-level-2':case'jocs-puzle-level-3':case'jocs-puzle-level-4':
+ jocs.puzle.gridSize=Number(id.slice(-1));render();return;
+case'puz-book-0':case'puz-book-1':case'puz-book-2':case'puz-book-3':
+case'puz-book-4':case'puz-book-5':case'puz-book-6':
+ jocs.puzle.img=jocsPuzleCovers()[Number(id.slice(-1))].img;render();return;
+case'puz-pick':jocs.puzle.pick=true;render();return;
+case'puz-hint':jocsPuzleHint();return;
+case'puz-next':{
+ const covers=jocsPuzleCovers(),i=covers.findIndex(c=>c.img===jocs.puzle.img);
+ jocs.puzle.img=covers[(i+1)%covers.length].img;
+ setupJocsPuzle();render();return;
+}
+case'reset-jocs-puzle':setupJocsPuzle();render();return;
 case'end-jocs-ombres':ombresClearAuto();ombresEnsureSession();ombresSaveSession();if(!ombresActivitatsRuntimeOn()&&f2.ombresSession.levelsCompleted?.includes(3)&&!state.unlocked['jocs-ombres']){notify(strip(ombresMissions().completedTitle||'TRES ESTRELLES!'));remember('jocs-ombres')}if(jocsEnteredViaLupa()&&!jocsOmbresGaActive()){leaveTo('jocsLupa');return}jocsReturnToTower();return;
 case'ombres-begin-search':ombresClearAuto();if(!jocs.ombres.activeSecrets.length)ombresPrepMission('searching');else{jocs.ombres.phase='searching';ombresResetLight()}render();return;
 case'ombres-nova-aventura':ombresNovaAventura();render();return;
@@ -408,5 +465,5 @@ back=function(){if(state.place==='jocsPuzle'&&jocsEnteredViaChestHub()){leaveTo(
 const renderJocs=render;
 render=function(){renderJocs();jocsBind();if(typeof pdBind==='function')pdBind()};
 let ombresRaf=0,ombresPtr=null;
-function jocsBind(){app.querySelectorAll('[data-jocs-count]').forEach(el=>el.addEventListener('click',()=>{jocs.count.touched.add(Number(el.dataset.jocsCount));render()}));app.querySelectorAll('[data-jocs-pick]').forEach(el=>el.addEventListener('click',()=>{if(jocs.count.touched.size<jocs.count.goal){notify('PRIMER TOCA TOTS ELS OBJECTES!');return}jocs.count.picked=Number(el.dataset.jocsPick);render()}));app.querySelectorAll('[data-jocs-puz]').forEach(el=>el.addEventListener('click',()=>jocsPuzleTap(Number(el.dataset.jocsPuz))));app.querySelectorAll('[data-pocio-ing]').forEach(el=>el.addEventListener('click',()=>pocioPick(el.dataset.pocioIng)));const wall=app.querySelector('[data-ombres-wall]');if(wall&&!wall.dataset.ombresBound){wall.dataset.ombresBound='1';const ombresWallOk=()=>jocs.ombres.phase==='searching';const flush=()=>{ombresRaf=0;if(ombresPtr){ombresMove(ombresPtr[0],ombresPtr[1]);ombresPtr=null}};const mv=e=>{if(!ombresWallOk())return;if(e.pointerType==='mouse'&&e.buttons===0)return;ombresPtr=[e.clientX,e.clientY];if(!ombresRaf)ombresRaf=requestAnimationFrame(flush)};let tap0=null;const dragOff=()=>wall.classList.remove('ombres-wall--drag');wall.addEventListener('pointerdown',e=>{if(!ombresWallOk())return;tap0=[e.clientX,e.clientY];wall.classList.add('ombres-wall--drag');wall.setPointerCapture(e.pointerId);ombresMove(e.clientX,e.clientY)});wall.addEventListener('pointermove',mv);wall.addEventListener('pointerup',e=>{dragOff();if(!ombresWallOk())return;const t=tap0;tap0=null;if(t&&Math.hypot(e.clientX-t[0],e.clientY-t[1])<14)ombresMove(e.clientX,e.clientY,true)});wall.addEventListener('pointercancel',dragOff);if(ombresWallOk())ombresPaintLight();if(jocs.ombres.starPop)setTimeout(()=>{jocs.ombres.starPop=false;const el=app.querySelector('.ombres-star--pop');if(el)el.classList.remove('ombres-star--pop')},700)}
+function jocsBind(){if(typeof marPipa!=='undefined')marPipa.bind();app.querySelectorAll('[data-jocs-count]').forEach(el=>el.addEventListener('click',()=>{jocs.count.touched.add(Number(el.dataset.jocsCount));render()}));app.querySelectorAll('[data-jocs-pick]').forEach(el=>el.addEventListener('click',()=>{if(jocs.count.touched.size<jocs.count.goal){notify('PRIMER TOCA TOTS ELS OBJECTES!');return}jocs.count.picked=Number(el.dataset.jocsPick);render()}));app.querySelectorAll('[data-jocs-puz]').forEach(el=>el.addEventListener('click',()=>jocsPuzleTap(Number(el.dataset.jocsPuz))));app.querySelectorAll('[data-pocio-ing]').forEach(el=>el.addEventListener('click',()=>pocioPick(el.dataset.pocioIng)));const wall=app.querySelector('[data-ombres-wall]');if(wall&&!wall.dataset.ombresBound){wall.dataset.ombresBound='1';const ombresWallOk=()=>jocs.ombres.phase==='searching';const flush=()=>{ombresRaf=0;if(ombresPtr){ombresMove(ombresPtr[0],ombresPtr[1]);ombresPtr=null}};const mv=e=>{if(!ombresWallOk())return;if(e.pointerType==='mouse'&&e.buttons===0)return;ombresPtr=[e.clientX,e.clientY];if(!ombresRaf)ombresRaf=requestAnimationFrame(flush)};let tap0=null;const dragOff=()=>wall.classList.remove('ombres-wall--drag');wall.addEventListener('pointerdown',e=>{if(!ombresWallOk())return;tap0=[e.clientX,e.clientY];wall.classList.add('ombres-wall--drag');wall.setPointerCapture(e.pointerId);ombresMove(e.clientX,e.clientY)});wall.addEventListener('pointermove',mv);wall.addEventListener('pointerup',e=>{dragOff();if(!ombresWallOk())return;const t=tap0;tap0=null;if(t&&Math.hypot(e.clientX-t[0],e.clientY-t[1])<14)ombresMove(e.clientX,e.clientY,true)});wall.addEventListener('pointercancel',dragOff);if(ombresWallOk())ombresPaintLight();if(jocs.ombres.starPop)setTimeout(()=>{jocs.ombres.starPop=false;const el=app.querySelector('.ombres-star--pop');if(el)el.classList.remove('ombres-star--pop')},700)}
 app.querySelectorAll('[data-dif-panel]').forEach(el=>{if(el.dataset.difBound)return;el.dataset.difBound='1';el.addEventListener('pointerdown',e=>{if(difTryTap(e.clientX,e.clientY,el)){render();if(jocs.diferencies.starPop)setTimeout(()=>{jocs.diferencies.starPop=false;render()},700)}})})}
