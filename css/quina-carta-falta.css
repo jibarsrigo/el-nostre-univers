@@ -137,3 +137,20 @@ button.qcf-card:focus-visible{outline:3px solid #ffe08a;outline-offset:3px}
 @media(prefers-reduced-motion:no-preference){
  .lc-earned .lit{animation:lc-star .4s ease-out}
 }
+
+/* DARRERA-01: només el hub de cartes passa a quatre destinacions. */
+#app .qcf-hub .jocs-lupa-menu{width:min(900px,100%);gap:clamp(7px,1.3vw,13px)}
+#app .qcf-hub .jocs-lupa-card{min-width:0}
+#app .qcf-hub .jocs-lupa-card-label{padding:10px 5px;text-wrap:balance;font-size:clamp(12px,1.55vw,18px)}
+#app .darrera-host{position:relative;width:100%;height:100%;overflow:hidden;background:#160f19}
+#app .darrera-host iframe{display:block;width:100%;height:100%;border:0}
+#app .darrera-host .darrera-fallback{position:absolute;top:8px;right:8px;z-index:3}
+#app .darrera-host .darrera-fallback[hidden]{display:none!important}
+@media(min-width:560px){
+ #app .qcf-hub .jocs-lupa-menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
+ #app .qcf-hub .jocs-lupa-card{width:100%;max-width:none}
+}
+@media(max-width:559px){
+ #app .qcf-hub .jocs-lupa-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #app .qcf-hub .jocs-lupa-card{width:100%;max-width:none}
+}

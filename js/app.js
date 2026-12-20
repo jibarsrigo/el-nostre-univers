@@ -68,6 +68,7 @@ const NAV_PARENT={
   jocsQuinaCarta:'quinaCartaHub',
   jocsQuinaCartaManca:'quinaCartaHub',
   jocsOnDormLluna:'quinaCartaHub',
+  jocsDarreraCarta:'quinaCartaHub',
   quinaCartaHub:'library',
   monster:'library',
   rabbit:'library',

@@ -215,7 +215,7 @@ function qcfHubThumbHtml(){
 function quinaCartaHubScene(){
   const mancaThumb=typeof qcfMancaHubThumbHtml==='function'?qcfMancaHubThumbHtml():'';
   const odllThumb=typeof odllHubThumbHtml==='function'?odllHubThumbHtml():'';
-  const menu=`<div class="jocs-lupa-menu">${jocsLupaCard('qcf-open','LES CARTES ENTREMALIADES',qcfHubThumbHtml())}${jocsLupaCard('qcf-manca-open','QUINA CARTA FALTA?',mancaThumb)}${jocsLupaCard('odll-open','ON DORM LA LLUNA?',odllThumb)}</div>`;
+  const menu=`<div class="jocs-lupa-menu">${jocsLupaCard('qcf-open','LES CARTES ENTREMALIADES',qcfHubThumbHtml())}${jocsLupaCard('qcf-manca-open','QUINA CARTA FALTA?',mancaThumb)}${jocsLupaCard('odll-open','ON DORM LA LLUNA?',odllThumb)}${jocsLupaCard('darrera-open','LA DARRERA CARTA',darreraThumbHtml())}</div>`;
   return f2Scene('LES CARTES',menu,'<p>TRIA UNA AVENTURA!</p>','','biblioteca','jocs-lupa qcf-hub');
 }
 
@@ -359,12 +359,35 @@ function qcfBind(){
 const bindExtrasQcf=bindExtras;
 bindExtras=function(){bindExtrasQcf();qcfBind()};
 
-Object.assign(SCENES,{quinaCartaHub:quinaCartaHubScene,jocsQuinaCarta:jocsQuinaCartaScene});
+// Quart joc de cartes. La partida és independent i les estrelles són de sessió, com a la resta de Les Cartes.
+const darreraSessionStars=[0,0,0,0];
+function darreraThumbHtml(){
+ return '<span class="jocs-lupa-card-thumb" aria-hidden="true"><img class="jocs-lupa-card-bg" src="imagenes/jocs-cartes/darrera-carta-prep.webp" alt="" draggable="false"></span>';
+}
+function darreraCartaScene(){
+ return '<div class="darrera-host"><iframe data-darrera-frame title="LA DARRERA CARTA" src="jocs-cartes/darrera/index.html?v=darrera01"></iframe><button type="button" class="pill icon univers-nav-close darrera-fallback" data-action="qcf-hub" aria-label="Tancar">×</button></div>';
+}
+window.addEventListener('message',e=>{
+ if(state.place!=='jocsDarreraCarta'||e.origin!==location.origin)return;
+ const frame=app.querySelector('[data-darrera-frame]');
+ if(!frame||e.source!==frame.contentWindow||!e.data||typeof e.data!=='object')return;
+ if(e.data.type==='nostre:darrera:ready:v1'){
+  frame.contentWindow.postMessage({type:'nostre:darrera:stars:v1',stars:[...darreraSessionStars]},location.origin);
+  const close=app.querySelector('.darrera-fallback');if(close)close.hidden=true;
+ }else if(e.data.type==='nostre:darrera:exit:v1'){
+  qcfBibClearAllTimers();leaveTo('quinaCartaHub');
+ }else if(e.data.type==='nostre:darrera:stars:v1'){
+  const stars=e.data.stars;
+  if(Array.isArray(stars)&&stars.length===4&&stars.every(n=>Number.isInteger(n)&&n>=0&&n<=3))stars.forEach((n,i)=>darreraSessionStars[i]=Math.max(n,darreraSessionStars[i]));
+ }
+});
+Object.assign(SCENES,{quinaCartaHub:quinaCartaHubScene,jocsQuinaCarta:jocsQuinaCartaScene,jocsDarreraCarta:darreraCartaScene});
 
 const actionQcf=action;
 action=function(id){
   if(typeof id==='string'&&id.startsWith('lc-'))return lcAction(id);
   switch(id){
+  case'darrera-open':qcfBibClearAllTimers();go('jocsDarreraCarta');return;
   case'qcf-open':jocs.quinaCarta.accessSeen=false;qcfClearTimers();go('jocsQuinaCarta');return;
   case'qcf-prep-begin':lcMenu();return;
   case'qcf-letter':go('letter');return;

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>La darrera carta · El nostre univers</title><style>
+:root{color-scheme:dark;--cream:#fff0d0;--gold:#e5b775;--plum:#281a30}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#160f19;color:var(--cream);font:700 16px system-ui,sans-serif}body{display:grid;place-items:center;min-height:100svh;overflow:hidden}button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}button:disabled{cursor:default}img{user-select:none;-webkit-user-drag:none}button:focus-visible{outline:3px solid #fff3bb;outline-offset:3px}.stage{position:relative;isolation:isolate;width:min(100vw,177.78svh);height:min(100svh,56.25vw);background:#2c1e19;overflow:hidden;container-type:size}
+.scene{position:absolute;inset:0;background-image:url('../../imagenes/jocs-cartes/jocs-cartes-mesa-fons.webp');background-size:100% 100%;background-position:center}
+.scene:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#110c1acd 0%,transparent 23%,transparent 65%,#140d1bd1 100%);opacity:.55}
+[hidden]{display:none!important}.screen{position:absolute;inset:0}.top{position:absolute;left:2%;right:2%;top:3%;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:3}.title{text-align:center;background:#291c30d9;padding:.33em .95em;border:1px solid #dab67e90;border-radius:13px;font-size:clamp(12px,2.1cqw,26px);white-space:nowrap;letter-spacing:.04em;line-height:1.15}.title small{display:block;color:#e3ba7e;font-size:.57em;letter-spacing:.14em}.title b{display:block;margin-top:.17em}
+.pill,.primary{min-height:clamp(28px,4.6cqw,55px);border:1.5px solid var(--gold);border-radius:16px;background:linear-gradient(#624331,#302132);box-shadow:0 3px 8px #0007;font-size:clamp(10px,1.8cqw,21px);padding:.43em .85em;white-space:nowrap}.pill{background:#291b31e6}.primary{background:linear-gradient(#805936,#4e3023);border:2px solid #edc995}.primary:hover,.pill:hover{filter:brightness(1.16)}.primary:active,.pill:active{transform:translateY(2px)}.primary:disabled{filter:saturate(.6);opacity:.55;transform:none}.primary:disabled:hover{filter:saturate(.6)}
+.menu{display:grid;place-items:center;background:radial-gradient(ellipse,#29192ac9,#150e1599)}.panel{width:88%;max-width:1000px;padding:2.5% 3%;background:linear-gradient(145deg,#2c1c34eb,#39273be6);border:2px solid #dcb075;border-radius:clamp(10px,2.4cqw,28px);box-shadow:0 12px 35px #0e0a12a8,inset 0 0 24px #e6bf7520;text-align:center}.kicker{color:#e2b77f;font-size:clamp(8px,1.25cqw,14px);letter-spacing:.2em}.panel h1{font-family:Georgia,serif;font-size:clamp(22px,4.3cqw,51px);line-height:1.02;margin:.15em 0 .22em;font-weight:600}.panel .intro{font-size:clamp(10px,1.7cqw,20px);margin:.35em 0 .75em;font-weight:600}.mode{display:flex;justify-content:center;gap:10px;margin-bottom:1.4%}.mode button{min-height:clamp(26px,3.8cqw,44px);font-size:clamp(9px,1.4cqw,16px)}.mode button[aria-pressed=true]{background:#765138;border-color:#ffe0a6;color:#fff4d8}
+.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:2%;margin:1% 0}.level{background:linear-gradient(#543d46,#24192c);border:1px solid #bc945c;border-radius:14px;min-width:0;padding:5% 4%;display:grid;gap:5px;justify-items:center;align-content:center;color:#fff3dc}.level:hover{border-color:#ffe6b4;background:#664937}.level img{width:40%;aspect-ratio:4/5;object-fit:contain;filter:drop-shadow(0 3px 3px #0006)}.level strong{font-size:clamp(10px,1.9cqw,22px);white-space:nowrap}.level .detail{font-size:clamp(8px,1.35cqw,15px);font-weight:600}.stars{color:#8f7864;font-size:clamp(12px,2.25cqw,25px);letter-spacing:.09em;line-height:1.05}.stars .lit{color:#ffd478;text-shadow:0 0 9px #f4c25291}.menu .how{font-size:clamp(9px,1.5cqw,17px);margin:.8em 0 0;min-height:1.3em;font-weight:600}.menu .mark{display:inline-block;color:#d9b786}
+.roundBox{position:relative;color:#ffe9b8;font-size:clamp(9px,1.4cqw,16px);text-align:left;text-shadow:0 1px 5px #000;white-space:nowrap}.roundBox .stars{letter-spacing:.05em;display:block;font-size:clamp(12px,2cqw,23px)}
+.players{position:absolute;left:3%;right:3%;top:17%;display:flex;justify-content:space-between;align-items:stretch;gap:10px}.player{display:grid;grid-template-columns:auto auto;align-items:center;gap:5px 8px;padding:.3em .65em;min-width:15%;border-radius:14px;background:#281a2bdc;border:1.5px solid #ab865b75;box-shadow:0 3px 13px #0004;transition:border-color .2s,box-shadow .2s;white-space:nowrap}.player.active{border-color:#ffe6ad;box-shadow:0 0 0 2px #e1b46c40,0 0 18px #e6bd6490}.player .avatar{width:clamp(26px,5.5cqw,64px);height:clamp(30px,5.5cqw,64px);object-fit:contain;grid-row:span 2;display:grid;place-items:center}.player .human{border-radius:50%;background:#f4d28a24;color:#fce0a7;font-size:clamp(20px,3.4cqw,42px);line-height:1}.player .name{font-size:clamp(10px,1.6cqw,17px);align-self:end}.player .count{font-size:clamp(8px,1.12cqw,14px);color:#e4caa4;align-self:start;display:flex;align-items:center;gap:5px}.back{height:clamp(12px,1.8cqw,22px);border-radius:3px;border:1px solid #e6bf6e}.player.winner{animation:winner .6s 2 ease-in-out}@keyframes winner{50%{transform:translateY(-5px) scale(1.045);filter:brightness(1.22)}}.player.react img.avatar{animation:hop .45s ease-in-out}@keyframes hop{50%{transform:translateY(-14%) rotate(9deg)}}.status{position:absolute;left:50%;top:25%;transform:translate(-50%,-22%);z-index:2;max-width:50%;text-align:center;line-height:1.14;border:1px solid #e4ba7f99;border-radius:13px;padding:.45em .88em;background:#25182ddb;box-shadow:0 3px 16px #120e16a8;font-size:clamp(11px,1.75cqw,23px);text-wrap:balance}.status strong{display:block;color:#ffdd91}.status .hint{display:block;font-size:.79em;margin-top:.3em;font-weight:600;color:#f8e9d8}
+.mat{position:absolute;left:10%;right:10%;top:39%;height:34%;display:flex;align-items:center;justify-content:center;gap:clamp(3px,.85cqw,10px);isolation:isolate}.card{width:var(--card-w);aspect-ratio:4/5;position:relative;flex:0 0 auto;padding:0;display:grid;place-items:center;border:0;border-radius:12%;background:#382a18;box-shadow:0 5px 15px #110c08a8;transition:opacity .15s,filter .15s,transform .15s;user-select:none}.card img{width:100%;height:100%;object-fit:contain;display:block;border-radius:8%;pointer-events:none}.card.target{box-shadow:0 0 0 2px #ffd991,0 0 18px 4px #f6c56fbd,0 5px 15px #160c08aa}.card.target:after{content:'✦';position:absolute;top:-.45em;right:-.32em;color:#ffefb6;text-shadow:0 0 10px #e69836;font-size:clamp(12px,2.45cqw,27px);pointer-events:none}
+.card.can{outline:2px solid #fce7ab;outline-offset:2px;box-shadow:0 0 10px #ffdb7d99,0 5px 15px #160c08aa}.card.can:hover,.card.can:focus-visible{transform:translateY(-4px);filter:brightness(1.09)}.card.can:focus-visible{outline:3px solid #fff}.card .badge{position:absolute;bottom:-.65em;left:50%;transform:translateX(-50%);padding:.14em .46em;font-size:clamp(10px,1.35cqw,16px);border:1px solid #ebc786;border-radius:100px;background:#36243a;white-space:nowrap;line-height:1;pointer-events:none;color:#fff2cf}.card.flying{visibility:hidden}.ghost{position:fixed;z-index:80;border-radius:8px;pointer-events:none;object-fit:contain;filter:drop-shadow(0 3px 10px #0008)}
+.sparkles{position:absolute;inset:0;pointer-events:none;z-index:4}.spark{position:absolute;color:#ffe6ac;text-shadow:0 0 12px #fff3bd;animation:spark .72s both ease-out;font-size:clamp(13px,3cqw,39px)}@keyframes spark{0%{opacity:0;transform:scale(.3)}35%{opacity:1}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.7)}}
+.actions{position:absolute;left:3%;right:3%;bottom:8%;display:flex;justify-content:center;gap:2%;z-index:5;align-items:center}.small-help{position:absolute;left:50%;bottom:2.2%;transform:translateX(-50%);width:92%;font-size:clamp(8px,1.35cqw,15px);color:#f4e3bf;text-align:center;text-shadow:0 1px 5px #000;line-height:1.13;font-weight:600}.helpBtn{font-size:clamp(10px,1.5cqw,17px);padding:.4em .72em;min-height:clamp(28px,4.3cqw,49px)}
+.results{position:absolute;left:50%;top:44%;transform:translate(-50%,-12%);padding:.8% 2%;border:1px solid #deb47e;border-radius:16px;background:#2c1d32ed;text-align:center;z-index:5;min-width:38%;max-width:68%;box-shadow:0 8px 26px #0006}.results img{height:clamp(27px,6.7cqh,65px);width:auto;display:inline-block;vertical-align:middle;box-shadow:0 0 11px #dcb16455;border-radius:7px;margin:0 .4em 0 0}.results strong{font-size:clamp(14px,2.6cqw,29px);vertical-align:middle}.results p{font-size:clamp(9px,1.45cqw,17px);margin:.45em 0 .15em;font-weight:600}
+@media (max-aspect-ratio:1/1){.stage{width:100vw;height:56.25vw}.panel{padding:1.4% 2%}.level img{width:34%}.levels{gap:1%}.level{padding:2% 2%;gap:2px}.mode{margin-bottom:0}.panel .intro{margin:.22em 0}.menu .how{margin:.3em 0 0}.pill,.primary{border-radius:8px}.player{border-radius:9px;padding:.2em .35em}.player .avatar{width:24px;height:24px}.title{border-radius:8px}.actions{bottom:7%}.small-help{font-size:8px}.status{border-radius:7px;padding:.3em .55em}.roundBox{font-size:8px}.card{border-radius:8%}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation-duration:.01ms!important;transition:none!important}}
+
+/* Same tabletop, but the protagonists become the two visible players. */
+#rosAvatar{scale:-1 1}
+.players{top:12%;left:3%;right:3%;z-index:3;transition:top .38s ease,left .38s ease,right .38s ease}
+.player{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;min-width:0;width:17%;padding:.28em .38em;background:linear-gradient(#2c2031a8,#2c2031e7);border:1.5px solid #ad8b6255;box-shadow:0 3px 11px #160e1a66}
+.player .avatar{width:min(9.8cqw,18cqh);height:min(11.25cqw,19.5cqh);object-fit:contain;filter:drop-shadow(0 3px 2px #1f101b99);transition:transform .2s ease}
+.player .name{margin:0;color:#ffebc5;font-size:clamp(10px,1.5cqw,18px);line-height:1;text-align:center;text-shadow:0 2px 5px #1b101f;align-self:center}
+.player:not(.active) .avatar{transform:scale(.97)}
+.player.active .avatar{transform:scale(1.025)}
+.player.react .avatar{animation:hop .5s ease-in-out}.stage[data-phase=turn][data-turn='1'] #rosAvatar{animation:think .68s ease-in-out}@keyframes think{50%{transform:translateY(-3%) rotate(-7deg)}}
+.player[data-mood=win] .avatar{animation:joy .7s ease-in-out 2}
+.player[data-mood=loss] .avatar{animation:oh .70s ease-out 1}
+@keyframes joy{0%,100%{transform:translateY(0)}40%{transform:translateY(-13%) rotate(-7deg) scale(1.055)}69%{transform:translateY(-3%) rotate(5deg)}}
+@keyframes oh{0%{transform:translateY(-3%) rotate(2deg)}35%{transform:translateY(5%) rotate(-5deg)}70%{transform:translateY(1%) rotate(3deg)}}
+.stage[data-phase=done] .players{top:38%;left:10%;right:10%}
+.stage[data-phase=done] .player{width:24%;background:transparent;border:0;box-shadow:none;padding:0;gap:6px;animation:none}
+.stage[data-phase=done] .player .avatar{width:100%;height:28cqh;filter:drop-shadow(0 4px 5px #0e0a1755)}
+.stage[data-phase=done] .player .name{display:inline-block;background:#30243cdd;border:1px solid #ddb47da0;border-radius:20px;padding:.3em .7em}
+.stage[data-phase=done] .status{top:26%;font-size:clamp(12px,2.1cqw,25px)}
+.stage[data-phase=done] .results{top:46%;transform:translate(-50%,-12%);min-width:0;width:33%;max-width:36%;padding:1.3% 1.15%;text-align:center}
+.stage[data-phase=done] .results img{height:clamp(30px,12cqh,82px);margin:0 auto .35em;display:block}
+.stage[data-phase=done] .results strong{display:block;font-size:clamp(12px,2.05cqw,25px);line-height:1.1;text-wrap:balance}
+.stage[data-phase=done] .results p{font-size:clamp(9px,1.35cqw,16px);text-wrap:balance}
+@media (max-aspect-ratio:1/1){.player{padding:.1em .2em;gap:2px}.player .avatar{width:11cqw;height:19cqh}.player .name{font-size:8px}.stage[data-phase=done] .results{padding:.6% .5%}.stage[data-phase=done] .player .name{font-size:9px}}
+
+.panel{position:relative}
+.exit-hub{min-width:44px;min-height:44px;font-size:clamp(19px,2.4cqw,26px);padding:0 .4em;line-height:1;border-radius:999px}
+.menu-close{position:absolute;top:3%;right:2.4%}
+.game-nav{display:flex;align-items:center;gap:6px}
+@media(max-aspect-ratio:1/1){.exit-hub{min-width:30px;min-height:30px;font-size:18px}}
+</style></head>
+<body><main id="stage" class="stage" data-phase="menu"><div class="scene"></div>
+<section id="menu" class="screen menu" aria-label="Nivells de La darrera carta">
+<div class="panel"><button class="pill exit-hub menu-close" type="button" aria-label="Tancar La darrera carta">×</button><div class="kicker">✦ EL NOSTRE UNIVERS ✦</div><h1>LA DARRERA CARTA</h1><p class="intro">Agafa una carta... o dues si són iguals! Qui s’enduu la darrera?</p>
+<div class="mode"><button class="pill" id="solo" aria-pressed="true">AMB EN ROSSET</button><button class="pill" id="duo" aria-pressed="false">DUES PERSONES</button></div>
+<div class="levels" id="levels"></div><p class="how">Sense pressa. No hi ha temps límit. <span class="mark">✦</span> Tria un nivell.</p></div></section>
+<section id="game" class="screen" hidden aria-label="Partida de cartes">
+<div class="top"><div class="roundBox" id="roundBox"></div><div class="title"><small>✦ LES CARTES ✦</small><b>LA DARRERA CARTA</b></div><div class="game-nav"><button class="pill" id="menuBack">NIVELLS</button><button class="pill exit-hub" type="button" aria-label="Tancar La darrera carta">×</button></div></div>
+<div class="players"><div id="player0" class="player" data-mood="neutral"><img class="avatar" id="girlAvatar" alt="La nina"><span class="name" id="name0">TU</span></div>
+<div id="player1" class="player" data-mood="neutral"><img class="avatar" id="rosAvatar" alt="En Rosset"><span class="name" id="name1">EN ROSSET</span></div></div>
+<div id="status" class="status" aria-live="polite"></div><div id="mat" class="mat" aria-label="Cartes sobre la taula"></div><div class="sparkles" id="sparkles"></div><div id="results" class="results" hidden></div>
+<div class="actions"><button id="take1" class="primary" data-n="1">AGAFAR-NE 1</button><button id="take2" class="primary" data-n="2">AGAFAR-NE 2</button><button id="hint" class="pill helpBtn">?</button><button class="primary" id="again" hidden>TORNA-HO A PROVAR</button><button class="primary" id="next" hidden>SEGÜENT RONDA</button></div><div class="small-help" id="help">Comença sempre per l’esquerra.</div>
+</section></main>
+<script>
+'use strict';
+const assets={estrella:'../../imagenes/jocs-cartes/carta-estrella-cara.webp',luna:'../../imagenes/jocs-cartes/carta-lluna-cara.webp',flor:'../../imagenes/jocs-cartes/carta-flor-cara.webp',hoja:'../../imagenes/jocs-cartes/carta-hoja-cara.webp',seta:'../../imagenes/jocs-cartes/carta-seta-cara.webp'};
+const poses=[{neutral:'../../imagenes/personatges/personatge-nena.webp',win:'../../imagenes/jocs-cartes/darrera-nena-win.webp?v=darrera01',loss:'../../imagenes/jocs-cartes/darrera-nena-loss.webp?v=darrera01'},{neutral:'../../imagenes/personatges/personatge-guineu.webp',win:'../../imagenes/jocs-cartes/darrera-rosset-win.webp?v=darrera01',loss:'../../imagenes/jocs-cartes/darrera-rosset-loss.webp?v=darrera01'}];
+const posePreload=poses.flatMap(p=>Object.values(p)).map(src=>{const im=new Image();im.src=src;return im});
+function mood(i,value){const p=by('player'+i),img=by(i===0?'girlAvatar':'rosAvatar');if(p.dataset.mood===value && img.getAttribute('src')===poses[i][value])return;p.dataset.mood=value;img.src=poses[i][value];img.alt=(i===0?'La nina':'En Rosset')+(value==='win'?', celebrant':value==='loss'?(i===0?', una mica decebuda':', una mica decebut'):'');}
+
+const labels={estrella:'ESTRELLA',luna:'LLUNA',flor:'FLOR',hoja:'FULLA',seta:'BOLET'};
+const singular={estrella:'L’ESTRELLA',luna:'LA LLUNA',flor:'LA FLOR',hoja:'LA FULLA',seta:'EL BOLET'};
+const ids=Object.keys(assets);
+const patterns=[['AABZ','AABCZ','AABZ'],['AABBCZ','AABCCZ','AABCZ'],['AABBCCZ','AABCCBZ','AABBCDZ'],['AABBCDDZ','AABCCADZ','AABBCCDZ']];
+const by=id=>document.getElementById(id);
+const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+const model={mode:'solo',phase:'menu',level:0,round:0,deal:[],row:[],turn:0,counts:[0,0],stars:[0,0,0,0],seq:0,hint:false,winner:null};
+function allowed(row){return row.length?[1,...(row.length>1&&row[0].sym===row[1].sym?[2]:[])]:[]}
+function wins(row){return allowed(row).some(n=>!wins(row.slice(n)))}
+function opt(row){return allowed(row).find(n=>!wins(row.slice(n)))}
+function makeDeal(level,round){
+ let a=patterns[level][round],order=ids.slice();
+ if(level===0&&round===0)order=['luna','seta','flor','hoja','estrella'];
+ else if(level===0&&round===1)order=['flor','hoja','seta','luna','estrella'];
+ else if(level===0&&round===2)order=['hoja','flor','luna','estrella','seta'];
+ else for(let i=order.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+ const map={A:order[0],B:order[1],C:order[2],D:order[3],Z:order[4]};
+ const d=[...a].map((c,i)=>({sym:map[c],id:i,last:c==='Z'}));
+ if(!wins(d))throw new Error('Partida inicial sense una estratègia guanyadora');
+ return d;
+}
+function setPhase(p){model.phase=p;by('stage').dataset.phase=p;by('stage').dataset.turn=String(model.turn)}
+function stars(n){return '<span class="stars" aria-label="'+n+' de tres estrelles">'+[1,2,3].map(i=>'<span class="'+(i<=n?'lit':'')+'">★</span>').join('')+'</span>'}
+function renderMenu(){
+ by('solo').setAttribute('aria-pressed',model.mode==='solo');by('duo').setAttribute('aria-pressed',model.mode==='duo');
+ by('levels').innerHTML=['Comença a jugar','Tria bé','Pensa un poc més','En Rosset en sap!'].map((t,i)=>'<button class="level" data-level="'+i+'"><strong>NIVELL '+(i+1)+'</strong><img alt="" src="'+assets[['luna','flor','hoja','estrella'][i]]+'"><span class="detail">'+t+'</span>'+(model.mode==='solo'?stars(model.stars[i]):'<span class="detail">3 PARTIDES</span>')+'</button>').join('');
+ by('levels').querySelectorAll('button').forEach(b=>b.onclick=()=>begin(+b.dataset.level,0));
+}
+function invalidate(){model.seq++;document.querySelectorAll('.ghost').forEach(x=>x.remove());by('sparkles').replaceChildren()}
+function openMenu(){invalidate();setPhase('menu');by('game').hidden=true;by('menu').hidden=false;renderMenu()}
+function begin(l,r,dealt){
+ invalidate();model.level=l;model.round=r;model.deal=dealt||makeDeal(l,r);model.row=model.deal.slice();model.turn=0;model.counts=[0,0];model.hint=false;model.winner=null;
+ by('menu').hidden=true;by('game').hidden=false;mood(0,'neutral');mood(1,'neutral');for(const i of [0,1])by('player'+i).classList.remove('react');by('name0').textContent=model.mode==='solo'?'TU':'PERSONA 1';by('name1').textContent=model.mode==='solo'?'EN ROSSET':'PERSONA 2';
+ by('mat').style.setProperty('--card-w','min('+Math.min(14,(80-(model.deal.length-1)*.85)/model.deal.length)+'cqw, 23cqh)');
+ setPhase('turn');render();
+}
+function human(){return model.mode==='duo'||model.turn===0}
+function status(title,body){by('status').innerHTML='<strong>'+title+'</strong>'+(body?'<span class="hint">'+body+'</span>':'')}
+function render(){
+ by('roundBox').innerHTML='NIVELL '+(model.level+1)+' · RONDA '+(model.round+1)+'/3'+(model.mode==='solo'?stars(model.stars[model.level]):'');
+ for(let i=0;i<2;i++){const p=by('player'+i);p.classList.toggle('active',model.phase!=='done'&&model.turn===i);p.classList.toggle('winner',model.phase==='done'&&model.winner===i);mood(i,model.phase==='done'?(model.winner===i?'win':'loss'):'neutral')}
+ const can=model.phase==='turn'&&human(),legal=allowed(model.row),pair=legal.includes(2);
+ const mat=by('mat');mat.replaceChildren();
+ for(const [i,c] of model.row.entries()){
+  const b=document.createElement('button');const n=i+1,valid=can&&legal.includes(n);
+  b.className='card'+(c.last?' target':'')+(valid?' can':'');b.dataset.card=c.id;b.dataset.sym=c.sym;b.disabled=!valid;
+  b.setAttribute('aria-label',(valid?'Agafa '+n+(n===1?' carta: ':' cartes fins a '):'')+labels[c.sym]+(c.last?', darrera carta':''));
+  const im=document.createElement('img');im.src=assets[c.sym];im.alt=labels[c.sym];im.draggable=false;b.append(im);
+  if(valid){const badge=document.createElement('span');badge.className='badge';badge.textContent=n===1?'1':'1 + 2';b.append(badge);b.onclick=()=>take(n)}
+  mat.append(b);
+ }
+ by('take1').hidden=!can;by('take2').hidden=!can||!pair;by('hint').hidden=!can;by('again').hidden=model.phase!=='done'||(model.mode==='solo'&&model.winner===0);
+ by('next').hidden=model.phase!=='done'||(model.mode==='solo'&&model.winner!==0);
+ by('results').hidden=model.phase!=='done';
+ if(model.phase==='done'){
+   const label=model.mode==='solo'?(model.winner===0?'TE L’HAS ENDUTA!':'EN ROSSET SE L’HA ENDUTA!'):'PERSONA '+(model.winner+1)+' GUANYA!';
+   status(model.mode==='solo'?(model.winner===0?'MOLT BÉ!':'UI, PER POC!'):'PARTIDA ACABADA','');
+   by('results').innerHTML='<img alt="'+labels[model.deal.at(-1).sym]+'" src="'+assets[model.deal.at(-1).sym]+'"><strong>'+label+'</strong><p>'+(model.mode==='solo'&&model.winner===1?'En Rosset: Bona partida! Ho tornam a provar?':model.round===2?'En Rosset: Molt ben jugat!':'En Rosset: Bona partida!')+'</p>';
+   by('next').textContent=model.round===2?'VEURE ELS NIVELLS':'SEGÜENT RONDA';
+   by('help').textContent=model.mode==='solo'&&model.winner===1?'Sense pressa. Pots tornar a jugar amb les mateixes cartes.':'✦ La darrera carta ha trobat un amic! ✦';return;
+ }
+ if(model.phase==='moving'){
+   const who=model.turn===0?(model.mode==='solo'?'TU':'PERSONA 1'):(model.mode==='solo'?'EN ROSSET':'PERSONA 2');
+   status(who,model.movingN===1?'Agafa una carta.':'Agafa dues cartes iguals!');by('help').textContent='Ara canviarà el torn.';return;
+ }
+ if(!can){status('TORN D’EN ROSSET','Ara tria ell.');by('help').textContent='Mira quantes cartes deixa!';return}
+ const name=model.mode==='solo'?'EL TEU TORN':'TORN DE LA PERSONA '+(model.turn+1);
+ if(model.hint){const n=opt(model.row);status(name,n===undefined?'No passa res! Prova una jugada i mira què fa el teu amic.':n===2?'Pista: prova d’agafar les dues primeres juntes.':'Pista: prova d’agafar només la primera.')}
+ else if(model.row.length===1)status('LA DARRERA CARTA!', 'Agafa-la!');
+ else status(name,pair?'Una carta o dues iguals?':'La primera carta és diferent. Agafa’n una.');
+ by('help').textContent='Sempre comença per l’esquerra · '+(pair?'Les dues primeres són iguals.':'La darrera carta brilla.');
+}
+function delay(ms){return new Promise(r=>setTimeout(r,reduced.matches?Math.min(ms,40):ms))}
+async function fly(n,player){
+ const target=by('player'+player).getBoundingClientRect();
+ const cards=[...by('mat').children].slice(0,n);
+ const tweens=cards.map((e,j)=>{
+  const box=e.getBoundingClientRect(),g=document.createElement('img');g.src=e.querySelector('img').src;g.className='ghost';g.style.cssText='left:'+box.left+'px;top:'+box.top+'px;width:'+box.width+'px;height:'+box.height+'px';document.body.append(g);e.classList.add('flying');
+  const dx=target.left+target.width*.52-box.left-box.width*.5+j*7,dy=target.top+target.height*.5-box.top-box.height*.5;
+  if(reduced.matches){g.remove();return Promise.resolve()}
+  const anim=g.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+dx*.45+'px,'+(dy*.45-16)+'px) scale(.8) rotate('+(player===0?-8:8)+'deg)',opacity:1,offset:.55},{transform:'translate('+dx+'px,'+dy+'px) scale(.23)',opacity:.3}],{duration:480,delay:j*70,easing:'ease-in-out',fill:'forwards'});
+  return anim.finished.catch(()=>{}).then(()=>g.remove());
+ });
+ await Promise.all(tweens);
+}
+function spark(player){
+ if(reduced.matches)return;const p=by('player'+player).getBoundingClientRect(),s=by('stage').getBoundingClientRect();
+ for(let i=0;i<12;i++){
+  const el=document.createElement('span');el.className='spark';el.textContent='✦';el.style.left=(p.left+p.width/2-s.left)+'px';el.style.top=(p.top+p.height/2-s.top)+'px';const angle=i*Math.PI/6;el.style.setProperty('--dx',Math.cos(angle)*s.width*.1+'px');el.style.setProperty('--dy',Math.sin(angle)*s.height*.13+'px');by('sparkles').append(el);
+ }
+}
+async function take(n){
+ if(model.phase!=='turn'||!allowed(model.row).includes(n))return;
+ const token=model.seq,who=model.turn;model.hint=false;model.movingN=n;setPhase('moving');
+ // Keep the existing nodes on the table while the selected cards fly to the active player.
+ by('take1').hidden=by('take2').hidden=by('hint').hidden=true;by('mat').querySelectorAll('button').forEach(b=>{b.disabled=true;b.classList.remove('can');b.querySelector('.badge')?.remove()});
+ const name=who===0?(model.mode==='solo'?'TU':'PERSONA 1'):(model.mode==='solo'?'EN ROSSET':'PERSONA 2');
+ status(name,n===1?'Agafa una carta.':'Agafa dues cartes iguals!');
+ await fly(n,who);if(token!==model.seq)return;
+ model.row=model.row.slice(n);model.counts[who]+=n;
+ const pp=by('player'+who);pp.classList.remove('react');void pp.offsetWidth;pp.classList.add('react');
+ if(!model.row.length){
+  model.winner=who;setPhase('done');if(model.mode==='solo'&&who===0)model.stars[model.level]=Math.max(model.round+1,model.stars[model.level]);publishStars();render();spark(who);return;
+ }
+ model.turn=1-who;setPhase('turn');render();
+ if(!human()){
+  await delay(700);if(token!==model.seq||model.phase!=='turn'||human())return;
+  // From level 2 onward Rosset looks ahead. At level 1 he follows the simple rule of taking one.
+  const choice=model.level===0?1:(opt(model.row)??allowed(model.row)[0]);
+  take(choice);
+ }
+}
+by('solo').onclick=()=>{model.mode='solo';renderMenu()};by('duo').onclick=()=>{model.mode='duo';renderMenu()};
+by('menuBack').onclick=openMenu;by('take1').onclick=()=>take(1);by('take2').onclick=()=>take(2);by('hint').onclick=()=>{if(model.phase==='turn'&&human()){model.hint=!model.hint;render()}};
+by('again').onclick=()=>begin(model.level,model.round,model.deal);
+by('next').onclick=()=>{if(model.round===2)openMenu();else begin(model.level,model.round+1)};
+// The parent only stores the four in-memory level stars; this game never writes the user's localStorage.
+function toParent(type,extra={}){if(window.parent!==window&&location.origin!=='null')window.parent.postMessage({type,...extra},location.origin);}
+function publishStars(){toParent('nostre:darrera:stars:v1',{stars:[...model.stars]})}
+window.addEventListener('message',e=>{
+ if(e.source!==window.parent||e.origin!==location.origin||e.data?.type!=='nostre:darrera:stars:v1')return;
+ const stars=e.data.stars;
+ if(!Array.isArray(stars)||stars.length!==4||!stars.every(n=>Number.isInteger(n)&&n>=0&&n<=3))return;
+ stars.forEach((n,i)=>model.stars[i]=Math.max(n,model.stars[i]));
+ if(model.phase==='menu')renderMenu();
+});
+document.querySelectorAll('.exit-hub').forEach(b=>b.onclick=()=>{invalidate();toParent('nostre:darrera:exit:v1')});
+openMenu();toParent('nostre:darrera:ready:v1');
+</script></body></html>
