@@ -1,6 +1,6 @@
 {
   "variant": "llegir-magia",
-  "versio": "2026-11-30-v1",
+  "versio": "2026-12-20-r2",
   "opcionsPerNivell": {
     "1": 3,
     "2": 3,
@@ -476,6 +476,1013 @@
         "candelabre"
       ],
       "pista": "SÓN TROSSETS DE PAPER DE COLORS.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-031",
+      "nivell": 1,
+      "text": "QUÈ OBRE UNA PORTA?",
+      "correcte": "clau",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "clau",
+        "cor",
+        "roda"
+      ],
+      "pista": "ENTRA DINS EL PANY.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-032",
+      "nivell": 1,
+      "text": "QUÈ FA BUM-BUM?",
+      "correcte": "cor",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "cor",
+        "gat",
+        "clau"
+      ],
+      "pista": "BATEGA DINS EL PIT.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-033",
+      "nivell": 1,
+      "text": "QUÈ VEIM AL CEL DE NIT?",
+      "correcte": "lluna",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "lluna",
+        "olla",
+        "roda"
+      ],
+      "pista": "ÉS AL CEL I CANVIA DE FORMA.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-034",
+      "nivell": 1,
+      "text": "QUÈ GIRA PER FER CAMÍ?",
+      "correcte": "roda",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "roda",
+        "tassa",
+        "clau"
+      ],
+      "pista": "ÉS RODONA I VA A UN CARRO.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-035",
+      "nivell": 1,
+      "text": "QUÈ ENS DU A L’ESPAI?",
+      "correcte": "coet",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "coet",
+        "barca",
+        "niu"
+      ],
+      "pista": "SURT DISPARAT CAP AL CEL.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-036",
+      "nivell": 1,
+      "text": "QUÈ NAVEGA PER LA MAR?",
+      "correcte": "barca",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "barca",
+        "cor",
+        "fulla"
+      ],
+      "pista": "HI PODEM PUJAR.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-037",
+      "nivell": 1,
+      "text": "QUÈ FA OLOR AL JARDÍ?",
+      "correcte": "flors",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "flors",
+        "mapa",
+        "roda"
+      ],
+      "pista": "TENEN PÈTALS DE COLORS.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-038",
+      "nivell": 1,
+      "text": "QUÈ INFLA EL VENT EN UNA BARCA?",
+      "correcte": "vela",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "vela",
+        "gat",
+        "bolet"
+      ],
+      "pista": "ÉS DE TELA.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-039",
+      "nivell": 1,
+      "text": "QUÈ PUJA QUAN CREMA EL FOC?",
+      "correcte": "fum",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "fum",
+        "niu",
+        "clau"
+      ],
+      "pista": "SEMBLA UN NÚVOL.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-040",
+      "nivell": 1,
+      "text": "VULL UN LLAÇ!",
+      "correcte": "llac",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "llac",
+        "gat",
+        "niu"
+      ],
+      "pista": "ES FA AMB UNA CINTA.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-041",
+      "nivell": 1,
+      "text": "QUI FA MIAU?",
+      "correcte": "gat",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "gat",
+        "cor",
+        "olla"
+      ],
+      "pista": "TÉ BIGOTIS.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-042",
+      "nivell": 1,
+      "text": "QUIN NOM COMENÇA PER D?",
+      "correcte": "drac",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "drac",
+        "roda",
+        "mapa"
+      ],
+      "pista": "TÉ ALES I TREU FOC.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-043",
+      "nivell": 1,
+      "text": "QUÈ TÉ UN BARRET I CREIX AL BOSC?",
+      "correcte": "bolet",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "bolet",
+        "niu",
+        "tassa"
+      ],
+      "pista": "NO ÉS UN ANIMAL.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-044",
+      "nivell": 1,
+      "text": "QUINA PARAULA ACABA EN SSA?",
+      "correcte": "tassa",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "tassa",
+        "roda",
+        "fulla"
+      ],
+      "pista": "HI PUC BEURE.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-045",
+      "nivell": 1,
+      "text": "QUINA PARAULA COMENÇA PER F?",
+      "correcte": "fulla",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "fulla",
+        "clau",
+        "barca"
+      ],
+      "pista": "CREIX ALS ARBRES.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-046",
+      "nivell": 1,
+      "text": "QUINA PARAULA COMENÇA PER MA?",
+      "correcte": "mapa",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "mapa",
+        "gat",
+        "fum"
+      ],
+      "pista": "MOSTRA ELS CAMINS.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-047",
+      "nivell": 2,
+      "text": "VULL UN BARRET DE MAG!",
+      "correcte": "barret",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "barret",
+        "bufanda",
+        "ulleres"
+      ],
+      "pista": "ES POSA DAMUNT EL CAP.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-048",
+      "nivell": 2,
+      "text": "QUÈ EM POS SI NO HI VEIG BÉ?",
+      "correcte": "ulleres",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "ulleres",
+        "barret",
+        "bufanda"
+      ],
+      "pista": "VAN DAVANT ELS ULLS.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-049",
+      "nivell": 2,
+      "text": "TENC FRED AL COLL. QUÈ NECESSIT?",
+      "correcte": "bufanda",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "bufanda",
+        "sabata",
+        "ulleres"
+      ],
+      "pista": "ÉS DE TELA I ABRIGA.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-050",
+      "nivell": 2,
+      "text": "QUÈ ONEJA DAMUNT UN PAL?",
+      "correcte": "bandera",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "bandera",
+        "cullera",
+        "vareta"
+      ],
+      "pista": "LA MOU EL VENT.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-051",
+      "nivell": 2,
+      "text": "QUIN ANIMAL DU LA CASA A L’ESQUENA?",
+      "correcte": "caragol",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "caragol",
+        "gat",
+        "conill"
+      ],
+      "pista": "ES MOU A POC A POC.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-052",
+      "nivell": 2,
+      "text": "QUÈ EMPRA UNA FADA PER FER MÀGIA?",
+      "correcte": "vareta",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "vareta",
+        "cullera",
+        "bandera"
+      ],
+      "pista": "ÉS COM UN BASTONET.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-053",
+      "nivell": 2,
+      "text": "QUÈ ÉS VERD I POSAM A L’AMANIDA?",
+      "correcte": "lletuga",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "lletuga",
+        "carabassa",
+        "taronja"
+      ],
+      "pista": "TÉ MOLTES FULLES.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-054",
+      "nivell": 2,
+      "text": "QUINA VERDURA ÉS GROSSA I TARONJA?",
+      "correcte": "carabassa",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "carabassa",
+        "lletuga",
+        "llimona"
+      ],
+      "pista": "LA PODEM BUIDAR I FER-HI UNA CARA.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-055",
+      "nivell": 2,
+      "text": "QUÈ BRILLA COM UNA PEDRA PRECIOSA?",
+      "correcte": "cristall",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "cristall",
+        "paper",
+        "ploma"
+      ],
+      "pista": "ÉS DUR I TRANSPARENT.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-056",
+      "nivell": 2,
+      "text": "QUÈ PUC XUTAR AMB EL PEU?",
+      "correcte": "pilota",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "pilota",
+        "paper",
+        "corona"
+      ],
+      "pista": "REBOTA QUAN CAU.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-057",
+      "nivell": 2,
+      "text": "QUINA PARAULA ACABA EN TA I ES DU AL PEU?",
+      "correcte": "sabata",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "sabata",
+        "pilota",
+        "ploma"
+      ],
+      "pista": "SERVEIX PER CAMINAR.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-058",
+      "nivell": 2,
+      "text": "QUÈ TÉ FULLES I CONTES A DINS?",
+      "correcte": "llibre",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "llibre",
+        "paper",
+        "conill"
+      ],
+      "pista": "S'OBRI PER LLEGIR.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-059",
+      "nivell": 2,
+      "text": "QUI TÉ DUES ORELLES LLARGUES?",
+      "correcte": "conill",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "conill",
+        "gat",
+        "mussol"
+      ],
+      "pista": "FA BOTS.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-060",
+      "nivell": 2,
+      "text": "QUINA PARAULA ACABA EN ER I SERVEIX PER DIBUIXAR?",
+      "correcte": "paper",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "paper",
+        "clauer",
+        "ploma"
+      ],
+      "pista": "POTS PINTAR-HI.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-061",
+      "nivell": 2,
+      "text": "QUINA FRUITA PUC ESCLAFAR PER FER SUC TARONJA?",
+      "correcte": "taronja",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "taronja",
+        "llimona",
+        "pastanaga"
+      ],
+      "pista": "ÉS RODONA.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-062",
+      "nivell": 2,
+      "text": "QUÈ POT FER PESSIGOLLES I CAU D'UN OCELL?",
+      "correcte": "ploma",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "ploma",
+        "fulla",
+        "paper"
+      ],
+      "pista": "ÉS MOLT LLEUGERA.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-063",
+      "nivell": 2,
+      "text": "QUÈ NECESSIT PER MENJAR SOPA?",
+      "correcte": "cullera",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "cullera",
+        "vareta",
+        "bandera"
+      ],
+      "pista": "TÉ UN MÀNEC I UNA PART FONDA.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-064",
+      "nivell": 3,
+      "text": "QUÈ PUC DUR A LA MÀ PER FER LLUM DE NIT?",
+      "correcte": "fanalet",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "fanalet",
+        "bombeta",
+        "estrella",
+        "cristall"
+      ],
+      "pista": "COMENÇA PER FA.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-065",
+      "nivell": 3,
+      "text": "QUÈ PENJA A LA PARET I ESTÀ FET DE TELA?",
+      "correcte": "tapis",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "tapis",
+        "paper",
+        "bandera",
+        "bufanda"
+      ],
+      "pista": "COMENÇA PER TA.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-066",
+      "nivell": 3,
+      "text": "QUÈ ÉS RODÓ, MOLT LLEUGER I POT EXPLOTAR?",
+      "correcte": "bombolla",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "bombolla",
+        "pilota",
+        "bombeta",
+        "roda"
+      ],
+      "pista": "ESTÀ FET D'AIRE I SABÓ.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-067",
+      "nivell": 3,
+      "text": "SOM DE METALL I FAIG GIRAR EL PANY. QUÈ SOM?",
+      "correcte": "clau",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "clau",
+        "clauer",
+        "cullera",
+        "roda"
+      ],
+      "pista": "COMENÇA PER CL.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-068",
+      "nivell": 3,
+      "text": "QUINA PARAULA TÉ CINC LLETRES I POT SURAR?",
+      "correcte": "barca",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "barca",
+        "vela",
+        "corona",
+        "coet"
+      ],
+      "pista": "ENS DU PER L'AIGUA.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-069",
+      "nivell": 3,
+      "text": "QUINA MÀQUINA PUJA MOLT DE PRESSA I NO TÉ RODES?",
+      "correcte": "coet",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "coet",
+        "barca",
+        "roda",
+        "bandera"
+      ],
+      "pista": "POT ANAR A L'ESPAI.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-070",
+      "nivell": 3,
+      "text": "QUINA PARAULA ESTÀ EN PLURAL I TÉ PÈTALS?",
+      "correcte": "flors",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "flors",
+        "fulla",
+        "bolet",
+        "caragol"
+      ],
+      "pista": "ACABA EN S.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-071",
+      "nivell": 3,
+      "text": "QUINA PARAULA TÉ TRES LLETRES I BATEGA?",
+      "correcte": "cor",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "cor",
+        "gat",
+        "niu",
+        "fum"
+      ],
+      "pista": "ÉS DINS EL PIT.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-072",
+      "nivell": 3,
+      "text": "QUINA PARAULA COMENÇA PER LL I ÉS AL CEL?",
+      "correcte": "lluna",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "lluna",
+        "llimona",
+        "llibre",
+        "llac"
+      ],
+      "pista": "SURT SOVINT DE NIT.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-073",
+      "nivell": 3,
+      "text": "QUINA PARAULA TÉ DUES SÍL·LABES I APROFITA EL VENT?",
+      "correcte": "vela",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "vela",
+        "bandera",
+        "vareta",
+        "roda"
+      ],
+      "pista": "ES POSA A UNA BARCA.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-074",
+      "nivell": 3,
+      "text": "QUINA PARAULA ACABA EN LL I BRILLA?",
+      "correcte": "cristall",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "cristall",
+        "conill",
+        "caragol",
+        "corona"
+      ],
+      "pista": "SEMBLA UNA PEDRA PRECIOSA.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-075",
+      "nivell": 3,
+      "text": "QUIN ANIMAL TÉ CLOSCA I NO TÉ POTES?",
+      "correcte": "caragol",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "caragol",
+        "conill",
+        "mussol",
+        "cervol"
+      ],
+      "pista": "DEIXA UN RASTRE BRILLANT.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-076",
+      "nivell": 3,
+      "text": "QUÈ POS AL PEU ABANS DE LA SABATA?",
+      "correcte": "mitjo",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "mitjo",
+        "bufanda",
+        "tapis",
+        "barret"
+      ],
+      "pista": "ACABA EN Ó.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-077",
+      "nivell": 3,
+      "text": "QUIN ANIMAL COMENÇA PER M I TÉ ALES?",
+      "correcte": "mussol",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "mussol",
+        "gat",
+        "drac",
+        "conill"
+      ],
+      "pista": "DIU UH-UH.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-078",
+      "nivell": 3,
+      "text": "QUINA VERDURA COMENÇA PER PAS I CREIX DAVALL TERRA?",
+      "correcte": "pastanaga",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "pastanaga",
+        "pastisset",
+        "carabassa",
+        "lletuga"
+      ],
+      "pista": "ÉS ALLARGADA I TARONJA.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-079",
+      "nivell": 3,
+      "text": "QUIN DOLÇ TÉ QUATRE SÍL·LABES?",
+      "correcte": "magdalena",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "magdalena",
+        "pastisset",
+        "taronja",
+        "carabassa"
+      ],
+      "pista": "SOL TENIR UN MOTLLE DE PAPER.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-080",
+      "nivell": 4,
+      "text": "VULL UNA VERDURA QUE COMENCI PER CA I ACABI EN SSA!",
+      "correcte": "carabassa",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "carabassa",
+        "caragol",
+        "clauer",
+        "lletuga"
+      ],
+      "pista": "ÉS RODONA I TARONJA.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-081",
+      "nivell": 4,
+      "text": "VULL UNA VERDURA QUE COMENCI PER LL I SIGUI VERDA!",
+      "correcte": "lletuga",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "lletuga",
+        "llimona",
+        "lluna",
+        "carabassa"
+      ],
+      "pista": "EN FEIM AMANIDES.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-082",
+      "nivell": 4,
+      "text": "VULL UNA COSA PER ABRIGAR EL COLL QUE COMENCI PER BU!",
+      "correcte": "bufanda",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "bufanda",
+        "bandera",
+        "barret",
+        "ulleres"
+      ],
+      "pista": "LA DUC QUAN FA FRED.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-083",
+      "nivell": 4,
+      "text": "QUINA PARAULA COMENÇA PER BAN I ES MOU AMB EL VENT?",
+      "correcte": "bandera",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "bandera",
+        "bufanda",
+        "barca",
+        "vela"
+      ],
+      "pista": "TÉ UN PAL.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-084",
+      "nivell": 4,
+      "text": "VULL FER MÀGIA AMB UNA PARAULA QUE COMENCI PER VA I ACABI EN TA!",
+      "correcte": "vareta",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "vareta",
+        "vela",
+        "pilota",
+        "pastanaga"
+      ],
+      "pista": "ÉS COM UN BASTÓ DE FADA.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-085",
+      "nivell": 4,
+      "text": "VULL UNA PARAULA QUE ACABI EN ES I M'AJUDI A VEURE-HI!",
+      "correcte": "ulleres",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "ulleres",
+        "flors",
+        "barret",
+        "corona"
+      ],
+      "pista": "TÉ DOS VIDRES.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-086",
+      "nivell": 4,
+      "text": "QUINA PARAULA ACABA EN ET I VA DAMUNT EL CAP?",
+      "correcte": "barret",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "barret",
+        "pastisset",
+        "coet",
+        "fanalet"
+      ],
+      "pista": "EN DUEN ELS MAGS.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-087",
+      "nivell": 4,
+      "text": "QUÈ GIRA I NOMÉS TÉ QUATRE LLETRES?",
+      "correcte": "roda",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "roda",
+        "vela",
+        "clau",
+        "pilota"
+      ],
+      "pista": "ÉS RODONA.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-088",
+      "nivell": 4,
+      "text": "QUÈ COMENÇA PER CLA I TÉ MÉS LLETRES QUE CLAU?",
+      "correcte": "clauer",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "clauer",
+        "clau",
+        "paper",
+        "barret"
+      ],
+      "pista": "HI DUC LES CLAUS.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-089",
+      "nivell": 4,
+      "text": "QUINA PARAULA TÉ QUATRE SÍL·LABES I SERVEIX PER FER LLUM?",
+      "correcte": "candelabre",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "candelabre",
+        "magdalena",
+        "bombeta",
+        "fanalet"
+      ],
+      "pista": "HI POSAM CANDELES.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-090",
+      "nivell": 4,
+      "text": "QUINA ÉS LA PARAULA MÀGICA MÉS LLARGA I TÉ ESPAIS?",
+      "correcte": "aneguet-de-goma",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "aneguet-de-goma",
+        "carabassa",
+        "bombolla",
+        "bandera"
+      ],
+      "pista": "ÉS UNA JOGUINA D'AIGUA.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-091",
+      "nivell": 4,
+      "text": "QUÈ FAIG VOLAR EN UNA FESTA I ACABA EN TI?",
+      "correcte": "confeti",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "confeti",
+        "corona",
+        "paper",
+        "flors"
+      ],
+      "pista": "SÓN PAPERETS DE COLORS.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-092",
+      "nivell": 4,
+      "text": "VULL UNA PARAULA DE TRES SÍL·LABES, DOLÇA I QUE ACABI EN ET!",
+      "correcte": "pastisset",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "pastisset",
+        "pastanaga",
+        "barret",
+        "magdalena"
+      ],
+      "pista": "ÉS UN PASTÍS PETIT.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-093",
+      "nivell": 4,
+      "text": "QUÈ BRILLA AL CEL I ACABA EN LLA?",
+      "correcte": "estrella",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "estrella",
+        "lluna",
+        "bombolla",
+        "fulla"
+      ],
+      "pista": "LA VEIM DE NIT.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-094",
+      "nivell": 4,
+      "text": "QUINA FRUITA GROGA COMENÇA PER LL I TÉ TRES SÍL·LABES?",
+      "correcte": "llimona",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "llimona",
+        "lluna",
+        "llibre",
+        "taronja"
+      ],
+      "pista": "TÉ UN GUST ÀCID.",
+      "variant": "llegir-magia"
+    },
+    {
+      "id": "R2-095",
+      "nivell": 4,
+      "text": "QUIN ANIMAL DEL BOSC COMENÇA PER CÉ?",
+      "correcte": "cervol",
+      "tipus": "triarUn",
+      "criteri": "lectura-context",
+      "opcions": [
+        "cervol",
+        "caragol",
+        "conill",
+        "mussol"
+      ],
+      "pista": "TÉ BANYES COM BRANQUES.",
       "variant": "llegir-magia"
     }
   ]

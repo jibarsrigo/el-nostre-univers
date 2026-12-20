@@ -112,7 +112,7 @@ function mmPickLevelHtml(){
       <strong>${done?'★ ':''}NIVELL ${i+1}</strong>${name}
       <small>${i>max?'SUPERA EL NIVELL '+i: (i<2?'3':'4')+' PARAULES PER TRIAR'}</small></button>`;
   }).join('');
-  return `<div class="mos-picker"><div class="mos-grid">${levels}</div><p>ACONSEGUEIX TRES ESTRELLES A CADA NIVELL!</p></div>`;
+  return `<div class="mos-picker"><div class="mos-grid">${levels}</div><button class="mos-party" data-action="mm-party">✦ LA FESTA DEL MONSTRET · TRES PARAULES</button><p>ACONSEGUEIX TRES ESTRELLES A CADA NIVELL!</p></div>`;
 }
 
 function mmLevelDoneHtml(){
@@ -141,7 +141,7 @@ function mmF2Wrap(stage,actions,prep){
   if (!mmGaActive() && jocs.monstreMenja.phase==='playing') {
     const mm=jocs.monstreMenja;
     return `<div class="f2-scene mos-board" style="${MM_BIB_BG}">${topbar(state.place)}
-      <header><button data-action="mos-levels">‹ NIVELLS</button> NIVELL ${mm.playingLevel+1} · PARAULA ${mm.stars+(mmLmState.overlay?0:1)}/3</header>
+      <header><button data-action="mos-levels">‹ NIVELLS</button> ${mmLmState.partyMode?'LA FESTA':'NIVELL '+(mm.playingLevel+1)} · PARAULA ${Math.min(3,mm.stars+(mmLmState.overlay?0:1))}/3 <button class="mos-sound" data-action="mm-sound" aria-pressed="${mmLmState.soundEnabled}" aria-label="So del Monstret">${mmLmState.soundEnabled?'🔊':'🔇'}</button></header>
       <div class="mos-table">${stage}</div></div>`;
   }
   if(prep){
@@ -212,7 +212,9 @@ action=function(id){
   case'monster-skip-story':mmHubUnlock();state.step=0;go('monsterHub');return;
   case'monster-hub-go':leaveTo('monsterHub');return;
   case'monster-hub-library':leaveTo('library');return;
-  case'mos-levels':clearGameTimers();jocs.monstreMenja.phase='pickLevel';render();return;
+  case'mm-party':mmLmStartParty();return;
+  case'mm-sound':{mmLmState.soundEnabled=!mmLmState.soundEnabled;if(!mmLmState.soundEnabled)mmLmStopFx();const b=app.querySelector('[data-action=mm-sound]');if(b){b.setAttribute('aria-pressed',String(mmLmState.soundEnabled));b.textContent=mmLmState.soundEnabled?'🔊':'🔇';}return;}
+  case'mos-levels':clearGameTimers();mmLmState.partyMode=false;mmLmState.partyProps=[];jocs.monstreMenja.phase='pickLevel';render();return;
   case'mm-prep-begin':jocs.monstreMenja.accessSeen=true;jocs.monstreMenja.phase='pickLevel';render();return;
   case'mm-open-joc':ensureMonstreMenja(()=>{if(state.place!=='monsterHub')return;jocs.monstreMenja.context={mode:'lliure'};jocs.monstreMenja.accessSeen=false;jocs.monstreMenja.phase='prep';go('jocsMonstreMenja')});return;
   case'mm-play-level-0':case'mm-play-level-1':case'mm-play-level-2':case'mm-play-level-3':{
@@ -233,7 +235,7 @@ action=function(id){
 
 const renderMonster=render;
 render=function(){
-  if (state.place!=='jocsMonstreMenja' && app.querySelector('.mos-table')) clearGameTimers();
+  if (state.place!=='jocsMonstreMenja' && app.querySelector('[data-mm-lm-host]')) clearGameTimers();
   renderMonster();
   mmBind();
 };

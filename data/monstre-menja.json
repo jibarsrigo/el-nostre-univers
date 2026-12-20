@@ -43,7 +43,7 @@
   },
   "pool": {
     "font": "inventari-adjunt-i-art-local-ja-lliurat",
-    "minimParaules": 35,
+    "minimParaules": 52,
     "entrades": [
       {
         "id": "gat",
@@ -358,6 +358,159 @@
         "etiquetaMenjar": "efecte",
         "origen": "art-local-ja-lliurat",
         "estat": "EN PRUEBA",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "clau",
+        "paraula": "CLAU",
+        "img": "imagenes/univers-assets/obj-clau-cofre-biblioteca.webp",
+        "etiquetaMenjar": "paraula-magica",
+        "origen": "recurs-existent",
+        "estat": "PROVA R2",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "barret",
+        "paraula": "BARRET",
+        "img": "assets/cataleg/barret-drac.webp",
+        "etiquetaMenjar": "paraula-magica",
+        "origen": "recurs-existent",
+        "estat": "PROVA R2",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "ulleres",
+        "paraula": "ULLERES",
+        "img": "inventem/sprites/accessory-glasses.webp",
+        "etiquetaMenjar": "paraula-magica",
+        "origen": "recurs-existent",
+        "estat": "PROVA R2",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "flors",
+        "paraula": "FLORS",
+        "img": "inventem/sprites/mark-flower.webp",
+        "etiquetaMenjar": "paraula-magica",
+        "origen": "recurs-existent",
+        "estat": "PROVA R2",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "cor",
+        "paraula": "COR",
+        "img": "inventem/sprites/mark-heart.webp",
+        "etiquetaMenjar": "paraula-magica",
+        "origen": "recurs-existent",
+        "estat": "PROVA R2",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "lluna",
+        "paraula": "LLUNA",
+        "img": "inventem/sprites/mark-moon.webp",
+        "etiquetaMenjar": "paraula-magica",
+        "origen": "recurs-existent",
+        "estat": "PROVA R2",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "roda",
+        "paraula": "RODA",
+        "img": "inventem/sprites/drive-wheel.webp",
+        "etiquetaMenjar": "paraula-magica",
+        "origen": "recurs-existent",
+        "estat": "PROVA R2",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "coet",
+        "paraula": "COET",
+        "img": "inventem/sprites/base-rocket.webp",
+        "etiquetaMenjar": "paraula-magica",
+        "origen": "recurs-existent",
+        "estat": "PROVA R2",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "barca",
+        "paraula": "BARCA",
+        "img": "inventem/sprites/base-boat.webp",
+        "etiquetaMenjar": "paraula-magica",
+        "origen": "recurs-existent",
+        "estat": "PROVA R2",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "vela",
+        "paraula": "VELA",
+        "img": "inventem/sprites/attach-sail.webp",
+        "etiquetaMenjar": "paraula-magica",
+        "origen": "recurs-existent",
+        "estat": "PROVA R2",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "bufanda",
+        "paraula": "BUFANDA",
+        "img": "inventem/sprites/accessory-scarf.webp",
+        "etiquetaMenjar": "paraula-magica",
+        "origen": "recurs-existent",
+        "estat": "PROVA R2",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "bandera",
+        "paraula": "BANDERA",
+        "img": "inventem/sprites/ornament-flag.webp",
+        "etiquetaMenjar": "paraula-magica",
+        "origen": "recurs-existent",
+        "estat": "PROVA R2",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "cristall",
+        "paraula": "CRISTALL",
+        "img": "inventem/sprites/ornament-crystal.webp",
+        "etiquetaMenjar": "paraula-magica",
+        "origen": "recurs-existent",
+        "estat": "PROVA R2",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "caragol",
+        "paraula": "CARAGOL",
+        "img": "diminut/llavor-01f/cargol.webp",
+        "etiquetaMenjar": "paraula-magica",
+        "origen": "recurs-existent",
+        "estat": "PROVA R2",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "vareta",
+        "paraula": "VARETA",
+        "img": "inventem/sprites/base-wand.webp",
+        "etiquetaMenjar": "paraula-magica",
+        "origen": "recurs-existent",
+        "estat": "PROVA R2",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "carabassa",
+        "paraula": "CARABASSA",
+        "img": "imagenes/mapa-expedicions/mapa-hort-carabassa.webp",
+        "etiquetaMenjar": "paraula-magica",
+        "origen": "recurs-existent",
+        "estat": "PROVA R2",
+        "validarFitxerVisual": true
+      },
+      {
+        "id": "lletuga",
+        "paraula": "LLETUGA",
+        "img": "imagenes/mapa-expedicions/mapa-hort-lletuga.webp",
+        "etiquetaMenjar": "paraula-magica",
+        "origen": "recurs-existent",
+        "estat": "PROVA R2",
         "validarFitxerVisual": true
       }
     ]
@@ -2017,6 +2170,601 @@
         ],
         "text": "PUF! ON M’HE FICAT?"
       }
+    },
+    "clau": {
+      "encert": {
+        "postura": "sorpres",
+        "movimentProposat": "wiggle",
+        "text": "CLINC! A OBRIR PORTES!",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/univers-assets/obj-clau-cofre-biblioteca.webp",
+            "mode": "al-costat",
+            "clau": "r2-mini",
+            "ancoratgePct": {
+              "x": 90,
+              "y": 81
+            }
+          }
+        ]
+      },
+      "error": {
+        "postura": "sorpres",
+        "movimentProposat": "shake",
+        "text": "CLINC! A OBRIR PORTES!",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/univers-assets/obj-clau-cofre-biblioteca.webp",
+            "mode": "al-costat",
+            "clau": "r2-mini",
+            "ancoratgePct": {
+              "x": 90,
+              "y": 81
+            },
+            "variant": "error"
+          }
+        ]
+      }
+    },
+    "barret": {
+      "encert": {
+        "postura": "content",
+        "movimentProposat": "glow",
+        "text": "ARA SOM UN MAG!",
+        "accessoris": [
+          {
+            "fitxer": "assets/cataleg/barret-drac.webp",
+            "mode": "al-costat",
+            "clau": "r2-mini",
+            "ancoratgePct": {
+              "x": 90,
+              "y": 81
+            }
+          }
+        ]
+      },
+      "error": {
+        "postura": "sorpres",
+        "movimentProposat": "shake",
+        "text": "ARA SOM UN MAG!",
+        "accessoris": [
+          {
+            "fitxer": "assets/cataleg/barret-drac.webp",
+            "mode": "al-costat",
+            "clau": "r2-mini",
+            "ancoratgePct": {
+              "x": 90,
+              "y": 81
+            },
+            "variant": "error"
+          }
+        ]
+      }
+    },
+    "ulleres": {
+      "encert": {
+        "postura": "sorpres",
+        "movimentProposat": "glow",
+        "text": "ARA HO VEIG TOT!",
+        "accessoris": [
+          {
+            "fitxer": "inventem/sprites/accessory-glasses.webp",
+            "mode": "al-costat",
+            "clau": "r2-mini",
+            "ancoratgePct": {
+              "x": 90,
+              "y": 81
+            }
+          }
+        ]
+      },
+      "error": {
+        "postura": "sorpres",
+        "movimentProposat": "shake",
+        "text": "ARA HO VEIG TOT!",
+        "accessoris": [
+          {
+            "fitxer": "inventem/sprites/accessory-glasses.webp",
+            "mode": "al-costat",
+            "clau": "r2-mini",
+            "ancoratgePct": {
+              "x": 90,
+              "y": 81
+            },
+            "variant": "error"
+          }
+        ]
+      }
+    },
+    "flors": {
+      "encert": {
+        "postura": "content",
+        "movimentProposat": "wiggle",
+        "text": "MMM, QUINA OLOR!",
+        "accessoris": [
+          {
+            "fitxer": "inventem/sprites/mark-flower.webp",
+            "mode": "al-costat",
+            "clau": "r2-mini",
+            "ancoratgePct": {
+              "x": 90,
+              "y": 81
+            }
+          }
+        ]
+      },
+      "error": {
+        "postura": "sorpres",
+        "movimentProposat": "shake",
+        "text": "MMM, QUINA OLOR!",
+        "accessoris": [
+          {
+            "fitxer": "inventem/sprites/mark-flower.webp",
+            "mode": "al-costat",
+            "clau": "r2-mini",
+            "ancoratgePct": {
+              "x": 90,
+              "y": 81
+            },
+            "variant": "error"
+          }
+        ]
+      }
+    },
+    "cor": {
+      "encert": {
+        "postura": "content",
+        "movimentProposat": "glow",
+        "text": "BUM-BUM!",
+        "accessoris": [
+          {
+            "fitxer": "inventem/sprites/mark-heart.webp",
+            "mode": "al-costat",
+            "clau": "r2-mini",
+            "ancoratgePct": {
+              "x": 90,
+              "y": 81
+            }
+          }
+        ]
+      },
+      "error": {
+        "postura": "sorpres",
+        "movimentProposat": "shake",
+        "text": "BUM-BUM!",
+        "accessoris": [
+          {
+            "fitxer": "inventem/sprites/mark-heart.webp",
+            "mode": "al-costat",
+            "clau": "r2-mini",
+            "ancoratgePct": {
+              "x": 90,
+              "y": 81
+            },
+            "variant": "error"
+          }
+        ]
+      }
+    },
+    "lluna": {
+      "encert": {
+        "postura": "content",
+        "movimentProposat": "glow",
+        "text": "BONA NIT!",
+        "accessoris": [
+          {
+            "fitxer": "inventem/sprites/mark-moon.webp",
+            "mode": "al-costat",
+            "clau": "r2-mini",
+            "ancoratgePct": {
+              "x": 90,
+              "y": 81
+            }
+          }
+        ]
+      },
+      "error": {
+        "postura": "sorpres",
+        "movimentProposat": "shake",
+        "text": "BONA NIT!",
+        "accessoris": [
+          {
+            "fitxer": "inventem/sprites/mark-moon.webp",
+            "mode": "al-costat",
+            "clau": "r2-mini",
+            "ancoratgePct": {
+              "x": 90,
+              "y": 81
+            },
+            "variant": "error"
+          }
+        ]
+      }
+    },
+    "roda": {
+      "encert": {
+        "postura": "sorpres",
+        "movimentProposat": "bounce",
+        "text": "RODA QUE RODA!",
+        "accessoris": [
+          {
+            "fitxer": "inventem/sprites/drive-wheel.webp",
+            "mode": "al-costat",
+            "clau": "r2-mini",
+            "ancoratgePct": {
+              "x": 90,
+              "y": 81
+            }
+          }
+        ]
+      },
+      "error": {
+        "postura": "sorpres",
+        "movimentProposat": "shake",
+        "text": "RODA QUE RODA!",
+        "accessoris": [
+          {
+            "fitxer": "inventem/sprites/drive-wheel.webp",
+            "mode": "al-costat",
+            "clau": "r2-mini",
+            "ancoratgePct": {
+              "x": 90,
+              "y": 81
+            },
+            "variant": "error"
+          }
+        ]
+      }
+    },
+    "coet": {
+      "encert": {
+        "postura": "sorpres",
+        "movimentProposat": "bounce",
+        "text": "FIIIIU! CAP AL CEL!",
+        "accessoris": [
+          {
+            "fitxer": "inventem/sprites/base-rocket.webp",
+            "mode": "al-costat",
+            "clau": "r2-mini",
+            "ancoratgePct": {
+              "x": 90,
+              "y": 81
+            }
+          }
+        ]
+      },
+      "error": {
+        "postura": "sorpres",
+        "movimentProposat": "shake",
+        "text": "FIIIIU! CAP AL CEL!",
+        "accessoris": [
+          {
+            "fitxer": "inventem/sprites/base-rocket.webp",
+            "mode": "al-costat",
+            "clau": "r2-mini",
+            "ancoratgePct": {
+              "x": 90,
+              "y": 81
+            },
+            "variant": "error"
+          }
+        ]
+      }
+    },
+    "barca": {
+      "encert": {
+        "postura": "sorpres",
+        "movimentProposat": "wiggle",
+        "text": "XAP-XAP!",
+        "accessoris": [
+          {
+            "fitxer": "inventem/sprites/base-boat.webp",
+            "mode": "al-costat",
+            "clau": "r2-mini",
+            "ancoratgePct": {
+              "x": 90,
+              "y": 81
+            }
+          }
+        ]
+      },
+      "error": {
+        "postura": "sorpres",
+        "movimentProposat": "shake",
+        "text": "XAP-XAP!",
+        "accessoris": [
+          {
+            "fitxer": "inventem/sprites/base-boat.webp",
+            "mode": "al-costat",
+            "clau": "r2-mini",
+            "ancoratgePct": {
+              "x": 90,
+              "y": 81
+            },
+            "variant": "error"
+          }
+        ]
+      }
+    },
+    "vela": {
+      "encert": {
+        "postura": "sorpres",
+        "movimentProposat": "wiggle",
+        "text": "BUFA, VENT!",
+        "accessoris": [
+          {
+            "fitxer": "inventem/sprites/attach-sail.webp",
+            "mode": "al-costat",
+            "clau": "r2-mini",
+            "ancoratgePct": {
+              "x": 90,
+              "y": 81
+            }
+          }
+        ]
+      },
+      "error": {
+        "postura": "sorpres",
+        "movimentProposat": "shake",
+        "text": "BUFA, VENT!",
+        "accessoris": [
+          {
+            "fitxer": "inventem/sprites/attach-sail.webp",
+            "mode": "al-costat",
+            "clau": "r2-mini",
+            "ancoratgePct": {
+              "x": 90,
+              "y": 81
+            },
+            "variant": "error"
+          }
+        ]
+      }
+    },
+    "bufanda": {
+      "encert": {
+        "postura": "content",
+        "movimentProposat": "wiggle",
+        "text": "ARA NO TENC FRED!",
+        "accessoris": [
+          {
+            "fitxer": "inventem/sprites/accessory-scarf.webp",
+            "mode": "al-costat",
+            "clau": "r2-mini",
+            "ancoratgePct": {
+              "x": 90,
+              "y": 81
+            }
+          }
+        ]
+      },
+      "error": {
+        "postura": "sorpres",
+        "movimentProposat": "shake",
+        "text": "ARA NO TENC FRED!",
+        "accessoris": [
+          {
+            "fitxer": "inventem/sprites/accessory-scarf.webp",
+            "mode": "al-costat",
+            "clau": "r2-mini",
+            "ancoratgePct": {
+              "x": 90,
+              "y": 81
+            },
+            "variant": "error"
+          }
+        ]
+      }
+    },
+    "bandera": {
+      "encert": {
+        "postura": "content",
+        "movimentProposat": "wiggle",
+        "text": "FLAP-FLAP!",
+        "accessoris": [
+          {
+            "fitxer": "inventem/sprites/ornament-flag.webp",
+            "mode": "al-costat",
+            "clau": "r2-mini",
+            "ancoratgePct": {
+              "x": 90,
+              "y": 81
+            }
+          }
+        ]
+      },
+      "error": {
+        "postura": "sorpres",
+        "movimentProposat": "shake",
+        "text": "FLAP-FLAP!",
+        "accessoris": [
+          {
+            "fitxer": "inventem/sprites/ornament-flag.webp",
+            "mode": "al-costat",
+            "clau": "r2-mini",
+            "ancoratgePct": {
+              "x": 90,
+              "y": 81
+            },
+            "variant": "error"
+          }
+        ]
+      }
+    },
+    "cristall": {
+      "encert": {
+        "postura": "sorpres",
+        "movimentProposat": "glow",
+        "text": "QUINA LLUM!",
+        "accessoris": [
+          {
+            "fitxer": "inventem/sprites/ornament-crystal.webp",
+            "mode": "al-costat",
+            "clau": "r2-mini",
+            "ancoratgePct": {
+              "x": 90,
+              "y": 81
+            }
+          }
+        ]
+      },
+      "error": {
+        "postura": "sorpres",
+        "movimentProposat": "shake",
+        "text": "QUINA LLUM!",
+        "accessoris": [
+          {
+            "fitxer": "inventem/sprites/ornament-crystal.webp",
+            "mode": "al-costat",
+            "clau": "r2-mini",
+            "ancoratgePct": {
+              "x": 90,
+              "y": 81
+            },
+            "variant": "error"
+          }
+        ]
+      }
+    },
+    "caragol": {
+      "encert": {
+        "postura": "sorpres",
+        "movimentProposat": "wiggle",
+        "text": "A POC A POC!",
+        "accessoris": [
+          {
+            "fitxer": "diminut/llavor-01f/cargol.webp",
+            "mode": "al-costat",
+            "clau": "r2-mini",
+            "ancoratgePct": {
+              "x": 90,
+              "y": 81
+            }
+          }
+        ]
+      },
+      "error": {
+        "postura": "sorpres",
+        "movimentProposat": "shake",
+        "text": "A POC A POC!",
+        "accessoris": [
+          {
+            "fitxer": "diminut/llavor-01f/cargol.webp",
+            "mode": "al-costat",
+            "clau": "r2-mini",
+            "ancoratgePct": {
+              "x": 90,
+              "y": 81
+            },
+            "variant": "error"
+          }
+        ]
+      }
+    },
+    "vareta": {
+      "encert": {
+        "postura": "content",
+        "movimentProposat": "glow",
+        "text": "ABRACADABRA!",
+        "accessoris": [
+          {
+            "fitxer": "inventem/sprites/base-wand.webp",
+            "mode": "al-costat",
+            "clau": "r2-mini",
+            "ancoratgePct": {
+              "x": 90,
+              "y": 81
+            }
+          }
+        ]
+      },
+      "error": {
+        "postura": "sorpres",
+        "movimentProposat": "shake",
+        "text": "ABRACADABRA!",
+        "accessoris": [
+          {
+            "fitxer": "inventem/sprites/base-wand.webp",
+            "mode": "al-costat",
+            "clau": "r2-mini",
+            "ancoratgePct": {
+              "x": 90,
+              "y": 81
+            },
+            "variant": "error"
+          }
+        ]
+      }
+    },
+    "carabassa": {
+      "encert": {
+        "postura": "sorpres",
+        "movimentProposat": "bounce",
+        "text": "PUM! QUINA CARABASSA!",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/mapa-expedicions/mapa-hort-carabassa.webp",
+            "mode": "al-costat",
+            "clau": "r2-mini",
+            "ancoratgePct": {
+              "x": 90,
+              "y": 81
+            }
+          }
+        ]
+      },
+      "error": {
+        "postura": "sorpres",
+        "movimentProposat": "shake",
+        "text": "PUM! QUINA CARABASSA!",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/mapa-expedicions/mapa-hort-carabassa.webp",
+            "mode": "al-costat",
+            "clau": "r2-mini",
+            "ancoratgePct": {
+              "x": 90,
+              "y": 81
+            },
+            "variant": "error"
+          }
+        ]
+      }
+    },
+    "lletuga": {
+      "encert": {
+        "postura": "sorpres",
+        "movimentProposat": "wiggle",
+        "text": "CRIC-CRAC!",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/mapa-expedicions/mapa-hort-lletuga.webp",
+            "mode": "al-costat",
+            "clau": "r2-mini",
+            "ancoratgePct": {
+              "x": 90,
+              "y": 81
+            }
+          }
+        ]
+      },
+      "error": {
+        "postura": "sorpres",
+        "movimentProposat": "shake",
+        "text": "CRIC-CRAC!",
+        "accessoris": [
+          {
+            "fitxer": "imagenes/mapa-expedicions/mapa-hort-lletuga.webp",
+            "mode": "al-costat",
+            "clau": "r2-mini",
+            "ancoratgePct": {
+              "x": 90,
+              "y": 81
+            },
+            "variant": "error"
+          }
+        ]
+      }
     }
   },
   "notesValidacio": [
@@ -2033,7 +2781,8 @@
     "Es mantenen les 9 entrades d’art local (LLIBRE, PAPER, FANALET, NIU, TAPÍS, LLIMONA, BOMBOLLA, CONFETI, FUM) com a candidates, amb comprovació visual i paths pendents d’integració.",
     "ANEGUET DE GOMA i CANDELABRE es reserven per al nivell 4. Les paraules de nivell 1 tenen un màxim de 5 lletres.",
     "Les 35 entrades tenen reaccions; les demandes tenen 30 solucions diferents. Les altres 5 poden aparèixer com a distractors.",
-    "Reaccions: cada error té ≥1 accessori (variant error). BOLET/CONILL/MUSSOL encert via personatge catalog-mini (sense monstret-acc-* pendents)."
+    "Reaccions: cada error té ≥1 accessori (variant error). BOLET/CONILL/MUSSOL encert via personatge catalog-mini (sense monstret-acc-* pendents).",
+    "R2: 17 paraules addicionals amb art ja existent; banc actiu ampliat a demandes-llegir-magia-v1.json. Les 30 demandes originals no es modifiquen."
   ],
   "escenari": {
     "fons": "imagenes/jocs-monstre/monstret-escenari-fons.webp",

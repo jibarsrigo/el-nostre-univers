@@ -1,8 +1,8 @@
 'use strict';
 /* LLEGIR FA MÀGIA v2 — motor producció (integrat biblioteca) */
 const MM_LM_UI = 'imagenes/jocs-monstre/ui/';
-const MM_LM_DATA_URL = 'data/monstre-menja.json';
-const MM_LM_DEMANDES_URL = 'data/demandes-llegir-magia-v1.json';
+const MM_LM_DATA_URL = 'data/monstre-menja.json?v=monstre02';
+const MM_LM_DEMANDES_URL = 'data/demandes-llegir-magia-v1.json?v=monstre02';
 const MM_LM_REACTIONS_URL = 'data/monstre-menja-reaccions-prototip.json';
 const MM_LM_LAYOUT_URL = 'data/monstre-menja-layout.json';
 function mmLmAsset(name){return MM_LM_UI + name;}
@@ -13,10 +13,10 @@ function mmLmRepoUrl(rel){
   return s;
 }
 
-const FLY_MS = 300;
+const FLY_MS = 460;
 const CHEW_MS = 350;
-const REACTION_MS = 650;
-const REACTION_MS_FASTIC = 900;
+const REACTION_MS = 1450;
+const REACTION_MS_FASTIC = 1650;
 const WRONG_SHAKE_MS = 420;
 const MM_LM_STENCH_OVERLAY = {
   fitxer: 'imagenes/jocs-monstre/monstret-acc-nuvolet-olor.webp',
@@ -37,10 +37,109 @@ function ensureFasticStenchAccessories(react) {
 function reactionDurationMs(postura) {
   return postura === 'fastic' ? REACTION_MS_FASTIC : REACTION_MS;
 }
-let mmLmGameTimers = [];
+let mmLmGameTimers = [], mmLmEpoch = 0, mmLmFx = null;
+const MM_PARTY_IDS=['menja-07','D-029','D-030'];
+const MM_PARTY_TEXT=[
+ 'QUÈ DU UN REI DAMUNT EL CAP?',
+ 'ARA VULL UN DOLÇ QUE COMENCI PER P I ACABI EN ET!',
+ 'VULL UNA COSA DE FESTA QUE COMENCI PER C I CAIGUI COM LA PLUJA!'
+];
+const MM_PARTY_HINT=['UNA COSA DAURADA QUE ES POSA AL CAP.','ÉS UN DOLÇ PETIT.','SÓN PAPERETS DE COLORS.'];
+const MM_FX={'aneguet-de-goma':'nadal/audio/fx-duck.mp3','bombolla':'nadal/audio/fx-bubble.mp3','confeti':'nadal/audio/fx-collect.mp3','pastisset':'nadal/audio/fx-cake.mp3'};
+const MM_REACTION_EXCL={"clau":"CLINC! A OBRIR PORTES!","barret":"ARA SOM UN MAG!","ulleres":"ARA HO VEIG TOT!","flors":"MMM, QUINA OLOR!","cor":"BUM-BUM!","lluna":"BONA NIT!","roda":"RODA QUE RODA!","coet":"FIIIIU! CAP AL CEL!","barca":"XAP-XAP!","vela":"BUFA, VENT!","bufanda":"ARA NO TENC FRED!","bandera":"FLAP-FLAP!","cristall":"QUINA LLUM!","caragol":"A POC A POC!","vareta":"ABRACADABRA!","carabassa":"PUM! QUINA CARABASSA!","lletuga":"CRIC-CRAC!",'drac':'XFFFF!','gat':'MIAU!','ploma':'ATXÍS!','aneguet-de-goma':'QUAC, QUAC!','olla':'XUP-XUP!','cullera':'CLINC!','pastanaga':'CRIC-CRAC!','llimona':'AI, AI!','sabata':'PUAF!','bombolla':'PLOP!','confeti':'VISCA!','corona':'MIRA QUINA CORONA!','pastisset':'MMMM!'};
+const MM_SYLLABLES={"clau":"CLAU","barret":"BAR·RET","ulleres":"U·LLE·RES","flors":"FLORS","cor":"COR","lluna":"LLU·NA","roda":"RO·DA","coet":"CO·ET","barca":"BAR·CA","vela":"VE·LA","bufanda":"BU·FAN·DA","bandera":"BAN·DE·RA","cristall":"CRIS·TALL","caragol":"CA·RA·GOL","vareta":"VA·RE·TA","carabassa":"CA·RA·BAS·SA","lletuga":"LLE·TU·GA",niu:'NIU',fum:'FUM',gat:'GAT',drac:'DRAC',llac:'LLAÇ',mitjo:'MIT·JÓ',clauer:'CLAU·ER',cervol:'CÉR·VOL',bolet:'BO·LET',mussol:'MUS·SOL',olla:'O·LLA',mapa:'MA·PA',fulla:'FU·LLA',tassa:'TAS·SA',ploma:'PLO·MA',corona:'CO·RO·NA',sabata:'SA·BA·TA',pilota:'PI·LO·TA',taronja:'TA·RON·JA',cullera:'CU·LLE·RA',bombeta:'BOM·BE·TA',estrella:'ES·TRE·LLA',pastanaga:'PAS·TA·NA·GA','aneguet-de-goma':'A·NE·GUET\nDE GO·MA',candelabre:'CAN·DE·LA·BRE',magdalena:'MAG·DA·LE·NA',pastisset:'PAS·TIS·SET',conill:'CO·NILL',llibre:'LLI·BRE',paper:'PA·PER',fanalet:'FA·NA·LET',tapis:'TA·PÍS',llimona:'LLI·MO·NA',bombolla:'BOM·BO·LLA',confeti:'CON·FE·TI'};
+let mmLmAudioCtx=null, mmLmAudioNodes=new Set(), mmLmNoise=null;
+const MM_SOUND_GROUPS={
+ gat:'cat',drac:'fire',bolet:'thump',mussol:'owl',olla:'boil',mapa:'paper',fulla:'flutter',tassa:'glass',ploma:'sneeze',
+ corona:'magic',sabata:'foot',pilota:'bounce',taronja:'water',cullera:'metal',bombeta:'spark',estrella:'dream',pastanaga:'crunch',
+ 'aneguet-de-goma':'duck',candelabre:'spark',clauer:'metal',llac:'cloth',magdalena:'crunch',mitjo:'cloth',pastisset:'sweet',
+ conill:'bounce',cervol:'foot',llibre:'paper',paper:'paper',fanalet:'spark',niu:'bird',tapis:'cloth',llimona:'sour',bombolla:'pop',confeti:'party',fum:'wind',
+
+"clau":"metal","barret":"magic","ulleres":"glass","flors":"flutter","cor":"heart","lluna":"dream","roda":"roll","coet":"rocket","barca":"water","vela":"wind","bufanda":"cloth","bandera":"flutter","cristall":"glass","caragol":"slide","vareta":"magic","carabassa":"thump","lletuga":"crunch"
+};
+function mmLmUnlockAudio(){
+ if(!mmLmState.soundEnabled)return;
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  if(!mmLmAudioCtx){mmLmAudioCtx=new AC();const b=mmLmAudioCtx.createBuffer(1,mmLmAudioCtx.sampleRate,mmLmAudioCtx.sampleRate);const a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;mmLmNoise=b;}
+  if(mmLmAudioCtx.state==='suspended')mmLmAudioCtx.resume().catch(()=>{});
+ }catch{}
+}
+function mmLmStopFx(){
+ if(mmLmFx){try{mmLmFx.pause();mmLmFx.currentTime=0}catch{}mmLmFx=null;}
+ for(const n of mmLmAudioNodes){try{n.stop()}catch{}}mmLmAudioNodes.clear();
+}
+function mmLmTone(f1,f2,start,dur,vol=.09,type='sine'){
+ const c=mmLmAudioCtx;if(!c||!mmLmState.soundEnabled||c.state==='closed')return;const t=c.currentTime+start;
+ const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(Math.max(30,f1),t);o.frequency.exponentialRampToValueAtTime(Math.max(30,f2),t+dur);
+ g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol*1.6,t+Math.min(.018,dur*.22));g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ o.connect(g);g.connect(c.destination);mmLmAudioNodes.add(o);o.onended=()=>{mmLmAudioNodes.delete(o);o.disconnect();g.disconnect()};o.start(t);o.stop(t+dur+.015);
+}
+function mmLmRustle(freq,start,dur,vol=.055,kind='bandpass',endFreq=freq){
+ const c=mmLmAudioCtx;if(!c||!mmLmNoise||!mmLmState.soundEnabled||c.state==='closed')return;const t=c.currentTime+start;
+ const n=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();n.buffer=mmLmNoise;f.type=kind;f.Q.value=1.1;f.frequency.setValueAtTime(freq,t);f.frequency.exponentialRampToValueAtTime(Math.max(30,endFreq),t+dur);
+ g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol*2.7,t+Math.min(.025,dur*.24));g.gain.exponentialRampToValueAtTime(.0001,t+dur);n.connect(f);f.connect(g);g.connect(c.destination);
+ mmLmAudioNodes.add(n);n.onended=()=>{mmLmAudioNodes.delete(n);n.disconnect();f.disconnect();g.disconnect()};n.start(t,Math.random()*.15);n.stop(t+dur+.015);
+}
+function mmLmCue(kind,id='',ok=true){
+ if(!mmLmState.soundEnabled)return;mmLmUnlockAudio();if(!mmLmAudioCtx)return;
+ try{
+ const hash=[...id].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,0),p=1+(hash%7-3)*.035;
+ const T=(a,b,s,d,v=.085,k='sine')=>mmLmTone(a*p,b*p,s,d,v,k),N=mmLmRustle;
+ if(kind==='feed'){N(1050,0,.24,.065,'bandpass',370);T(780,220,0,.19,.055);return;}
+ if(kind==='chew'){for(let i=0;i<2;i++){N(690,i*.12,.09,.11,'lowpass',300);T(145,82,i*.12,.09,.06,'triangle');}return;}
+ if(kind==='hint'){N(1900,0,.11,.04);T(550,750,.03,.13,.04);return;}
+ if(kind==='near'){T(480,760,0,.10,.045);return;}
+ // Each reaction has a characteristic timbre, not a generic success beep.
+ switch(kind){
+ case 'cat':T(530,250,0,.48,.12,'triangle');T(800,390,.015,.42,.045);break;
+ case 'owl':T(360,270,0,.19,.11);T(350,255,.26,.23,.10);break;
+ case 'fire':N(480,0,.48,.10,'lowpass',180);T(160,70,0,.36,.065,'triangle');break;
+ case 'boil':for(let i=0;i<6;i++)T(230+i*34,95,i*.065,.075,.09);N(400,0,.35,.04);break;
+ case 'water':for(let i=0;i<4;i++){T(550-i*72,180,i*.10,.11,.09);N(1000,i*.10,.08,.04,'bandpass',400);}break;
+ case 'paper':case 'cloth':case 'flutter':for(let i=0;i<3;i++)N(kind==='cloth'?550:2100,i*.08,.14,.08,'bandpass',kind==='cloth'?300:900);if(kind==='flutter')T(700,850,.12,.19,.035);break;
+ case 'wind':N(550,0,.50,.10,'bandpass',1400);break;
+ case 'glass':case 'metal':T(kind==='metal'?1250:1050,kind==='metal'?1180:1040,0,.26,.10);T(1850,1730,.035,.23,.045);T(720,700,.14,.28,.05);break;
+ case 'sneeze':N(1700,0,.12,.08,'bandpass',2200);N(2400,.16,.22,.11,'bandpass',600);T(330,125,.16,.23,.09,'triangle');break;
+ case 'foot':case 'thump':for(let i=0;i<(kind==='foot'?2:1);i++){N(240,i*.18,.13,.10,'lowpass',110);T(115,50,i*.18,.14,.1,'triangle');}break;
+ case 'bounce':case 'roll':for(let i=0;i<3;i++)T(220+i*70,90+i*55,i*.13,.14-i*.025,.10-i*.02,'triangle');break;
+ case 'rocket':N(450,0,.52,.09,'bandpass',1850);T(150,920,0,.46,.075,'triangle');break;
+ case 'spark':case 'magic':case 'dream':case 'sweet':{const seq=kind==='dream'?[660,550,440]:kind==='sweet'?[410,520,660]:kind==='spark'?[880,1320,1040]:[523,659,784,1047];seq.forEach((f,i)=>T(f,f*.99,i*.115,.28,.06));break;}
+ case 'crunch':for(let i=0;i<4;i++){N(2600-i*250,i*.085,.085,.12,'bandpass',700);T(130,70,i*.085,.06,.04,'triangle');}break;
+ case 'duck':T(270,180,0,.18,.10,'sawtooth');T(310,180,.23,.16,.08,'triangle');break;
+ case 'pop':T(630,150,0,.085,.13);N(1600,.025,.07,.07);break;
+ case 'bird':for(let i=0;i<3;i++)T(1300+i*120,900+i*120,i*.13,.13,.08);break;
+ case 'sour':T(500,180,0,.22,.11,'triangle');T(180,285,.23,.18,.06,'triangle');break;
+ case 'party':for(let i=0;i<4;i++){N(2000,i*.095,.10,.055);T([523,660,784,1047][i], [523,660,784,1047][i], i*.095,.18,.06);}break;
+ case 'heart':T(105,65,0,.10,.13);T(95,55,.15,.13,.11);break;
+ case 'slide':T(340,150,0,.35,.08,'triangle');T(150,240,.35,.15,.05);break;
+ default:T(440,600,0,.18,.06);T(600,760,.17,.18,.06);break;
+ }
+ // Gentle little "try again", after the funny reaction; no harsh buzzer.
+ if(!ok){T(350,280,.61,.12,.045);T(285,330,.75,.11,.04);}
+ }catch{}
+}
+function mmLmPlayFx(id,ok){
+ if(!mmLmState.soundEnabled)return;
+ // Keep the original real recorded effects. A short synth fallback guarantees a reaction if playback fails.
+ const file=MM_FX[id];
+ if(file&&!(mmLmState.partyMode&&!ok)){
+  try{const a=new Audio(file);a.volume=.34;mmLmFx=a;const epoch=mmLmEpoch;a.play().catch(()=>{if(mmLmEpoch===epoch&&mmLmState.soundEnabled)mmLmCue(MM_SOUND_GROUPS[id]||'magic',id,ok)});return;}catch{}
+ }
+ mmLmCue(MM_SOUND_GROUPS[id]||'magic',id,ok);
+}
+
+function mmLmClearGesture(){
+ const d=mmLmState.drag;if(d){d.ghost?.remove();d.el?.classList.remove('mmpt-drag-source');}
+ mmLmState.drag=null;mmLmState.focusCard=null;
+ document.querySelectorAll('.mmpt-drag-ghost,.mmpt-flight-ghost').forEach(el=>el.remove());
+ root?.querySelector('[data-stage]')?.classList.remove('mmpt-near-mouth');
+}
 function clearGameTimers() {
+  mmLmEpoch++;
   mmLmGameTimers.forEach((t) => clearTimeout(t));
   mmLmGameTimers = [];
+  mmLmStopFx();mmLmClearGesture();
 }
 function scheduleGame(ms, fn) {
   const id = setTimeout(fn, ms);
@@ -106,6 +205,7 @@ const mmLmState = {
   accessories: [],
   moviment: '',
   usedDemandes: [],
+  freeDecks:{},freeRecentWords:[],
   focusCard: null,
   drag: null,
   showHelp: false,
@@ -124,7 +224,8 @@ const mmLmState = {
   lastSuccessWordId: null,
   errorBanner: false,
   wrongPickCardId: null,
-  postWrongShake: false
+  postWrongShake: false,
+  partyMode:false,partyProps:[],hintStep:0,feedingPhase:false,soundEnabled:true
 };
 
 function mmLmRoot(){return app.querySelector('[data-mm-lm-host]');}
@@ -170,8 +271,13 @@ function demandesNivell(n) {
 }
 
 function pickDemanda() {
+  if(mmLmState.partyMode&&!mmLmState.gaMode){
+    const i=mmLmState.roundIndex,id=MM_PARTY_IDS[i];
+    const d=(mmLmState.protoDemandes||[]).find(x=>x.id===id);
+    return d?{...d,text:MM_PARTY_TEXT[i],pista:MM_PARTY_HINT[i]}:null;
+  }
   const lvl = mmLmState.gaMode ? (mmLmState.protoGa?.nivellForcat || 1) : mmLmState.level + 1;
-  const pool = demandesNivell(lvl);
+  const pool = demandesNivell(lvl).filter(d=>!mmLmState.gaMode||!d.id.startsWith("R2-"));
   const qaFix = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('qaDemanda') : '';
   if (qaFix) {
     const fix = pool.find((d) => d.id === qaFix);
@@ -179,6 +285,18 @@ function pickDemanda() {
       if (!mmLmState.usedDemandes.includes(fix.id)) mmLmState.usedDemandes.push(fix.id);
       return fix;
     }
+  }
+  if(!mmLmState.gaMode){
+    const deck=mmLmState.freeDecks[lvl]||(mmLmState.freeDecks[lvl]={ids:[],words:[]});
+    let cand=pool.filter(d=>!deck.ids.includes(d.id));
+    if(!cand.length){deck.ids=[];deck.words=[];cand=pool.slice();}
+    let fresh=cand.filter(d=>!deck.words.includes(d.correcte));
+    if(!fresh.length){deck.words=[];fresh=cand;}
+    const distant=fresh.filter(d=>!mmLmState.freeRecentWords.includes(d.correcte));
+    const choices=distant.length?distant:fresh;
+    const pick=choices[Math.floor(Math.random()*choices.length)];
+    if(pick){deck.ids.push(pick.id);deck.words.push(pick.correcte);mmLmState.freeRecentWords=[...mmLmState.freeRecentWords.slice(-2),pick.correcte];}
+    return pick;
   }
   let cand = pool.filter((d) => !mmLmState.usedDemandes.includes(d.id));
   if (!cand.length) {
@@ -227,6 +345,10 @@ function dismissSuccessOverlay() {
   mmLmState.blockInput = false;
   mmLmApplyToJocs();
   const mm=jocs.monstreMenja;
+  if(kind==='party'){
+    mmLmState.partyMode=false;mmLmState.partyProps=[];
+    clearReactionVisual();jocs.monstreMenja.phase='pickLevel';mmLmRequestRender();return;
+  }
   if (kind === 'ga') {
     if(!mm.missionVictoryRecorded){
       mm.missionVictoryRecorded=true;
@@ -285,7 +407,7 @@ function setupRound() {
   }
   mmLmState.slotIds = ids;
   mmLmState.revealed = {};
-  mmLmState.pistaUsed = false;
+  mmLmState.pistaUsed = false;mmLmState.hintStep=0;mmLmState.feedingPhase=false;
   mmLmState.posture = 'famolenc';
   mmLmState.reactionText = '';
   mmLmState.blockInput = false;
@@ -308,7 +430,7 @@ function setupRound() {
 }
 
 function mmLmStartLevel(idx) {
-  clearGameTimers();
+  clearGameTimers();mmLmState.partyMode=false;mmLmState.partyProps=[];
   const mmGa = jocs.monstreMenja;
   mmLmState.gaMode = typeof mmGaActive === 'function' ? mmGaActive() : false;
   mmLmState.gaEncerts = mmGa?.encerts || 0;
@@ -323,6 +445,50 @@ function mmLmStartLevel(idx) {
   mm.levelVictoryRecorded=false;
   setupRound();
   mmLmRequestRender();
+}
+
+
+function mmLmStartParty(){
+ clearGameTimers();const mm=jocs.monstreMenja;
+ if(typeof mmGaActive==='function'&&mmGaActive())return;
+ mmLmState.gaMode=false;mmLmState.gaEncerts=0;mmLmState.partyMode=true;mmLmState.partyProps=[];mmLmState.level=3;mmLmState.roundStars=0;mmLmState.roundIndex=0;mmLmState.screen='play';
+ mm.playingLevel=3;mm.stars=0;mm.encerts=0;mm.phase='playing';mm.levelVictoryRecorded=false;
+ setupRound();mmLmRequestRender();
+}
+function mmLmHintHtml(){
+ const d=mmLmState.demanda;
+ if(!d)return '';
+ if(mmLmState.gaMode)return mmLmState.pistaUsed&&d.pista?'<p class="mmpt-pista-text">'+d.pista+'</p>':'';
+ const step=mmLmState.hintStep;
+ if(!step)return '';
+ const ent=poolMap()[d.correcte],w=String(ent?.paraula||d.correcte.toUpperCase());
+ if(step===1)return '<p class="mmpt-pista-text">'+(d.pista||'LLEGEIX LES PARAULES A POC A POC.')+'</p>';
+ if(step===2)return '<p class="mmpt-pista-text">COMENÇA PER <strong>'+w[0]+'</strong>!</p>';
+ return '<p class="mmpt-pista-text">LLEGEIX LES SÍL·LABES A POC A POC.</p>';
+}
+function mmLmCardText(id,wordRaw,word){
+ if(mmLmState.gaMode||mmLmState.hintStep<2)return word;
+ if(mmLmState.hintStep>=3&&MM_SYLLABLES[id])return '<span class="mmpt-syllables">'+MM_SYLLABLES[id]+'</span>';
+ return '<span class="mmpt-first-letter">'+word[0]+'</span>'+word.slice(1);
+}
+function mmLmConfettiHtml(){
+ const good=(mmLmState.reactionPhase&&mmLmState.reactionVerdictOk===true&&mmLmState.lastChoiceWordId==='confeti')||(mmLmState.overlay&&!mmLmState.gaMode&&mmLmState.lastSuccessWordId==='confeti');
+ if(!good)return '';
+ const burst=mmLmState.reactionPhase;
+ const bits=Array.from({length:24},(_,i)=>{
+  const x=5+(i*17%38),y=26+(i*13%42),delay=(i%7)*.07,angle=(-85+(i*37)%175),asset='imagenes/jocs-monstre/monstret-fx-confeti-0'+(i%6+1)+'.webp';
+  return `<img alt="" src="${asset}" style="left:${x}%;top:${y}%;--cf-delay:${delay}s;--cf-dx:${(i%2?-1:1)*(15+i%5*11)}px;--cf-rot:${angle}deg" draggable="false">`;
+ }).join('');
+ return '<div class="mmpt-confetti '+(burst?'mmpt-confetti--burst':'mmpt-confetti--settled')+'" aria-hidden="true">'+bits+'</div>';
+}
+function mmLmKeepPartyProp(wordId,ok,react){
+ if(!mmLmState.partyMode||!ok||!['corona','pastisset'].includes(wordId))return;
+ for(const a of react?.accessoris||[]){
+  if(mmLmState.partyProps.some(p=>p.fitxer===a.fitxer))continue;
+  const prop={...a,ancoratgePct:{...(a.ancoratgePct||{})},partyProp:wordId};
+  if(wordId==='pastisset'){prop.ancoratgePct={x:83,y:88};prop.mode='al-costat';}
+  mmLmState.partyProps.push(prop);
+ }
 }
 
 function renderNav() {
@@ -379,7 +545,7 @@ function renderGallery() {
   const entries = mmLmState.data?.pool?.entrades || [];
   root.innerHTML = `
     <div class="mmpt-gallery">
-      <h2>35 paraules — lectura en targeta (majúscules, fins 2 línies)</h2>
+      <h2>${entries.length} paraules — lectura en targeta (majúscules, fins 2 línies)</h2>
       <div class="mmpt-gallery-grid">
         ${entries.map((e) => `<div class="mmpt-gallery-item${cardWordClass(e.paraula)}">${formatCardWord(e.paraula)}</div>`).join('')}
       </div>
@@ -446,17 +612,21 @@ function mmLmBuildPlayHtml() {
     `<img class="mmpt-posture ${p === mmLmState.posture ? 'is-on' : ''}" data-posture="${p}" src="${postureSrc(p)}" alt="" draggable="false">`
   ).join('');
 
-  const accHtml = mmLmState.accessories.map((a) => {
+  const partyProps=mmLmState.partyMode?mmLmState.partyProps:[];
+  const visibleAcc=[...partyProps,...mmLmState.accessories.filter(a=>!partyProps.some(p=>p.fitxer===a.fitxer)&&!((mmLmState.lastChoiceWordId==='confeti')&&a.fitxer?.includes('monstret-fx-confeti')))];
+  const accHtml = visibleAcc.map((a) => {
     const x = a.ancoratgePct?.x ?? 50;
     const y = a.ancoratgePct?.y ?? 50;
     let cls = 'mmpt-acc';
     if (a.mode === 'overlay') cls += ' mmpt-acc--overlay';
     if (a.clau === 'bigotis') cls += ' mmpt-acc--bigotis';
     if (a.clau === 'catalog-mini') cls += ' mmpt-acc--catalog-mini';
+    if (a.clau === 'r2-mini') cls += ' mmpt-acc--r2-mini';
     if (a.clau === 'nuvolet-olor' || accessoryHasStench(a)) cls += ' mmpt-acc--stench';
     if (a.mode === 'al-costat') cls += ' mmpt-acc--costat';
     if (a.mode === 'volant' || a.mode === 'particules') cls += ' mmpt-acc--volant';
     if (a.variant === 'error') cls += ' mmpt-acc--error';
+    if(a.partyProp)cls+=' mmpt-party-prop mmpt-party-prop--'+a.partyProp;
     const postureAttr = mmLmState.posture ? ` data-posture="${mmLmState.posture}"` : '';
     return `<img class="${cls}"${postureAttr} src="${mmLmRepoUrl(a.fitxer)}" alt="" style="left:${x}%;top:${y}%" draggable="false">`;
   }).join('');
@@ -465,7 +635,7 @@ function mmLmBuildPlayHtml() {
   if (mmLmState.chewPhase) movCls = ' mmpt-figure--chew';
   else if (mmLmState.moviment && mmLmState.moviment !== 'cap') movCls = ` mmpt-figure--${mmLmState.moviment}`;
 
-  const cards = mmLmState.slotIds.map((id, idx) => {
+  const cards = (mmLmState.overlay&&!mmLmState.gaMode?[]:mmLmState.slotIds).map((id, idx) => {
     const ent = pmap[id];
     const wordRaw = ent?.paraula || id.toUpperCase();
     const word = formatCardWord(wordRaw);
@@ -475,18 +645,18 @@ function mmLmBuildPlayHtml() {
     if (mmLmState.drag?.moved && mmLmState.drag?.id === id) extra += ' mmpt-card--drag';
     if (mmLmState.eatenCardId === id) extra += ' mmpt-card--eaten';
     if (mmLmState.wrongPickCardId === id) extra += ' mmpt-card--wrong-pick f2-pick-shake';
-    return `<button type="button" class="mmpt-card${extra}" data-card="${id}" style="${boxStyle(box)}" ${mmLmState.blockInput || mmLmState.overlay ? 'disabled' : ''}><span class="mmpt-card-word mmpt-card-word--llegir${cardWordClass(wordRaw)}">${word}</span></button>`;
+    return `<button type="button" class="mmpt-card${extra}" data-card="${id}" style="${boxStyle(box)}" ${mmLmState.blockInput || mmLmState.overlay ? 'disabled' : ''}><span class="mmpt-card-word mmpt-card-word--llegir${cardWordClass(wordRaw)}">${mmLmCardText(id,wordRaw,word)}</span></button>`;
   }).join('');
 
-  const pista = mmLmState.pistaUsed && mmLmState.demanda?.pista
-    ? `<p class="mmpt-pista-text">${mmLmState.demanda.pista}</p>` : '';
+  const pista = mmLmHintHtml();
 
   const hudStars = mmLmState.gaMode
     ? `<span class="mmpt-hud-ga">ENCERTS: ${mmLmState.gaEncerts} / ${mmLmState.protoGa?.objectiuEncerts || 4}</span>`
     : starsHtml(mmLmState.roundStars);
 
   const hintStyle = boxStyle(L.hint);
-  const pistaHidden = mmLmState.gaMode ? !mmLmState.demandHadError : !mmLmState.demanda?.pista;
+  const pistaHidden = mmLmState.gaMode ? !mmLmState.demandHadError : false;
+  const pistaDisabled=mmLmState.gaMode?mmLmState.pistaUsed:mmLmState.hintStep>=3;
   const pistaCls = `mmpt-btn-pista mmpt-layer--interactive${pistaHidden ? ' mmpt-btn-pista--ocult' : ''}`;
 
   const stageCls = [
@@ -495,8 +665,12 @@ function mmLmBuildPlayHtml() {
     mmLmState.reactionPhase && mmLmState.reactionVerdictOk === false ? 'mmpt-stage--verdict-error' : '',
     mmLmState.reactionPhase && mmLmState.posture ? `mmpt-stage--posture-${mmLmState.posture}` : '',
     mmLmState.chewPhase ? 'mmpt-stage--chew' : '',
+    mmLmState.feedingPhase?'mmpt-feeding':'',
+    mmLmState.overlay&&!mmLmState.gaMode&&mmLmState.posture?'mmpt-stage--posture-'+mmLmState.posture:'',
+    mmLmState.partyMode?'mmpt-party':'',
+    mmLmState.overlay&&!mmLmState.gaMode?'mmpt-result-in-scene':'',
     mmLmState.overlay ? 'mmpt-stage--overlay' : '',
-    (mmLmState.reactionPhase && mmLmState.reactionVerdictOk === false) || mmLmState.postWrongShake
+    (mmLmState.gaMode&&((mmLmState.reactionPhase && mmLmState.reactionVerdictOk === false) || mmLmState.postWrongShake))
       ? 'f2-stage-shake'
       : ''
   ].filter(Boolean).join(' ');
@@ -510,6 +684,7 @@ function mmLmBuildPlayHtml() {
           <div class="mmpt-figure${movCls}" data-figure>
             <div class="mmpt-postures">${postureLayers}</div>
             ${accHtml}
+            <span class="mmpt-mouth-zone" data-drop aria-hidden="true"></span>
           </div>
         </div>
         <div class="mmpt-demand-box mmpt-layer" style="${boxStyle(L.demand)}">
@@ -517,7 +692,11 @@ function mmLmBuildPlayHtml() {
         </div>
         <img class="mmpt-tail-demand mmpt-layer" src="${mmLmAsset('monstret-ui-globus-cua-demand.svg')}" alt="" style="left:${tailP.left}%;top:${tailP.top}%;width:${tailP.width}%" draggable="false">
         <div class="mmpt-hud mmpt-hud--min mmpt-layer" style="${boxStyle(L.hud)}">${hudStars}</div>
-        <button type="button" class="${pistaCls}" style="${hintStyle}" ${mmLmState.pistaUsed || mmLmState.blockInput || pistaHidden ? 'disabled' : ''} data-pista>UNA PISTA</button>
+        <button type="button" class="${pistaCls}" style="${hintStyle}" ${pistaDisabled || mmLmState.blockInput || pistaHidden ? 'disabled' : ''} data-pista>${!mmLmState.gaMode&&mmLmState.hintStep>0?'MÉS PISTES':'UNA PISTA'}</button>
+        ${mmLmState.partyMode&&!mmLmState.overlay?'<div class="mmpt-party-step">✦ LA FESTA · '+(mmLmState.roundIndex+1)+'/3</div>':''}
+        ${!mmLmState.gaMode&&mmLmState.reactionPhase&&mmLmState.reactionVerdictOk!==false&&MM_REACTION_EXCL[mmLmState.lastChoiceWordId]?'<div class="mmpt-exclam">'+MM_REACTION_EXCL[mmLmState.lastChoiceWordId]+'</div>':''}
+        ${!mmLmState.gaMode&&mmLmState.wrongPickCardId&&!mmLmState.blockInput?'<div class="mmpt-try-again">ENCARA NO! PROVA UNA ALTRA.</div>':''}
+        ${mmLmConfettiHtml()}
         ${cards}
         ${successOverlayHtml()}
       </div>
@@ -576,52 +755,29 @@ function inDropZone(clientX, clientY) {
   return nx * nx + ny * ny <= 1.08;
 }
 
-function flyCard(btn, onDone) {
-  const round = mmLmState.slotIds;
-  let settled = false;
-  const finish = () => {
-    if (settled || round !== mmLmState.slotIds || state.place !== 'jocsMonstreMenja' ||
-        jocs.monstreMenja.phase !== 'playing') return;
-    settled = true;
-    onDone();
+function flyCard(source, onDone) {
+  const round=mmLmState.slotIds,epoch=mmLmEpoch;
+  let settled=false;
+  const finish=()=>{
+    if(settled||epoch!==mmLmEpoch||round!==mmLmState.slotIds||state.place!=='jocsMonstreMenja'||jocs.monstreMenja.phase!=='playing')return;
+    settled=true;onDone();
   };
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    finish();
-    return;
-  }
-  const drop = mouthTargetEl();
-  if (!drop || !btn.animate) {
-    finish();
-    return;
-  }
-  const safety = scheduleGame(FLY_MS + 120, finish);
-  try {
-    const br = btn.getBoundingClientRect();
-    const dr = drop.getBoundingClientRect();
-    const dx = dr.left + dr.width / 2 - (br.left + br.width / 2);
-    const dy = dr.top + dr.height / 2 - (br.top + br.height / 2);
-    const anim = btn.animate(
-      [
-        { transform: 'translate(0, 0) scale(1)', opacity: 1 },
-        { transform: `translate(${dx}px, ${dy}px) scale(0.72)`, opacity: 0.92 }
-      ],
-      { duration: FLY_MS, easing: 'cubic-bezier(0.2, 0.88, 0.22, 1)', fill: 'forwards' }
-    );
-    anim.onfinish = () => {
-      mmLmGameTimers = mmLmGameTimers.filter((t) => t !== safety);
-      clearTimeout(safety);
-      finish();
-    };
-    anim.oncancel = () => {
-      mmLmGameTimers = mmLmGameTimers.filter((t) => t !== safety);
-      clearTimeout(safety);
-      finish();
-    };
-  } catch {
-    mmLmGameTimers = mmLmGameTimers.filter((t) => t !== safety);
-    clearTimeout(safety);
-    finish();
-  }
+  if(!source||window.matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return;}
+  const stage=root.querySelector('[data-stage]'),drop=mouthTargetEl();
+  if(!stage||!drop){finish();return;}
+  const sr=stage.getBoundingClientRect(),dr=drop.getBoundingClientRect(),br=source.box;
+  const ghost=source.el;ghost.removeAttribute('disabled');ghost.removeAttribute('data-card');ghost.className='mmpt-card mmpt-card--llegir mmpt-flight-ghost';
+  ghost.setAttribute('aria-hidden','true');ghost.tabIndex=-1;
+  Object.assign(ghost.style,{left:(br.left-sr.left)+'px',top:(br.top-sr.top)+'px',width:br.width+'px',height:br.height+'px',pointerEvents:'none'});
+  stage.append(ghost);
+  const dx=dr.left+dr.width/2-(br.left+br.width/2),dy=dr.top+dr.height/2-(br.top+br.height/2);
+  const cleanup=()=>{ghost.remove();finish();};
+  const safety=scheduleGame(FLY_MS+140,cleanup);
+  try{
+   const a=ghost.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+dx*.58+'px,'+(dy*.58-12)+'px) scale(.8)',opacity:1,offset:.62},{transform:'translate('+dx+'px,'+dy+'px) scale(.14)',opacity:.12}],{duration:FLY_MS,easing:'ease-in-out',fill:'forwards'});
+   a.onfinish=()=>{clearTimeout(safety);cleanup();};
+   a.oncancel=()=>{clearTimeout(safety);cleanup();};
+  }catch{clearTimeout(safety);cleanup();}
 }
 
 function showSuccessOverlay() {
@@ -630,6 +786,7 @@ function showSuccessOverlay() {
     mmLmState.overlay = mmLmState.gaEncerts >= gaTarget ? 'ga' : null;
     return;
   }
+  if(mmLmState.partyMode&&mmLmState.roundStars>=3){mmLmState.overlay='party';return;}
   if (mmLmState.roundStars >= 3) {
     if (!mmLmState.sessionCompleted.includes(mmLmState.level)) mmLmState.sessionCompleted.push(mmLmState.level);
     mmLmState.overlay = 'level';
@@ -652,68 +809,49 @@ function afterSuccessCelebrationReady() {
 }
 
 function confirmChoice(wordId, btn) {
-  if (mmLmState.blockInput || mmLmState.reactionPhase || mmLmState.overlay || !mmLmState.demanda) return;
+  if(mmLmState.blockInput||mmLmState.reactionPhase||mmLmState.overlay||!mmLmState.demanda||!mmLmState.slotIds.includes(wordId))return;
+  // Capture before render. The old production node was disconnected after render, causing zero-size animation.
+  const drag=mmLmState.drag;
+  const visual=drag?.ghost||btn;
+  const source=visual?{box:visual.getBoundingClientRect(),el:(btn||visual).cloneNode(true)}:null;
   clearGameTimers();
-  mmLmState.errorBanner = false;
-  mmLmState.wrongPickCardId = null;
-  mmLmState.postWrongShake = false;
-  mmLmState.blockInput = true;
-  mmLmState.focusCard = null;
-  mmLmState.drag = null;
-
-  const ok = wordId === mmLmState.demanda.correcte;
-  mmLmState.lastVerdictOk = ok;
-  mmLmState.chewPhase = true;
-  mmLmState.reactionPhase = false;
-  mmLmState.reactionText = '';
-  mmLmState.posture = 'menjant';
-  mmLmState.eatenCardId = wordId;
-  mmLmRequestRender();
-  if (btn) flyCard(btn, () => {});
-
-  scheduleGame(CHEW_MS, () => {
-    mmLmState.chewPhase = false;
-    mmLmState.eatenCardId = null;
-    mmLmState.lastVerdictOk = null;
-    const react = reactionFor(wordId, ok);
-    applyReactionVisual(react);
-    mmLmState.reactionVerdictOk = ok;
-    mmLmState.reactionPhase = true;
-    mmLmRequestRender();
-    scheduleGame(reactionDurationMs(mmLmState.posture), () => {
-      clearReactionVisual();
-      if (ok) {
-        if (!mmLmState.gaMode) mmLmState.roundStars++;
-        mmLmState.roundIndex++;
-        if (mmLmState.gaMode) mmLmState.gaEncerts++;
-        mmLmApplyToJocs();
-        mmLmState.lastSuccessWordId = wordId;
-        mmLmState.posture = 'content';
-        showSuccessOverlay();
-        afterSuccessCelebrationReady();
-        return;
-      }
-      if (!mmLmState.gaMode && mmLmState.demandHadError) mmLmState.pistaUsed = true;
-      mmLmState.demandHadError = true;
-      mmLmState.errorBanner = false;
-      mmLmState.wrongPickCardId = wordId;
-      mmLmState.posture = 'famolenc';
-      const reducedMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reducedMotion) {
-        mmLmState.postWrongShake = false;
-        mmLmState.blockInput = false;
-        mmLmRequestRender();
-        return;
-      }
-      mmLmState.postWrongShake = true;
-      mmLmState.blockInput = true;
-      mmLmRequestRender();
-      scheduleGame(WRONG_SHAKE_MS, () => {
-        mmLmState.postWrongShake = false;
-        mmLmState.blockInput = false;
-        mmLmRequestRender();
-      });
+  mmLmState.errorBanner=false;mmLmState.wrongPickCardId=null;mmLmState.postWrongShake=false;mmLmState.blockInput=true;
+  const ok=wordId===mmLmState.demanda.correcte;
+  mmLmState.lastChoiceWordId=wordId;mmLmState.lastVerdictOk=ok;
+  mmLmState.feedingPhase=true;mmLmState.chewPhase=false;mmLmState.reactionPhase=false;
+  mmLmState.reactionText='';mmLmState.posture='famolenc';mmLmState.eatenCardId=wordId;
+  mmLmRequestRender();mmLmCue("feed",wordId);
+  flyCard(source,()=>{
+   mmLmState.feedingPhase=false;mmLmState.chewPhase=true;mmLmState.posture='menjant';mmLmRequestRender();mmLmCue('chew',wordId);
+   scheduleGame(CHEW_MS,()=>{
+    mmLmState.chewPhase=false;mmLmState.lastVerdictOk=null;
+    let react=reactionFor(wordId,ok);
+    // In the party, a wrong word may have a comic face, but cannot create or keep a party reward.
+    if(!ok&&(mmLmState.partyMode||wordId==='confeti'))react={...react,accessoris:[],movimentProposat:'shake'};
+    applyReactionVisual(react);mmLmKeepPartyProp(wordId,ok,react);
+    mmLmState.reactionVerdictOk=ok;mmLmState.reactionPhase=true;
+    mmLmPlayFx(wordId,ok);mmLmRequestRender();
+    scheduleGame(reactionDurationMs(mmLmState.posture),()=>{
+     mmLmState.eatenCardId=null;
+     if(ok){
+      if(!mmLmState.gaMode)mmLmState.roundStars++;
+      mmLmState.roundIndex++;
+      if(mmLmState.gaMode)mmLmState.gaEncerts++;
+      mmLmApplyToJocs();mmLmState.lastSuccessWordId=wordId;
+      // Preserve the actual reaction and props for free-play until the child chooses to continue.
+      // Keep playing motion brief: the pose and FX remain, not an endless shake.
+      mmLmState.reactionPhase=false;mmLmState.moviment='';mmLmState.reactionVerdictOk=null;
+      showSuccessOverlay();afterSuccessCelebrationReady();return;
+     }
+     clearReactionVisual();mmLmState.posture='famolenc';const repeated=mmLmState.demandHadError;mmLmState.demandHadError=true;
+     mmLmState.errorBanner=false;mmLmState.wrongPickCardId=wordId;
+     const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+     if(!mmLmState.gaMode&&mmLmState.hintStep===0&&repeated){mmLmState.pistaUsed=true;mmLmState.hintStep=1;}
+     if(reduced){mmLmState.postWrongShake=false;mmLmState.blockInput=false;mmLmRequestRender();return;}
+     mmLmState.postWrongShake=true;mmLmState.blockInput=true;mmLmRequestRender();
+     scheduleGame(WRONG_SHAKE_MS,()=>{mmLmState.postWrongShake=false;mmLmState.blockInput=false;mmLmRequestRender();});
     });
+   });
   });
 }
 
@@ -735,109 +873,73 @@ function successOverlayHtml() {
         </div>
       </div>`;
   }
-  const levelDone = mmLmState.overlay === 'level';
-  const headline = levelDone ? `NIVELL ${mmLmState.level+1} SUPERAT!` : 'MOLT BÉ!';
-  const sub = levelDone ? '' : 'EL MONSTRET HA MENJAT LA PARAULA:';
-  const starsLit = levelDone ? 3 : mmLmState.roundStars;
-  return `
-    <div class="mmpt-lm-done mmpt-layer--interactive" role="dialog" aria-labelledby="mmpt-lm-title">
-      <div class="mmpt-lm-done-card">
-        <p class="mmpt-lm-headline" id="mmpt-lm-title">${headline}</p>
-        ${ent?.img ? `<img class="mos-reward" src="${ent.img}" alt="">` : ''}
-        ${sub ? `<p class="mmpt-lm-sub">${sub}</p>` : ''}
-        <p class="mmpt-lm-word">${word}</p>
-        <div class="mmpt-lm-stars" aria-label="Encerts ronda">${starsHtml(starsLit)}</div>
-        <div class="mmpt-lm-btns"><button type="button" data-lm-continue>${levelDone ? (mmLmState.level<3 ? "SEGÜENT NIVELL" : "RESULTATS") : "SEGÜENT PARAULA"}</button></div>
-      </div>
-    </div>`;
+  const levelDone=mmLmState.overlay==='level',partyDone=mmLmState.overlay==='party';
+  const headline=partyDone?'VISCA, QUINA FESTA!':levelDone?'NIVELL '+(mmLmState.level+1)+' SUPERAT!':'MOLT BÉ!';
+  const note=MM_REACTION_EXCL[wid]||'HAS TROBAT LA PARAULA!';
+  const next=partyDone?'TORNA ALS NIVELLS':levelDone?(mmLmState.level<3?'SEGÜENT NIVELL':'RESULTATS'):'SEGÜENT PARAULA';
+  return `<div class="mmpt-scene-result" role="region" aria-live="polite">
+   <div class="mmpt-scene-result-head">${headline}</div>
+   ${ent?.img?`<img class="mmpt-result-img" src="${ent.img}" alt="">`:''}
+   <p class="mmpt-result-word">${word.replace(/\n/g,' ')}</p>
+   <p class="mmpt-result-note">${note}</p>
+   <button type="button" class="mmpt-next-word" data-lm-continue>${next}</button>
+  </div>`;
 }
 
 function mmLmBindPlay() {
-  const stage = root.querySelector('[data-stage]');
-  if (!stage || stage.dataset.bound) return;
-  stage.dataset.bound = '1';
-
-  const onPista = () => {
-    if (!mmLmState.pistaUsed && !mmLmState.blockInput && mmLmState.demanda?.pista) {
-      mmLmState.pistaUsed = true;
-      mmLmRequestRender();
-    }
-  };
-  const pistaBtn = stage.querySelector('[data-pista]');
-  pistaBtn?.addEventListener('click', onPista);
-
-  stage.querySelectorAll('[data-lm-continue]').forEach((el) => {
-    el.addEventListener('click', (e) => {
-      e.preventDefault();
-      dismissSuccessOverlay();
-    });
+ const stage=root.querySelector('[data-stage]');
+ if(!stage||stage.dataset.bound)return;stage.dataset.bound='1';
+ const pistaBtn=stage.querySelector('[data-pista]');
+ pistaBtn?.addEventListener('click',()=>{
+  if(mmLmState.blockInput||!mmLmState.demanda)return;
+  if(mmLmState.gaMode){if(mmLmState.pistaUsed||!mmLmState.demanda.pista)return;mmLmState.pistaUsed=true;}
+  else{mmLmState.hintStep=Math.min(3,mmLmState.hintStep+1);mmLmState.pistaUsed=true;}
+  mmLmRequestRender();mmLmCue('hint');
+ });
+ stage.querySelectorAll('[data-lm-continue]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();dismissSuccessOverlay();}));
+ stage.querySelectorAll('[data-card]').forEach(btn=>{
+  const id=btn.getAttribute('data-card'),slop=12;
+  let suppressUntil=0;
+  btn.addEventListener('click',e=>{
+   if(e.detail!==0&&performance.now()<suppressUntil)return;
+   if(!mmLmState.blockInput&&!mmLmState.reactionPhase)confirmChoice(id,btn);
   });
-
-  stage.querySelectorAll('[data-card]').forEach((btn) => {
-    const id = btn.getAttribute('data-card');
-    const TAP_SLOP_PX = 14;
-
-    const tryConfirmFromGesture = () => {
-      if (mmLmState.reactionPhase || mmLmState.blockInput) return false;
-      btn.dataset.dragged = '1';
-      confirmChoice(id, btn);
-      return true;
-    };
-
-    btn.addEventListener('click', (e) => {
-      if (mmLmState.reactionPhase || mmLmState.blockInput || btn.dataset.dragged === '1') {
-        btn.dataset.dragged = '';
-        return;
-      }
-      confirmChoice(id, btn);
-    });
-    btn.addEventListener('pointerdown', (e) => {
-      if (mmLmState.blockInput || mmLmState.reactionPhase) return;
-      if (e.button !== 0 && e.pointerType === 'mouse') return;
-      mmLmState.focusCard = id;
-      mmLmState.drag = { id, x: e.clientX, y: e.clientY, el: btn, moved: false };
-      try { btn.setPointerCapture(e.pointerId); } catch { /* */ }
-      syncCardFocusVisual(stage, btn);
-    });
-    btn.addEventListener('pointermove', (e) => {
-      if (!mmLmState.drag || mmLmState.drag.el !== btn) return;
-      if (Math.hypot(e.clientX - mmLmState.drag.x, e.clientY - mmLmState.drag.y) > TAP_SLOP_PX) {
-        mmLmState.drag.moved = true;
-        syncCardFocusVisual(stage, btn);
-      }
-    });
-    btn.addEventListener('pointerup', (e) => {
-      if (!mmLmState.drag || mmLmState.drag.el !== btn) return;
-      const moved = mmLmState.drag.moved || Math.hypot(e.clientX - mmLmState.drag.x, e.clientY - mmLmState.drag.y) > TAP_SLOP_PX;
-      try { btn.releasePointerCapture(e.pointerId); } catch { /* */ }
-      btn.classList.remove('mmpt-card--drag');
-      mmLmState.drag = null;
-      mmLmState.focusCard = null;
-      syncCardFocusVisual(stage, null);
-      if (moved && inDropZone(e.clientX, e.clientY)) {
-        tryConfirmFromGesture();
-      } else if (!moved) {
-        tryConfirmFromGesture();
-      }
-    });
-    btn.addEventListener('pointercancel', (e) => {
-      try { btn.releasePointerCapture(e.pointerId); } catch { /* */ }
-      btn.classList.remove('mmpt-card--drag');
-      mmLmState.drag = null;
-      mmLmState.focusCard = null;
-      syncCardFocusVisual(stage, null);
-    });
-    btn.addEventListener('focus', () => {
-      mmLmState.focusCard = id;
-      if (!mmLmState.drag) syncCardFocusVisual(stage, btn);
-    });
-    btn.addEventListener('blur', () => {
-      if (mmLmState.focusCard === id && !mmLmState.drag) {
-        mmLmState.focusCard = null;
-        syncCardFocusVisual(stage, null);
-      }
-    });
+  btn.addEventListener('pointerdown',e=>{
+   if(mmLmState.blockInput||mmLmState.reactionPhase||mmLmState.drag||(e.pointerType==='mouse'&&e.button!==0))return;
+   mmLmUnlockAudio();suppressUntil=0;mmLmState.focusCard=id;
+   mmLmState.drag={id,x:e.clientX,y:e.clientY,el:btn,pointer:e.pointerId,moved:false,box:btn.getBoundingClientRect(),ghost:null};
+   try{btn.setPointerCapture(e.pointerId)}catch{}
+   syncCardFocusVisual(stage,btn);
   });
+  btn.addEventListener('pointermove',e=>{
+   const d=mmLmState.drag;if(!d||d.el!==btn||d.pointer!==e.pointerId)return;
+   const dx=e.clientX-d.x,dy=e.clientY-d.y;
+   if(!d.moved&&Math.hypot(dx,dy)>slop){
+    d.moved=true;const g=btn.cloneNode(true),r=stage.getBoundingClientRect();
+    g.className='mmpt-card mmpt-card--llegir mmpt-drag-ghost';g.removeAttribute('data-card');g.removeAttribute('disabled');
+    g.setAttribute('aria-hidden','true');g.tabIndex=-1;
+    Object.assign(g.style,{left:(d.box.left-r.left)+'px',top:(d.box.top-r.top)+'px',width:d.box.width+'px',height:d.box.height+'px',pointerEvents:'none'});stage.append(g);d.ghost=g;btn.classList.add('mmpt-drag-source');
+   }
+   if(d.moved){d.ghost.style.transform='translate('+dx+'px,'+dy+'px)';const near=inDropZone(e.clientX,e.clientY);if(near&&!d.near)mmLmCue('near',id);d.near=near;stage.classList.toggle('mmpt-near-mouth',near);}
+  });
+  btn.addEventListener('pointerup',e=>{
+   const d=mmLmState.drag;if(!d||d.el!==btn||d.pointer!==e.pointerId)return;
+   const moved=d.moved||Math.hypot(e.clientX-d.x,e.clientY-d.y)>slop;
+   suppressUntil=performance.now()+800;
+   try{btn.releasePointerCapture(e.pointerId)}catch{}
+   if(!moved||inDropZone(e.clientX,e.clientY)){confirmChoice(id,btn);return;}
+   // Never accept the synthetic click following a rejected outside drop.
+   mmLmClearGesture();syncCardFocusVisual(stage,null);
+  });
+  btn.addEventListener('pointercancel',e=>{
+   const d=mmLmState.drag;if(!d||d.pointer!==e.pointerId)return;
+   suppressUntil=performance.now()+800;
+   try{btn.releasePointerCapture(e.pointerId)}catch{}
+   mmLmClearGesture();syncCardFocusVisual(stage,null);
+  });
+  btn.addEventListener('focus',()=>{mmLmState.focusCard=id;if(!mmLmState.drag)syncCardFocusVisual(stage,btn);});
+  btn.addEventListener('blur',()=>{if(mmLmState.focusCard===id&&!mmLmState.drag){mmLmState.focusCard=null;syncCardFocusVisual(stage,null);}});
+ });
 }
 
 function mmLmProdRender(){

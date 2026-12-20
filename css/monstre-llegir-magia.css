@@ -809,3 +809,44 @@
   .mos-table .mmpt-lm-star {width:34px;height:34px}
   .mos-table .mos-reward {height:11dvh}
 }
+
+/* MONSTRET R1 — target anchored to the mouth, movable cards and result living inside the scene. */
+.mmpt-mouth-zone{position:absolute;left:34%;top:35%;width:40%;height:34%;border-radius:50%;pointer-events:none;z-index:18;border:2px solid transparent}
+.mmpt-near-mouth .mmpt-mouth-zone{border-color:#ffe9a9;box-shadow:0 0 0 4px #fff3a838,0 0 18px #ffe297b5}
+.mmpt-near-mouth .mmpt-figure{filter:brightness(1.05);animation:none!important;transform-origin:50% 88%;transform:rotate(1.3deg) scale(1.025);transition:transform .16s ease}
+.mmpt-card.mmpt-drag-source{opacity:.22!important;animation:none!important}
+.mmpt-drag-ghost,.mmpt-flight-ghost{position:absolute!important;z-index:60!important;pointer-events:none!important;visibility:visible!important;opacity:1;transition:none!important;animation:none!important;box-shadow:none}
+.mmpt-flight-ghost{transform-origin:center}
+.mmpt-card-word .mmpt-first-letter{color:#8e3b62;text-decoration:underline;text-decoration-color:#e4aa54;text-underline-offset:.16em}
+.mmpt-syllables{display:inline-block;white-space:pre-line;font-size:.86em;line-height:1.04}
+.mmpt-stage--llegir .mmpt-card--wrong-pick:not(:disabled){filter:none;opacity:1;outline:2px solid #e59788;outline-offset:1px}
+.mmpt-party-step{position:absolute;left:48%;top:28%;z-index:14;color:#794531;font-weight:800;font-size:clamp(11px,1.3vw,16px);text-shadow:0 1px #fff2ce}
+.mmpt-try-again{position:absolute;left:49%;right:9%;top:34%;z-index:14;color:#793a4d;font-weight:800;text-align:center;font-size:clamp(12px,1.55vw,20px);background:#fff1dce8;border:1px solid #cf9a71;border-radius:20px;padding:5px}
+.mmpt-exclam{position:absolute;left:31%;right:34%;top:28%;z-index:15;color:#ffefb4;font-weight:900;font-size:clamp(16px,2.4vw,27px);text-shadow:0 2px 6px #66302c;text-align:center;pointer-events:none}
+.mmpt-result-in-scene .mmpt-btn-pista{visibility:hidden!important}
+.mmpt-result-in-scene .mmpt-demand-box{opacity:.8}
+.mmpt-scene-result{position:absolute;left:47%;right:11%;top:33%;bottom:9%;z-index:26;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(3px,.7dvh,8px);text-align:center;box-sizing:border-box;padding:2% 2.4%;color:#492e30;background:linear-gradient(180deg,#fff1d8ed,#f2d2a4d9);border:2px solid #c18b53;border-radius:20px;box-shadow:0 8px 20px #773c3624}
+.mmpt-scene-result-head{font-size:clamp(15px,2.2vw,29px);font-weight:900;color:#6b3f26;line-height:1;text-wrap:balance}
+.mmpt-result-img{display:block;width:45%;height:38%;min-height:36px;max-height:140px;object-fit:contain;filter:drop-shadow(0 3px 4px #7f513d55)}
+.mmpt-result-word{margin:0;font:900 clamp(18px,2.7vw,34px)/1.07 system-ui;color:#482a45;text-wrap:balance}
+.mmpt-result-note{margin:0;font-weight:700;font-size:clamp(10px,1.25vw,16px);line-height:1.1;text-wrap:balance}
+.mmpt-next-word,.mos-party{border:2px solid #cf9a58;border-radius:14px;background:linear-gradient(#fff5cf,#efbf70);color:#4d2d3e;padding:.5em 1em;font:900 clamp(12px,1.6vw,19px) system-ui;cursor:pointer;min-height:44px;touch-action:manipulation}
+.mmpt-next-word:focus-visible,.mos-party:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mmpt-party-prop{animation:none!important;opacity:1!important;filter:none!important}
+.mmpt-party-prop--pastisset{max-width:30%!important;z-index:8}
+.mmpt-acc[src*="monstret-acc-fum-nasal"]{max-width:31%!important;left:62%!important;top:41%!important;transform:translate(-5%,-80%);pointer-events:none}
+.mmpt-confetti{position:absolute;inset:0;pointer-events:none;z-index:20;overflow:hidden}
+.mmpt-confetti img{position:absolute;width:clamp(7px,2.1%,24px);height:auto;transform:rotate(var(--cf-rot));pointer-events:none;filter:drop-shadow(0 1px 2px #5f423b55)}
+.mmpt-confetti--burst img{animation:mmpt-confetti-fall 1.4s cubic-bezier(.16,.78,.28,1) var(--cf-delay) both}
+@keyframes mmpt-confetti-fall{0%{opacity:0;transform:translate(0,-95px) rotate(0) scale(.5)}20%{opacity:1}72%{opacity:1}100%{opacity:.15;transform:translate(var(--cf-dx),105px) rotate(var(--cf-rot)) scale(.9)}}
+.mmpt-confetti--settled img{opacity:.7;transform:translateY(38px) rotate(var(--cf-rot)) scale(.84)}
+.mmpt-confetti--settled img:nth-child(3n){opacity:.14}
+@media(prefers-reduced-motion:reduce){.mmpt-confetti--burst img{animation:none;opacity:.65}}
+.mos-party{display:block;width:100%;margin:12px auto 0}
+.mos-board header .mos-sound{font-size:clamp(15px,2vw,22px);min-width:44px;padding:5px 8px}
+.mos-board header .mos-sound[aria-pressed=false]{opacity:.75}
+@media (max-height:650px){.mmpt-scene-result{top:33%;bottom:8%;gap:3px;padding:1% 2%}.mmpt-next-word{min-height:40px;padding:.3em .65em}.mmpt-result-img{height:34%;max-height:94px}}
+@media(prefers-reduced-motion:reduce){.mmpt-near-mouth .mmpt-figure{transform:none}.mmpt-drag-ghost,.mmpt-flight-ghost{animation:none!important;transition:none!important}}
+
+/* New vocabulary: small illustration beside the monster, always leave its face unobstructed. */
+.mmpt-acc--r2-mini{max-width:27%;max-height:28%;object-fit:contain;filter:drop-shadow(0 3px 4px #39204060)}
