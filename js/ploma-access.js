@@ -95,11 +95,11 @@
       for (const [k,v] of Object.entries(attrs)) node.setAttribute(k, v);
       return node;
     };
-    const hit = make('path', {
+    const hit = make('circle', {
       id:entryId, class:'hit', role:'button', tabindex:'0',
       'aria-label':'SA PLOMA MÀGICA', fill:'transparent',
       'pointer-events':'all',
-      d:'M1544 675 L1544 651 L1557 629 L1581 604 L1611 585 L1659 572 L1659 592 L1647 617 L1626 641 L1602 660 L1573 677 L1562 699 L1580 699 L1589 708 L1589 744 L1581 754 L1532 758 L1520 747 L1517 715 L1523 703 L1546 696 L1553 681 Z'
+      cx:'1592',cy:'631',r:'20'
     });
     const title = make('title',{}); title.textContent='SA PLOMA MÀGICA'; hit.append(title);
     hit.addEventListener('click',open);
