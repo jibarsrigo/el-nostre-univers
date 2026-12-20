@@ -3,7 +3,7 @@
 (async function(){
 const $=s=>document.querySelector(s), map=$('#map'), hero=$('#hero'), notice=$('#notice'), NS='http://www.w3.org/2000/svg';
 // MAPA-10.1: block native image callouts/selection without cancelling game gestures.
-const illustratedSurfaces='#map,#pondView,#gardenView,#nestView,#secretView,#campView';
+const illustratedSurfaces='#map,#pondView,#gardenView,#nestView,#secretView,#campView,#riberaView';
 const illustratedTarget=e=>e.target instanceof Element && e.target.closest(illustratedSurfaces);
 document.addEventListener('pointerdown',()=>{document.documentElement.dataset.mapaPointer='true'},true);
 document.addEventListener('keydown',e=>{if(['Tab','Enter',' ','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))delete document.documentElement.dataset.mapaPointer},true);
@@ -17,16 +17,16 @@ function hostMessage(type){if(embedded)window.parent.postMessage('nostre:mapa:'+
 const key=production?'nostre-grans-expedicions-v1':'mapa03b-prova-aillada-v1';
 const previousKey='mapa03a-prova-aillada-v1';
 const story=[
- {line:'OH! LA BASSA TÉ SET!',manual:true},
- {line:'L’AIGUA NO HI ARRIBA. L’AJUDEM?',manual:true},
+ {line:'LA BASSA ÉS SECA. L’AJUDEM?',manual:true},
+ {line:'SEGUIM EL RIU FINS A LA CASCADA!',manual:true},
  {line:'TOCA LA CASCADA!',action:'source'},
  {line:'D’AQUÍ VE L’AIGUA!',manual:true},
  {line:'OBRE LA COMPORTA DE LA BASSA!',action:'bassa'},
- {line:'MIRA! LA BASSA TORNA A TENIR AIGUA!',manual:true},
- {line:'OBRE LA COMPORTA DEL JARDÍ!',action:'jardi'},
+ {line:'MIRA COM S’OMPLE LA BASSA!',manual:true},
+ {line:'ARA, OBRE LA COMPORTA DEL JARDÍ!',action:'jardi'},
  {line:'L’AIGUA JA ARRIBA AL JARDÍ!',manual:true},
  {line:'TOCA LA REGADORA!',action:'regat'},
- {line:'MIRA COM HA CANVIAT LA VALL!',manual:true},
+ {line:'L’AIGUA DONA VIDA A LA VALL!',manual:true},
  {line:'HEM DUIT AIGUA A LA BASSA I AL JARDÍ!'}
 ];
 // MAPA-11: replay only affects the view, never saved achievements.
@@ -41,7 +41,7 @@ const say=s=>{notice.textContent=s};
 let d;try{if(window.MAPA_CONFIG){d=window.MAPA_CONFIG}else{const response=await fetch('data/grans-expedicions.json?v=mapa11so');if(!response.ok)throw Error('config '+response.status);d=await response.json();}const img=new Image();img.src=d.background;await img.decode();$('#background').setAttribute('href',d.background);const art=d.water.pondArt,pi=new Image();pi.src=art.asset;await pi.decode();const [x,y,w,h]=art.box;for(const [k,v]of Object.entries({x,y,width:w,height:h,href:art.asset}))$('#pondArt').setAttribute(k,v);if(d.heroAsset){try{const fox=new Image();fox.src=d.heroAsset;await Promise.race([fox.decode(),new Promise((_,reject)=>setTimeout(()=>reject(Error('Rosset timeout')),3500))]);$('#heroSprite').setAttribute('href',d.heroAsset);$('#heroSprite').setAttribute('visibility','visible');$('#heroMarker').setAttribute('visibility','hidden')}catch{console.warn('Rosset sprite unavailable; provisional marker retained')}}}catch(e){$('#loading').textContent='NO PUC CARREGAR EL MAPA. TORNA-HO A PROVAR.';console.error(e);return}
 let walkingArt=false;if(d.heroWalkAsset){try{const w=new Image();w.src=d.heroWalkAsset;await w.decode();$('#heroWalk').setAttribute('href',d.heroWalkAsset);walkingArt=true}catch{console.warn('Rosset walking pose unavailable')}}
 const points={...Object.fromEntries(Object.entries(d.nodes).map(([k,v])=>[k,v.anchor])),...d.junctions};
-const fresh=()=>({node:'campament',step:0,waterRestored:false,source:false,bassa:false,jardi:false,regat:false,revealed:false,pondStage:0,pondPhase:'intro',frogFound:false,gardenStep:0,gardenFound:false,flowerFound:false,flowerPicked:false,harvest:{},birdCare:{phase:0,filled:0},gardenPlots:{},punxetIntroduced:false,heroSeen:false,nestStep:0,nestCollected:0,nestFound:false,caveFound:false,forestFound:false,treasureFound:false});let state=fresh(),mode='travel',active=null,busy=false,frame=0,epoch=0;
+const fresh=()=>({node:'campament',step:0,waterRestored:false,source:false,bassa:false,jardi:false,regat:false,revealed:false,pondStage:0,pondPhase:'intro',frogFound:false,gardenStep:0,gardenFound:false,flowerFound:false,flowerPicked:false,harvest:{},birdCare:{phase:0,filled:0},gardenPlots:{},punxetIntroduced:false,heroSeen:false,riberaFound:false,riberaShelter:false,nestStep:0,nestCollected:0,nestFound:false,caveFound:false,forestFound:false,treasureFound:false});let state=fresh(),mode='travel',active=null,busy=false,frame=0,epoch=0;
 const cropKinds=['lletuga','tomatiga','carabassa'];
 const harvestKinds=['flor',...cropKinds];
 function restoreBirdCare(q){const phase=Number.isInteger(q?.phase)&&q.phase>=0&&q.phase<=3?q.phase:0;return {phase,filled:phase===0?0:phase>=2?3:Number.isInteger(q.filled)&&q.filled>=0&&q.filled<3?q.filled:0};}
@@ -56,7 +56,7 @@ function restorePlots(s){const out={};const valid=h=>h&&Number.isInteger(h.stage
  return out;}
 function gardenWaiting(){return harvestKinds.some(k=>!!state.gardenPlots[k]);}
 function derive(){if(state.step===10)state.waterRestored=true;state.source=state.waterRestored||state.step>=3;state.bassa=state.waterRestored||state.step>=5;state.jardi=state.waterRestored||state.step>=7;state.regat=state.waterRestored||state.step>=9;}
-try{const s=JSON.parse(localStorage.getItem(key)||(!production&&(localStorage.getItem(previousKey)||localStorage.getItem('mapa02-prova-aillada-v1')))||'null');if(s&&typeof s==='object'){state.node=Object.hasOwn(d.nodes,s.node)?s.node:'campament';state.step=Number.isInteger(s.step)&&s.step>=0&&s.step<story.length?s.step:0;state.revealed=s.revealed===true;state.pondStage=Number.isInteger(s.pondStage)&&s.pondStage>=0&&s.pondStage<=3?s.pondStage:0;state.pondPhase=['intro','observe','time','finish','done'].includes(s.pondPhase)?s.pondPhase:'intro';if(state.pondPhase==='finish'&&state.pondStage!==3)state.pondPhase='observe';if(state.pondPhase==='time'&&state.pondStage===3)state.pondPhase='observe';state.frogFound=s.frogFound===true;if(state.frogFound&&state.pondPhase==='done')state.pondStage=3;state.gardenStep=Number.isInteger(s.gardenStep)&&s.gardenStep>=0&&s.gardenStep<=14?s.gardenStep:0;state.gardenFound=s.gardenFound===true;state.flowerFound=s.flowerFound===true||state.gardenFound;state.gardenPlots=restorePlots(s);state.heroSeen=s.heroSeen===true;state.punxetIntroduced=s.punxetIntroduced===true;state.harvest=restoreHarvest(s.harvest);state.birdCare=restoreBirdCare(s.birdCare);state.flowerPicked=s.flowerPicked===true; if(state.gardenPlots.flor?.stage===3){state.flowerFound=true;state.flowerPicked=false;}if(state.harvest.flor>0)state.flowerFound=true;if(state.gardenFound)state.gardenStep=14;else if(state.gardenStep<9)state.gardenStep=state.flowerFound?9:0;state.nestStep=Number.isInteger(s.nestStep)&&s.nestStep>=0&&s.nestStep<=10?s.nestStep:0;state.nestCollected=Number.isInteger(s.nestCollected)&&s.nestCollected>=0&&s.nestCollected<=7?s.nestCollected:0;state.nestFound=s.nestFound===true;state.caveFound=s.caveFound===true;state.forestFound=s.forestFound===true;state.treasureFound=s.treasureFound===true;if(state.nestStep>=2)state.nestCollected=7;let oldWater=false;try{oldWater=JSON.parse(localStorage.getItem(production?'nostre-grans-expedicions-quadern-v1':'mapa05-quadern-aillat-v1')||'null')?.waterEver===true}catch{}state.waterRestored=s.waterRestored===true||s.step===10||oldWater;if(state.waterRestored)state.step=10;derive()}}catch{}
+try{const s=JSON.parse(localStorage.getItem(key)||(!production&&(localStorage.getItem(previousKey)||localStorage.getItem('mapa02-prova-aillada-v1')))||'null');if(s&&typeof s==='object'){state.node=Object.hasOwn(d.nodes,s.node)?s.node:'campament';state.step=Number.isInteger(s.step)&&s.step>=0&&s.step<story.length?s.step:0;state.revealed=s.revealed===true;state.pondStage=Number.isInteger(s.pondStage)&&s.pondStage>=0&&s.pondStage<=3?s.pondStage:0;state.pondPhase=['intro','observe','time','finish','done'].includes(s.pondPhase)?s.pondPhase:'intro';if(state.pondPhase==='finish'&&state.pondStage!==3)state.pondPhase='observe';if(state.pondPhase==='time'&&state.pondStage===3)state.pondPhase='observe';state.frogFound=s.frogFound===true;if(state.frogFound&&state.pondPhase==='done')state.pondStage=3;state.gardenStep=Number.isInteger(s.gardenStep)&&s.gardenStep>=0&&s.gardenStep<=14?s.gardenStep:0;state.gardenFound=s.gardenFound===true;state.flowerFound=s.flowerFound===true||state.gardenFound;state.gardenPlots=restorePlots(s);state.heroSeen=s.heroSeen===true;state.riberaFound=s.riberaFound===true;state.riberaShelter=state.riberaFound&&s.riberaShelter===true;state.punxetIntroduced=s.punxetIntroduced===true;state.harvest=restoreHarvest(s.harvest);state.birdCare=restoreBirdCare(s.birdCare);state.flowerPicked=s.flowerPicked===true; if(state.gardenPlots.flor?.stage===3){state.flowerFound=true;state.flowerPicked=false;}if(state.harvest.flor>0)state.flowerFound=true;if(state.gardenFound)state.gardenStep=14;else if(state.gardenStep<9)state.gardenStep=state.flowerFound?9:0;state.nestStep=Number.isInteger(s.nestStep)&&s.nestStep>=0&&s.nestStep<=10?s.nestStep:0;state.nestCollected=Number.isInteger(s.nestCollected)&&s.nestCollected>=0&&s.nestCollected<=7?s.nestCollected:0;state.nestFound=s.nestFound===true;state.caveFound=s.caveFound===true;state.forestFound=s.forestFound===true;state.treasureFound=s.treasureFound===true;if(state.nestStep>=2)state.nestCollected=7;let oldWater=false;try{oldWater=JSON.parse(localStorage.getItem(production?'nostre-grans-expedicions-quadern-v1':'mapa05-quadern-aillat-v1')||'null')?.waterEver===true}catch{}state.waterRestored=s.waterRestored===true||s.step===10||oldWater;if(state.waterRestored)state.step=10;derive()}}catch{}
 // The isolated prototype must not imply that progress is saved when storage is unavailable.
 const storageWarning=$('#storageWarning');let progressSaveFailed=false,journalSaveFailed=false;
 function storageStatus(){storageWarning.hidden=!(progressSaveFailed||journalSaveFailed);}
@@ -92,7 +92,7 @@ const costs=new Map([[start,0]]),prior=new Map(),queue=new Set([start]);while(qu
 function paint(){derive();for(const[k,v]of Object.entries(state))map.dataset[k]=String(v);map.dataset.replayingWater=String(mode==='water'&&replayStep!==null);map.dataset.step=String(storyStep());for(const k of ['source','bassa','jardi','regat'])map.dataset[k]=String(waterVisual(k));map.dataset.missionMode=mode==='water'?'aigua':mode==='reveal'?'secret':state.step===10?'feta':'viatge';if(!busy&&!travelSegment)place(points[state.node]);updateSpots();for(const k of ['source','bassa','jardi','regat']){const g=$(`[data-water-zone="${k}"]`);if(g){g.classList.toggle('done',waterVisual(k));g.classList.toggle('next',k===expectedWater());const h=g.querySelector('.hot');h.setAttribute('tabindex',k===expectedWater()?'0':'-1');h.setAttribute('aria-disabled',String(k!==expectedWater()));}}for(const k of ['bassa','jardi']){const flowing=waterVisual(k);$('#channel-'+k).classList.toggle('active',flowing);$('#gate-'+k).classList.toggle('open',flowing)}updatePondAccess();updateContext();}
 function showStory(){const q=current(),activeStory=mode==='water',manual=activeStory&&q.manual;$('#play').classList.toggle('story-active',activeStory);map.dataset.manual=String(!!manual);$('#cartela').hidden=!manual;$('#notice').hidden=!!manual;updateContext();$('#cartela').textContent=manual?q.line+'  ›':'';if(activeStory&&!manual)say(q.line);}
 function nextWaterStep(){if(replayStep!==null){replayStep++;}else{state.step++;derive();save();}}
-function advanceStory(){if(mode!=='water'||!current()?.manual)return;nextWaterStep();if(storyStep()===10){setMode('travel');say('JA TENIM AIGUA! LA VALL AMAGA TRES SÍMBOLS MÀGICS.');return}paint();showStory();}
+function advanceStory(){if(mode!=='water'||!current()?.manual)return;nextWaterStep();if(storyStep()===10){setMode('travel');say(state.frogFound?'JA TENIM AIGUA! LA VALL AMAGA TRES SÍMBOLS MÀGICS.':'JA TENIM AIGUA! QUÈ HI VIU A LA BASSA?');return}paint();showStory();}
 const spotGroups=new Map();
 const missionCueText={pending:'!',done:'✓',none:''};
 const zoneLabels={campament:'CAMPAMENT',pont:'CREUAR',bosc:'BOSC',cova:'COVA',cascada:'AIGUA',bassa:'BASSA',jardi:'JARDÍ',arbre:'NIU'};
@@ -124,25 +124,25 @@ addSpot($('#revealSpot'),'secret',d.water.secret.hit,'SECRET DEL CRISTALL',null)
 $('#pondClipPath').setAttribute('d',d.water.pondShape);for(const id of ['bassa','jardi'])el('path',{id:'channel-'+id,d:d.water[id].path,class:'channel'},$('#channels'));
 for(const [id,g]of Object.entries(d.water.gates)){const [x,y]=g.center,group=el('g',{id:'gate-'+id,transform:`translate(${x} ${y}) rotate(${g.angle})`,class:'gate'},$('#gates'));el('ellipse',{rx:25,ry:7,cy:8,fill:'#312919',opacity:'.36'},group);for(const n of [-1,1]){el('rect',{x:n*22-4,y:-21,width:8,height:37,rx:2,fill:'#80532c',stroke:'#49301d','stroke-width':2},group);el('path',{d:`M${n*22-2} -17 v27`,stroke:'#d5a26a','stroke-width':2},group)}const panel=el('g',{class:'gate-panel'},group);el('rect',{x:-20,y:-10,width:40,height:19,rx:3,fill:'#a8733f',stroke:'#5b3b25','stroke-width':2},panel);el('path',{d:'M-19 -3 H19 M-19 3 H19',stroke:'#583b26','stroke-width':1.4},panel);el('path',{d:'M-13 -8 L13 7',stroke:'#d6aa73','stroke-width':3},panel);el('circle',{cx:0,cy:-12,r:5,fill:'#e5b968',stroke:'#714822','stroke-width':2},panel);}
 for(const [x,y]of d.water.gardenPlots){const g=el('g',{transform:`translate(${x} ${y})`,class:'garden-spark'},$('#garden'));for(const [dx,dy]of [[0,-8],[-11,4],[12,7]])el('path',{d:`M${dx} ${dy-6} l2 4 4 2 -4 2 -2 4 -2 -4 -4 -2 4 -2Z`,fill:'#fff8ca',opacity:'.85'},g)}
-function cancel(keepLens=false){if(active){let id=active.id;active=null;try{if(map.hasPointerCapture(id))map.releasePointerCapture(id)}catch{}}$('#trace').setAttribute('points','');if(keepLens!==true)$('#lens').setAttribute('visibility','hidden')}
+function cancel(keepLens=false){if(active){let id=active.id;active=null;try{if(map.hasPointerCapture(id))map.releasePointerCapture(id)}catch{}}$('#trace').setAttribute('points','');if(keepLens!==true){$('#lens').setAttribute('visibility','hidden');$('#mapMagnified').setAttribute('visibility','hidden');}trailRender();}
 function stop(){epoch++;cancelAnimationFrame(frame);busy=false;map.dataset.busy='false';travelSegment=null;map.dataset.destination='';$('#lupa').disabled=false;$('#heroReaction').setAttribute('opacity','0');hero.style.opacity='1';place(points[state.node]);paint()}
 const instructions={travel:'ON ANEM? TOCA UN LLOC!',water:'TOCA LA CASCADA I SEGUEIX L’AIGUA!',reveal:'PASSA LA LUPA PER DAMUNT EL CRISTALL!'};
 function waterHint(){return current()?.line||story[10].line}
-function setMode(m){if(busy)return;cancel();const startWater=m==='water'&&mode!=='water';if(m!=='water')replayStep=null;stop();mode=m==='water'&&storyStep()===10?'travel':m;map.dataset.mode=mode;$('#lupa').setAttribute('aria-pressed',String(mode==='reveal'));$('#lupa').setAttribute('aria-label',mode==='reveal'?'DEIXA LA LUPA':'LUPA');paint();showStory();if(mode==='travel'){arrivalHint(state.node);nestMapHint()}else if(mode!=='water'){say(instructions[mode]);placeMapLens([Math.min(1490,Math.max(100,position[0]+110)),Math.min(790,Math.max(105,position[1]-100))]);}if(startWater&&mode==='water')sound.cue('aigua');}
+function setMode(m){if(busy)return;if(mode==='reveal'&&m!=='reveal')resetTrail();cancel();const startWater=m==='water'&&mode!=='water';if(m!=='water')replayStep=null;stop();mode=m==='water'&&storyStep()===10?'travel':m;map.dataset.mode=mode;$('#lupa').setAttribute('aria-pressed',String(mode==='reveal'));$('#lupa').setAttribute('aria-label',mode==='reveal'?'DEIXA LA LUPA':'LUPA');paint();showStory();if(mode==='travel'){arrivalHint(state.node);nestMapHint()}else if(mode!=='water'){say(trailAvailable()?trailHint():instructions[mode]);placeMapLens(trailAvailable()?trailFirst:[Math.min(1490,Math.max(100,position[0]+110)),Math.min(790,Math.max(105,position[1]-100))]);trailRender();}if(startWater&&mode==='water')sound.cue('aigua');}
 function walk(es,to,onArrival=null){if(!es.length)return;cancelAnimationFrame(frame);const token=++epoch;busy=true;map.dataset.busy='true';map.dataset.destination=to;$('#lupa').disabled=true;updatePondAccess();updateContext();say('ANEM '+toName[to]+'!');let i=0,passed=0;const total=es.reduce((n,e)=>n+e.len,0),speed=Math.max(.34,total/5500);let start=performance.now(),last=start,dist=0;const initialLift=displayLift;let cursor=0;for(let j=0;j<es.length;){if(!es[j].magic){cursor+=es[j++].len;continue}let end=j,span=0;while(end<es.length&&es[end].magic)span+=es[end++].len;for(let k=j;k<end;k++)Object.assign(es[k],{magicStart:cursor,magicLength:span});cursor+=span;j=end;}
 function finish(){if(token!==epoch)return;state.node=to;busy=false;travelSegment=null;map.dataset.busy='false';map.dataset.destination='';$('#lupa').disabled=false;place(points[to]);save();paint();say('JA SOM '+toName[to]+'!');arrivalHint(to);nestMapHint();if(onArrival&&mode==='travel'&&!busy&&!gathering()&&!$('#play').hidden)onArrival();}
 if(reduce()){finish();return}function move(t){if(token!==epoch)return;dist+=Math.max(0,Math.min(50,t-last))*speed;last=t;while(i<es.length-1&&dist-passed>=es[i].len){passed+=es[i].len;i++;if(es[i].magic!==es[i-1].magic||es[i-1].to==='pont')reactionAt=t;}let e=es[i],f=e.len?Math.min(1,Math.max(0,(dist-passed)/e.len)):1;travelSegment=e;const dx=e.b[0]-e.a[0];if(Math.abs(dx)>3)heading=dx<0?-1:1;const p=[e.a[0]+(e.b[0]-e.a[0])*f,e.a[1]+(e.b[1]-e.a[1])*f];const arc=e.magic?Math.sin(Math.PI*Math.min(1,Math.max(0,(dist-e.magicStart)/Math.max(1,e.magicLength))))*32:0;const ease=Math.min(1,(t-start)/140);const lift=initialLift*(1-ease)+arc*ease;const bob=e.magic?0:Math.abs(Math.sin(dist*.13))*3.5;place(p,{moving:true,lift,bob});$('#heroReaction').setAttribute('opacity',String(e.magic ? .8 : Math.max(0,1-(t-reactionAt)/550)));if(dist>=total){$('#heroReaction').setAttribute('opacity','0');finish();return}frame=requestAnimationFrame(move)}travelSegment=es[0];frame=requestAnimationFrame(move);}
 function arrivalLine(id){
  const count=clues().filter(Boolean).length;
  switch(id){
- case 'campament': return !state.waterRestored&&!allClues()?(state.step?'CONTINUEM LA MISSIÓ DE L’AIGUA?':'TENIM UNA MISSIÓ! LA BASSA TÉ SET!'):state.treasureFound?'JA HEM TROBAT LA MEDALLA!':allClues()?'JA TENIM ELS TRES SÍMBOLS! MIRA EL MAPA DAMUNT LA SOCA!':'LA VALL AMAGA TRES SÍMBOLS. ENS EN FALTEN '+(3-count)+'!';
+ case 'campament': return !state.waterRestored&&!allClues()?(state.step?'CONTINUEM LA MISSIÓ DE L’AIGUA?':'LA BASSA ÉS SECA. LI PORTEM AIGUA?'):state.treasureFound?'JA HEM TROBAT LA MEDALLA!':allClues()?'JA TENIM ELS TRES SÍMBOLS! MIRA EL MAPA DAMUNT LA SOCA!':'LA VALL AMAGA TRES SÍMBOLS. ENS EN FALTEN '+(3-count)+'!';
  case 'cascada':return !state.waterRestored?'D’AQUÍ VE L’AIGUA!':!state.revealed?'HI HA QUALQUE COSA QUE BRILLA!':'JA HEM TROBAT EL CRISTALL!';
  case 'bassa':return !state.bassa?'LA BASSA TÉ SET! PRIMER DUEM-HI AIGUA.':state.frogFound?'LA GRANOTA VIU A LA BASSA!':'QUÈ HI VIU DINS L’AIGUA?';
  case 'jardi':return !state.regat?'EL JARDÍ NECESSITA AIGUA!':gardenWaiting()?'LES PLANTES ENS ESPEREN!':'QUÈ SEMBREM AVUI?';
  case 'arbre':return state.nestFound?(state.birdCare.phase===1?'DUEM LLAVORS I AIGUA ALS OCELLS!':'EL NIU ÉS PLE DE VIDA!'):'L’OCELLET NECESSITA UN NIU!';
  case 'bosc':return state.forestFound?'JA HEM TROBAT LA FULLA!':'AGAFA LA LUPA I MIRA BÉ!';
  case 'cova':return state.caveFound?'JA HEM TROBAT EL SOL!':'QUÈ HI HA AMAGAT DINS LA COVA?';
- case 'pont':return 'EL PONT UNEIX LA VALL!';
+ case 'pont':return state.waterRestored&&!gathering()?(state.riberaFound?'PODEM TORNAR AL RACÓ DE LA FALGUERA.':'BRILLEN UNES PETJADES! PROVA LA LUPA.'):'EL PONT UNEIX LA VALL!';
  default:return 'ON ANEM? TOCA UN LLOC!';
  }
 }
@@ -152,11 +152,11 @@ function waterAction(id){if(mode!=='water'||!expectedWater()||id!==expectedWater
 function reveal(){if(mode!=='reveal')return;if(state.revealed){setMode('travel');return}state.revealed=true;save();paint();setMode('travel');say(clueMessage('EL CRISTALL'))}
 function coords(e){let p=map.createSVGPoint();p.x=e.clientX;p.y=e.clientY;let q=p.matrixTransform(map.getScreenCTM().inverse());return[q.x,q.y]}
 const inside=(p,r)=>p[0]>=r[0]&&p[0]<=r[0]+r[2]&&p[1]>=r[1]&&p[1]<=r[1]+r[3];
-function placeMapLens(p){$('#lens').setAttribute('transform',`translate(${p[0]} ${p[1]})`);$('#lens').setAttribute('visibility','visible');}
-function sample(p){if(!active)return;if(mode==='water'){const expected=active.expected;if(expected&&inside(p,waterBoxes[expected]))active.hit=true;}if(mode==='reveal'){placeMapLens(p);if(inside(p,d.water.secret.hit))active.hit=true;}}
+function placeMapLens(p){trailLensPoint=p;$('#mapOpticCircle').setAttribute('cx',p[0]);$('#mapOpticCircle').setAttribute('cy',p[1]);$('#mapZoom').setAttribute('transform',`translate(${p[0]} ${p[1]}) scale(1.48) translate(${-p[0]} ${-p[1]})`);$('#mapMagnified').setAttribute('visibility','visible');$('#lens').setAttribute('transform',`translate(${p[0]} ${p[1]})`);$('#lens').setAttribute('visibility','visible');}
+function sample(p){if(!active)return;if(mode==='water'){const expected=active.expected;if(expected&&inside(p,waterBoxes[expected]))active.hit=true;}if(mode==='reveal'){placeMapLens(p);if(inside(p,d.water.secret.hit))active.hit=true;if(active.trail){sampleTrail(p,active.trail);trailRender(active.trail);}}}
 function sampleTo(e){const p=coords(e),old=active.last,n=Math.max(1,Math.ceil(distance(p,old)/12));for(let i=1;i<=n;i++)sample([old[0]+(p[0]-old[0])*i/n,old[1]+(p[1]-old[1])*i/n]);active.last=p}
-map.addEventListener('pointerdown',e=>{if(mode==='travel'||busy||active||e.button!==0||(mode==='water'&&!expectedWater()))return;const p=coords(e);e.preventDefault();active={id:e.pointerId,last:p,expected:expectedWater(),hit:false};map.setPointerCapture(e.pointerId);sample(p)});
-map.addEventListener('pointermove',e=>{if(active?.id===e.pointerId)sampleTo(e)});map.addEventListener('pointerup',e=>{if(active?.id!==e.pointerId)return;sampleTo(e);const a=active;cancel(mode==='reveal');if(mode==='water'){if(a.hit)waterAction(a.expected);else if(!current()?.manual)say(waterHint())}else if(mode==='reveal'){if(a.hit){reveal()}else say(instructions.reveal)}});
+map.addEventListener('pointerdown',e=>{if(mode==='travel'||busy||active||e.button!==0||(mode==='water'&&!expectedWater()))return;const p=coords(e);e.preventDefault();active={id:e.pointerId,last:p,expected:expectedWater(),hit:false,trail:mode==='reveal'&&trailAvailable()?{...trailProgress}:null};map.setPointerCapture(e.pointerId);sample(p)});
+map.addEventListener('pointermove',e=>{if(active?.id===e.pointerId)sampleTo(e)});map.addEventListener('pointerup',e=>{if(active?.id!==e.pointerId)return;sampleTo(e);const a=active;cancel(mode==='reveal');if(mode==='water'){if(a.hit)waterAction(a.expected);else if(!current()?.manual)say(waterHint())}else if(mode==='reveal'){if(a.hit){reveal()}else if(a.trail)finishTrail(a.trail);else say(instructions.reveal)}});
 for(const name of ['pointercancel','lostpointercapture'])map.addEventListener(name,e=>{if(active?.id===e.pointerId)cancel(mode==='reveal')});window.addEventListener('blur',()=>cancel(mode==='reveal'));document.addEventListener('visibilitychange',()=>{if(document.hidden)cancel(mode==='reveal')});
 $('#lupa').addEventListener('click',()=>setMode(mode==='reveal'?'travel':'reveal'));if(new URLSearchParams(location.search).has('debug'))$('#debug').hidden=false;$('#mission').addEventListener('click',()=>{if(mode==='travel'&&!busy&&!state.waterRestored&&['campament','cascada'].includes(state.node))setMode('water')});$('#crystalEnter').addEventListener('click',()=>{if(mode==='travel'&&!busy&&state.node==='cascada'&&!state.revealed)setMode('reveal')});$('#cartela').addEventListener('click',advanceStory);$('#pause').addEventListener('click',()=>setMode('travel'));$('#replay').addEventListener('click',()=>{if(busy||mode!=='travel'||state.node!=='cascada'||!state.waterRestored||!state.revealed)return;replayStep=0;setMode('water')});$('#debug').addEventListener('click',()=>{let on=map.classList.toggle('debug');$('#debug').setAttribute('aria-pressed',String(on))});$('#back').addEventListener('click',()=>{sound.leave();cancel();replayStep=null;stop();if(embedded){hostMessage('exit');return}$('#play').hidden=true;$('#entry').hidden=false});$('#enter').addEventListener('click',()=>{$('#entry').hidden=true;$('#play').hidden=false;setMode('travel');sound.enter()});
 
@@ -368,10 +368,25 @@ const foundKey=id=>id==='cova'?'caveFound':id==='bosc'?'forestFound':'treasureFo
 function clueMessage(name){const n=clues().filter(Boolean).length;return 'HAS TROBAT '+name+'! · '+n+'/3 PISTES. '+(n===3?'TORNEM AL CAMPAMENT A CERCAR EL TRESOR!':n===2?'NOMÉS EN FALTA UN PER TROBAR EL TRESOR!':'ENS EN FALTEN DOS PER TROBAR EL TRESOR!');}
 let missionSignature='',missionAcknowledged=false;
 function acknowledgeMission(id){const b=$('#'+id);if(!b.hidden&&b.classList.contains('mission-pending')){missionAcknowledged=true;b.classList.remove('mission-pending');}}
+// MAPA-AIGUA01: one existing entry button, positioned from the illustrated scene.
+function placePondArrival(){
+ const transform=map.getScreenCTM();if(!transform)return;
+ const [x,y,w]=d.nodes.bassa.hit,p=map.createSVGPoint();
+ p.x=x+w/2;p.y=y-24;
+ const q=p.matrixTransform(transform), b=$('#pondEnter');
+ b.style.setProperty('--bassa-x',Math.min(innerWidth-84,Math.max(84,q.x))+'px');
+ b.style.setProperty('--bassa-y',Math.max(75,q.y)+'px');
+ b.dataset.bassaArribada='true';
+}
+window.addEventListener('resize',()=>{if($('#pondEnter').dataset.bassaArribada)placePondArrival()});
 function updateContext(){
  const sig=[state.node,mode,busy,$('#play').hidden].join(':');if(sig!==missionSignature){missionSignature=sig;missionAcknowledged=false;}
 
- const ids=['mission','pondEnter','gardenEnter','nestEnter','secretEnter','crystalEnter','replay','pause'];
+ delete $('#pondEnter').dataset.bassaArribada;
+ map.dataset.bassaArribada=String(mode==='travel'&&!busy&&state.node==='bassa'&&state.bassa&&!state.frogFound&&!gathering()&&!$('#play').hidden);
+ map.dataset.aiguaInici=String(mode==='travel'&&!busy&&state.node==='campament'&&state.step===0&&!state.waterRestored&&!gathering());
+ trailRender();
+ const ids=['mission','pondEnter','gardenEnter','nestEnter','secretEnter','crystalEnter','replay','pause','trailEnter'];
  for(const id of ids){const b=$('#'+id);b.hidden=true;b.classList.remove('mission-pending');b.disabled=false;}
  const on=mode==='travel'&&!busy&&!$('#play').hidden;
  const n=clues().filter(Boolean).length, counter=$('#clueProgress');counter.hidden=mode!=='travel'||$('#play').hidden;counter.disabled=!on||gathering();$('#clueCount').textContent=state.treasureFound?'TRESOR TROBAT!':n+'/3 PISTES';
@@ -380,10 +395,14 @@ function updateContext(){
  if(mode==='water'){show('pause','← EXPLORA',false);return}if(mode==='reveal'){return}if(!on)return;
  const id=state.node;
  if(gathering()){if(id==='arbre'&&nestCount()===3&&nestReady)show('nestEnter','DU LES RAMETES',true);return}
- if((id==='campament'&&!allClues()||id==='cascada')&&!state.waterRestored){show('mission',state.step?'CONTINUAR EXPEDICIÓ':id==='campament'?'EXPEDICIÓ':'RECUPERA L’AIGUA',true);return}
+ if((id==='campament'&&!allClues()||id==='cascada')&&!state.waterRestored){show('mission',state.step?'CONTINUA PORTANT AIGUA':'DU AIGUA A LA BASSA',true);return}
  if(id==='cascada'){if(!state.revealed)show('crystalEnter','CERCA EL CRISTALL',true);else if(state.waterRestored)show('replay',state.step===10?'UN ALTRE COP?':'CONTINUAR LA MISSIÓ',false);return}
- if(id==='bassa'&&state.bassa)show('pondEnter',state.frogFound?'VISITA LA BASSA':'EXPLORA LA BASSA',!state.frogFound);
+ if(id==='bassa'&&state.bassa){
+  show('pondEnter',state.frogFound?'VISITA LA BASSA':'MIRA LA BASSA',!state.frogFound);
+  if(!state.frogFound)placePondArrival();
+ }
  else if(id==='jardi'&&state.regat)show('gardenEnter','VISITA EL JARDÍ',gardenWaiting()||!state.flowerFound);
+ else if(id==='pont'&&trailAvailable()&&state.riberaFound)show('trailEnter','VISITA EL RACÓ',false);
  else if(id==='arbre'&&nestReady)show('nestEnter',state.nestFound?'VISITA EL NIU':'UN NIU PER FER',!state.nestFound);
  else if(id==='bosc')show('secretEnter',state.forestFound?'MIRA LA FULLA':'CERCA EL SECRET',!state.forestFound);
  else if(id==='cova')show('secretEnter',state.caveFound?'MIRA EL SOL':'EXPLORA LA COVA',!state.caveFound);
@@ -483,6 +502,189 @@ async function openCamp(room){if(!mapBagAvailable()||state.node!=='campament'||!
  campHit('door',{points:door},'SORTIR DE LA CASETA',closeCamp);}campMessage();$('#play').hidden=true;campScene.hidden=false;sound.cue(room==='caseta'?'porta':'tenda');}
 function closeCamp(){if(campScene.hidden||bag.open||campExitLocked())return;campLoad++;campScene.hidden=true;campRoom=null;$('#play').hidden=false;setMode('travel');if(state.birdCare.phase===1)say('ANEM A L’ARBRE GRAN!');}
 bindSecretButton('#campBack',closeCamp);bindSecretButton('#campTalk',()=>{if(campRoom!=='caseta'||campScene.hidden)return;const action=$('#campTalk').dataset.care;if(action==='intro'){state.punxetIntroduced=true;campSpeech=1;save();campMessage();return;}if(action==='start'&&state.birdCare.phase===0&&hasCropHarvest()){state.birdCare={phase:1,filled:0};save();campMessage();greetHelper();return;}if(action==='finish'&&state.birdCare.phase===2){campFarewell=true;campSpeech=2;campMessage();greetHelper();return;}if(action==='farewell'&&campFarewell&&state.birdCare.phase===2){state.birdCare.phase=3;save();campMessage();greetHelper();return;}if(campSpeech<2&&!action){campSpeech++;campMessage();greetHelper()}});
+/* MAPA-PETJADES01: optional exploration at the bridge. Only the nook discovery is saved. */
+const trailPaths={
+ splash:[[944,616],[915,672]],
+ hide:[[996,537],[1053,505],[1120,495]]
+};
+const trailFirst=[940,554];
+let trailProgress={start:false,splash:0,hide:0}, trailNote='', bubbleTimer=0, riberaPending=false, trailLensPoint=null;
+const riberaScene=$('#riberaScene'), trailEnter=$('#trailEnter'), trailLayer=$('#trailLayer');
+function trailAvailable(){return state.node==='pont'&&state.waterRestored&&!gathering()&&!busy&&!$('#play').hidden;}
+function trailFoot(p,angle,kind){
+ const g=el('g',{class:'trail-foot',transform:`translate(${p[0]} ${p[1]}) rotate(${angle})`,'data-kind':kind},trailLayer);
+ const wet=el('g',{class:'trail-ink','aria-hidden':'true','pointer-events':'none'},g);
+ const print='M-11 -3C-15 -8-12-17-7-17C-2-17 1-12 0-7C-1-2-6 2-11-3Z M-13 6C-16 3-13-1-9 1C-5 3-2 7-5 10C-8 13-12 10-13 6Z M-3 13C-6 11-2 6 1 7C5 9 5 13 3 15C0 17-2 16-3 13Z M2 3C0-1 2-7 6-7C11-7 13-2 11 3C9 7 5 7 2 3Z';
+ for(const [x,y,a,k] of [[-11,6,-14,.78],[11,-7,14,.91]]){
+  const pair=el('g',{transform:`translate(${x} ${y}) rotate(${a}) scale(${k})`},wet);
+  el('path',{d:print,class:'trail-shapes'},pair);
+  el('path',{d:'M-10 -10Q-9-13-7-13 M4-4Q8-6 9-2 M-11 5l3 2',class:'trail-wet-lines'},pair);
+ }
+ el('circle',{r:24,class:'trail-cue','pointer-events':'none'},g);
+ const key=el('circle',{r:33,tabindex:-1,role:'button',fill:'transparent','pointer-events':'none',class:'trail-key'},g);
+ key.addEventListener('keydown',e=>{
+  if(!['Enter',' '].includes(e.key)||e.repeat||key.getAttribute('tabindex')!=='0'||mode!=='reveal'||!trailAvailable())return;
+  e.preventDefault(); const next={...trailProgress};placeMapLens(p);sampleTrail(p,next);finishTrail(next);
+ });
+ return {g,key,p};
+}
+const forkArt=trailFoot(trailFirst,-28,'start');
+const trailArts={
+ splash:trailPaths.splash.map((p,i)=>trailFoot(p,24+i*12,'splash')),
+ hide:trailPaths.hide.map((p,i)=>trailFoot(p,-46+i*9,'hide'))
+};
+const trailNestMark=el('g',{transform:'translate(1120 495)','aria-hidden':'true','pointer-events':'none',class:'trail-nest-mark'},trailLayer);
+el('path',{d:'M-14 3Q-7-17 15-17Q19 3 3 9Q-3 12-14 3Z',fill:'#8eac55',stroke:'#fff0a8','stroke-width':2.5},trailNestMark);
+el('path',{d:'M-9 5Q2 -2 12 -13',fill:'none',stroke:'#f6efb5','stroke-width':1.7},trailNestMark);
+const bubble=el('g',{transform:'translate(915 672)',class:'trail-bubbles','aria-hidden':'true','pointer-events':'none'},trailLayer);
+for(const [x,y,r] of [[-11,4,5],[1,-4,8],[13,4,4]])el('circle',{cx:x,cy:y,r},bubble);
+function trailRender(progress=trailProgress){
+ const here=trailAvailable(), searching=here&&mode==='reveal', walking=here&&mode==='travel';
+ trailLayer.dataset.searching=String(searching);
+ trailLayer.dataset.here=String(here);
+ function paintFoot(art,look,label){
+  art.g.dataset.look=look;
+  art.g.dataset.lit=String(!!(searching&&trailLensPoint&&distance(art.p,trailLensPoint)<=72));
+  art.key.setAttribute('tabindex',look==='next'&&searching?'0':'-1');
+  art.key.setAttribute('aria-label',label);
+  art.key.setAttribute('aria-hidden',String(look!=='next'||!searching));
+ }
+ paintFoot(forkArt,searching?(progress.start?'seen':'next'):walking&&!state.riberaFound?'seed':'hide','MIRA LA PRIMERA PETJADA');
+ for(const k of Object.keys(trailPaths))trailArts[k].forEach((art,i)=>paintFoot(art,!searching||!progress.start?'hide':i<progress[k]?'seen':i===progress[k]?'next':'hide',k==='splash'?'SEGUEIX EL RASTRE CAP A L’AIGUA':'SEGUEIX EL RASTRE CAP A LA FALGUERA'));
+ trailNestMark.style.display=walking&&state.riberaFound?'':'none';
+}
+function resetTrail(){
+ trailProgress={start:false,splash:0,hide:0};trailNote='';trailLensPoint=null;
+ clearTimeout(bubbleTimer);bubble.classList.remove('pop');
+}
+function sampleTrail(p,progress){
+ if(!progress||!trailAvailable())return;
+ if(!progress.start){
+  if(distance(p,trailFirst)<=34)progress.start=true;
+  return;
+ }
+ for(const k of Object.keys(trailPaths)){
+  const next=trailPaths[k][progress[k]];
+  if(next&&distance(p,next)<=34)progress[k]++;
+ }
+}
+function trailHint(){
+ if(trailNote)return trailNote;
+ return trailProgress.start?'DOS RASTRES! SEGUEIX-NE UN AMB LA LUPA.':'TOCA LA PRIMERA PETJADA DINS LA LUPA!';
+}
+function finishTrail(progress){
+ if(!progress||!trailAvailable())return;
+ const splash=progress.splash===trailPaths.splash.length&&progress.splash>trailProgress.splash;
+ const hide=progress.hide===trailPaths.hide.length&&progress.hide>trailProgress.hide;
+ trailProgress=progress;
+ if(splash){bubble.classList.remove('pop');void bubble.getBoundingClientRect();bubble.classList.add('pop');clearTimeout(bubbleTimer);bubbleTimer=setTimeout(()=>bubble.classList.remove('pop'),1250);sound.cue('aigua');}
+ if(hide){if(!state.riberaFound){state.riberaFound=true;save();map.dataset.riberaFound='true';}trailNote='UN RACÓ AMAGAT! DEIXA LA LUPA PER ACOSTAR-T’HI.';}
+ else if(splash&&!trailNote)trailNote='PLOP! AQUEST RASTRE ACABA A L’AIGUA. SEGUEIX L’ALTRE.';
+ trailRender();say(trailHint());
+}
+const riberaBg='imagenes/mapa-expedicions/mapa-ribera-petjades.webp', riberaAnimal='imagenes/mapa-expedicions/mapa-caragol-ribera.webp';
+function previewArt(p){return window.MAPA_PRIVATE_ART?.[p]||p;}
+async function openRibera(){
+ if(mode!=='travel'||!trailAvailable()||!state.riberaFound||!riberaScene.hidden||riberaPending)return;
+ const token=epoch;riberaPending=true;
+ trailEnter.disabled=true;const originalLabel=trailEnter.textContent;trailEnter.textContent='OBRINT EL RACÓ…';
+ const images=await Promise.all([riberaBg,riberaAnimal,coverArt].map(p=>originalAsset(previewArt(p))));
+ riberaPending=false;
+ trailEnter.disabled=false;trailEnter.textContent=originalLabel;
+ if(token!==epoch||!trailAvailable()||mode!=='travel'||!riberaScene.hidden)return;
+ if(images.some(ok=>!ok)){say('NO PUC OBRIR EL RACÓ. TORNA-HO A PROVAR.');return;}
+ stop();cancel();$('#play').hidden=true;riberaScene.hidden=false;
+ $('#riberaBase').setAttribute('href',previewArt(riberaBg));
+ $('#riberaSnail').setAttribute('href',previewArt(riberaAnimal));
+ $('#refugiFullaArt').setAttribute('href',previewArt(coverArt));
+ showRiberaPhase(state.riberaShelter?'home':'leaf',true);
+}
+function closeRibera(){
+ if(riberaScene.hidden)return;releaseCover(false);riberaScene.hidden=true;$('#play').hidden=false;setMode('travel');
+}
+/* PETJADES R2: a practical little shelter. No new inventory or level. */
+const coverArt='imagenes/mapa-expedicions/mapa-fulla-refugi.webp';
+const coverStart=[871,712], coverEnd=[1175,609];
+const coverProp=$('#refugiFulla'), coverHit=$('#refugiFullaHit'), shadeHit=$('#refugiPedresHit'), riverView=$('#riberaView');
+let coverGesture=null;
+function coverAt(p){coverProp.setAttribute('transform',`translate(${p[0]} ${p[1]})`);}
+function showRiberaPhase(phase,focus=false,celebrate=false){
+ riberaScene.dataset.phase=phase;
+ riberaScene.dataset.celebrate=String(celebrate);
+ const controls={leaf:['riberaLeafHit'],snail:['refugiFullaHit','riberaSnailHit'],carry:['refugiFullaHit','refugiPedresHit'],home:['riberaSnailHit']};
+ for(const id of ['riberaLeafHit','riberaSnailHit','refugiFullaHit','refugiPedresHit']){
+  const enabled=controls[phase].includes(id), item=$('#'+id);
+  item.setAttribute('tabindex',enabled?'0':'-1');item.setAttribute('aria-hidden',String(!enabled));
+ }
+ $('#riberaStatus').textContent={
+  leaf:'HI HA ALGÚ SOTA LA FULLA GROGA! TOCA-LA.',
+  snail:'FEM OMBRA AL CARAGOL? AGAFA LA FULLA PETITA.',
+  carry:'POSA LA FULLA DAMUNT LES DUES PEDRES.',
+  home:celebrate?'JA TÉ OMBRA! MIRA COM S’ACOSTA AL REFUGI.':'EL CARAGOL ENCARA TÉ EL SEU REFUGI.'
+ }[phase];
+ coverAt(phase==='home'?[1183,570]:coverStart);
+ if(focus&&!document.documentElement.hasAttribute('data-mapa-pointer')){
+  const id=phase==='carry'?'refugiPedresHit':controls[phase][0];
+  $('#'+id).focus();
+ }
+}
+function completeCover(){
+ if(riberaScene.hidden||riberaScene.dataset.phase!=='carry'||state.riberaShelter)return;
+ state.riberaShelter=true;save();map.dataset.riberaShelter='true';
+ showRiberaPhase('home',true,true);
+ sound.cue('bosc');
+}
+function pickCover(){
+ if(riberaScene.hidden||riberaScene.dataset.phase!=='snail')return;
+ showRiberaPhase('carry',true);
+}
+function riverCoords(e){
+ const p=riverView.createSVGPoint();p.x=e.clientX;p.y=e.clientY;
+ const q=p.matrixTransform(riverView.getScreenCTM().inverse());
+ return [q.x,q.y];
+}
+function releaseCover(commit,p=null){
+ if(!coverGesture)return;
+ const g=coverGesture;coverGesture=null;
+ try{if(coverHit.hasPointerCapture(g.id))coverHit.releasePointerCapture(g.id)}catch{}
+ delete riberaScene.dataset.dragging;
+ if(commit&&p&&distance(p,coverEnd)<102){completeCover();return;}
+ coverAt(coverStart);
+ if(!commit&&!riberaScene.hidden&&riberaScene.dataset.phase==='carry')showRiberaPhase('snail');
+}
+coverHit.addEventListener('pointerdown',e=>{
+ if(e.button!==0||coverGesture||!['snail','carry'].includes(riberaScene.dataset.phase))return;
+ e.preventDefault();pickCover();
+ coverGesture={id:e.pointerId};
+ coverHit.setPointerCapture(e.pointerId);
+});
+coverHit.addEventListener('pointermove',e=>{
+ if(coverGesture?.id!==e.pointerId)return;
+ const p=riverCoords(e);
+ if(distance(p,coverStart)>16||riberaScene.dataset.dragging==='true'){
+  riberaScene.dataset.dragging='true';coverAt([Math.max(120,Math.min(1480,p[0])),Math.max(105,Math.min(805,p[1]))]);
+ }
+});
+coverHit.addEventListener('pointerup',e=>{if(coverGesture?.id===e.pointerId)releaseCover(true,riverCoords(e));});
+for(const evt of ['pointercancel','lostpointercapture'])coverHit.addEventListener(evt,e=>{if(coverGesture?.id===e.pointerId)releaseCover(false);});
+window.addEventListener('blur',()=>releaseCover(false));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseCover(false)});
+coverHit.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)&&!e.repeat){e.preventDefault();if(riberaScene.dataset.phase==='snail')pickCover();else if(riberaScene.dataset.phase==='carry')shadeHit.focus();}});
+shadeHit.addEventListener('click',completeCover);
+shadeHit.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)&&!e.repeat){e.preventDefault();completeCover();}});
+function riberaTap(){
+ if(riberaScene.hidden)return;
+ if(riberaScene.dataset.phase==='leaf'){showRiberaPhase('snail',true);return;}
+ if(!['snail','home'].includes(riberaScene.dataset.phase))return;
+ const actor=$('#riberaSnailActor');actor.classList.remove('hello');void actor.getBoundingClientRect();actor.classList.add('hello');
+ if(state.riberaShelter){riberaScene.dataset.celebrate='false';$('#riberaStatus').textContent='HOLA, CARAGOL! EL TEU RACÓ TÉ OMBRA.';}
+}
+trailEnter.addEventListener('click',openRibera);$('#riberaBack').addEventListener('click',closeRibera);
+for(const id of ['riberaLeafHit','riberaSnailHit']){
+ const target=$('#'+id);target.addEventListener('click',riberaTap);
+ target.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)&&!e.repeat){e.preventDefault();riberaTap();}});
+}
+
 $('#lupaIcon').src=d.lensAsset;for(const id of ['mission','pondEnter','gardenEnter','nestEnter','crystalEnter'])$('#'+id).addEventListener('click',()=>acknowledgeMission(id),true);
 
 try{const probe=production?'nostre-grans-expedicions-prova-storage':'mapa06-prova-storage';localStorage.setItem(probe,'1');localStorage.removeItem?.(probe);}catch{progressSaveFailed=true;storageStatus();}for(const path of [...Object.values(d.sceneArtFuture),...Object.values(d.emblems),d.lensAsset])originalAsset(path);$('#loading').hidden=true;$('#play').hidden=false;setMode('travel');refreshFrogMap();refreshGardenMap();map.dataset.ready='true';showHeroIntro();sound.init();hostMessage('ready');

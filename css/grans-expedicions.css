@@ -274,3 +274,125 @@
 #campBack:disabled{opacity:.45;cursor:default}
 #journalScene{grid-template-rows:auto minmax(0,1fr)}
 #journalScene .journal-tabs{display:none!important}
+
+/* MAPA-AIGUA01: guide the first visit without altering the map's touch targets. */
+#map[data-aigua-inici="true"] #spots [data-zone][data-mission=pending] .ring {
+ animation:none;stroke-width:3;opacity:.82;
+}
+#map[data-mode=water] #waterSpots .water-hit.next .ring {
+ stroke:#fff3bd;stroke-width:5;r:21px;
+ filter:drop-shadow(0 1px 3px #553208) drop-shadow(0 0 7px #fbc14b);
+}
+#map[data-mode=water] #waterSpots .water-hit.next .marker {
+ fill:#ffeb9e;stroke:#815223;stroke-width:2.4;r:7px;opacity:1;
+}
+#map[data-mode=travel][data-bassa-arribada="true"] #spots [data-zone=bassa] .zoneLabel{display:none}
+#pondEnter[data-bassa-arribada]{
+ position:fixed;left:var(--bassa-x);top:var(--bassa-y);
+ transform:translate(-50%,-50%);z-index:5;pointer-events:auto;
+ min-height:44px;min-width:132px;padding:8px 13px;
+ font-size:clamp(14px,1.55vw,19px);white-space:nowrap;animation:none;
+ color:#402718;border:2px solid #fff3bd;
+ box-shadow:0 2px 6px #372511b3;
+}
+#pondEnter[data-bassa-arribada]::after {
+ content:"";position:absolute;left:50%;bottom:-8px;width:10px;height:10px;
+ background:#f6cb73;border-right:2px solid #fff3bd;border-bottom:2px solid #fff3bd;
+ transform:translateX(-50%) rotate(45deg);pointer-events:none;
+}
+@media(prefers-reduced-motion:reduce){
+ #map[data-mode=water] #waterSpots .water-hit.next .ring{animation:none}
+}
+
+/* MAPA-PETJADES01: pale wet marks and one quiet room, not new global UI. */
+#trailLayer .trail-foot[data-look=hide] { display:none }
+#trailLayer .trail-key:focus-visible { stroke:#fff4bb;stroke-width:3;stroke-dasharray:5 5;outline:none }
+#trailLayer .trail-shapes { fill:#f7d795;fill-opacity:.98;stroke:#513928;stroke-width:2.5 }
+#trailLayer .trail-wet-lines { fill:none;stroke:#dbeed9;stroke-width:1.8;stroke-linecap:round }
+#trailLayer .trail-foot[data-look=seen] .trail-ink { opacity:.63 }
+#trailLayer .trail-cue { fill:none;stroke:#fff1b1;stroke-width:2.5;stroke-dasharray:3 5;opacity:0;filter:drop-shadow(0 1px 2px #402710) }
+#trailLayer .trail-foot[data-look=next] .trail-cue { opacity:.86 }
+#trailLayer .trail-foot[data-look=seed] .trail-cue { r:17px;opacity:.72 }
+#trailLayer .trail-foot[data-look=seed] .trail-ink { transform:scale(.72);opacity:.96 }
+#trailLayer .trail-foot[data-look=next][data-lit=false] .trail-ink { opacity:.22 }
+#trailLayer .trail-foot[data-look=next] .trail-ink { filter:drop-shadow(0 0 4px #fff0a788) }
+#trailLayer .trail-nest-mark { filter:drop-shadow(0 2px 2px #3e291d) }
+#trailLayer .trail-bubbles { opacity:0 }
+#trailLayer .trail-bubbles circle { fill:#c6ffff;fill-opacity:.25;stroke:#dbffff;stroke-width:2.4 }
+#trailLayer[data-searching=true] .trail-bubbles.pop { opacity:1;animation:riberaBubble 1.15s ease-out both }
+@keyframes riberaBubble {
+ 0% { opacity:0;transform:translate(915px,675px) scale(.5) }
+ 22% { opacity:1;transform:translate(915px,669px) scale(1) }
+ 78% { opacity:.8 }
+ 100% { opacity:0;transform:translate(916px,640px) scale(1.22) }
+}
+#riberaScene { position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;background:#272034 }
+#riberaScene[hidden] { display:none!important }
+#riberaView { width:min(100vw,calc(100dvh * 16 / 9));height:auto;max-height:100dvh;aspect-ratio:16/9;display:block;touch-action:manipulation;user-select:none;overflow:hidden }
+#riberaView image,#riberaView ellipse { pointer-events:none;user-select:none }
+#riberaView rect { outline:none;cursor:pointer;-webkit-tap-highlight-color:transparent }
+:root:not([data-mapa-pointer]) #riberaView rect:focus-visible { stroke:#fff7c0;stroke-width:4;stroke-dasharray:7 6 }
+#riberaScene .pond-top { justify-content:flex-start }
+#riberaStatus { background:#fff0cf;border:2px solid #c49a50;border-radius:14px;padding:8px 14px;font-weight:bold;text-align:center;font-size:clamp(14px,2vw,21px);max-width:90%;box-shadow:0 2px 7px #38271888 }
+#riberaScene[data-phase=leaf] #riberaSnailActor,#riberaScene[data-phase=leaf] #riberaSnailHit,#riberaScene[data-phase=snail] #riberaLeafHit,#riberaScene[data-phase=snail] #riberaLeafCue { visibility:hidden;pointer-events:none }
+#riberaLeafCue { fill:#ffeb971c;stroke:#fff4c0;stroke-width:3.5;stroke-dasharray:8 7;filter:drop-shadow(0 1px 3px #60371d);animation:riberaBreath 2s ease-in-out infinite }
+@keyframes riberaBreath { 0%,100% {stroke-opacity:.55} 50% {stroke-opacity:1} }
+#riberaSnailActor { transform-origin:1040px 629px;transform-box:view-box }
+#riberaScene[data-phase=snail] #riberaSnailActor { animation:riberaEmerge .85s cubic-bezier(.15,.55,.3,1) both }
+#riberaScene[data-phase=snail] #riberaSnailActor.hello { animation:riberaHello .55s ease-out }
+@keyframes riberaEmerge {
+ from { opacity:0;transform:translate(61px,8px) scale(.85) }
+ to { opacity:1;transform:translate(0,0) scale(1) }
+}
+@keyframes riberaHello { 35% { transform:rotate(-6deg) translate(0,-5px) } 68% { transform:rotate(3deg) } }
+@media(prefers-reduced-motion:reduce) {
+ #trailLayer[data-searching=true] .trail-bubbles.pop { animation:none;opacity:1 }
+ #riberaLeafCue,#riberaSnailActor { animation:none!important }
+}
+
+/* PETJADES R2: registered 1.48× lens and two legible kinds of wet tracks. */
+#mapMagnified{pointer-events:none}
+#trailLayer .trail-shapes{fill:#4b3726;fill-opacity:.9;stroke:#e6c18a;stroke-width:2.4}
+#trailLayer [data-kind=splash] .trail-shapes{fill:#2e5360;stroke:#d9f1d9;stroke-width:2.6}
+#trailLayer [data-kind=hide] .trail-shapes{fill:#5e4d27;stroke:#f6dfa1;stroke-width:2.6}
+#trailLayer .trail-wet-lines{stroke:#fff1c8;stroke-width:1.55;opacity:.87}
+#trailLayer .trail-foot[data-look=next] .trail-cue{stroke:#f9eda6;stroke-dasharray:3 7;stroke-width:2.3;opacity:.86}
+#trailLayer .trail-foot[data-look=next][data-lit=true] .trail-ink{filter:drop-shadow(0 1px 3px #201409)}
+#trailLayer .trail-foot[data-look=next][data-lit=false] .trail-ink{opacity:.55}
+#trailLayer .trail-foot[data-look=seed] .trail-ink{transform:scale(.88)}
+#trailLayer .trail-foot[data-look=seed] .trail-cue{r:20px;opacity:.76;animation:riberaBreath 2s ease-in-out infinite}
+
+#riberaView{touch-action:none}
+#riberaScene:not([data-phase=leaf]) #riberaLeafHit,
+#riberaScene:not([data-phase=leaf]) #riberaLeafCue,
+#riberaScene[data-phase=carry] #riberaSnailHit,
+#riberaScene[data-phase=leaf] #refugiPedres,
+#riberaScene[data-phase=leaf] #refugiFulla,
+#riberaScene:not([data-phase=snail]) #refugiOrigenCue,
+#riberaScene:not([data-phase=carry]) #refugiDestiCue,
+#riberaScene:not([data-phase=carry]) #refugiPedresHit,
+#riberaScene[data-phase=leaf] #refugiFullaHit,
+#riberaScene[data-phase=home] #refugiFullaHit,
+#riberaScene:not([data-phase=home]) #refugiRastre{
+ visibility:hidden;pointer-events:none
+}
+#refugiOrigenCue,#refugiDestiCue{
+ fill:#fff0a924;stroke:#fff7c0;stroke-width:3.4;stroke-dasharray:8 7;
+ filter:drop-shadow(0 1px 3px #402710);animation:riberaBreath 2s ease-in-out infinite
+}
+#refugiFulla{transition:transform .32s ease-out}
+#riberaScene[data-dragging=true] #refugiFulla{transition:none}
+#refugiFullaArt{filter:drop-shadow(1px 3px 4px #392a1ca0)}
+#riberaScene[data-dragging=true] #refugiFullaArt{filter:drop-shadow(2px 6px 7px #392a1cb0)}
+#riberaScene[data-phase=home] #riberaSnailActor,
+#riberaScene[data-phase=home] #riberaSnailHit{
+ transform:translate(47px,-9px)
+}
+#riberaScene[data-phase=home] #riberaSnailActor.hello{animation:caragolTreuElCap .85s ease-in-out}
+#riberaScene[data-phase=home][data-celebrate=true] #riberaSnailActor{animation:capAlRefugi 1.25s cubic-bezier(.17,.57,.45,1) .18s both}
+#riberaScene[data-phase=home] #refugiRastre{stroke-dasharray:4 9}
+#riberaScene[data-phase=home][data-celebrate=true] #refugiRastre{animation:rastreRefugi 1.4s ease-out both}
+@keyframes capAlRefugi{from{transform:translate(0,0)}to{transform:translate(47px,-9px)}}
+@keyframes rastreRefugi{from{stroke-dashoffset:24;opacity:0}to{stroke-dashoffset:0;opacity:.62}}
+
+@keyframes caragolTreuElCap{0%,100%{transform:translate(47px,-9px)}55%{transform:translate(24px,-12px) rotate(-2deg)}}

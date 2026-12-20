@@ -10,7 +10,7 @@ window.NostreMapaSo = (()=>{
  function visible(s){const e=$(s);return !!e&&!e.hidden}
  function current(){if(blocked||document.hidden||visible('#entry')||visible('#journalScene')||$('#bagDialog')?.open||$('#journalConfirm')?.open)return '';
   if(visible('#play'))return 'map:'+($('#map')?.dataset.mode||'travel');
-  for(const s of ['pondScene','gardenScene','nestScene','secretScene','campInterior'])if(visible('#'+s))return s;return ''}
+  for(const s of ['pondScene','gardenScene','nestScene','secretScene','campInterior','riberaScene'])if(visible('#'+s))return s;return ''}
  function updateButton(){const b=$('#mapSound');if(!b)return;b.hidden=!view;b.setAttribute('aria-pressed',String(muted));b.setAttribute('aria-label',muted?'ACTIVA EL SO':'SILENCIA EL SO');b.title=muted?'ACTIVA EL SO':'SILENCIA EL SO';b.classList.toggle('sound-muted',muted);}
  function stopSlot(slot){const a=active[slot];active[slot]=null;if(!a)return;try{const t=ctx.currentTime;a.gain.gain.cancelScheduledValues(t);a.gain.gain.setTargetAtTime(0,t,.012);a.src.stop(t+.055)}catch{}}
  function cancel(){epoch++;serial++;clearTimeout(timer);timer=0;stopSlot('ambient');stopSlot('effect');stopSlot('water');waterPending=-1;}
@@ -18,7 +18,7 @@ window.NostreMapaSo = (()=>{
  function choose(){const a=ambience();if(a.length===0)return null;if(a.length===1)return a[0];return a.find(x=>x!==lastAmbient)||a[0]}
  function schedule(delay){clearTimeout(timer);timer=0;if(!ready||muted||!view||!ambience().length)return;const token=epoch;timer=setTimeout(()=>{timer=0;if(token!==epoch||muted||document.hidden||current()!==view)return;if(!active.effect){const n=choose();if(n){lastAmbient=n;play(n,'ambient')}}schedule()},delay??(19000+Math.random()*15000));}
  // The two wet interiors alone have a continuous water bed. It is independent of action cues.
- function waterVolume(){return view==='pondScene'?.12:view==='gardenScene'?.035:0;}
+ function waterVolume(){return view==='pondScene'?.12:view==='gardenScene'?.035:view==='riberaScene'?.04:0;}
  async function startWater(){if(!ready||!ctx||muted||!waterVolume()||active.water||waterPending===epoch)return;
   const e=epoch;waterPending=e;try{const b=await buffer('aigua-continu');await resumePromise.catch(()=>{});
    if(!b||e!==epoch||muted||!waterVolume()||current()!==view||ctx.state!=='running'||active.water)return;
@@ -37,7 +37,7 @@ window.NostreMapaSo = (()=>{
  function unlock(e){if(!e.isTrusted||blocked||muted||!current())return;try{if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ctx=new C();preload();}const p=ctx.state==='running'?Promise.resolve():ctx.resume();resumePromise=p;if(!ready){ready=true;p.then(()=>{if(!ready||muted||!current())return;for(const n of Object.keys(clips))buffer(n);sync();if(first){first=false;if(!lastName&&ambience().length)schedule(500);else schedule()}else schedule();startWater()}).catch(()=>{ready=false;cancel()})}else p.then(startWater).catch(()=>{});}catch{}}
  function init(){sync();preload();const b=$('#mapSound');b.addEventListener('click',e=>{muted=!muted;try{localStorage.setItem(pref,muted?'off':'on')}catch{}if(muted)cancel();else{unlock(e);schedule(700);startWater()}updateButton()});
   for(const ev of ['pointerup','click','keydown'])document.addEventListener(ev,unlock,true);
-  const obs=new MutationObserver(sync);for(const s of ['#entry','#play','#pondScene','#gardenScene','#nestScene','#secretScene','#campInterior','#journalScene','#bagDialog','#journalConfirm']){const el=$(s);if(el)obs.observe(el,{attributes:true,attributeFilter:['hidden','open']})}obs.observe($('#map'),{attributes:true,attributeFilter:['data-mode']});document.addEventListener('visibilitychange',sync);window.addEventListener('pagehide',leave);window.addEventListener('pageshow',()=>{blocked=false;sync()});}
+  const obs=new MutationObserver(sync);for(const s of ['#entry','#play','#pondScene','#gardenScene','#nestScene','#secretScene','#campInterior','#riberaScene','#journalScene','#bagDialog','#journalConfirm']){const el=$(s);if(el)obs.observe(el,{attributes:true,attributeFilter:['hidden','open']})}obs.observe($('#map'),{attributes:true,attributeFilter:['data-mode']});document.addEventListener('visibilitychange',sync);window.addEventListener('pagehide',leave);window.addEventListener('pageshow',()=>{blocked=false;sync()});}
  function leave(){blocked=true;sync();cancel()}
  function enter(){blocked=false;sync()}
  return {init,cue,leave,enter};
