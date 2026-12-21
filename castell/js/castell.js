@@ -12,6 +12,7 @@ const ZONES=[
  {id:'encanteris',name:'ESCOLA D’ENCANTERIS',rect:[113,183,371,350],dot:[232,252]},
  {id:'pocions',name:'ES LABORATORI MÀGIC',rect:[1313,254,1511,359],dot:[1401,315]},
  {id:'nombres',name:'EL NIU DELS DRACS',rect:[77,426,258,541],dot:[169,486]},
+ {id:'escala',name:'L’ESCALA DE LES MIL PORTES',rect:[1005,352,1155,539],dot:[1085,444]},
  {id:'mirall',name:'EL MIRALL MÀGIC',rect:[61,557,239,820],dot:[153,683]},
  {id:'llibre-favorits',name:'EL MEU LLIBRE',rect:[698,769,1031,901],dot:[870,826]}
 ];
@@ -258,7 +259,98 @@ function enterNiu(trigger){
  document.body.append(stage);
  load();
 }
-function showHub(){view='hub';active=null;const zones=ZONES.map(z=>{const [x,y,x2,y2]=z.rect,[cx,cy]=z.dot;return `<rect tabindex="0" role="button" class="hit" data-hotspot="${z.id}" aria-label="${z.name}" x="${x}" y="${y}" width="${x2-x}" height="${y2-y}"><title>${z.name}</title></rect><g class="firefly" aria-hidden="true"><circle cx="${cx}" cy="${cy}" r="20"/><circle cx="${cx}" cy="${cy}" r="9"/></g>`;}).join('');app.innerHTML=`<div class="world castell"><div class="art"><img src="imagenes/castell-magia.webp" alt="EL CASTELL DE LA MÀGIA" draggable="false"><svg class="hit-layer" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid meet">${zones}</svg></div><div class="topbar"><div><button class="pill" data-home>${window.parent!==window?'← TORNAR':'⌂ CASTELL'}</button></div><div>${fsButton()}</div></div><div class="footer">EL CASTELL DE LA MÀGIA · TOCA ELS OBJECTES</div></div>${turn()}`;bindFull();const home=app.querySelector('[data-home]');if(window.parent!==window)bindClickOnly(home,returnMap);else bindButton(home,returnMap);app.querySelectorAll('[data-hotspot]').forEach(el=>{const run=()=>{if(welcomeStep||(expectedWelcomeEntry!==null&&welcomedEntry===null))return;const z=ZONES.find(x=>x.id===el.dataset.hotspot);if(z.id==='llibre-favorits'){if(window.parent!==window)window.parent.postMessage('nostre-castell-llibre-favorits',location.origin);else showPending(z,el,'Encara has de trobar el camí secret cap al castell.');}else if(z.id==='encanteris'){tapMode=false;bookPage=0;showSchoolWelcome();}else if(z.id==='pocions'&&window.CPLaboratori){window.CPLaboratori.enter(app,showHub);}else if(z.id==='nombres'){enterNiu(el);}else showPending(z,el);};el.addEventListener('click',run);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();run();}});});tryStartWelcome();}
+// ESCALA-CASTELL-01. Mateix marc visual que el niu, amb el saló intacte.
+function enterEscala(trigger){
+ if(view!=='hub'||!trigger.isConnected||app.querySelector('.cm-pending'))return;
+ view='escala';
+ const stage=document.createElement('section');
+ stage.className='cm-niu';
+ stage.dataset.escala='';
+ stage.setAttribute('aria-label','L’ESCALA DE LES MIL PORTES');
+ stage.innerHTML=`<div class="cm-niu-wait">
+   <button type="button" class="pill" data-niu-back>← TORNAR</button>
+   <div class="cm-niu-card"><p role="status"></p>
+   <button type="button" class="pill" data-retry hidden>TORNA-HO A PROVAR</button></div>
+ </div>`;
+ const wait=stage.firstElementChild,back=wait.querySelector('[data-niu-back]');
+ const retry=wait.querySelector('[data-retry]'),status=wait.querySelector('p');
+ const previous=app.inert;
+ let frame=null,timer,observer;
+ function stopWaiting(){
+   clearTimeout(timer);
+   observer?.disconnect();
+   observer=null;
+ }
+ function discard(){
+   stopWaiting();
+   const old=frame;
+   frame=null;
+   if(!old)return;
+   old.onload=old.onerror=null;
+   try{old.contentWindow?.escalaCastell?.dispose();}finally{old.remove();}
+ }
+ function close(){
+   if(!stage.isConnected)return;
+   discard();
+   stage.remove();
+   app.inert=previous;
+   view='hub';
+   trigger.focus({preventScroll:true});
+ }
+ function load(){
+   if(frame||!stage.isConnected)return;
+   wait.hidden=false;
+   retry.hidden=true;
+   status.textContent='L’ESCALA DE LES MIL PORTES…';
+   back.focus({preventScroll:true});
+   const child=document.createElement('iframe');
+   frame=child;
+   child.inert=true;
+   child.title='L’ESCALA DE LES MIL PORTES';
+   child.src='escala/index.html?v=escala01';
+   function fail(){
+     if(frame!==child)return;
+     discard();
+     wait.hidden=false;
+     status.textContent='NO HEM POGUT OBRIR L’ESCALA.';
+     retry.hidden=false;
+     retry.focus({preventScroll:true});
+   }
+   timer=setTimeout(fail,45000);
+   child.onerror=fail;
+   child.onload=()=>{
+     if(frame!==child)return;
+     const doc=child.contentDocument,win=child.contentWindow;
+     const loading=doc?.getElementById('loading'),canvas=doc?.getElementById('gallery');
+     if(!loading||!canvas||!win?.escalaCastell){fail();return;}
+     win.addEventListener('escala:tornar',()=>{
+       if(frame===child&&child.contentDocument===doc)close();
+     },{once:true});
+     function reveal(){
+       if(frame!==child||child.contentDocument!==doc)return;
+       if(!loading.hidden){
+         if(loading.textContent.includes('NAVEGADOR'))fail();
+         return;
+       }
+       stopWaiting();
+       wait.hidden=true;
+       child.inert=false;
+       canvas.focus({preventScroll:true});
+     }
+     observer=new MutationObserver(reveal);
+     observer.observe(loading,{attributes:true,childList:true});
+     reveal();
+   };
+   stage.append(child);
+ }
+ back.onclick=close;
+ retry.onclick=load;
+ app.inert=true;
+ document.body.append(stage);
+ load();
+}
+
+function showHub(){view='hub';active=null;const zones=ZONES.map(z=>{const [x,y,x2,y2]=z.rect,[cx,cy]=z.dot;return `<rect tabindex="0" role="button" class="hit" data-hotspot="${z.id}" aria-label="${z.name}" x="${x}" y="${y}" width="${x2-x}" height="${y2-y}"><title>${z.name}</title></rect><g class="firefly" aria-hidden="true"><circle cx="${cx}" cy="${cy}" r="20"/><circle cx="${cx}" cy="${cy}" r="9"/></g>`;}).join('');app.innerHTML=`<div class="world castell"><div class="art"><img src="imagenes/castell-magia.webp" alt="EL CASTELL DE LA MÀGIA" draggable="false"><svg class="hit-layer" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid meet">${zones}</svg></div><div class="topbar"><div><button class="pill" data-home>${window.parent!==window?'← TORNAR':'⌂ CASTELL'}</button></div><div>${fsButton()}</div></div><div class="footer">EL CASTELL DE LA MÀGIA · TOCA ELS OBJECTES</div></div>${turn()}`;bindFull();const home=app.querySelector('[data-home]');if(window.parent!==window)bindClickOnly(home,returnMap);else bindButton(home,returnMap);app.querySelectorAll('[data-hotspot]').forEach(el=>{const run=()=>{if(welcomeStep||(expectedWelcomeEntry!==null&&welcomedEntry===null))return;const z=ZONES.find(x=>x.id===el.dataset.hotspot);if(z.id==='llibre-favorits'){if(window.parent!==window)window.parent.postMessage('nostre-castell-llibre-favorits',location.origin);else showPending(z,el,'Encara has de trobar el camí secret cap al castell.');}else if(z.id==='encanteris'){tapMode=false;bookPage=0;showSchoolWelcome();}else if(z.id==='pocions'&&window.CPLaboratori){window.CPLaboratori.enter(app,showHub);}else if(z.id==='nombres'){enterNiu(el);}else if(z.id==='escala'){enterEscala(el);}else showPending(z,el);};el.addEventListener('click',run);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();run();}});});tryStartWelcome();}
 function showPending(z,el,message='AQUEST RACÓ ENCARA NO ESTÀ PREPARAT.'){if(app.querySelector('.cm-pending'))return;const overlay=document.createElement('div');overlay.className='cm-pending';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label',z.name);overlay.innerHTML=`<div><h2>${z.name}</h2><p>${message}</p><button class="pill">TORNAR</button></div>`;app.querySelector('.world').append(overlay);const art=app.querySelector('.art'),bar=app.querySelector('.topbar');art.inert=true;bar.inert=true;const close=()=>{overlay.remove();art.inert=false;bar.inert=false;el.focus();};overlay.querySelector('button').onclick=close;overlay.addEventListener('keydown',e=>{if(e.key==='Escape')close();});overlay.querySelector('button').focus();}
 // Percent hits per spell id (layout visual del llibre, independent de l’ordre SEGÜENT ENCANTERI).
 const BOOK_HIT_1={llum:{hit:[13,12,34,21]},vola:{hit:[12,33,35,23]},gel:{hit:[12,56,35,23]},alohomora:{hit:[55,12,33,32]},accio:{hit:[54,44,34,35]}};
