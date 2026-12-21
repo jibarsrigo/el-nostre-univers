@@ -1,0 +1,15 @@
+.pont-ambient-lamp{opacity:.23;animation:pont-ambient-warm 4.7s ease-in-out infinite var(--delay)}
+@keyframes pont-ambient-warm{28%{opacity:.47}59%{opacity:.22}83%{opacity:.38}}
+.pont-ambient-spark{opacity:0;animation:pont-ambient-spark 9s ease-out infinite var(--delay)}
+@keyframes pont-ambient-spark{9%{opacity:1}22%{opacity:0}}
+.pont-ambient-petal,.pont-ambient-fall{opacity:0}
+.pont-ambient-petal{animation:pont-ambient-petal 7.6s ease-in-out infinite var(--delay)}
+@keyframes pont-ambient-petal{12%,70%{opacity:.84}100%{opacity:0;transform:translate(-40px,38px) rotate(23deg)}}
+.pont-ambient-fall{animation:pont-ambient-fall 10s ease-in-out infinite var(--delay)}
+@keyframes pont-ambient-fall{12%,65%{opacity:.9}100%{opacity:0;transform:translate(28px,89px) rotate(182deg)}}
+.pont-ambient-petal,.pont-ambient-fall{transform-box:fill-box;transform-origin:center}
+.pont-ambient-dot{animation:pont-ambient-indicator 2.7s ease-in-out infinite}
+@keyframes pont-ambient-indicator{50%{fill-opacity:.88}}
+@media(prefers-reduced-motion:reduce){
+ #pont-ambient-fx *,#pont-tower-dot *{animation:none}
+}
