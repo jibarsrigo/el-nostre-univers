@@ -245,7 +245,7 @@ function conteRoom(inner,label,id){
 }
 function renderShelf(){
  const zones=SHELF.map(([id,label,x,y,x2,y2])=>`<rect tabindex="0" role="button" aria-label="${strip(label)}" data-hotspot="${id}" class="hit" x="${x}" y="${y}" width="${x2-x}" height="${y2-y}"><title>${strip(label)}</title></rect>`).join('');
- app.innerHTML=`<div class="world"><div class="art shelf-art"><img src="${SHELF_URL}" alt="La biblioteca dels contes vius" draggable="false"><svg class="hit-layer" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid meet">${zones}</svg></div>${conteBar('← LLEGIM!','contes-library')}<div class="footer">🦊 TOCA UNA PORTADA</div></div>`;
+ app.innerHTML=`<div class="world"><div class="art shelf-art"><img src="${SHELF_URL}" alt="La biblioteca dels contes vius" draggable="false"><svg class="hit-layer" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid meet">${zones}</svg><enu-ambient-contes></enu-ambient-contes></div>${conteBar('← LLEGIM!','contes-library')}<div class="footer">🦊 TOCA UNA PORTADA</div></div>`;
 }
 function renderReader(){
  ensureContes();
