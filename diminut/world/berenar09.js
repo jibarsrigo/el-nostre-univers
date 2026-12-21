@@ -4,6 +4,7 @@
 window.berenar09=(()=>{
  const picnics=new WeakMap()
  return ({g,art,pic,dot,play,spark,state})=>{
+ const guide=pistaCollita(g,spark)
  const {PI,sin,cos,min,max,hypot,abs}=Math,tau=2*PI
  const clamp=(n,lo=0,hi=1)=>max(lo,min(hi,n)),ease=f=>clamp(f)**2*(3-2*clamp(f))
  const X=768,Y=515,R=185,S=404,K=202
@@ -13,7 +14,7 @@ window.berenar09=(()=>{
  
  const plates=[],times=Array(7).fill(-10),cookies=Array(7).fill(null),crumbs=[],undo=[],redo=[]
  let t=0,choice=0,serve=null,gift=-9,wipe=-8,dirty=false,toolBlink=-4
- let dough,base,sauce,hand=null,bell=-8,first=true,after=-5,watch=0,number=0,all=-20,tease=-8
+ let dough,base,sauce,hand=null,bell=-8,first=true,after=-5,number=0,all=-20,tease=-8
  const idAt=i=>i===3||first?i:i+4
  function surface(w,h=w){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
  function oval(c,x,y,w,h,fill,border,r=1){
@@ -327,7 +328,7 @@ window.berenar09=(()=>{
    pic(plates[0],X,Y,470)
    const appear=ease((t-gift-.11)/.34)
    if(appear>0)pic(dough,X,Y+8*(1-appear),S*(.83+.17*appear),-.14*(1-appear))
-   if(!hand&&!number&&!serve){
+   if(!hand&&!number&&!serve&&!dirty&&!guide.asked&&t-after<3.7){
      dot(X+111,Y-103,14)
      for(let i=0;i<4;i++){
        let u=(t*.42+i*.061)%1
@@ -345,10 +346,10 @@ window.berenar09=(()=>{
      if(hand.k)pic(menu[hand.k][0],hand.x,hand.y-35,65,.2)
      else drop(g,hand.x,hand.y-20,21)
    }
-   if(!hand&&number&&t-after>1.3){
+   if(!hand&&number&&!dirty&&!guide.asked&&t-after>1.3&&t-after<3.7){
      const n=(t-after-1.3)/2.4
-     const i=(Math.floor(n)+watch)%4,u=n%1
-     if(u<.5){
+     const i=spots.findIndex((x,j)=>!cookies[idAt(j)]),u=n%1
+     if(i>=0&&u<.5){
        const f=u*2
        heart(X+(spots[i]-X)*f,Y-131-164*f-29*sin(PI*f),17*sin(PI*f))
      }
@@ -357,6 +358,14 @@ window.berenar09=(()=>{
    if(t-all<2.8)for(let j=0;j<16;j++){
      const f=clamp((t-all-j*.07)/1.53)
      heart(175+j*78+26*sin(t*3+j),356-290*f,21*sin(PI*f))
+   }
+   if(!serve&&!hand){
+      const from=[1178,188],next=spots.findIndex((x,i)=>!cookies[idAt(i)])
+      if(dirty)guide.show(t,'nose','NETEJA EL MORRO',[1178,174],null,u=>[1178+54*sin(4*PI*u),174+13*sin(2*PI*u)])
+      else if(next<0&&cookies.some(v=>!v))guide.show(t,'bell','TOCA LA CAMPANA',[1422,204],from)
+      else if(!number&&guide.again)guide.show(t,'berry','TOCA LA MADUIXA',[1364,464],from)
+      else if(!number&&(next>=0||guide.asked))guide.show(t,'paint','DECORA LA GALETA',[287,480],from,u=>[287+480*u,480+36*u-44*sin(PI*u)])
+      else if(number)guide.show(t,'give','TOCA UN AMIC',[spots[next<0?3:next],223],[764,458])
    }
  }
  function target(x,y){
@@ -380,7 +389,7 @@ window.berenar09=(()=>{
    }else if(hypot(x-X,y-Y)<R+20){
      hand={type:'brush',x,y,k:choice,pts:[]}
      addPoint(hand,x,y)
-   }
+   }else guide.miss(t)
  }
  function move(x,y){
    if(!hand)return
@@ -394,6 +403,7 @@ window.berenar09=(()=>{
  }
  function up(x,y,cancel=false){
    if(!hand)return
+   guide.reset(t)
    if(!cancel)move(x,y)
    const h=hand;hand=null
    if(cancel){
@@ -409,6 +419,7 @@ window.berenar09=(()=>{
    }
    if(h.type==='give'){
       if(h.i!==target(x,y)||h.clean)return
+      if(h.i===3)guide.ask()
       if(h.i===3&&dirty&&!number){dirty=false;wipe=t;play(4,.29,.69,'pop');return}
       if(h.i===3&&!number&&cookies[3]){dirty=true;tease=t;play(3,.23,.69,'fox');return}
       deliver(h.i);return
@@ -423,10 +434,9 @@ window.berenar09=(()=>{
        addPoint(h,X+r*cos(a),Y+r*sin(a))
      }
      after=t
-     watch=cookies.findIndex(v=>!v);if(watch<0)watch=3
    }
  }
- return {frame,down,move,up,close(){
+ return {frame,down,move,up,help:guide.ask,close(){
    if(state){
      if(serve&&!serve.friend){cookies[serve.id]=serve.image;if(serve.id===3)dirty=true}
      picnics.set(state,{first,dirty,choice,dough,number,cookies,undo:undo.slice(-4),redo:redo.slice(-4)})

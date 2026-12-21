@@ -4,6 +4,7 @@
 window.concert08=api=>{
   'use strict';
   const {g,art,pic,dot,play,spark}=api;
+  const guide=pistaCollita(g,spark);
   const {PI,sin,cos,min,max,hypot}=Math,turn=PI*2;
   const unit=v=>max(0,min(1,v)),smooth=v=>{v=unit(v);return v*v*(3-2*v)};
   const mix=(a,b,u)=>a+(b-a)*u;
@@ -16,7 +17,7 @@ window.concert08=api=>{
   }));
   const flashes=[],phrase=[],sweep=[];
   let t=0,dead=false,hand=null,echo=null,last=-9,comic=-9,lastBell=-1,repeatAt=-9;
-  let joined=false;
+  let joined=false,sang=false,heard=false;
   const inside=(x,y,cx,cy,rx,ry)=>((x-cx)/rx)**2+((y-cy)/ry)**2<=1;
   function spot(x,y,r,color,a){
     if(!(a>0)||!(r>0))return;
@@ -58,6 +59,7 @@ window.concert08=api=>{
     const {x,y}=pivot(b);
     glints(x,y+53,b.color);
     if(where==='hand'){
+      guide.reset(t);
       b.seen=true;
       const prev=phrase.at(-1),d=prev?t-prev.at:0;
       phrase.push({n:i,at:t,pause:max(.17,min(.78,d))});if(phrase.length>12)phrase.shift();
@@ -77,12 +79,14 @@ window.concert08=api=>{
     if(echo?.source===source){echo=null;return}
     const list=source==='corn'?(cave.length?cave:[0,2,4,3,1]).map(n=>({n,pause:.38})):phrase.slice();
     if(!list.length)return;
+    guide.reset(t);
+    if(source==='corn')heard=true;else sang=true;
     echo={source,list,start:t,next:t+.13,idx:0};
     glints(source==='corn'?200:510,662,'#ffe294',9)
   }
   function prank(){
     if(t-comic<1.53)return;
-    echo=null;sweep.length=0;repeatAt=-9;comic=t;
+    echo=null;sweep.length=0;repeatAt=-9;comic=t;guide.reset(t);
     play(2,.27,.54,'fox')
   }
   function advance(dt){
@@ -147,6 +151,8 @@ window.concert08=api=>{
     g.restore();
     if(!b.seen&&u>1)dot(x+w*.34,y-w*.15,12);
     if(v>0){
+      // L'accent segueix el color i el temps de cada toc encara amb el so apagat.
+      if(u<.5)musicSign(x+65,y-w*.39-u*100,1.35*sin(PI*u/.5),color);
       const r=unit(u/.86);g.save();g.globalAlpha*=v*.82;g.strokeStyle=color;g.lineWidth=4.2*v;
       g.beginPath();g.ellipse(x,y+clapper+23+r*72,45+r*91,9+r*15,0,0,turn);g.stroke();g.restore()
     }
@@ -250,7 +256,20 @@ window.concert08=api=>{
     shell();conductor();
     fox();if(jumping)bloom(bells[4]);
     for(const b of bells)bug(b);
-    dancingLights();g.restore()
+    dancingLights();
+    if(!hand&&!echo&&t-comic>1.8){
+      const start=[1194,588]
+      const missing=bells.find(b=>!b.seen)
+      if(guide.again&&missing)guide.show(t,'more','TOCA LES FLORS',[220,356],start,u=>[220+1060*u,356-86*sin(PI*u)])
+      else if(!phrase.length)guide.show(t,'sweep','TOCA LES FLORS',[220,356],start,u=>[220+1060*u,356-86*sin(PI*u)])
+      else if(!sang)guide.show(t,'echo','TOCA LA FORMIGA',[506,716],start)
+      else if(missing){
+        const p=pivot(missing)
+        guide.show(t,'bloom'+missing.i,'TOCA AQUESTA FLOR',[p.x,p.y],start)
+      }else if(!heard)guide.show(t,'corn','TOCA EL CORN',[225,705],start)
+      else if(guide.asked)guide.show(t,'again','TOCA LES FLORS',[1280,352],start,u=>[1280-1060*u,352-84*sin(PI*u)])
+    }
+    g.restore()
   }
   function hit(x,y){
     for(const b of bells)if(b.fly&&hypot(x-b.fly[0],y-b.fly[1])<52)return b.i;
@@ -266,8 +285,8 @@ window.concert08=api=>{
     if(inside(x,y,515,697,101,125)||phrase.length&&inside(x,y,780,735,284,83)){
       if(phrase.length)replay('ant');else{glints(543,623,'#ffed86');replay('corn')}return
     }
-    if(inside(x,y,1256,691,166,143)){prank();return}
-    hand={x,y,prev:-1}
+    if(inside(x,y,1256,691,166,143)){prank();guide.ask();return}
+    guide.miss(t);hand={x,y,prev:-1}
   }
   function move(x,y){
     if(!hand||dead)return;
@@ -283,5 +302,5 @@ window.concert08=api=>{
     hand=null
   }
   function close(){dead=true;echo=null;hand=null;sweep.length=0;flashes.length=0}
-  return {frame,down,move,up,close}
+  return {frame,down,move,up,help:guide.ask,close}
 }

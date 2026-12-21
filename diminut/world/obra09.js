@@ -2,7 +2,7 @@
 // Each destination keeps the image it was given. Painting another leaf
 // does not overwrite the exhibits. No image ever leaves the browser.
 window.obra09=(()=>{
- const key='enu.diminut.pintura.09.',L=enllac.storage,spots=['vela','cau','tren','estacio'],gifts={},colors={}
+ const key='enu.diminut.pintura.09.',L=enllac.storage,spots=['vela','cau','tren','estacio'],gifts={},colors={},previous={}
  function make(w,h){const o=document.createElement('canvas');o.width=w;o.height=h;return o}
  function opaque(p){
    const f=make(p.width,p.height),c=f.getContext('2d')
@@ -37,7 +37,27 @@ window.obra09=(()=>{
    for(let i=3;i<data.length;i+=4)if(data[i]>5)return store('leaf',f)
    store('leaf',null)
  }
- function give(dest){if(!spots.includes(dest)||!gifts.leaf)return false;store(dest,gifts.leaf);return true}
+ // Una passa enrere per expositor, només durant la visita. Conservam
+ // els bytes anteriors per poder-los restituir sense tornar a comprimir.
+ function give(dest){
+   if(!spots.includes(dest)||!gifts.leaf)return false
+   if(gifts[dest]===gifts.leaf)return true
+   if(gifts[dest]){
+     let raw
+     try{raw=L.getItem(key+dest)}catch{warn()}
+     previous[dest]={raw,image:gifts[dest],thumb:colors[dest]}
+   }
+   store(dest,gifts.leaf);return true
+ }
+ function undo(dest){
+   if(!spots.includes(dest)||!previous[dest])return false
+   const {raw,image,thumb}=previous[dest]
+   if(raw){
+     try{L.setItem(key+dest,raw)}catch{warn();return false}
+     gifts[dest]=image;colors[dest]=thumb
+   }else store(dest,image)
+   delete previous[dest];return true
+ }
  function draw(g,dest,x,y,w,h,ang=0){
    const f=colors[dest];if(!f)return false
    g.save();g.translate(x,y);g.rotate(ang)
@@ -57,5 +77,5 @@ window.obra09=(()=>{
    }else g.drawImage(f,-w/2,-h/2,w,h)
    g.restore();return true
  }
- return {ready,canvas:()=>gifts.leaf||null,save,give,draw,img:d=>colors[d]||null,spots}
+ return {ready,canvas:()=>gifts.leaf||null,save,give,undo,previous:d=>previous[d]?.thumb,draw,img:d=>colors[d]||null,spots}
 })();

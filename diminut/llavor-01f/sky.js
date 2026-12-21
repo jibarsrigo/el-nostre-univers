@@ -9,7 +9,7 @@ const NEST=1760,HOME=939,span=880;
 const soft=(v,d,rate,dt)=>v+(d-v)*(1-Math.exp(-rate*dt));
 let sky;
 function clearSky(){
- sky={high:false,trip:null,cam:392,X:1032,Y:410,dx:0,dy:0,lean:0,
+ sky={high:false,trip:null,invite:0,cam:392,X:1032,Y:410,dx:0,dy:0,lean:0,
   guide:null,enterTarget:false,raw:null,hold:0,startAt:-20,swallow:false,
   target:null,drag:false,edge:0,stroke:false,landed:false,
   swarm:null,released:false,path:[],wave:[],echo:[],tune:[],beats:[],reply:[],hearing:false,answering:false,
@@ -20,7 +20,11 @@ function clearSky(){
 }
 function butterfly(){
  let phase=t*.96;
- return {x:655+54*Math.sin(phase),y:99+20*Math.sin(phase*1.86)+9*Math.cos(t*2.7)};
+ const near=sky.invite;
+ // Rosset's visitor dips in near his nose, then leads the eye upwards.
+ const tx=clamp(x+(x>825?-133:145),114,1160),ty=clamp(y-117,128,428);
+ return {x:mix(655+54*Math.sin(phase),tx+12*Math.sin(phase*2),near),
+         y:mix(99+20*Math.sin(phase*1.86)+9*Math.cos(t*2.7),ty+11*Math.cos(phase*3),near)};
 }
 function blueAt(px,py,w,angle=0,spd=1){
  const n=[0,1,2,3][Math.floor(t*13*spd)%4],q=blue.width/2;
@@ -36,7 +40,7 @@ function lowGuide(){
  }
  c.globalAlpha=1;
  glow(b.x,b.y,56,'#fffae2cf');blueAt(b.x,b.y,101,Math.sin(t*2)*.24);
- if(!sky.visits&&t-entry>3.1){
+ if(!sky.visits&&guia.step==='TOCA LA PAPALLONA'&&guia.age>3.1){
   const u=ease((t-entry-3.1)/.85);
   c.save();c.globalAlpha=u*.9;
   caret(b.x,b.y-46+Math.sin(t*3)*3,0,10);c.restore();
@@ -60,20 +64,58 @@ function ping(j){
  const f=bells[j].tone;
  note(f,1.06,.21);note(2*f,.72,.066,.016);note(f*3.005,.34,.024,.027)
 }
+// Remember only the unfinished phrase, never coordinates or a running flight.
+// The bird has to finish its reply before a song is considered delivered.
+const canco02=(()=>{
+ const key='enu.diminut.llavor.canco.02.v1';
+ let saved='';
+ function active(){return outer?.id==='aventura'&&!outer.dataset.hort}
+ function resume(){
+  saved='';
+  if(!active())return;
+  try{
+   const raw=parent.enllac.storage.getItem(key);
+   if(!raw)return;
+   const song=JSON.parse(raw),notes=song?.tune;
+   if(!Array.isArray(notes)||!notes.length||notes.length>6||
+      !notes.every(i=>Number.isInteger(i)&&i>=0&&i<bells.length))return;
+   sky.tune=notes;sky.lastTone=notes.at(-1);sky.collar=t;
+   sky.beats=notes.map((_,i)=>Number.isFinite(song.beats?.[i])?clamp(song.beats[i],.29,.94):.48);
+   sky.resumeSong=true;saved=raw;
+  }catch{warnStorage()}
+ }
+ function record(){
+  if(!active())return;
+  saved=JSON.stringify({tune:sky.tune,beats:sky.beats});
+  try{parent.enllac.storage.setItem(key,saved);parent.enllac.remember?.('niu')}catch{warnStorage()}
+ }
+ function heard(){
+  sky.resumeSong=false;
+  if(!saved)return;
+  try{
+   const db=parent.enllac.storage;
+   if(db.getItem(key)===saved)db.setItem(key,'');
+  }catch{warnStorage()}
+  saved=''
+ }
+ return {resume,record,heard}
+})();
 function ringFlower(j){
  const h=sky,b=bells[j];
+ guiaDone();
  if(t-h.lit[j]<.18)return;
  if(h.fresh){h.tune=[];h.beats=[];h.fresh=false}
  h.beats.push(clamp(t-h.collar,.29,.94));
  h.tune.push(j);if(h.tune.length>6){h.tune.shift();h.beats.shift()}
  h.reply=[];h.answering=false;h.hearing=false;h.lit[j]=t;
- h.lastTone=j;h.collar=t;
+ h.lastTone=j;h.collar=t;h.resumeSong=false;canco02.record();
  ping(j);h.echo.push({x:b.x+9,y:b.y+45,j,start:t,source:'bell'});
  if(h.tune.length===1)tip('LES CAMPANETES',1.8);
  if(h.tune.length===3)tip('VOLS DUR LA CANÇÓ AL NIU?',3.1)
 }
 function answer(){
  const h=sky;
+ guiaDone();
  if(h.answering)return;
  h.birdSong=h.tune.length?h.tune.slice():[1,0,2];
  h.hearing=!!h.tune.length;
@@ -93,7 +135,7 @@ function lake(px,py){
  let j=-1,near=35;
  toes.forEach(([a,b],k)=>{let r=dist(px-a,py-b);if(r<near){j=k;near=r}});
  if(j>=0||overWater(px,py)){
-  h.lastLake=t;h.toe=j;if(j>=0)baySkyNote(j);
+  guiaDone();h.lastLake=t;h.toe=j;if(j>=0)baySkyNote(j);
   const f=j<0?390+(px-820)*.64:[440,494,587,659,784][j];
   note(f,.24,.115,0,f*1.68);note(f*1.45,.19,.04,.075,f*1.96);
   h.wave.push({x:px,y:py,start:t,size:j<0?60:26});
@@ -105,8 +147,8 @@ function wingLift(up){
  h.target=null;h.hold=0;h.enterTarget=false;h.swallow=ptr!==null;
  const pos=up?{x,y}:{x:h.X-h.cam,y:h.Y};
  h.trip={up,from:t,x:pos.x,y:pos.y,startCam:h.cam,initial:up?tilt:h.lean};
- if(up){h.cam=392;rest=null;h.visits++}
- else{h.reply=[];h.answering=false}
+ if(up){h.cam=392;rest=null;h.visits++;h.invite=0}
+ else{if(h.answering)h.fresh=false;h.reply=[];h.answering=false}
  aim=null;h.raw=null;h.guide=null;h.drag=false;h.edge=0;
  h.until=0;
  note(up?400:1600,1.6,.096,0,up?1600:400,true);
@@ -119,7 +161,7 @@ function advanceTrip(dt){
  h.raw=null;h.swarm=null;h.enterTarget=false;h.edge=0;h.path=[];h.wave=[];h.echo=[];
  trail=[];fx=[];steam=-10;armed=true;offX=offY=0;boost=0;sniffAt=sneeze=ring=-10;
  if(h.high){
-  h.airDir=1;h.X=1032;h.Y=394;h.dx=h.dy=h.lean=0;h.landed=false;h.target=null;h.locks=[false,false,false];h.canSing=true;
+  guiaWin();h.airDir=1;h.X=1032;h.Y=394;h.dx=h.dy=h.lean=0;h.landed=false;h.target=null;h.locks=[false,false,false];h.canSing=true;
   h.flyX=1097;h.flyY=182;h.canHint=true;
   tip(h.visits===1?'EXPLORA ELS DOS COSTATS':'EL JARDÍ DE DALT',3.3)
  }else{
@@ -160,12 +202,12 @@ function upMove(p){
  if(h.trip||h.swallow)return true;
  if(h.enterTarget||h.guide)return true;
  if(!h.high)return false;
- if(move>14||(!h.berth&&t-at>.2)){h.drag=true;h.landed=false;h.target=panTarget(p)}
+ if(move>28){h.drag=true;h.landed=false;h.target=panTarget(p)}
  return true
 }
 function highTap(a,side,home){
  let h=sky,px=a.x,py=a.y;
- if(atBoat(px,py)){beginLanding();return}
+ if(!side&&atBoat(px,py)){beginLanding();return}
  if(home){h.target={x:HOME,y:587,special:'down'};return}
  if(side){h.target={x:side<0?389:1508,y:side<0?347:368,special:side<0?'west':'east'};h.landed=false;return}
  if(dist(px-cave.x,py-cave.y)<82){
@@ -194,10 +236,10 @@ function upRelease(p){
  if(h.drag&&move>30&&atBoat(p.x+h.cam,p.y,true)){
    h.drag=false;h.edge=0;beginLanding();return true
  }
- if(move<25&&!h.edge&&llavors07.tap(h.mark.x,h.mark.y)){
+ if(move<=28&&!h.edge&&llavors07.tap(h.mark.x,h.mark.y)){
    h.drag=false;return true
  }
- if(!h.drag&&move<25){highTap(h.mark,h.edge,h.home)}
+ if(!h.drag&&move<=28){highTap(h.mark,h.edge,h.home)}
  else if(h.drag){h.target=null;h.released=true}
  h.edge=0;h.drag=false;
  return true
@@ -207,6 +249,9 @@ function skyTick(dt){
  if(h.trip){advanceTrip(dt);return true}
  if(!h.high){
   const p=h.raw;
+  const wait=guia.age;
+  const invite=guia.step==='TOCA LA PAPALLONA'&&ptr===null?ease((wait-1)/2.1)*(1-ease((wait-4.1)/2.25)):0;
+  h.invite=soft(h.invite,invite,6,dt);
   if(h.guide||h.enterTarget){
    aim={x:650,y:211};
    if(dist(x-650,y-211)<60)wingLift(true);
@@ -220,7 +265,6 @@ function skyTick(dt){
  }
  if(ptr!==null&&h.raw&&!h.swallow){
   let p=h.raw;
-  if(t-at>.25&&!h.edge&&!h.home&&!h.berth)h.drag=true;
   if(h.drag){
    h.target=panTarget(p);
    if(p.y>639&&down.y<p.y-90&&Math.abs(h.cam+p.x-HOME)<159){
@@ -234,7 +278,10 @@ function skyTick(dt){
   chirp(j);
   h.echo.push({x:NEST-38,y:344,j,start:t,source:'bird'});
  }
- if(h.answering&&!h.reply.length&&t-h.birdAt>.49)h.answering=false;
+ if(h.answering&&!h.reply.length&&t-h.birdAt>.49){
+   h.answering=false;
+   if(h.hearing){canco02.heard();guiaWin()}
+ }
  h.echo=h.echo.filter(p=>t-p.start<1.46);h.wave=h.wave.filter(p=>t-p.start<1.52);
  let a=h.target;
  const ux=a?clamp((a.x-h.X)*4.2,-636,636):0;
@@ -494,7 +541,7 @@ function airWorld(pass=false){
   // A butterfly follows the last curve. In still air it leads the eye to a discovery.
   drawLights();
   blueAt(h.flyX,h.flyY,75,.22*Math.sin(t*1.78));
-  if(h.tune.length&&!h.met&&h.cam<60){
+  if(h.tune.length>=2&&!h.fresh&&h.cam<60){
     const s=clamp((t-h.collar-1.6)/1.4,0,1);
     if(s>0&&s<1)glow(625+620*s,312-59*Math.sin(pi*s),22,'#fff8c8')
   }

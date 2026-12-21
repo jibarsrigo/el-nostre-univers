@@ -1,5 +1,6 @@
 'use strict';
 window.taller08=({g,art,pic,dot,play,spark,boat,has})=>{
+ const guide=pistaCollita(g,spark)
  let t=0,hand=null,armed=!!enllac.state().sail,done=-5,jump=-5,hop=-5,leap=-5,go=false
  const origin=()=>[411,316+6*Math.sin(t*2.7)],sin=Math.sin,pi=Math.PI
  const awake=(a,d)=>Math.sin(Math.PI*Math.min(1,(t-a)/d))
@@ -38,7 +39,9 @@ window.taller08=({g,art,pic,dot,play,spark,boat,has})=>{
   }
   for(const x of [164,502])oval(x,456,85,12,'#47190264')
   let j=awake(jump,.65),h=awake(hop,.47)
-  cut('listen',164,458-55*j,182,.017*bob+.14*j,true)
+  // En Rosset du la gorra de capità durant tota la visita al moll.
+  const prompt=!armed&&!hand&&t>3.7?Math.max(0,sin((t-3.7)*pi*2/9))**8:0
+  cut('catch',164,458-55*j-8*prompt,182,.017*bob+.14*j+.08*prompt,true)
   cut('mouse',510,456-38*h,158,-.22*h+.026*sin(t*4.5))
   if(armed||hand){pic('box4',343,403,165);if(armed)dot(112,349,12)}
   for(let i=0;i<4;i++){
@@ -73,9 +76,12 @@ window.taller08=({g,art,pic,dot,play,spark,boat,has})=>{
      oval(514+309*a,335-59*sin(pi*a),5,5,'#fffad3')
     }
     const [x,y]=origin();sail(x,y,238,.04*bob);dot(414,379,17)
+    if(guide.again)guide.show(t,'tap','TOCA LA VELA',[x,y],[207,269])
+    else guide.show(t,'sail','POSA LA VELA',[x,y],[207,269],u=>[x+(980-x)*u,y-56*sin(pi*u)])
    }else sail(hand.x,hand.y,294,-.032)
   }else{
     if(t-done>.45)arrow()
+    if(!go)guide.show(t,'boat','TOCA LA BARCA',[945,583],[207,269])
     if(t-done<1.6){
      for(let i=0;i<26;i++){
       let r=(t-done)*136+115
@@ -86,11 +92,12 @@ window.taller08=({g,art,pic,dot,play,spark,boat,has})=>{
  }
  function down(x,y){
   if(armed){
-   if((x>1200&&y>544&&y<765)||(x>695&&x<1187&&y>131&&y<714)){go=true;return}
+   if((x>1200&&y>544&&y<765)||(x>695&&x<1187&&y>131&&y<714)){guide.reset(t);go=true;return}
   }else{
    if(x>267&&x<553&&y>153&&y<469){hand={x0:x,y0:y,x,y};play(1,.17,.6,'pop');return}
   }
-  if(x<265&&y>176&&y<510){jump=t;play(2,.25,.6,'fox');leap=t}
+  guide.miss(t)
+  if(x<265&&y>176&&y<510){jump=t;play(2,.25,.6,'fox');leap=t;guide.ask()}
   else if(x<624&&x>=266&&y>190&&y<496){hop=t;play(2,.25,.6,'pop')}
   else if(x>1170||y>510){leap=t;play(3,.28,.7,'pea')}
  }
@@ -100,8 +107,8 @@ window.taller08=({g,art,pic,dot,play,spark,boat,has})=>{
   if(!hand)return
   let ok=Math.hypot(hand.x0-x,hand.y0-y)<42||(x>640&&x<1220&&y>98&&y<698)
   hand=null
-  if(!ok||cancel)return
+  if(!ok||cancel){if(!cancel)guide.miss(t);return}
   enllac.rig();armed=true;done=hop=jump=leap=t;play(1,.58,.91,'win')
  }
- return {frame,down,move,up,close(){hand=null}}
+ return {frame,down,move,up,help:guide.ask,close(){hand=null}}
 }

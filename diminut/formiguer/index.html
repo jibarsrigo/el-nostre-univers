@@ -16,6 +16,9 @@ button svg{width:53%;height:53%;overflow:visible}
 .bar{position:absolute;display:flex;gap:.65cqw;pointer-events:none}
 .bar>*{pointer-events:auto}
 #top{top:2.6%;right:1.55%}
+#scene:not([data-hort]):not([data-cave]) #help{margin-left:7.3cqw}
+#help{background:linear-gradient(#70385d,#391d36);color:#fff1cf}
+#help svg{width:80%;height:80%}
 #home{top:2.6%;left:1.45%}
 #tools{bottom:2.9%;left:1.65%;gap:1cqw}
 #history{right:1.6%;bottom:3.2%;gap:.85cqw}
@@ -30,8 +33,7 @@ button svg{width:53%;height:53%;overflow:visible}
 .tool[aria-pressed=true]{color:#522307;background:linear-gradient(#fff9ce 30%,#ffd465 87%,#f7b347);border-color:#fff6bc;text-shadow:0 .07cqw #ffe989;box-shadow:0 0 .21cqw .18cqw #ffb429,inset 0 -.27cqw .11cqw #aa5307a3,0 0 1.6cqw #ffc02c77;transform:translateY(-.46cqw)}
 .tool>canvas,.tool>svg{width:5.2cqw;height:5.2cqw;position:absolute;top:-.19cqw;filter:drop-shadow(.05cqw .19cqw .12cqw #431909a8)}
 .tool#grain canvas{width:4.36cqw;height:4.36cqw;top:.35cqw}
-#toast,#hint,#savewarn{position:absolute;left:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;background:#421d0ef0;border:.13cqw solid #ffe2a5;box-shadow:0 .21cqw .5cqw #17050181;border-radius:2.5cqw;font-size:1.49cqw;font-weight:900;padding:.63cqw 1.42cqw;color:#fff4d8}
-#hint{top:37%;background:#fff1ca;color:#652e13;border:.18cqw solid #fdbd46;box-shadow:0 .15cqw #b16316,inset 0 0 .45cqw #fff8cc,0 .36cqw .55cqw #240c00a0}
+#toast,#savewarn{position:absolute;left:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;background:#421d0ef0;border:.13cqw solid #ffe2a5;box-shadow:0 .21cqw .5cqw #17050181;border-radius:2.5cqw;font-size:1.49cqw;font-weight:900;padding:.63cqw 1.42cqw;color:#fff4d8}
 #toast{top:28%}
 #savewarn{top:6%;font-size:1.12cqw}
 .overlay{position:absolute;inset:0;display:grid;place-items:center;background:#1f0a047e;z-index:3}
@@ -50,10 +52,8 @@ h1,h2{font-family:Georgia,serif;font-size:2.8cqw;margin:.24em 0;letter-spacing:.
 #landscape{display:none}
 @media (orientation:portrait){#landscape{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:1em;background:#31180aef;font-size:4vw;text-align:center;z-index:12}#landscape svg{width:22vw}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-#guide .card{padding:1.75cqw 2.45cqw;max-width:83%;font-weight:850}
-:is(#examples,#deepTips,#hortTips){display:grid;grid-template-columns:repeat(3,1fr);gap:1cqw;margin:1.4cqw 0 1.65cqw}
-:is(#examples,#deepTips,#hortTips)>div{background:linear-gradient(180deg,#eac18475,#fffbddaf);border-radius:1.4cqw;border:1px solid #ba772948;display:flex;align-items:center;padding:.5cqw 1cqw;gap:.45cqw;width:22.3cqw;min-height:7.3cqw;text-align:left;font-size:1.37cqw}
-:is(#examples,#deepTips,#hortTips) canvas{width:6.25cqw;height:6.25cqw;flex-shrink:0;filter:drop-shadow(.1cqw .19cqw .25cqw #4c240746)}
+#rossetTip{position:absolute;left:50%;top:17%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;background:linear-gradient(#fff9d8,#ffe4a8);color:#542706;border:.22cqw solid #ffbd3e;box-shadow:0 .14cqw 0 .11cqw #773717,inset 0 .12cqw #fff9db,0 .29cqw .67cqw #17050188;border-radius:4cqw;font-size:1.75cqw;font-weight:900;padding:.61cqw 1.65cqw}
+#pistaUI{position:absolute;pointer-events:none;width:13.28125%;transform:translate(-50%,-50%);aspect-ratio:1}
 #passengers{position:absolute;display:flex;left:50%;top:1.75%;transform:translateX(-50%);align-items:center;gap:.46cqw;pointer-events:none}
 #passengers button{width:5.82cqw;height:5.82cqw;pointer-events:auto;border:.18cqw solid #fff2aa;border-radius:50%;background:radial-gradient(ellipse at 42% 38%,#fff5b7,#ffcb66 58%,#b86a29 77%,#502807);box-shadow:0 .22cqw .38cqw #35160992,inset 0 0 0 .19cqw #975118,inset 0 -.31cqw .18cqw #82400a;transition:box-shadow .3s ease}
 #passengers canvas{width:97%;height:97%;pointer-events:none;filter:drop-shadow(0 .12cqw .08cqw #56341191)}
@@ -63,33 +63,33 @@ h1,h2{font-family:Georgia,serif;font-size:2.8cqw;margin:.24em 0;letter-spacing:.
 #passengers .parallel:before{content:"";position:absolute;right:-.1cqw;bottom:0;background:#80fffb;box-shadow:0 0 .5cqw #6ffff1,0 0 .8cqw white;border-radius:50%;border:.16cqw solid #fffac1;width:.93cqw;height:.93cqw}
 #passengers.first button:first-child{animation:inviteSlide 1.7s ease-in-out 4}
 @keyframes inviteSlide{50%{box-shadow:0 0 1.65cqw white,0 0 0 .18cqw white}}
-#hint{top:29%}
-#guide .waterguide{font-size:1.34cqw;padding:1.5cqw 2cqw}
 @media(prefers-reduced-motion:reduce){#passengers.first button:first-child{animation:none}}
 #history #mill{margin-right:.48cqw;flex-direction:column;justify-content:flex-end;font-size:1.04cqw;padding-bottom:.46cqw;line-height:1;background:radial-gradient(circle at 45% 21%,#976ea8,#503166 63%,#321d31)}
 #history #mill canvas{height:3.85cqw;width:3.85cqw;position:absolute;top:-.27cqw;filter:drop-shadow(0 .08cqw .13cqw #351500af)}
 #history #mill[aria-pressed=true]{border:.2cqw solid #fff3bb;box-shadow:0 0 .45cqw #ffdb59; background:radial-gradient(circle at 45% 20%,#fff5b4,#e59527 58%,#63280c)}
-#toast,#hint {top:21.7%}
-#scene[data-cave] :is(#passengers,#ring,#toast,#hint,#grain,#mill,#new),
+#toast {top:21.7%}
+#scene[data-cave] :is(#passengers,#ring,#toast,#grain,#mill,#new),
 #scene[data-cave]:not([data-cave=galeries]) :is(#tools,#history){display:none!important}
 #scene[data-cave] .wood{background-color:#351c33}
 
-#scene[data-hort] :is(#passengers,#ring,#toast,#hint,#tools,#mill),
+#scene[data-hort] :is(#passengers,#ring,#toast,#tools,#mill),
 #scene[data-cave] #orchard{display:none!important}
 .tool#orchard{background:linear-gradient(180deg,#645023,#314816 60%,#1e2b14);border-color:#ffdc89}
 .tool#orchard canvas{height:5.7cqw;width:5.7cqw;top:-.48cqw}
 .tool#orchard::after{content:'';position:absolute;top:.28cqw;right:.43cqw;width:1cqw;height:1cqw;background:white;border:.21cqw solid #301428;border-radius:100%;box-shadow:0 0 0 .11cqw #fff6cf,0 0 .8cqw .15cqw #ffc744}
 #orchard.present:after{content:'';position:absolute;right:-2%;top:0;width:1.55cqw;height:1.55cqw;background:white;border-radius:50%;border:.35cqw solid #291526;box-shadow:0 0 .4cqw .25cqw #fff297}
-</style></head>
+@media(prefers-reduced-motion:no-preference){@keyframes petjada03{0%,100%{outline:2px solid transparent;outline-offset:0}45%{outline:3px solid #ffdc72;outline-offset:4px}}#help{animation:petjada03 1.4s 2s 2}}</style></head>
 <body><main id="scene">
 <canvas id="game" width="1536" height="864" aria-label="El formiguer. Arrossega el dit per la terra. Toca un túnel per cridar en Rosset."></canvas>
 <div id="ui">
-<div class="bar" id="home"><button class="wood" id="leave"><svg viewBox="0 0 32 32"><path d="M29 16H4m10-11L3 16l11 11" stroke="currentColor" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>TORNAR</button></div>
+<div class="bar" id="home"><button class="wood" id="leave"><svg viewBox="0 0 32 32"><path d="M29 16H4m10-11L3 16l11 11" stroke="currentColor" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>TORNAR</button><button class="wood" id="help" aria-label="ROSSET, M’AJUDES?" title="ROSSET, M’AJUDES?"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
+<g transform="rotate(-13 23 25)"><ellipse cx="9" cy="21" rx="4" ry="6"/><ellipse cx="18" cy="13" rx="4.3" ry="6.6"/><ellipse cx="29" cy="13" rx="4.3" ry="6.6"/><ellipse cx="38" cy="21" rx="4" ry="6"/><path d="M23 21C17 21 15 28 11 31C6 38 12 43 18 41Q23 39 28 41C35 44 40 37 35 31C31 27 30 21 23 21"/></g>
+<path d="M39 0Q40 8 47 9Q40 10 39 18Q38 10 31 9Q38 8 39 0" fill="#ffcf52" stroke="#743a21"/></svg></button></div>
 <div class="bar" id="top">
 <button class="wood" id="ring" aria-label="Crida el tren"><svg viewBox="0 0 72 72"><defs><linearGradient id="bell"><stop stop-color="#944007"/><stop offset=".24" stop-color="#ffd152"/><stop offset=".39" stop-color="#fffab4"/><stop offset=".68" stop-color="#e3880b"/><stop offset="1" stop-color="#ffd25a"/></linearGradient></defs>
 <g fill="url(#bell)" stroke="#62340d" stroke-width="2"><circle cx="36" cy="12" r="6"/><path d="M10 55Q17 50 18 39C18 6 54 6 54 39Q55 50 62 55Z" stroke="#ffed87"/><ellipse cx="36" cy="55" rx="26" ry="5" fill="#84420a" stroke="#ffc252"/><circle cx="36" cy="59" r="7"/></g><path d="M21 33Q24 21 31 21" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/></svg></button>
 <button class="wood" id="sound" aria-label="So" aria-pressed="true"><svg viewBox="0 0 36 36"><path d="M4 13H10L21 5V31L10 23H4Z" fill="currentColor"/><path id="waves" d="M25 12q6 6 0 12 M29 7q11 11 0 22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
-<button class="wood" id="help" aria-label="Com es juga?" style="font-size:2.9cqw">?</button>
+
 <button class="wood" id="full" aria-label="Pantalla completa"><svg viewBox="0 0 32 32"><path d="M4 12V4H12M20 4H28V12M4 20V28H12M20 28H28V20" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
 </div>
 <div id="passengers" role="group" aria-label="Qui es tira pel tobogan?" hidden>
@@ -111,21 +111,10 @@ h1,h2{font-family:Georgia,serif;font-size:2.8cqw;margin:.24em 0;letter-spacing:.
 <button class="wood" id="redo" aria-label="Refés"><svg viewBox="0 0 36 36" style="transform:scaleX(-1)"><path d="M15 5L3 15L15 25V19Q31 16 30 32Q40 10 15 11Z" fill="currentColor"/></svg></button>
 <button class="wood" id="new" aria-label="Torna a començar"><svg viewBox="0 0 36 36"><path d="M9 10A13 13 0 1 1 5 21" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M4 2L4 16L18 15Z" fill="currentColor"/></svg></button>
 </div>
-<div id="hint" hidden>CAVA DES DE LA GOTA FINS AL LLAC</div>
 <div id="toast" hidden role="status"></div><div id="savewarn" hidden>NO ES POT DESAR EN AQUEST NAVEGADOR</div>
 </div>
-<div class="overlay" id="guide" hidden role="dialog" aria-modal="true" aria-labelledby="tips"><div class="card">
-<h2 id="tips">EL JARDÍ DE LES ARRELS</h2>
-<div id="examples">
-<div><canvas width="150" height="150"></canvas>TOCA LA GOTA PER OBRIR O TANCAR LA FONT.</div>
-<div><canvas width="150" height="150"></canvas>CAVA UN CANAL FINS A LA RODA.</div>
-<div><canvas width="150" height="150"></canvas>TOCA LA GLA PER PUJAR O BAIXAR.</div>
-<div><canvas width="150" height="150"></canvas>TOCA EL MOLÍ PER FER FARINA.</div>
-<div><canvas width="150" height="150"></canvas>PORTA LA FARINA AL FORN.</div>
-<div><canvas width="150" height="150"></canvas>TOCA LA BANDERA PER FER UNA CURSA.</div>
-</div>
-<p>TOCA EL CRISTALL LILA PER BAIXAR A LES COVES O EL TEST PER ENTRAR A L’HORT.</p>
-<div class="row"><button id="resume" class="choice gold">CONTINUA</button></div></div></div>
+<canvas id="pistaUI" width="204" height="204" hidden aria-hidden="true"></canvas>
+<div id="rossetTip" role="status" hidden></div>
 <div class="overlay" id="reset" hidden role="dialog" aria-modal="true" aria-labelledby="question"><div class="card">
 <h2 id="question">VOLS TORNAR A COMENÇAR?</h2>
 <p>ELS TÚNELS DE DALT ES TORNARAN A OMPLIR DE TERRA.</p>
@@ -138,4 +127,4 @@ Steam Train Whistle — Daniel Simion · https://soundbible.com/2177-Steam-Train
 Ship Brass Bell — Mike Koenig · https://soundbible.com/1745-Ship-Brass-Bell.html · CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ · retall, filtratge, afinació i volum.
 Train Sound Indian Railways — Satish Madiwale · https://soundbible.com/1812-Train-Sound-Indian-Railways.html · domini públic · bucle, filtratge i variació de velocitat.
 -->
-<script src="assets.js"></script><script src="game.js"></script></body></html>
+<script src="assets.js"></script><script src="game.js?v=autonomia04"></script></body></html>

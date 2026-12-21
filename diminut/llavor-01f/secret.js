@@ -85,6 +85,9 @@ function bayHere(place){
 }
 function bayComplete(tr){
  const B=bay,P=port;
+ if(tr.kind==='hop')guia.boatHops++;
+ if(tr.kind==='up')guia.boatHops=0;
+ guiaWin();
  if(tr.kind==='in'){
   bayHere('cove');B.entered++;B.visits++;B.x=277;B.y=570;B.dir=1;B.frog=-1;B.hat=false;
   bayCroak(1,.22);tip('TOCA UNA FINESTRA D’AIGUA',4.2)
@@ -155,6 +158,7 @@ function bayPop(p){
  if(bay.splash.length>80)bay.splash.splice(0,20)
 }
 function bayCall(i){
+ guiaDone();
  const B=bay;B.called=i;B.shine=t;B.last=t;
  bayWhistle(i);bayCroak(i,.17);
  if(B.place==='cove'){
@@ -239,7 +243,7 @@ function bayMove(p){
  const B=bay,D=B.press;if(!D||B.travel)return true;
  D.p=p;
  if(D.k==='seed'&&D.start.y-p.y>66&&Math.abs(D.start.x-p.x)<115){launchSeed();return true}
- if(move<12)return true;
+ if(move<27)return true;
  B.target=bayZone(p,bayLens,24);
  if(D.k==='bubble'){D.b.x=p.x;D.b.y=p.y;D.b.at=t;D.b.held=true}
  else if(D.k==='fox'){
@@ -256,7 +260,7 @@ function bayMove(p){
 }
 function bayRelease(p){
  const B=bay,D=B.press;B.press=null;B.target=-1;if(!D||B.travel)return true;
- const tap=move<23,k=D.k,i=D.i,u=bayZone(p,bayLens,25);
+ const tap=move<27,k=D.k,i=D.i,u=bayZone(p,bayLens,25);
  if(D.b)D.b.held=false;
  if(k==='seed'&&tap){launchSeed();return true}
  if(B.place==='pools'){

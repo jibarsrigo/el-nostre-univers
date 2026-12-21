@@ -2,15 +2,17 @@
 // Pintam amb maduixes. El dibuix es desa separat del pètal i dels visitants.
 // Les passes es mesuren al llarg del traç, independentment de la velocitat del dit.
 window.pinta09=({g,art,pic,dot,play,spark,go,obra})=>{
+ const guide=pistaCollita(g,spark)
+ let triedFox=false
  const {PI,sin,cos,min,max,hypot,atan2,round}=Math,TAU=2*PI
  const clamp=(a,b=0,c=1)=>max(b,min(c,a)),frac=a=>a-Math.floor(a)
  const X=232,Y=112,W=1060,H=620
  const colors=['#d81235','#ff87ad','#ffbf01','#419936','#1982d5','#803ac7','#844120']
  const spices=['berry','splash','flower0','leaf08','flower3','violet']
  const critters=['worker','granota','ala','pinzell'],ys=[164,314,456,631]
- const radii=[6,16,30],buttons=[304,400,503,645,738,831,966,1160]
+ const radii=[6,16,30],buttons=[339,430,521,645,738,831,966,1160]
  let t=0,mode=-1,idx=0,second=-1,shade=colors[0],size=1,touch=null,query=false
- let flight=null,old=[],future=[],lastPath=[],bits=[],hint=-4,blink=-3,closed=false
+ let flight=null,old=[],future=[],lastPath=[],bits=[],blink=-3,closed=false
  const paper=new Path2D('M8 116 Q-7 32 102 29 C285 -2 422 25 562 12 Q732 -5 913 22 C993 28 1052 26 1048 112 Q1059 282 1043 423 C1041 528 1060 591 943 594 Q811 614 639 602 C463 594 372 619 174 601 C21 594 19 582 18 501 Q3 307 8 116Z')
  const make=(w=W,h=H)=>{let c=document.createElement('canvas');c.width=w;c.height=h;return c}
  const image=make(),ink=image.getContext('2d'),wet=make(),wash=wet.getContext('2d')
@@ -83,7 +85,10 @@ window.pinta09=({g,art,pic,dot,play,spark,go,obra})=>{
    ink.clearRect(0,0,W,H);ink.drawImage(item.c,0,0);lastPath=item.path
    persist();play(2,.19,.52,'pop')
  }
- function persist(){obra.save(image);available=!!obra.canvas()}
+ function persist(){
+   obra.save(image);available=!!obra.canvas()
+   if(!available&&mode===4)mode=-1
+ }
  function dust(x,y,col=shade){
    for(let j=0;j<9;j++)bits.push({x,y,a:t,dx:sin(j*3.86)*119,dy:-65+cos(j*3.86)*130,col})
    if(bits.length>90)bits.splice(0,bits.length-90)
@@ -144,6 +149,7 @@ window.pinta09=({g,art,pic,dot,play,spark,go,obra})=>{
    else dab(x,y)
  }
  function begin(x,y){
+   guide.reset(t);if(mode===3)triedFox=true
    flight=null
    const r=mode===3?19+size*8:mode===4?38:radii[size]
    const spacing=mode===0?13:mode===1?101:mode===2?151:max(2,r*.23)
@@ -282,6 +288,7 @@ window.pinta09=({g,art,pic,dot,play,spark,go,obra})=>{
        if(i)g.scale(-1,1)
        shape(g,'M-23 -4 L-3 -23 V-11 Q26 -9 19 18 Q12 0 -3 2 V13 Z','#fff7cc')
      }
+     if(!available&&(i===2||i===6))g.globalAlpha=.48
      if(i===2){
        badge(0,0,71,71,mode===4?gold:brown)
        g.rotate(-.8)
@@ -408,6 +415,7 @@ window.pinta09=({g,art,pic,dot,play,spark,go,obra})=>{
  function draw(x,y){return g.isPointInPath(paper,x-X,y-Y)}
  function down(x,y){
    if(closed)return
+   guide.reset(t)
    if(query){
      const n=y>=401&&y<=530&&x>515&&x<1020?(x>774?1:0):-1
      if(n>=0){
@@ -424,14 +432,11 @@ window.pinta09=({g,art,pic,dot,play,spark,go,obra})=>{
      if(i<0)return
      if(i===0){restore(old,future);return}
      if(i===1){restore(future,old);return}
+     if(!available&&(i===2||i===6||i===7)){guide.ask();play(1,.17,.46,'pop');return}
      if(i===2){mode=mode===4?-1:4;flight=null}
      if(i>2&&i<6)size=i-3
      if(i===6)query=true
-     if(i===7){
-       if(available)go('penja')
-       else{hint=t;dust(126,ysColor(idx));play(1,.17,.46,'pop')}
-       return
-     }
+     if(i===7){go('penja');return}
      play(i,.22,.54,'pop');return
    }
    if(draw(x,y)){begin(x-X,y-Y);return}
@@ -440,7 +445,7 @@ window.pinta09=({g,art,pic,dot,play,spark,go,obra})=>{
    if(x>1300&&y<746){
      const n=ys.findIndex((a,i)=>Math.abs(a-y)<(i===3?111:74))
      if(n<0)return
-     selectAnimal(n);touch={type:'actor',n}
+     selectAnimal(n);if(n===3)guide.ask();touch={type:'actor',n}
    }
  }
  function move(x,y){
@@ -487,21 +492,21 @@ window.pinta09=({g,art,pic,dot,play,spark,go,obra})=>{
    visitors()
    g.restore()
    tools();palette();friends()
-   if(!available&&!touch&&t-hint<1.6){
-     for(let i=0;i<8;i++){
-       let u=clamp((t-hint-i*.055)/1.12)
-       if(!u||u===1)continue
-       const x=126+780*u,y=ysColor(idx)*(1-u)+u*399-73*sin(u*TAU)
-       spark(x,y,(22-i*1.6)*sin(PI*u),shade)
-     }
-   }
    for(let q of bits){
      const a=t-q.a
      if(a<.58)oval(g,q.x+q.dx*a,q.y+q.dy*a+220*a*a,5*(1-a/.58),5*(1-a/.58),q.col)
    }
    bits=bits.filter(q=>t-q.a<.58)
-   if(query)confirm()
+   if(query){confirm();if(guide.asked){dot(557,464,11);dot(976,464,11)}}
+   else if(!touch&&!flight){
+     const from=[1371,593],band=[768,165]
+     if(mode===4){
+       if(guide.asked)guide.show(t,'colour','TRIA UN COLOR',[123,ysColor(idx)],from,null,band)
+     }else if(!available||mode===3&&!triedFox)guide.show(t,'paint','PINTA AMB EL DIT',[485,478],from,u=>[485+557*u,478-156*sin(u*PI)],band)
+     else if(mode<0&&!triedFox&&!guide.asked)guide.show(t,'fox','',[1416,637],[1078,475])
+     else if(old.length||guide.asked)guide.show(t,'hang','PENJA’L',[1160,52],from,null,band)
+   }
  }
- return {frame,down,move,up,back(){if(query){query=false;return true}return false},close(){if(touch?.type==='stroke')finish(true);closed=true;old=[];future=[]},
+ return {frame,down,move,up,help:guide.ask,back(){if(query){query=false;guide.reset(t);return true}return false},close(){if(touch?.type==='stroke')finish(true);closed=true;old=[];future=[]},
     state:()=>({shade,mode,size,undo:old.length,redo:future.length,query,flight:flight?.who,distance:lastPath.at(-1)?.d||0})}
 }

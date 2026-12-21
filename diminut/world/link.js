@@ -73,15 +73,34 @@ window.enllac=(()=>{
  let quiet=false
  try{quiet=storage.getItem(key+'.mute')==='1'}catch{warn()}
  const has=(at,k)=>{const a=backup.delivered[at];return !!(a&&(a.kind===k||a.crops?.includes(k)))}
+ // Recordam només novetats reals, no totes les collites d'una partida antiga.
+ // Les dues llistes tenen com a màxim cinc valors, sense dates ni duplicats.
+ const focus=(s,fil)=>{
+   if(s.rosset?.fil===fil)return false
+   ;(s.rosset??={}).fil=fil
+   return true
+ }
+ const latest=(s,list,k)=>{
+   const r=s.rosset??={};
+   r[list]=[k,...(Array.isArray(r[list])?r[list].filter(i=>i!==k):[])].slice(0,5)
+ }
+ const seen=(list,k)=>edit(s=>{
+   const a=s.rosset?.[list]
+   if(!Array.isArray(a)||!a.includes(k))return false
+   s.rosset[list]=a.filter(i=>i!==k);return true
+ })
  state();window.addEventListener('storage',state)
 
  return {state,get ready(){return ensure()},festa,maduixa,background,has,storage,rig:()=>edit(s=>{if(!has(1,4)||s.sail)return false;return s.sail=true}),art:name=>art[name],get quiet(){return quiet},set quiet(x){quiet=!!x;try{storage.setItem(key+'.mute',quiet?'1':'0')}catch{warn()}},names,
-   collect:k=>edit(s=>{if((k!==3&&k!==4)||s.seeds[k-3])return false;return s.seeds[k-3]=true}),
+   remember:fil=>edit(s=>focus(s,fil)),
+   planted:k=>seen('grans',k),visited:k=>seen('noves',k),
+   collect:k=>edit(s=>{if((k!==3&&k!==4)||s.seeds[k-3])return false;latest(s,'grans',k);focus(s,'hort');return s.seeds[k-3]=true}),
    pack:k=>edit(s=>{if(!names[k]||s.boxes.some(b=>b.kind===k)||(k>=3&&!s.seeds[k-3]))return false;
-     s.boxes.push({id:++s.seq,kind:k,place:'ready'});return true}),
-   load:id=>edit(s=>{const b=s.boxes.find(v=>v.id===id&&v.place==='ready');if(!b)return false;b.place='aboard';return true}),
+     s.boxes.push({id:++s.seq,kind:k,place:'ready'});focus(s,'tren');return true}),
+   load:id=>edit(s=>{const b=s.boxes.find(v=>v.id===id&&v.place==='ready');if(!b)return false;b.place='aboard';focus(s,'tren');return true}),
    deliver:(id,at)=>edit(s=>{const i=s.boxes.findIndex(v=>v.id===id&&v.place==='aboard');if(i<0||![1,2,3].includes(at))return false;
      const b=s.boxes.splice(i,1)[0];const old=s.delivered[at],crops=new Set(old?.crops||[]);if(old)crops.add(old.kind);crops.add(b.kind);
+     if([2,3,3,2,1][b.kind]===at&&!has(at,b.kind)){latest(s,'noves',b.kind);focus(s,'taller')}
      s.delivered[at]={kind:b.kind,count:(old?.count||0)+1,crops:[...crops]};return true})
  }
 })();

@@ -2,6 +2,7 @@
    Two moving springboards per ride. Only the next arc is committed at
    take-off so a child can change the second bounce during the first one. */
 window.pesols08=function({g,art,pic,dot,play,spark}){
+ const clue=pistaCollita(g,spark)
  const {sin,cos,PI,sqrt,exp,min,max,abs,hypot}=Math,TAU=2*PI
  const clamp=(n,lo=0,hi=1)=>max(lo,min(hi,n))
  const H=(k,w)=>w*art(k).height/art(k).width
@@ -46,7 +47,7 @@ window.pesols08=function({g,art,pic,dot,play,spark}){
  function release(){
    if(closed||s-lastDrop<.32||balls.length>=6)return
    const x=pod.x,y=pod.y+13
-   lastDrop=s;guide=-20
+   lastDrop=s;guide=-20;clue.reset(s)
    balls.push({x,y,angle:0,w:1,leg:arc(x,y,0,0),rest:null})
    burst(x,y,7,.55);play(3,.22,.73,'pop')
  }
@@ -268,7 +269,7 @@ window.pesols08=function({g,art,pic,dot,play,spark}){
  function touchCap(i,dir){
     let c=caps[i]
     if(dir===c.dir)return
-    c.dir=dir;c.moved=s;guide=s
+    c.dir=dir;c.moved=s;guide=s;clue.reset(s)
     play(i+1,.18,.52,'pea')
     burst(c.x,c.y+19,7,.55)
  }
@@ -288,6 +289,7 @@ window.pesols08=function({g,art,pic,dot,play,spark}){
    if(i>=0){hold={kind:'cap',x,y,i,dir:caps[i].dir,drag:false};return}
    const r=hypot(x-302,y-756)<76?0:outs.findIndex(p=>abs(x-p.x)<146&&y>p.y-95&&y<824)
    if(r>=0){hold={kind:'result',x,y,r,drag:false};return}
+   clue.miss(s)
  }
  function move(x,y){
    if(!hold)return
@@ -311,10 +313,12 @@ window.pesols08=function({g,art,pic,dot,play,spark}){
    if(h.kind==='pod'){release();return}
    if(h.kind==='cap'&&!h.drag){touchCap(h.i,-h.dir);return}
    if(h.kind==='result'&&!h.drag){
+      clue.reset(s)
       routeAt(outs[h.r].x)
       if(h.r!==2)arrive[h.r]=s
       else if(counts[h.r]){bless=s;rebound=-20}
       else hello=s
+      if(h.r===2)clue.ask()
       burst(outs[h.r].x,outs[h.r].y-8,8,.7)
       play(h.r===0?4:h.r===1?1:2,.36,.78,h.r===2?'fox':'pop')
    }
@@ -336,7 +340,15 @@ window.pesols08=function({g,art,pic,dot,play,spark}){
      g.globalAlpha=clamp((1-v)*2.1);spark(d.x,d.y,d.r*(1-v*.65),'#fffabe')
    }
    g.restore()
+   if(!hold&&!balls.length){
+     const from=[1330,481],band=[355,191]
+     if(lastDrop<0||guide>lastDrop||!counts[current()])clue.show(s,'drop','TOCA ELS PÈSOLS',[pod.x,pod.y],from,null,band)
+     else if(clue.asked||counts.some(n=>!n)){
+       const side=aim(0),c=caps[!counts[1]||!counts[side===1?0:2]?side:0]
+       clue.show(s,'tilt','TOCA EL BOLET',[c.x,c.y+67],from,null,band)
+     }
+   }
  }
  function close(){closed=true;balls.length=dust.length=0;hold=null}
- return {frame,down,move,up,close,state:()=>({time:s,route:current(),directions:caps.map(c=>c.dir),counts:counts.slice(),dropping:balls.length})}
+ return {frame,down,move,up,help:clue.ask,close,state:()=>({time:s,route:current(),directions:caps.map(c=>c.dir),counts:counts.slice(),dropping:balls.length})}
 }

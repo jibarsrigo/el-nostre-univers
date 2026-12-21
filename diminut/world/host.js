@@ -16,7 +16,7 @@
      q.shadowColor='#52230bb0';q.shadowBlur=4;q.shadowOffsetY=3
      q.drawImage(f,-w/2,-h/2,w,h);q.restore()
    }
-   const state=link.state(),box=state.boxes.find(b=>b.place==='ready');
+   const state=link.state(),box=state.boxes.find(b=>b.place==='ready')||state.boxes.find(b=>b.place==='aboard');
    if(box)img('box'+box.kind,610,476,97);
    if(state.seeds.some(Boolean)){
      img('bag',483,612,82);
@@ -59,7 +59,7 @@
        }catch(e){end(link.quiet,true);console.error(e)}
     },{once:true})
     f.addEventListener('llavor-return',e=>end(e.detail));f.addEventListener('llavor-error',()=>end(link.quiet,true))
-    window.enframe(f,'diminut/llavor-01f/index.html?v=formiguer14i1');document.body.append(f)
+    window.enframe(f,'diminut/llavor-01f/index.html?v=autonomia04');document.body.append(f)
  }
 
  function waitFrame(f,ant){
@@ -70,7 +70,7 @@
    f.addEventListener((ant?'formiguer':'llavor')+'-ready',()=>finish(true),{once:true});
    f.addEventListener((ant?'formiguer':'llavor')+'-error',()=>finish(false),{once:true});
    f.addEventListener('error',()=>finish(false),{once:true});
-   window.enframe(f,ant?'diminut/formiguer/index.html?v=formiguer14i1':'diminut/llavor-01f/index.html?v=formiguer14i1');
+   window.enframe(f,ant?'diminut/formiguer/index.html?v=autonomia04':'diminut/llavor-01f/index.html?v=autonomia04');
    document.body.append(f);
   })
  }
@@ -78,8 +78,10 @@
   if(disposed||!active)return;
   link.quiet=!!quiet;active=false;msg.hidden=true;refresh();notify('world-return',{quiet:link.quiet,error})
  }
- async function open(id,returnHort=false,enterHort=false){
+ async function open(id,returnHort=false,enterHort=false,wish=''){
   const seq=++epoch,ant=id==='ants',f=document.createElement('iframe');
+  if(returnHort && id==='seed')f.dataset.hort='1';
+  if(wish==='3'||wish==='4')f.dataset.desig=wish;
   if(!ant)f.className='llavor';f.id='aventura';f.title=ant?'EL FORMIGUER':id==='train'?'LA VOLTA DEL TRÈVOL':'EL VIATGE DE LA LLAVOR';f.allowFullscreen=true;
   msg.textContent='UN MOMENT…';msg.hidden=false;main=f;
   let done=false;
@@ -87,7 +89,8 @@
    if(done||disposed||main!==f)return;
    done=true;if(!ant)memory(f);f.remove();main=null;link.quiet=!!quiet;refresh();
    if(dest||returnHort){
-    if(!await open(dest||'ants',!!dest,!dest))end(link.quiet,true);
+    const crop=dest==='seed'||(returnHort&&id==='seed')?f.dataset.desig:'';
+    if(!await open(dest||'ants',!!dest,!dest,crop))end(link.quiet,true);
    }else end(quiet);
   }
   f.addEventListener((ant?'formiguer':'llavor')+'-return',e=>close(e.detail));
@@ -127,9 +130,13 @@
  function dispose(){disposed=true;epoch++;active=false;main?.remove();nested?.remove();preload?.remove();main=nested=preload=null;try{escena08.close()}catch{}}
  // Keep the published garden souvenirs available before the first adventure, only if saved.
  function prime(){
-  let marks=false;
-  try{marks=!!localStorage.getItem('enu.jardi.viatges.08.v1')}catch{}
-  const s=link.state();if(Object.keys(s.delivered).length||s.seeds.some(Boolean)||s.boxes.length)Promise.all([link.ready,obra09.ready]).then(refresh).catch(()=>{});
+  let marks=false,returning=false;
+  try{
+    marks=!!localStorage.getItem('enu.jardi.viatges.08.v1')
+    const saved=JSON.parse(link.storage.getItem('enu.diminut.formiguer.09.v1'))
+    returning=!!(saved?.deep?.pending||saved?.garden?.plots?.some(p=>p&&!p.picked)||saved?.garden?.pendingSeed>=0)
+  }catch{}
+  const s=link.state();if(returning||Object.keys(s.delivered).length||s.seeds.some(Boolean)||s.boxes.length)Promise.all([link.ready,obra09.ready]).then(refresh).catch(()=>{});
   if(!marks||navigator.connection?.saveData)return;
   const f=preload=document.createElement('iframe');f.hidden=true;f.className='llavor';f.title='Records del jardí';
   waitFrame(f,false).then(ok=>{if(disposed||preload!==f)return;if(ok){memory(f);notify('world-update')}f.remove();preload=null})

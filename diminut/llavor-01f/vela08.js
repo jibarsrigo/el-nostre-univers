@@ -240,7 +240,7 @@ const vela08=(()=>{
    c.restore()
  }
  function hints(){
-   if(!live()||bay.approach||surfing())return;
+   if(!live()||bay.approach||surfing()||guia.guests)return;
    const P=port,u=pose(P);
    const q=mark(u),near=t-P.first;
    if(P.down?.kind==='rig'&&P.down.tacking){
@@ -283,16 +283,60 @@ window.apropaPort08=()=>{
 };
 
 function start13(){
- const tag=document.createElement('button');document.body.append(tag)
- tag.style.cssText='position:fixed;left:25%;width:50%;top:14%;height:10%;font:900 1.64vw system-ui;border:.21vw solid #ffe799;border-radius:4vw;background:#46203ee6;color:#ffefb6;z-index:25;touch-action:manipulation'
- const tr=parent.trip13
+ const tag=document.createElement('button'),pic=document.createElement('canvas'),caption=document.createElement('span');
+ const tr=parent.trip13;
+ pic.width=118;pic.height=94;pic.style.cssText='height:93%;width:auto;pointer-events:none';
+ caption.className='caption';tag.append(pic,caption);
+ tag.style.cssText='position:absolute;left:50%;transform:translateX(-50%);top:13%;height:9%;font:900 clamp(14px,1.64vw,24px) system-ui;border:.21vw solid #ffe799;padding:0 1.2%;background:#46203ee6;color:#ffefb6;z-index:25;touch-action:manipulation';
+ canvas.parentNode.append(tag);guia.guests=tag;
+ const q=pic.getContext('2d');
+ function stage(){
+   if(frog?.state!=='boat'||bridge.loc!=='boat'||frog.jump)return 0;
+   return port.x>836?1:2
+ }
+ guia.finishParty=()=>{
+   if(mode==='flight'&&port.mode==='sail'&&bay.place==='lake'&&!bay.travel&&stage()===2&&!tr.guests.includes(3))tr.guests.push(3)
+ };
+ let shown=-1;
+ tag.onclick=()=>{
+   if(frog.jump||mode!=='flight'||port.mode!=='sail'||bay.travel||bay.place!=='lake')return;
+   const i=stage();
+   if(i===0)jumpTo('boat');
+   else if(i===1){port.aim=waterGoal(585,507);guiaWin()}
+   else{if(!tr.guests.includes(3))tr.guests.push(3);exitFlight()}
+ };
  function update(){
- if(!tr||!tag.isConnected)return;hint.style.display='none'
- let onboard=frog?.state==='boat'&&bridge.loc==='boat'&&!frog.jump
- tag.style.display=port.mode==='sail'&&bay.place==='lake'?'block':'none'
- tag.textContent=!onboard?'TOCA LA GRANOTA':port.x>836?'←  NAVEGA CAP A L’ESQUERRA':'TORNAM A LA FESTA  ✦'
- tag.onclick=()=>{if(!onboard){if(!frog.jump)jumpTo('boat')}else if(port.x>836){port.aim=waterGoal(585,507)}else{tr.guests.push(3);exitFlight()}}
- requestAnimationFrame(update)
+   if(mode!=='flight'||!tag.isConnected){tag.hidden=true;return}
+   tag.hidden=port.mode!=='sail'||bay.place!=='lake'||!!bay.travel||!!bay.approach;
+   const i=stage();
+   if(shown!==i){
+     if(shown>=0&&!frog.jump)guiaWin();
+     shown=i;
+     const label=['TOCA LA GRANOTA','CAP A L’ESQUERRA','TORNAM A LA FESTA'][i];
+     caption.textContent=label;tag.setAttribute('aria-label',label);
+     q.clearRect(0,0,118,94);
+     if(i===1){
+       q.strokeStyle='#ffed9f';q.fillStyle='#ffed9f';q.lineWidth=12;q.lineJoin=q.lineCap='round';
+       q.stroke(new Path2D('M98 47H17 M49 18L17 47L49 76'))
+     }else if(i===2){
+       q.strokeStyle='#ffcb5c';q.lineWidth=4;
+       q.stroke(new Path2D('M4 3 Q59 23 114 3'));
+       ['#ff5470','#ffcc44','#76e4cf','#f699fc','#ffcc44'].forEach((col,j)=>{
+         const x=6+j*22,y=6+(2-Math.abs(j-2))*4;
+         q.fillStyle=col;q.beginPath();q.moveTo(x,y);q.lineTo(x+20,y);q.lineTo(x+10,y+23);q.closePath();q.fill()
+       });
+       const f=parent.enllac.art('galeta'),fruit=parent.enllac.art('berry');
+       if(f)q.drawImage(f,16,40,86,52);
+       if(fruit)q.drawImage(fruit,39,30,39,43)
+     }else{
+       const f=parent.enllac.art('granota');
+       if(f){q.save();q.beginPath();q.ellipse(59,47,51,43,0,0,2*pi);q.clip();
+         const k=Math.max(102/f.width,86/f.height);
+         q.drawImage(f,(118-k*f.width)/2,(94-k*f.height)/2,k*f.width,k*f.height);
+         q.restore()}
+     }
+   }
+   requestAnimationFrame(update)
  }
  requestAnimationFrame(update)
 }

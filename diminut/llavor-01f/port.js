@@ -27,8 +27,18 @@ function footprint(px=port.x,py=port.y){
  const v=clamp((py-392)/244,0,1),K=n=>mix(a[n],b[n],s);
  return {x:mix(K(1),K(3),v),y:mix(K(2),K(4),v)}
 }
+// The drawing, its marker and its touch area ride the same wave.
+function inlet(){
+ const b=footprint();
+ if(bay.place==='lake'&&sky.high&&port.mode==='air'){
+   const near=ease((360-dist(sky.X-b.x,sky.Y-b.y))/210);
+   b.rock=near*Math.sin(3.2*t);
+   b.y+=5*b.rock
+ }
+ return b
+}
 function atBoat(X,Y,drop=false){
- let b=footprint();
+ let b=inlet();
  if(bay.place!=='lake'&&dist(X-b.x,Y-b.y)<(drop?35:30))return true;
  if(toes.some(([a,c])=>dist(X-a,Y-c)<28))return false;
  if(bay.place==='lake'&&vela08.art09()&&Math.abs(X-b.x+40)<29&&Math.abs(Y-b.y+28)<20)return true;
@@ -36,7 +46,7 @@ function atBoat(X,Y,drop=false){
   (!drop&&((X-1153)/68)**2+((Y-495)/41)**2<1)
 }
 function skyBoat(pass){
- let P=port,B=footprint();
+ let P=port,B=inlet();
  if(P.mode!=='air')return;
  if(bay.place!=='lake'){baySkyMarker(B,pass);return}
  if(P.trail.length>2&&t-P.airSince<8){
@@ -58,13 +68,13 @@ function skyBoat(pass){
   c.restore();
  }
  vela08.miniature(B);
- c.save();c.translate(B.x,B.y);c.rotate(.19+Math.sin(t*2)*.035);
+ c.save();c.translate(B.x,B.y);c.rotate(.19+Math.sin(t*2)*.035+(B.rock||0)*.112);
  dot(1,8,24,'#062b3178',5.5);c.drawImage(buit,-28,-15.4+Math.sin(t*2)*.82,56,30);
  if(atPier())bayFrog(39,1+2*Math.sin(4*t),36,1);else if(bridge.loc==='boat')bayFrog(12,-4,25);dot(1,10,16,'#fff9cead',1.25);c.restore();
  if(pass)return;
  let u=(t*.59)%1;c.save();c.globalAlpha=.78*(1-u);c.lineWidth=2;c.strokeStyle='#fff9cd';
  dot(B.x,B.y+8,26+32*u,'#fff6b418',8+13*u);c.stroke();c.restore();
- if(!P.visits||t-P.airSince>3.7)point(B.x,B.y+(B.y<366||vela08.rigged()||vela08.art09()?24:-26)+Math.sin(t*2)*2)
+ if((guia.step==='TOCA LA NOU'||guia.step==='TORNA A LA NOU')&&(!P.visits||t-P.airSince>3.7))point(B.x,B.y+(B.y<366||vela08.rigged()||vela08.art09()?24:-26)+Math.sin(t*2)*2)
 }
 function releaseCanvas(){
  const id=ptr;ptr=null;
@@ -75,6 +85,7 @@ function beginLanding(){
  const h=sky,P=port;
  if(P.mode!=='air'||!h.high||h.trip)return;
  releaseCanvas();cancelPort();
+ if(h.answering)h.fresh=false;
  h.raw=h.target=null;h.drag=false;h.reply=[];h.answering=false;h.wave=[];h.echo=[];h.path=[];
  if(h.swarm){h.swarm.repeat=null;h.swarm.route=[];h.swarm.drawing=false}
  h.dx=h.dy=0;P.dir=h.airDir||1;P.turn=-5;
@@ -87,7 +98,7 @@ function beginLanding(){
 function launchSeed(){
  let P=port,h=sky;
  if(mode!=='flight'||!['land','sail'].includes(P.mode))return;
- audio();releaseCanvas();cancelPort();bayLift();surfReturn();
+ audio();releaseCanvas();cancelPort();bayLift();surfReturn();guia.cameBack=false;
  if(P.mode==='sail'){
   const b=footprint();
   h.cam=clamp(b.x-634,0,880);
@@ -131,7 +142,7 @@ function advancePort(dt){
  }
  tickSpray(dt);
  if(landing&&P.level===1){
-  P.mode='sail';P.visits++;P.first=t;P.marked=t;P.aim=null;
+  P.mode='sail';P.visits++;P.first=t;guiaWin();P.marked=t;P.aim=null;
   P.bob=2;P.heave=-29;P.spin=-.07;P.guide=0;P.watched=false;
   P.trail=[{...footprint(),col:'#fff7b2'}];P.lastTrail=t;
   P.foam=[];P.ripples=[];P.snail.dash=0;P.snail.dx=0;
@@ -230,12 +241,13 @@ function portRelease(p){
  if(!h||P.mode!=='sail'||h.kind==='ignore')return true;
  if(vela08.release(h,p))return true;
  if((h.kind==='door'&&move<32)||(move>19&&bayNearDoor(p.x+P.cam,p.y)&&h.kind!=='leaf'&&h.kind!=='seed')){bayApproach();return true}
- if(move<19&&h.kind==='surf'){surfTap();return true}
- if(h.kind==='leaf'){releaseDrop(h.leaf,(p.y-h.y)/147);return true}
- if(move<19&&h.kind==='seed'){launchSeed();return true}
- if(move<19&&h.kind==='snail'){snailRide();return true}
- if(move<19&&h.kind==='grip'){P.heave=-64;ploc(477,.6);splash(P.x,P.y,11,115);P.aim=null;return true}
- if(move<19&&t-at<.42){
+ if(move<28&&h.kind==='surf'){guiaDone();surfTap();return true}
+ if(h.kind==='leaf'){guiaDone();releaseDrop(h.leaf,(p.y-h.y)/147);return true}
+ if(move<28&&h.kind==='seed'){launchSeed();return true}
+ if(move<32&&h.kind==='snail'){guiaDone();snailRide();return true}
+ if(move<28&&h.kind==='grip'){guiaDone();P.heave=-64;ploc(477,.6);splash(P.x,P.y,11,115);P.aim=null;return true}
+ if(move<28){
+  if(h.kind==='water'&&h.y>=390)guiaDone();
   P.aim=waterGoal(h.x,h.y);
   ripple(P.aim.x,P.aim.y,74,false);ploc(360,.33);
  }else P.aim=null;
@@ -277,8 +289,12 @@ function snailStep(dt){
  if(Math.abs(s.dx)>70&&(!s.sea||t-s.sea>.058)){
    foam(s.x-40*s.face,s.y,s.face,1,1);s.sea=t
  }
- if(!P.watched&&!P.borrowed&&Math.abs(s.x-P.x)<405&&t-P.first>5.3&&t>sky.until+.6){
-   tip('TOCA EL CARAGOL',2.55);P.watched=true
+ // A passing visitor makes a small, touchable ripple before the child
+ // touches it. It never replaces a clue that is already being followed.
+ if(!P.watched&&!P.borrowed&&!guia.guests&&ptr===null&&!bay.approach&&
+    Math.abs(s.x-P.x)<530&&s.x-P.cam>86&&s.x-P.cam<1194&&
+    (guia.age<3.6||guia.age>9.6)){
+   P.watched=true;s.waveAt=t
  }
 }
 function foam(px,py,dir,power,small=0){
@@ -325,7 +341,7 @@ function updateSea(dt){
 function surfaceFlow(dt){
  const P=port,g=P.down;
  if(g&&g.kind!=='ignore'&&g.kind!=='rig'&&g.kind!=='fan'&&g.kind!=='leaf'&&g.kind!=='door'){
-   if(move>15||g.kind==='water'&&t-at>.2)P.aim=waterGoal(g.p.x+P.cam+g.offX,g.p.y+g.offY);
+   if(move>27||g.kind==='water'&&t-at>.2)P.aim=waterGoal(g.p.x+P.cam+g.offX,g.p.y+g.offY);
  }
  let a=P.aim;
  const ax=a?a.x-P.x:0,ay=a?a.y-P.y:0;
@@ -355,6 +371,9 @@ function surfaceFlow(dt){
  P.heave+=(-P.bob*44-4.25*P.heave)*dt;P.bob+=P.heave*dt;
  P.cam=clamp(soft(P.cam,clamp(P.x-640,0,880),4.4,dt),0,880);
  const V=dist(speedX,P.vy);
+ if(!guia.navigated&&V>35&&dist(P.x-berth.x,P.y-berth.y)>84){
+   guia.navigated=true;guiaWin()
+ }
  if(V>48){
    if(t-P.marked>.035){
     P.marked=t;foam(P.x-65*P.dir,P.y+1,P.dir,clamp(V/433,.34,1.5));
@@ -547,6 +566,17 @@ function littleCrew(){
  }
  const q=Math.sin(t*3+s.x*.026);
  keepAfloat(cargol,s.x,s.y+q*3,147,147,.914,s.face,q*.044-.00012*s.dx,Math.abs(s.dx));
+ if(!P.borrowed&&t-s.waveAt<2.1&&ptr===null&&(guia.age<3.6||guia.age>9.6)){
+   c.save();
+   for(let j=0;j<2;j++){
+     const a=clamp((t-s.waveAt-.64*j)/1.44,0,1);
+     c.globalAlpha=Math.sin(pi*a);
+     ovalLine(s.x,s.y-4,38+65*a,9+25*a,'#155073aa',6);
+     ovalLine(s.x,s.y-5,38+65*a,9+25*a,'#fffae5',3);
+     glint(s.x+6,s.y-119-20*a,13);
+   }
+   c.restore()
+ }
  if(!P.borrowed&&Math.abs(s.dx)<58&&t-P.first>4){
    glint(s.x+6,s.y-121+Math.sin(t*3)*4,9)
  }
@@ -565,6 +595,37 @@ function occupiedBoat(px,py,ang){
   c.restore()
  }
 }
+// No force or collisions: a ring invites the first tap, then the
+// reflections flow gently towards the fall without revealing the chamber.
+function streamCue(){
+ const P=port;
+ if(guia.zone!=='lake'||P.mode!=='sail'||bay.travel||ptr!==null||guia.age<3.6)return;
+ const step=guia.step;
+ const water=step==='TOCA L’AIGUA',towards=step==='MOU LA BARCA'||step==='TOCA LA CASCADA';
+ if(!water&&!towards)return;
+ const k=guia.age-3.6;
+ c.save();
+ if(water){
+   const X=guia.row[1]+P.cam,Y=guia.row[2];
+   for(let j=0;j<3;j++){
+     const a=((k+j*.58)%2.4)/2.4;
+     c.globalAlpha=ease(k*2)*Math.sin(a*pi);
+     ovalLine(X,Y,8+52*a,5+19*a,'#07527c96',5);
+     ovalLine(X,Y-1,8+52*a,5+19*a,'#fffada',2.4)
+   }
+ }else{
+   const start=P.x+86,reach=Math.min(P.cam+1260,1935)-start;
+   for(let i=0;i<14;i++){
+     const a=(k*.29+i/14)%1;
+     const X=start+a*reach,Y=mix(P.y+32,458,a*a)+15*Math.sin(6*a+t*1.6)+8*Math.sin(i);
+     c.globalAlpha=ease(k)*Math.sin(a*pi)*.93;
+     c.save();c.translate(X,Y);c.rotate(-.27*a);
+     dot(0,0,9+i%3*3,'#ecffff',2.4);dot(9,0,3.8,'#fff7a6',3);
+     if(i%4===0)glint(10,0,7);c.restore()
+   }
+ }
+ c.restore()
+}
 function waterLife(){
  const P=port;
  waterSparkle();waveRings();
@@ -581,7 +642,7 @@ function afloat(){
  const P=port;
  c.save();c.translate(-P.cam,0);
  c.drawImage(shore,0,0,2160,720);
- visitaDraw(false);vela08.spinner();waterLife();drawLure();surfDraw();
+ visitaDraw(false);vela08.spinner();waterLife();streamCue();drawLure();surfDraw();
  vela08.rig();
  occupiedBoat(P.x,P.y,P.angle);surfDraw(true);
  if(P.snail.y>=P.y)littleCrew();

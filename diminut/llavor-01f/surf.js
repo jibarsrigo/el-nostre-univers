@@ -249,7 +249,7 @@ function surfDraw(fore=false){
    c.restore()
  }else if(b.stage==='drift'){
    glint(b.x+w*.265,height-14,6+3*Math.cos(t*3));
-   if(!b.rest&&d>436&&dist(P.x-b.x,P.y-d)>153){
+   if(!b.rest&&guia.step==='TOCA EL PÈTAL ROSA'&&dist(P.x-b.x,P.y-d)>153){
      point(b.x,height-53+Math.sin(t*3)*5)
    }
  }

@@ -13,7 +13,8 @@ function visitaZone(){
 }
 function visitaStart(manual){
  const V=conill;
- V.manual=manual;V.at=V.start=t;V.stage='leaves';V.pebbles=0;V.alpha=0;V.meet++;
+ // A spontaneous greeting never replaces a clue that is being read.
+ V.passive=!manual&&(guia.age>=9||!!guia.asked);V.manual=manual;V.at=V.start=t;V.stage='leaves';V.pebbles=0;V.alpha=0;V.meet++;
  soRabbit('leaves')
 }
 function visitaCancel(){if(conill)conill.held=null}
@@ -54,6 +55,7 @@ function visitaRelease(p){
  return true
 }
 function visitaTic(){
+ guiaWin();
  const V=conill;V.stage='tickle';V.at=t;
  soRabbit('tickle');
  if(V.area==='lake'){port.aim=null;port.down=null}
@@ -92,7 +94,7 @@ function visitaTick(dt){
  const xt=air?662:1024,yt=air?143:190,cam=air?h.cam:P.cam;
  const visible=xt-cam>100&&xt-cam<1170;
  if(V.stage==='quiet'){
-   if(!air&&!V.seen&&visible&&t-P.first>2&&P.x>=740&&P.x<1355&&!P.down&&!surfing()&&!P.aim&&!V.held){
+   if(!air&&!guia.guests&&!V.seen&&visible&&t-P.first>5&&P.x>=740&&P.x<1355&&!P.down&&!surfing()&&!P.aim&&!V.held){
      V.waiting+=dt;
      if(V.waiting>5.8)visitaStart(false)
    }
@@ -126,11 +128,12 @@ function visitaTick(dt){
    h.lean=-V.push*.21*f+.053*Math.sin(k*11);
  }
  const sniffD=t-V.phase;
+ const twitch=V.stage==='sniff'&&sniffD>1.3&&sniffD<2.32?Math.sin((sniffD-1.3)*pi/1.02):0;
  const w=V.stage==='sniff'?Math.exp(-2.6*sniffD)*Math.sin(23*sniffD):0;
  const pre=V.stage==='tickle'?Math.sin(pi*e/.91):0;
  const puff=k<.7?Math.sin(k*8)*Math.exp(-4*k):0;
- V.turn=.041*Math.sin(1.34*t)+.019*Math.sin(e*25)*pre;
- V.nx=xt+21*Math.sin(t*.92)+7*pre*Math.sin(e*24)+16*puff;
+ V.turn=.027*twitch*Math.cos(sniffD*13)+.041*Math.sin(1.34*t)+.019*Math.sin(e*25)*pre;
+ V.nx=xt+9*twitch*Math.sin(sniffD*13)+21*Math.sin(t*.92)+7*pre*Math.sin(e*24)+16*puff;
  V.ny=yt-(air?380:520)*(1-V.alpha)+5.5*Math.sin(2.6*t)+14*w-46*pre+60*puff;
  V.blink=(V.stage==='sniff'&&sniffD>2.86&&sniffD<3.01)||(V.stage==='tickle'&&e>.26)||(k<.34);
  V.zoom=(air?.52:.84)*(1+.006*Math.sin(t*5)+.028*w-.076*pre+.11*puff)

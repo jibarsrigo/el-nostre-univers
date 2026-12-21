@@ -5,11 +5,13 @@ const llavors07=(()=>{
   {kind:3,x:795,y:403,base:514,h:169,glow:'#82ddff'},
   {kind:4,x:1507,y:344,base:474,h:172,glow:'#ffac82'}
  ];
- let link,found,parcel,badge,pickup;
+ let link,found,parcel,badge,pickup,fromHort,requested;
  function begin(){
   link=outer && parent.enllac;
   if(!link)return;
-  parcel=pickup=null;
+  parcel=pickup=null;fromHort=outer.dataset.hort==='1';
+  const wish=Number(outer.dataset.desig);
+  requested=fromHort&&(wish===3||wish===4)?wish:0;
   found=link.state().seeds.slice();
   if(!badge){
    // The messenger is part of TORNAR. Touching it performs that same action.
@@ -30,7 +32,7 @@ const llavors07=(()=>{
  }
  function pack(){
   badge.hidden=!found.some(Boolean);
-  back.setAttribute('aria-label',badge.hidden?'TORNAR':'TORNAR AL MIRADOR AMB LES LLAVORS');
+  back.setAttribute('aria-label',badge.hidden?'TORNAR':fromHort?'TORNA A L’HORT AMB LES LLAVORS':'TORNA AL MIRADOR AMB LES LLAVORS');
   if(badge.hidden)return;
   const image=document.createElement('canvas');
   image.width=176;image.height=96;
@@ -41,9 +43,16 @@ const llavors07=(()=>{
   badge.src=image.toDataURL();
  }
  function tap(px,py){
-  if(!link||sky.trip||found[+sky.high])return false;
+  if(!link||sky.trip)return false;
   const f=places[+sky.high];
   if((!sky.high&&px<732)||((px-f.x)/86)**2+((py-f.y-8)/95)**2>1)return false;
+  if(found[+sky.high]){
+    if(!fromHort||!pickup)return false;
+    // The bag, not the last finger-down, determines the gardener's way home.
+    guiaDone();
+    if(!sky.high)aim=null;
+    return true
+  }
   // Stop just short of the nest so this trip won't also call the bird.
   if(sky.high)sky.target={x:f.x-81,y:f.y+31,special:'tap',harvest:true};
   else aim={x:f.x-66,y:f.y-7,until:t+2.55,perch:true,harvest:true};
@@ -57,7 +66,7 @@ const llavors07=(()=>{
   found[+sky.high]=true;
   pack();
   if(!fresh)return;
-  pickup={at};
+  pickup=true;guiaWin();
   parcel={x:f.x-(sky.high?sky.cam:0),y:f.y,f,at:t};
   const notes=sky.high?[659,784,1046,1318]:[523,659,784,1046];
   notes.forEach((n,i)=>note(n,.73,.11-i*.013,i*.12));
@@ -76,9 +85,11 @@ const llavors07=(()=>{
    c.drawImage(pot,0,pot.height*.317,pot.width,pot.height*.683,-47,-10,94,74);
   }
   c.rotate(.027*Math.sin(phase));
-  if(!had)glow(0,f.y-f.base,102,f.glow);
+  const show=!had&&(fromHort||guia.didFlower||guia.didTrain||guia.didHigh||played)
+    &&(!requested||requested===f.kind||found[requested-3]);
+  if(show)glow(0,f.y-f.base,87,f.glow);
   c.drawImage(img,-w*.5,-f.h,w,f.h);
-  if(!had){
+  if(show){
    c.translate(36,f.y-f.base-16);
    const r=22+4*Math.sin(phase*1.6);
    glow(0,0,41,'#ffe381');
@@ -114,21 +125,24 @@ const llavors07=(()=>{
   }
   c.restore();
  }
- // Reuse the game's waiting hand. A new gesture gives the normal guide
- // control immediately so the boat, flowers and rabbit keep their clues.
+ // The same plant can be picked on a free flight, but only a gardener
+ // who asked for seeds is guided back to the vegetable patch.
  function guide(zone){
-  if(!link||(zone!=='garden'&&zone!=='high'))return;
-  const justPicked=pickup&&pickup.at===at;
-  if(justPicked&&found.every(Boolean)){
+  if(!fromHort||!link||(zone!=='garden'&&zone!=='high'))return;
+  if(pickup&&(requested?found[requested-3]:found.every(Boolean))){
    const b=badge.getBoundingClientRect(),r=canvas.getBoundingClientRect();
-   return ['',(b.left+b.width*.66-r.left)*1280/r.width,(b.bottom-r.top)*720/r.height];
+   return ['TORNA A L’HORT',(b.left+b.width*.66-r.left)*1280/r.width,(b.top+b.height*.5-r.top)*720/r.height];
   }
-  if(zone==='garden'&&(!played||justPicked||aim?.harvest)){
-   if(!found[0])return ['',831,387];
-   if(!found[1]){const b=butterfly();return ['',b.x,b.y]}
+  if(requested&&found[requested-3])return;
+  if(zone==='garden'){
+   if(requested!==4&&!found[0])return ['TOCA LA FLOR BLAVA',831,387];
+   if(!found[1]){const b=butterfly();return ['TOCA LA PAPALLONA',b.x,b.y]}
   }
-  if(zone==='high'&&!found[1]&&(sky.startAt>=at||sky.target?.harvest)&&!port.visits)
-   return ['',1543-sky.cam,328];
+  if(zone==='high'&&requested===3)return ['TOCA EL TREN',HOME-sky.cam,639];
+  if(zone==='high'&&!found[1]&&(!port.visits||requested===4)){
+   if(1543-sky.cam>1212)return ['TOCA LA FLETXA',1226,332];
+   return ['TOCA LA ROSELLA',1543-sky.cam,328]
+  }
  }
  return {begin,visit,tap,plant,reward,guide};
 })();

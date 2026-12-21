@@ -1,6 +1,7 @@
 'use strict';
 // Una maduixa que no hi cap! · Horts de bolets
 window.camp09=({g,art,pic,dot,play,spark,go,state,save})=>{
+ const guide=pistaCollita(g,spark)
  const {sin,cos,hypot,abs,PI,max,min,exp}=Math,TAU=PI*2
  const clamp=(a,b=0,c=1)=>max(b,min(c,a)),mix=(a,b,u)=>a+(b-a)*u,smooth=t=>clamp(t)**2*(3-2*clamp(t))
  const near=(a,b,w,h=w)=>(a.x-b.x)**2/w**2+(a.y-b.y)**2/h**2<=1
@@ -86,7 +87,7 @@ window.camp09=({g,art,pic,dot,play,spark,go,state,save})=>{
    else if(near(p,b,W*.6,H*.58))what='berry'
    else if(!b.held&&y>104&&y<697)what='walk'
    else if(y>=300&&y<694)what='leaf'
-   if(!what)return
+   if(!what){guide.miss(t);return}
    drag={what,x,y,ox:x,oy:y,offX:x-b.x,moved:false,since:t}
    if(what==='berry'||what==='rope')bell(0)
  }
@@ -117,6 +118,8 @@ window.camp09=({g,art,pic,dot,play,spark,go,state,save})=>{
    const h=drag;drag=null
    if(cancel)return
    const dx=x-h.ox,dy=y-h.oy
+   if((h.what==='rope'||h.what==='berry')&&b.held&&h.moved&&dy<=42)guide.miss(t)
+   else guide.reset(t)
    switch(h.what){
     case 'rope':
      if(!b.held){reset();play(2,.33,.74,'win');stars(548,266)}
@@ -126,7 +129,11 @@ window.camp09=({g,art,pic,dot,play,spark,go,state,save})=>{
     case 'ant':call();break
     case 'berry':
      if(b.held){
-       if(!h.moved||dy>54)detach(dx*.4+65*b.turn)
+       if(!h.moved||dy>54){
+         detach(dx*.4+65*b.turn)
+         if(h.moved&&near({x,y},cart,150,99))ferry('premsa')
+         if(h.moved&&near({x,y},river,162,100))ferry('riu')
+       }
        else {b.turn=clamp(dx*.004,-1,1);play(2,.31,.48,'pea')}
      }else if(h.moved&&x>1245&&y>437)ferry('riu')
      else if(h.moved&&near({x,y},cart,135,118))ferry('premsa')
@@ -137,6 +144,7 @@ window.camp09=({g,art,pic,dot,play,spark,go,state,save})=>{
      }
      break
     case 'girl':case 'fox':
+     if(h.what==='fox')guide.ask()
      if(b.held){jump=t;b.turn+=(h.what==='girl'?.93:-.93);play(3,.31,.63,'fox')}
      else mount(h.what==='girl'?girl:fox)
      break
@@ -351,6 +359,16 @@ window.camp09=({g,art,pic,dot,play,spark,go,state,save})=>{
    g.drawImage(art('camp'),0,0,1536,864)
    tether();cast()
    for(let p of sparks)spark(p.x,p.y,max(0,11*(1-p.t/p.d)),p.col)
+   if(!drag&&!journey&&(guide.asked||!girl.riding&&!fox.riding)){
+     const from=[fox.x,fox.y-85]
+     if(b.held&&guide.again)guide.show(t,'ant','TOCA LA FORMIGA',[captain.x,captain.y],from)
+     else if(b.held)guide.show(t,'pull','ESTIRA LA CORDA',[rope.x,rope.y],from,u=>[rope.x,rope.y+100*u],[1030,90])
+     else if(guide.asked)guide.show(t,'press','TOCA EL CARRET',[cart.x,cart.y],from)
+     else if(!b.air&&abs(b.v)<60){
+       const [x,y]=[b.x,b.y]
+       guide.show(t,'cart','PORTA-LA AL CARRET',[x,y],from,u=>[x+(cart.x-x)*u,y+(cart.y-y)*u-55*sin(PI*u)])
+     }
+   }
  }
- return {frame,down,move,up,close(){closed=true;drag=null},status(){return {t,b,girl,fox,leaf,rope,ants:workers.length,journey}}}
+ return {frame,down,move,up,help:guide.ask,close(){closed=true;drag=null},status(){return {t,b,girl,fox,leaf,rope,ants:workers.length,journey}}}
 }

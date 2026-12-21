@@ -31,7 +31,7 @@ function startTrain(quiet){
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)canvas.animate([{transform:'scale(1)'},{transform:'scale(1.13)'}],{duration:760,easing:'ease-in-out',fill:'forwards'})
  const f=trainFrame=document.createElement('iframe')
  f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;background:#151408;z-index:100;opacity:0;transition:opacity .55s .52s'
- f.title='La volta del trèvol';f.allowFullscreen=true;f.src='../trevol/index.html?v=formiguer14i1';document.body.append(f)
+ f.title='La volta del trèvol';f.allowFullscreen=true;f.src='../trevol/index.html?v=autonomia04';document.body.append(f)
  trainTimer=setTimeout(()=>bridge.exit(),30000)
  return true
 }
@@ -61,7 +61,7 @@ function frogTouch(p){
  if(dist(X-F.x,p.y-F.y+36)<63||(atPier()&&dist(X-F.x,p.y-F.y+98)<52)){
    F.drag=p;port.aim=null;bay.approach=false;return true
  }
- if(bridge.loc==='boat'&&dist(X-1240,p.y-339)<58){
+ if(!guia.guests&&bridge.loc==='boat'&&dist(X-1240,p.y-339)<58){
    port.aim=waterGoal(1060,506);bay.approach=false;jumpTo('port');return true
  }
  return false
@@ -70,8 +70,9 @@ function frogMotion(p,up){
  const F=frog;if(!F?.drag)return false;
  F.to=p;
  if(up){
+ guiaDone();
  if(bridge.loc==="boat")F.tried=true;
- if(dist(F.drag.x-p.x,F.drag.y-p.y)>16)jumpTo('swim',...landingPoint(p));
+ if(dist(F.drag.x-p.x,F.drag.y-p.y)>25)jumpTo('swim',...landingPoint(p));
  else if(F.state==='boat')jumpTo('swim',clamp(port.x+202*port.dir,110,1970),Math.min(631,port.y+42));
  else jumpTo('boat');
  F.drag=F.to=null
@@ -89,7 +90,7 @@ function frogDraw(){
   for(let i=1;i<10;i++){c.rotate(.61);c.beginPath();c.moveTo(0,0);c.lineTo(45,0);c.strokeStyle='#fff9ab66';c.stroke()}
   c.restore();beadWater(x-18,y-6,5,1)
  }
- if(bridge.loc==='boat'){
+ if(!guia.guests&&bridge.loc==='boat'){
  c.save();c.translate(1240,339);c.fillStyle='#774114';c.fillRect(-6,35,12,70);
  dot(0,0,42,'#672f12');c.lineWidth=4;c.strokeStyle='#ffda84';c.stroke();c.fillStyle='#ffeab0';c.fillRect(-25,-8,46,19);c.fillRect(-23,-20,20,19);c.fillRect(10,-18,8,15);c.fillRect(-26,-23,27,5);
  for(let x of [-15,12])dot(x,16,7,'#ffcb65');c.restore()

@@ -47,9 +47,9 @@ window.maduixa09=api=>{
    }
  }
  go(window.testing09||'camp')
- return {get current(){return scene},get page(){return page},back,
-   frame(dt){t+=dt;g.save();scene.frame(dt);g.restore();nav()},
-   down(x,y){if(y>=753&&x>365&&x<1171&&!(page==='pinta'&&scene.state().query)){pressed=Math.floor((x-365)/161);return}scene.down(x,y)},
+ return {get current(){return scene},get page(){return page},back,help(){scene.help?.()},
+   frame(dt){t+=dt;g.save();scene.frame(dt);g.restore();if(!(page==='penja'&&scene.status().choosing))nav()},
+   down(x,y){if(y>=753&&x>365&&x<1171&&!(page==='pinta'&&scene.state().query)&&!(page==='penja'&&scene.status().choosing)){pressed=Math.floor((x-365)/161);return}scene.down(x,y)},
    move(x,y){if(pressed===-1)scene.move?.(x,y)},
    up(x,y,cancel){const j=pressed;pressed=-1;if(j!==-1){if(!cancel&&y>=745&&Math.abs(x-(768+(j-2)*161))<90&&rooms[j])go(rooms[j]);return}scene.up?.(x,y,cancel)},
    close(){for(const game of visited.values())game.close?.();visited.clear();document.getElementById('visita').removeAttribute('data-scene')}
@@ -57,6 +57,7 @@ window.maduixa09=api=>{
 }
 
 window.premsa09=({g,art,pic,dot,play,spark,go,state,save})=>{
+ const guide=pistaCollita(g,spark)
  let t=0,goal=0,progress=0,hand=null,bump=-10,jar=-20,paw=-10,hit=-22,fx=[],last=0
  const {sin,cos,hypot,PI,max,min,abs,atan2}=Math,turn=PI*2
  const clamp=v=>min(1,max(0,v)),close=(x,y,a,b,r)=>hypot(x-a,y-b)<r
@@ -162,16 +163,24 @@ window.premsa09=({g,art,pic,dot,play,spark,go,state,save})=>{
    if(t-hit<.86)pic('cullera',525+130*cos((t-hit)*3.67),576-97*sin((t-hit)*3.67),138,-.3)
    if(t-hit>.68&&t-hit<2.8)drop(391,485-43*tap,9)
    if(progress<.97)dot(233,415,12)
+   if(!hand){
+     const arc=u=>[1150+127*cos(.16+progress*turn+turn*u),335+127*sin(.16+progress*turn+turn*u)]
+     if(progress<1&&guide.again)guide.show(t,'push','TOCA LA RODA',[1150,335],[347,382],null,[1144,97])
+     else if(progress<1)guide.show(t,'spin','GIRA LA RODA',arc(0),[347,382],arc,[1144,97])
+     else if(guide.again)guide.show(t,'sketch','TOCA LA PAPALLONA',[1258,632],[347,382],null,[1144,97])
+     else guide.show(t,'snack','TOCA LA GALETA',[1012,661],[347,382],null,[1144,97])
+   }
  }
  function down(x,y){
    if(close(x,y,1150,335,208)||close(x,y,737,303,125)){
-     if(progress>=.999){progress=goal=0;jar=-20;play(0,.3,.7,'pop');return}
+     guide.reset(t)
+     if(progress>=.999){if(t-jar<2||!close(x,y,737,303,125)){spurt(4);return}progress=goal=0;jar=-20;play(0,.3,.7,'pop');return}
      hand={a:atan2(y-335,x-1150),travel:0,x,y}
    }else if(progress===1&&y>515&&x>890)go(x<1140?'berenar':'pinta')
    else if(x<503&&y>310||close(x,y,726,642,121)){
-      paw=t;play(3,.3,.6,'pea')
+      guide.reset(t);paw=t;play(3,.3,.6,'pea')
       if(progress>.12){hit=t;spurt(4)}else add(.34)
-   }
+   }else guide.miss(t)
  }
  function move(x,y){
    if(!hand)return
@@ -182,10 +191,11 @@ window.premsa09=({g,art,pic,dot,play,spark,go,state,save})=>{
    if(hand&&!cancel){move(x,y);if(hand.travel<.2)add(.34)}
    hand=null
  }
- return {frame,down,move,up,status:()=>({progress,goal})}
+ return {frame,down,move,up,help:guide.ask,status:()=>({progress,goal})}
 }
 
 window.riu09=({g,art,pic,dot,play,spark,go,state,save,has,obra})=>{
+ const guide=pistaCollita(g,spark)
  const {sin,cos,hypot,min,max,PI,abs}=Math
  let t=0,aim=null,drag=null,dir=1,ride=0,moored=false,lastSplash=-1,rings=[],flying=-10,water=-10
  const sailed=has(1,4)&&enllac.state().sail
@@ -197,7 +207,9 @@ window.riu09=({g,art,pic,dot,play,spark,go,state,save,has,obra})=>{
    if(t-lastSplash>.24){wave(x,y,66);lastSplash=t}
  }
  function down(x,y){
+   if(hypot(x-hull.x-48*dir,y-hull.y+79)<62){guide.ask();play(2,.19,.52,'fox');return}
    if(moored&&x<540&&y<475){go('premsa');return}
+   if(hypot(x-hull.x,y-hull.y)<100)guide.miss(t);else guide.reset(t)
    if(hypot(x-fish.x,y-fish.y)<89){leap();return}
    drag={x,y};point(x,y);play(1,.22,.46,'pea')
  }
@@ -268,24 +280,47 @@ window.riu09=({g,art,pic,dot,play,spark,go,state,save,has,obra})=>{
    if(moored){
      pic('roda',221,348,130,.18*sin(t*2));dot(254,298,14)
      for(let j=0;j<10;j++)spark(221+87*sin(j*2.7),352+87*cos(j*2.7),max(0,13*sin(t*4+j)))
-   }else if(ride>300){
+   }else if(ride>332){
      dot(481,442,16)
      for(let j=0;j<8;j++){const v=((t*.49+j/8)%1);spark(b.x+(478-b.x)*v,Y+(466-Y)*v,8)}
    }else{
-      dot(b.x+80,Y-65,15)
-      for(let j=0;j<12;j++){const a=(j/12+t*.28)%1;spark(b.x+125+319*a,Y-32-53*sin(PI*a),6+4*a)}
+      const tx=1090
+      dot(tx,552,15)
+      for(let j=0;j<12;j++){const a=(j/12+t*.28)%1;spark(b.x+(tx-b.x)*a,Y+(552-Y)*a-53*sin(PI*a),6+4*a)}
    }
    if(aim&&drag)spark(aim.x,aim.y,20)
+   if(!drag){
+     const from=[b.x+48*dir,Y-89]
+     if(moored)guide.show(t,'wheel','TOCA LA RODA',[222,348],[371,330])
+     else if(ride>332)guide.show(t,'pier','TORNA AL MOLL',[481,442],from)
+     else guide.show(t,'boat','TOCA L’AIGUA',[1090,552],from)
+   }
  }
- return {frame,down,move,up,status:()=>({ride,hull,fruit,moored})}
+ return {frame,down,move,up,help:guide.ask,status:()=>({ride,hull,fruit,moored})}
 }
 
 window.penja09=({g,art,pic,dot,play,spark,go,state,save,obra})=>{
+ const guide=pistaCollita(g,spark)
  const X=[235,590,944,1299],D=['estacio','tren','vela','cau'],N=['ESTACIÓ','TREN','VELA','FORMIGUER']
  const backdrops=[[469,473,254],[563,522,176],[1018,536,316],[422,636,290]]
- let t=0,selected=-1,from=-6,active=-1,touch=null
+ let t=0,selected=-1,from=-6,active=-1,touch=null,replace=-1
  const label=(s,x,y,px)=>{g.fillStyle='#48200d';g.textAlign='center';g.textBaseline='middle';g.font='900 '+px+'px system-ui';g.fillText(s,x,y)}
  const map=art('panorama09')
+ const prior=()=>selected>=0&&obra.previous(D[selected])
+ function card(x,y,w,h,thumb,text){
+   g.save();g.translate(x,y)
+   g.beginPath();g.roundRect(-w/2,-h/2,w,h,28);g.lineWidth=12;g.strokeStyle='#653615';g.stroke()
+   g.fillStyle='#fff4d0';g.fill();g.lineWidth=5;g.strokeStyle='#e7ae4b';g.stroke()
+   if(thumb)g.drawImage(thumb,-w/2+16,-h/2+16,w-32,h-75)
+   label(text,0,thumb?h/2-29:0,30);g.restore()
+ }
+ function choose(){
+   g.fillStyle='#2e1337b8';g.fillRect(0,0,1536,864)
+   card(768,220,570,80,null,'TRIA EL DIBUIX')
+   card(516,467,431,307,obra.img(D[replace]),'EL D’ABANS')
+   card(1020,467,431,307,obra.img('leaf'),'EL NOU')
+   if(guide.asked){dot(696,347,15);dot(1200,347,15)}
+ }
  function frame(dt){
    t+=dt
    g.drawImage(art('taula'),0,0,1536,864)
@@ -294,7 +329,8 @@ window.penja09=({g,art,pic,dot,play,spark,go,state,save,obra})=>{
    g.shadowColor='#43230c97';g.shadowBlur=15;g.shadowOffsetY=9;pic('tela',766,208,715);g.restore()
    const draft=obra.canvas();if(draft)g.drawImage(draft,527,67,477,278)
    pic('worker',361,255+3*Math.sin(t*4),132,.025*Math.sin(t*4))
-   pic('pinzell',1204,237+4*Math.sin(t*4),247,.03*Math.sin(t*3))
+   if(prior())card(1205,219,251,204,prior(),'↶  DESFÉS')
+   else pic('pinzell',1204,237+4*Math.sin(t*4),247,.03*Math.sin(t*3))
    for(let i=0;i<4;i++){
      const x=X[i],y=557,Dst=D[i],old=obra.img(Dst),a=Math.min(1,(t-from)/.56)
      const hot=selected===i||active===i
@@ -315,6 +351,12 @@ window.penja09=({g,art,pic,dot,play,spark,go,state,save,obra})=>{
      if(i===selected&&a<1&&draft)obra.draw(g,'leaf',768+(x-825)*a,200+389*a-110*Math.sin(Math.PI*a),460-316*a,270-188*a,-.075*a)
      if(i===selected&&t-from<1.38)for(let k=0;k<15;k++)spark(x+157*Math.cos(k*2.4),546+128*Math.sin(k*2.4),12*Math.sin(Math.PI*(t-from)/1.38))
    }
+   if(replace>=0)choose()
+   else if(!touch&&(selected<0||guide.asked)){
+     const i=D.findIndex(k=>!obra.img(k))
+     if(i!==-1||selected<0)guide.show(t,'hang','TRIA UN LLOC',[X[Math.max(0,i)],524],[1204,198],null,[768,374])
+     else if(guide.asked)guide.show(t,'return','TORNA A PINTAR',[766,211],[1204,198],null,[768,374])
+   }
  }
  function hit(x,y){return y>392&&y<725?X.findIndex(v=>Math.abs(x-v)<168):-1}
  function down(x,y){active=hit(x,y);touch=[x,y]}
@@ -323,12 +365,26 @@ window.penja09=({g,art,pic,dot,play,spark,go,state,save,obra})=>{
     if(!touch)return
     const [a,b]=touch;touch=null;active=-1
     if(cancel)return
-    const i=hit(x,y)
-    if(i===-1){
-      if(b<360&&y<360)go('pinta')
+    let i=hit(x,y)
+    if(replace>=0){
+      const inCard=(u,v,cx)=>Math.abs(u-cx)<218&&Math.abs(v-467)<156
+      if(inCard(x,y,516)&&inCard(a,b,516)){replace=-1;guide.reset(t);return}
+      if(!inCard(x,y,1020)||!inCard(a,b,1020))return
+      i=replace;replace=-1
+    }else if(i===-1){
+      const onUndo=(u,v)=>Math.abs(u-1205)<134&&Math.abs(v-219)<110
+      if(prior()&&onUndo(a,b)&&onUndo(x,y)){
+        if(obra.undo(D[selected])){play(2);selected=-1;guide.reset(t)}
+      }else if(!prior()&&onUndo(a,b)&&onUndo(x,y)){guide.ask();play(2,.2,.6,'fox')}
+      else if(b<360&&y<360)go('pinta')
+      else guide.miss(t)
       return
+    }else if(obra.img(D[i])){
+      replace=i;guide.reset(t);play(1);return
     }
-    if(obra.give(D[i])){from=t;selected=i;play(i,.58,.67,'win')}
+    if(obra.give(D[i])){guide.reset(t);from=t;selected=i;play(i,.58,.67,'win')}
  }
- return {frame,down,move,up,status:()=>({selected})}
+ return {frame,down,move,up,help:guide.ask,
+   back(){if(replace<0)return false;replace=-1;guide.reset(t);touch=null;active=-1;return true},
+   status:()=>({selected,choosing:replace>=0})}
 }

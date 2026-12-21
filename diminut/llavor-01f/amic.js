@@ -24,7 +24,14 @@ const amic=(()=>{
    const f=high?h.airDir||1:P.dir;
    A.dir=(C.nx-(high?h.X:P.x))*f<-74?-1:1;
   }
-  const clock=t-h.startAt;
+  const clock=t-h.startAt,look=guiaLook();
+  const pos=look&&guiaFox(guia.zone),next=guia.row;
+  A.glance=pos?look:0;
+  if(pos){
+   A.gx=(next[1]-pos[0])*(lake?P.dir:h.airDir||1);
+   A.gy=clamp((next[2]-pos[1])/145,-1,1);
+   if(look>.1&&!A.alerted){A.alerted=true;A.alert=t}
+  }else A.alerted=false;
   // Look over the edge just after clearing the clover and when gliding over the lake.
   const scan=high&&!h.trip&&(win(clock%8.4,.15,.6,3.8,.7)>.5||
      (clock%5.5<2.8&&Math.abs(h.X-1090)<258&&h.Y<490)||t-h.lastLake<1.6);
@@ -99,12 +106,12 @@ const amic=(()=>{
    return win(q,0,.12,.87,.42)*Math.sin(q*16)*.16
  }
  function air(){
-   const u=A.look, m=A.meet;
-   if(u<.015&&m<.015){c.drawImage(pair,-102,-201,204,204);return}
-   const tilt=.245*u+.033*u*Math.sin(t*4.8)-.089*m;
+   const u=A.look, m=A.meet,g=A.glance||0;
+   if(u<.015&&m<.015&&g<.015){c.drawImage(pair,-102,-201,204,204);return}
+   const tilt=g>.1?A.gy*g*.21:.245*u+.033*u*Math.sin(t*4.8)-.089*m;
    c.save();c.translate(-102,-201);c.scale(204/1254,204/1254);
    c.save();c.clip(noF,'evenodd');c.drawImage(pair,0,0);c.restore();
-   head(true,tilt,7*u+4*m,u>.57,1,twitch());
+   head(true,tilt,7*u+4*m,g>.3?A.gy>.25:u>.57,g>.57&&A.gx<-75?-1:1,twitch());
    c.restore()
  }
  // The elbow stays low while the paw opens under the approaching drop.
@@ -152,7 +159,9 @@ const amic=(()=>{
    }
  }
  function boat(w,h,line){
-   const b=port.board,pick=b?.stage==='pick',pull=A.reach;
+   const g=A.glance||0;
+   if(g>.1&&!A.reach){A.side=A.gx<0?-1:1;A.pull=clamp(.51+A.gy*.42,0,1)}
+   const b=port.board,pick=b?.stage==='pick',pull=Math.max(A.reach,g);
    const attention=bay.place==='lake'&&!bay.travel&&!pick&&pull<.05&&A.meet<.2?win(t-A.spotted,0,.26,1.95,.36):0;
    const wait=pick?pulse(clamp((t-A.pick)/.52,0,1)):0;
    const wet=t-A.water,shake=win(wet,.05,.19,1.42,.57),rabbit=A.meet;
@@ -162,7 +171,7 @@ const amic=(()=>{
    const dir=lift>.14?A.side:rabbit>.5?A.dir:(pick||attention>.48)&&b?(b.x-port.x)*port.dir<0?-1:1:1;
    const up=lift>.015||rabbit>.5||pick;
    const bounce=win(t-A.spotted,.04,.12,1.5,.57)*Math.abs(Math.sin((t-A.spotted)*6.7));
-   const a=shake*(.21*Math.sin(wet*26)+.052*Math.cos(wet*19))+.1*attention-.073*pull-.094*rabbit-wind*(.16+.047*Math.sin(t*13));
+   const a=(g>.1?A.gy*g*.19:0)+shake*(.21*Math.sin(wet*26)+.052*Math.cos(wet*19))+.1*attention-.073*pull-.094*rabbit-wind*(.16+.047*Math.sin(t*13));
    const nod=2.3-wind*(5+3*Math.sin(t*8))+7*shake*Math.sin(wet*22)+6*pull-9*wait+attention*(7-10*bounce);
    const shocked=(!up&&attention>.45)||(wait>.7&&A.rides%2===0)||(rabbit>.55&&A.stage==='sneeze')||(shake>.68&&A.cycle%2===0);
    c.save();c.translate(-w/2,-h*line);c.scale(w/740,h/740);
