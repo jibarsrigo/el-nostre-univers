@@ -1,158 +1,127 @@
 'use strict';
-/* La lectura compartida reutilitza el lector. Només les fletxes giren pàgina. */
+/* Veu familiar a demanda: un únic control per plec, sense mode de lectura. */
 window.VeusContes=(()=>{
- // Frase i dibuix en percentatges del plec imprès. El darrer parell situa la llumeta.
- const turns={
-  boira:{
-   2:['BUF!',[66,10,16,10],[52,30,35,29],[71,51]],
-   3:['PER ALLÀ!',[60,19,30,10],[56,33,36,33],[76,61]],
-   5:['PUJA, PUJA, PUJA!',[8,19,40,10],[48,34,44,43],[72,48]],
-   7:['PER QUÈ?',[60,18,29,10],[45,31,31,36],[65,56]],
-   8:['EI, TU!',[16,18,24,11],[47,34,46,36],[70,56]],
-   10:['TOC, TOC! QUI HI HA?',[51,18,46,11],[50,32,48,46],[58,57]],
-   12:['WIII!',[50,18,12,10],[41,45,43,38],[60,61]]
-  },
-  bosc:{
-   4:['UN CONILL BLANC!',[53,18,42,10],[67,56,23,31],[78,66]],
-   5:['HAMACA',[81,11,15,9],[64,27,25,39],[74,58]],
-   10:['PARAIGUA',[74,10,21,10],[69,43,25,40],[81,50]]
-  }
+ let current=null;
+ // Gestos vinculats a la història de cada plec, no sincronització labial.
+ // Cada parell indica el gest de la part central i el del final de la lectura.
+ const poses={
+  boira:[['surprise','think'],['point','wink'],['surprise','point'],['laugh','think'],
+         ['point','joy'],['surprise','tender'],['think','point'],['think','wink'],
+         ['surprise','shush'],['shush','think'],['surprise','joy'],['joy','heart']],
+  bosc:[['think','think'],['surprise','think'],['surprise','joy'],['point','tender'],
+        ['laugh','wink'],['think','laugh'],['think','tender'],['surprise','joy'],
+        ['surprise','laugh'],['laugh','wink'],['tender','joy'],['surprise','heart']]
  };
- let current=null,reading=null,context=null;
- function sound(){
-  try{
-   if(!context||context.state==='closed')context=new (window.AudioContext||window.webkitAudioContext)();
-   if(context.state!=='running')context.resume().catch(()=>{});
-  }catch{}
-  return context
+ function setPose(page,pose){
+  if(page.button&&page.pose!==pose){page.pose=pose;page.button.setAttribute('data-pose',pose)}
  }
- function stopPage(){
-  if(!current)return;
-  const old=current;current=null;
-  old.observer.disconnect();old.resize?.disconnect();old.abort.abort();
-  old.nodes.forEach(node=>{node.onended=null;try{node.stop();node.disconnect()}catch{}});
-  old.layer?.remove()
- }
- function leave(){
-  stopPage();
-  if(reading?.silenced)reading.silenced.muted=false;
-  reading=null
+ function follow(page,session,audio){
+  if(!live(page)||page.session!==session||session.audio!==audio||!Number.isFinite(audio.duration)||audio.duration<=0)return;
+  // Els plecs d'un únic clip segueixen els gestos indicats per plec.
+  if(page.clips.length!==1)return;
+  const fraction=audio.currentTime/audio.duration;
+  const pair=poses[page.id]?.[page.n-1];
+  setPose(page,!pair||fraction<.24?'book':fraction<.70?pair[0]:pair[1])
  }
  function live(page){return page===current&&page.stage.isConnected}
- function insert(parent,name,label,tap){
-  const button=document.createElement('button');
-  button.type='button';button.className=name;button.setAttribute('aria-label',label);
-  button.onclick=e=>{e.stopPropagation();tap()};
-  parent.append(button);return button
- }
- function place(el,coords){
-  const [x,y,w,h]=coords;
-  Object.assign(el.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%'});
- }
- // Ajusta la capa als píxels visibles, també amb franges laterals o en pantalla completa.
- function onImage(page,holder,img,ready){
-  const layer=document.createElement('div');page.layer=layer;
-  layer.className='cv-layer';holder.append(layer);
-  let loaded=false;
-  function fit(){
-   if(!live(page)||!img.naturalWidth)return;
-   const box=img.getBoundingClientRect(),base=holder.getBoundingClientRect();
-   const k=Math.min(box.width/img.naturalWidth,box.height/img.naturalHeight);
-   if(k<=0)return;
-   const width=img.naturalWidth*k,height=img.naturalHeight*k;
-   Object.assign(layer.style,{left:(box.x-base.x+(box.width-width)/2)+'px',top:(box.y-base.y+(box.height-height)/2)+'px',width:width+'px',height:height+'px'});
-   if(!loaded){loaded=true;ready(layer)}
+ const ICON_PLAY='<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M12 24h10l13-11v38L22 40H12z"/><path d="M42 22q10 10 0 20m7-27q18 17 0 34" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>';
+ const ICON_STOP='<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="17" y="17" width="30" height="30" rx="5" fill="currentColor"/></svg>';
+ function paint(page,playing,pose='book'){
+  if(!page.button||!page.sound)return;
+  setPose(page,pose);
+  page.button.classList.toggle('cv-playing',playing);
+  for(const button of [page.sound,page.button]){
+   button.setAttribute('aria-pressed',String(playing));
+   button.setAttribute('aria-label',playing?'Atura la veu':'Escolta aquesta doble pàgina');
+   button.title=playing?'ATURA':'ESCOLTA';
   }
-  img.addEventListener('load',fit,{signal:page.abort.signal});
-  if(typeof ResizeObserver==='function'){
-   page.resize=new ResizeObserver(fit);page.resize.observe(img);page.resize.observe(holder)
-  }else window.addEventListener('resize',fit,{signal:page.abort.signal});
-  fit()
+  page.sound.innerHTML=playing?ICON_STOP:ICON_PLAY
  }
- function play(page,letter,then){
-  if(!live(page))return;
-  const blob=reading.clips[page.key+letter];
-  if(!blob||!context){then();return}
-  blob.arrayBuffer().then(data=>live(page)?context.decodeAudioData(data):null).then(buffer=>{
-   if(!live(page))return;
-   const src=context.createBufferSource();src.buffer=buffer;src.connect(context.destination);
-   page.nodes.add(src);
-   src.onended=()=>{page.nodes.delete(src);src.disconnect();if(live(page))then()};
-   src.start()
-  }).catch(()=>{if(live(page))then()})
+ function showMama(page,show){
+  if(!page.button)return;
+  if(!show&&document.activeElement===page.button)page.sound?.focus({preventScroll:true});
+  page.button.hidden=!show;page.stage.classList.toggle('cv-has-mama',show)
  }
- function knock(page){
-  if(!context||context.state!=='running')return;
-  for(const gap of [0,.24]){
-   const at=context.currentTime+gap,o=context.createOscillator(),gain=context.createGain();
-   o.frequency.setValueAtTime(340,at);o.frequency.exponentialRampToValueAtTime(130,at+.07);
-   gain.gain.setValueAtTime(.32,at);gain.gain.exponentialRampToValueAtTime(.0001,at+.14);
-   o.connect(gain);gain.connect(context.destination);page.nodes.add(o);
-   o.onended=()=>{page.nodes.delete(o);o.disconnect();gain.disconnect()};
-   o.start(at);o.stop(at+.15)
+ function clearFinish(page){if(page.finishTimer){clearTimeout(page.finishTimer);page.finishTimer=null}}
+ function release(session){
+  if(session.audio){
+   session.audio.onended=null;session.audio.onerror=null;session.audio.ontimeupdate=null;
+   try{session.audio.pause();session.audio.removeAttribute('src');session.audio.load()}catch{}
+   session.audio=null
+  }
+  if(session.url){URL.revokeObjectURL(session.url);session.url=null}
+ }
+ function stopVoice(page,finished=false){
+  if(!page)return;
+  clearFinish(page);
+  const session=page.session;
+  if(session){
+   page.session=null;release(session);
+   if(session.music&&session.music.muted)session.music.muted=false
+  }
+  if(finished&&live(page)){
+   paint(page,false,page.n===12?'heart':'listen');
+   page.finishTimer=setTimeout(()=>{page.finishTimer=null;if(live(page)&&!page.session)showMama(page,false)},1400)
+  }else{
+   paint(page,false);showMama(page,false)
   }
  }
- function offer(page,layer,turn){
-  if(!live(page)||!turn)return;
-  const [line,word,obj,light]=turn;
-  let waiting=true;
-  function answer(){
-   if(!live(page)||!waiting)return;
-   waiting=false;layer.replaceChildren();sound();
-   if(page.key==='boira-10'){knock(page);return}
-   play(page,'b',()=>{if(page.key==='boira-08')play(page,'c',()=>{})})
+ function leave(){
+  if(!current)return;
+  const page=current;current=null;
+  stopVoice(page);page.observer.disconnect();page.button?.remove();page.sound?.remove()
+ }
+ function toggle(page){
+  if(!live(page)||document.hidden)return;
+  if(page.session){stopVoice(page);return}
+  clearFinish(page);showMama(page,true);
+  const music=document.getElementById('music');
+  const session=page.session={music:music&&!music.muted?music:null,audio:null,url:null,i:0};
+  if(session.music)session.music.muted=true;
+  paint(page,true);
+  function next(){
+   if(!live(page)||page.session!==session)return;
+   release(session);
+   const clip=page.clips[session.i++];
+   if(!clip){stopVoice(page,true);return}
+   try{
+    session.url=URL.createObjectURL(clip);
+    const audio=session.audio=new Audio();
+    audio.preload='auto';
+    audio.ontimeupdate=()=>follow(page,session,audio);
+    audio.onended=()=>{if(page.session===session&&session.audio===audio)next()};
+    audio.onerror=()=>{if(page.session===session&&session.audio===audio)stopVoice(page)};
+    audio.src=session.url;
+    Promise.resolve(audio.play()).catch(()=>{if(page.session===session&&session.audio===audio)stopVoice(page)})
+   }catch{stopVoice(page)}
   }
-  const text=insert(layer,'cv-word',line,answer);
-  const target=insert(layer,'cv-spot',line,answer);
-  place(text,word);place(target,obj);
-  target.style.setProperty('--x',100*(light[0]-obj[0])/obj[2]+'%');
-  target.style.setProperty('--y',100*(light[1]-obj[1])/obj[3]+'%');
+  next()
  }
- function cover(page,id,open){
-  const img=page.stage.querySelector('.conte-cover img');
-  if(!img||!window.VeusLocals)return;
-  window.VeusLocals.read(id).then(clips=>{
-   if(!live(page)||!Object.keys(clips).length)return;
-   onImage(page,page.stage,img,layer=>{
-    const button=insert(layer,'cv-voice',id==='boira'?'Avui llegim juntes?':'Papà, t’has equivocat!',()=>{
-     if(!live(page)||reading)return;
-     const m=document.getElementById('music');
-     reading={id,clips,silenced:m&&!m.muted?m:null};
-     if(reading.silenced)reading.silenced.muted=true;
-     sound();open()
-    });
-    button.innerHTML=SOUND_ICON
-   })
-  }).catch(()=>{}) // Sense emmagatzematge continua disponible el conte habitual.
- }
- function mount(root,id,n,open){
+ function mount(root,id,n){
+  leave();
   const stage=root.querySelector('.conte-stage');
-  if(!stage){leave();return}
-  stopPage();
-  const isCover=stage.querySelector('.conte-cover');
-  if(isCover||reading?.id!==id)leave();
-  if(!isCover&&!reading)return;
-  const page=current={stage,abort:new AbortController(),nodes:new Set(),key:id+'-'+String(n).padStart(2,'0')};
+  if(!stage||!stage.querySelector('.conte-full')||!window.VeusLocals)return;
+  const controls=stage.querySelector('.conte-controls');
+  if(!controls)return;
+  const page=current={stage,id,n,button:null,sound:null,session:null,clips:[],pose:null,finishTimer:null};
   page.observer=new MutationObserver(()=>{if(current===page&&!stage.isConnected)leave()});
   page.observer.observe(root,{childList:true});
-  if(isCover){cover(page,id,open);return}
-  const fig=stage.querySelector('.conte-full');
-  if(!fig||!(page.key+'a' in reading.clips))return;
-  if(!document.hidden)sound();
-  onImage(page,fig,fig.querySelector('img'),layer=>{
-   play(page,'a',()=>offer(page,layer,turns[id][n]))
-  })
+  const key=id+'-'+String(n).padStart(2,'0');
+  window.VeusLocals.read(id).then(clips=>{
+   if(!live(page)||!clips[key+'a'])return;
+   // v2 té un clip complet per plec. Les còpies v1 continuen sent compatibles.
+   page.clips=['a','b','c'].map(letter=>clips[key+letter]).filter(Boolean);
+   const button=page.button=document.createElement('button');
+   button.type='button';button.className='cv-page-voice';button.hidden=true;
+   const sound=page.sound=document.createElement('button');
+   sound.type='button';sound.className='cv-sound';
+   for(const control of [sound,button])control.onclick=e=>{e.stopPropagation();toggle(page)};
+   paint(page,false);
+   controls.insertBefore(sound,controls.querySelector('.conte-end'));stage.append(button)
+  }).catch(()=>{}) // Sense veus instal·lades el llibre no canvia.
  }
- // Si s'amaga la lectura, s'atura. Un toc al mateix full la reprèn.
- function suspend(){
-  const page=current;
-  if(!reading||!page||page.paused||!context)return;
-  page.paused=true;context.suspend().catch(()=>{});
-  const fig=page.stage.querySelector('.conte-full');
-  if(!fig)return;
-  fig.addEventListener('click',()=>{if(live(page)){page.paused=false;sound()}},{capture:true,once:true,signal:page.abort.signal})
- }
+ function suspend(){if(current)stopVoice(current)}
  document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend()});
  window.addEventListener('pagehide',suspend);
- return {mount,firstPage:id=>reading?.id===id&&!reading.clips[id+'-01a']&&reading.clips[id+'-10a']?9:0}
+ return {mount,firstPage:()=>0}
 })();

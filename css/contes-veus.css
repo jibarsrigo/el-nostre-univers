@@ -1,10 +1,38 @@
-/* Cap canvi en la geometria del llibre, la portada o les fletxes. */
-.conte-stage .cv-layer{position:absolute;z-index:3;pointer-events:none}
-.cv-layer button{position:absolute;cursor:pointer;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;padding:0}
-.cv-voice{display:grid;place-items:center;right:4%;bottom:12%;width:clamp(54px,10.8dvh,88px);aspect-ratio:1;border:3px solid #ffedb9;border-radius:50%;background:linear-gradient(145deg,#a775c9,#542678);color:#fffadd;box-shadow:0 0 0 2px #a66330,0 4px 0 3px #643353,0 8px 14px #20123280}
-.cv-voice svg{display:block;width:94%;height:94%}
-.cv-voice:active{filter:brightness(.91)}
-.cv-word,.cv-spot{background:transparent;box-shadow:none;border:0;border-radius:22px;min-height:44px}
-.cv-word:before{content:'';position:absolute;inset:6% 3%;border-radius:50%;background:radial-gradient(ellipse,#ffcf4673 24%,#ffce4442 62%,transparent 73%);mix-blend-mode:multiply;pointer-events:none}
-.cv-spot:after{content:'✦';position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:grid;place-items:center;width:clamp(21px,3.8dvh,31px);aspect-ratio:1;border:2px solid #fffdf2;border-radius:50%;font:700 clamp(16px,2.7dvh,24px)/1 serif;color:white;background:#f8ad39dc;box-shadow:0 0 7px 3px #fff3ac,0 0 16px 6px #f7a43899;pointer-events:none}
-.cv-layer button:focus-visible{outline:4px solid #7d458d;outline-offset:3px}
+/* Mamà té un espai propi. Mai no se superposa al dibuix ni al text. */
+.conte-stage.cv-has-mama{display:grid;grid-template-columns:clamp(104px,13vw,180px) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;align-items:stretch;justify-items:stretch;gap:12px}
+.conte-stage.cv-has-mama>.conte-full{grid-column:2;grid-row:1;min-width:0;min-height:0;height:100%;max-height:100%}
+.conte-stage.cv-has-mama>.conte-controls{grid-column:2;grid-row:2;min-width:0}
+.cv-page-voice{grid-column:1;grid-row:1;align-self:center;justify-self:center;position:relative;width:100%;max-width:180px;aspect-ratio:1;display:grid;place-items:center;box-sizing:border-box;padding:0;border:0;border-radius:22%;background:radial-gradient(ellipse at 50% 65%,#a579ca29,transparent 71%);color:#fffadd;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-shadow:none}
+.cv-page-voice:before{content:'';position:absolute;inset:0;background-image:url('../mama-lectora-sprite.webp');background-repeat:no-repeat;background-size:400% 300%;background-position:var(--mama-x,0%) var(--mama-y,0%);filter:drop-shadow(0 5px 8px #170e25b3);pointer-events:none}
+.cv-page-voice[data-pose=think]{--mama-x:33.333333%;--mama-y:0%}
+.cv-page-voice[data-pose=laugh]{--mama-x:66.666667%;--mama-y:0%}
+.cv-page-voice[data-pose=tender]{--mama-x:100%;--mama-y:0%}
+.cv-page-voice[data-pose=wink]{--mama-x:0%;--mama-y:50%}
+.cv-page-voice[data-pose=joy]{--mama-x:33.333333%;--mama-y:50%}
+.cv-page-voice[data-pose=point]{--mama-x:66.666667%;--mama-y:50%}
+.cv-page-voice[data-pose=shush]{--mama-x:100%;--mama-y:50%}
+.cv-page-voice[data-pose=surprise]{--mama-x:0%;--mama-y:100%}
+.cv-page-voice[data-pose=hold]{--mama-x:33.333333%;--mama-y:100%}
+.cv-page-voice[data-pose=heart]{--mama-x:66.666667%;--mama-y:100%}
+.cv-page-voice[data-pose=listen]{--mama-x:100%;--mama-y:100%}
+.cv-page-voice.cv-playing{background:radial-gradient(ellipse at 50% 65%,#ffd99255,transparent 73%)}
+.cv-page-voice.cv-playing:before{filter:drop-shadow(0 0 7px #ffcf7780) drop-shadow(0 5px 8px #170e25b3)}
+.cv-page-voice:focus-visible{outline:3px solid #ffcf77;outline-offset:3px}
+.cv-page-voice:active{filter:brightness(.93)}
+/* En pantalles estretes el llibre conserva tota l'amplada: Mamà va baix a l'esquerra. */
+@media(max-width:760px),(max-aspect-ratio:5/4){
+ .conte-stage.cv-has-mama{grid-template-columns:64px minmax(0,1fr);gap:8px}
+ .conte-stage.cv-has-mama>.conte-full{grid-column:1/-1}
+ .conte-stage.cv-has-mama>.cv-page-voice{grid-column:1;grid-row:2;align-self:center;width:64px}
+}
+@media(max-width:380px){
+ .conte-stage.cv-has-mama{grid-template-columns:52px minmax(0,1fr);gap:4px}
+ .conte-stage.cv-has-mama>.cv-page-voice{width:52px}
+}
+
+.cv-page-voice[hidden]{display:none!important}
+.cv-sound{flex:none;width:56px;height:56px;padding:8px;display:grid;place-items:center;box-sizing:border-box;cursor:pointer;touch-action:manipulation;border:3px solid #ac7844;border-radius:18px;background:linear-gradient(#fff5d5,#efca84);color:#41204a;box-shadow:0 5px 0 #8e592e}
+.cv-sound svg{width:100%;height:100%;display:block}
+.cv-sound[aria-pressed=true]{background:linear-gradient(#ffe3a2,#d9ac60)}
+.cv-sound:focus-visible{outline:3px solid #ffcf77;outline-offset:3px}
+@media(max-width:500px){.cv-sound{width:48px;height:48px;padding:6px;border-radius:14px}.conte-stage:has(.cv-sound) .conte-turn{min-width:50px;min-height:48px}}

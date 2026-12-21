@@ -68,13 +68,15 @@
     check(/\.veus$/i.test(file.name) && file.size > 0 && file.size <= 32 * MiB);
     const pack = JSON.parse(await file.text());
     const {book, clips} = pack;
-    check(pack.version === 1 && validBook(book) && Object.keys(pack).length === 3);
+    check((pack.version === 1 || pack.version === 2) && validBook(book) && Object.keys(pack).length === 3);
     check(clips && typeof clips === 'object' && !Array.isArray(clips));
     const keys = Object.keys(clips);
     const expected = Array.from({length:12}, (_,i) => book+'-'+String(i+1).padStart(2,'0')+'a');
-    for (const n of book === 'boira' ? ['02','05','08','12'] : ['04','05','10']) expected.push(book+'-'+n+'b');
-    if (book === 'bosc' && keys.includes(wind)) expected.push(wind);
-    const short = book === 'boira' && keys.length === 2;
+    if (pack.version === 1) {
+      for (const n of book === 'boira' ? ['02','05','08','12'] : ['04','05','10']) expected.push(book+'-'+n+'b');
+      if (book === 'bosc' && keys.includes(wind)) expected.push(wind);
+    }
+    const short = pack.version === 1 && book === 'boira' && keys.length === 2;
     const required = short ? ['boira-10a','boira-11a'] : expected;
     check(keys.length === required.length && required.every(k => keys.includes(k)));
 
