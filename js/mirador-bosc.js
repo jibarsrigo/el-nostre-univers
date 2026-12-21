@@ -12,6 +12,19 @@
     nest:[747,164,'EL NIU'], flower:[306,278,'LA PLANTA'], sky:[361,206,'EL CEL'],
     pond:[967,389,'L’ESTANY'], cave:[160,412,'LA COVA']
   };
+  const hintRadius = 30;
+  const tau = Math.PI * 2;
+  // Boca, amplada, peu i desplaçament horitzontal de cada caiguda.
+  const waterfalls = {
+    day: [[1080,217,96,346,-48,32], [1185,249,42,343,-35,15]],
+    night: [[1080,217,96,346,-48,32], [1185,249,42,343,-35,15]],
+    deep: [[1049,78,109,137,-34,24], [995,145,124,249,-53,37], [1131,160,40,246,-54,16]]
+  };
+  const pondFish = [
+    {x:645,y:503,travel:335,depth:43,size:130,phase:.1,speed:.48,tint:'none'},
+    {x:818,y:573,travel:284,depth:29,size:93,phase:2.5,speed:.43,tint:'hue-rotate(308deg) saturate(.72)'},
+    {x:594,y:405,travel:221,depth:23,size:72,phase:3.5,speed:.55,tint:'hue-rotate(26deg) saturate(.72)'}
+  ];
   // Coordenades en un paisatge de 1280 × 720. Cada repte té una pista i una condició fotogràfica.
   const tasks = [
     ['frog','FES UNA FOTO A LA GRANOTA','TOCA LA GRANOTA DAMUNT EL NENÚFAR I DESPRÉS LA CÀMERA.',()=>true],
@@ -29,7 +42,7 @@
   ];
   const images = {};
   const assets = {
-    day:'bosc-hub', night:'bosc-hub-nit', frog:'granota', pad:'nenufar', hedgehog:'erico',
+    day:'bosc-hub', night:'bosc-hub-nit', deep:'estany-submari', frog:'granota', pad:'nenufar', hedgehog:'erico',
     ball:'erico-bolla', eggs:'niu-ous', hatch:'niu-eclosio', chicks:'niu-pollets',
     bird:'ocell-volant', small:'planta-petita', buds:'planta-capolls', flower:'planta-florida',
     blue:'papallona-blava', orange:'papallona-taronja', bug:'cuca-llum', leaf:'fulla-amagatall',
@@ -53,8 +66,8 @@
   const secretPhotos=new Map();
   const album = new Map();
   const free = [];
-  let page='menu', previousPage, inspect, task=0, world, focus, hint='', result, credited=false;
-  let clock=0, frame=0, field, ctx, sound=false, soundscape, effect, ready=false;
+  let page='menu', previousPage, inspect, task=0, world, focus, hint='', hintTarget, result, credited=false;
+  let clock=0, frame=0, field, ctx, sound=false, bird, effect, ready=false, nextBird=Infinity;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const photoCount=()=>album.size+free.length+secretPhotos.size;
   const snow=()=>world.rain && world.cold;
@@ -63,17 +76,27 @@
   const flying=()=>world.wind && !world.night;
   const jumping=()=>clock<world.jumpUntil;
   function stopAudio(){
-    soundscape?.pause(); effect?.pause();
-    soundscape=effect=null;
+    bird?.pause(); effect?.pause();
+    bird=effect=null;
+    nextBird=Infinity;
   }
-  function play(name,background=false){
+  function play(name){
     if(!sound || document.hidden) return;
     const audio=new Audio('audio/mapa-expedicions/'+name+'.mp3');
-    audio.loop=background;
-    audio.volume=background ? .2 : .48;
-    if(background){soundscape?.pause();soundscape=audio}
-    else {effect?.pause();effect=audio}
+    audio.volume=.48;
+    effect?.pause();effect=audio;
     audio.play().catch(()=>{});
+  }
+  function scheduleBird(){
+    nextBird=sound && !world.deep && !document.hidden ? clock+3+Math.random()*3 : Infinity;
+  }
+  function chirp(){
+    if(document.hidden || clock<nextBird)return;
+    nextBird=clock+19+Math.random()*15;
+    if(bird && !bird.paused)return;
+    bird=new Audio('audio/mapa-expedicions/bosc.mp3');
+    bird.volume=.12;
+    bird.play().catch(()=>{});
   }
   function stop(){
     cancelAnimationFrame(frame);
@@ -103,7 +126,8 @@
   }
   function start(n){
     task=n;focus=null;hint='';result=null;clock=0;
-    world={sun:false,rain:false,cold:false,wind:false,night:false,wet:false,lights:false,ball:false,eggs:0,jumpUntil:0,fishUntil:0};
+    world={sun:false,rain:false,cold:false,wind:false,night:false,deep:false,wet:false,lights:false,ball:false,eggs:0,jumpUntil:0,fishUntil:0,
+      bubbles:[],fish:pondFish.map(fish=>({...fish,lift:0,riseUntil:0}))};
     show('field');
   }
   function show(next){page=next;render()}
@@ -114,6 +138,7 @@
         ${button('menu','‹ MENÚ')}
         <div class="mmg-prompt"><img src="${fox}" alt=""><div><small>${mission?'NIVELL '+(1+Math.floor(task/3))+'   ·   FOTO '+(1+task%3)+'/3':'JOC LLIURE'}</small>
         ${mission?mission[1]:'QUÈ VOLS FOTOGRAFIAR?'}</div></div>
+        ${!mission?button('dive',world.deep?'TORNAR A DALT':'SOTA L’AIGUA'):''}
         ${button('hint','PISTA') }${button('album','ÀLBUM')}
       </div>
       <div class="mmg-view">
@@ -122,7 +147,7 @@
         <div class="mmg-note" role="status">PREPARAM EL BOSC…</div>
       </div>
       <div class="mmg-tools">
-        ${weather.map(([id,icon,name])=>`<button data-action="mmg-${id}" aria-pressed="${world[id]}"><span>${icon}</span>${name}</button>`).join('')}
+        ${world.deep?'':weather.map(([id,icon,name])=>`<button data-action="mmg-${id}" aria-pressed="${world[id]}"><span>${icon}</span>${name}</button>`).join('')}
         ${button('sound',sound?'🔊 SO':'🔇 SO')}
         ${button('snap','📷 FOTO','gold')}
       </div></div>`;
@@ -159,19 +184,28 @@
   }
   function guide(message){
     hint=message;
+    hintTarget=null;
     app.querySelector('.mmg-mark')?.remove();
     const el=app.querySelector('.mmg-note');
     if(el){el.textContent=message;el.hidden=!message}
   }
   function giveHint(){
+    if(world.deep)return guide('TOCA L’AIGUA PER FER BOMBOLLES O PITJA FOTO.');
     guide(tasks[task]?.[2] || secretHint());
     const target=tasks[task]?.[0] || secrets.find((s,i)=>!secretPhotos.has(i))?.[0];
     if(!target || !field)return;
     const [x,y]=targets[target];
-    const mark=document.createElement('span');
+    const mark=document.createElement('button');
+    mark.type='button';
     mark.className='mmg-mark';
-    mark.style.left=x/12.8+'%';
-    mark.style.top=Math.min(84,y/7.2)+'%';
+    mark.setAttribute('aria-label',targets[target][2]);
+    Object.assign(mark.style,{left:x/12.8+'%',top:y/7.2+'%',width:hintRadius/6.4+'%'});
+    hintTarget=target;
+    mark.addEventListener('click',e=>{
+      // L'activació de teclat no té posició. El toc ha de quedar dins l'aro.
+      if(e.detail===0)focusTarget(target);
+      else touch(e);
+    });
     field.parentElement.append(mark);
   }
   function frameTarget(){
@@ -201,9 +235,214 @@
     gradient.addColorStop(0,color);gradient.addColorStop(1,'#ffec8100');
     ctx.fillStyle=gradient;ctx.fillRect(x-r,y-r,2*r,2*r);
   }
+
+  function drawWaterfalls(landscape,t){
+    if(reduced)return;
+    const {sin,cos,min}=Math;
+    const night=landscape==='night';
+    ctx.save();
+    ctx.lineCap='round';
+    for(const [left,top,width,bottom,drift,threads] of waterfalls[landscape]){
+      const span=bottom-top;
+      const edge=p=>left+drift*(1-Math.exp(-4.3*p));
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(left,top+7);ctx.lineTo(left+width,top-5);
+      ctx.quadraticCurveTo(left+width+drift*.88,top+span*.35,edge(1)+width+5,bottom);
+      ctx.lineTo(edge(1)-4,bottom);
+      ctx.quadraticCurveTo(left+drift*.85,top+span*.4,left,top+7);
+      ctx.clip();
+      // Mateixos fils descendents i esquitxos parabòlics que al mapa principal.
+      for(let i=0;i<threads+9;i++){
+        const p=(t*(.94+.23*sin(i))+i*.618+top*.013)%1;
+        const end=min(1,p+.11+.12*cos(i)**2);
+        const x=width*(.5+.47*sin(i*5));
+        ctx.strokeStyle=night?'#cceeff':'#e3fcff';
+        ctx.globalAlpha=.72*sin(Math.PI*p);
+        ctx.lineWidth=1+i%4;
+        ctx.beginPath();
+        ctx.moveTo(edge(p)+x,top+span*p);
+        ctx.lineTo(edge(end)+x,top+span*end);ctx.stroke();
+      }
+      ctx.restore();
+
+      ctx.save();
+      const center=edge(1)+width*.52;
+      glow(center,bottom-1,width*.34,'#ecfcff40');
+      ctx.fillStyle=night?'#c8edff':'#efffff';
+      for(let i=0;i<threads;i++){
+        const p=(t*1.65+i*.618)%1;
+        const x=center+width*.52*(.23+p)*sin(i*4);
+        const y=bottom-4*p*(1-p)*min(26,width*.23)*(.35+.65*cos(i)**2);
+        ctx.globalAlpha=.87*sin(Math.PI*p);
+        ctx.beginPath();ctx.ellipse(x,y,1+i%3*.55,2,0,0,tau);ctx.fill();
+      }
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function waterSurface(t){
+    const {sin}=Math;
+    if(!world.cold)drawWaterfalls(world.night?'night':'day',t);
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(861,353);ctx.lineTo(1244,345);ctx.lineTo(1273,463);
+    ctx.lineTo(1156,520);ctx.lineTo(1040,597);ctx.lineTo(1083,657);
+    ctx.lineTo(884,684);ctx.lineTo(784,611);ctx.lineTo(856,540);
+    ctx.lineTo(963,527);ctx.lineTo(998,464);ctx.lineTo(925,433);ctx.closePath();ctx.clip();
+    ctx.lineCap='round';
+    for(let i=0;i<31;i++){
+      const y=355+(i*49)%325+5*sin(t*.8+i);
+      const x=(world.night?1110:1042)+(i*169)%251-125+13*sin(t*.64+i);
+      const width=10+i%6*5;
+      ctx.strokeStyle=world.night?'#c3eeff':'#edfff1';
+      ctx.globalAlpha=(world.cold?.09:.18)*(.6+.4*sin(t*1.6+i));
+      ctx.lineWidth=1+(y-350)/195;
+      ctx.beginPath();ctx.moveTo(x-width,y);
+      ctx.quadraticCurveTo(x,y-2,x+width,y+.3);ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function forestDetails(t){
+    const {sin,cos}=Math;
+    ctx.save();
+    if(world.night){
+      // Llums petites i fredes, lluny de les cuques del repte de la cova.
+      for(let i=0;i<7;i++){
+        const x=520+i*99+15*sin(t*.52+i),y=238+(i*113)%184+14*cos(t*.85+i);
+        ctx.globalAlpha=.15+.47*(.5+.5*sin(t*1.8+i*2.7));
+        glow(x,y,12,'#b3ffdb96');
+        ctx.fillStyle='#cffff0';
+        ctx.beginPath();ctx.arc(x,y,1.65,0,tau);ctx.fill();
+      }
+    }else{
+      for(let i=0;i<8;i++){
+        const p=(t*.09+i*.3819)%1;
+        const x=(i%2?282:918)+65*sin(i*3.2+p*4.8),y=70+395*p;
+        ctx.globalAlpha=.62*sin(Math.PI*p);
+        ctx.fillStyle=i%3?'#ffc9e6':'#fff0c1';
+        ctx.beginPath();ctx.ellipse(x,y,3.8,1.8,p*7+i,0,tau);ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
+  function fishPosition(fish,t){
+    const {sin,cos}=Math;
+    const phase=t*fish.speed+fish.phase;
+    return {
+      x:fish.x+sin(phase)*fish.travel,
+      y:fish.y+cos(phase)*fish.depth+4*sin(phase*3)-fish.lift,
+      bearing:cos(phase)
+    };
+  }
+  function updateFish(dt){
+    for(const fish of world.fish){
+      const target=clock<fish.riseUntil ? fish.rise : 0;
+      fish.lift+=(target-fish.lift)*(1-Math.exp(-(target?2.45:1.55)*dt));
+    }
+    world.bubbles=world.bubbles.filter(bubble=>clock-bubble.time<2.8);
+  }
+  function releaseBubbles(x,y){
+    world.bubbles.push({x,y,time:clock});
+    if(world.bubbles.length>8)world.bubbles.shift();
+    if(reduced)return;
+    const nearby=world.fish.map(fish=>{
+      const p=fishPosition(fish,clock);
+      return {fish,distance:Math.hypot((p.x-x)*.8,p.y-y),y:p.y};
+    }).sort((a,b)=>a.distance-b.distance);
+    for(const [i,{fish,distance,y}] of nearby.entries()){
+      if(i && distance>210)continue;
+      fish.rise=Math.min(Math.max(0,y+fish.lift-355),i?65:106);
+      fish.riseUntil=Math.max(fish.riseUntil,clock+(i?1.45:1.85));
+    }
+  }
+  function fishSide(fish,t,direction){
+    const hinge=-fish.size*.21;
+    ctx.save();
+    ctx.scale(direction,1);
+    ctx.save();
+    ctx.beginPath();ctx.rect(hinge,-fish.size,fish.size,fish.size*2);ctx.clip();
+    sprite('fish',0,0,fish.size);
+    ctx.restore();
+    ctx.translate(hinge,0);
+    ctx.rotate(.13*Math.sin(t*13+fish.phase));
+    ctx.beginPath();ctx.rect(-fish.size,-fish.size,fish.size+.65,fish.size*2);ctx.clip();
+    sprite('fish',-hinge,0,fish.size);
+    ctx.restore();
+  }
+  function swim(t){
+    for(const fish of world.fish){
+      const {x,y,bearing}=fishPosition(fish,t);
+      const phase=t*fish.speed+fish.phase;
+      const bank=Math.max(0,1-Math.abs(bearing)*3);
+      const right=Math.max(0,Math.min(1,.5+bearing*4));
+      const opacity=fish.size<100?.77:.95;
+      ctx.save();
+      ctx.translate(x,y);
+      ctx.rotate(-.16*Math.sin(phase)-fish.lift*.0013*Math.sign(bearing));
+      ctx.scale(1-.12*bank,1-.16*bank);
+      ctx.filter=fish.tint;
+      if(right>0){ctx.globalAlpha=opacity*right;fishSide(fish,t,1)}
+      if(right<1){ctx.globalAlpha=opacity*(1-right);fishSide(fish,t,-1)}
+      ctx.restore();
+    }
+  }
+
+  function bubble(x,y,r,alpha){
+    ctx.globalAlpha=alpha;
+    ctx.fillStyle='#c9fff92b';
+    ctx.strokeStyle='#c9fff9';
+    ctx.lineWidth=Math.max(1.7,r*.13);
+    ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fill();ctx.stroke();
+    ctx.strokeStyle='#f0ffff';
+    ctx.beginPath();ctx.arc(x,y,r*.76,3.55,4.78);ctx.stroke();
+  }
+
+  function underwater(t){
+    const {sin}=Math;
+    ctx.drawImage(images.deep,0,0,1280,720);
+    drawWaterfalls('deep',t);
+    ctx.save();
+    ctx.beginPath();ctx.rect(0,320,1280,400);ctx.clip();
+    const light=ctx.createLinearGradient(0,340,0,710);
+    light.addColorStop(0,'#e1fff66b');light.addColorStop(1,'#b4ffef00');
+    for(let i=0;i<6;i++){
+      const x=420+i*127+14*sin(t*.58+i);
+      ctx.globalAlpha=.12+.08*sin(t*.85+i);
+      ctx.fillStyle=light;
+      ctx.beginPath();ctx.moveTo(x,322);ctx.lineTo(x-178,716);
+      ctx.lineTo(x-93,716);ctx.lineTo(x+23,322);ctx.closePath();ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    swim(t);
+    for(let i=0;i<18;i++){
+      const p=(t*(.1+i%4*.012)+i*.3819)%1;
+      const x=112+(i*251)%1060+11*sin(t*1.55+i),y=700-353*p;
+      bubble(x,y,3+i%4*1.6,.47*sin(Math.PI*p));
+    }
+    for(const point of world.bubbles){
+      const age=reduced?.28:t-point.time;
+      for(let i=0;i<8;i++){
+        const p=age-i*.075;
+        if(p<-.05 || p>=2.2)continue;
+        const rise=Math.max(0,p);
+        const x=point.x+(i-3.5)*(5+9*rise)+8*sin(rise*5+i)*rise;
+        const y=point.y-rise*(52+i%4*23)-i%3*10;
+        bubble(x,y,8+i%4*3+rise*.7,.94*(1-rise/2.2));
+      }
+    }
+    ctx.restore();
+  }
+
   function draw(){
     const t=reduced?0:clock, sin=Math.sin;
+    if(world.deep){underwater(t);return}
     ctx.drawImage(world.night?images.night:images.day,0,0,1280,720);
+    waterSurface(t);
+    forestDetails(t);
     if(world.cold || world.rain){
       ctx.fillStyle=world.cold?'#baeaff44':'#29336644';ctx.fillRect(0,0,1280,720);
     }
@@ -286,7 +525,19 @@
     if(!ready)return;
     const box=field.getBoundingClientRect();
     const x=(e.clientX-box.x)*1280/box.width,y=(e.clientY-box.y)*720/box.height;
-    focus=targetAt(x,y);
+    if(world.deep){
+      if(y>=320){releaseBubbles(x,y);draw()}
+      return;
+    }
+    if(hintTarget){
+      const [cx,cy]=targets[hintTarget];
+      if(Math.hypot(x-cx,y-cy)<=hintRadius)focusTarget(hintTarget);
+      return;
+    }
+    focusTarget(targetAt(x,y));
+  }
+  function focusTarget(target){
+    focus=target;
     let note='';
     switch(focus){
       case 'frog':if(task!==0)world.jumpUntil=clock+8;play('granota');break;
@@ -322,7 +573,7 @@
     camera.width=focus?600:896;camera.height=focus?450:504;
     camera.getContext('2d').drawImage(field,x,y,w,h,0,0,camera.width,camera.height);
     const secret=secrets.findIndex(([id,,,test])=>focus===id && test());
-    result={url:camera.toDataURL('image/jpeg',.9),label:goal?(task<3?targets[focus][2]:goal[1]):focus?targets[focus][2]:'EL BOSC MÀGIC'};
+    result={url:camera.toDataURL('image/jpeg',.9),label:goal?(task<3?targets[focus][2]:goal[1]):focus?targets[focus][2]:world.deep?'SOTA L’AIGUA':'EL BOSC MÀGIC'};
     if(goal){
       album.set(task,result);
       if(!credited && album.size===4 && typeof activitatCompleta==='function'){
@@ -342,6 +593,7 @@
   }
   function bind(){
     stop();
+    hintTarget=null;
     field=app.querySelector('.mmg-view canvas');
     if(!field)return;
     const canvas=field;
@@ -351,13 +603,16 @@
     preload().then(()=>{
       if(field!==canvas)return;
       ready=true;frameTarget();draw();guide(hint || (!focus && task===0?'TOCA LA GRANOTA PER ENFOCAR-LA.':task<0 && !focus?'TOCA EL BOSC I FES FOTOS. PITJA PISTA PER DESCOBRIR SECRETS!':''));
-      play('bosc',true);
+      scheduleBird();
       let prev=performance.now();
       function tick(now){
         if(field!==canvas || !canvas.isConnected){stop();return}
         if(now-prev>=(reduced?160:32)){
           const before=jumping(), fish=clock<world.fishUntil;
-          clock+=Math.min(.2,(now-prev)/1000);prev=now;
+          const dt=Math.min(.2,(now-prev)/1000);
+          clock+=dt;prev=now;
+          if(world.deep)updateFish(dt);
+          chirp();
           if(before && !jumping() && focus==='frog' && [3,11].includes(task))guide('TOCA LA GRANOTA PER FER-LA BOTAR!');
           if(fish && clock>=world.fishUntil && task<0 && focus==='pond' && bow())guide('TOCA L’ESTANY PER VEURE EL PEIX!');
           draw();
@@ -370,7 +625,7 @@
   window.addEventListener('pagehide',stopAudio);
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden)stopAudio();
-    else if(field && ready)play('bosc',true);
+    else if(field && ready)scheduleBird();
   });
   SCENES.miradorBoscPrep=prep;
   SCENES.miradorBoscHub=hub;
@@ -405,11 +660,17 @@
     switch(key){
       case 'menu':return show('menu');
       case 'free':return start(-1);
+      case 'dive':
+        if(!ready || task>=0)return;
+        world.deep=!world.deep;
+        focus=null;
+        hint=world.deep?'TOCA L’AIGUA PER FER BOMBOLLES.':'';
+        return show('field');
       case 'hint':return giveHint();
       case 'sound':
         sound=!sound;
         app.querySelector('[data-action="mmg-sound"]').textContent=sound?'🔊 SO':'🔇 SO';
-        if(sound)play('bosc',true);else stopAudio();return;
+        if(sound)scheduleBird();else stopAudio();return;
       case 'album':previousPage=page;return show('album');
       case 'gallery':return show('album');
       case 'return':return show(previousPage);
