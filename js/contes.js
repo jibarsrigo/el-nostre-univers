@@ -2,7 +2,7 @@
 /* Biblioteca dels Contes Vius. Un lector per a tots els contes del JSON.
    Les il·lustracions interiors no existeixen: no se simulen. */
 const CONTES_URL='biblioteca-contes-vius-para-cursor/biblioteca-contes-vius/contenido/contes.json';
-const SHELF_URL='biblioteca-contes-vius-para-cursor/biblioteca-contes-vius/recursos/prestatgeria-contes-vius.webp';
+const SHELF_URL='biblioteca-contes-vius-para-cursor/biblioteca-contes-vius/recursos/prestatgeria-contes-vius-bruna01.webp';
 const PIPA_PORTADA='pipa-portada.webp';
 const SOPAR_PORTADA='sopar-portada.webp';
 const BOSC_PORTADA='bosc-portada.webp';
