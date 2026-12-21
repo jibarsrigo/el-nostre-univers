@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "El Nostre Univers",
+  "short_name": "El Nostre Univers",
+  "lang": "ca",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "theme_color": "#211734",
+  "background_color": "#211734",
+  "icons": [
+    {
+      "src": "icones/univers-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icones/univers-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "prefer_related_applications": false
+}
