@@ -239,7 +239,7 @@
     previousInert = app.inert;
     const el = document.createElement('iframe');
     el.title = 'EL CASTELL DE LA MÀGIA';
-    el.src = 'castell/index.html?v=encanteris14porta02fix01-nav01r2-llibre07-castellpistes01-niu44' + (bookWorld ? '&entrada=llibre' : '');
+    el.src = 'castell/index.html?v=encanteris14porta02fix01-nav01r2-llibre07-castellpistes01-niu44-escala01' + (bookWorld ? '&entrada=llibre' : '');
     el.setAttribute('allowfullscreen', '');
     el.setAttribute('allow', 'fullscreen');
     el.style.cssText =
