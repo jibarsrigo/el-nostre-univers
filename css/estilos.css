@@ -27,6 +27,17 @@ html:fullscreen .welcome .corner-controls .ico-exit{display:block}
 .viatge-estel{left:49.3%;top:19.5%;width:10%;height:15%}
 .viatge-salta{inset:0;width:100%;height:100%;border-radius:0;z-index:9;outline-offset:-6px}
 .viatge-salta canvas{display:block;width:100%;height:100%;pointer-events:none}
+/* El centre de l'estrella és (768, 889.5) dins la mateixa pintura de 1536 × 1024. */
+.world.welcome .viatge-desperta::after{
+ content:"";position:absolute;left:50%;top:86.8652%;width:17%;aspect-ratio:1;
+ pointer-events:none;transform:translate(-50%,-50%);
+ background:radial-gradient(circle,#fffcea 0%,#ffe593a8 9%,#ffb12650 26%,#ec7b2200 60%);
+ animation:viatge-crida 1.65s ease-in-out infinite alternate
+}
+@keyframes viatge-crida{
+ from{opacity:.22;transform:translate(-50%,-50%) scale(.67)}
+ to{opacity:1;transform:translate(-50%,-50%) scale(1.13)}
+}
 .enu-pendent .world.welcome .art::before,.world.welcome.en-vol .art::before{
  content:"";position:absolute;inset:0;z-index:8;pointer-events:none;
  background:url("../imagenes/viatge/estrella.webp") 50% 92.2155%/9.385% auto no-repeat,url("../imagenes/viatge/origen.webp") center/100% 100% no-repeat,#211734

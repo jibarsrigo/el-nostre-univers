@@ -1,5 +1,5 @@
 'use strict';
-// El viatge de l’estrella · UNIVERS-APP-03C
+// El viatge de l’estrella · UNIVERS-APP-03D
 (()=>{
 function creaViatge(lienzo, art){
   const W=1536,H=1024, ctx=lienzo.getContext('2d',{alpha:false}), ratio=lienzo.width/W;
@@ -417,6 +417,33 @@ const html=document.documentElement;
 const installed=(matchMedia('(display-mode: standalone)').matches ||
   (matchMedia('(display-mode: fullscreen)').matches && !document.fullscreenElement)) &&
   (/Android/i.test(navigator.userAgent) || navigator.userAgentData?.platform==='Android' || matchMedia('(pointer: coarse)').matches);
+// El manifest pot indicar fullscreen mentre Chrome encara reserva la barra de dalt.
+// Comparam alçades només en horitzontal, a amplada completa i sense zoom.
+function faltaAltura(){
+  const vista=window.visualViewport;
+  const altura=Math.min(innerHeight,vista?.height || innerHeight);
+  return innerWidth>innerHeight && Math.abs(innerWidth-screen.width)<=3 &&
+    Math.abs((vista?.scale ?? 1)-1)<.01 && screen.height-altura>4;
+}
+function potAmpliar(){
+  return installed && !document.fullscreenElement && document.fullscreenEnabled &&
+    typeof html.requestFullscreen==='function' && faltaAltura();
+}
+async function ampliaAbansDelVol(signal){
+  try{
+    await html.requestFullscreen();
+    // A Android el canvi de mida pot arribar després de la promesa.
+    const limit=performance.now()+800;
+    let estable=0;
+    while(!signal.aborted && performance.now()<limit){
+      await new Promise(resolve=>requestAnimationFrame(resolve));
+      if(!document.fullscreenElement || document.hidden)return false;
+      estable=faltaAltura()?0:estable+1;
+      if(estable===2)return true;
+    }
+  }catch{}
+  return false;
+}
 let first=installed && !motion.matches && !document.hidden;
 const ready=()=>html.classList.remove('enu-pendent');
 if(first){
@@ -516,7 +543,10 @@ class Viatge extends HTMLElement {
     const launch=()=>{
       if(!this.isConnected||!first)return;
       first=false;
-      if(!motion.matches&&!document.hidden&&html.classList.contains('enu-pendent'))this.start(true);
+      if(!this.fallback&&!motion.matches&&!document.hidden&&html.classList.contains('enu-pendent')){
+        if(potAmpliar())this.esperaEstrella();
+        else this.start(true);
+      }
       ready()
     };
     // El joc munta la portada més d'una vegada durant la càrrega dels mòduls.
@@ -526,6 +556,31 @@ class Viatge extends HTMLElement {
     }
   }
   disconnectedCallback(){this.finish?.();this.tail?.()}
+  esperaEstrella(){
+    const world=this.parentElement.parentElement;
+    const ctl=new AbortController(),{signal}=ctl;
+    const boto=document.createElement('button');
+    boto.type='button';boto.className='viatge-salta viatge-desperta';
+    boto.setAttribute('aria-label','TOCA L’ESTRELLA PER COMENÇAR A PANTALLA COMPLETA');
+    this.firstElementChild.hidden=true;this.append(boto);world.classList.add('en-vol');
+    const sortir=(vol=false,auto=false)=>{
+      if(signal.aborted)return;
+      ctl.abort();boto.remove();world.classList.remove('en-vol');
+      this.firstElementChild.hidden=false;this.finish=null;
+      if(vol)this.start(auto);
+    };
+    const atura=()=>sortir();
+    this.finish=atura;
+    boto.onclick=()=>sortir(true);
+    // Si la barra desapareix tota sola, continuam sense demanar cap toc.
+    const revisa=()=>{if(!potAmpliar())sortir(true,true)};
+    window.addEventListener('resize',revisa,{signal});
+    window.visualViewport?.addEventListener('resize',revisa,{signal});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)atura()},{signal});
+    window.addEventListener('pagehide',atura,{signal});
+    motion.addEventListener('change',atura,{signal});
+    Promise.all([getImage(origin),getImage(star)]).then(revisa,atura);
+  }
   async start(auto=false){
     if(!this.isConnected||this.finish||this.fallback||document.hidden||motion.matches)return;
     this.tail?.();
@@ -567,6 +622,8 @@ class Viatge extends HTMLElement {
       ctl.abort();
     };
     this.finish=finish;
+    const ampliar=!auto && potAmpliar();
+    skip.disabled=ampliar;
     skip.onclick=finish;
     this.firstElementChild.hidden=true;this.append(skip);world.classList.add('en-vol');
     document.addEventListener('visibilitychange',()=>{if(document.hidden)finish()},{signal});
@@ -577,10 +634,16 @@ class Viatge extends HTMLElement {
       const initial=wantsSong();
       if(initial)retryAtStart=true;
       const audio=initial?cue(signal):null;
+      // La petició s'ha de fer durant el toc. La música i el vol esperen la mida final.
+      const pantalla=ampliar?ampliaAbansDelVol(signal):true;
       // Precarregam el tema sense avançar-lo mentre es prepara el primer fotograma.
       if(initial && music.readyState===0)music.preload='auto';
-      const [sky,icon]=await Promise.all([getImage(origin),getImage(star),valley.decode()]);
+      const [sky,icon,,plena]=await Promise.all([getImage(origin),getImage(star),valley.decode(),pantalla]);
       if(signal.aborted)return;
+      if(!plena || (ampliar && (!document.fullscreenElement||faltaAltura())))return finish();
+      // Els marges també poden aparèixer mentre es carreguen les il·lustracions.
+      if(auto && potAmpliar()){finish();this.esperaEstrella();return}
+      skip.disabled=false;
       const anim=creaViatge(canvas,{sky,star:icon,valley});
       anim.frame(0);skip.append(canvas);
       let stamp=null,duration=0;
