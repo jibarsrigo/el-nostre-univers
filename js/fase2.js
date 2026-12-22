@@ -238,7 +238,7 @@ function wordsPrep(){
  <div class="access02-clue"><img src="${strip(cat?.img||'imagenes/personatges/personatge-gat.webp')}" alt="">
  <div><b>G</b><b>?</b><b>T</b></div></div>`;
  return access02Scene('PARAULES SECRETES','torre',preview,
-  'TRIA LLETRES I ENDEVINA SA PARAULA ABANS QUE EN TROC ES MENGI TOTES SES MAGDALENES!',
+  'TRIA LLETRES I ENDEVINA LA PARAULA ABANS QUE EN TROC ES MENGI TOTES LES MAGDALENES!',
   'words-begin','end-words');
 }
 function wordsFinish(){
@@ -306,30 +306,30 @@ function wordsEaterHtml(missed){const e=wordsCfg().eater||{},max=wordsMax();retu
 function wordsDoneScene(){const wg=f2.wg,e=wordsCfg().eater||{};const found=wg.list.map(w=>`<figure class="w-done-word${wg.found.includes(w.word)?'':' w-done-word--missed'}"><img src="${strip(w.img)}" alt="" draggable="false"><figcaption>${strip(w.word)}</figcaption></figure>`).join('');return f2Scene('PARAULES SECRETES',`<div class="w-done"><img class="w-done-char" src="${strip(e.img||'')}" alt="${strip(e.name||'')}" draggable="false"><div class="w-done-body"><h3 class="w-done-title">HAS TROBAT ${wg.stars} DE ${wg.list.length} PARAULES!</h3>${wordsStarsHtml()}<div class="w-done-words">${found}</div></div></div>`,'',f2btn('↻ TORNA A JUGAR','reset-word'),'torre','f2-words')}
 const wordClues={
  CONILL:'TENC ORELLES LLARGUES I FAIG BOTS.',
- CLAU:'GIR DINS ES PANY I OBR SA PORTA.',
- PANY:'SOM A SA PORTA I HI FIQUES SA CLAU.',
+ CLAU:'GIR DINS EL PANY I OBR LA PORTA.',
+ PANY:'SOM A LA PORTA I HI FIQUES LA CLAU.',
  PASTISSET:'SOM PETIT I DOLÇ, AMB UNA CIRERA.',
  MAGDALENA:'EN TROC EM MENJA SI FALLES UNA LLETRA.',
- ANEGUET:'FAIG QUAC I SUR DINS SA BANYERA.',
- BARRET:'EM POSES DAMUNT ES CAP DE SA BRUIXA.',
+ ANEGUET:'FAIG QUAC I SUR DINS LA BANYERA.',
+ BARRET:'EM POSES DAMUNT EL CAP DE LA BRUIXA.',
  BOLET:'TENC UN PEU I UN CAPELL AMB PIQUETS.',
  PEIX:'TENC ALETES I NED DINS LA MAR.',
  GLOBUS:'EM BUFES I EM FAIG GROS.',
  LUPA:'SI MIRES A TRAVÉS MEU, HO VEUS MÉS GROS.',
- FLOR:'TENC PÈTALS I AGRAD A SES ABELLES.',
+ FLOR:'TENC PÈTALS I AGRAD A LES ABELLES.',
  LLUNA:'DE NIT EM VEUS RODONA O COM UNA FALÇ.',
- MONSTRE:'SOM PELUT I LILA I M’ENCANTEN ES LLIBRES.',
+ MONSTRE:'SOM PELUT I LILA I M’ENCANTEN ELS LLIBRES.',
  CLAUER:'DUC UN GRAPAT DE CLAUS PENJADES.',
 
- GAT:'FAIG MÈU I TENC BIGOTIS.', DRAC:'TENC ALES I TREC FOC PER SA BOCA.',
- SETA:'DUC UN CAPELL I CRESC DINS ES BOSC.', NENA:'SOM UNA AL·LOTA PETITA.',
- MUSSOL:'FAIG UH-UH QUAN ÉS DE NIT.', GUINEU:'SOM ASTUTA I TENC SA COA VERMELLOSA.',
- OLLA:'TENC DUES ANSES I SERVESC PER FER SOPA.', MAPA:'T’ENSENY ES CAMÍ FINS AL TRESOR.',
- FULLA:'VISC A S’ARBRE I CAIC A LA TARDOR.', TASSA:'TENC UNA ANSA I HI BEUS SA LLET.',
- PLOMA:'SOM D’UN OCELL I SERVESC PER ESCRIURE.', CORONA:'EL REI EM DU DAMUNT ES CAP.',
+ GAT:'FAIG MÈU I TENC BIGOTIS.', DRAC:'TENC ALES I TREC FOC PER LA BOCA.',
+ SETA:'DUC UN CAPELL I CRESC DINS EL BOSC.', NENA:'SOM UNA AL·LOTA PETITA.',
+ MUSSOL:'FAIG UH-UH QUAN ÉS DE NIT.', GUINEU:'SOM ASTUTA I TENC LA COA VERMELLOSA.',
+ OLLA:'TENC DUES ANSES I SERVESC PER FER SOPA.', MAPA:'T’ENSENY EL CAMÍ FINS AL TRESOR.',
+ FULLA:'VISC A L’ARBRE I CAIC A LA TARDOR.', TASSA:'TENC UNA ANSA I HI BEUS LA LLET.',
+ PLOMA:'SOM D’UN OCELL I SERVESC PER ESCRIURE.', CORONA:'EL REI EM DU DAMUNT EL CAP.',
  SABATA:'ME DUS AL PEU QUAN CAMINES.', PILOTA:'BOT I RODOL QUAN EM XUTES.',
  TARONJA:'SOM UNA FRUITA AMB SUC I DON NOM A UN COLOR.',
- CULLERA:'AMB MI ET MENGES SA SOPA.', BOMBETA:'FAIG LLUM QUAN PITGES S’INTERRUPTOR.',
+ CULLERA:'AMB MI ET MENGES LA SOPA.', BOMBETA:'FAIG LLUM QUAN PITGES L’INTERRUPTOR.',
  ESTRELLA:'BRILL EN EL CEL DE NIT.', PASTANAGA:'CRESC DAVALL TERRA I AGRAD ALS CONILLS.'
 };
 function wordsScene(){if(!f2.paraules){ensureParaules(()=>{if(state.place==='words')render()});return f2Scene('PARAULES SECRETES','<p class="conte-wait">CARREGANT...</p>','','','torre','f2-words')}if(!f2.wg)return wordsPrep();if(f2.wg.done)return wordsDoneScene();

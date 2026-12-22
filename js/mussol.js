@@ -3,7 +3,7 @@
 (() => {
   const S = window.MussolSelector;
   const KEY = 'nostre-mussols-v1';
-  const URL = 'data/mussol-catalogue.json?v=mussol01fix02';
+  const URL = 'data/mussol-catalogue.json?v=mussol01fix02-llengua01';
   const $ = (id) => document.getElementById(id);
   const worlds = { L: { dot: [129, 128] }, I: { dot: [694, 170] } };
   const BOOK_ICON = '<svg class="mussol-legacy-icon" viewBox="0 0 32 32" width="27" height="27" aria-hidden="true"><path d="M16 9C12 6 7 6 3.5 8v15.5C8 21.5 12 22 16 25c4-3 8-3.5 12.5-1.5V8C25 6 20 6 16 9Zm0 0v16M7 12c2-.6 4-.5 6 .5m6.5 0c2-1 4-1.1 6-.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -392,11 +392,11 @@
   function display() {
     const f = current;
     if (!f) return;
-    $('mussol-headline').textContent = expanded ? (f.kind === 'riddle' ? 'SA RESPOSTA' : f.kind === 'imagination' ? 'IMAGINAM UNA HISTÒRIA?' : 'UN POC MÉS...') : f.headline;
+    $('mussol-headline').textContent = expanded ? (f.kind === 'riddle' ? 'LA RESPOSTA' : f.kind === 'imagination' ? 'IMAGINAM UNA HISTÒRIA?' : 'UN POC MÉS...') : f.headline;
     $('mussol-message').textContent = expanded ? f.more : f.text;
     $('mussol-dialog').dataset.side = expanded ? 'more' : 'main';
     const more = $('mussol-more');
-    const label = f.kind === 'riddle' ? 'SA RESPOSTA!' : f.kind === 'imagination' ? 'IMAGINAM?' : 'SABER MÉS';
+    const label = f.kind === 'riddle' ? 'LA RESPOSTA!' : f.kind === 'imagination' ? 'IMAGINAM?' : 'SABER MÉS';
     more.querySelector('.mussol-more-icon').innerHTML = expanded ? ARROW_LEFT : WAND;
     more.querySelector('.mussol-more-label').textContent = expanded ? '' : label;
     more.setAttribute('aria-label', expanded ? 'TORNAR AL SECRET' : label);
@@ -404,7 +404,7 @@
     more.hidden = !f.more;
     $('mussol-next').hidden = expanded;
     $('mussol-favorite').setAttribute('aria-pressed', String(mussolState.favorites.includes(f.id)));
-    $('mussol-favorite').setAttribute('aria-label', mussolState.favorites.includes(f.id) ? 'TREURE DES PREFERITS' : 'MARCAR COM A PREFERIT');
+    $('mussol-favorite').setAttribute('aria-label', mussolState.favorites.includes(f.id) ? 'TREURE DELS PREFERITS' : 'MARCAR COM A PREFERIT');
     $('mussol-favorite').querySelector('.mussol-star-disc').textContent = mussolState.favorites.includes(f.id) ? '★' : '☆';
     $('mussol-dialog').dataset.cardId = f.id;
     updateBookButton();

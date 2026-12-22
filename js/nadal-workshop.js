@@ -3,7 +3,7 @@
 (() => {
   const ID = 'nadal-secret';
   const RECT = [1460,117,1600,266]; // original taller.webp 1672×941, right glass dome
-  const LABEL = 'ES VIDRE ENCANTAT';
+  const LABEL = 'EL VIDRE ENCANTAT';
   const IMAGE = 'nadal/art/nadal-bolla-neu.webp';
   const selector = `[data-hotspot="${ID}"]`;
   if (typeof hotspots === 'undefined' || typeof hotspot !== 'function' ||

@@ -194,7 +194,7 @@
       '.ocellera-controls [data-ocellera-au]:focus-visible{stroke:#fff2c5;stroke-width:2}';
     const hit=document.createElementNS(ns,'ellipse');
     const attrs={cx:719,cy:56,rx:46,ry:34,fill:'transparent',role:'button',tabindex:'0',
-      'aria-label':'Fer piular s’ocellet','data-ocellera-au':''};
+      'aria-label':'Fer piular l’ocellet','data-ocellera-au':''};
     for(const [name,value] of Object.entries(attrs))hit.setAttribute(name,value);
     hit.style.pointerEvents='all';hit.style.cursor='pointer';
     hit.addEventListener('click',touchBird);

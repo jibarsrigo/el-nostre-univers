@@ -1,5 +1,5 @@
 'use strict';
-/* L'ESTRELLA DE SA PADRINA — afecte al mapa; retrat públic + opció localStorage (Racó de PAPA). */
+/* L'ESTRELLA DE LA PADRINA — afecte al mapa; retrat públic + opció localStorage (Racó de PAPA). */
 const ESTRELLA_RETRAT_LS='nostre-estrella-padrina-retrat-v1';
 const ESTRELLA_RETRAT_DEFAULT='imagenes/univers-assets/estrella-padrina-retrat.webp';
 const ESTRELLA_MAX_BYTES=2621440;
@@ -21,7 +21,7 @@ function estrellaRetratClear(){return estrellaRetratSave('')}
 function racopapaEstrellaSectionHtml(){
   const has=!!estrellaRetratRead();
   const uploadLbl=has?'SUBSTITUIR RETRAT':'PUJAR RETRAT';
-  return `<section class="raco-estrella" aria-labelledby="raco-estrella-h"><h3 id="raco-estrella-h" class="raco-estrella-title">✦ L'ESTRELLA DE SA PADRINA</h3><p class="raco-estrella-hint">La web mostra el retrat per defecte. Opcionalment pots posar-ne un només en aquest dispositiu (no el puja a internet).</p><input type="file" id="raco-estrella-file" class="raco-estrella-file" accept="image/jpeg,image/png,image/webp" hidden><p id="raco-estrella-msg" class="raco-estrella-msg" role="status"></p><div class="raco-estrella-actions">${f2btn('🖼 '+uploadLbl,'raco-estrella-pick')}${has?f2btn('TREURE RETRAT D’AQUEST DISPOSITIU','raco-estrella-clear'):''}</div></section>`;
+  return `<section class="raco-estrella" aria-labelledby="raco-estrella-h"><h3 id="raco-estrella-h" class="raco-estrella-title">✦ L'ESTRELLA DE LA PADRINA</h3><p class="raco-estrella-hint">La web mostra el retrat per defecte. Opcionalment pots posar-ne un només en aquest dispositiu (no el puja a internet).</p><input type="file" id="raco-estrella-file" class="raco-estrella-file" accept="image/jpeg,image/png,image/webp" hidden><p id="raco-estrella-msg" class="raco-estrella-msg" role="status"></p><div class="raco-estrella-actions">${f2btn('🖼 '+uploadLbl,'raco-estrella-pick')}${has?f2btn('TREURE RETRAT D’AQUEST DISPOSITIU','raco-estrella-clear'):''}</div></section>`;
 }
 
 function estrellaRacoSetMsg(t){const el=app.querySelector('#raco-estrella-msg');if(el)el.textContent=String(t||'')}
@@ -69,7 +69,7 @@ function estrellaPortraitSrc(){
 
 function estrellaPortraitHtml(){
   const src=estrellaPortraitSrc();
-  return `<img class="estrella-portrait-img" src="${strip(src)}" alt="Sa padrina" draggable="false">`;
+  return `<img class="estrella-portrait-img" src="${strip(src)}" alt="La padrina" draggable="false">`;
 }
 
 /* PADRINA-01 · Estat lleuger de rotació i favorits; cap fitxer de Papà. */
@@ -177,7 +177,7 @@ function estrellaPreload(){
   for(const pose of new Set(PADRINA_MISSATGES.map(m=>m.pose)))estrellaLoadPose(pose);
 }
 function estrellaModalHtml(){
-  return `<div class="estrella-overlay estrella-padrina" role="dialog" aria-modal="true" aria-label="Sa padrina" tabindex="-1">
+  return `<div class="estrella-overlay estrella-padrina" role="dialog" aria-modal="true" aria-label="La padrina" tabindex="-1">
     <button type="button" class="estrella-overlay-backdrop" data-action="estrella-close" aria-label="Tancar" tabindex="-1"></button>
     <div class="estrella-scene">
       <div class="estrella-sparkles" aria-hidden="true">${Array.from({length:8},(_,i)=>'<i style="--i:'+i+'">✦</i>').join('')}</div>
@@ -192,7 +192,7 @@ function estrellaModalHtml(){
 }
 
 function estrellaMapBtnHtml(){
-  return `<button type="button" class="estrella-map-hit" data-action="estrella-open" aria-label="L'estrella de sa padrina"></button>`;
+  return `<button type="button" class="estrella-map-hit" data-action="estrella-open" aria-label="L'estrella de la padrina"></button>`;
 }
 
 function estrellaInjectMap(){
@@ -274,7 +274,7 @@ async function estrellaOpen(){
   if(!img)img=await estrellaLoadPose('calma');
   if(estrellaVisit!==visit||visit.closing||state.place!=='map')return;
   if(img){
-    const picture=img.cloneNode();picture.alt='Sa padrina';picture.draggable=false;
+    const picture=img.cloneNode();picture.alt='La padrina';picture.draggable=false;
     dialog.querySelector('.estrella-personatge').appendChild(picture);
   }
   const cartela=dialog.querySelector('.estrella-cartela'),favorite=cartela.querySelector('.estrella-favorit');

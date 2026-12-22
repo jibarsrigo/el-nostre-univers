@@ -9,7 +9,7 @@
   const INTRO_KEY = 'nostre-pont-dels-enigmes-v1';
   const STORY_LINES = [
     'SOM EN TINET I NA MELI! VIVIM EN AQUEST PONT I ENS ENCANTA VIURE AVENTURES JUNTS!',
-    'ES NOSTRE PONT AMAGA LABERINTS, MOLINS, PASSADISSOS I MÀQUINES EXTRAORDINÀRIES!',
+    'EL NOSTRE PONT AMAGA LABERINTS, MOLINS, PASSADISSOS I MÀQUINES EXTRAORDINÀRIES!',
     'QUALQUE COSA ESTRANYA HA PASSAT... HI HA CAMINS QUE HAN CANVIAT I MÀQUINES QUE NO FUNCIONEN. ENS AJUDES?',
   ];
 
@@ -176,10 +176,10 @@
         poly.classList.add('hit');
         poly.setAttribute('tabindex', '0');
         poly.setAttribute('role', 'button');
-        poly.setAttribute('aria-label', z.label || 'SA TORRE DES LABERINTS');
+        poly.setAttribute('aria-label', z.label || 'LA TORRE DELS LABERINTS');
         poly.setAttribute('points', polygonPoints(z));
         const goTower = () => {
-          location.href = 'aventures.html?v=fix02-musica01-nav01r2-lot04r2';
+          location.href = 'aventures.html?v=fix02-musica01-nav01r2-lot04r2-llengua01';
         };
         poly.addEventListener('click', goTower);
         poly.addEventListener('keydown', (e) => {

@@ -59,8 +59,8 @@ customElements.define('enu-ambient-contes', class extends HTMLElement {
       symbol(layer,x,y,'M-12 1 Q-6 -13 13 -7 Q7 9 -12 1Z',['#f2cd54','#98b34f','#e3b557'][i%3],.95,'contes-leaf','transform-origin:0 0;--delay:'+(-i*2.7)+'s');
     const play=new Map();
     const ornaments=[
-      ['globe',119,373,73,71,'Desperta ses estrelles de sa bolla',starPath,'#fff1c1'],
-      ['cat',263,175,59,36,'Saluda es moix',heartPath,'#f8aec8'],
+      ['globe',119,373,73,71,'Desperta les estrelles de la bolla',starPath,'#fff1c1'],
+      ['cat',263,175,59,36,'Saluda el moix',heartPath,'#f8aec8'],
       ['fox',1412,128,105,47,'Saluda en Rosset',heartPath,'#ffc687']
     ];
     let contact;

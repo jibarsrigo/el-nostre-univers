@@ -284,7 +284,7 @@ function bmDisbaratsNext() {
 }
 
 const bmRiddles = {
- 'disbarat-1-nuvol-tassa': ['QUÈ FA PLOURE I ON BEUS SA LLET?', 1],
+ 'disbarat-1-nuvol-tassa': ['QUÈ FA PLOURE I ON BEUS LA LLET?', 1],
  'disbarat-2-bolet-sabata': ['QUÈ CREIX AL BOSC I QUÈ ET POSES AL PEU?', 0],
  'disbarat-3-peix-globus': ['QUI NEDA I QUÈ EL POT FER VOLAR?', 2]
 };
@@ -391,7 +391,7 @@ function bmAmagaCopy(sc) {
   if (bm.phase === 'complete') return bmModeCompleteCopy();
   if (bm.phase === 'fog' || bm.phase === 'fading') {
     const mystery = {
-      'amaga-bosc-bolets':'DUC SA CASA DAMUNT.',
+      'amaga-bosc-bolets':'DUC LA CASA DAMUNT.',
       'amaga-cel-castell':'TENC TORRES I VOL!',
       'amaga-interior-tassa-drac':'TREC FOC I SOM DINS UNA TASSA.',
       'amaga-jardi-criatura':'M’AMAG DINS UNA FLOR.'
@@ -502,13 +502,13 @@ function bmInrevesCopy(sc) {
     const search = {
       'inreves-interior-habitacio':'ON ÉS EN ROSSET?',
       'inreves-cel-nuvols':'QUANTS DE NÚVOLS GROSSOS HI HA?',
-      'inreves-jardi-gotes':'CAP ON VAN SES GOTES?',
+      'inreves-jardi-gotes':'CAP ON VAN LES GOTES?',
       'inreves-interior-berenar':'ON SÓN ELS PLATS?'
     };
     return search[bm.sceneId] || strip(c.flipped);
   }
   if (bm.inreves.restoreMsg) return strip(c.restore || 'TOT TORNA A SER COM ABANS!');
-  return strip(c.intro || '') + ' TOCA SA IMATGE!';
+  return strip(c.intro || '') + ' TOCA LA IMATGE!';
 }
 
 function bmInrevesStageHtml(sc) {
