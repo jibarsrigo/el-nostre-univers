@@ -85,8 +85,28 @@ customElements.define('enu-ambient-taller', class extends HTMLElement {
       const matrix=rings.getScreenCTM();
       return matrix&&new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix.inverse());
     }
-    function onRing(el,p) {
-      return p&&Math.hypot(p.x-el.cx.baseVal.value,p.y-el.cy.baseVal.value)<=el.r.baseVal.value;
+    function visibleRing(hit){
+      return hit.nextElementSibling?.matches('.firefly')
+        ? hit.nextElementSibling.querySelector('circle') : null;
+    }
+    function outerRadius(rim){
+      const style=getComputedStyle(rim);
+      return (parseFloat(style.r)||rim.r.baseVal.value) +
+        (style.stroke==='none'?0:(parseFloat(style.strokeWidth)||0)/2);
+    }
+    function fitRings(){
+      for(const hit of rings.querySelectorAll('circle.hit')){
+        const rim=visibleRing(hit);
+        if(!rim)continue;
+        hit.setAttribute('cx',rim.cx.baseVal.value);
+        hit.setAttribute('cy',rim.cy.baseVal.value);
+        hit.setAttribute('r',outerRadius(rim));
+        hit.style.pointerEvents='visibleFill';
+      }
+    }
+    function onRing(hit,p){
+      const rim=visibleRing(hit);
+      return rim&&p&&Math.hypot(p.x-rim.cx.baseVal.value,p.y-rim.cy.baseVal.value)<=outerRadius(rim);
     }
     // Chromium can snap a near miss onto an interactive element. Respect the original contact.
     on(room,'pointerdown',e=>{contact=e.isPrimary&&e.button===0?e:null},{capture:true});
@@ -100,7 +120,7 @@ customElements.define('enu-ambient-taller', class extends HTMLElement {
         if(button)run(button.dataset.tallerFx);
         return;
       }
-      if(!origin)return;
+      if(!origin||e.target.closest('.iv-room-actor'))return;
       const rawRing=[...rings.querySelectorAll('circle.hit')].find(el=>onRing(el,origin));
       if(ring&&ring===rawRing)return;
       if(ring||button){
@@ -137,6 +157,38 @@ customElements.define('enu-ambient-taller', class extends HTMLElement {
     const dollEar=new Path2D('M1490 337 Q1460 320 1458 310 L1468 292 1474 309 1487 317 1480 299 1486 294 1495 321 1507 330Z');
     const paint=[['paint-yellow',400,686,'#ffd23e'],['paint-blue',455,665,'#61c3fd'],['paint-pink',531,674,'#ff77bf']];
     const sparkles=[[767,142],[845,134],[921,143],[1067,151],[1111,179],[1160,138],[579,687]];
+    const jarReflections=[
+      [1090,264,13,35,.18,'255,221,158'],
+      [1175,266,16,42,.53,'255,232,146'],
+      [1516,178,15,37,.79,'255,223,246'],
+      [1431,228,12,25,.15,'255,220,122'],
+      [936,369,12,28,.46,'255,236,147']
+    ];
+    function daylight(t){
+      // Dust drifts through the window light and disappears as it leaves the beam.
+      for(let i=0;i<28;i++){
+        const phase=(t*(.09+i%3*.02)+i*.38197)%1;
+        const x=147+phase*587+15*Math.sin(t*.8+i);
+        const y=170+phase*393+((i*37)%140)-60+19*Math.sin(t*.56+i);
+        const strength=Math.sin(Math.PI*phase)**1.6;
+        c.fillStyle='rgba(255,244,206,'+(.74*strength)+')';
+        c.beginPath();c.arc(x,y,.8+i%4*.53,0,Math.PI*2);c.fill();
+        if(i%5===0)glow(x,y,9,'255,230,174',strength*.38);
+      }
+    }
+    function reflections(t){
+      for(const [x,y,rx,ry,offset,color] of jarReflections){
+        const p=(t*.33+offset)%1;
+        const opacity=Math.sin(Math.PI*p)**3;
+        c.strokeStyle='rgba('+color+','+opacity*.92+')';
+        c.lineWidth=2.2;
+        c.lineCap='round';
+        c.beginPath();
+        c.ellipse(x,y,rx,ry,.13,Math.PI*(.76+p*.23),Math.PI*(.88+p*.23));
+        c.stroke();
+        glow(x+rx*.2,y+ry*.73,21,color,opacity*.31);
+      }
+    }
     function paintFrame(now){
       c.clearRect(0,0,1672,941);
       const t=reduce.matches?0:now/1000;
@@ -148,6 +200,7 @@ customElements.define('enu-ambient-taller', class extends HTMLElement {
         glow(x,y,24,'255,225,129',strength*.65);
         if(strength>.18){c.globalAlpha=strength;star(x,y,4+10*strength,'#fff2bd');c.globalAlpha=1;}
       });
+      if(!reduce.matches){daylight(t);reflections(t);}
       const auto=(t%17)/17;
       for(const [id,x,y,rx,ry] of woolPositions){
         const q=phase(now,id,1);
@@ -226,7 +279,7 @@ customElements.define('enu-ambient-taller', class extends HTMLElement {
       if(active()){paintFrame(performance.now());request();}
       else closeAudio();
     }
-    const resize=new ResizeObserver(fit);resize.observe(room);fit();
+    const resize=new ResizeObserver(()=>{fitRings();fit();});resize.observe(room);fitRings();fit();
     const observer=new MutationObserver(refresh);
     for(const node of [room.closest('.world'),room.closest('#app')]){
       if(node)observer.observe(node,{attributes:true,attributeFilter:['inert','hidden']});
