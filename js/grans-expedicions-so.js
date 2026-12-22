@@ -17,7 +17,7 @@ window.NostreMapaSo = (()=>{
  function schedule(delay){clearTimeout(timer);timer=0;if(!ready||muted||view!=='map')return;const token=epoch;timer=setTimeout(()=>{timer=0;if(token!==epoch||muted||document.hidden||current()!==view)return;if(!active.effect)play('bosc','ambient');schedule()},delay??(19000+Math.random()*15000));}
  // The valley and garden use the quiet loop once the whole water expedition is complete.
  function waterVolume(){
-  if(view==='pondScene')return .12;
+  if(view==='pondScene')return $('#map')?.dataset.waterRestored==='true'?.012:0;
   if(view==='riberaScene')return .04;
   if($('#map')?.dataset.waterRestored!=='true')return 0;
   if(view==='map')return .012;
