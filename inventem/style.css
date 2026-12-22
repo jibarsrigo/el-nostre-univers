@@ -274,3 +274,22 @@ input{border:2px solid #c79a5e;background:#fff9e7;color:#60354d;box-shadow:inset
 .joc-balloons{z-index:8}
 .joc-balloon{filter:drop-shadow(0 3px 4px #5d48674d)!important;min-width:44px;min-height:44px}
 .joc-balloon:has(image){background:none;border:0;box-shadow:none;padding:0}
+
+/* Finestra i balcó de sa caseta a scenes/garden.webp (1672 × 941). */
+.field .garden-pin[data-prop="house"] .prop-spark{position:absolute;left:65%;top:40%;transform:translate(-50%,-50%)}
+.field #iv-papa-peek .prop-spark{display:none}
+.field #iv-papa-peek::after{
+ content:"";position:absolute;left:51%;top:92%;width:131%;aspect-ratio:1;
+ transform:translate(-48.5%,-58.6%);pointer-events:none;
+ background:center/contain no-repeat url("papa/16.webp");
+ filter:drop-shadow(0 2px 2px #4c230965);
+}
+@media (prefers-reduced-motion:no-preference){
+ .field #iv-papa-peek::after{animation:iv-papa-cucut .38s ease-out}
+ @keyframes iv-papa-cucut{from{clip-path:inset(0 0 74%);translate:0 31%}to{clip-path:inset(0 0 34%);translate:0}}
+}
+#iv-papa-dialog{position:fixed;inset:0;margin:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden;border:0;background:#392345}
+#iv-papa-dialog::backdrop{background:#392345}
+#iv-papa-dialog iframe{display:block;width:100%;height:100%;border:0}
+#iv-papa-dialog button{position:absolute;z-index:1;top:12px;left:12px}
+#iv-papa-dialog button[hidden]{display:none}

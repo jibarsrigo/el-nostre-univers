@@ -1,0 +1,70 @@
+:root{--safe:clamp(10px,2.1vmin,26px);--tool:clamp(45px,7.7vmin,68px);font:900 20px Georgia,'Trebuchet MS',serif;color:#3d1c47;background:#452443;color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+[hidden]{display:none!important}
+body,html{width:100%;height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+svg,img,canvas{display:block;pointer-events:none}
+.defs{width:0;height:0;position:fixed;left:0;top:0}
+button{color:inherit;appearance:none;border:0;background:transparent;padding:0;cursor:pointer;line-height:1;font:inherit;touch-action:manipulation;outline-offset:3px}
+button:focus-visible{outline:4px solid #fffbc9;box-shadow:0 0 0 7px #532467}
+#stage,#park,.light,#fx,#fireflies,#play{position:absolute;inset:0;overflow:hidden;isolation:isolate}
+#stage{background:#ffdf8a;touch-action:none}
+#park{background-image:url('../scenes/garden.webp');background-size:cover;background-position:15% 0;filter:blur(1.7px) saturate(.9) brightness(.93)}
+.light{pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 60%,#36203e2d)}
+#fireflies,#fx{pointer-events:none}
+#fx{z-index:6}
+#hint{display:block;position:absolute;pointer-events:none;left:50%;top:50%;transform:translate(-50%,-50%);aspect-ratio:1;border-radius:100%;background:#ffe57585;z-index:5;opacity:0;box-shadow:0 0 14px 2px #ffcf52a8}
+#hint:before,.speck{content:"";position:absolute;inset:0;background:#fffbd5;clip-path:polygon(50% 0,58% 34%,66% 42%,100% 50%,66% 58%,58% 66%,50% 100%,42% 66%,34% 58%,0 50%,34% 42%,42% 34%)}
+.tools,#back{display:flex;position:absolute;top:max(env(safe-area-inset-top),var(--safe));gap:calc(var(--safe)*.7);z-index:10}
+.tools{right:max(var(--safe),env(safe-area-inset-right))}
+#back{left:max(var(--safe),env(safe-area-inset-left))}
+.medal{width:var(--tool);height:var(--tool);display:grid;place-items:center;border-radius:50%;background:radial-gradient(ellipse at 40% 15%,#9061a1,#562667 66%,#351e44 95%) padding-box,linear-gradient(#fff4af,#e9a845 54%,#fff19c 90%,#b5762d) border-box;border:3px solid transparent;box-shadow:0 0 0 1.8px #693515,0 3px 0 1px #602817,0 5px 10px #38202677,inset 0 0 0 1.5px #411d3b;transition:scale .18s;color:#fff4c9}
+.medal svg{width:67%;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1.5px 0 #321728)}
+.medal[aria-pressed=true] .off,.medal[aria-pressed=false] .on{display:none}
+.medal:active{scale:.91}
+#butterfly{z-index:3;position:absolute;top:32%;left:76%;width:clamp(50px,7.6vmin,92px);aspect-ratio:1;border-radius:50%;transition:left 1s ease-in-out,top 1s ease-in-out}
+#butterfly span{display:block;animation:flutter 3.2s ease-in-out infinite alternate}
+#butterfly img{width:100%;animation:flap .63s ease-in-out infinite alternate;filter:drop-shadow(0 4px 2px #5521204d)}
+@keyframes flap{from{transform:rotate(-25deg) scaleX(.55)}to{transform:rotate(-15deg) scaleX(1)}}
+@keyframes flutter{from{transform:translate(-22%,-16%) rotate(-22deg)}to{transform:translate(24%,22%) rotate(9deg)}}
+#play{pointer-events:none;z-index:2;--s:min(115vw,101vh);--s:min(115vw,101dvh);overflow:hidden}
+#aura{position:absolute;inset:0 8% -10%;background:radial-gradient(ellipse closest-side,#fffadcdb 5%,#fff4c366 77%,#ffe39600)}
+#dad{position:absolute;width:var(--s);height:var(--s);left:50%;bottom:calc((100% - var(--s)) * .39 - var(--s)*.047);transform:translateX(-50%)}
+#person{width:100%;height:100%;filter:drop-shadow(0 3px 6px #46183233)}
+#realWand{rotate:12deg;transform-origin:0 0}
+.part{position:absolute;border-radius:50%;pointer-events:auto;transform:translate(-50%,-50%);min-width:38px;min-height:38px}
+.part:focus-visible{outline:3px dotted #fff8ac;background:#ffc54135;box-shadow:0 0 18px 4px #f7c541}
+#effect{position:absolute;display:none;pointer-events:none;transform:translate(-50%,-50%)}
+#effect.clown{display:block;background:radial-gradient(ellipse at 36% 22%,#fff6df 1%,#ff9388 12%,#f4433f 34%,#ce122e 70%,#901435);width:7%;aspect-ratio:1;border-radius:50%;box-shadow:inset 0 -2px 1px #7f102880,0 2px 5px #60251270}
+#effect.zz{display:block;font:900 calc(var(--s)*.08) Georgia,'Trebuchet MS',serif;color:#fff9de;-webkit-text-stroke:1.5px #643167;filter:drop-shadow(0 3px #58234b);transform:rotate(12deg)}
+.toy{position:absolute;pointer-events:auto;width:clamp(62px,calc(var(--s)*.195),16.5vw);aspect-ratio:128/170;top:54%;border-radius:42%;transform:translate(-50%,-50%);isolation:isolate}
+#wand{left:min(89%,50% + var(--s)*.475)}
+#feather{left:max(11%,50% - var(--s)*.475)}
+.toy:before{content:'';position:absolute;inset:0 -16%;z-index:-1;background:radial-gradient(ellipse closest-side,#fffee5dc 12%,#ffdb7999 57%,transparent)}
+.toy svg{width:100%;overflow:visible;filter:drop-shadow(0 3px 0 #fffbe4) drop-shadow(0 0 4px #fff2bd) drop-shadow(0 6px 6px #4e164955);animation:float 3s ease-in-out alternate infinite;transition:scale .18s}
+#wand svg{animation-delay:-2.1s}
+@keyframes float{from{transform:translateY(-3%) rotate(-6deg)}to{transform:translateY(4%) rotate(7deg)}}
+.toy:active svg{scale:.92}
+@media (hover:hover){.toy:hover svg,.medal:hover{scale:1.1}}
+#caption,#error{position:absolute;bottom:max(2.6%,env(safe-area-inset-bottom));left:50%;transform:translate(-50%,0);color:#542944;text-align:center;min-width:0;width:max-content;max-width:92vw;padding:.38em 1.05em .44em;line-height:1.22;border-radius:1.1em;background:linear-gradient(#fffce7,#ffedc8);border:2px solid #90502e;box-shadow:inset 0 0 0 2px #ffe3a2,0 3px 0 #6c381e,0 5px 9px #693e4255;font-size:clamp(18px,3.8vmin,36px);letter-spacing:-.02em;pointer-events:none}
+#caption:empty{display:none}
+#caption:before,#caption:after{content:'✦';color:#b67720;font-size:.75em;vertical-align:10%;margin-right:.67em}
+#caption:after{margin:0 0 0 .67em}
+.speck{inset:auto;position:absolute;animation:sparkle var(--t) ease-in-out infinite;background:#fffeda;filter:drop-shadow(0 0 4px #fff)}
+@keyframes sparkle{0%,100%{opacity:.1;transform:translateY(5px) scale(.5)}50%{opacity:1;transform:translateY(-10px) scale(1.1)}}
+.particle{position:absolute;aspect-ratio:1;pointer-events:none;background:var(--c);box-shadow:inset 0 0 0 1px #fff9}
+.particle.star{clip-path:polygon(50% 0,64% 33%,100% 38%,74% 63%,81% 100%,50% 82%,17% 99%,26% 62%,0 38%,36% 33%)}
+.particle.bubble{border:1.5px solid #fff;border-radius:50%;background:radial-gradient(circle at 30% 22%,white 3%,#ffffff72 7%,transparent 16%),radial-gradient(circle at 55% 47%,#ffe7f72e 40%,#92f3ff8c 62%,#ffe0c1 69%,#ffe6fe);box-shadow:inset -3px -3px 5px #c06fda77,0 3px 8px #41307844}
+.particle.note{background:transparent;box-shadow:none;color:var(--c);font:900 40px Georgia;filter:drop-shadow(0 2px 1px #5a2848)}
+@media(max-aspect-ratio:9/10){
+ #play{--s:min(125vw,84vh)}
+ #dad{bottom:calc((100% - var(--s)) * .51);mask-image:linear-gradient(#000 89%,transparent 98%)}
+ #wand,#feather{top:78.5%;width:min(20vw,14vh)}
+ #wand{left:82%}#feather{left:18%}
+ #caption{bottom:6%;font-size:clamp(16px,4.7vw,28px)}
+ #butterfly{top:23%;left:70%}
+}
+@media (max-height:430px){#caption{font-size:16px;bottom:2.4%}.part{min-width:32px;min-height:32px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.toy{touch-action:none;cursor:grab;transition:translate .23s ease-out}
+.toy[data-drag]{cursor:grabbing;transition:none;z-index:3}
+.toy[data-drag] svg{animation-play-state:paused}

@@ -5,7 +5,7 @@ const M=window.InventemModel,A=window.InventemArt;if(!M||!A||typeof SCENES==='un
 const routes={ivHome:'home',ivCreature:'creature',ivObject:'object',ivHub:'hub',ivGallery:'gallery',ivPlay:'play'};
 const spots={creature:'ivCreature',stars:'ivObject',search:'ivHub',chest:'ivGallery'};
 const svgNS='http://www.w3.org/2000/svg';let token='',frameRef=null,fallbackTimer=0;
-function makeFrame(place){token=M.id();const view=routes[place];return `<section class="iv-host"><iframe class="iv-host-frame" id="iv-host-frame" title="INVENTEM!" src="inventem/index.html?view=${view}&amp;session=${token}&amp;v=papa-permis01" allowfullscreen></iframe><div class="iv-host-loading" role="status"><button type="button" class="pill" data-action="back">← TORNAR</button><span>OBRIM ES TALLER…</span></div></section>`;}
+function makeFrame(place){token=M.id();const view=routes[place];return `<section class="iv-host"><iframe class="iv-host-frame" id="iv-host-frame" title="INVENTEM!" src="inventem/index.html?view=${view}&amp;session=${token}&amp;v=caseta01" allowfullscreen></iframe><div class="iv-host-loading" role="status"><button type="button" class="pill" data-action="back">← TORNAR</button><span>OBRIM ES TALLER…</span></div></section>`;}
 for(const place of Object.keys(routes)){SCENES[place]=()=>makeFrame(place);NAV_PARENT[place]='workshop';}
 function cancelLoad(){if(fallbackTimer)clearTimeout(fallbackTimer);fallbackTimer=0;}
 function exitFrame(dest){cancelLoad();frameRef=null;token='';leaveTo('workshop');if(dest)go(dest);}
