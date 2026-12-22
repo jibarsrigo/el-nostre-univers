@@ -6,7 +6,7 @@
     if (!(root instanceof HTMLElement)||typeof onBack!=='function') throw new TypeError('NADAL portal requires a root and onBack');
     const id=++serial;
     const panel=document.createElement('section'); panel.className='nadal-portal';
-    panel.innerHTML=`<header class="nadal-portal__top"><button type="button" class="nadal-portal__btn" data-np="back">← TORNAR</button><h2>LA BOLLA DE NEU MÀGICA</h2><button type="button" class="nadal-portal__btn nadal-portal__sound" data-np="sound" aria-pressed="false">♪ SO</button></header><div class="nadal-portal__stage"><button type="button" class="nadal-portal__globe" data-np="globe" aria-label="DESPERTA LA NEU" disabled><img alt="Una casa de Nadal i una cabana dins una bolla de neu" draggable="false"><svg class="nadal-portal__snow" viewBox="0 0 1318 1318" aria-hidden="true"><defs><clipPath id="np-snow-${id}"><ellipse cx="645" cy="520" rx="490" ry="459"/></clipPath></defs><g clip-path="url(#np-snow-${id})"></g></svg></button></div><div class="nadal-portal__bottom"><p class="nadal-portal__cartela" data-np="hint" role="status">PREPARAM SA BOLLA...</p></div>`;
+    panel.innerHTML=`<header class="nadal-portal__top"><button type="button" class="nadal-portal__btn" data-np="back">← TORNAR</button><h2>LA BOLLA DE NEU MÀGICA</h2><button type="button" class="nadal-portal__btn nadal-portal__sound" data-np="sound" aria-pressed="false">♪ SO</button></header><div class="nadal-portal__stage"><button type="button" class="nadal-portal__globe" data-np="globe" aria-label="DESPERTA LA NEU" disabled><img alt="Una casa de Nadal i una cabana dins una bolla de neu" draggable="false"><svg class="nadal-portal__snow" viewBox="0 0 1318 1318" aria-hidden="true"><defs><clipPath id="np-snow-${id}"><ellipse cx="645" cy="520" rx="490" ry="459"/></clipPath></defs><g clip-path="url(#np-snow-${id})"></g></svg></button></div><div class="nadal-portal__bottom"><p class="nadal-portal__cartela" data-np="hint" role="status">PREPARAM LA BOLLA...</p></div>`;
     root.append(panel);
     const el=name=>panel.querySelector(`[data-np="${name}"]`),globe=el('globe'),hint=el('hint'),back=el('back'),soundBtn=el('sound'),img=globe.querySelector('img');
     let state='loading',timer=null,disposed=false,soundOn=!!soundEnabled,portalMusic=null,fadeTimer=0,inGame=false;
@@ -33,13 +33,13 @@
       if(state==='storm')launch();
     }
     function launch(){if(disposed||state!=='storm')return;state='entering';globe.disabled=true;panel.classList.add('is-entering');fadePortalMusic();
-      const finish=()=>{timer=null;if(disposed||!panel.isConnected)return;stopPortalMusic(true);inGame=true;let accepted=false;try{accepted=onEnter(globe,soundOn)===true}catch{};panel.classList.remove('is-entering');state='storm';globe.disabled=false;if(!accepted){inGame=false;startPortalMusic();hint.textContent='NO HEM POGUT ENTRAR. TOCA SA BOLLA DE NEU!';}else hint.textContent='TOCA SA BOLLA DE NEU!';};
+      const finish=()=>{timer=null;if(disposed||!panel.isConnected)return;stopPortalMusic(true);inGame=true;let accepted=false;try{accepted=onEnter(globe,soundOn)===true}catch{};panel.classList.remove('is-entering');state='storm';globe.disabled=false;if(!accepted){inGame=false;startPortalMusic();hint.textContent='NO HEM POGUT ENTRAR. TOCA LA BOLLA DE NEU!';}else hint.textContent='TOCA LA BOLLA DE NEU!';};
       if(matchMedia('(prefers-reduced-motion: reduce)').matches)finish();else timer=setTimeout(finish,1450);
     }
     globe.addEventListener('click',touchGlobe);back.addEventListener('click',()=>{destroy();onBack()});
     soundBtn.addEventListener('click',()=>{soundOn=!soundOn;paintSound();if(soundOn)startPortalMusic();else stopPortalMusic(true)});
-    img.onload=async()=>{try{await img.decode()}catch{if(!disposed){state='failed';hint.textContent='NO HEM POGUT CARREGAR SA BOLLA.';}return}if(disposed)return;state='ready';panel.classList.add('is-loaded');globe.disabled=false;hint.textContent='TOCA SA BOLLA DE NEU!';};
-    img.onerror=()=>{if(disposed)return;state='failed';hint.textContent='NO HEM POGUT CARREGAR SA BOLLA.';};img.src=image;
+    img.onload=async()=>{try{await img.decode()}catch{if(!disposed){state='failed';hint.textContent='NO HEM POGUT CARREGAR LA BOLLA.';}return}if(disposed)return;state='ready';panel.classList.add('is-loaded');globe.disabled=false;hint.textContent='TOCA LA BOLLA DE NEU!';};
+    img.onerror=()=>{if(disposed)return;state='failed';hint.textContent='NO HEM POGUT CARREGAR LA BOLLA.';};img.src=image;
     startPortalMusic();
     return {destroy,setSound:v=>{soundOn=!!v;paintSound();if(soundOn)startPortalMusic();else stopPortalMusic(true)},resumePortal:v=>{inGame=false;soundOn=!!v;paintSound();if(soundOn)startPortalMusic();else stopPortalMusic(true)}};
   };

@@ -3,7 +3,7 @@
 const PADRINA_MISSATGES = Object.freeze([
   {
     "id": "p001",
-    "text": "Petita meva, t'enviï una abraçada tan grossa com sa lluna!",
+    "text": "Petita meva, t'enviï una abraçada tan grossa com la lluna!",
     "pose": "abracada"
   },
   {
@@ -33,12 +33,12 @@ const PADRINA_MISSATGES = Object.freeze([
   },
   {
     "id": "p007",
-    "text": "Vine, que te faré una abraçada de ses grosses!",
+    "text": "Vine, que te faré una abraçada de les grosses!",
     "pose": "abracada"
   },
   {
     "id": "p008",
-    "text": "Ses coses més polides no sempre es poden veure. A vegades se senten dins es cor.",
+    "text": "Les coses més polides no sempre es poden veure. A vegades se senten dins el cor.",
     "pose": "orgull"
   },
   {
@@ -48,12 +48,12 @@ const PADRINA_MISSATGES = Object.freeze([
   },
   {
     "id": "p010",
-    "text": "Si no te surt a sa primera, ho pots tornar a provar.",
+    "text": "Si no te surt a la primera, ho pots tornar a provar.",
     "pose": "tendresa"
   },
   {
     "id": "p011",
-    "text": "Ses flors no creixen totes en un dia.",
+    "text": "Les flors no creixen totes en un dia.",
     "pose": "calma"
   },
   {
@@ -68,17 +68,17 @@ const PADRINA_MISSATGES = Object.freeze([
   },
   {
     "id": "p014",
-    "text": "A vegades, descansar és sa millor manera de continuar.",
+    "text": "A vegades, descansar és la millor manera de continuar.",
     "pose": "somni"
   },
   {
     "id": "p015",
-    "text": "Fins i tot ses padrines necessitam practicar!",
+    "text": "Fins i tot les padrines necessitam practicar!",
     "pose": "rialla"
   },
   {
     "id": "p016",
-    "text": "Ses coses difícils poden tornar més fàcils amb es temps.",
+    "text": "Les coses difícils poden tornar més fàcils amb el temps.",
     "pose": "calma"
   },
   {
@@ -88,7 +88,7 @@ const PADRINA_MISSATGES = Object.freeze([
   },
   {
     "id": "p018",
-    "text": "Mira bé es racons petits. Hi pot haver grans sorpreses!",
+    "text": "Mira bé els racons petits. Hi pot haver grans sorpreses!",
     "pose": "ulleres"
   },
   {
@@ -113,7 +113,7 @@ const PADRINA_MISSATGES = Object.freeze([
   },
   {
     "id": "p023",
-    "text": "Es món és molt més gran del que pareix.",
+    "text": "El món és molt més gran del que pareix.",
     "pose": "sorpresa"
   },
   {
@@ -123,12 +123,12 @@ const PADRINA_MISSATGES = Object.freeze([
   },
   {
     "id": "p025",
-    "text": "Qui ha dit que ses muntanyes no poden ser de color lila?",
+    "text": "Qui ha dit que les muntanyes no poden ser de color lila?",
     "pose": "complicitat"
   },
   {
     "id": "p026",
-    "text": "Tancant es ulls, pots arribar a llocs meravellosos.",
+    "text": "Tancant els ulls, pots arribar a llocs meravellosos.",
     "pose": "somni"
   },
   {
@@ -143,12 +143,12 @@ const PADRINA_MISSATGES = Object.freeze([
   },
   {
     "id": "p029",
-    "text": "Què passaria si ses papallones duguessin sabates?",
+    "text": "Què passaria si les papallones duguessin sabates?",
     "pose": "entremaliada"
   },
   {
     "id": "p030",
-    "text": "Ses coses més originals comencen amb un «I si...?».",
+    "text": "Les coses més originals comencen amb un «I si...?».",
     "pose": "curiositat"
   },
   {
@@ -158,7 +158,7 @@ const PADRINA_MISSATGES = Object.freeze([
   },
   {
     "id": "p032",
-    "text": "No fa falta que es teu dibuix sigui perfecte. Ha de ser teu.",
+    "text": "No fa falta que el teu dibuix sigui perfecte. Ha de ser teu.",
     "pose": "orgull"
   },
   {
@@ -178,7 +178,7 @@ const PADRINA_MISSATGES = Object.freeze([
   },
   {
     "id": "p036",
-    "text": "No has de ser sa millor per passar-t'ho bé.",
+    "text": "No has de ser la millor per passar-t'ho bé.",
     "pose": "complicitat"
   },
   {
@@ -218,7 +218,7 @@ const PADRINA_MISSATGES = Object.freeze([
   },
   {
     "id": "p044",
-    "text": "Si estàs trista, no has d'amagar ses llàgrimes.",
+    "text": "Si estàs trista, no has d'amagar les llàgrimes.",
     "pose": "consol"
   },
   {
@@ -233,7 +233,7 @@ const PADRINA_MISSATGES = Object.freeze([
   },
   {
     "id": "p047",
-    "text": "Pren-te es temps que necessitis.",
+    "text": "Pren-te el temps que necessitis.",
     "pose": "paciencia"
   },
   {
@@ -243,17 +243,17 @@ const PADRINA_MISSATGES = Object.freeze([
   },
   {
     "id": "p049",
-    "text": "Un petit gest pot alegrar es dia a qualcú.",
+    "text": "Un petit gest pot alegrar el dia a qualcú.",
     "pose": "tendresa"
   },
   {
     "id": "p050",
-    "text": "És ben polit compartir ses coses que ens fan riure.",
+    "text": "És ben polit compartir les coses que ens fan riure.",
     "pose": "rialla"
   },
   {
     "id": "p051",
-    "text": "Es millors amics no han de ser tots iguals.",
+    "text": "Els millors amics no han de ser tots iguals.",
     "pose": "pensativa"
   },
   {
@@ -283,7 +283,7 @@ const PADRINA_MISSATGES = Object.freeze([
   },
   {
     "id": "p057",
-    "text": "Ui! On he deixat ses ulleres? Ah! Les duc posades!",
+    "text": "Ui! On he deixat les ulleres? Ah! Les duc posades!",
     "pose": "ulleres"
   },
   {
@@ -293,7 +293,7 @@ const PADRINA_MISSATGES = Object.freeze([
   },
   {
     "id": "p059",
-    "text": "Crec que sa meva vareta avui té son.",
+    "text": "Crec que la meva vareta avui té son.",
     "pose": "entremaliada"
   },
   {
@@ -308,12 +308,12 @@ const PADRINA_MISSATGES = Object.freeze([
   },
   {
     "id": "p062",
-    "text": "Què fa una padrina sense ulleres? Cercar ses ulleres!",
+    "text": "Què fa una padrina sense ulleres? Cercar les ulleres!",
     "pose": "ulleres"
   },
   {
     "id": "p063",
-    "text": "He perdut una estrella... No serà dins sa meva bossa?",
+    "text": "He perdut una estrella... No serà dins la meva bossa?",
     "pose": "sorpresa"
   },
   {
@@ -323,7 +323,7 @@ const PADRINA_MISSATGES = Object.freeze([
   },
   {
     "id": "p065",
-    "text": "Guarda ses coses que te fan somriure.",
+    "text": "Guarda les coses que te fan somriure.",
     "pose": "emocionada"
   },
   {
@@ -333,17 +333,17 @@ const PADRINA_MISSATGES = Object.freeze([
   },
   {
     "id": "p067",
-    "text": "No tots es tresors són d'or.",
+    "text": "No tots els tresors són d'or.",
     "pose": "secret"
   },
   {
     "id": "p068",
-    "text": "M'agraden ses històries que inventes.",
+    "text": "M'agraden les històries que inventes.",
     "pose": "escolta"
   },
   {
     "id": "p069",
-    "text": "A vegades, es millors moments són es més senzills.",
+    "text": "A vegades, els millors moments són els més senzills.",
     "pose": "calma"
   },
   {
@@ -353,7 +353,7 @@ const PADRINA_MISSATGES = Object.freeze([
   },
   {
     "id": "p071",
-    "text": "Ses coses petites també mereixen un lloc dins es teus records.",
+    "text": "Les coses petites també mereixen un lloc dins els teus records.",
     "pose": "orgull"
   },
   {
@@ -363,7 +363,7 @@ const PADRINA_MISSATGES = Object.freeze([
   },
   {
     "id": "p073",
-    "text": "Es bosc amaga més secrets dels que t'imagines.",
+    "text": "El bosc amaga més secrets dels que t'imagines.",
     "pose": "secret"
   },
   {
@@ -373,12 +373,12 @@ const PADRINA_MISSATGES = Object.freeze([
   },
   {
     "id": "p075",
-    "text": "Has anat a veure es teu conill?",
+    "text": "Has anat a veure el teu conill?",
     "pose": "curiositat"
   },
   {
     "id": "p076",
-    "text": "Dins es castell hi ha màgies que encara no coneixes.",
+    "text": "Dins el castell hi ha màgies que encara no coneixes.",
     "pose": "secret"
   },
   {
@@ -388,22 +388,22 @@ const PADRINA_MISSATGES = Object.freeze([
   },
   {
     "id": "p078",
-    "text": "Es Pont dels Enigmes està ple de sorpreses.",
+    "text": "El Pont dels Enigmes està ple de sorpreses.",
     "pose": "sorpresa"
   },
   {
     "id": "p079",
-    "text": "Fins i tot ses criatures més petites poden viure grans aventures.",
+    "text": "Fins i tot les criatures més petites poden viure grans aventures.",
     "pose": "emocionada"
   },
   {
     "id": "p080",
-    "text": "Records, històries, amics i aventures... Aquesta és sa màgia des nostre univers.",
+    "text": "Records, històries, amics i aventures... Aquesta és la màgia del nostre univers.",
     "pose": "magia"
   },
   {
     "id": "p081",
-    "text": "Mira, he fet un cor amb ses mans. Hi caps tu tota sencera!",
+    "text": "Mira, he fet un cor amb les mans. Hi caps tu tota sencera!",
     "pose": "cor"
   },
   {
@@ -413,12 +413,12 @@ const PADRINA_MISSATGES = Object.freeze([
   },
   {
     "id": "p083",
-    "text": "Conta-m'ho des del principi, que jo tenc tot es capvespre.",
+    "text": "Conta-m'ho des del principi, que jo tenc tot el capvespre.",
     "pose": "escolta"
   },
   {
     "id": "p084",
-    "text": "Si tu dius «un conte més», jo ja tenc es llibre obert.",
+    "text": "Si tu dius «un conte més», jo ja tenc el llibre obert.",
     "pose": "complicitat"
   },
   {
@@ -443,12 +443,12 @@ const PADRINA_MISSATGES = Object.freeze([
   },
   {
     "id": "p089",
-    "text": "T'esper aquí mateix, petitona. Acaba de fermar-te ses sabates.",
+    "text": "T'esper aquí mateix, petitona. Acaba de fermar-te les sabates.",
     "pose": "paciencia"
   },
   {
     "id": "p090",
-    "text": "M'he posat ses ulleres per veure millor es teu somriure.",
+    "text": "M'he posat les ulleres per veure millor el teu somriure.",
     "pose": "ulleres"
   },
   {
@@ -458,12 +458,12 @@ const PADRINA_MISSATGES = Object.freeze([
   },
   {
     "id": "p092",
-    "text": "I si avui inventam un conte on sa padrina fa de drac?",
+    "text": "I si avui inventam un conte on la padrina fa de drac?",
     "pose": "idea"
   },
   {
     "id": "p093",
-    "text": "Psst! En Rosset ha deixat una petjada dins es meu llibre.",
+    "text": "Psst! En Rosset ha deixat una petjada dins el meu llibre.",
     "pose": "secret"
   },
   {
@@ -473,12 +473,12 @@ const PADRINA_MISSATGES = Object.freeze([
   },
   {
     "id": "p095",
-    "text": "Una besada a cada galta… i una de propina damunt es nas!",
+    "text": "Una besada a cada galta… i una de propina damunt el nas!",
     "pose": "besada"
   },
   {
     "id": "p096",
-    "text": "Si poguessis dur una estrella dins sa butxaca, on la duries?",
+    "text": "Si poguessis dur una estrella dins la butxaca, on la duries?",
     "pose": "curiositat"
   },
   {
@@ -493,12 +493,12 @@ const PADRINA_MISSATGES = Object.freeze([
   },
   {
     "id": "p099",
-    "text": "Quina ha estat sa cosa més divertida d'avui? Som tota orelles!",
+    "text": "Quina ha estat la cosa més divertida d'avui? Som tota orelles!",
     "pose": "escolta"
   },
   {
     "id": "p100",
-    "text": "Ses mans fan un coret petit. Saps quant t'estim? Obre bé es braços!",
+    "text": "Les mans fan un coret petit. Saps quant t'estim? Obre bé els braços!",
     "pose": "cor"
   }
 ].map(Object.freeze));

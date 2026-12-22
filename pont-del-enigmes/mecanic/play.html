@@ -41,7 +41,7 @@
  <g id="transGearA"><image href="engranatge.webp" x="-21" y="-21" width="42" height="42"/></g><g transform="translate(31 0)"><g id="transGearB"><image href="engranatge.webp" x="-15" y="-15" width="30" height="30"/></g></g>
 </g>
 <!-- The crank's handle and wheel rotate independently of its fixed base. -->
-<g id="station" transform="translate(463 537)" class="clickable hot" tabindex="0" role="button" aria-label="Gira sa manivela">
+<g id="station" transform="translate(463 537)" class="clickable hot" tabindex="0" role="button" aria-label="Gira la manivela">
  <ellipse cx="2" cy="21" rx="47" ry="23" fill="#30241b" opacity=".40"/>
  <path d="M-39 -14Q-41 -27 -22 -32Q3 -41 27 -29Q43 -24 42 -10L42 15Q37 32 4 35Q-27 35 -40 19Z" fill="url(#stoneSide)" stroke="#725130" stroke-width="1.5"/>
  <path d="M-39 -14Q-41 -27 -22 -32Q3 -41 27 -29Q43 -24 42 -10L42 15Q37 32 4 35Q-27 35 -40 19Z" fill="url(#stoneShade)"/>
@@ -82,11 +82,11 @@
 <g id="effects" pointer-events="none"/>
 </svg><div id="tip" class="tip" hidden></div></div>
 <footer><span id="status" class="sr-only" role="status"></span><div class="narrative-slot"><div id="mission" class="mission" aria-live="polite"><span id="mission-text"></span><button id="mission-continue" class="mission-continue" hidden aria-label="Continua"><img class="pont-icon" src="../assets/ui-icon-play.svg" alt=""></button></div><div id="secondary" class="mission mission-lila" hidden></div></div><button id="retry" class="secondary"><img class="pont-icon" src="../assets/ui-icon-repetir.svg" alt="">REPETIR</button></footer>
-<div id="intro" class="overlay"><div class="panel"><img src="tinet-model.webp" alt=""><h2>EL LABERINT MECÀNIC</h2><p>NA MELI ÉS A S’ALTRE COSTAT.<br>AJUDA EN TINET A OBRIR SA COMPORTA!</p><p style="font-size:.86em">PER FER FUNCIONAR UNA MÀQUINA, POSA ES RATOLET DINS ES CERCLE BLANC.</p><button id="start">COMENÇAM! →</button></div></div>
-<div id="win" class="overlay" hidden><div class="panel"><div><img src="tinet-model.webp" alt=""><img src="meli-model.webp" alt=""></div><h2>JA SOM JUNTS!</h2><p>HAS FET FUNCIONAR SA MÀQUINA!</p><div class="actions"><button id="again">TORNAM A JUGAR</button><button id="finish" class="secondary">TORNAR</button></div></div></div>
+<div id="intro" class="overlay"><div class="panel"><img src="tinet-model.webp" alt=""><h2>EL LABERINT MECÀNIC</h2><p>NA MELI ÉS A L’ALTRE COSTAT.<br>AJUDA EN TINET A OBRIR LA COMPORTA!</p><p style="font-size:.86em">PER FER FUNCIONAR UNA MÀQUINA, POSA EL RATOLET DINS EL CERCLE BLANC.</p><button id="start">COMENÇAM! →</button></div></div>
+<div id="win" class="overlay" hidden><div class="panel"><div><img src="tinet-model.webp" alt=""><img src="meli-model.webp" alt=""></div><h2>JA SOM JUNTS!</h2><p>HAS FET FUNCIONAR LA MÀQUINA!</p><div class="actions"><button id="again">TORNAM A JUGAR</button><button id="finish" class="secondary">TORNAR</button></div></div></div>
 <section id="reunion" hidden aria-label="Trobada d’en Tinet i na Meli"><div class="reunion-light"></div><img id="salutacio" class="reunion-pose" src="../comu/tinet-meli-salutacio.webp" alt="En Tinet i na Meli se saluden" hidden><img id="regal-flor" class="reunion-pose" src="../comu/tinet-meli-regal-flor.webp" alt="En Tinet regala una flor a na Meli" hidden><img id="abracada" class="reunion-pose" src="../comu/tinet-meli-abracada.webp" alt="En Tinet i na Meli s’abracen" hidden><img id="celebracio" class="reunion-pose" src="../comu/tinet-meli-celebracio.webp" alt="En Tinet i na Meli celebren" hidden></section><div id="leave" class="overlay" hidden><div class="panel"><h2>EL LABERINT ENCANTAT</h2><p>EL LABERINT MECÀNIC</p><button id="resume">TORNAM-HI! →</button><p class="muted">PROTOTIP PONT02C-R5</p></div></div>
 </section></main><script src="engine.js"></script><script>UIPont={};</script><script src="../js/ui-pont-kit.js?v=lot04r2"></script><script>UIPont.mount({wireFullscreen:true});</script><script src="../comu/story.js"></script><script src="game.js"></script><script src="../comu/motion.js"></script><script>
-document.getElementById('back').addEventListener('click',e=>{e.stopImmediatePropagation();location.href='../aventures.html?v=fix02-musica01-nav01r2-lot04r2#jocs'},true);
-const fin=document.getElementById('finish');if(fin)fin.addEventListener('click',e=>{e.stopImmediatePropagation();location.href='../aventures.html?v=fix02-musica01-nav01r2-lot04r2#jocs'},true);
+document.getElementById('back').addEventListener('click',e=>{e.stopImmediatePropagation();location.href='../aventures.html?v=fix02-musica01-nav01r2-lot04r2-llengua01#jocs'},true);
+const fin=document.getElementById('finish');if(fin)fin.addEventListener('click',e=>{e.stopImmediatePropagation();location.href='../aventures.html?v=fix02-musica01-nav01r2-lot04r2-llengua01#jocs'},true);
 document.getElementById('back').addEventListener('click',()=>{try{window.parent?.postMessage('nostre-pont-game-tornar','*')}catch(err){}},{capture:false});
 </script></body></html>

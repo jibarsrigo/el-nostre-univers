@@ -27,10 +27,10 @@
     disposeFrame(s);
     s.panel.hidden = false;
     s.retry.hidden = true;
-    s.status.textContent = 'SA MÀGIA JA ARRIBA...';
+    s.status.textContent = 'LA MÀGIA JA ARRIBA...';
     const frame = document.createElement('iframe');
-    frame.title = 'SA PLOMA MÀGICA';
-    frame.src = 'ploma-magica/index.html?v=ploma01-nav01r2';
+    frame.title = 'LA PLOMA MÀGICA';
+    frame.src = 'ploma-magica/index.html?v=ploma01-nav01r2-llengua01';
     frame.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden;';
     frame.inert = true;
     s.frame = frame;
@@ -38,7 +38,7 @@
     const fail = () => {
       if (!alive()) return;
       disposeFrame(s);
-      s.status.textContent = "NO S'HA POGUT OBRIR ES LLIBRE.";
+      s.status.textContent = "NO S'HA POGUT OBRIR EL LLIBRE.";
       s.retry.hidden = false;
       s.retry.focus({preventScroll:true});
     };
@@ -65,7 +65,7 @@
     overlay.id = 'nostre-ploma-overlay';
     overlay.setAttribute('role','dialog');
     overlay.setAttribute('aria-modal','true');
-    overlay.setAttribute('aria-label','Sa ploma màgica');
+    overlay.setAttribute('aria-label','La ploma màgica');
     overlay.style.cssText = 'position:fixed;inset:0;z-index:2147483640;background:#372545;overflow:hidden;';
     const panel = document.createElement('div');
     panel.style.cssText = 'position:absolute;inset:0;text-align:center;padding:20vh 20px 20px;color:#ffe9af;';
@@ -97,11 +97,11 @@
     };
     const hit = make('circle', {
       id:entryId, class:'hit', role:'button', tabindex:'0',
-      'aria-label':'SA PLOMA MÀGICA', fill:'transparent',
+      'aria-label':'LA PLOMA MÀGICA', fill:'transparent',
       'pointer-events':'all',
       cx:'1592',cy:'631',r:'20'
     });
-    const title = make('title',{}); title.textContent='SA PLOMA MÀGICA'; hit.append(title);
+    const title = make('title',{}); title.textContent='LA PLOMA MÀGICA'; hit.append(title);
     hit.addEventListener('click',open);
     hit.addEventListener('keydown',e=>{
       if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)open();}

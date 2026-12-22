@@ -57,7 +57,7 @@
     const wait = document.createElement('p');
     wait.className = 'tel-caption tel-porta-wait';
     wait.setAttribute('role', 'status');
-    wait.textContent = 'SA MÀGIA JA ARRIBA...';
+    wait.textContent = 'LA MÀGIA JA ARRIBA...';
     wait.hidden = true;
     document.body.append(wait);
     sess.portalWait = wait;
@@ -239,7 +239,7 @@
     previousInert = app.inert;
     const el = document.createElement('iframe');
     el.title = 'EL CASTELL DE LA MÀGIA';
-    el.src = 'castell/index.html?v=encanteris14porta02fix01-nav01r2-llibre07-castellpistes01-niu44-escala01' + (bookWorld ? '&entrada=llibre' : '');
+    el.src = 'castell/index.html?v=encanteris14porta02fix01-nav01r2-llibre07-castellpistes01-niu44-escala01-llengua01' + (bookWorld ? '&entrada=llibre' : '');
     el.setAttribute('allowfullscreen', '');
     el.setAttribute('allow', 'fullscreen');
     el.style.cssText =

@@ -134,8 +134,8 @@ customElements.define('enu-ambient-torre', class extends HTMLElement {
       try { sound(kind); } catch { stopAudio(); }
     }
     for (const [kind,label,cx,cy,rx,ry] of [
-      ['blue','Fes bombolles en es flascó blau',153,233,38,53],
-      ['violet','Desperta es flascó violeta',245,240,37,48]
+      ['blue','Fes bombolles en el flascó blau',153,233,38,53],
+      ['violet','Desperta el flascó violeta',245,240,37,48]
     ]) {
       const button = add(flaskControls,'ellipse',{cx,cy,rx,ry,role:'button',tabindex:0,
         'aria-label':label,'data-torre-flask':kind});

@@ -50,7 +50,7 @@
     s.fail = reason=>{
       if(active!==s || s.failed) return;
       s.failed=true; clearTimeout(s.timer); frame.remove();
-      text.textContent='NO HEM POGUT CARREGAR SA CASA. TORNA-HO A PROVAR.';
+      text.textContent='NO HEM POGUT CARREGAR LA CASA. TORNA-HO A PROVAR.';
       back.focus({preventScroll:true});
       s.app.dispatchEvent(new CustomEvent('nostre-nadal-unavailable',{detail:reason}));
     };

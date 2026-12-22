@@ -53,7 +53,7 @@ const LX_VIEW_DIALOGUE = {
   'verd-foradada': {
     phases: [
       { line: "QUI S'HA MENJAT LA FULLA?" },
-      { line: 'PITJA DAMUNT SA FULLA!', play: true },
+      { line: 'PITJA DAMUNT LA FULLA!', play: true },
     ],
   },
   'verd-eruga': { line: 'UNA ERUGA!' },
@@ -61,7 +61,7 @@ const LX_VIEW_DIALOGUE = {
     phases: [{ line: 'SOM AMICS!' }, { line: 'PODEM COMPARTIR!' }],
   },
   peix: {
-    phases: [{ line: 'OH! LA MEVA PEDRETA!' }, { line: 'PITJA SA BOMBOLLA!', play: true }],
+    phases: [{ line: 'OH! LA MEVA PEDRETA!' }, { line: 'PITJA LA BOMBOLLA!', play: true }],
   },
   'peix-plop': { line: 'PLOP!' },
   'peix-pedreta': {

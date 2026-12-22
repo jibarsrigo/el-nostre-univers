@@ -815,7 +815,7 @@ const enamel=[['#052c48','#066579','#19a6ac','#b6fff0','#50ecde'],['#47204d','#8
 const pals=[[8,54,608,516],[686,0,532,580],[10,687,600,528],[711,604,514,612]];
 let nb=[0,0],trip=null,party=null,returnRoom='puzzle',pLast=0,glowAt=-1e5,guideAt=-1e5;
 let idleSide=0,focusedTile=false,guessed=false,afterMove=-1e5,pLastTap=-1e5;
-const shownP=()=>nb; // El comptador només avança quan ha aterrat es graó.
+const shownP=()=>nb; // El comptador només avança quan ha aterrat el graó.
 const nTotal=()=>shownP()[0]+shownP()[1],sideDir=i=>i?-1:1,twX=i=>framesX[i],tint=(i,j)=>enamel[i][j];
 function pal(n,x,y,h,s=1,angle=0,alpha=1){
  const q=pals[n], w=q[2]*h/q[3];c.save();c.globalAlpha*=bounded(alpha);

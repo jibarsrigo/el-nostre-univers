@@ -17,15 +17,15 @@ customElements.define('enu-ambient-taller', class extends HTMLElement {
     controls.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
     this.append(canvas,controls);
     const targets = [
-      ['wool-purple','M1411 685 C1403 634 1446 593 1497 594 C1553 595 1581 632 1581 663 C1554 667 1511 677 1493 728 C1462 735 1429 720 1411 685Z','Fes rodolar es cabdell violeta'],
-      ['wool-blue','M1494 733 C1502 688 1541 660 1580 662 C1630 665 1650 701 1647 752 C1608 757 1541 751 1494 733Z','Fes rodolar es cabdell blau'],
-      ['scissors','M551 757 Q566 735 613 744 L731 727 748 724 745 745 683 782 Q670 833 614 825 Q584 827 573 802 Q546 804 544 783Z','Fes anar ses tisores'],
+      ['wool-purple','M1411 685 C1403 634 1446 593 1497 594 C1553 595 1581 632 1581 663 C1554 667 1511 677 1493 728 C1462 735 1429 720 1411 685Z','Fes rodolar el cabdell violeta'],
+      ['wool-blue','M1494 733 C1502 688 1541 660 1580 662 C1630 665 1650 701 1647 752 C1608 757 1541 751 1494 733Z','Fes rodolar el cabdell blau'],
+      ['scissors','M551 757 Q566 735 613 744 L731 727 748 724 745 745 683 782 Q670 833 614 825 Q584 827 573 802 Q546 804 544 783Z','Fes anar les tisores'],
       ['paint-yellow','M363 674 Q395 665 429 672 L438 753 Q408 773 361 759Z','Fes botar una gota groga'],
       ['paint-blue','M432 649 Q454 643 476 654 L489 747 450 757 442 710Z','Fes botar una gota blava'],
       ['paint-pink','M491 661 Q539 655 569 676 L573 742 Q546 774 487 755Z','Fes botar una gota rosa'],
-      ['flower','M235 429 L233 382 Q280 363 334 380 L319 485 248 484Z','Mou ses fulles de sa finestra'],
-      ['doll','M1435 410 Q1416 362 1455 331 L1442 310 Q1478 300 1512 324 Q1552 303 1589 330 Q1620 363 1589 421 L1454 432Z','Saluda es peluix'],
-      ['table','M585 701 L743 699 742 723 607 739 582 728Z M798 722 L865 719 882 743 838 758 800 749Z M760 833 L1045 823 1137 830 1100 860 845 866 760 852Z M1273 750 L1312 748 1365 775 1332 801 1262 813 1235 786Z','Fes aparèixer confeti damunt sa taula']
+      ['flower','M235 429 L233 382 Q280 363 334 380 L319 485 248 484Z','Mou les fulles de la finestra'],
+      ['doll','M1435 410 Q1416 362 1455 331 L1442 310 Q1478 300 1512 324 Q1552 303 1589 330 Q1620 363 1589 421 L1454 432Z','Saluda el peluix'],
+      ['table','M585 701 L743 699 742 723 607 739 582 728Z M798 722 L865 719 882 743 838 758 800 749Z M760 833 L1045 823 1137 830 1100 860 845 866 760 852Z M1273 750 L1312 748 1365 775 1332 801 1262 813 1235 786Z','Fes aparèixer confeti damunt la taula']
     ];
     const paths = new Map(), started = new Map();
     const clamp = x => Math.max(0,Math.min(1,x));

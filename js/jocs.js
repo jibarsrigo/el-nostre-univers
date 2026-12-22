@@ -267,7 +267,7 @@ function jocsPocioScene(){
   const drops=mixing?recipe.map(o=>`<img class="pocio-drop" src="${strip(o.img)}" alt="">`).join(''):'';
   const cal=d.caldero?`<div class="pocio-brew"><img class="pocio-caldero" src="${strip(d.caldero)}" alt="Calderó">${drops}</div>`:'';
   const freshIds=d.ingredients.filter(o=>sel.length===1&&o.id!==sel[0]&&!pocioBook.has(pocioKey(sel[0],o.id))).map(o=>o.id);
-  const tip=sel.length!==1?hint:freshIds.length?'✦ MESCLA NOVA · '+hint:'JA HAS PROVAT TOTES SES MESCLES AMB AQUEST INGREDIENT.';
+  const tip=sel.length!==1?hint:freshIds.length?'✦ MESCLA NOVA · '+hint:'JA HAS PROVAT TOTES LES MESCLES AMB AQUEST INGREDIENT.';
   const ings=d.ingredients.map(ing=>{const on=sel.includes(ing.id);
    const fresh=freshIds.includes(ing.id);
    return `<button type="button" class="pocio-ing ${on?'chosen':''}" data-pocio-ing="${ing.id}" aria-pressed="${on}" ${mixing?'disabled':''}>${fresh?'<span class="pocio-new" aria-label="Mescla nova">✦</span>':''}<img src="${strip(ing.img)}" alt=""><span>${strip(ing.nom)}</span></button>`}).join('');

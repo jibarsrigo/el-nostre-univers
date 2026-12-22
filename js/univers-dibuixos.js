@@ -16,8 +16,8 @@ const UniversDibuixos = (() => {
  function isDrawing(d){return d?.kind==='drawing'&&typeof d.id==='string'&&/^[a-zA-Z0-9-]{1,115}$/.test(d.id)&&typeof d.name==='string'&&d.name.length<=120&&typeof d.image==='string'&&d.image.length<=5_000_000&&/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(d.image);}
  const eq=(a,b)=>a?.id===b.id&&a?.kind==='drawing'&&a.name===b.name&&a.image===b.image;
  function parse(raw){
-  if(typeof raw!=='string'||raw.length>maxBytes)fail('ES FITXER ÉS MASSA GROS.');
-  let x;try{x=JSON.parse(raw)}catch{fail('ES FITXER NO ÉS VÀLID.')}
+  if(typeof raw!=='string'||raw.length>maxBytes)fail('EL FITXER ÉS MASSA GROS.');
+  let x;try{x=JSON.parse(raw)}catch{fail('EL FITXER NO ÉS VÀLID.')}
   if(x?.format!==format||x.version!==1||!Number.isSafeInteger(x.revision)||x.revision<0||!Array.isArray(x.drawings)||x.drawings.length>1000||!x.drawings.every(isDrawing)||new Set(x.drawings.map(d=>d.id)).size!==x.drawings.length)fail('NO ÉS UN FITXER VÀLID DE DIBUIXOS.');
   x.drawings=x.drawings.map(({kind,id,name,image})=>({kind,id,name,image}));return x;
  }
@@ -29,13 +29,13 @@ const UniversDibuixos = (() => {
  }
  function notifyChange(){window.dispatchEvent(new Event('univers-dibuixos-canvi'));}
  async function read(h){
-  const f=await h.getFile();if(f.size>maxBytes)fail('ES FITXER ÉS MASSA GROS.');return f.text();
+  const f=await h.getFile();if(f.size>maxBytes)fail('EL FITXER ÉS MASSA GROS.');return f.text();
  }
  async function write(h,raw){
-  if(new Blob([raw]).size>maxBytes)fail('ES FITXER ÉS MASSA GROS.');
+  if(new Blob([raw]).size>maxBytes)fail('EL FITXER ÉS MASSA GROS.');
   const w=await h.createWritable();
   try{await w.write(raw);await w.close();}catch(e){try{await w.abort()}catch{}throw e;}
-  if(await read(h)!==raw)fail('NO S’HA POGUT COMPROVAR ES DESAT.');
+  if(await read(h)!==raw)fail('NO S’HA POGUT COMPROVAR EL DESAT.');
  }
  async function bound(h,raw,persist){
   const next=parse(raw),allow=(await h.queryPermission({mode:'readwrite'}))==='granted';
@@ -47,7 +47,7 @@ const UniversDibuixos = (() => {
   handle=h;record=next;last=raw;writable=allow;enabled=true;notifyChange();
  }
  async function once(fn){
-  if(busy)fail('ESPERA QUE ACABI ES DESAT.');
+  if(busy)fail('ESPERA QUE ACABI EL DESAT.');
   busy=true;try{return await fn();}finally{busy=false;}
  }
  const locked=fn=>navigator.locks?navigator.locks.request(db,fn):fn();
@@ -58,25 +58,25 @@ const UniversDibuixos = (() => {
  });
  async function create(seedReader){
   if(!supported())fail('OBRE EL NOSTRE UNIVERS EN CHROME PER ENLLAÇAR UN FITXER.');
-  if(active())fail('ES FITXER JA ESTÀ ACTIVAT. RECUPERA ES MATEIX FITXER.');
+  if(active())fail('EL FITXER JA ESTÀ ACTIVAT. RECUPERA EL MATEIX FITXER.');
   return once(async()=>{
    const folder=await showDirectoryPicker({mode:'readwrite',id:'univers-dibuixos'});
    return locked(async()=>{
-    if(localStorage.getItem(flag)==='1')fail('ES FITXER JA ESTÀ ACTIVAT.');
+    if(localStorage.getItem(flag)==='1')fail('EL FITXER JA ESTÀ ACTIVAT.');
     const seed=seedReader();
     if(!Array.isArray(seed)||!seed.every(isDrawing))fail('HI HA UN DIBUIX ANTIC QUE NO ES POT COPIAR AMB SEGURETAT.');
     const raw=JSON.stringify({format,version:1,revision:0,drawings:seed});parse(raw);
-    if(new Blob([raw]).size>maxBytes)fail('ES FITXER ÉS MASSA GROS.');
-    try{await folder.getFileHandle(filename);fail('JA HI HA UN FITXER DE DIBUIXOS. TRIA «RECUPERA ES FITXER».');}catch(e){if(e.name!=='NotFoundError')throw e;}
+    if(new Blob([raw]).size>maxBytes)fail('EL FITXER ÉS MASSA GROS.');
+    try{await folder.getFileHandle(filename);fail('JA HI HA UN FITXER DE DIBUIXOS. TRIA «RECUPERA EL FITXER».');}catch(e){if(e.name!=='NotFoundError')throw e;}
     const h=await folder.getFileHandle(filename,{create:true});
     await write(h,raw);
-    if(JSON.stringify(seedReader())!==JSON.stringify(seed))fail('ELS DIBUIXOS HAN CANVIAT EN UNA ALTRA PESTANYA. NO S’HA ACTIVAT ES FITXER.');
+    if(JSON.stringify(seedReader())!==JSON.stringify(seed))fail('ELS DIBUIXOS HAN CANVIAT EN UNA ALTRA PESTANYA. NO S’HA ACTIVAT EL FITXER.');
     await bound(h,raw,true);
    });
   });
  }
  async function open(seedReader){
-  if(!supported())fail('OBRE EL NOSTRE UNIVERS EN CHROME PER RECUPERAR ES FITXER.');
+  if(!supported())fail('OBRE EL NOSTRE UNIVERS EN CHROME PER RECUPERAR EL FITXER.');
   return once(async()=>{
    const [h]=await showOpenFilePicker({id:'univers-dibuixos',multiple:false,types:[{description:'Dibuixos d’El Nostre Univers',accept:{'application/json':['.json']}}]});
    if(!h)return;
@@ -105,7 +105,7 @@ const UniversDibuixos = (() => {
     writable=false;
     fail('El fitxer ja no és accessible. Recupera’l o torna a donar permís. El dibuix continua obert.');
    }
-   if(current!==last){writable=false;fail('ES FITXER HA CANVIAT. RECUPERA’L ABANS DE CONTINUAR.');}
+   if(current!==last){writable=false;fail('EL FITXER HA CANVIAT. RECUPERA’L ABANS DE CONTINUAR.');}
    const drawings=fn(record.drawings.slice());if(!drawings)return;
    const next={format,version:1,revision:record.revision+1,drawings},raw=JSON.stringify(next);parse(raw);
    try{await write(handle,raw);}catch{writable=false;fail('No s’ha pogut confirmar el canvi al fitxer. Recupera’l abans de continuar.');}
@@ -113,7 +113,7 @@ const UniversDibuixos = (() => {
   }));
  }
  function save(d){
-  if(!isDrawing(d))fail('NO S’HA POGUT VALIDAR ES DIBUIX.');
+  if(!isDrawing(d))fail('NO S’HA POGUT VALIDAR EL DIBUIX.');
   return mutate(all=>{const before=all.find(x=>x.id===d.id);if(before){if(eq(before,d))return null;fail('JA HI HA UN DIBUIX DIFERENT AMB AQUEST NOM INTERN.');}return [...all,d];});
  }
  function remove(id){return mutate(all=>all.some(d=>d.id===id)?all.filter(d=>d.id!==id):null);}

@@ -12,15 +12,15 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M388 151 C396 70 447 18 468 46 Q486 84 431 177",
-        "I S’ALTRA ORELLA."
+        "I L’ALTRA ORELLA."
       ],
       [
         "M360 156 Q374 147 388 151 C437 156 477 195 469 241 C459 291 370 303 323 269 C283 242 287 203 318 182",
-        "FES ES CAP AMB SES GALTES."
+        "FES EL CAP AMB LES GALTES."
       ],
       [
         "M432 283 C498 274 563 328 547 390 Q535 428 442 426 L361 426 Q322 419 337 388 Q344 365 366 361 Q338 329 352 286",
-        "DIBUIXA ES COS ASSEGUT."
+        "DIBUIXA EL COS ASSEGUT."
       ],
       [
         "M547 370 C595 339 624 387 589 409 Q573 423 546 407",
@@ -40,7 +40,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M409 209 Q419 195 429 209",
-        "I S’ALTRE ULL."
+        "I L’ALTRE ULL."
       ],
       [
         "M367 229 Q384 222 396 229 L382 242 Z",
@@ -48,11 +48,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M382 242 Q380 261 358 251",
-        "SA BOQUETA."
+        "LA BOQUETA."
       ],
       [
         "M382 242 Q388 261 406 251",
-        "ACABA ES SOMRIURE."
+        "ACABA EL SOMRIURE."
       ]
     ]
   },
@@ -63,11 +63,11 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M300 183 L287 76 Q290 65 303 74 L370 130 Q401 118 433 130 L501 74 Q513 67 514 80 L498 184 C542 243 490 285 402 285 C317 285 265 243 300 183",
-        "FES ES CAP I SES ORELLES."
+        "FES EL CAP I LES ORELLES."
       ],
       [
         "M355 280 C302 336 323 427 400 427 H479 Q511 425 507 399 Q503 373 472 368 C473 326 449 295 432 283",
-        "ES COS ASSEGUT."
+        "EL COS ASSEGUT."
       ],
       [
         "M475 400 C605 423 625 294 562 291 C536 290 526 317 551 323 Q584 340 531 380",
@@ -79,7 +79,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M420 292 Q440 350 426 407",
-        "I S’ALTRA POTA."
+        "I L’ALTRA POTA."
       ],
       [
         "M326 203 Q340 182 358 201",
@@ -87,11 +87,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M442 201 Q460 182 475 203",
-        "I S’ALTRE."
+        "I L’ALTRE."
       ],
       [
         "M386 221 Q400 213 414 221 L400 234 Z",
-        "ES NAS."
+        "EL NAS."
       ],
       [
         "M400 234 Q391 253 375 242",
@@ -99,7 +99,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M400 234 Q409 253 425 242",
-        "I S’ALTRA MEITAT."
+        "I L’ALTRA MEITAT."
       ],
       [
         "M310 225 L260 211",
@@ -111,11 +111,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M490 225 L540 211",
-        "BIGOTS A S’ALTRE COSTAT."
+        "BIGOTS A L’ALTRE COSTAT."
       ],
       [
         "M489 240 L540 252",
-        "JA TENS ES MOIX!"
+        "JA TENS EL MOIX!"
       ]
     ]
   },
@@ -126,15 +126,15 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M264 174 L254 70 L338 123 Q400 94 462 123 L546 70 L536 174 C584 240 569 350 507 392 Q400 454 293 392 C231 350 216 240 264 174",
-        "FES SA SILUETA DES MUSSOL."
+        "FES LA SILUETA DEL MUSSOL."
       ],
       [
         "M398 211 C398 136 277 129 277 219 C277 300 386 302 400 235",
-        "SA CARA D’UN COSTAT."
+        "LA CARA D’UN COSTAT."
       ],
       [
         "M402 211 C402 136 523 129 523 219 C523 300 414 302 400 235",
-        "I S’ALTRA PART."
+        "I L’ALTRA PART."
       ],
       [
         "M338 186 a30 30 0 1 1 0 60 a30 30 0 1 1 0 -60",
@@ -142,11 +142,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M462 186 a30 30 0 1 1 0 60 a30 30 0 1 1 0 -60",
-        "I S’ALTRE ULL."
+        "I L’ALTRE ULL."
       ],
       [
         "M379 260 L421 260 L400 298 Z",
-        "ES BEC."
+        "EL BEC."
       ],
       [
         "M254 250 Q344 291 308 380",
@@ -154,11 +154,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M546 250 Q456 291 492 380",
-        "I S’ALTRA ALA."
+        "I L’ALTRA ALA."
       ],
       [
         "M344 332 Q360 352 376 332 Q400 352 424 332 Q440 352 456 332",
-        "PLOMES DE SA PANXA."
+        "PLOMES DE LA PANXA."
       ],
       [
         "M335 405 L335 431 L349 420 L363 431 L377 405",
@@ -166,7 +166,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M423 405 L437 431 L451 420 L465 431 L465 405",
-        "I S’ALTRA POTA."
+        "I L’ALTRA POTA."
       ],
       [
         "M219 442 H581",
@@ -185,7 +185,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M280 171 Q346 153 400 263 Q454 153 520 171",
-        "SES GALTES CLARES."
+        "LES GALTES CLARES."
       ],
       [
         "M340 170 Q352 156 367 170",
@@ -193,15 +193,15 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M433 170 Q448 156 460 170",
-        "I S’ALTRE."
+        "I L’ALTRE."
       ],
       [
         "M383 245 Q400 234 417 245 L400 260 Z",
-        "ES NASET."
+        "EL NASET."
       ],
       [
         "M335 247 C278 309 307 411 400 423 Q484 420 482 371 Q474 327 446 255",
-        "ES COS."
+        "EL COS."
       ],
       [
         "M478 383 C609 427 686 309 603 248 Q624 326 544 324 Q497 330 478 383",
@@ -209,11 +209,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M583 335 Q610 352 630 348",
-        "SA PUNTA DE SA COA."
+        "LA PUNTA DE LA COA."
       ],
       [
         "M360 277 Q379 323 400 345 Q422 321 437 278",
-        "ES PELATGE DES PIT."
+        "EL PELATGE DEL PIT."
       ],
       [
         "M382 343 Q366 382 377 419",
@@ -221,7 +221,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M419 343 Q436 382 424 419",
-        "I S’ALTRA."
+        "I L’ALTRA."
       ]
     ]
   },
@@ -232,15 +232,15 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M224 342 L169 302 L205 283 L167 236 L222 230 L200 176 L260 189 L268 128 L317 163 L353 106 L391 152 L447 105 L458 167 L520 143 L514 203 L575 204 L545 250",
-        "SES PUES DE S’ERIÇÓ."
+        "LES PUES DE L’ERIÇÓ."
       ],
       [
         "M545 250 Q601 254 645 318 L686 333 Q696 349 672 361 L552 402 Q396 432 224 342",
-        "ES COS I ES MORRO."
+        "EL COS I EL MORRO."
       ],
       [
         "M545 250 Q484 298 552 402",
-        "SA CARA."
+        "LA CARA."
       ],
       [
         "M588 308 a11 11 0 1 1 0 22 a11 11 0 1 1 0 -22",
@@ -248,7 +248,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M675 327 Q697 332 686 347 L665 344 Z",
-        "ES NAS."
+        "EL NAS."
       ],
       [
         "M510 283 Q485 251 464 280 Q454 304 491 316",
@@ -272,7 +272,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M408 303 L434 332 L458 299",
-        "ACABA ES PELATGE."
+        "ACABA EL PELATGE."
       ]
     ]
   },
@@ -287,7 +287,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M579 250 C624 202 703 226 702 274 C701 314 631 326 578 290",
-        "FES ES CAP."
+        "FES EL CAP."
       ],
       [
         "M653 250 a10 10 0 1 1 0 20 a10 10 0 1 1 0 -20",
@@ -303,7 +303,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M476 294 Q467 368 508 391 Q557 391 553 335 L542 294",
-        "S’ALTRA POTA."
+        "L’ALTRA POTA."
       ],
       [
         "M208 273 L147 315 Q179 319 211 303",
@@ -311,11 +311,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M337 114 L300 191 L365 246 L447 232 L482 158 L467 108",
-        "ES DIBUIX DE SA CLOSCA."
+        "EL DIBUIX DE LA CLOSCA."
       ],
       [
         "M300 191 L223 207",
-        "UNA RETXA DE SA CLOSCA."
+        "UNA RETXA DE LA CLOSCA."
       ],
       [
         "M365 246 L346 294",
@@ -327,7 +327,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M482 158 L555 178",
-        "ACABA SA CLOSCA."
+        "ACABA LA CLOSCA."
       ]
     ]
   },
@@ -338,7 +338,7 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M155 247 C239 129 413 120 542 243 C430 365 245 375 155 247 Z",
-        "FES ES COS DES PEIX."
+        "FES EL COS DEL PEIX."
       ],
       [
         "M542 243 Q628 125 696 133 Q664 242 696 353 Q616 349 542 243",
@@ -346,11 +346,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M302 153 Q368 66 460 89 L483 196",
-        "S’ALETA DE DALT."
+        "L’ALETA DE DALT."
       ],
       [
         "M322 339 Q383 422 454 395 L482 287",
-        "S’ALETA DE BAIX."
+        "L’ALETA DE BAIX."
       ],
       [
         "M227 206 a18 18 0 1 1 0 36 a18 18 0 1 1 0 -36",
@@ -358,11 +358,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M160 258 Q184 277 207 260",
-        "SA BOCA."
+        "LA BOCA."
       ],
       [
         "M286 162 Q245 250 286 331",
-        "SES BRÀNQUIES."
+        "LES BRÀNQUIES."
       ],
       [
         "M349 216 Q436 231 372 291 Q343 275 349 216",
@@ -378,7 +378,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M625 205 L665 170",
-        "UN DETALL A SA COA."
+        "UN DETALL A LA COA."
       ],
       [
         "M625 281 L665 319",
@@ -393,7 +393,7 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M400 119 C376 117 377 350 400 361 C423 350 424 117 400 119",
-        "FES ES COS."
+        "FES EL COS."
       ],
       [
         "M387 169 C335 115 236 35 160 76 C111 110 133 210 216 242 Q311 278 385 226",
@@ -401,7 +401,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M413 169 C465 115 564 35 640 76 C689 110 667 210 584 242 Q489 278 415 226",
-        "I S’ALTRA ALA."
+        "I L’ALTRA ALA."
       ],
       [
         "M385 226 C280 240 164 267 189 353 C219 436 329 391 385 292",
@@ -409,7 +409,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M415 226 C520 240 636 267 611 353 C581 436 471 391 415 292",
-        "I S’ALTRA."
+        "I L’ALTRA."
       ],
       [
         "M392 120 Q367 66 332 53",
@@ -421,11 +421,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M190 105 Q285 112 344 197 Q249 209 190 105 Z",
-        "UN DIBUIX DINS S’ALA."
+        "UN DIBUIX DINS L’ALA."
       ],
       [
         "M610 105 Q515 112 456 197 Q551 209 610 105 Z",
-        "FES ES MATEIX A S’ALTRE COSTAT."
+        "FES EL MATEIX A L’ALTRE COSTAT."
       ],
       [
         "M248 309 a31 31 0 1 1 0 62 a31 31 0 1 1 0 -62",
@@ -444,7 +444,7 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M400 165 a42 42 0 1 1 0 84 a42 42 0 1 1 0 -84",
-        "FES ES CENTRE DE SA FLOR."
+        "FES EL CENTRE DE LA FLOR."
       ],
       [
         "M364 186 C254 106 352 54 400 165",
@@ -456,7 +456,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M436 186 C568 139 568 275 436 228",
-        "UN PÈTAL A SA DRETA."
+        "UN PÈTAL A LA DRETA."
       ],
       [
         "M436 228 C546 308 448 360 400 249",
@@ -468,11 +468,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M364 228 C232 275 232 139 364 186",
-        "ACABA SA FLOR."
+        "ACABA LA FLOR."
       ],
       [
         "M400 249 Q409 338 393 433",
-        "FES SA TIJA."
+        "FES LA TIJA."
       ],
       [
         "M407 346 Q322 291 266 316 Q293 374 405 369",
@@ -484,11 +484,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M297 330 L383 356",
-        "ES NERVI D’UNA FULLA."
+        "EL NERVI D’UNA FULLA."
       ],
       [
         "M507 350 L426 380",
-        "I ES DE S’ALTRA."
+        "I EL DE L’ALTRA."
       ]
     ]
   },
@@ -499,7 +499,7 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M332 419 Q365 327 348 248 L297 198",
-        "ES TRONC I UNA BRANCA."
+        "EL TRONC I UNA BRANCA."
       ],
       [
         "M348 248 Q391 282 400 196",
@@ -507,11 +507,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M400 272 Q423 227 476 190",
-        "UNA BRANCA A S’ALTRE COSTAT."
+        "UNA BRANCA A L’ALTRE COSTAT."
       ],
       [
         "M400 272 Q440 331 468 419 H332",
-        "ACABA ES TRONC."
+        "ACABA EL TRONC."
       ],
       [
         "M297 198 C220 240 155 183 206 130 C193 70 268 40 310 79 C346 20 419 23 451 79 C519 35 588 81 570 133 C637 170 591 238 523 220 Q499 243 476 190",
@@ -519,7 +519,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M365 412 Q387 365 381 318",
-        "UNA RETXA DE S’ESCORÇA."
+        "UNA RETXA DE L’ESCORÇA."
       ],
       [
         "M267 145 Q287 125 309 145",
@@ -535,7 +535,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M493 425 Q534 407 570 425",
-        "ACABA ES PAISATGE."
+        "ACABA EL PAISATGE."
       ]
     ]
   },
@@ -550,11 +550,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M200 238 Q400 211 600 238",
-        "SA PART DE BAIX DES CAPELL."
+        "LA PART DE BAIX DEL CAPELL."
       ],
       [
         "M358 265 Q362 334 325 417 Q400 446 475 417 Q438 334 442 265",
-        "ES PEU DES BOLET."
+        "EL PEU DEL BOLET."
       ],
       [
         "M284 163 C248 120 321 95 344 131 Q353 167 284 163 Z",
@@ -578,11 +578,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M450 271 L462 248",
-        "ACABA SES RETXES."
+        "ACABA LES RETXES."
       ],
       [
         "M285 428 L264 390 L301 419 L315 381 L332 428",
-        "HERBETA DEVORA ES BOLET."
+        "HERBETA DEVORA EL BOLET."
       ],
       [
         "M480 428 L497 389 L513 419 L547 390 L534 428",
@@ -597,7 +597,7 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M164 340 Q126 369 160 393 Q387 434 610 397 Q668 390 677 343 Q684 300 640 284 Q599 272 575 322 Q546 347 520 340 H164",
-        "FES ES COS DES CARAGOL."
+        "FES EL COS DEL CARAGOL."
       ],
       [
         "M215 340 C135 212 235 65 385 71 C525 76 596 227 520 340",
@@ -605,7 +605,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M520 340 C593 216 492 103 375 119 C257 133 246 261 337 291 C413 317 478 243 425 193 C381 151 326 189 346 229 Q364 254 390 228",
-        "UNA ESPIRAL DINS SA CLOSCA."
+        "UNA ESPIRAL DINS LA CLOSCA."
       ],
       [
         "M614 288 L591 225",
@@ -613,7 +613,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M651 286 L674 225",
-        "S’ALTRA BANYETA."
+        "L’ALTRA BANYETA."
       ],
       [
         "M591 211 a14 14 0 1 1 0 28 a14 14 0 1 1 0 -28",
@@ -621,7 +621,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M674 211 a14 14 0 1 1 0 28 a14 14 0 1 1 0 -28",
-        "I S’ALTRE."
+        "I L’ALTRE."
       ],
       [
         "M625 335 Q643 354 660 335",
@@ -629,7 +629,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M130 420 Q270 447 398 425",
-        "ES CAMINET QUE HA DEIXAT."
+        "EL CAMINET QUE HA DEIXAT."
       ]
     ]
   },
@@ -640,7 +640,7 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M221 224 C172 75 356 27 419 125 Q471 202 415 269",
-        "FES ES SOL QUE SURT."
+        "FES EL SOL QUE SURT."
       ],
       [
         "M329 54 V23",
@@ -660,7 +660,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M236 87 L207 53",
-        "UN RAIG A S’ALTRE COSTAT."
+        "UN RAIG A L’ALTRE COSTAT."
       ],
       [
         "M185 174 H145",
@@ -668,7 +668,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M177 350 C101 350 110 259 178 254 C168 187 268 175 296 229 C361 179 430 226 415 281 Q473 350 405 350 Z",
-        "UN NÚVOL DAVANT ES SOL."
+        "UN NÚVOL DAVANT EL SOL."
       ],
       [
         "M489 370 C450 367 456 308 500 308 C505 258 569 254 592 290 C650 260 702 308 677 346 Q706 370 663 378 H500 Z",
@@ -676,15 +676,15 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M287 143 Q299 129 311 143",
-        "UN ULL DES SOL."
+        "UN ULL DEL SOL."
       ],
       [
         "M347 143 Q359 129 371 143",
-        "S’ALTRE ULL."
+        "L’ALTRE ULL."
       ],
       [
         "M313 176 Q329 190 345 176",
-        "UN SOMRIURE AS SOL."
+        "UN SOMRIURE AL SOL."
       ]
     ]
   },
@@ -734,15 +734,15 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M207 184 L243 204 L271 176 L301 203 L331 184",
-        "NEU A SA PRIMERA MUNTANYA."
+        "NEU A LA PRIMERA MUNTANYA."
       ],
       [
         "M430 159 L464 181 L503 144 L542 181 L576 159",
-        "NEU A SA SEGONA."
+        "NEU A LA SEGONA."
       ],
       [
         "M80 357 Q220 333 370 368 T720 357",
-        "ES TERRA."
+        "EL TERRA."
       ],
       [
         "M90 417 Q242 384 385 415 T710 414",
@@ -765,11 +765,11 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M160 298 Q400 330 640 298 L570 391 Q400 421 230 391 Z",
-        "ES CASC DES VAIXELL."
+        "EL CASC DEL VAIXELL."
       ],
       [
         "M400 303 V47",
-        "ES PAL."
+        "EL PAL."
       ],
       [
         "M400 60 Q278 149 212 286 L400 286",
@@ -777,7 +777,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M420 82 Q540 154 588 286 H420 Z",
-        "S’ALTRA VELA."
+        "L’ALTRA VELA."
       ],
       [
         "M400 48 Q445 26 476 56 Q441 81 400 68",
@@ -785,11 +785,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M260 347 H540",
-        "UN DETALL DES CASC."
+        "UN DETALL DEL CASC."
       ],
       [
         "M81 409 Q133 381 185 409 T289 409 T393 409 T497 409 T601 409 T705 409",
-        "SES ONES DE LA MAR."
+        "LES ONES DE LA MAR."
       ],
       [
         "M106 450 Q158 422 210 450 T314 450 T418 450 T522 450 T626 450",
@@ -808,11 +808,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M542 421 V169 H565 V130 H595 V169 H625 V130 H655 V169 H677 V421",
-        "S’ALTRA TORRE."
+        "L’ALTRA TORRE."
       ],
       [
         "M258 421 V241 H542 V421",
-        "SA MURADA DES CASTELL."
+        "LA MURADA DEL CASTELL."
       ],
       [
         "M329 421 V346 Q400 261 471 346 V421",
@@ -820,7 +820,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M400 310 V421",
-        "DUES FULLES DE SA PORTA."
+        "DUES FULLES DE LA PORTA."
       ],
       [
         "M172 260 V218 Q190 190 208 218 V260 Z",
@@ -832,11 +832,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M330 241 V153 H470 V241",
-        "SA TORRE DES MIG."
+        "LA TORRE DEL MIG."
       ],
       [
         "M310 153 L400 59 L490 153 Z",
-        "SA TEULADA."
+        "LA TEULADA."
       ],
       [
         "M400 59 V24 L470 40 L400 55",
@@ -848,7 +848,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M101 421 H699",
-        "ES TERRA."
+        "EL TERRA."
       ]
     ]
   },
@@ -859,11 +859,11 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M400 40 C305 128 298 251 332 337 H468 C502 251 495 128 400 40 Z",
-        "FES SA SILUETA DES COET."
+        "FES LA SILUETA DEL COET."
       ],
       [
         "M350 108 Q400 132 450 108",
-        "SA PUNTA DES COET."
+        "LA PUNTA DEL COET."
       ],
       [
         "M400 163 a44 44 0 1 1 0 88 a44 44 0 1 1 0 -88",
@@ -875,11 +875,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M477 234 Q549 266 570 372 L461 337",
-        "I S’ALTRA ALA."
+        "I L’ALTRA ALA."
       ],
       [
         "M348 337 L330 371 H470 L452 337",
-        "ES MOTOR."
+        "EL MOTOR."
       ],
       [
         "M350 371 Q327 410 380 453 Q370 424 400 405 Q430 424 420 453 Q473 410 450 371",
@@ -906,7 +906,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M340 216 C283 249 278 352 351 396 Q431 445 494 365 Q559 414 636 337 Q583 363 548 309 Q506 252 437 282 L417 196",
-        "ES COS I SA COA."
+        "EL COS I LA COA."
       ],
       [
         "M386 280 Q360 165 483 151 L469 204 L526 192 L505 262 L437 282",
@@ -918,7 +918,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M450 407 Q442 440 487 429 L511 405",
-        "S’ALTRA POTA."
+        "L’ALTRA POTA."
       ],
       [
         "M286 137 a12 12 0 1 1 0 24 a12 12 0 1 1 0 -24",
@@ -930,11 +930,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M426 239 L450 222 L459 253 L480 245 L489 267",
-        "SES PUNTES DE S’ESQUENA."
+        "LES PUNTES DE L’ESQUENA."
       ],
       [
         "M355 265 Q391 294 355 326 Q391 348 376 392",
-        "SA PANXA DES DRAC."
+        "LA PANXA DEL DRAC."
       ],
       [
         "M287 287 Q251 300 273 335 L308 327",
@@ -948,24 +948,24 @@ const QuadernModels=Object.freeze([
   },
   {
     "id": "tresor",
-    "name": "COFRE DES TRESOR",
+    "name": "COFRE DEL TRESOR",
     "group": "AVENTURES",
     "strokes": [
       [
         "M160 251 L510 251 L640 190 L640 343 L510 420 L160 420 Z",
-        "ES COS DES COFRE."
+        "EL COS DEL COFRE."
       ],
       [
         "M510 251 V420",
-        "ES CANTÓ DES COFRE."
+        "EL CANTÓ DEL COFRE."
       ],
       [
         "M160 251 Q152 85 310 80 H490 Q620 76 640 190",
-        "SA TAPA CORBADA."
+        "LA TAPA CORBADA."
       ],
       [
         "M310 80 Q448 88 510 251",
-        "SA FORMA DE SA TAPA."
+        "LA FORMA DE LA TAPA."
       ],
       [
         "M206 251 V420",
@@ -973,19 +973,19 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M462 251 V420",
-        "S’ALTRA CINTA."
+        "L’ALTRA CINTA."
       ],
       [
         "M302 267 H368 V341 H302 Z",
-        "ES PANY."
+        "EL PANY."
       ],
       [
         "M335 283 a10 10 0 1 1 0 20 L346 324 H324 L335 303",
-        "ES FORAT DE SA CLAU."
+        "EL FORAT DE LA CLAU."
       ],
       [
         "M160 385 H510 L640 311",
-        "UNA RETXA DE SA FUSTA."
+        "UNA RETXA DE LA FUSTA."
       ],
       [
         "M530 301 L620 257",
@@ -1004,15 +1004,15 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M290 176 C257 84 141 72 97 153 C49 238 103 329 193 329 Q263 329 290 249 H467 V288 H506 V249 H548 V288 H587 V249 H626 V176 Z",
-        "FES SA SILUETA DE SA CLAU."
+        "FES LA SILUETA DE LA CLAU."
       ],
       [
         "M190 145 C119 145 119 269 190 269 C261 269 261 145 190 145 Z",
-        "ES FORAT DE SA CLAU."
+        "EL FORAT DE LA CLAU."
       ],
       [
         "M316 212 H446",
-        "UN DETALL DES MÀNEC."
+        "UN DETALL DEL MÀNEC."
       ],
       [
         "M420 105 L434 66 L448 105 L487 119 L448 133 L434 172 L420 133 L381 119 Z",
@@ -1031,19 +1031,19 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M330 394 L355 171 H445 L470 394 Z",
-        "SA TORRE DES FAR."
+        "LA TORRE DEL FAR."
       ],
       [
         "M335 171 V110 H465 V171 Z",
-        "SA SALA DE SA LLUM."
+        "LA SALA DE LA LLUM."
       ],
       [
         "M312 110 L400 44 L488 110 Z",
-        "SA TEULADA."
+        "LA TEULADA."
       ],
       [
         "M400 111 V171",
-        "ES VIDRE DES MIG."
+        "EL VIDRE DEL MIG."
       ],
       [
         "M368 111 V171",
@@ -1051,11 +1051,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M432 111 V171",
-        "I S’ALTRE."
+        "I L’ALTRE."
       ],
       [
         "M347 238 L454 217",
-        "UNA FRANJA DES FAR."
+        "UNA FRANJA DEL FAR."
       ],
       [
         "M340 300 L461 276",
@@ -1063,7 +1063,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M380 394 V345 Q400 321 420 345 V394",
-        "SA PORTA."
+        "LA PORTA."
       ],
       [
         "M319 133 L188 95",
@@ -1071,7 +1071,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M481 133 L612 95",
-        "S’ALTRE RAIG."
+        "L’ALTRE RAIG."
       ],
       [
         "M115 413 Q170 391 225 413 T335 413 T445 413 T555 413 T665 413",
@@ -1090,11 +1090,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M400 43 C325 86 315 230 370 326",
-        "UNA RETXA DES GLOBUS."
+        "UNA RETXA DEL GLOBUS."
       ],
       [
         "M400 43 C475 86 485 230 430 326",
-        "S’ALTRA RETXA."
+        "L’ALTRA RETXA."
       ],
       [
         "M317 307 L357 385",
@@ -1102,15 +1102,15 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M483 307 L443 385",
-        "S’ALTRA CORDA."
+        "L’ALTRA CORDA."
       ],
       [
         "M350 385 H450 L438 438 H362 Z",
-        "SA CISTELLA."
+        "LA CISTELLA."
       ],
       [
         "M353 401 H447",
-        "UNA RETXA DE SA CISTELLA."
+        "UNA RETXA DE LA CISTELLA."
       ],
       [
         "M75 191 C52 151 115 132 141 163 Q183 113 222 160 Q242 191 203 202 H90 Z",
@@ -1129,7 +1129,7 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M251 225 C257 55 490 36 543 195",
-        "FES ES PLANETA."
+        "FES EL PLANETA."
       ],
       [
         "M251 225 C84 251 88 372 294 346 Q520 330 684 203 C754 148 658 125 531 155",
@@ -1137,15 +1137,15 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M250 252 C153 277 155 333 289 305 Q502 288 643 184 Q681 156 540 175",
-        "S’ALTRE COSTAT DE S’ANELL."
+        "L’ALTRE COSTAT DE L’ANELL."
       ],
       [
         "M278 350 C344 431 523 400 547 270",
-        "ACABA ES PLANETA PER DAVALL S’ANELL."
+        "ACABA EL PLANETA PER DAVALL L’ANELL."
       ],
       [
         "M294 137 Q382 185 476 126",
-        "UNA FRANJA DES PLANETA."
+        "UNA FRANJA DEL PLANETA."
       ],
       [
         "M259 207 Q358 247 531 184",
@@ -1172,7 +1172,7 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M246 217 L246 420 H554 V217",
-        "SES PARETS DE SA CASETA."
+        "LES PARETS DE LA CASETA."
       ],
       [
         "M195 217 Q281 146 400 50 Q519 146 605 217 Z",
@@ -1188,7 +1188,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M422 365 a7 7 0 1 1 0 14 a7 7 0 1 1 0 -14",
-        "ES POM DE SA PORTA."
+        "EL POM DE LA PORTA."
       ],
       [
         "M276 258 H332 V322 H276 Z",
@@ -1196,7 +1196,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M304 258 V322",
-        "ES VIDRE."
+        "EL VIDRE."
       ],
       [
         "M276 290 H332",
@@ -1204,11 +1204,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M468 258 H524 V322 H468 Z",
-        "S’ALTRA FINESTRA."
+        "L’ALTRA FINESTRA."
       ],
       [
         "M496 258 V322",
-        "ES VIDRE."
+        "EL VIDRE."
       ],
       [
         "M468 290 H524",
@@ -1220,7 +1220,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M355 420 L308 452 H492 L445 420",
-        "UN CAMINET FINS A SA PORTA."
+        "UN CAMINET FINS A LA PORTA."
       ]
     ]
   },
@@ -1235,11 +1235,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M280 252 L400 441 L520 252",
-        "ES CON DE GALETA."
+        "EL CON DE GALETA."
       ],
       [
         "M311 301 L472 326",
-        "UNA RETXA DE SA GALETA."
+        "UNA RETXA DE LA GALETA."
       ],
       [
         "M346 356 L439 377",
@@ -1263,7 +1263,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M380 198 L397 185",
-        "DECORA ES GELAT."
+        "DECORA EL GELAT."
       ]
     ]
   },
@@ -1274,7 +1274,7 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M138 252 Q188 55 400 55 Q612 55 662 252 Q619 211 575 252 Q530 211 486 252 Q443 211 400 252 Q357 211 314 252 Q270 211 225 252 Q181 211 138 252 Z",
-        "SA TELA DES PARAIGUA."
+        "LA TELA DEL PARAIGUA."
       ],
       [
         "M400 55 Q280 128 225 252",
@@ -1286,19 +1286,19 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M400 55 Q449 128 486 252",
-        "UNA A S’ALTRE COSTAT."
+        "UNA A L’ALTRE COSTAT."
       ],
       [
         "M400 55 Q520 128 575 252",
-        "ACABA SES BARNILLES."
+        "ACABA LES BARNILLES."
       ],
       [
         "M400 252 V385 Q400 435 445 435 Q480 435 480 400",
-        "ES MÀNEC CORBAT."
+        "EL MÀNEC CORBAT."
       ],
       [
         "M400 55 V26",
-        "SA PUNTA."
+        "LA PUNTA."
       ],
       [
         "M172 311 L151 353",
@@ -1321,23 +1321,23 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M147 277 L653 277 L568 384 H232 Z",
-        "ES CASC DE SA BARQUETA."
+        "EL CASC DE LA BARQUETA."
       ],
       [
         "M147 277 L400 66 L653 277",
-        "SA PUNTA DE PAPER."
+        "LA PUNTA DE PAPER."
       ],
       [
         "M147 277 L400 336 L653 277",
-        "ES PLEC DE DAVANT."
+        "EL PLEC DE DAVANT."
       ],
       [
         "M400 66 L400 336",
-        "ES PLEC DES MIG."
+        "EL PLEC DEL MIG."
       ],
       [
         "M232 384 L400 336 L568 384",
-        "ES PLEC DE BAIX."
+        "EL PLEC DE BAIX."
       ],
       [
         "M83 420 Q136 395 189 420 T295 420 T401 420 T507 420 T613 420 T719 420",
@@ -1352,7 +1352,7 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M181 158 H301 L331 105 H469 L499 158 H619 Q652 158 652 191 V370 Q652 403 619 403 H181 Q148 403 148 370 V191 Q148 158 181 158 Z",
-        "SA CAPSA DE SA CÀMERA."
+        "LA CAPSA DE LA CÀMERA."
       ],
       [
         "M400 190 a96 96 0 1 1 0 192 a96 96 0 1 1 0 -192",
@@ -1360,7 +1360,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M400 220 a66 66 0 1 1 0 132 a66 66 0 1 1 0 -132",
-        "ES VIDRE DE S’OBJECTIU."
+        "EL VIDRE DE L’OBJECTIU."
       ],
       [
         "M370 249 Q390 230 409 241",
@@ -1368,7 +1368,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M188 190 H264 V242 H188 Z",
-        "ES FLAIX."
+        "EL FLAIX."
       ],
       [
         "M539 190 H613 V231 H539 Z",
@@ -1376,7 +1376,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M198 158 V133 H264 V158",
-        "ES BOTÓ DE FER FOTOS."
+        "EL BOTÓ DE FER FOTOS."
       ],
       [
         "M148 265 H284",
@@ -1384,7 +1384,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M516 265 H652",
-        "ACABA SA FRANJA."
+        "ACABA LA FRANJA."
       ]
     ]
   },
@@ -1399,35 +1399,35 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M582 220 a105 105 0 1 1 0 210 a105 105 0 1 1 0 -210",
-        "S’ALTRA RODA."
+        "L’ALTRA RODA."
       ],
       [
         "M218 325 L350 181 L445 325 Z",
-        "PART DES QUADRE."
+        "PART DEL QUADRE."
       ],
       [
         "M350 181 H513 L445 325",
-        "ACABA ES QUADRE."
+        "ACABA EL QUADRE."
       ],
       [
         "M582 325 L490 133 L529 96",
-        "ES MANILLAR."
+        "EL MANILLAR."
       ],
       [
         "M529 96 H590",
-        "ES MÀNEC."
+        "EL MÀNEC."
       ],
       [
         "M350 181 L330 129",
-        "ES PAL DES SEIENT."
+        "EL PAL DEL SEIENT."
       ],
       [
         "M296 129 H370",
-        "ES SEIENT."
+        "EL SEIENT."
       ],
       [
         "M445 305 a20 20 0 1 1 0 40 a20 20 0 1 1 0 -40",
-        "ES PEDAL."
+        "EL PEDAL."
       ],
       [
         "M445 325 L471 367 H503",
@@ -1442,11 +1442,11 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M225 167 C225 115 555 115 555 167 C555 219 225 219 225 167 Z",
-        "SA BOCA DE SA TASSA."
+        "LA BOCA DE LA TASSA."
       ],
       [
         "M225 167 Q222 362 307 389 Q390 419 473 389 Q558 362 555 167",
-        "ES COS DE SA TASSA."
+        "EL COS DE LA TASSA."
       ],
       [
         "M553 213 C674 172 701 332 536 343",
@@ -1454,11 +1454,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M549 244 C614 211 627 296 546 310",
-        "ES FORAT DE S’ANSA."
+        "EL FORAT DE L’ANSA."
       ],
       [
         "M333 161 Q390 141 447 161",
-        "SA XOCOLATA."
+        "LA XOCOLATA."
       ],
       [
         "M346 96 C303 60 384 47 350 17",
@@ -1485,7 +1485,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M400 40 V364",
-        "UNA RETXA DES MIG."
+        "UNA RETXA DEL MIG."
       ],
       [
         "M210 200 H590",
@@ -1493,7 +1493,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M400 364 Q455 373 420 402 Q390 429 455 453",
-        "SA COA QUE VOLA."
+        "LA COA QUE VOLA."
       ],
       [
         "M427 389 L377 372 L393 414 Z",
@@ -1501,11 +1501,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M427 389 L477 372 L461 414 Z",
-        "S’ALTRA PART DES LLAÇ."
+        "L’ALTRA PART DEL LLAÇ."
       ],
       [
         "M129 125 Q171 100 213 125",
-        "ES VENT."
+        "EL VENT."
       ],
       [
         "M570 90 Q620 65 670 90",
@@ -1520,7 +1520,7 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M100 240 L700 240",
-        "VES CAP A SA DRETA."
+        "VES CAP A LA DRETA."
       ]
     ]
   },
@@ -1608,7 +1608,7 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M400 76 A164 164 0 1 1 400 404 A164 164 0 1 1 400 76",
-        "FES TOTA SA VOLTA."
+        "FES TOTA LA VOLTA."
       ]
     ]
   },
@@ -1652,7 +1652,7 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M400 72 L210 400 L590 400 Z",
-        "BAIXA, FES SA BASE I TORNA A PUJAR."
+        "BAIXA, FES LA BASE I TORNA A PUJAR."
       ]
     ]
   },
@@ -1663,7 +1663,7 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M400 55 L610 240 L400 425 L190 240 Z",
-        "UNEIX SES QUATRE PUNTES."
+        "UNEIX LES QUATRE PUNTES."
       ]
     ]
   },
@@ -1674,7 +1674,7 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M400 50 L449 180 L587 185 L480 270 L518 405 L400 325 L282 405 L320 270 L213 185 L351 180 Z",
-        "UNEIX SES CINC PUNTES."
+        "UNEIX LES CINC PUNTES."
       ]
     ]
   },
@@ -1691,13 +1691,13 @@ const QuadernModels=Object.freeze([
   },
   {
     "id": "n2-moix",
-    "name": "MOIX A SA FINESTRA",
+    "name": "MOIX A LA FINESTRA",
     "group": "ANIMALS",
     "level": 2,
     "strokes": [
       [
         "M251 204 L244 99 Q280 107 310 148 Q351 132 389 148 L451 99 L447 202 C475 249 435 291 350 291 C269 291 226 250 251 204 Z",
-        "FES ES CAP AMB SES ORELLES."
+        "FES EL CAP AMB LES ORELLES."
       ],
       [
         "M263 139 L269 181 L295 155",
@@ -1705,7 +1705,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M404 155 L431 180 L435 139",
-        "I DINS S’ALTRA."
+        "I DINS L’ALTRA."
       ],
       [
         "M277 215 Q294 196 311 215",
@@ -1713,11 +1713,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M387 215 Q404 196 421 215",
-        "I S’ALTRE ULL."
+        "I L’ALTRE ULL."
       ],
       [
         "M333 232 L366 232 Q350 251 333 232 Z",
-        "ES NASET."
+        "EL NASET."
       ],
       [
         "M350 248 Q331 270 313 253",
@@ -1725,7 +1725,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M350 248 Q369 270 387 253",
-        "I S’ALTRA MEITAT."
+        "I L’ALTRA MEITAT."
       ],
       [
         "M275 240 L217 225",
@@ -1737,7 +1737,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M303 288 Q260 331 282 389 L435 389 Q462 333 401 287",
-        "ES COS ASSEGUT."
+        "EL COS ASSEGUT."
       ],
       [
         "M434 383 C535 408 580 330 526 305 Q500 292 495 317 Q549 343 481 365 L444 365",
@@ -1749,11 +1749,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M390 321 L395 388",
-        "I S’ALTRA POTA."
+        "I L’ALTRA POTA."
       ],
       [
         "M190 389 L609 389 L609 414 L190 414 Z",
-        "SA FINESTRA ON DESCANSA."
+        "LA FINESTRA ON DESCANSA."
       ]
     ]
   },
@@ -1769,11 +1769,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M342 145 C344 56 391 27 408 55 Q421 90 382 164",
-        "S’ALTRA ORELLA."
+        "L’ALTRA ORELLA."
       ],
       [
         "M269 175 Q285 150 316 147 Q329 140 342 145 Q368 148 382 164 C432 189 427 253 391 274 Q326 306 266 271 C226 245 226 199 269 175 Z",
-        "ES CAP RODONET."
+        "EL CAP RODONET."
       ],
       [
         "M258 59 Q248 103 285 148",
@@ -1781,7 +1781,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M388 62 Q394 102 365 146",
-        "DINS S’ALTRA."
+        "DINS L’ALTRA."
       ],
       [
         "M282 197 a9 15 0 1 1 0 30 a9 15 0 1 1 0 -30",
@@ -1789,11 +1789,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M367 197 a9 15 0 1 1 0 30 a9 15 0 1 1 0 -30",
-        "I S’ALTRE."
+        "I L’ALTRE."
       ],
       [
         "M311 237 L338 237 L325 250 Z",
-        "ES NASET."
+        "EL NASET."
       ],
       [
         "M325 250 Q304 270 292 254",
@@ -1801,11 +1801,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M325 250 Q346 270 358 254",
-        "I S’ALTRA."
+        "I L’ALTRA."
       ],
       [
         "M280 282 Q237 327 262 397 Q328 434 403 400 Q437 356 383 280",
-        "ES COS."
+        "EL COS."
       ],
       [
         "M278 395 Q238 383 219 405 Q212 424 274 424 L313 424",
@@ -1813,7 +1813,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M375 399 Q417 382 438 406 Q443 424 384 424 L349 424",
-        "S’ALTRA POTA."
+        "L’ALTRA POTA."
       ],
       [
         "M302 323 Q357 306 378 341 L448 362 Q425 390 363 363 Q324 361 302 323 Z",
@@ -1821,7 +1821,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M446 362 Q475 319 492 337 Q495 354 456 368 Q499 361 508 380 Q487 393 448 372",
-        "SES FULLES DE SA PASTANAGA."
+        "LES FULLES DE LA PASTANAGA."
       ]
     ]
   },
@@ -1833,7 +1833,7 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M230 215 Q208 154 229 108 L302 163 Q352 142 395 166 L461 109 Q474 176 449 221 L403 278 Q330 323 258 269 Z",
-        "ES CAP AMB DUES PUNTES."
+        "EL CAP AMB DUES PUNTES."
       ],
       [
         "M240 143 L278 176 L247 197 Z",
@@ -1841,11 +1841,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M439 143 L417 194 L395 177 Z",
-        "DINS S’ALTRA."
+        "DINS L’ALTRA."
       ],
       [
         "M250 232 Q282 230 307 269 Q330 291 355 269 Q386 230 433 232",
-        "SES GALTES CLARES."
+        "LES GALTES CLARES."
       ],
       [
         "M271 226 Q289 239 307 226",
@@ -1853,15 +1853,15 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M364 226 Q382 239 400 226",
-        "I S’ALTRE."
+        "I L’ALTRE."
       ],
       [
         "M317 272 Q332 263 347 272 Q332 290 317 272 Z",
-        "ES NAS."
+        "EL NAS."
       ],
       [
         "M414 269 C486 239 528 264 545 292 Q531 307 550 321 Q493 376 273 372 Q241 358 231 345 Q229 306 259 277",
-        "ES COS ARROMANGAT."
+        "EL COS ARROMANGAT."
       ],
       [
         "M273 372 C321 433 522 438 603 353 C660 293 613 245 560 281 Q535 305 550 321 C495 376 376 355 273 372 Z",
@@ -1869,7 +1869,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M548 325 Q572 334 572 369",
-        "SA PUNTA DE SA CUA."
+        "LA PUNTA DE LA CUA."
       ],
       [
         "M290 327 Q309 309 344 321 Q354 340 333 350 L292 350",
@@ -1897,7 +1897,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M548 191 C611 138 669 165 663 216 Q650 262 551 258",
-        "ES CAP."
+        "EL CAP."
       ],
       [
         "M613 189 a7 7 0 1 1 0 14 a7 7 0 1 1 0 -14",
@@ -1917,11 +1917,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M472 127 Q513 57 562 78 Q552 133 521 160",
-        "S’ALTRA ALETA."
+        "L’ALTRA ALETA."
       ],
       [
         "M472 352 Q516 419 570 397 Q551 342 525 312",
-        "I SA DARRERA."
+        "I LA DARRERA."
       ],
       [
         "M201 226 L161 239 L201 252",
@@ -1929,7 +1929,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M380 152 L461 197 L461 278 L380 326 L299 278 L299 197 Z",
-        "UN HEXÀGON AS MIG."
+        "UN HEXÀGON AL MIG."
       ],
       [
         "M380 152 L380 107",
@@ -1937,7 +1937,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M461 197 L539 178",
-        "UNA RATXA CAP ES COSTAT."
+        "UNA RATXA CAP EL COSTAT."
       ],
       [
         "M461 278 L525 316",
@@ -1945,11 +1945,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M299 278 L234 316",
-        "UNA RATXA A S’ALTRE COSTAT."
+        "UNA RATXA A L’ALTRE COSTAT."
       ],
       [
         "M299 197 L221 178",
-        "SA DARRERA RATXA."
+        "LA DARRERA RATXA."
       ]
     ],
     "seed": "OVAL"
@@ -1962,11 +1962,11 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M265 174 C260 104 328 64 390 88 Q447 106 451 164",
-        "COMENÇA AMB ES CAP RODONET."
+        "COMENÇA AMB EL CAP RODONET."
       ],
       [
         "M451 164 C505 169 548 211 552 257 Q576 258 635 226 Q618 291 556 316 C464 378 341 344 298 288 Q268 250 279 209",
-        "ES COS I SA COA, TOT SEGUIT."
+        "EL COS I LA COA, TOT SEGUIT."
       ],
       [
         "M265 174 L210 198 L279 209",
@@ -1978,7 +1978,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M340 156 L342 156",
-        "SA PUPIL·LA."
+        "LA PUPIL·LA."
       ],
       [
         "M384 194 C423 179 473 198 510 244 Q464 298 411 269 Q369 249 384 194 Z",
@@ -1998,23 +1998,23 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M456 343 L453 366 Q436 367 434 378 Q454 385 475 374",
-        "I S’ALTRA POTETA."
+        "I L’ALTRA POTETA."
       ],
       [
         "M136 386 Q285 371 345 377",
-        "COMENÇA SA BRANCA."
+        "COMENÇA LA BRANCA."
       ],
       [
         "M387 374 Q410 373 434 378",
-        "CONTINUA SA BRANCA."
+        "CONTINUA LA BRANCA."
       ],
       [
         "M475 374 Q575 376 676 353 Q630 393 508 401 Q292 411 136 386 Z",
-        "ACABA SA BRANCA."
+        "ACABA LA BRANCA."
       ],
       [
         "M586 373 Q602 333 650 328 Q639 362 586 373 Z",
-        "UNA FULLA A SA BRANCA."
+        "UNA FULLA A LA BRANCA."
       ],
       [
         "M240 393 Q201 437 170 424 Q182 392 240 393 Z",
@@ -2034,15 +2034,15 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M337 91 Q310 94 299 125 L242 142 Q219 156 238 174 L309 177 Q323 191 346 197",
-        "ES MORRO LLARG DES CAVALLET."
+        "EL MORRO LLARG DEL CAVALLET."
       ],
       [
         "M346 197 Q354 221 324 256 C287 316 311 373 363 402 Q431 445 492 407",
-        "ES PIT I SA PANXA."
+        "EL PIT I LA PANXA."
       ],
       [
         "M488 118 Q513 150 490 178",
-        "UNA CRESTA DAMUNT ES COLL."
+        "UNA CRESTA DAMUNT EL COLL."
       ],
       [
         "M491 215 Q565 191 551 246 Q539 282 462 268",
@@ -2050,7 +2050,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M488 225 Q525 220 534 229",
-        "UNA RETXA DE S’ALETA."
+        "UNA RETXA DE L’ALETA."
       ],
       [
         "M493 244 L534 242",
@@ -2062,7 +2062,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M387 119 L389 119",
-        "SA PUPIL·LA."
+        "LA PUPIL·LA."
       ],
       [
         "M243 160 Q257 166 271 160",
@@ -2070,7 +2070,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M332 254 Q365 272 415 254",
-        "SA PRIMERA RETXA DE SA PANXA."
+        "LA PRIMERA RETXA DE LA PANXA."
       ],
       [
         "M318 283 Q362 305 421 283",
@@ -2082,7 +2082,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M332 350 Q371 366 409 349",
-        "SA DARRERA RETXA."
+        "LA DARRERA RETXA."
       ],
       [
         "M613 127 C613 99 649 99 649 127 C649 155 613 155 613 127",
@@ -2102,7 +2102,7 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M294 166 C260 108 304 61 372 77 Q422 83 439 127 L496 141 Q524 154 505 181 Q482 202 427 198 Q402 235 354 222 Q313 211 294 166 Z",
-        "ES CAP I ES MORRO RODONET."
+        "EL CAP I EL MORRO RODONET."
       ],
       [
         "M310 88 Q287 39 327 63 L350 76",
@@ -2110,15 +2110,15 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M382 79 Q406 30 426 66 L421 105",
-        "S’ALTRA BANYETA."
+        "L’ALTRA BANYETA."
       ],
       [
         "M343 222 C295 268 306 351 365 389 Q420 421 483 388",
-        "ES COS ASSEGUT."
+        "EL COS ASSEGUT."
       ],
       [
         "M427 198 Q482 242 487 296",
-        "ES COLL I S’ESQUENA."
+        "EL COLL I L’ESQUENA."
       ],
       [
         "M487 296 Q574 314 615 246 Q648 344 552 372 L483 388",
@@ -2130,7 +2130,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M512 298 Q548 237 584 194",
-        "ES PLEC DE S’ALA."
+        "EL PLEC DE L’ALA."
       ],
       [
         "M348 290 Q375 270 404 294 L382 330 Q364 345 350 328",
@@ -2146,7 +2146,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M477 390 Q504 403 487 420 L430 420",
-        "S’ALTRE PEU."
+        "L’ALTRE PEU."
       ],
       [
         "M372 138 C372 120 398 120 398 138 C398 156 372 156 372 138",
@@ -2154,11 +2154,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M385 138 L387 138",
-        "SA PUPIL·LA."
+        "LA PUPIL·LA."
       ],
       [
         "M492 156 L487 156",
-        "ES FORADET DES NAS."
+        "EL FORADET DEL NAS."
       ],
       [
         "M433 180 Q464 189 492 177",
@@ -2166,7 +2166,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M454 230 Q446 261 451 280",
-        "SA PANXETA."
+        "LA PANXETA."
       ]
     ]
   },
@@ -2182,11 +2182,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M530 215 Q584 224 599 268 L642 286 Q614 326 565 329",
-        "ES MORRO."
+        "EL MORRO."
       ],
       [
         "M639 274 a10 12 0 1 1 0 24 a10 12 0 1 1 0 -24",
-        "ES NASET."
+        "EL NASET."
       ],
       [
         "M568 246 a8 11 0 1 1 0 22 a8 11 0 1 1 0 -22",
@@ -2206,7 +2206,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M445 381 L459 409 Q501 414 518 386",
-        "S’ALTRA POTA."
+        "L’ALTRA POTA."
       ],
       [
         "M253 251 L275 276 L296 239",
@@ -2222,15 +2222,15 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M284 85 C240 48 202 85 224 128 Q252 161 284 132 Q316 161 344 128 C366 85 328 48 284 85 Z",
-        "UNA POMA DAMUNT S’ESQUENA."
+        "UNA POMA DAMUNT L’ESQUENA."
       ],
       [
         "M284 85 Q279 51 296 33",
-        "ES CAPOLL."
+        "EL CAPOLL."
       ],
       [
         "M290 59 Q321 25 353 48 Q322 76 290 59 Z",
-        "UNA FULLA DE SA POMA."
+        "UNA FULLA DE LA POMA."
       ]
     ]
   },
@@ -2242,11 +2242,11 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M342 402 L355 272 L300 220 L315 205 L381 253 L389 178 L408 178 L414 253 L479 205 L495 220 L437 278 L449 402 Z",
-        "ES TRONC I SES BRANQUES."
+        "EL TRONC I LES BRANQUES."
       ],
       [
         "M300 220 C210 237 188 158 235 123 Q221 67 292 57 Q325 12 383 48 Q437 21 478 60 Q552 43 568 111 C638 132 610 223 495 220",
-        "SA COPA DE SA POMERA."
+        "LA COPA DE LA POMERA."
       ],
       [
         "M265 137 C233 117 211 148 231 175 Q249 192 265 177 Q284 193 300 174 C320 148 297 117 265 137 Z",
@@ -2254,7 +2254,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M265 137 L271 118",
-        "ES CAPOLL."
+        "EL CAPOLL."
       ],
       [
         "M405 102 C374 82 353 113 372 139 Q390 157 405 141 Q423 157 442 139 C460 113 437 82 405 102 Z",
@@ -2262,19 +2262,19 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M405 102 Q411 91 424 85",
-        "ES CAPOLL."
+        "EL CAPOLL."
       ],
       [
         "M515 159 C484 139 462 170 482 197 Q499 214 515 199 Q533 215 550 197 C569 170 546 139 515 159 Z",
-        "SA TERCERA POMA."
+        "LA TERCERA POMA."
       ],
       [
         "M515 159 L521 139",
-        "ES CAPOLL."
+        "EL CAPOLL."
       ],
       [
         "M355 325 Q365 342 360 365",
-        "UNA RETXA DE S'ESCORÇA."
+        "UNA RETXA DE L'ESCORÇA."
       ],
       [
         "M417 302 Q404 324 418 345",
@@ -2286,7 +2286,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M449 402 Q551 392 641 406",
-        "MÉS HERBA DAVALL SA POMERA."
+        "MÉS HERBA DAVALL LA POMERA."
       ],
       [
         "M183 402 L172 380 L190 393 L203 374 L209 402",
@@ -2306,23 +2306,23 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M290 278 L510 278 L510 303 L290 303 Z",
-        "ES CANTELL DES COSSIOLET."
+        "EL CANTELL DEL COSSIOLET."
       ],
       [
         "M400 277 L400 152",
-        "ES BROT DE SA FLOR CENTRAL."
+        "EL BROT DE LA FLOR CENTRAL."
       ],
       [
         "M400 94 C367 45 337 84 365 115 C309 115 320 163 375 150 C350 194 400 211 414 160 C451 199 485 165 440 142 C496 122 465 76 427 109 Q430 62 400 94 Z",
-        "SES FULLES DE SA FLOR."
+        "LES FULLES DE LA FLOR."
       ],
       [
         "M400 113 a19 19 0 1 1 0 38 a19 19 0 1 1 0 -38",
-        "ES COR DE SA FLOR."
+        "EL COR DE LA FLOR."
       ],
       [
         "M356 278 Q330 234 295 182",
-        "UN BROT A S'ESQUERRA."
+        "UN BROT A L'ESQUERRA."
       ],
       [
         "M295 182 C249 188 235 145 259 122 Q285 105 307 143 Q327 103 351 130 C372 167 332 196 295 182 Z",
@@ -2330,11 +2330,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M445 277 Q470 227 510 181",
-        "UN BROT A SA DRETA."
+        "UN BROT A LA DRETA."
       ],
       [
         "M510 181 C470 189 445 147 470 123 Q496 104 520 143 Q543 101 567 130 C590 168 548 196 510 181 Z",
-        "S'ALTRA TULIPA."
+        "L'ALTRA TULIPA."
       ],
       [
         "M372 265 Q298 254 310 210 Q359 216 372 265 Z",
@@ -2346,7 +2346,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M343 353 Q400 383 457 353",
-        "DECORA ES COSSIOLET."
+        "DECORA EL COSSIOLET."
       ],
       [
         "M344 383 Q400 413 456 383",
@@ -2363,15 +2363,15 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M184 227 Q205 104 331 102 Q456 104 478 227 Z",
-        "ES CAPELL DES BOLET GROS."
+        "EL CAPELL DEL BOLET GROS."
       ],
       [
         "M292 227 Q299 300 261 372 Q330 409 401 372 Q364 300 373 227",
-        "ES PEU."
+        "EL PEU."
       ],
       [
         "M221 210 Q331 237 441 210",
-        "UNA CORBA DAVALL ES CAPELL."
+        "UNA CORBA DAVALL EL CAPELL."
       ],
       [
         "M260 146 a17 17 0 1 1 0 34 a17 17 0 1 1 0 -34",
@@ -2387,11 +2387,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M478 299 Q494 220 568 220 Q644 220 660 299 Z",
-        "ES CAPELL DES BOLET PETIT."
+        "EL CAPELL DEL BOLET PETIT."
       ],
       [
         "M542 299 Q547 338 527 378 Q568 398 608 378 Q588 338 594 299",
-        "ES PEU PETIT."
+        "EL PEU PETIT."
       ],
       [
         "M535 252 a11 11 0 1 1 0 22 a11 11 0 1 1 0 -22",
@@ -2403,7 +2403,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M165 400 Q320 381 460 400 Q550 392 665 405",
-        "ES TERRA DES BOSC."
+        "EL TERRA DEL BOSC."
       ],
       [
         "M185 397 L172 371 L192 385 L203 365 L211 395",
@@ -2439,15 +2439,15 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M280 331 C280 178 520 178 520 331",
-        "I SA DARRERA CORBA."
+        "I LA DARRERA CORBA."
       ],
       [
         "M124 384 Q95 347 140 337 Q151 316 184 331 Q220 319 251 331 Q294 320 301 366 Q317 395 279 412 L145 412 Q119 409 124 384 Z",
-        "UN NÚVOL A S'ESQUERRA."
+        "UN NÚVOL A L'ESQUERRA."
       ],
       [
         "M499 366 Q506 320 549 331 Q580 319 616 331 Q652 316 660 337 Q705 347 676 384 Q681 409 655 412 L521 412 Q483 395 499 366 Z",
-        "UN NÚVOL A SA DRETA."
+        "UN NÚVOL A LA DRETA."
       ],
       [
         "M365 334 L365 312",
@@ -2479,15 +2479,15 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M218 132 L255 162 L282 131 L313 161 L344 132",
-        "SA NEU DE SA PRIMERA MUNTANYA."
+        "LA NEU DE LA PRIMERA MUNTANYA."
       ],
       [
         "M453 84 L478 119 L508 93 L538 119 L562 108",
-        "SA NEU DE S'ALTRA."
+        "LA NEU DE L'ALTRA."
       ],
       [
         "M139 164 C80 164 80 82 139 82 C198 82 198 164 139 164 Z",
-        "ES SOL DAMUNT SA MUNTANYA."
+        "EL SOL DAMUNT LA MUNTANYA."
       ],
       [
         "M99 81 L78 61",
@@ -2499,7 +2499,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M70 322 Q250 300 400 322 Q560 344 730 322",
-        "SA VORA DES LLAC."
+        "LA VORA DEL LLAC."
       ],
       [
         "M145 354 Q226 344 307 354",
@@ -2511,15 +2511,15 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M248 409 Q400 398 552 409",
-        "ES REFLEX DE SES MUNTANYES."
+        "EL REFLEX DE LES MUNTANYES."
       ],
       [
         "M664 366 L690 305 L716 366 Z",
-        "UN PI A SA VORA."
+        "UN PI A LA VORA."
       ],
       [
         "M690 366 L690 390",
-        "ES TRONC DES PI."
+        "EL TRONC DEL PI."
       ]
     ],
     "seed": "TRIANGLE"
@@ -2572,7 +2572,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M613 357 L637 357",
-        "I SA DARRERA RETXA."
+        "I LA DARRERA RETXA."
       ],
       [
         "M119 354 Q147 323 181 354 Q216 326 248 361 Q230 386 119 380 Z",
@@ -2592,19 +2592,19 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M333 248 Q237 248 237 151 Q237 121 263 121 Q289 121 289 151 Q289 207 333 207",
-        "UN BRAÇ DES CACTUS."
+        "UN BRAÇ DEL CACTUS."
       ],
       [
         "M417 202 Q489 202 489 138 Q489 108 515 108 Q541 108 541 138 Q541 250 417 250",
-        "S'ALTRE BRAÇ."
+        "L'ALTRE BRAÇ."
       ],
       [
         "M293 332 L457 332 L435 426 L315 426 Z",
-        "ES COSSIOLET."
+        "EL COSSIOLET."
       ],
       [
         "M280 310 L470 310 L470 335 L280 335 Z",
-        "ES CANTELL."
+        "EL CANTELL."
       ],
       [
         "M376 115 L376 298",
@@ -2624,7 +2624,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M257 177 L270 165",
-        "UNA PUNXA DES BRAÇ."
+        "UNA PUNXA DEL BRAÇ."
       ],
       [
         "M509 161 L521 149",
@@ -2632,7 +2632,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M366 68 Q327 23 366 25 Q375 22 387 25 Q425 22 397 68 Z",
-        "UNA FLOR DAMUNT ES CACTUS."
+        "UNA FLOR DAMUNT EL CACTUS."
       ],
       [
         "M495 115 Q464 77 493 78 Q510 50 528 78 Q559 78 531 115 Z",
@@ -2652,11 +2652,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M342 74 L342 35 L458 35 L458 74",
-        "ES CAPELL."
+        "EL CAPELL."
       ],
       [
         "M307 74 L493 74",
-        "S'ALA DES CAPELL."
+        "L'ALA DEL CAPELL."
       ],
       [
         "M342 128 a9 9 0 1 1 0 18 a9 9 0 1 1 0 -18",
@@ -2664,11 +2664,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M446 128 a9 9 0 1 1 0 18 a9 9 0 1 1 0 -18",
-        "S'ALTRE ULL."
+        "L'ALTRE ULL."
       ],
       [
         "M400 146 L476 161 L400 170 Z",
-        "ES NAS DE PASTANAGA."
+        "EL NAS DE PASTANAGA."
       ],
       [
         "M360 173 Q400 193 433 178",
@@ -2680,7 +2680,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M430 240 L468 305 L503 287 L458 229",
-        "SA PUNTA DE SA BUFANDA."
+        "LA PUNTA DE LA BUFANDA."
       ],
       [
         "M400 270 a10 10 0 1 1 0 20 a10 10 0 1 1 0 -20",
@@ -2700,7 +2700,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M503 274 L593 211 L629 215",
-        "S'ALTRE BRAÇ."
+        "L'ALTRE BRAÇ."
       ],
       [
         "M593 211 L609 178",
@@ -2711,13 +2711,13 @@ const QuadernModels=Object.freeze([
   },
   {
     "id": "n2-castell",
-    "name": "CASTELL DE SES TORRES",
+    "name": "CASTELL DE LES TORRES",
     "group": "AVENTURES",
     "level": 2,
     "strokes": [
       [
         "M305 405 L305 221 L335 221 L335 246 L371 246 L371 221 L429 221 L429 246 L465 246 L465 221 L495 221 L495 405 Z",
-        "SA MURADA CENTRAL."
+        "LA MURADA CENTRAL."
       ],
       [
         "M172 405 L172 160 L198 160 L198 187 L231 187 L231 160 L257 160 L257 405 Z",
@@ -2725,7 +2725,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M543 405 L543 160 L569 160 L569 187 L602 187 L602 160 L628 160 L628 405 Z",
-        "S'ALTRA TORRE."
+        "L'ALTRA TORRE."
       ],
       [
         "M158 160 L215 56 L271 160 Z",
@@ -2733,11 +2733,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M529 160 L585 56 L642 160 Z",
-        "S'ALTRA TEULADA."
+        "L'ALTRA TEULADA."
       ],
       [
         "M257 405 L305 405",
-        "UNEIX SA MURADA."
+        "UNEIX LA MURADA."
       ],
       [
         "M495 405 L543 405",
@@ -2749,7 +2749,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M400 325 L400 405",
-        "SA RETXA DE SA PORTA."
+        "LA RETXA DE LA PORTA."
       ],
       [
         "M197 267 L197 237 Q215 211 233 237 L233 267 Z",
@@ -2757,7 +2757,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M567 267 L567 237 Q585 211 603 237 L603 267 Z",
-        "S'ALTRA FINESTRETA."
+        "L'ALTRA FINESTRETA."
       ],
       [
         "M383 290 L383 265 Q400 239 417 265 L417 290 Z",
@@ -2773,13 +2773,13 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M100 405 L700 405",
-        "ES TERRA DES CASTELL."
+        "EL TERRA DEL CASTELL."
       ]
     ]
   },
   {
     "id": "n2-coet",
-    "name": "COET CAP A SA LLUNA",
+    "name": "COET CAP A LA LLUNA",
     "group": "AVENTURES",
     "level": 2,
     "strokes": [
@@ -2793,11 +2793,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M400 69 Q342 119 319 203 L319 307",
-        "I S'ALTRE COSTAT."
+        "I L'ALTRE COSTAT."
       ],
       [
         "M353 160 L447 160",
-        "SA PUNTA DES COET."
+        "LA PUNTA DEL COET."
       ],
       [
         "M400 186 a38 38 0 1 1 0 76 a38 38 0 1 1 0 -76",
@@ -2805,7 +2805,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M400 197 a27 27 0 1 1 0 54 a27 27 0 1 1 0 -54",
-        "ES VIDRE DE SA FINESTRA."
+        "EL VIDRE DE LA FINESTRA."
       ],
       [
         "M319 254 L267 348 L319 323 L319 307",
@@ -2813,11 +2813,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M481 254 L533 348 L481 323 L481 307",
-        "S'ALTRA ALETA."
+        "L'ALTRA ALETA."
       ],
       [
         "M349 308 L338 342 L462 342 L451 308",
-        "ES MOTOR."
+        "EL MOTOR."
       ],
       [
         "M359 342 Q344 389 400 450 Q456 389 441 342",
@@ -2825,11 +2825,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M385 342 Q377 370 400 406 Q423 370 415 342",
-        "SA FLAMA PETITA."
+        "LA FLAMA PETITA."
       ],
       [
         "M599 57 a55 55 0 1 1 0 110 a55 55 0 1 1 0 -110",
-        "SA LLUNA."
+        "LA LLUNA."
       ],
       [
         "M581 79 a9 9 0 1 1 0 18 a9 9 0 1 1 0 -18",
@@ -2858,15 +2858,15 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M143 330 Q400 350 657 330 L591 402 L222 402 Z",
-        "ES CASC DES VAIXELL."
+        "EL CASC DEL VAIXELL."
       ],
       [
         "M400 335 L400 58",
-        "ES PAL CENTRAL."
+        "EL PAL CENTRAL."
       ],
       [
         "M400 58 L492 76 L400 97 Z",
-        "SA BANDERA PIRATA."
+        "LA BANDERA PIRATA."
       ],
       [
         "M382 117 Q270 154 302 263 L382 274 Z",
@@ -2874,11 +2874,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M418 117 Q550 160 516 263 L418 274 Z",
-        "S'ALTRA VELA."
+        "L'ALTRA VELA."
       ],
       [
         "M382 287 L263 287 L263 336",
-        "SA CABINA."
+        "LA CABINA."
       ],
       [
         "M263 308 L302 308 L302 336",
@@ -2898,15 +2898,15 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M496 357 a12 12 0 1 1 0 24 a12 12 0 1 1 0 -24",
-        "SA DARRERA FINESTRA."
+        "LA DARRERA FINESTRA."
       ],
       [
         "M542 309 L591 287 L657 330",
-        "SA PROA."
+        "LA PROA."
       ],
       [
         "M105 417 Q148 398 191 417 Q234 436 277 417 Q320 398 363 417 Q406 436 449 417 Q492 398 535 417 Q578 436 621 417 Q664 398 707 417",
-        "ONES DAVALL ES VAIXELL."
+        "ONES DAVALL EL VAIXELL."
       ],
       [
         "M164 447 Q207 429 250 447 Q293 465 336 447 Q379 429 422 447 Q465 465 508 447 Q551 429 594 447",
@@ -2916,7 +2916,7 @@ const QuadernModels=Object.freeze([
   },
   {
     "id": "n2-planeta",
-    "name": "PLANETA I SES LLUNES",
+    "name": "PLANETA I LES LLUNES",
     "group": "AVENTURES",
     "level": 2,
     "strokes": [
@@ -2926,15 +2926,15 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M262 182 C116 210 96 266 217 287 C377 317 638 241 679 183 C704 147 608 141 538 155",
-        "UN ANELL QUE ENVOLTA ES PLANETA."
+        "UN ANELL QUE ENVOLTA EL PLANETA."
       ],
       [
         "M258 204 C160 227 144 255 227 263 C377 283 619 221 648 185 Q657 172 544 175",
-        "S'INTERIOR DE S'ANELL."
+        "L'INTERIOR DE L'ANELL."
       ],
       [
         "M290 132 Q401 93 505 143",
-        "UNA BANDA DES PLANETA."
+        "UNA BANDA DEL PLANETA."
       ],
       [
         "M262 166 Q395 130 533 171",
@@ -2942,7 +2942,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M293 318 Q401 343 510 309",
-        "UNA BANDA A SA PART BAIXA."
+        "UNA BANDA A LA PART BAIXA."
       ],
       [
         "M148 70 a29 29 0 1 1 0 58 a29 29 0 1 1 0 -58",
@@ -2970,7 +2970,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M202 384 L238 384",
-        "SA LLUM DE S'ESTRELLA."
+        "LA LLUM DE L'ESTRELLA."
       ],
       [
         "M570 63 L570 93",
@@ -2978,7 +2978,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M555 78 L585 78",
-        "SA SEVA LLUM."
+        "LA SEVA LLUM."
       ]
     ],
     "seed": "CERCLE"
@@ -2991,11 +2991,11 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M213 348 L166 155 L284 231 L400 87 L516 231 L634 155 L587 348 Z",
-        "SES PUNTES DE SA CORONA."
+        "LES PUNTES DE LA CORONA."
       ],
       [
         "M213 348 L213 389 Q400 430 587 389 L587 348",
-        "SA BASE ARRODONIDA."
+        "LA BASE ARRODONIDA."
       ],
       [
         "M226 373 Q400 410 574 373",
@@ -3003,35 +3003,35 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M400 223 L446 280 L400 337 L354 280 Z",
-        "UN DIAMANT AS MIG."
+        "UN DIAMANT AL MIG."
       ],
       [
         "M400 223 L400 337",
-        "UNA CARA DES DIAMANT."
+        "UNA CARA DEL DIAMANT."
       ],
       [
         "M354 280 L446 280",
-        "S'ALTRA CARA."
+        "L'ALTRA CARA."
       ],
       [
         "M282 270 L307 296 L282 322 L257 296 Z",
-        "UNA JOIA A S'ESQUERRA."
+        "UNA JOIA A L'ESQUERRA."
       ],
       [
         "M518 270 L543 296 L518 322 L493 296 Z",
-        "UNA JOIA A SA DRETA."
+        "UNA JOIA A LA DRETA."
       ],
       [
         "M166 122 a16 16 0 1 1 0 32 a16 16 0 1 1 0 -32",
-        "UNA PERLA DAMUNT SA PUNTA."
+        "UNA PERLA DAMUNT LA PUNTA."
       ],
       [
         "M400 54 a16 16 0 1 1 0 32 a16 16 0 1 1 0 -32",
-        "SA PERLA CENTRAL."
+        "LA PERLA CENTRAL."
       ],
       [
         "M634 122 a16 16 0 1 1 0 32 a16 16 0 1 1 0 -32",
-        "SA DARRERA PERLA."
+        "LA DARRERA PERLA."
       ],
       [
         "M324 357 a7 7 0 1 1 0 14 a7 7 0 1 1 0 -14",
@@ -3045,7 +3045,7 @@ const QuadernModels=Object.freeze([
   },
   {
     "id": "n2-pocio",
-    "name": "POCIÓ DE SES ESTRELLES",
+    "name": "POCIÓ DE LES ESTRELLES",
     "group": "AVENTURES",
     "level": 2,
     "strokes": [
@@ -3055,19 +3055,19 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M326 109 L474 109 L474 133 L326 133 Z",
-        "ES COLL DE SA BOTELLA."
+        "EL COLL DE LA BOTELLA."
       ],
       [
         "M350 109 L340 55 Q400 38 460 55 L450 109",
-        "ES TAP DE SURO."
+        "EL TAP DE SURO."
       ],
       [
         "M352 71 Q400 59 448 71",
-        "UNA RETXA DES SURO."
+        "UNA RETXA DEL SURO."
       ],
       [
         "M260 294 Q305 275 355 285",
-        "SA POCIÓ DINS SA BOTELLA."
+        "LA POCIÓ DINS LA BOTELLA."
       ],
       [
         "M355 227 L445 227 L445 344 L355 344 Z",
@@ -3079,7 +3079,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M445 300 Q491 315 540 294",
-        "SA POCIÓ A S’ALTRE COSTAT."
+        "LA POCIÓ A L’ALTRE COSTAT."
       ],
       [
         "M488 343 a17 17 0 1 1 0 34 a17 17 0 1 1 0 -34",
@@ -3091,7 +3091,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M536 196 L568 196",
-        "SA LLUM DE S'ESPURNA."
+        "LA LLUM DE L'ESPURNA."
       ],
       [
         "M603 153 L603 207",
@@ -3107,7 +3107,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M189 118 L221 118",
-        "I SA SEVA LLUM."
+        "I LA SEVA LLUM."
       ]
     ]
   },
@@ -3119,7 +3119,7 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M480 128 C490 79 545 65 579 105 L620 113 Q644 127 626 152 Q599 171 568 157 Q544 186 510 171 Z",
-        "ES CAP DES DRAC QUE VOLA."
+        "EL CAP DEL DRAC QUE VOLA."
       ],
       [
         "M495 96 L476 52 Q509 56 524 81",
@@ -3127,15 +3127,15 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M547 83 L576 44 L579 105",
-        "S’ALTRA BANYA."
+        "L’ALTRA BANYA."
       ],
       [
         "M510 171 C464 208 413 225 342 213 Q278 207 231 250 Q187 281 104 252 C143 328 258 320 318 285",
-        "ES COS I SA COA EN MOVIMENT."
+        "EL COS I LA COA EN MOVIMENT."
       ],
       [
         "M568 157 C567 226 505 282 443 294 Q362 319 318 285",
-        "ES PIT I SA PANXA."
+        "EL PIT I LA PANXA."
       ],
       [
         "M443 294 Q455 337 425 354 L391 341 L410 319",
@@ -3151,7 +3151,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M342 213 Q279 113 179 49",
-        "ES PLEC PRINCIPAL DE S’ALA."
+        "EL PLEC PRINCIPAL DE L’ALA."
       ],
       [
         "M279 141 L181 146",
@@ -3163,7 +3163,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M430 210 Q407 123 347 72 Q404 78 450 122 Q472 109 486 158",
-        "S’ALTRA ALA DARRERE."
+        "L’ALTRA ALA DARRERE."
       ],
       [
         "M546 122 C546 108 566 108 566 122 C566 136 546 136 546 122",
@@ -3171,19 +3171,19 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M556 122 L558 122",
-        "SA PUPIL·LA."
+        "LA PUPIL·LA."
       ],
       [
         "M618 130 L614 130",
-        "ES NAS."
+        "EL NAS."
       ],
       [
         "M574 148 Q599 158 621 145",
-        "ES SOMRIURE."
+        "EL SOMRIURE."
       ],
       [
         "M487 199 Q509 215 515 230",
-        "UNA RETXA DE SA PANXA."
+        "UNA RETXA DE LA PANXA."
       ],
       [
         "M461 216 Q481 242 484 257",
@@ -3195,13 +3195,13 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M92 356 Q159 342 202 355",
-        "ES VENT DEVORA SA COA."
+        "EL VENT DEVORA LA COA."
       ]
     ]
   },
   {
     "id": "n2-mapa",
-    "name": "MAPA DES TRESOR",
+    "name": "MAPA DEL TRESOR",
     "group": "AVENTURES",
     "level": 2,
     "strokes": [
@@ -3219,27 +3219,27 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M315 189 L331 199 L346 189",
-        "SA PUNTA DE SA MUNTANYA."
+        "LA PUNTA DE LA MUNTANYA."
       ],
       [
         "M428 201 L428 256",
-        "ES TRONC D'UNA PALMERA."
+        "EL TRONC D'UNA PALMERA."
       ],
       [
         "M428 201 Q400 169 373 187 Q410 184 428 201 Q459 165 486 188 Q450 184 428 201",
-        "SES FULLES DE SA PALMERA."
+        "LES FULLES DE LA PALMERA."
       ],
       [
         "M476 243 L512 279",
-        "UNA CREU DES TRESOR."
+        "UNA CREU DEL TRESOR."
       ],
       [
         "M512 243 L476 279",
-        "S'ALTRA RETXA DE SA CREU."
+        "L'ALTRA RETXA DE LA CREU."
       ],
       [
         "M241 267 Q252 255 263 267",
-        "COMENÇA ES CAMINET."
+        "COMENÇA EL CAMINET."
       ],
       [
         "M276 275 L295 282",
@@ -3251,7 +3251,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M351 271 Q364 254 378 265",
-        "SEGUEIX ES CAMINET."
+        "SEGUEIX EL CAMINET."
       ],
       [
         "M394 279 L413 291",
@@ -3267,7 +3267,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M557 138 L607 138",
-        "ES QUATRE PUNTS."
+        "ELS QUATRE PUNTS."
       ]
     ]
   },
@@ -3283,7 +3283,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M230 179 L570 179 L570 216 L230 216 Z",
-        "SA TAPADORA."
+        "LA TAPADORA."
       ],
       [
         "M372 216 L372 419",
@@ -3291,27 +3291,27 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M428 216 L428 419",
-        "S'ALTRE COSTAT DE SA CINTA."
+        "L'ALTRE COSTAT DE LA CINTA."
       ],
       [
         "M372 179 C275 185 265 90 324 89 Q372 92 400 179",
-        "UNA BAGA DES LLAÇ."
+        "UNA BAGA DEL LLAÇ."
       ],
       [
         "M428 179 C525 185 535 90 476 89 Q428 92 400 179",
-        "S'ALTRA BAGA."
+        "L'ALTRA BAGA."
       ],
       [
         "M382 156 Q400 143 418 156 L428 179 L372 179 Z",
-        "ES NUS DES LLAÇ."
+        "EL NUS DEL LLAÇ."
       ],
       [
         "M400 179 Q349 231 307 275 L332 278 L332 305 Q387 272 408 219",
-        "UNA CUA DE SA CINTA."
+        "UNA CUA DE LA CINTA."
       ],
       [
         "M418 179 Q470 228 493 275 L468 278 L468 305 Q422 269 407 219",
-        "S'ALTRA CUA."
+        "L'ALTRA CUA."
       ],
       [
         "M280 338 L313 338",
@@ -3327,7 +3327,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M496 330 L496 370",
-        "SA LLUM DE S'ESTRELLA."
+        "LA LLUM DE L'ESTRELLA."
       ]
     ],
     "seed": "RECTANGLE"
@@ -3348,23 +3348,23 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M341 115 Q362 142 400 132 Q437 142 459 115",
-        "SA PRIMERA BOLLA."
+        "LA PRIMERA BOLLA."
       ],
       [
         "M287 185 Q343 211 400 185 Q458 211 513 185",
-        "SA SEGONA BOLLA."
+        "LA SEGONA BOLLA."
       ],
       [
         "M377 45 Q377 21 410 24",
-        "ES CAPOLL D'UNA CIRERETA."
+        "EL CAPOLL D'UNA CIRERETA."
       ],
       [
         "M388 59 a14 14 0 1 1 0 28 a14 14 0 1 1 0 -28",
-        "SA CIRERETA."
+        "LA CIRERETA."
       ],
       [
         "M329 298 L452 354",
-        "UNA RATXA DE SA GALETA."
+        "UNA RATXA DE LA GALETA."
       ],
       [
         "M352 345 L430 395",
@@ -3405,7 +3405,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M218 199 L400 62 L582 199 Z",
-        "SA TEULADA."
+        "LA TEULADA."
       ],
       [
         "M453 102 L453 51 L498 51 L498 136",
@@ -3417,7 +3417,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M418 346 a5 5 0 1 1 0 10 a5 5 0 1 1 0 -10",
-        "ES POM DE SA PORTA."
+        "EL POM DE LA PORTA."
       ],
       [
         "M273 231 L338 231 L338 300 L273 300 Z",
@@ -3425,27 +3425,27 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M305 231 L305 300",
-        "ES MARC VERTICAL."
+        "EL MARC VERTICAL."
       ],
       [
         "M273 265 L338 265",
-        "ES MARC HORITZONTAL."
+        "EL MARC HORITZONTAL."
       ],
       [
         "M462 231 L527 231 L527 300 L462 300 Z",
-        "S'ALTRA FINESTRA."
+        "L'ALTRA FINESTRA."
       ],
       [
         "M494 231 L494 300",
-        "ES SEU MARC."
+        "EL SEU MARC."
       ],
       [
         "M462 265 L527 265",
-        "I S'ALTRA RETXA."
+        "I L'ALTRA RETXA."
       ],
       [
         "M400 111 a18 18 0 1 1 0 36 a18 18 0 1 1 0 -36",
-        "UNA FINESTRA A SA TEULADA."
+        "UNA FINESTRA A LA TEULADA."
       ],
       [
         "M128 403 L128 353 L147 337 L166 353 L166 403 L185 403 L185 353 L204 337 L223 353 L223 403",
@@ -3453,7 +3453,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M577 403 L577 353 L596 337 L615 353 L615 403 L634 403 L634 353 L653 337 L672 353 L672 403",
-        "S'ALTRA TANCA."
+        "L'ALTRA TANCA."
       ],
       [
         "M365 403 L332 449",
@@ -3461,7 +3461,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M435 403 L468 449",
-        "I S'ALTRE COSTAT DES CAMÍ."
+        "I L'ALTRE COSTAT DEL CAMÍ."
       ]
     ],
     "seed": "RECTANGLE"
@@ -3474,15 +3474,15 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M290 64 L510 64 Q527 64 527 81 L527 201 Q527 218 510 218 L290 218 Q273 218 273 201 L273 81 Q273 64 290 64 Z",
-        "UN QUADRAT AMB SES PUNTES RODONES."
+        "UN QUADRAT AMB LES PUNTES RODONES."
       ],
       [
         "M400 64 L400 35",
-        "S'ANTENA."
+        "L'ANTENA."
       ],
       [
         "M400 17 a9 9 0 1 1 0 18 a9 9 0 1 1 0 -18",
-        "UNA BIMBOLLETA A S'ANTENA."
+        "UNA BIMBOLLETA A L'ANTENA."
       ],
       [
         "M330 109 a22 22 0 1 1 0 44 a22 22 0 1 1 0 -44",
@@ -3490,7 +3490,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M470 109 a22 22 0 1 1 0 44 a22 22 0 1 1 0 -44",
-        "S'ALTRE ULL."
+        "L'ALTRE ULL."
       ],
       [
         "M343 174 L457 174 L457 193 L343 193 Z",
@@ -3498,11 +3498,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M365 218 L365 244 L435 244 L435 218",
-        "ES COLL."
+        "EL COLL."
       ],
       [
         "M319 244 L481 244 L481 373 L319 373 Z",
-        "ES COS."
+        "EL COS."
       ],
       [
         "M338 266 L462 266 L462 310 L338 310 Z",
@@ -3510,7 +3510,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M352 289 L370 289 L382 277 L397 301 L413 282 L432 289 L448 289",
-        "UN SENYAL A SA PANTALLA."
+        "UN SENYAL A LA PANTALLA."
       ],
       [
         "M319 269 L250 269 L229 328 L267 341 L288 305 L319 305",
@@ -3518,7 +3518,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M481 269 L550 269 L571 328 L533 341 L512 305 L481 305",
-        "S'ALTRE BRAÇ."
+        "L'ALTRE BRAÇ."
       ],
       [
         "M229 328 Q205 353 229 365 L248 345 L267 341",
@@ -3526,7 +3526,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M571 328 Q595 353 571 365 L552 345 L533 341",
-        "S'ALTRA PINÇA."
+        "L'ALTRA PINÇA."
       ],
       [
         "M341 373 L341 419 L294 438 L385 438 L385 373",
@@ -3534,7 +3534,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M415 373 L415 438 L506 438 L459 419 L459 373",
-        "S'ALTRA CAMA."
+        "L'ALTRA CAMA."
       ]
     ],
     "seed": "QUADRAT"
@@ -3551,35 +3551,35 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M400 292 L388 310 L412 310 Z",
-        "ES NUS DES GLOBUS."
+        "EL NUS DEL GLOBUS."
       ],
       [
         "M400 310 Q373 354 405 420",
-        "SA CORDA."
+        "LA CORDA."
       ],
       [
         "M292 160 C226 90 144 128 157 211 Q166 279 232 287 Q280 283 310 216",
-        "UN GLOBUS A S'ESQUERRA."
+        "UN GLOBUS A L'ESQUERRA."
       ],
       [
         "M232 287 L220 306 L244 306 Z",
-        "ES NUS."
+        "EL NUS."
       ],
       [
         "M232 306 Q259 361 405 420",
-        "SA CORDA D'AQUEST GLOBUS."
+        "LA CORDA D'AQUEST GLOBUS."
       ],
       [
         "M508 160 C574 90 656 128 643 211 Q634 279 568 287 Q520 283 490 216",
-        "UN GLOBUS A SA DRETA."
+        "UN GLOBUS A LA DRETA."
       ],
       [
         "M568 287 L556 306 L580 306 Z",
-        "ES SEU NUS."
+        "EL SEU NUS."
       ],
       [
         "M568 306 Q541 361 405 420",
-        "I SA SEVA CORDA."
+        "I LA SEVA CORDA."
       ],
       [
         "M302 142 Q292 175 320 198",
@@ -3595,7 +3595,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M405 420 Q375 385 355 414 Q371 439 405 420 Q435 385 455 414 Q439 439 405 420",
-        "UN LLAÇ QUE UNEIX SES CORDES."
+        "UN LLAÇ QUE UNEIX LES CORDES."
       ]
     ],
     "seed": "COR"
@@ -3612,27 +3612,27 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M142 244 Q206 192 271 244 Q335 192 400 244 Q465 192 529 244 Q594 192 658 244",
-        "SA VORA DES PARAIGUA."
+        "LA VORA DEL PARAIGUA."
       ],
       [
         "M400 67 Q272 107 271 244",
-        "UN COSTAT DE SA TELA."
+        "UN COSTAT DE LA TELA."
       ],
       [
         "M400 67 Q528 107 529 244",
-        "S'ALTRE COSTAT."
+        "L'ALTRE COSTAT."
       ],
       [
         "M400 67 L400 244",
-        "SA RETXA CENTRAL."
+        "LA RETXA CENTRAL."
       ],
       [
         "M400 67 L400 39",
-        "SA PUNTETA."
+        "LA PUNTETA."
       ],
       [
         "M400 244 L400 384 Q400 433 442 433 Q479 433 479 397 Q479 380 465 380 Q451 380 451 397 Q451 407 442 407 Q426 407 426 384 L426 230",
-        "ES MÀNEC EN FORMA DE J."
+        "EL MÀNEC EN FORMA DE J."
       ],
       [
         "M136 88 L120 118",
@@ -3656,7 +3656,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M249 311 L233 341",
-        "PLUJA DAVALL ES PARAIGUA."
+        "PLUJA DAVALL EL PARAIGUA."
       ]
     ]
   },
@@ -3672,31 +3672,31 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M255 161 L268 302 Q278 355 400 355 Q522 355 532 302 L545 161",
-        "ES COS DE SA TASSA."
+        "EL COS DE LA TASSA."
       ],
       [
         "M541 198 C667 154 688 292 532 299",
-        "ES MÀNEC."
+        "EL MÀNEC."
       ],
       [
         "M540 220 C634 189 648 268 535 276",
-        "DINS ES MÀNEC."
+        "DINS EL MÀNEC."
       ],
       [
         "M275 332 C151 347 166 402 400 414 C634 402 649 347 525 332",
-        "ES PLATET."
+        "EL PLATET."
       ],
       [
         "M231 374 Q400 411 569 374",
-        "SA VORA DES PLATET."
+        "LA VORA DEL PLATET."
       ],
       [
         "M400 233 C365 199 329 242 365 276 L400 309 L435 276 C471 242 435 199 400 233 Z",
-        "UN COR A SA TASSA."
+        "UN COR A LA TASSA."
       ],
       [
         "M341 128 C307 103 368 82 336 53",
-        "ES VAPOR CALENT."
+        "EL VAPOR CALENT."
       ],
       [
         "M400 116 C366 91 427 70 395 41",
@@ -3712,7 +3712,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M141 333 a5 5 0 1 1 0 10 a5 5 0 1 1 0 -10",
-        "XOCOLATA A SA GALETA."
+        "XOCOLATA A LA GALETA."
       ],
       [
         "M171 353 a5 5 0 1 1 0 10 a5 5 0 1 1 0 -10",
@@ -3729,27 +3729,27 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M218 278 Q301 214 400 249 Q490 259 530 219 L653 136 Q637 226 547 300 Q488 369 400 369 Q279 369 218 278 Z",
-        "ES COS I ES BROC DE SA LLÀNTIA."
+        "EL COS I EL BROC DE LA LLÀNTIA."
       ],
       [
         "M261 253 Q215 160 148 218 Q100 268 156 315 Q183 335 244 322",
-        "ES MÀNEC RODÓ."
+        "EL MÀNEC RODÓ."
       ],
       [
         "M244 257 Q204 193 169 228 Q142 267 180 290 Q206 300 227 289",
-        "DINS ES MÀNEC."
+        "DINS EL MÀNEC."
       ],
       [
         "M311 245 Q313 199 400 199 Q487 199 489 247",
-        "SA TAPADORA."
+        "LA TAPADORA."
       ],
       [
         "M377 198 Q359 174 400 163 Q441 174 423 198",
-        "ES POM."
+        "EL POM."
       ],
       [
         "M372 369 L352 407 Q400 420 448 407 L428 369",
-        "ES PEU DE SA LLÀNTIA."
+        "EL PEU DE LA LLÀNTIA."
       ],
       [
         "M282 289 Q400 332 523 282",
@@ -3761,11 +3761,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M400 262 L418 281 L400 301 L382 281 Z",
-        "UNA JOIA AS MIG."
+        "UNA JOIA AL MIG."
       ],
       [
         "M647 136 C588 101 697 83 655 42",
-        "FUM MÀGIC QUE SURT DES BROC."
+        "FUM MÀGIC QUE SURT DEL BROC."
       ],
       [
         "M591 73 L591 105",
@@ -3773,7 +3773,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M575 89 L607 89",
-        "SA LLUM DE S'ESPURNA."
+        "LA LLUM DE L'ESPURNA."
       ],
       [
         "M707 111 L707 143",
@@ -3787,13 +3787,13 @@ const QuadernModels=Object.freeze([
   },
   {
     "id": "n3-mussol",
-    "name": "MUSSOL DE SA NIT",
+    "name": "MUSSOL DE LA NIT",
     "group": "ANIMALS",
     "level": 3,
     "strokes": [
       [
         "M292 160 L263 87 Q312 86 354 114 Q400 97 446 114 Q488 86 537 87 L508 160 Q551 243 512 303 Q400 370 288 303 Q249 243 292 160 Z",
-        "DIBUIXA ES CAP I SES PUNTES DE SES ORELLES."
+        "DIBUIXA EL CAP I LES PUNTES DE LES ORELLES."
       ],
       [
         "M350 135 a59 59 0 1 1 0 118 a59 59 0 1 1 0 -118",
@@ -3801,15 +3801,15 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M450 135 a59 59 0 1 1 0 118 a59 59 0 1 1 0 -118",
-        "I S’ALTRA ROTLANA."
+        "I L’ALTRA ROTLANA."
       ],
       [
         "M350 160 a31 34 0 1 1 0 68 a31 34 0 1 1 0 -68",
-        "ES PRIMER ULL."
+        "EL PRIMER ULL."
       ],
       [
         "M450 160 a31 34 0 1 1 0 68 a31 34 0 1 1 0 -68",
-        "ES SEGON ULL."
+        "EL SEGON ULL."
       ],
       [
         "M359 178 a9 10 0 1 1 0 20 a9 10 0 1 1 0 -20",
@@ -3821,11 +3821,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M385 251 L415 251 L400 276 Z",
-        "ES BEC."
+        "EL BEC."
       ],
       [
         "M297 305 Q273 342 302 377 Q400 424 498 377 Q527 342 503 305",
-        "ES COS."
+        "EL COS."
       ],
       [
         "M296 311 Q331 326 343 371 Q317 368 302 353",
@@ -3833,7 +3833,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M504 311 Q469 326 457 371 Q483 368 498 353",
-        "S’ALTRA ALA."
+        "L’ALTRA ALA."
       ],
       [
         "M362 326 Q376 341 390 326",
@@ -3845,7 +3845,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M388 352 Q400 367 412 352",
-        "UNA PLOMA AS MIG."
+        "UNA PLOMA AL MIG."
       ],
       [
         "M360 380 L360 407 Q370 390 380 407 L380 384",
@@ -3853,7 +3853,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M420 384 L420 407 Q430 390 440 407 L440 380",
-        "S’ALTRA POTA."
+        "L’ALTRA POTA."
       ],
       [
         "M155 408 Q400 397 645 408 L625 430 Q400 421 175 430 Z",
@@ -3869,7 +3869,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M640 71 C564 58 547 159 620 174 Q655 179 677 150 C615 154 598 98 640 71 Z",
-        "SA LLUNA."
+        "LA LLUNA."
       ],
       [
         "M169.0 99.0 L173.7 111.5 L187.1 112.1 L176.6 120.5 L180.2 133.4 L169.0 126.0 L157.8 133.4 L161.4 120.5 L150.9 112.1 L164.3 111.5 Z",
@@ -3889,11 +3889,11 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M243 285 C169 261 158 170 211 116 Q267 65 344 105 Q419 57 480 120 Q551 78 599 150 Q632 218 563 259 Q541 300 478 297",
-        "COMENÇA PES CAP I SES ORELLES GROSSES."
+        "COMENÇA PEL CAP I LES ORELLES GROSSES."
       ],
       [
         "M243 285 C207 340 226 402 274 414 L312 414 L322 364 Q363 382 405 372 L415 414 L460 414 Q497 365 478 297",
-        "ES COS I SES POTES."
+        "EL COS I LES POTES."
       ],
       [
         "M344 105 Q304 126 296 179 Q286 242 331 270",
@@ -3901,7 +3901,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M480 120 Q513 157 504 215 Q499 245 465 267",
-        "S’ALTRA ORELLA."
+        "L’ALTRA ORELLA."
       ],
       [
         "M331 270 Q340 312 378 333 Q423 355 445 316 Q457 293 437 286 Q422 305 397 300 Q374 293 384 256",
@@ -3909,7 +3909,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M365 320 Q376 312 381 301",
-        "UNA RETXA DE SA TROMPA."
+        "UNA RETXA DE LA TROMPA."
       ],
       [
         "M390 333 Q405 323 407 305",
@@ -3921,7 +3921,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M440 176 a15 23 0 1 1 0 46 a15 23 0 1 1 0 -46",
-        "S’ALTRE ULL."
+        "L’ALTRE ULL."
       ],
       [
         "M357 187 a5 7 0 1 1 0 14 a5 7 0 1 1 0 -14",
@@ -3937,7 +3937,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M424 164 Q441 151 457 166",
-        "S’ALTRA CELLA."
+        "L’ALTRA CELLA."
       ],
       [
         "M406 239 Q421 255 440 239",
@@ -3945,7 +3945,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M241 317 Q187 330 198 372 Q184 390 173 368",
-        "SA CUA."
+        "LA CUA."
       ],
       [
         "M266 414 Q266 399 276 399 Q286 399 286 414",
@@ -3961,7 +3961,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M445 414 Q445 399 455 399 Q465 399 465 414",
-        "I ES DARRER."
+        "I EL DARRER."
       ],
       [
         "M544 49 a21 21 0 1 1 0 42 a21 21 0 1 1 0 -42",
@@ -3973,7 +3973,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M608 92 Q616 78 629 83",
-        "ES REFLEX DE SA LLUM."
+        "EL REFLEX DE LA LLUM."
       ],
       [
         "M682 161 a15 15 0 1 1 0 30 a15 15 0 1 1 0 -30",
@@ -3981,7 +3981,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M153 436 Q400 424 642 436",
-        "ES TERRA."
+        "EL TERRA."
       ]
     ]
   },
@@ -3997,7 +3997,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M293 160 L277 88 Q312 98 340 139 Q371 130 399 144 L432 91 L441 169 C477 204 459 254 415 276 Q360 306 305 273 Q261 246 276 200 Z",
-        "ES CAP I SES ORELLES."
+        "EL CAP I LES ORELLES."
       ],
       [
         "M291 118 L305 163 L326 148",
@@ -4005,7 +4005,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M421 118 L410 151 L428 165",
-        "DINS S’ALTRA."
+        "DINS L’ALTRA."
       ],
       [
         "M323 189 a10 16 0 1 1 0 32 a10 16 0 1 1 0 -32",
@@ -4013,11 +4013,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M409 189 a10 16 0 1 1 0 32 a10 16 0 1 1 0 -32",
-        "I S’ALTRE ULL."
+        "I L’ALTRE ULL."
       ],
       [
         "M350 229 L380 229 L365 244 Z",
-        "ES NAS."
+        "EL NAS."
       ],
       [
         "M365 244 Q344 263 330 250",
@@ -4025,11 +4025,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M365 244 Q386 263 400 250",
-        "S’ALTRA GALTA."
+        "L’ALTRA GALTA."
       ],
       [
         "M319 279 C266 309 270 382 304 412 Q377 439 449 405 Q485 344 414 278",
-        "ES COS."
+        "EL COS."
       ],
       [
         "M307 326 Q343 309 360 337",
@@ -4037,7 +4037,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M423 326 Q389 309 370 337",
-        "S’ALTRA POTA DAVANT."
+        "L’ALTRA POTA DAVANT."
       ],
       [
         "M339 355 Q365 337 391 355 Q396 392 365 405 Q334 392 339 355 Z",
@@ -4045,11 +4045,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M332 350 Q365 326 398 350 L391 362 L339 362 Z",
-        "ES CAPELL DE S’AGLÀ."
+        "EL CAPELL DE L’AGLÀ."
       ],
       [
         "M365 335 L370 321",
-        "ES CAPOLL."
+        "EL CAPOLL."
       ],
       [
         "M350 344 L357 355",
@@ -4065,15 +4065,15 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M419 411 Q462 395 476 420 Q446 432 403 425",
-        "S’ALTRA POTA."
+        "L’ALTRA POTA."
       ],
       [
         "M526 111 Q581 111 602 181 Q621 266 553 308",
-        "UNA CORBA DINS SA CUA."
+        "UNA CORBA DINS LA CUA."
       ],
       [
         "M172 436 Q400 425 663 436",
-        "UNA BRANCA BAIX SES POTES."
+        "UNA BRANCA BAIX LES POTES."
       ],
       [
         "M208 432 Q166 396 132 410 Q158 438 208 432 Z",
@@ -4083,7 +4083,7 @@ const QuadernModels=Object.freeze([
   },
   {
     "id": "n3-cigne",
-    "name": "CIGNE DAMUNT S’AIGUA",
+    "name": "CIGNE DAMUNT L’AIGUA",
     "group": "ANIMALS",
     "level": 3,
     "strokes": [
@@ -4093,7 +4093,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M230 114 Q243 131 253 137 C255 179 215 214 212 261 Q210 302 249 331",
-        "DIBUIXA S’ALTRE COSTAT DES COLL."
+        "DIBUIXA L’ALTRE COSTAT DEL COLL."
       ],
       [
         "M230 114 L181 135 L253 137",
@@ -4101,7 +4101,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M199 128 L214 136",
-        "ES CANTELL DES BEC."
+        "EL CANTELL DEL BEC."
       ],
       [
         "M269 103 C269 96 279 96 279 103 C279 110 269 110 269 103",
@@ -4109,11 +4109,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M269 121 Q259 119 253 137",
-        "ES DETALL DES CAP."
+        "EL DETALL DEL CAP."
       ],
       [
         "M342 288 Q427 250 507 275 Q576 280 636 225 Q616 285 671 270 Q636 328 587 351 C511 391 341 390 249 331",
-        "ES COS I SA COA ELEGANT."
+        "EL COS I LA COA ELEGANT."
       ],
       [
         "M318 322 C361 278 447 288 507 308 Q550 312 586 295 Q552 350 468 358 Q374 363 318 322 Z",
@@ -4129,15 +4129,15 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M493 348 Q532 340 553 326",
-        "SA DARRERA PLOMA."
+        "LA DARRERA PLOMA."
       ],
       [
         "M585 351 Q619 333 634 310",
-        "UN DETALL DE SA COA."
+        "UN DETALL DE LA COA."
       ],
       [
         "M122 364 Q163 355 201 364",
-        "UNA ONETA DARRERE ES CIGNE."
+        "UNA ONETA DARRERE EL CIGNE."
       ],
       [
         "M151 390 Q194 382 239 390",
@@ -4145,7 +4145,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M280 404 Q342 395 398 404",
-        "S’AIGUA ES MOU."
+        "L’AIGUA ES MOU."
       ],
       [
         "M444 414 Q502 403 559 412",
@@ -4153,7 +4153,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M595 384 Q648 372 706 383",
-        "S’AIGUA DEVORA SA COA."
+        "L’AIGUA DEVORA LA COA."
       ],
       [
         "M137 309 Q116 273 120 235",
@@ -4161,7 +4161,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M120 235 Q94 225 100 200 Q123 185 128 213 L120 235",
-        "SA PUNTA DE SA CANYA."
+        "LA PUNTA DE LA CANYA."
       ],
       [
         "M122 285 Q151 248 166 253 Q160 282 122 285",
@@ -4169,11 +4169,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M715 356 Q737 324 734 291",
-        "UNA CANYETA A S’ALTRE COSTAT."
+        "UNA CANYETA A L’ALTRE COSTAT."
       ],
       [
         "M734 291 Q718 260 738 250 Q760 256 751 279 L734 291",
-        "SA PUNTA DE S’ALTRA CANYA."
+        "LA PUNTA DE L’ALTRA CANYA."
       ],
       [
         "M732 320 Q702 291 689 303 Q703 326 732 320",
@@ -4184,13 +4184,13 @@ const QuadernModels=Object.freeze([
   },
   {
     "id": "n3-cervol",
-    "name": "CÉRVOL DES BOSC",
+    "name": "CÉRVOL DEL BOSC",
     "group": "ANIMALS",
     "level": 3,
     "strokes": [
       [
         "M287 160 Q272 111 226 110 Q228 160 273 182 Q250 223 280 258 Q330 307 390 250 Q420 215 398 181 Q442 157 444 110 Q397 109 383 160 Q336 138 287 160 Z",
-        "ES CAP I SES DUES ORELLES."
+        "EL CAP I LES DUES ORELLES."
       ],
       [
         "M287 160 L265 82 L233 51",
@@ -4198,11 +4198,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M265 82 L282 40",
-        "UNA BRANCA DE SA BANYA."
+        "UNA BRANCA DE LA BANYA."
       ],
       [
         "M383 160 L405 82 L438 51",
-        "S’ALTRA BANYA."
+        "L’ALTRA BANYA."
       ],
       [
         "M405 82 L389 40",
@@ -4214,7 +4214,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M427 130 Q405 134 394 156",
-        "DINS S’ALTRA."
+        "DINS L’ALTRA."
       ],
       [
         "M295 193 a10 15 0 1 1 0 30 a10 15 0 1 1 0 -30",
@@ -4222,11 +4222,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M375 193 a10 15 0 1 1 0 30 a10 15 0 1 1 0 -30",
-        "S’ALTRE ULL."
+        "L’ALTRE ULL."
       ],
       [
         "M318 247 Q335 231 352 247 Q335 264 318 247 Z",
-        "ES NAS."
+        "EL NAS."
       ],
       [
         "M335 262 Q320 277 308 266",
@@ -4234,11 +4234,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M335 262 Q350 277 362 266",
-        "S’ALTRA GALTA."
+        "L’ALTRA GALTA."
       ],
       [
         "M286 267 Q258 302 285 355 L280 425 L305 425 L326 364 Q404 382 491 346 L509 425 L534 425 L535 330 Q576 298 531 260 Q479 233 391 265",
-        "ES COS I SES POTES."
+        "EL COS I LES POTES."
       ],
       [
         "M342 368 L350 425 L374 425 L381 373",
@@ -4246,11 +4246,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M464 358 L468 425 L492 425 L492 350",
-        "S’ALTRA POTA."
+        "L’ALTRA POTA."
       ],
       [
         "M538 270 Q579 233 606 250 Q595 291 550 299",
-        "SA CUA."
+        "LA CUA."
       ],
       [
         "M280 416 L306 416",
@@ -4274,7 +4274,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M169 427 L155 403 L181 418 L192 391 L207 427",
-        "HERBETA DES BOSC."
+        "HERBETA DEL BOSC."
       ],
       [
         "M587 427 L577 398 L605 417 L622 389 L635 427",
@@ -4282,7 +4282,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M125 442 Q390 432 675 442",
-        "ES CAMÍ DES BOSC."
+        "EL CAMÍ DEL BOSC."
       ]
     ]
   },
@@ -4298,15 +4298,15 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M399 208 Q347 163 310 198 Q273 263 296 333",
-        "UNA ALA A S’ESQUERRA."
+        "UNA ALA A L’ESQUERRA."
       ],
       [
         "M399 208 Q451 163 488 198 Q525 263 502 333",
-        "S’ALTRA ALA."
+        "L’ALTRA ALA."
       ],
       [
         "M399 110 C362 84 328 118 338 158 Q348 187 399 191 Q450 187 460 158 C470 118 436 84 399 110 Z",
-        "SA CARA CLARA."
+        "LA CARA CLARA."
       ],
       [
         "M370 133 a10 14 0 1 1 0 28 a10 14 0 1 1 0 -28",
@@ -4314,15 +4314,15 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M428 133 a10 14 0 1 1 0 28 a10 14 0 1 1 0 -28",
-        "I S’ALTRE."
+        "I L’ALTRE."
       ],
       [
         "M379 175 L419 175 L399 199 Z",
-        "ES BEC."
+        "EL BEC."
       ],
       [
         "M399 220 a67 86 0 1 1 0 172 a67 86 0 1 1 0 -172",
-        "SA PANXA BLANCA."
+        "LA PANXA BLANCA."
       ],
       [
         "M351 396 Q294 391 284 422 Q318 440 369 421",
@@ -4330,7 +4330,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M447 396 Q504 391 514 422 Q480 440 429 421",
-        "S’ALTRA POTA."
+        "L’ALTRA POTA."
       ],
       [
         "M312 421 L331 409",
@@ -4342,15 +4342,15 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M555 331 Q605 286 655 331 Q605 376 555 331 Z",
-        "ES PEIXET."
+        "EL PEIXET."
       ],
       [
         "M655 331 L696 307 L696 355 Z",
-        "SA CUA DES PEIXET."
+        "LA CUA DEL PEIXET."
       ],
       [
         "M574 319 a6 7 0 1 1 0 14 a6 7 0 1 1 0 -14",
-        "UN ULL DES PEIXET."
+        "UN ULL DEL PEIXET."
       ],
       [
         "M608 314 Q623 331 608 348",
@@ -4391,11 +4391,11 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M296 230 C240 132 303 61 400 61 C497 61 560 132 504 230",
-        "ES CAP REDÓ DES POP."
+        "EL CAP REDÓ DEL POP."
       ],
       [
         "M296 230 C265 241 213 250 210 203 Q202 174 180 190 C143 233 190 303 266 290",
-        "UN BRAÇ CAP A S’ESQUERRA."
+        "UN BRAÇ CAP A L’ESQUERRA."
       ],
       [
         "M266 290 C223 337 166 321 146 356 Q142 383 169 380 Q246 363 297 318",
@@ -4407,7 +4407,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M333 376 Q348 332 368 308",
-        "TANCA ES TERCER BRAÇ."
+        "TANCA EL TERCER BRAÇ."
       ],
       [
         "M368 308 C348 389 384 436 421 407 Q437 391 413 370",
@@ -4415,7 +4415,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M413 370 L405 312",
-        "TANCA ES QUART BRAÇ."
+        "TANCA EL QUART BRAÇ."
       ],
       [
         "M405 312 C443 344 426 424 482 414 Q512 408 495 380 Q470 350 469 308",
@@ -4431,7 +4431,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M538 248 C588 225 592 173 569 164 Q545 151 544 184 Q534 207 504 230",
-        "ES VUITÈ BRAÇ."
+        "EL VUITÈ BRAÇ."
       ],
       [
         "M353 143 a20 25 0 1 1 0 50 a20 25 0 1 1 0 -50",
@@ -4439,7 +4439,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M447 143 a20 25 0 1 1 0 50 a20 25 0 1 1 0 -50",
-        "S’ALTRE ULL."
+        "L’ALTRE ULL."
       ],
       [
         "M359 153 a7 9 0 1 1 0 18 a7 9 0 1 1 0 -18",
@@ -4463,7 +4463,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M389 365 a8 8 0 1 1 0 16 a8 8 0 1 1 0 -16",
-        "UNA VENTOSA AS MIG."
+        "UNA VENTOSA AL MIG."
       ],
       [
         "M477 366 a8 8 0 1 1 0 16 a8 8 0 1 1 0 -16",
@@ -4471,7 +4471,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M563 337 a8 8 0 1 1 0 16 a8 8 0 1 1 0 -16",
-        "UNA VENTOSA A SA DRETA."
+        "UNA VENTOSA A LA DRETA."
       ],
       [
         "M104 429 L104 359 Q67 346 75 318 Q105 320 112 347 Q112 301 135 290 Q158 322 130 352 L130 429",
@@ -4493,7 +4493,7 @@ const QuadernModels=Object.freeze([
   },
   {
     "id": "n3-cavall",
-    "name": "CAVALL AMB SA CRINERA",
+    "name": "CAVALL AMB LA CRINERA",
     "group": "ANIMALS",
     "level": 3,
     "strokes": [
@@ -4503,43 +4503,43 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M380 111 Q407 51 438 58 Q441 103 421 135",
-        "S’ALTRA ORELLA."
+        "L’ALTRA ORELLA."
       ],
       [
         "M367 113 Q373 105 380 111",
-        "ES FRONT."
+        "EL FRONT."
       ],
       [
         "M327 134 C295 155 278 200 264 235 Q246 270 222 292 C210 323 230 351 266 350 Q296 353 316 330 L383 272 C412 247 430 214 421 135",
-        "ES PERFIL DES CAP I ES MORRO."
+        "EL PERFIL DEL CAP I EL MORRO."
       ],
       [
         "M421 135 C445 151 457 170 467 193",
-        "ES COLL I S’ESQUENA."
+        "EL COLL I L’ESQUENA."
       ],
       [
         "M383 272 Q382 339 327 401",
-        "ES PIT DES CAVALL."
+        "EL PIT DEL CAVALL."
       ],
       [
         "M327 401 Q437 432 576 401",
-        "ACABA ES COS."
+        "ACABA EL COS."
       ],
       [
         "M333 80 L350 119",
-        "DINS SA PRIMERA ORELLA."
+        "DINS LA PRIMERA ORELLA."
       ],
       [
         "M421 80 L400 118",
-        "DINS S’ALTRA ORELLA."
+        "DINS L’ALTRA ORELLA."
       ],
       [
         "M346 137 Q362 112 391 137 Q404 157 385 183 Q389 144 346 137",
-        "UN BLE DE SA CRINERA DAMUNT ES FRONT."
+        "UN BLE DE LA CRINERA DAMUNT EL FRONT."
       ],
       [
         "M435 150 Q491 149 515 210 Q528 239 565 241 Q533 260 500 235",
-        "SA CRINERA VOLA AMB ES VENT."
+        "LA CRINERA VOLA AMB EL VENT."
       ],
       [
         "M500 235 Q540 254 565 278 Q579 291 613 291 Q583 316 542 288",
@@ -4551,11 +4551,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M557 340 Q580 377 620 390 Q591 408 576 401",
-        "SA DARRERA PART DE SA CRINERA."
+        "LA DARRERA PART DE LA CRINERA."
       ],
       [
         "M444 165 Q475 178 487 205",
-        "UNA RETXA DE SA CRINERA."
+        "UNA RETXA DE LA CRINERA."
       ],
       [
         "M473 240 Q500 266 520 280",
@@ -4563,11 +4563,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M517 320 Q539 355 566 375",
-        "ES MOVIMENT DES PÈLS."
+        "EL MOVIMENT DELS PÈLS."
       ],
       [
         "M320 190 Q344 166 368 190",
-        "SA CELLA."
+        "LA CELLA."
       ],
       [
         "M328 195 C328 178 351 178 351 195 C351 212 328 212 328 195",
@@ -4575,23 +4575,23 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M339 195 L341 195",
-        "SA PUPIL·LA."
+        "LA PUPIL·LA."
       ],
       [
         "M263 280 Q285 286 279 303 Q264 314 255 302 Q252 290 263 280 Z",
-        "ES NAS."
+        "EL NAS."
       ],
       [
         "M233 329 Q263 336 291 320",
-        "SA BOCA."
+        "LA BOCA."
       ],
       [
         "M254 350 Q279 350 299 342",
-        "ES DETALL DES MORRO."
+        "EL DETALL DEL MORRO."
       ],
       [
         "M389 300 Q397 333 384 360",
-        "UNA CORBA DES COLL."
+        "UNA CORBA DEL COLL."
       ],
       [
         "M212 409 Q267 419 311 410",
@@ -4601,21 +4601,21 @@ const QuadernModels=Object.freeze([
   },
   {
     "id": "n3-cascada",
-    "name": "SA CASCADA AMAGADA",
+    "name": "LA CASCADA AMAGADA",
     "group": "NATURA",
     "level": 3,
     "strokes": [
       [
         "M86 328 L86 174 L143 144 L172 93 L258 67 L295 115 L330 130 L330 328",
-        "SES ROQUES DE S’ESQUERRA."
+        "LES ROQUES DE L’ESQUERRA."
       ],
       [
         "M470 328 L470 130 L521 109 L553 62 L637 87 L676 152 L717 176 L717 328",
-        "SES ROQUES DE SA DRETA."
+        "LES ROQUES DE LA DRETA."
       ],
       [
         "M330 130 Q400 112 470 130",
-        "S’AIGUA COMENÇA A DALT."
+        "L’AIGUA COMENÇA A DALT."
       ],
       [
         "M345 145 Q328 221 357 270 Q382 309 345 341",
@@ -4627,11 +4627,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M432 144 Q451 222 423 280 Q412 310 445 341",
-        "S’AIGUA QUE CAU."
+        "L’AIGUA QUE CAU."
       ],
       [
         "M165 145 L220 170 L258 67",
-        "UNA ESCLETXA DE SA ROCA."
+        "UNA ESCLETXA DE LA ROCA."
       ],
       [
         "M86 237 L150 215 L216 244 L330 212",
@@ -4647,11 +4647,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M521 109 L578 162 L637 87",
-        "UNA ESCLETXA A SA DRETA."
+        "UNA ESCLETXA A LA DRETA."
       ],
       [
         "M470 212 L562 239 L640 212 L717 237",
-        "SES PEDRES DE SA DRETA."
+        "LES PEDRES DE LA DRETA."
       ],
       [
         "M562 239 L591 328",
@@ -4659,7 +4659,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M100 357 C189 320 284 331 330 345 Q400 377 470 345 C546 331 643 320 718 357 Q660 430 400 433 Q145 430 100 357 Z",
-        "SA BASSA."
+        "LA BASSA."
       ],
       [
         "M200 370 Q246 382 290 370",
@@ -4683,7 +4683,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M119 174 L119 99 Q85 70 102 46 Q143 51 142 88 Q180 59 188 85 Q163 106 140 107 L140 145",
-        "UNA PLANTA ENTRE SES PEDRES."
+        "UNA PLANTA ENTRE LES PEDRES."
       ],
       [
         "M671 160 L671 102 Q631 86 641 55 Q675 59 682 90 Q709 61 735 82 Q715 107 691 110 L691 160",
@@ -4719,7 +4719,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M390 138 Q468 96 483 134 Q486 170 407 180",
-        "UN PÈTAL A SA DRETA."
+        "UN PÈTAL A LA DRETA."
       ],
       [
         "M407 180 Q492 188 479 224 Q456 255 392 220",
@@ -4735,15 +4735,15 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M311 221 Q236 260 219 223 Q210 188 295 180",
-        "UN PÈTAL A S’ESQUERRA."
+        "UN PÈTAL A L’ESQUERRA."
       ],
       [
         "M295 180 Q216 160 235 124 Q258 96 320 135",
-        "ES DARRER PÈTAL."
+        "EL DARRER PÈTAL."
       ],
       [
         "M351 306 Q336 360 351 430",
-        "ES BROT DE SA FLOR."
+        "EL BROT DE LA FLOR."
       ],
       [
         "M351 391 Q270 334 243 373 Q276 425 351 407 Z",
@@ -4755,15 +4755,15 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M263 377 L340 401",
-        "SA NERVADURA DE SA FULLA."
+        "LA NERVADURA DE LA FULLA."
       ],
       [
         "M434 351 L358 375",
-        "SA NERVADURA DE S’ALTRA."
+        "LA NERVADURA DE L’ALTRA."
       ],
       [
         "M321 164 L339 182 L321 200",
-        "SES LLAVORS."
+        "LES LLAVORS."
       ],
       [
         "M351 149 L366 165 L351 181 L336 165 Z",
@@ -4775,19 +4775,19 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M381 164 L366 182 L381 200",
-        "I SES DARRERES."
+        "I LES DARRERES."
       ],
       [
         "M605 93 a9 44 0 1 1 0 88 a9 44 0 1 1 0 -88",
-        "ES COS D’UNA PAPALLONA."
+        "EL COS D’UNA PAPALLONA."
       ],
       [
         "M597 115 C520 48 510 139 597 145 C529 184 566 211 597 162",
-        "SES ALES DE S’ESQUERRA."
+        "LES ALES DE L’ESQUERRA."
       ],
       [
         "M613 115 C690 48 700 139 613 145 C681 184 644 211 613 162",
-        "SES ALES DE SA DRETA."
+        "LES ALES DE LA DRETA."
       ],
       [
         "M602 95 Q576 62 563 77",
@@ -4795,7 +4795,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M608 95 Q634 62 647 77",
-        "S’ALTRA ANTENA."
+        "L’ALTRA ANTENA."
       ],
       [
         "M560 110 a11 15 0 1 1 0 30 a11 15 0 1 1 0 -30",
@@ -4803,32 +4803,32 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M650 110 a11 15 0 1 1 0 30 a11 15 0 1 1 0 -30",
-        "S’ALTRA TAQUETA."
+        "L’ALTRA TAQUETA."
       ],
       [
         "M180 439 Q400 427 660 439",
-        "ES TERRA DES JARDÍ."
+        "EL TERRA DEL JARDÍ."
       ]
     ],
     "seed": "CERCLE"
   },
   {
     "id": "n3-platja",
-    "name": "HORABAIXA A SA PLATJA",
+    "name": "HORABAIXA A LA PLATJA",
     "group": "NATURA",
     "level": 3,
     "strokes": [
       [
         "M65 261 L190 261",
-        "SA RETXA DE S’HORITZÓ."
+        "LA RETXA DE L’HORITZÓ."
       ],
       [
         "M228 261 L735 261",
-        "S’HORITZÓ A S’ALTRE COSTAT."
+        "L’HORITZÓ A L’ALTRE COSTAT."
       ],
       [
         "M290 261 A110 110 0 0 1 510 261",
-        "MIG CERCLE PER FER ES SOL."
+        "MIG CERCLE PER FER EL SOL."
       ],
       [
         "M400 135 L400 95",
@@ -4840,7 +4840,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M481 158 L512 126",
-        "I UN RAIG A SA DRETA."
+        "I UN RAIG A LA DRETA."
       ],
       [
         "M262 210 L222 198",
@@ -4848,11 +4848,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M538 210 L578 198",
-        "ES DARRER RAIG."
+        "EL DARRER RAIG."
       ],
       [
         "M155 420 Q205 294 194 155 L214 155 Q239 294 190 420 Z",
-        "ES TRONC D’UNA PALMERA."
+        "EL TRONC D’UNA PALMERA."
       ],
       [
         "M204 155 Q146 79 87 132 Q145 117 204 155 Z",
@@ -4864,7 +4864,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M204 155 Q282 73 330 116 Q259 112 204 155 Z",
-        "UNA FULLA CAP A SA DRETA."
+        "UNA FULLA CAP A LA DRETA."
       ],
       [
         "M204 155 Q279 153 300 216 Q248 178 204 155 Z",
@@ -4872,11 +4872,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M204 155 Q116 165 103 220 Q158 183 204 155 Z",
-        "SA DARRERA FULLA."
+        "LA DARRERA FULLA."
       ],
       [
         "M192 209 L220 209",
-        "UNA RETXA DES TRONC."
+        "UNA RETXA DEL TRONC."
       ],
       [
         "M191 251 L226 251",
@@ -4888,15 +4888,15 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M169 342 L215 342",
-        "I SA DARRERA."
+        "I LA DARRERA."
       ],
       [
         "M65 338 Q120 332 173 330",
-        "SA VORERA DE LA MAR."
+        "LA VORERA DE LA MAR."
       ],
       [
         "M218 332 Q285 331 363 343 Q519 364 735 332",
-        "SA VORERA A S’ALTRE COSTAT."
+        "LA VORERA A L’ALTRE COSTAT."
       ],
       [
         "M292 284 Q335 295 378 284",
@@ -4916,7 +4916,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M563 370 L563 406",
-        "UNA RETXA DE SA COPINYA."
+        "UNA RETXA DE LA COPINYA."
       ],
       [
         "M546 383 L555 406",
@@ -4928,35 +4928,35 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M485 431 Q544 442 641 430",
-        "ARENA DE SA PLATJA."
+        "ARENA DE LA PLATJA."
       ]
     ]
   },
   {
     "id": "n3-tardor",
-    "name": "ES BOSC DE TARDOR",
+    "name": "EL BOSC DE TARDOR",
     "group": "NATURA",
     "level": 3,
     "strokes": [
       [
         "M332 420 Q359 321 343 207 L457 207 Q441 321 468 420 Z",
-        "ES TRONC GROS."
+        "EL TRONC GROS."
       ],
       [
         "M343 207 C271 234 217 172 250 116 Q254 61 324 64 Q370 19 415 55 Q490 25 521 90 Q587 91 580 159 Q590 221 457 207",
-        "SA CAPÇADA DE S’ARBRE."
+        "LA CAPÇADA DE L’ARBRE."
       ],
       [
         "M373 315 L321 231",
-        "UNA BRANCA A S’ESQUERRA."
+        "UNA BRANCA A L’ESQUERRA."
       ],
       [
         "M411 300 L476 225",
-        "S’ALTRA BRANCA."
+        "L’ALTRA BRANCA."
       ],
       [
         "M394 420 Q387 375 393 343",
-        "UNA RETXA DE S’ESCORÇA."
+        "UNA RETXA DE L’ESCORÇA."
       ],
       [
         "M421 420 Q432 382 426 355",
@@ -4964,7 +4964,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M303 125 Q286 100 312 89 Q332 107 303 125 Z",
-        "UNA FULLA A SA CAPÇADA."
+        "UNA FULLA A LA CAPÇADA."
       ],
       [
         "M390 103 Q373 78 399 67 Q419 85 390 103 Z",
@@ -4972,7 +4972,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M496 132 Q479 107 505 96 Q525 114 496 132 Z",
-        "UNA FULLA A SA DRETA."
+        "UNA FULLA A LA DRETA."
       ],
       [
         "M265 291 Q226 244 206 273 Q229 306 265 291 Z",
@@ -4980,7 +4980,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M265 291 L218 272",
-        "SA NERVADURA."
+        "LA NERVADURA."
       ],
       [
         "M529 284 Q549 228 580 250 Q579 281 529 284 Z",
@@ -4988,7 +4988,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M529 284 L569 253",
-        "SA NERVADURA."
+        "LA NERVADURA."
       ],
       [
         "M166 347 Q198 323 229 351 Q193 371 166 347 Z",
@@ -4996,7 +4996,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M166 347 L229 351",
-        "UNA RETXA DE SA FULLA."
+        "UNA RETXA DE LA FULLA."
       ],
       [
         "M579 385 Q611 361 642 389 Q606 409 579 385 Z",
@@ -5004,15 +5004,15 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M579 385 L642 389",
-        "UNA RETXA DE SA FULLA."
+        "UNA RETXA DE LA FULLA."
       ],
       [
         "M139 408 Q160 360 192 408 Z",
-        "ES CAPELL D’UN BOLET."
+        "EL CAPELL D’UN BOLET."
       ],
       [
         "M153 408 L147 433 Q165 441 184 433 L177 408",
-        "ES PEU DES BOLET."
+        "EL PEU DEL BOLET."
       ],
       [
         "M613 422 Q639 375 665 422 Z",
@@ -5020,7 +5020,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M627 422 L623 442 L655 442 L651 422",
-        "ES SEU PEU."
+        "EL SEU PEU."
       ],
       [
         "M165 388 a6 6 0 1 1 0 12 a6 6 0 1 1 0 -12",
@@ -5032,7 +5032,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M97 446 Q390 425 703 446",
-        "ES CAMÍ PLE DE FULLES."
+        "EL CAMÍ PLE DE FULLES."
       ]
     ]
   },
@@ -5044,7 +5044,7 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M161 290 Q124 228 214 205 C206 156 277 146 293 204 Q346 194 367 243 Q383 291 317 314 Q235 348 161 290 Z",
-        "ES CAP D’UNA GRANOTA."
+        "EL CAP D’UNA GRANOTA."
       ],
       [
         "M235 178 a20 24 0 1 1 0 48 a20 24 0 1 1 0 -48",
@@ -5052,15 +5052,15 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M299 201 a20 24 0 1 1 0 48 a20 24 0 1 1 0 -48",
-        "S’ALTRE ULL."
+        "L’ALTRE ULL."
       ],
       [
         "M240 188 a7 9 0 1 1 0 18 a7 9 0 1 1 0 -18",
-        "SA PUPIL·LA."
+        "LA PUPIL·LA."
       ],
       [
         "M304 211 a7 9 0 1 1 0 18 a7 9 0 1 1 0 -18",
-        "S’ALTRA PUPIL·LA."
+        "L’ALTRA PUPIL·LA."
       ],
       [
         "M201 277 Q263 312 326 276",
@@ -5068,7 +5068,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M203 314 Q172 356 229 377 Q285 396 329 359 L315 316",
-        "ES COS."
+        "EL COS."
       ],
       [
         "M221 357 Q159 342 145 381 L185 393 L229 377",
@@ -5076,7 +5076,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M293 377 Q335 350 367 381 L332 393 L302 385",
-        "S’ALTRA POTA."
+        "L’ALTRA POTA."
       ],
       [
         "M123 390 C75 365 138 333 178 340 L155 357 C239 420 394 401 405 366 Q432 412 350 429 Q186 449 123 390 Z",
@@ -5084,7 +5084,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M155 357 L124 381",
-        "UNA RETXA DE SA FULLA."
+        "UNA RETXA DE LA FULLA."
       ],
       [
         "M448 351 Q512 326 572 354 L533 370 C579 405 697 367 699 335 Q725 395 609 421 Q490 437 448 351 Z",
@@ -5092,11 +5092,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M533 370 L581 391",
-        "UNA RETXA DE SA FULLA."
+        "UNA RETXA DE LA FULLA."
       ],
       [
         "M576 344 Q511 296 550 249 Q575 276 593 318",
-        "UN PÈTAL DE SA FLOR."
+        "UN PÈTAL DE LA FLOR."
       ],
       [
         "M593 318 Q562 231 602 209 Q637 258 618 319",
@@ -5108,11 +5108,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M576 344 Q603 360 635 344",
-        "SA BASE DE SA FLOR."
+        "LA BASE DE LA FLOR."
       ],
       [
         "M600 352 L600 370",
-        "ES BROT."
+        "EL BROT."
       ],
       [
         "M85 313 Q119 322 143 313",
@@ -5124,11 +5124,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M439 440 Q501 452 560 440",
-        "UNA ONA AS DAVANT."
+        "UNA ONA AL DAVANT."
       ],
       [
         "M498 86 a9 24 0 1 1 0 48 a9 24 0 1 1 0 -48",
-        "ES COS D’UNA LIBÈL·LULA."
+        "EL COS D’UNA LIBÈL·LULA."
       ],
       [
         "M492 101 C418 42 400 119 492 115",
@@ -5136,23 +5136,23 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M504 101 C578 42 596 119 504 115",
-        "S’ALTRA ALA."
+        "L’ALTRA ALA."
       ]
     ]
   },
   {
     "id": "n3-bolets",
-    "name": "ES POBLET DE BOLETS",
+    "name": "EL POBLET DE BOLETS",
     "group": "NATURA",
     "level": 3,
     "strokes": [
       [
         "M107 239 Q128 97 282 97 Q436 97 457 239 Z",
-        "ES CAPELL DES BOLET GROS."
+        "EL CAPELL DEL BOLET GROS."
       ],
       [
         "M214 239 Q218 306 185 405 Q282 433 379 405 Q346 306 350 239",
-        "ES PEU DES BOLET."
+        "EL PEU DEL BOLET."
       ],
       [
         "M242 414 L242 350 Q282 296 322 350 L322 414",
@@ -5160,7 +5160,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M306 364 a5 5 0 1 1 0 10 a5 5 0 1 1 0 -10",
-        "ES POM DE SA PORTA."
+        "EL POM DE LA PORTA."
       ],
       [
         "M282 256 a20 23 0 1 1 0 46 a20 23 0 1 1 0 -46",
@@ -5168,15 +5168,15 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M262 279 L302 279",
-        "UNA RETXA DE SA FINESTRA."
+        "UNA RETXA DE LA FINESTRA."
       ],
       [
         "M282 256 L282 302",
-        "S’ALTRA RETXA."
+        "L’ALTRA RETXA."
       ],
       [
         "M217 146 a24 20 0 1 1 0 40 a24 20 0 1 1 0 -40",
-        "UNA TACA DES CAPELL."
+        "UNA TACA DEL CAPELL."
       ],
       [
         "M325 126 a27 19 0 1 1 0 38 a27 19 0 1 1 0 -38",
@@ -5188,11 +5188,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M462 282 Q478 185 584 185 Q690 185 706 282 Z",
-        "ES CAPELL DES BOLET PETIT."
+        "EL CAPELL DEL BOLET PETIT."
       ],
       [
         "M537 282 Q540 342 516 412 Q584 431 652 412 Q628 342 631 282",
-        "ES SEU PEU."
+        "EL SEU PEU."
       ],
       [
         "M556 421 L556 366 Q584 330 612 366 L612 421",
@@ -5200,7 +5200,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M600 381 a4 4 0 1 1 0 8 a4 4 0 1 1 0 -8",
-        "ES POM."
+        "EL POM."
       ],
       [
         "M584 297 a16 17 0 1 1 0 34 a16 17 0 1 1 0 -34",
@@ -5212,7 +5212,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M584 297 L584 331",
-        "S’ALTRA RETXA."
+        "L’ALTRA RETXA."
       ],
       [
         "M545 221 a17 15 0 1 1 0 30 a17 15 0 1 1 0 -30",
@@ -5260,11 +5260,11 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M242 272 L400 145 L558 272 Z",
-        "UN TRIANGLE PER FER SA TEULADA."
+        "UN TRIANGLE PER FER LA TEULADA."
       ],
       [
         "M260 272 L260 416 L540 416 L540 272",
-        "SES PARETS DE SA CABANA."
+        "LES PARETS DE LA CABANA."
       ],
       [
         "M225 267 L400 126 L575 267 L558 282 L400 157 L242 282 Z",
@@ -5276,15 +5276,15 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M459 108 L511 108 L511 94 L459 94 Z",
-        "ES CAPELL DE SA XEMENEIA."
+        "EL CAPELL DE LA XEMENEIA."
       ],
       [
         "M369 416 L369 342 Q400 304 431 342 L431 416",
-        "SA PORTA."
+        "LA PORTA."
       ],
       [
         "M418 367 a5 5 0 1 1 0 10 a5 5 0 1 1 0 -10",
-        "ES POM DE SA PORTA."
+        "EL POM DE LA PORTA."
       ],
       [
         "M282 304 L342 304 L342 364 L282 364 Z",
@@ -5292,11 +5292,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M312 304 L312 364",
-        "UNA RETXA DE SA FINESTRA."
+        "UNA RETXA DE LA FINESTRA."
       ],
       [
         "M282 334 L342 334",
-        "S’ALTRA RETXA."
+        "L’ALTRA RETXA."
       ],
       [
         "M458 304 L518 304 L518 364 L458 364 Z",
@@ -5308,11 +5308,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M458 334 L518 334",
-        "S’ALTRA RETXA."
+        "L’ALTRA RETXA."
       ],
       [
         "M260 388 L369 388",
-        "UNA FUSTA DE SA PARET."
+        "UNA FUSTA DE LA PARET."
       ],
       [
         "M431 388 L540 388",
@@ -5320,7 +5320,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M260 284 L540 284",
-        "SA FUSTA DE DALT."
+        "LA FUSTA DE DALT."
       ],
       [
         "M158 120 L94 231 L128 231 L73 321 L115 321 L56 404 L260 404 L201 321 L243 321 L188 231 L222 231 Z",
@@ -5328,7 +5328,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M146 404 L146 432 L170 432 L170 404",
-        "ES TRONC DE S’AVET."
+        "EL TRONC DE L’AVET."
       ],
       [
         "M646 163 L597 250 L620 250 L567 327 L602 327 L557 404 L735 404 L690 327 L725 327 L672 250 L695 250 Z",
@@ -5336,15 +5336,15 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M634 404 L634 432 L658 432 L658 404",
-        "ES SEU TRONC."
+        "EL SEU TRONC."
       ],
       [
         "M478 79 Q455 59 485 45 Q519 32 500 23",
-        "ES FUM DE SA XEMENEIA."
+        "EL FUM DE LA XEMENEIA."
       ],
       [
         "M50 444 Q400 423 750 444",
-        "ES CAMÍ DE NEU."
+        "EL CAMÍ DE NEU."
       ],
       [
         "M221.0 47.0 L224.9 57.6 L236.2 58.1 L227.4 65.1 L230.4 75.9 L221.0 69.7 L211.6 75.9 L214.6 65.1 L205.8 58.1 L217.1 57.6 Z",
@@ -5369,11 +5369,11 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M65 304 L205 118 L258 118 L355 252",
-        "SA MUNTANYA DES VOLCÀ."
+        "LA MUNTANYA DEL VOLCÀ."
       ],
       [
         "M205 118 Q230 138 258 118",
-        "ES CRÀTER."
+        "EL CRÀTER."
       ],
       [
         "M214 126 Q198 162 226 185 Q242 198 222 224 Q206 251 234 273",
@@ -5397,15 +5397,15 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M450 285 Q414 232 447 192 Q480 159 530 188 L570 207 Q591 224 573 245 Q551 262 516 254 Q494 279 482 304",
-        "ES CAP I ES COLL DES DINOSAURE."
+        "EL CAP I EL COLL DEL DINOSAURE."
       ],
       [
         "M450 285 C387 264 329 275 286 307 Q217 321 146 290 Q196 366 303 354 Q331 392 385 399",
-        "ES COS I SA COA LLARGA."
+        "EL COS I LA COA LLARGA."
       ],
       [
         "M482 304 Q514 351 474 394",
-        "SA PANXA."
+        "LA PANXA."
       ],
       [
         "M385 399 L375 426 Q374 438 393 438 L433 438 Q441 426 425 415 L428 382",
@@ -5413,7 +5413,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M474 394 L490 426 Q501 438 479 438 L448 438 Q442 426 454 410",
-        "S’ALTRA POTA."
+        "L’ALTRA POTA."
       ],
       [
         "M479 310 L507 329 Q523 334 518 347 Q508 354 493 347 L480 338",
@@ -5421,7 +5421,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M461 323 L476 351 Q482 364 469 367 L455 356",
-        "S’ALTRA POTA DAVANT."
+        "L’ALTRA POTA DAVANT."
       ],
       [
         "M493 211 C493 197 514 197 514 211 C514 225 493 225 493 211",
@@ -5429,11 +5429,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M503 211 L505 211",
-        "SA PUPIL·LA."
+        "LA PUPIL·LA."
       ],
       [
         "M567 222 L562 222",
-        "ES NASET."
+        "EL NASET."
       ],
       [
         "M533 239 Q552 246 571 237",
@@ -5441,7 +5441,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M433 283 L411 258 L399 279",
-        "UNA CRESTA A S’ESQUENA."
+        "UNA CRESTA A L’ESQUENA."
       ],
       [
         "M394 279 L370 251 L357 284",
@@ -5453,7 +5453,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M314 317 Q328 345 350 349",
-        "UNA TACA DES COS."
+        "UNA TACA DEL COS."
       ],
       [
         "M365 314 Q378 337 394 336",
@@ -5461,11 +5461,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M63 438 L345 438",
-        "ES TERRA DAVANT ES VOLCÀ."
+        "EL TERRA DAVANT EL VOLCÀ."
       ],
       [
         "M509 438 L736 438",
-        "ES TERRA DARRERE ES DINOSAURE."
+        "EL TERRA DARRERE EL DINOSAURE."
       ],
       [
         "M646 438 Q628 408 615 398 Q651 396 660 421 Q675 387 692 389 Q691 417 676 438",
@@ -5479,7 +5479,7 @@ const QuadernModels=Object.freeze([
   },
   {
     "id": "n3-illa",
-    "name": "ILLA DES TRESOR",
+    "name": "ILLA DEL TRESOR",
     "group": "AVENTURES",
     "level": 3,
     "strokes": [
@@ -5489,11 +5489,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M206 330 Q248 250 231 153 L251 153 Q283 252 239 328",
-        "ES TRONC D’UNA PALMERA."
+        "EL TRONC D’UNA PALMERA."
       ],
       [
         "M241 153 Q155 76 111 140 Q184 116 241 153 Z",
-        "UNA FULLA CAP A S’ESQUERRA."
+        "UNA FULLA CAP A L’ESQUERRA."
       ],
       [
         "M241 153 Q208 65 259 40 Q270 96 241 153 Z",
@@ -5501,7 +5501,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M241 153 Q310 71 366 126 Q297 114 241 153 Z",
-        "UNA FULLA CAP A SA DRETA."
+        "UNA FULLA CAP A LA DRETA."
       ],
       [
         "M241 153 Q326 158 333 215 Q286 173 241 153 Z",
@@ -5509,11 +5509,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M241 153 Q170 173 158 226 Q197 188 241 153 Z",
-        "SA DARRERA FULLA."
+        "LA DARRERA FULLA."
       ],
       [
         "M236 203 L263 203",
-        "UNA RETXA DES TRONC."
+        "UNA RETXA DEL TRONC."
       ],
       [
         "M236 247 L267 247",
@@ -5525,15 +5525,15 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M439 294 L592 294 L592 368 L439 368 Z",
-        "SA BASE DES COFRE."
+        "LA BASE DEL COFRE."
       ],
       [
         "M439 294 Q439 238 476 229 L555 229 Q592 238 592 294",
-        "SA TAPA ARRODONIDA."
+        "LA TAPA ARRODONIDA."
       ],
       [
         "M439 310 L592 310",
-        "ES CANTELL DES COFRE."
+        "EL CANTELL DEL COFRE."
       ],
       [
         "M466 233 L466 368",
@@ -5541,7 +5541,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M480 229 L480 368",
-        "S’ALTRA VORERA."
+        "L’ALTRA VORERA."
       ],
       [
         "M551 229 L551 368",
@@ -5549,23 +5549,23 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M565 233 L565 368",
-        "SA SEVA VORERA."
+        "LA SEVA VORERA."
       ],
       [
         "M505 299 L526 299 L526 330 L505 330 Z",
-        "ES PANY."
+        "EL PANY."
       ],
       [
         "M515 308 a4 5 0 1 1 0 10 a4 5 0 1 1 0 -10",
-        "ES FORADET DE SA CLAU."
+        "EL FORADET DE LA CLAU."
       ],
       [
         "M327 372 L365 406",
-        "UNA RETXA DE SA XIS."
+        "UNA RETXA DE LA XIS."
       ],
       [
         "M365 372 L327 406",
-        "SA XIS DES TRESOR!"
+        "LA XIS DEL TRESOR!"
       ],
       [
         "M56 293 Q103 305 150 293",
@@ -5577,7 +5577,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M68 448 Q115 460 162 448",
-        "UNA ONA AS DAVANT."
+        "UNA ONA AL DAVANT."
       ],
       [
         "M650.0 173.0 L655.7 188.2 L671.9 188.9 L659.2 199.0 L663.5 214.6 L650.0 205.7 L636.5 214.6 L640.8 199.0 L628.1 188.9 L644.3 188.2 Z",
@@ -5591,21 +5591,21 @@ const QuadernModels=Object.freeze([
   },
   {
     "id": "n3-astronauta",
-    "name": "ASTRONAUTA A SA LLUNA",
+    "name": "ASTRONAUTA A LA LLUNA",
     "group": "AVENTURES",
     "level": 3,
     "strokes": [
       [
         "M400 55 a107 99 0 1 1 0 198 a107 99 0 1 1 0 -198",
-        "COMENÇA AMB UN OVAL PER FER ES CASC."
+        "COMENÇA AMB UN OVAL PER FER EL CASC."
       ],
       [
         "M329 103 Q400 66 471 103 Q496 154 460 201 Q400 221 340 201 Q304 154 329 103 Z",
-        "ES VIDRE DES CASC."
+        "EL VIDRE DEL CASC."
       ],
       [
         "M339 112 Q325 131 332 152",
-        "ES REFLEX DES VIDRE."
+        "EL REFLEX DEL VIDRE."
       ],
       [
         "M346 108 Q361 99 372 98",
@@ -5613,11 +5613,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M345 240 L345 269 L455 269 L455 240",
-        "ES COLL DES VESTIT."
+        "EL COLL DEL VESTIT."
       ],
       [
         "M345 269 Q302 297 315 365 L485 365 Q498 297 455 269",
-        "ES COS DES VESTIT."
+        "EL COS DEL VESTIT."
       ],
       [
         "M315 292 L276 308 L247 266 Q225 245 206 264 Q186 284 205 306 L249 354 Q277 374 315 345",
@@ -5625,11 +5625,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M206 264 L205 239 Q214 226 222 243 L232 259",
-        "ES GUANT."
+        "EL GUANT."
       ],
       [
         "M485 292 L529 316 L558 291 Q583 280 594 301 Q608 324 583 338 L544 363 L485 345",
-        "S’ALTRE BRAÇ."
+        "L’ALTRE BRAÇ."
       ],
       [
         "M315 365 L302 420 L374 420 L384 365",
@@ -5637,7 +5637,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M416 365 L426 420 L498 420 L485 365",
-        "S’ALTRA CAMA."
+        "L’ALTRA CAMA."
       ],
       [
         "M302 408 L376 408",
@@ -5645,11 +5645,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M424 408 L498 408",
-        "S’ALTRA BOTA."
+        "L’ALTRA BOTA."
       ],
       [
         "M365 287 L435 287 L435 337 L365 337 Z",
-        "ES QUADRE DE COMANDAMENT."
+        "EL QUADRE DE COMANDAMENT."
       ],
       [
         "M384 305 a7 7 0 1 1 0 14 a7 7 0 1 1 0 -14",
@@ -5661,15 +5661,15 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M293 268 L270 268 L270 290",
-        "UNA PART DE SA MOTXILLA."
+        "UNA PART DE LA MOTXILLA."
       ],
       [
         "M508 268 L530 268 L530 301",
-        "S’ALTRA PART."
+        "L’ALTRA PART."
       ],
       [
         "M71 443 Q400 423 729 443",
-        "SA SUPERFÍCIE DE SA LLUNA."
+        "LA SUPERFÍCIE DE LA LLUNA."
       ],
       [
         "M152 392 a35 12 0 1 1 0 24 a35 12 0 1 1 0 -24",
@@ -5685,7 +5685,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M619 106 Q664 85 704 113",
-        "UN ANELL DES PLANETA."
+        "UN ANELL DEL PLANETA."
       ],
       [
         "M170.0 81.0 L174.7 93.5 L188.1 94.1 L177.6 102.5 L181.2 115.4 L170.0 108.0 L158.8 115.4 L162.4 102.5 L151.9 94.1 L165.3 93.5 Z",
@@ -5706,19 +5706,19 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M171 251 C171 171 247 139 400 139 C553 139 629 171 629 251 C629 331 553 363 400 363 C247 363 171 331 171 251 Z",
-        "UN OVAL LLARG PER FER ES SUBMARÍ."
+        "UN OVAL LLARG PER FER EL SUBMARÍ."
       ],
       [
         "M353 139 L353 96 L447 96 L447 139",
-        "SA TORRETA."
+        "LA TORRETA."
       ],
       [
         "M385 96 L385 49 Q385 32 404 32 L438 32 L438 52 L405 52 L405 96",
-        "ES PERISCOPI."
+        "EL PERISCOPI."
       ],
       [
         "M352 113 L448 113",
-        "UNA RETXA DE SA TORRETA."
+        "UNA RETXA DE LA TORRETA."
       ],
       [
         "M284 197 a54 54 0 1 1 0 108 a54 54 0 1 1 0 -108",
@@ -5726,7 +5726,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M284 212 a39 39 0 1 1 0 78 a39 39 0 1 1 0 -78",
-        "ES VIDRE."
+        "EL VIDRE."
       ],
       [
         "M265 232 Q275 218 290 222",
@@ -5738,7 +5738,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M400 212 a39 39 0 1 1 0 78 a39 39 0 1 1 0 -78",
-        "ES VIDRE."
+        "EL VIDRE."
       ],
       [
         "M381 232 Q391 218 406 222",
@@ -5746,11 +5746,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M516 197 a54 54 0 1 1 0 108 a54 54 0 1 1 0 -108",
-        "SA DARRERA FINESTRA."
+        "LA DARRERA FINESTRA."
       ],
       [
         "M516 212 a39 39 0 1 1 0 78 a39 39 0 1 1 0 -78",
-        "ES SEU VIDRE."
+        "EL SEU VIDRE."
       ],
       [
         "M497 232 Q507 218 522 222",
@@ -5758,15 +5758,15 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M171 232 L133 232 L133 270 L171 270",
-        "S’EIX DE S’HÈLIX."
+        "L’EIX DE L’HÈLIX."
       ],
       [
         "M133 250 C95 207 72 211 81 239 Q92 255 133 250 Z",
-        "UNA PALA DE S’HÈLIX."
+        "UNA PALA DE L’HÈLIX."
       ],
       [
         "M133 250 C95 293 72 289 81 261 Q92 245 133 250 Z",
-        "S’ALTRA PALA."
+        "L’ALTRA PALA."
       ],
       [
         "M355 363 L326 399 L474 399 L445 363",
@@ -5774,11 +5774,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M350 384 L450 384",
-        "UNA RETXA DE S’ALETA."
+        "UNA RETXA DE L’ALETA."
       ],
       [
         "M193 192 Q219 173 249 164",
-        "UN DETALL DE SA CARCASSA."
+        "UN DETALL DE LA CARCASSA."
       ],
       [
         "M551 164 Q581 173 607 192",
@@ -5802,14 +5802,14 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M151 449 Q400 434 649 449",
-        "ES FONS DE LA MAR."
+        "EL FONS DE LA MAR."
       ]
     ],
     "seed": "OVAL"
   },
   {
     "id": "n3-ou-drac",
-    "name": "ES DRAC SURT DE S’OU",
+    "name": "EL DRAC SURT DE L’OU",
     "group": "AVENTURES",
     "level": 3,
     "strokes": [
@@ -5823,11 +5823,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M266 269 Q251 374 311 409 Q400 451 489 409 Q549 374 534 269",
-        "SA CLOSCA DE BAIX."
+        "LA CLOSCA DE BAIX."
       ],
       [
         "M303 247 Q292 197 325 159 Q360 126 391 166 L435 150 Q469 156 467 188 Q467 215 435 221 L399 221 Q375 248 348 245",
-        "ES CAP DES DRAC."
+        "EL CAP DEL DRAC."
       ],
       [
         "M326 159 L313 117 L359 143",
@@ -5835,7 +5835,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M381 155 L409 113 L422 153",
-        "S’ALTRA BANYA."
+        "L’ALTRA BANYA."
       ],
       [
         "M378 166 a11 15 0 1 1 0 30 a11 15 0 1 1 0 -30",
@@ -5847,7 +5847,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M453 172 a5 5 0 1 1 0 10 a5 5 0 1 1 0 -10",
-        "ES NASET."
+        "EL NASET."
       ],
       [
         "M420 204 Q445 217 461 202",
@@ -5855,11 +5855,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M349 245 Q328 272 341 297",
-        "ES COLL."
+        "EL COLL."
       ],
       [
         "M399 221 Q430 245 429 298",
-        "SA PANXA."
+        "LA PANXA."
       ],
       [
         "M344 269 L310 224 Q279 233 294 269 L335 299",
@@ -5867,11 +5867,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M302 254 L330 280",
-        "UNA RETXA DE S’ALETA."
+        "UNA RETXA DE L’ALETA."
       ],
       [
         "M424 275 L477 223 Q489 260 453 292 L429 298",
-        "S’ALTRA ALETA."
+        "L’ALTRA ALETA."
       ],
       [
         "M475 248 L446 280",
@@ -5879,11 +5879,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M322 330 Q400 354 478 330",
-        "UNA RATXA DE SA CLOSCA."
+        "UNA RATXA DE LA CLOSCA."
       ],
       [
         "M326 358 a18 13 0 1 1 0 26 a18 13 0 1 1 0 -26",
-        "UNA TACA DE S’OU."
+        "UNA TACA DE L’OU."
       ],
       [
         "M400 375 a20 15 0 1 1 0 30 a20 15 0 1 1 0 -30",
@@ -5917,7 +5917,7 @@ const QuadernModels=Object.freeze([
   },
   {
     "id": "n3-torre",
-    "name": "SA TORRE DES MAG",
+    "name": "LA TORRE DEL MAG",
     "group": "AVENTURES",
     "level": 3,
     "strokes": [
@@ -5927,15 +5927,15 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M316 191 L316 414 L484 414 L484 191",
-        "SA TORRE ALTA."
+        "LA TORRE ALTA."
       ],
       [
         "M278 191 L522 191 L508 211 L292 211 Z",
-        "ES CANTELL DE SA TEULADA."
+        "EL CANTELL DE LA TEULADA."
       ],
       [
         "M400 43 L400 23",
-        "ES PAL DE SA BANDERA."
+        "EL PAL DE LA BANDERA."
       ],
       [
         "M400 23 Q438 15 468 41 Q430 56 400 39",
@@ -5943,7 +5943,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M333 143 Q400 127 467 143",
-        "UNA RETXA DE SA TEULADA."
+        "UNA RETXA DE LA TEULADA."
       ],
       [
         "M357 107 Q400 96 443 107",
@@ -5955,15 +5955,15 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M400 230 a26 26 0 1 1 0 52 a26 26 0 1 1 0 -52",
-        "ES VIDRE DE SA FINESTRA."
+        "EL VIDRE DE LA FINESTRA."
       ],
       [
         "M400 230 L400 282",
-        "UNA RETXA DE SA FINESTRA."
+        "UNA RETXA DE LA FINESTRA."
       ],
       [
         "M374 256 L426 256",
-        "S’ALTRA RETXA."
+        "L’ALTRA RETXA."
       ],
       [
         "M367 414 L367 353 Q400 317 433 353 L433 414",
@@ -5971,15 +5971,15 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M400 338 L400 414",
-        "UNA FUSTA DE SA PORTA."
+        "UNA FUSTA DE LA PORTA."
       ],
       [
         "M416 375 a5 5 0 1 1 0 10 a5 5 0 1 1 0 -10",
-        "ES POM."
+        "EL POM."
       ],
       [
         "M316 307 L353 307 L353 321 L316 321",
-        "UNA PEDRA DE SA TORRE."
+        "UNA PEDRA DE LA TORRE."
       ],
       [
         "M448 294 L484 294 L484 308 L448 308 Z",
@@ -5995,11 +5995,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M367 422 L433 422 L450 440 L350 440 Z",
-        "ES PRIMER ESCALÓ."
+        "EL PRIMER ESCALÓ."
       ],
       [
         "M350 440 L450 440 L465 454 L335 454 Z",
-        "ES SEGON ESCALÓ."
+        "EL SEGON ESCALÓ."
       ],
       [
         "M148 421 L148 318 L174 318 L174 421",
@@ -6007,11 +6007,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M148 318 Q161 281 174 318",
-        "SA PART DE DALT."
+        "LA PART DE DALT."
       ],
       [
         "M115 422 Q224 398 316 414",
-        "ES CAMINET."
+        "EL CAMINET."
       ],
       [
         "M210.0 112.0 L216.2 128.5 L233.8 129.3 L220.0 140.2 L224.7 157.2 L210.0 147.5 L195.3 157.2 L200.0 140.2 L186.2 129.3 L203.8 128.5 Z",
@@ -6027,7 +6027,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M484 414 Q598 398 702 422",
-        "ES TURÓ."
+        "EL TURÓ."
       ]
     ],
     "seed": "TRIANGLE"
@@ -6040,11 +6040,11 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M150 304 L654 304 Q606 395 400 395 Q194 395 150 304 Z",
-        "ES CASC DES VAIXELL."
+        "EL CASC DEL VAIXELL."
       ],
       [
         "M171 330 Q400 347 629 330",
-        "UNA RETXA DES CASC."
+        "UNA RETXA DEL CASC."
       ],
       [
         "M200 354 Q400 374 600 354",
@@ -6052,27 +6052,27 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M400 304 L400 68",
-        "ES PAL GROS."
+        "EL PAL GROS."
       ],
       [
         "M400 68 Q470 49 522 85 Q467 104 400 86",
-        "SA BANDERA."
+        "LA BANDERA."
       ],
       [
         "M400 103 L400 281 L566 281 Q500 162 400 103 Z",
-        "UNA VELA A SA DRETA."
+        "UNA VELA A LA DRETA."
       ],
       [
         "M392 127 L392 281 L244 281 Q301 192 392 127 Z",
-        "UNA VELA A S’ESQUERRA."
+        "UNA VELA A L’ESQUERRA."
       ],
       [
         "M400 160 Q463 176 482 238",
-        "UNA CORBA DE SA VELA."
+        "UNA CORBA DE LA VELA."
       ],
       [
         "M392 181 Q340 202 315 245",
-        "UNA CORBA DE S’ALTRA VELA."
+        "UNA CORBA DE L’ALTRA VELA."
       ],
       [
         "M289 337 a17 17 0 1 1 0 34 a17 17 0 1 1 0 -34",
@@ -6084,15 +6084,15 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M511 337 a17 17 0 1 1 0 34 a17 17 0 1 1 0 -34",
-        "SA DARRERA FINESTRETA."
+        "LA DARRERA FINESTRETA."
       ],
       [
         "M151 304 L105 263 L159 270 L180 304",
-        "UNA ALA A SA PROA."
+        "UNA ALA A LA PROA."
       ],
       [
         "M654 304 L701 263 L647 270 L624 304",
-        "S’ALTRA ALA."
+        "L’ALTRA ALA."
       ],
       [
         "M271 395 L261 428 L310 428 L324 397",
@@ -6112,7 +6112,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M501 435 L501 455",
-        "UNA RETXA DE LLUM A SA DRETA."
+        "UNA RETXA DE LLUM A LA DRETA."
       ],
       [
         "M527 435 L535 455",
@@ -6138,7 +6138,7 @@ const QuadernModels=Object.freeze([
   },
   {
     "id": "n3-llibre",
-    "name": "ES LLIBRE DELS ENCANTERIS",
+    "name": "EL LLIBRE DELS ENCANTERIS",
     "group": "AVENTURES",
     "level": 3,
     "strokes": [
@@ -6148,19 +6148,19 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M400 149 L400 401",
-        "ES PLEC DES LLIBRE."
+        "EL PLEC DEL LLIBRE."
       ],
       [
         "M111 374 L94 390 Q263 358 400 419 Q537 358 706 390 L689 374",
-        "SES PÀGINES DE BAIX."
+        "LES PÀGINES DE BAIX."
       ],
       [
         "M94 390 L94 405 Q264 373 400 435 Q536 373 706 405 L706 390",
-        "SES TAPES DES LLIBRE."
+        "LES TAPES DEL LLIBRE."
       ],
       [
         "M150 169 Q259 150 350 188",
-        "UNA RETXA DE SA PÀGINA."
+        "UNA RETXA DE LA PÀGINA."
       ],
       [
         "M150 194 Q259 175 350 213",
@@ -6176,7 +6176,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M450 188 Q541 150 650 169",
-        "UNA RETXA DE S’ALTRA PÀGINA."
+        "UNA RETXA DE L’ALTRA PÀGINA."
       ],
       [
         "M450 213 Q541 175 650 194",
@@ -6200,11 +6200,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M485.0 18.0 L489.7 30.5 L503.1 31.1 L492.6 39.5 L496.2 52.4 L485.0 45.0 L473.8 52.4 L477.4 39.5 L466.9 31.1 L480.3 30.5 Z",
-        "SA PUNTA DE SA VARETA."
+        "LA PUNTA DE LA VARETA."
       ],
       [
         "M329.0 34.0 L335.4 51.2 L353.7 52.0 L339.4 63.4 L344.3 81.0 L329.0 70.9 L313.7 81.0 L318.6 63.4 L304.3 52.0 L322.6 51.2 Z",
-        "UNA ESTRELLA QUE SURT DES LLIBRE."
+        "UNA ESTRELLA QUE SURT DEL LLIBRE."
       ],
       [
         "M551.0 56.0 L556.4 70.5 L571.9 71.2 L559.8 80.9 L563.9 95.8 L551.0 87.2 L538.1 95.8 L542.2 80.9 L530.1 71.2 L545.6 70.5 Z",
@@ -6232,17 +6232,17 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M127 431 Q260 415 350 442",
-        "UNA OMBRA BAIX ES LLIBRE."
+        "UNA OMBRA BAIX EL LLIBRE."
       ],
       [
         "M450 442 Q540 415 673 431",
-        "S’ALTRA OMBRA."
+        "L’ALTRA OMBRA."
       ]
     ]
   },
   {
     "id": "n3-portal",
-    "name": "SA PORTA SECRETA",
+    "name": "LA PORTA SECRETA",
     "group": "AVENTURES",
     "level": 3,
     "strokes": [
@@ -6252,15 +6252,15 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M256 397 L256 211 Q256 94 400 94 Q544 94 544 211 L544 397",
-        "ES MARC DE SA PORTA."
+        "EL MARC DE LA PORTA."
       ],
       [
         "M283 397 L283 211 Q283 122 400 122 Q517 122 517 211 L517 397",
-        "S’ARC INTERIOR."
+        "L’ARC INTERIOR."
       ],
       [
         "M400 122 L400 397",
-        "SA FUSTA CENTRAL."
+        "LA FUSTA CENTRAL."
       ],
       [
         "M340 145 L340 397",
@@ -6272,19 +6272,19 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M424 257 a15 15 0 1 1 0 30 a15 15 0 1 1 0 -30",
-        "ES POM DAURAT."
+        "EL POM DAURAT."
       ],
       [
         "M424 288 L424 307",
-        "ES FORADET DE SA CLAU."
+        "EL FORADET DE LA CLAU."
       ],
       [
         "M229 397 L571 397 L598 423 L202 423 Z",
-        "ES PRIMER ESCALÓ."
+        "EL PRIMER ESCALÓ."
       ],
       [
         "M202 423 L598 423 L620 449 L180 449 Z",
-        "ES SEGON ESCALÓ."
+        "EL SEGON ESCALÓ."
       ],
       [
         "M229 258 L256 258",
@@ -6296,7 +6296,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M544 258 L571 258",
-        "UNA RATXA A SA DRETA."
+        "UNA RATXA A LA DRETA."
       ],
       [
         "M544 326 L571 326",
@@ -6304,15 +6304,15 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M262 126 L287 144",
-        "UNA PEDRA DE S’ARC."
+        "UNA PEDRA DE L’ARC."
       ],
       [
         "M538 126 L513 144",
-        "S’ALTRA PEDRA."
+        "L’ALTRA PEDRA."
       ],
       [
         "M400.0 77.0 L403.7 86.9 L414.3 87.4 L406.0 93.9 L408.8 104.1 L400.0 98.3 L391.2 104.1 L394.0 93.9 L385.7 87.4 L396.3 86.9 Z",
-        "UNA ESTRELLA EN ES MARC."
+        "UNA ESTRELLA EN EL MARC."
       ],
       [
         "M167 397 Q125 310 151 234 Q183 184 158 131",
@@ -6332,11 +6332,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M633 397 Q675 310 649 234 Q617 184 642 131",
-        "S’ALTRA HEURA."
+        "L’ALTRA HEURA."
       ],
       [
         "M651 302 Q697 286 689 250 Q650 258 651 302 Z",
-        "UNA FULLA A SA DRETA."
+        "UNA FULLA A LA DRETA."
       ],
       [
         "M649 234 Q606 209 596 245 Q627 265 649 234 Z",
@@ -6364,31 +6364,31 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M234 195 C165 230 179 349 253 373 Q347 413 436 373 Q510 349 474 195 Z",
-        "ES COS REDÓ DE SA TETERA."
+        "EL COS REDÓ DE LA TETERA."
       ],
       [
         "M234 195 Q266 141 354 141 Q442 141 474 195",
-        "SA TAPA DE SA TETERA."
+        "LA TAPA DE LA TETERA."
       ],
       [
         "M333 141 Q321 109 354 104 Q387 109 375 141",
-        "ES POM DE SA TAPA."
+        "EL POM DE LA TAPA."
       ],
       [
         "M203 235 Q133 208 107 141 L76 150 Q106 283 190 299",
-        "ES BROC DE SA TETERA."
+        "EL BROC DE LA TETERA."
       ],
       [
         "M76 150 L107 141",
-        "SA BOCA DES BROC."
+        "LA BOCA DEL BROC."
       ],
       [
         "M477 220 C587 175 611 328 486 339",
-        "SA NANSA DE SA TETERA."
+        "LA NANSA DE LA TETERA."
       ],
       [
         "M490 242 C550 218 563 306 497 316",
-        "DINS SA NANSA."
+        "DINS LA NANSA."
       ],
       [
         "M230 347 Q354 386 457 347",
@@ -6400,11 +6400,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M354 261 a19 19 0 1 1 0 38 a19 19 0 1 1 0 -38",
-        "ES COR D’UNA FLOR."
+        "EL COR D’UNA FLOR."
       ],
       [
         "M354 261 C303 212 284 268 335 280 C284 292 303 348 354 299 C405 348 424 292 373 280 C424 268 405 212 354 261 Z",
-        "ES PÈTALS DE SA FLOR."
+        "ELS PÈTALS DE LA FLOR."
       ],
       [
         "M534 361 Q607 342 680 361 L663 420 Q607 447 551 420 Z",
@@ -6412,11 +6412,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M534 361 Q607 382 680 361",
-        "SA BOCA DE SA TASSETA."
+        "LA BOCA DE LA TASSETA."
       ],
       [
         "M680 376 Q730 354 738 389 Q740 417 665 414",
-        "SA NANSA DE SA TASSETA."
+        "LA NANSA DE LA TASSETA."
       ],
       [
         "M541 432 Q607 456 673 432",
@@ -6432,7 +6432,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M281 102 C250 75 285 49 308 65",
-        "ES VAPOR DE SA TETERA."
+        "EL VAPOR DE LA TETERA."
       ],
       [
         "M327 90 C309 60 344 37 366 57",
@@ -6440,7 +6440,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M125 442 Q302 428 479 442",
-        "SA TAULA."
+        "LA TAULA."
       ]
     ]
   },
@@ -6452,15 +6452,15 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M112 278 L499 278 L499 391 L457 391 A57 57 0 0 0 343 391 L260 391 A57 57 0 0 0 146 391 L112 391 Z",
-        "SA LOCOMOTORA AMB ESPAI PER SES RODES."
+        "LA LOCOMOTORA AMB ESPAI PER LES RODES."
       ],
       [
         "M155 278 L155 181 Q155 148 193 148 L344 148 L344 278",
-        "SA CABINA."
+        "LA CABINA."
       ],
       [
         "M136 148 L136 125 L363 125 L363 148 Z",
-        "SA TEULADA."
+        "LA TEULADA."
       ],
       [
         "M183 181 L258 181 L258 253 L183 253 Z",
@@ -6468,27 +6468,27 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M220 181 L220 253",
-        "UNA RETXA DE SA FINESTRA."
+        "UNA RETXA DE LA FINESTRA."
       ],
       [
         "M183 217 L258 217",
-        "S’ALTRA RETXA."
+        "L’ALTRA RETXA."
       ],
       [
         "M344 226 L499 226 Q539 251 499 278",
-        "SA CALDERA."
+        "LA CALDERA."
       ],
       [
         "M427 226 L427 158 L466 158 L466 226",
-        "SA XEMENEIA."
+        "LA XEMENEIA."
       ],
       [
         "M416 158 L477 158 L477 138 L416 138 Z",
-        "ES CAPELL DE SA XEMENEIA."
+        "EL CAPELL DE LA XEMENEIA."
       ],
       [
         "M499 353 L548 391 L499 391 Z",
-        "ES LLEVAPEDRES."
+        "EL LLEVAPEDRES."
       ],
       [
         "M203 343 a46 46 0 1 1 0 92 a46 46 0 1 1 0 -92",
@@ -6496,7 +6496,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M203 362 a27 27 0 1 1 0 54 a27 27 0 1 1 0 -54",
-        "DINS SA RODA."
+        "DINS LA RODA."
       ],
       [
         "M400 343 a46 46 0 1 1 0 92 a46 46 0 1 1 0 -92",
@@ -6504,11 +6504,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M400 362 a27 27 0 1 1 0 54 a27 27 0 1 1 0 -54",
-        "DINS S’ALTRA RODA."
+        "DINS L’ALTRA RODA."
       ],
       [
         "M203 389 L400 389",
-        "UNA BARRA ENTRE SES RODES."
+        "UNA BARRA ENTRE LES RODES."
       ],
       [
         "M573 290 L731 290 L731 391 L573 391 Z",
@@ -6516,23 +6516,23 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M499 373 L573 373",
-        "S’ENLLAÇ DES VAGÓ."
+        "L’ENLLAÇ DEL VAGÓ."
       ],
       [
         "M590 306 L714 306",
-        "UNA RETXA DES VAGÓ."
+        "UNA RETXA DEL VAGÓ."
       ],
       [
         "M610 393 a22 22 0 1 1 0 44 a22 22 0 1 1 0 -44",
-        "UNA RODA DES VAGÓ."
+        "UNA RODA DEL VAGÓ."
       ],
       [
         "M694 393 a22 22 0 1 1 0 44 a22 22 0 1 1 0 -44",
-        "S’ALTRA RODA."
+        "L’ALTRA RODA."
       ],
       [
         "M78 441 L751 441",
-        "SES VIES DES TREN."
+        "LES VIES DEL TREN."
       ],
       [
         "M439 122 C409 102 437 74 467 89 Q479 53 515 69 Q535 43 568 67 Q598 60 601 92 Q575 119 536 109 Q500 136 470 115 Z",
@@ -6544,7 +6544,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M302 322 L440 322",
-        "UNA RETXA DE SA LOCOMOTORA."
+        "UNA RETXA DE LA LOCOMOTORA."
       ]
     ]
   },
@@ -6556,7 +6556,7 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M112 301 Q121 257 211 247 L277 147 Q304 120 400 120 L494 120 Q538 125 595 247 Q675 250 691 298 L691 363 L642 363 A72 72 0 0 0 498 363 L302 363 A72 72 0 0 0 158 363 L112 363 Z",
-        "SA SILUETA DES COTXE."
+        "LA SILUETA DEL COTXE."
       ],
       [
         "M285 153 L385 153 L385 239 L232 239 Z",
@@ -6568,19 +6568,19 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M399 121 L399 362",
-        "SA RETXA DE SES PORTES."
+        "LA RETXA DE LES PORTES."
       ],
       [
         "M212 247 L595 247",
-        "SA RETXA DE SES FINESTRES."
+        "LA RETXA DE LES FINESTRES."
       ],
       [
         "M309 274 L345 274",
-        "UN POM DE SA PORTA."
+        "UN POM DE LA PORTA."
       ],
       [
         "M481 274 L517 274",
-        "S’ALTRE POM."
+        "L’ALTRE POM."
       ],
       [
         "M230 301 a62 62 0 1 1 0 124 a62 62 0 1 1 0 -124",
@@ -6588,23 +6588,23 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M230 329 a34 34 0 1 1 0 68 a34 34 0 1 1 0 -68",
-        "ES CENTRE DE SA RODA."
+        "EL CENTRE DE LA RODA."
       ],
       [
         "M230 354 a9 9 0 1 1 0 18 a9 9 0 1 1 0 -18",
-        "ES CENTRE PETIT."
+        "EL CENTRE PETIT."
       ],
       [
         "M570 301 a62 62 0 1 1 0 124 a62 62 0 1 1 0 -124",
-        "S’ALTRA RODA."
+        "L’ALTRA RODA."
       ],
       [
         "M570 329 a34 34 0 1 1 0 68 a34 34 0 1 1 0 -68",
-        "ES CENTRE DE S’ALTRA RODA."
+        "EL CENTRE DE L’ALTRA RODA."
       ],
       [
         "M570 354 a9 9 0 1 1 0 18 a9 9 0 1 1 0 -18",
-        "ES CENTRE PETIT."
+        "EL CENTRE PETIT."
       ],
       [
         "M112 304 L158 304 L158 331 L112 331",
@@ -6616,11 +6616,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M112 348 L168 348",
-        "ES PARA-XOCS."
+        "EL PARA-XOCS."
       ],
       [
         "M632 348 L691 348",
-        "ES PARA-XOCS DARRERE."
+        "EL PARA-XOCS DARRERE."
       ],
       [
         "M301 120 L301 90 L501 90 L501 120",
@@ -6632,7 +6632,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M355 55 L355 40 L400 40 L400 55",
-        "SA NANSA DE SA MALETA."
+        "LA NANSA DE LA MALETA."
       ],
       [
         "M344 55 L344 90",
@@ -6640,7 +6640,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M412 55 L412 90",
-        "S’ALTRA CINTA."
+        "L’ALTRA CINTA."
       ],
       [
         "M448 90 L448 66 L483 66 L483 90",
@@ -6648,7 +6648,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M70 440 L730 440",
-        "SA CARRETERA."
+        "LA CARRETERA."
       ]
     ]
   },
@@ -6660,7 +6660,7 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M400 71 a114 101 0 1 1 0 202 a114 101 0 1 1 0 -202",
-        "UN OVAL PER FER ES CAP DE S’OSSET."
+        "UN OVAL PER FER EL CAP DE L’OSSET."
       ],
       [
         "M307 110 C237 44 221 150 286 158",
@@ -6668,7 +6668,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M493 110 C563 44 579 150 514 158",
-        "S’ALTRA ORELLA."
+        "L’ALTRA ORELLA."
       ],
       [
         "M291 113 Q263 91 257 124 Q261 139 284 140",
@@ -6676,7 +6676,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M509 113 Q537 91 543 124 Q539 139 516 140",
-        "DINS S’ALTRA."
+        "DINS L’ALTRA."
       ],
       [
         "M354 149 a12 17 0 1 1 0 34 a12 17 0 1 1 0 -34",
@@ -6684,15 +6684,15 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M446 149 a12 17 0 1 1 0 34 a12 17 0 1 1 0 -34",
-        "S’ALTRE ULL."
+        "L’ALTRE ULL."
       ],
       [
         "M400 177 a59 42 0 1 1 0 84 a59 42 0 1 1 0 -84",
-        "ES MORRO."
+        "EL MORRO."
       ],
       [
         "M384 205 Q400 193 416 205 L400 219 Z",
-        "ES NAS."
+        "EL NAS."
       ],
       [
         "M400 219 Q382 241 367 226",
@@ -6700,11 +6700,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M400 219 Q418 241 433 226",
-        "S’ALTRA MEITAT."
+        "L’ALTRA MEITAT."
       ],
       [
         "M334 257 Q287 295 316 386 Q400 438 484 386 Q513 295 466 257",
-        "ES COS."
+        "EL COS."
       ],
       [
         "M316 293 Q267 268 246 312 Q241 353 322 363",
@@ -6712,11 +6712,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M484 293 Q533 268 554 312 Q559 353 478 363",
-        "S’ALTRE BRAÇ."
+        "L’ALTRE BRAÇ."
       ],
       [
         "M400 307 C337 253 316 329 359 365 L400 398 L441 365 C484 329 463 253 400 307 Z",
-        "UN COR GROS ENTRE SES POTES."
+        "UN COR GROS ENTRE LES POTES."
       ],
       [
         "M328 381 Q271 364 267 411 Q292 450 356 424",
@@ -6724,15 +6724,15 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M472 381 Q529 364 533 411 Q508 450 444 424",
-        "S’ALTRA POTA."
+        "L’ALTRA POTA."
       ],
       [
         "M309 401 a19 13 0 1 1 0 26 a19 13 0 1 1 0 -26",
-        "ES COIXINET DE SA POTA."
+        "EL COIXINET DE LA POTA."
       ],
       [
         "M491 401 a19 13 0 1 1 0 26 a19 13 0 1 1 0 -26",
-        "S’ALTRE COIXINET."
+        "L’ALTRE COIXINET."
       ],
       [
         "M284 405 L290 414",
@@ -6761,11 +6761,11 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M237 187 Q400 155 563 187 L563 267 Q400 304 237 267 Z",
-        "ES PIS DE DALT DES PASTÍS."
+        "EL PIS DE DALT DEL PASTÍS."
       ],
       [
         "M237 187 Q400 223 563 187",
-        "SA PART DE DALT."
+        "LA PART DE DALT."
       ],
       [
         "M237 230 Q258 249 278 230 Q298 211 319 230 Q339 249 359 230 Q380 211 400 230 Q420 249 441 230 Q461 211 481 230 Q502 249 522 230 Q542 211 563 230",
@@ -6773,19 +6773,19 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M181 278 Q210 262 237 267",
-        "S’ESGLAÓ DES PIS DE BAIX."
+        "L’ESGLAÓ DEL PIS DE BAIX."
       ],
       [
         "M563 267 Q590 262 619 278",
-        "S’ALTRE COSTAT."
+        "L’ALTRE COSTAT."
       ],
       [
         "M181 278 L181 374 Q400 421 619 374 L619 278",
-        "ES PIS DE BAIX."
+        "EL PIS DE BAIX."
       ],
       [
         "M181 278 Q400 329 619 278",
-        "SA PART DE DALT DES SEGON PIS."
+        "LA PART DE DALT DEL SEGON PIS."
       ],
       [
         "M181 328 Q215 356 249 328 Q283 300 317 328 Q351 356 385 328 Q419 300 453 328 Q487 356 521 328 Q555 300 589 328 L619 328",
@@ -6801,11 +6801,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M306 123 L326 113",
-        "UNA RETXA DE S’ESPELMA."
+        "UNA RETXA DE L’ESPELMA."
       ],
       [
         "M316 103 Q290 77 316 42 Q342 77 316 103 Z",
-        "SA FLAMA."
+        "LA FLAMA."
       ],
       [
         "M390 199 L390 90 L410 90 L410 199",
@@ -6813,11 +6813,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M390 123 L410 113",
-        "UNA RETXA DE S’ESPELMA."
+        "UNA RETXA DE L’ESPELMA."
       ],
       [
         "M400 90 Q374 64 400 29 Q426 64 400 90 Z",
-        "SA FLAMA CENTRAL."
+        "LA FLAMA CENTRAL."
       ],
       [
         "M474 197 L474 103 L494 103 L494 195",
@@ -6829,7 +6829,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M484 103 Q458 77 484 42 Q510 77 484 103 Z",
-        "SA FLAMA."
+        "LA FLAMA."
       ],
       [
         "M280 248 a8 8 0 1 1 0 16 a8 8 0 1 1 0 -16",
@@ -6861,15 +6861,15 @@ const QuadernModels=Object.freeze([
     "strokes": [
       [
         "M354 174 C281 126 237 206 272 248 Q300 267 273 302 C215 374 305 431 400 412 C495 431 585 374 527 302 Q500 267 528 248 C563 206 519 126 446 174",
-        "ES COS DES VIOLÍ."
+        "EL COS DEL VIOLÍ."
       ],
       [
         "M354 174 L381 70 L419 70 L446 174",
-        "ES MÀNEC DES VIOLÍ."
+        "EL MÀNEC DEL VIOLÍ."
       ],
       [
         "M381 70 Q369 34 400 28 Q431 34 419 70",
-        "ES CAP DES VIOLÍ."
+        "EL CAP DEL VIOLÍ."
       ],
       [
         "M371 91 L353 91",
@@ -6885,19 +6885,19 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M435 118 L453 118",
-        "SA DARRERA CLAU."
+        "LA DARRERA CLAU."
       ],
       [
         "M383 75 L367 280 L433 280 L417 75",
-        "SA PART ON VAN ES DITS."
+        "LA PART ON VAN ELS DITS."
       ],
       [
         "M369 300 Q400 279 431 300 L425 312 L375 312 Z",
-        "ES PONT DE SES CORDES."
+        "EL PONT DE LES CORDES."
       ],
       [
         "M379 387 L364 333 L436 333 L421 387 Z",
-        "SA PEÇA DE BAIX."
+        "LA PEÇA DE BAIX."
       ],
       [
         "M391 75 L382 351",
@@ -6913,7 +6913,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M409 75 L418 351",
-        "SA DARRERA CORDA."
+        "LA DARRERA CORDA."
       ],
       [
         "M328 236 Q311 222 305 241 Q326 267 307 288 Q299 300 315 312",
@@ -6921,27 +6921,27 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M472 236 Q489 222 495 241 Q474 267 493 288 Q501 300 485 312",
-        "S’ALTRE FORAT DE SO."
+        "L’ALTRE FORAT DE SO."
       ],
       [
         "M288 352 Q307 387 354 390",
-        "UNA CORBA DES CONTORN."
+        "UNA CORBA DEL CONTORN."
       ],
       [
         "M512 352 Q493 387 446 390",
-        "S’ALTRA CORBA."
+        "L’ALTRA CORBA."
       ],
       [
         "M595 423 L677 62 L688 64 L606 426 Z",
-        "S’ARQUET DES VIOLÍ."
+        "L’ARQUET DEL VIOLÍ."
       ],
       [
         "M606 426 L695 67",
-        "SES CERRES DE S’ARQUET."
+        "LES CERRES DE L’ARQUET."
       ],
       [
         "M595 423 L606 426 L615 390 L603 387 Z",
-        "ES MÀNEC DE S’ARQUET."
+        "EL MÀNEC DE L’ARQUET."
       ],
       [
         "M151 162 a14 10 0 1 1 0 20 a14 10 0 1 1 0 -20",
@@ -6949,7 +6949,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M165 172 L165 114 L193 126",
-        "SA CUA DE SA NOTA."
+        "LA CUA DE LA NOTA."
       ],
       [
         "M155 276 a14 10 0 1 1 0 20 a14 10 0 1 1 0 -20",
@@ -6957,7 +6957,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M169 286 L169 227 L200 239",
-        "SA CUA DE S’ALTRA NOTA."
+        "LA CUA DE L’ALTRA NOTA."
       ]
     ]
   },
@@ -6973,19 +6973,19 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M238 75 L393 75 L393 100 L236 100 Z",
-        "ES CANTELL DE SA BOTA."
+        "EL CANTELL DE LA BOTA."
       ],
       [
         "M237 382 L457 382 L457 403 L237 403 Z",
-        "SA SOLA."
+        "LA SOLA."
       ],
       [
         "M252 315 Q293 312 316 344",
-        "UNA CORBA DE SA BOTA."
+        "UNA CORBA DE LA BOTA."
       ],
       [
         "M274 403 L274 391",
-        "UNA RETXA DE SA SOLA."
+        "UNA RETXA DE LA SOLA."
       ],
       [
         "M312 403 L312 391",
@@ -7001,7 +7001,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M426 403 L426 391",
-        "SA DARRERA RETXA."
+        "LA DARRERA RETXA."
       ],
       [
         "M309 164 C267 132 253 184 282 208 L309 233 L336 208 C365 184 351 132 309 164 Z",
@@ -7009,15 +7009,15 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M443 123 L579 123 L579 291 Q584 313 625 321 Q660 343 639 382 L465 382",
-        "S’ALTRA BOTA."
+        "L’ALTRA BOTA."
       ],
       [
         "M443 123 L579 123 L579 146 L443 146 Z",
-        "ES CANTELL DE S’ALTRA BOTA."
+        "EL CANTELL DE L’ALTRA BOTA."
       ],
       [
         "M465 382 L639 382 L639 403 L465 403",
-        "SA SOLA DE S’ALTRA BOTA."
+        "LA SOLA DE L’ALTRA BOTA."
       ],
       [
         "M495 403 L495 391",
@@ -7033,7 +7033,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M600 403 L600 391",
-        "SA DARRERA RETXA."
+        "LA DARRERA RETXA."
       ],
       [
         "M512.0 170.0 L520.4 192.4 L544.3 193.5 L525.6 208.4 L532.0 231.5 L512.0 218.3 L492.0 231.5 L498.4 208.4 L479.7 193.5 L503.6 192.4 Z",
@@ -7073,11 +7073,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M240 189 L240 415 L560 415 L560 189 Z",
-        "SA CASETA."
+        "LA CASETA."
       ],
       [
         "M198 189 L400 32 L602 189 L586 207 L400 63 L214 207 Z",
-        "ES CANTELL DE SA TEULADA."
+        "EL CANTELL DE LA TEULADA."
       ],
       [
         "M400 63 L400 189",
@@ -7085,15 +7085,15 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M240 294 L560 294",
-        "ES PIS DE DALT."
+        "EL PIS DE DALT."
       ],
       [
         "M400 207 L400 294",
-        "UNA PARET AS MIG."
+        "UNA PARET AL MIG."
       ],
       [
         "M400 294 L400 415",
-        "S’ALTRA PARET."
+        "L’ALTRA PARET."
       ],
       [
         "M267 253 L267 227 L337 227 L337 253 Z",
@@ -7101,11 +7101,11 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M267 253 L267 282",
-        "UNA POTA DES LLIT."
+        "UNA POTA DEL LLIT."
       ],
       [
         "M337 253 L337 282",
-        "S’ALTRA POTA DES LLIT."
+        "L’ALTRA POTA DEL LLIT."
       ],
       [
         "M272 229 Q286 214 299 229",
@@ -7113,7 +7113,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M301 229 L301 253",
-        "SA FLASSADA."
+        "LA FLASSADA."
       ],
       [
         "M454 237 L515 237 L515 285 L454 285 Z",
@@ -7121,7 +7121,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M484 237 L484 285",
-        "SES PORTES DE S’ARMARI."
+        "LES PORTES DE L’ARMARI."
       ],
       [
         "M475 258 a4 4 0 1 1 0 8 a4 4 0 1 1 0 -8",
@@ -7129,7 +7129,7 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M493 258 a4 4 0 1 1 0 8 a4 4 0 1 1 0 -8",
-        "S’ALTRE POM."
+        "L’ALTRE POM."
       ],
       [
         "M267 357 L337 357 L337 397 L267 397 Z",
@@ -7137,15 +7137,15 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M267 357 Q267 330 302 330 Q337 330 337 357",
-        "ES RESPATLLER."
+        "EL RESPATLLER."
       ],
       [
         "M282 397 L282 409",
-        "UNA POTA DES SOFÀ."
+        "UNA POTA DEL SOFÀ."
       ],
       [
         "M322 397 L322 409",
-        "S’ALTRA POTA."
+        "L’ALTRA POTA."
       ],
       [
         "M453 348 L517 348 L517 361 L453 361 Z",
@@ -7153,31 +7153,31 @@ const QuadernModels=Object.freeze([
       ],
       [
         "M463 361 L463 405",
-        "UNA POTA DE SA TAULA."
+        "UNA POTA DE LA TAULA."
       ],
       [
         "M507 361 L507 405",
-        "S’ALTRA POTA."
+        "L’ALTRA POTA."
       ],
       [
         "M477 348 L477 327 Q485 315 493 327 L493 348",
-        "UN GERRET DAMUNT SA TAULA."
+        "UN GERRET DAMUNT LA TAULA."
       ],
       [
         "M485 324 L485 309",
-        "ES BROT D’UNA FLOR."
+        "EL BROT D’UNA FLOR."
       ],
       [
         "M485 297 a7 7 0 1 1 0 14 a7 7 0 1 1 0 -14",
-        "SA FLORETA."
+        "LA FLORETA."
       ],
       [
         "M210 424 L590 424 L590 443 L210 443 Z",
-        "SA BASE DE SA CASETA."
+        "LA BASE DE LA CASETA."
       ],
       [
         "M400.0 89.0 L404.7 101.5 L418.1 102.1 L407.6 110.5 L411.2 123.4 L400.0 116.0 L388.8 123.4 L392.4 110.5 L381.9 102.1 L395.3 101.5 Z",
-        "UNA ESTRELLA A SA TEULADA."
+        "UNA ESTRELLA A LA TEULADA."
       ]
     ],
     "seed": "TRIANGLE"

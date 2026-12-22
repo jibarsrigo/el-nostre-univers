@@ -79,10 +79,10 @@ customElements.define('enu-ambient-biblioteca',class extends HTMLElement {
     };
     // Keep the ten navigation markers, including the rabbit's face and the quill, clear.
     target('orb','Fes girar la galàxia',20,311,170,155,'glass');
-    target('lamp','Encén es fanalet',1395,572,109,137);
-    target('ears','Fes pessigolles a ses orelles',137,696,113,80,'sniff');
-    target('stars','Il·lumina ses estrelles',937,43,83,86);
-    target('ivy','Mou ses fulles',1094,140,84,219);
+    target('lamp','Encén el fanalet',1395,572,109,137);
+    target('ears','Fes pessigolles a les orelles',137,696,113,80,'sniff');
+    target('stars','Il·lumina les estrelles',937,43,83,86);
+    target('ivy','Mou les fulles',1094,140,84,219);
     // Touch browsers can retarget a near miss to a button. Use the actual
     // contact, also for the quill which is mounted after the rest of the room.
     let contact;
@@ -110,7 +110,7 @@ customElements.define('enu-ambient-biblioteca',class extends HTMLElement {
       {id:'berry',box:[546,313,78,79],pivot:[586,390],sign:1,d:'M579 325 Q589 320 596 326 L593 390 L575 390Z'},
       {id:'rose',box:[867,273,80,103],pivot:[908,378],sign:-1,d:'M895 285 Q906 280 915 285 L919 378 L900 379Z'}
     ];
-    spines.forEach((s,i)=>target(s.id,'Desperta es llibre '+(i+1),...s.box,'paper'));
+    spines.forEach((s,i)=>target(s.id,'Desperta el llibre '+(i+1),...s.box,'paper'));
     function glow(x,y,r,rgb,a){
       if(a<=.001)return;
       const g=c.createRadialGradient(x,y,0,x,y,r);

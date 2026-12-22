@@ -28,7 +28,7 @@ const PLOMA_LOWER={
  v:[60,'M0 100 Q10 87 18 63 Q10 103 31 104 Q47 104 48 64 Q43 82 60 100'],
  z:[60,'M0 100 Q10 86 21 66 L51 66 L18 100 Q44 112 60 100']};
 const PLOMA_TASKS={upper:Object.keys(PLOMA_UPPER).map(x=>({id:'U-'+x,text:x,reward:'bloom',message:'HA NASCUT UNA FLOR!'})),lower:Object.keys(PLOMA_LOWER).sort().map(x=>({id:'L-'+x,text:x,reward:'bloom',message:'HA NASCUT UNA FLOR!'})),word:[
- ['sol','sun','MIRA! ES SOL HA SORTIT!'],['flor','flower','HA NASCUT UNA FLOR GEGANT!'],['lluna','moon','LA LLUNA HA SORTIT!'],['riu','river','L’AIGUA TORNA A CÓRRER!'],['ocell','bird','UN OCELL HA VENGUT A CANTAR!'],['rosa','rose','QUINA ROSA MÉS POLIDA!'],['cel','rainbow','UN ARC DE SANT MARTÍ!'],['mar','pond','MIRA COM BRILLA L’AIGUA!'],['papallona','butterfly','UNA PAPALLONA HA SORTIT!']
+ ['sol','sun','MIRA! EL SOL HA SORTIT!'],['flor','flower','HA NASCUT UNA FLOR GEGANT!'],['lluna','moon','LA LLUNA HA SORTIT!'],['riu','river','L’AIGUA TORNA A CÓRRER!'],['ocell','bird','UN OCELL HA VENGUT A CANTAR!'],['rosa','rose','QUINA ROSA MÉS POLIDA!'],['cel','rainbow','UN ARC DE SANT MARTÍ!'],['mar','pond','MIRA COM BRILLA L’AIGUA!'],['papallona','butterfly','UNA PAPALLONA HA SORTIT!']
  ].map(([text,reward,message])=>({id:'W-'+text,text,reward,message})),phrase:[
- ['el sol surt','sun','ES JARDÍ S’HA OMPLIT DE LLUM!'],['la flor creix','flower','LA FLOR S’HA FET GEGANT!'],['la lluna surt','moon','LA LLUNA IL·LUMINA ES JARDÍ!'],['el riu corre','river','SENTIU COM CORRE L’AIGUA?'],['un ocell vola','bird','MIRA COM VOLA S’OCELL!']
+ ['el sol surt','sun','EL JARDÍ S’HA OMPLIT DE LLUM!'],['la flor creix','flower','LA FLOR S’HA FET GEGANT!'],['la lluna surt','moon','LA LLUNA IL·LUMINA EL JARDÍ!'],['el riu corre','river','SENTIU COM CORRE L’AIGUA?'],['un ocell vola','bird','MIRA COM VOLA L’OCELL!']
  ].map(([text,reward,message])=>({id:'P-'+text,text,reward,message}))};

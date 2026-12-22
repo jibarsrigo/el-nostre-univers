@@ -1,4 +1,4 @@
-/* FEIM ES BURRO! · La caseta obre directament el joc. */
+/* FEIM EL BURRO! · La caseta obre directament el joc. */
 (() => {
   'use strict';
   const $ = selector => document.querySelector(selector);
@@ -233,7 +233,7 @@
     lastTickle = now;
     pose(streak===1 ? 10 : 11);
     sfx('tickle'); bounce('laugh'); pop('belly','star',12,.8);
-    say(streak===1 ? 'Hi, hi, hi!' : streak===2 ? 'Ai, ses pessigolles!' : 'Ha, ha, ha!');
+    say(streak===1 ? 'Hi, hi, hi!' : streak===2 ? 'Ai, les pessigolles!' : 'Ha, ha, ha!');
     if (streak < 3) return finish();
     streak = 0;
     later(650, () => {
@@ -259,7 +259,7 @@
     later(1570, () => {
       switch (magicTurn++ % 3) {
         case 0:
-          pose(6); say('Ai, es nas!'); honk();
+          pose(6); say('Ai, el nas!'); honk();
           break;
         case 1:
           pose(7); say('Bombolles!'); sfx('bubbles'); pop('belly','bubble',29,2.1);

@@ -329,7 +329,7 @@ function telPrepScene() {
   const rosset = 'imagenes/jocs-detectiu/rosset-detectiu-investigant.webp';
   const primary = tel.phase === 'loading' ? '<span role="status">CARREGANT EL CEL…</span>' : telBtn(strip(c?.prep?.startBtn || 'COMENÇAR'), 'tel-prep-begin', 'primary');
   // A new preview composed from the approved original sky, moon and optical frame.
-  const stage = `<div class="tel9-prep-preview" role="img" aria-label="EL CEL ESTRELLAT VIST PES TELESCOPI"><img class="tel9-preview-sky" src="${c.panorama}" alt="" draggable="false"><div class="tel9-preview-frame"><div class="tel9-preview-opening"><img src="${c.discovers[0].asset}" alt="" draggable="false"></div><img class="tel9-preview-ring" src="${c.ocular}" alt="" draggable="false"></div><span class="tel9-preview-spark" aria-hidden="true">✦</span></div>`;
+  const stage = `<div class="tel9-prep-preview" role="img" aria-label="EL CEL ESTRELLAT VIST PEL TELESCOPI"><img class="tel9-preview-sky" src="${c.panorama}" alt="" draggable="false"><div class="tel9-preview-frame"><div class="tel9-preview-opening"><img src="${c.discovers[0].asset}" alt="" draggable="false"></div><img class="tel9-preview-ring" src="${c.ocular}" alt="" draggable="false"></div><span class="tel9-preview-spark" aria-hidden="true">✦</span></div>`;
   const guide = `<div class="ombres-prep-guide ombres-prep-guide--entry"><div class="ombres-prep-guide-row"><figure class="ombres-prep-friend f2-pairs-friend f2-pairs-friend--mid" aria-hidden="true"><img src="${rosset}" alt="" decoding="async" draggable="false"></figure><p class="ombres-prep-bubble" role="note">${hint}</p></div></div>`;
   const inner = `<div class="dif-ready dif-ready--tel-entry dif-ready--ombres-entry" role="region" aria-labelledby="tel-prep-title"><div class="dif-ready-card"><p id="tel-prep-title" class="visually-hidden">${title}</p><span class="visually-hidden">EL TELESCOPI</span><div class="ombres-prep-core">${stage}</div>${guide}<div class="dif-ready-btns ombres-level-btns ombres-level-btns--entry"><div class="ombres-level-btns-primary">${primary}</div></div></div></div>`;
   return universVidrePrepScene(title, inner, 'torre', 'univers-vidre-prep--tel f2-scene--tel-prep');
@@ -469,11 +469,11 @@ function tel10ShipReady() {
 function telNauCaptionExtra() {
   if (!telIsNauView()) {
     return tel.phase === 'explore' && tel.found.size === telCfg().discovers.length
-      ? '<span class="tel13-nau-invite--more">TORNA A SA NAU!</span>' : '';
+      ? '<span class="tel13-nau-invite--more">TORNA A LA NAU!</span>' : '';
   }
   telSecretsEnsure();
-  if (!tel.secrets.nau.messageReceived) return '<span class="tel13-nau-invite">TOCA S\'ANTENA!</span>';
-  if (telNauJourneyReady()) return '<span class="tel10-nau-invite">TOCA ES MOTOR PER PARTIR!</span>';
+  if (!tel.secrets.nau.messageReceived) return '<span class="tel13-nau-invite">TOCA L\'ANTENA!</span>';
+  if (telNauJourneyReady()) return '<span class="tel10-nau-invite">TOCA EL MOTOR PER PARTIR!</span>';
   return '<span class="tel13-nau-invite--more">ENCARA QUEDEN SECRETS PER DESCOBRIR!</span>';
 }
 
@@ -997,16 +997,16 @@ function telArrow(dir, label) {
 }
 
 const TEL9_JOURNEY = Object.freeze([
-  ['COMENÇA ES VIATGE!', 'Viatjam cap a les estrelles'],
+  ['COMENÇA EL VIATGE!', 'Viatjam cap a les estrelles'],
   ['TRAVESSAM UN MAR D’ESTRELLES!', 'Un camí de llum entre estrelles'],
-  ['JA HEM ARRIBAT! TOCA SA PORTA PER ENTRAR!', 'El castell entre els núvols'],
+  ['JA HEM ARRIBAT! TOCA LA PORTA PER ENTRAR!', 'El castell entre els núvols'],
 ]);
 
-// SA PORTA MÀGICA: original 1920 × 1080 artwork, one shared camera for art and touch.
+// LA PORTA MÀGICA: original 1920 × 1080 artwork, one shared camera for art and touch.
 function telPortaHtml(src, alt) {
   const sparks = [[39,92],[128,79],[75,30],[111,44],[61,64],[89,113]].map(([x,y],i) =>
     `<path class="tel-porta-spark" style="--i:${i}" d="M${x} ${y-4}l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/>`).join('');
-  return `<div class="tel-porta-flight"><div class="tel9-journey-castle tel-porta-approach"><div class="tel-porta-plane">${telArt(src, 'tel-porta-art', alt)}<button type="button" class="tel-porta-hit" data-action="tel-journey-enter" aria-label="ENTRA PER SA PORTA"><svg viewBox="0 0 170 145" aria-hidden="true"><path class="tel-porta-halo" d="M32 116V65Q32 27 86 13Q140 27 140 65V116"/><path class="tel-porta-outline" d="M32 116V65Q32 27 86 13Q140 27 140 65V116"/>${sparks}</svg></button></div></div></div><span class="tel-porta-wash" aria-hidden="true"></span>`;
+  return `<div class="tel-porta-flight"><div class="tel9-journey-castle tel-porta-approach"><div class="tel-porta-plane">${telArt(src, 'tel-porta-art', alt)}<button type="button" class="tel-porta-hit" data-action="tel-journey-enter" aria-label="ENTRA PER LA PORTA"><svg viewBox="0 0 170 145" aria-hidden="true"><path class="tel-porta-halo" d="M32 116V65Q32 27 86 13Q140 27 140 65V116"/><path class="tel-porta-outline" d="M32 116V65Q32 27 86 13Q140 27 140 65V116"/>${sparks}</svg></button></div></div></div><span class="tel-porta-wash" aria-hidden="true"></span>`;
 }
 
 function telJourneyScene() {
@@ -1054,7 +1054,7 @@ function telAdvanceJourney(id) {
     render();
   } else if (step === 2 && id === 'tel-journey-enter') {
     if (typeof window.nostreOpenCastellFromTelescope === 'function') window.nostreOpenCastellFromTelescope();
-    else notify('ES CASTELL ENCARA NO ESTÀ PREPARAT.');
+    else notify('EL CASTELL ENCARA NO ESTÀ PREPARAT.');
   }
 }
 

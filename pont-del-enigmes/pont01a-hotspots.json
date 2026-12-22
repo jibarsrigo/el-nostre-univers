@@ -12,7 +12,7 @@
     {
       "number": 1,
       "id": "laberint",
-      "label": "SA TORRE DES LABERINTS",
+      "label": "LA TORRE DELS LABERINTS",
       "kind": "activity",
       "polygon": [
         [
@@ -114,7 +114,7 @@
     {
       "number": 3,
       "id": "caniques",
-      "label": "SA SALA DE SES MÀQUINES",
+      "label": "LA SALA DE LES MÀQUINES",
       "kind": "activity",
       "polygon": [
         [
@@ -154,12 +154,12 @@
         1390,
         275
       ],
-      "action": "SES CANIQUES MÀGIQUES"
+      "action": "LES CANIQUES MÀGIQUES"
     },
     {
       "number": 4,
       "id": "campana",
-      "label": "SA CAMPANA",
+      "label": "LA CAMPANA",
       "kind": "ambient",
       "polygon": [
         [
@@ -188,7 +188,7 @@
     {
       "number": 5,
       "id": "manivela",
-      "label": "SA MANIVELA",
+      "label": "LA MANIVELA",
       "kind": "ambient",
       "polygon": [
         [
@@ -217,7 +217,7 @@
     {
       "number": 6,
       "id": "ratolet",
-      "label": "ES RATOLET",
+      "label": "EL RATOLET",
       "kind": "ambient",
       "polygon": [
         [
@@ -246,7 +246,7 @@
     {
       "number": 7,
       "id": "granota",
-      "label": "SA GRANOTA",
+      "label": "LA GRANOTA",
       "kind": "ambient",
       "polygon": [
         [
@@ -275,7 +275,7 @@
     {
       "number": 8,
       "id": "anecs",
-      "label": "ETS ÀNECS",
+      "label": "ELS ÀNECS",
       "kind": "ambient",
       "polygon": [
         [
@@ -304,7 +304,7 @@
     {
       "number": 9,
       "id": "aigua",
-      "label": "S’AIGUA",
+      "label": "L’AIGUA",
       "kind": "ambient",
       "polygon": [
         [
@@ -369,7 +369,7 @@
     {
       "number": 10,
       "id": "caniques-exterior",
-      "label": "SES CANIQUES EXTERIORS",
+      "label": "LES CANIQUES EXTERIORS",
       "kind": "ambient",
       "polygon": [
         [
