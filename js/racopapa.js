@@ -21,14 +21,34 @@ function racopapaGateScene(){
   return f2Scene('ACCES RESERVAT',`<label class="raco-label" for="raco-code">CODI SECRET (4 LLETRES)</label><input id="raco-code" class="f2-name raco-input" maxlength="12" autocomplete="off" spellcheck="false" placeholder="••••"><p class="raco-hint">NOMÉS PER A PARES I MARES. LA NENA NO HA DE VEURE AQUEST LLOC.</p>`,`<p id="raco-gate-msg" role="status"></p>`,f2btn('ENTRAR','raco-gate-enter')+f2btn('← MAPA','raco-gate-cancel'),'mapa','raco-gate')
 }
 
+// A file card is not allowed to announce a missing link before its existing boot finishes.
+const racopapaBootWatch=new WeakSet(),racopapaBootReady=new WeakSet();
+function racopapaWatchBoot(disk,options){
+ if(racopapaBootWatch.has(disk))return;
+ racopapaBootWatch.add(disk);
+ const finish=()=>{
+  racopapaBootReady.add(disk);
+  if(state.place!=='racopapa'||!racopapaAdultOk())return;
+  const selector='[data-raco-file="'+options.key+'"]',card=app.querySelector(selector);
+  if(!card)return;
+  // Replace only this card: leave the draft, scroll and voice controls untouched.
+  card.outerHTML=racopapaFileCard(disk,options);
+  app.querySelector(selector)?.querySelectorAll('[data-action]').forEach(el=>el.addEventListener('click',()=>action(el.dataset.action)));
+ };
+ Promise.resolve(disk.ready).then(finish,finish);
+}
 // Keep file feedback by its own controls, separate from the legacy backup actions.
-function racopapaFileCard(o,{key,label,title,create,description}){
+function racopapaFileCard(disk,options){
+ const {key,label,title,create,description}=options,o=disk.info();
+ racopapaWatchBoot(disk,options);
   let stateText,buttons='';
   const open=f2btn('RECUPERA EL MATEIX FITXER',key+'-open');
   if(!o.supported){
     stateText='Obre la web en Chrome per enllaçar el fitxer.';
   }else if(o.loaded&&o.writable){
     stateText='FITXER ACTIU · Ja pots desar.';
+  }else if(!racopapaBootReady.has(disk)){
+    stateText='CARREGANT EL FITXER…';
   }else if(o.handle){
     stateText='Chrome recorda el fitxer, però necessita permís per desar.';
     buttons=f2btn('PERMET DESAR',key+'-allow')+'<details><summary>Si no pots donar permís</summary>'+open+'</details>';
@@ -40,11 +60,11 @@ function racopapaFileCard(o,{key,label,title,create,description}){
     buttons=f2btn(create,key+'-create')+open;
   }
   const msg=strip(racopapa.fileStatus[key]||'');
-  return '<section aria-label="'+label+'"><h3>'+title+'</h3><p>'+stateText+(o.name?' · '+strip(o.name):'')+'</p>'+
+  return '<section data-raco-file="'+key+'" aria-label="'+label+'"><h3>'+title+'</h3><p>'+stateText+(o.name?' · '+strip(o.name):'')+'</p>'+
     buttons+(msg?'<p role="status">'+msg+'</p>':'')+'<p>'+description+'</p></section>';
 }
 function racopapaDiskPanel(){
-  return racopapaFileCard(UniversDibuixos.info(),{key:'raco-disk',label:'Dibuixos al dispositiu',title:'DIBUIXOS A LA TAULETA',create:'CREA EL FITXER DE DIBUIXOS',description:'Un fitxer per a tots els dibuixos. No inclou criatures ni records.'});
+  return racopapaFileCard(UniversDibuixos,{key:'raco-disk',label:'Dibuixos al dispositiu',title:'DIBUIXOS A LA TAULETA',create:'CREA EL FITXER DE DIBUIXOS',description:'Un fitxer per a tots els dibuixos. No inclou criatures ni records.'});
  }
  async function racopapaDiskAction(actionId){
   racopapaSetStatus('');racopapa.fileStatus['raco-disk']='';
@@ -59,7 +79,7 @@ function racopapaDiskPanel(){
  function racopapaCreatureDisk(){return racopapaCreatures||(racopapaCreatures=makeUniversCriatures(InventemModel));}
  function racopapaSeedCreatures(){return InventemModel.read(localStorage).items.filter(x=>x.kind==='creature');}
  function racopapaCreaturePanel(){
-  return racopapaFileCard(racopapaCreatureDisk().info(),{key:'raco-creature',label:'Criatures al dispositiu',title:'CRIATURES A LA TAULETA',create:'CREA EL FITXER DE CRIATURES',description:'Un fitxer per a totes les criatures d’INVENTEM. No inclou invents ni records.'});
+  return racopapaFileCard(racopapaCreatureDisk(),{key:'raco-creature',label:'Criatures al dispositiu',title:'CRIATURES A LA TAULETA',create:'CREA EL FITXER DE CRIATURES',description:'Un fitxer per a totes les criatures d’INVENTEM. No inclou invents ni records.'});
  }
  async function racopapaCreatureAction(id){
   if(!racopapaAdultOk())return;
@@ -76,7 +96,7 @@ function racopapaDiskPanel(){
  function racopapaInventDisk(){return racopapaInvents||(racopapaInvents=makeUniversInvents(InventemModel));}
  function racopapaSeedInvents(){return InventemModel.read(localStorage).items.filter(x=>x.kind==='object');}
  function racopapaInventPanel(){
-  return racopapaFileCard(racopapaInventDisk().info(),{key:'raco-invent',label:'Invents al dispositiu',title:'INVENTS A LA TAULETA',create:'CREA EL FITXER D’INVENTS',description:'Un fitxer per a tots els invents d’INVENTEM. No inclou criatures ni records.'});
+  return racopapaFileCard(racopapaInventDisk(),{key:'raco-invent',label:'Invents al dispositiu',title:'INVENTS A LA TAULETA',create:'CREA EL FITXER D’INVENTS',description:'Un fitxer per a tots els invents d’INVENTEM. No inclou criatures ni records.'});
  }
  async function racopapaInventAction(id){
   if(!racopapaAdultOk())return;
@@ -93,7 +113,7 @@ function racopapaDiskPanel(){
  function racopapaRecordDisk(){return racopapaRecords||(racopapaRecords=makeUniversRecords(InventemModel));}
  function racopapaSeedRecords(){return InventemModel.read(localStorage).records;}
  function racopapaRecordPanel(){
-  return racopapaFileCard(racopapaRecordDisk().info(),{key:'raco-record',label:'Records al dispositiu',title:'RECORDS A LA TAULETA',create:'CREA EL FITXER DE RECORDS',description:'Desa els records d’INVENTEM amb la seva foto. No inclou l’àlbum del Conill.'});
+  return racopapaFileCard(racopapaRecordDisk(),{key:'raco-record',label:'Records al dispositiu',title:'RECORDS A LA TAULETA',create:'CREA EL FITXER DE RECORDS',description:'Desa els records d’INVENTEM amb la seva foto. No inclou l’àlbum del Conill.'});
  }
  async function racopapaRecordAction(id){
   if(!racopapaAdultOk())return;
@@ -112,7 +132,7 @@ function racopapaDiskPanel(){
  let racopapaConillPhotos=null;
  function racopapaConillPhotoDisk(){return racopapaConillPhotos||(racopapaConillPhotos=makeUniversConillPhotos());}
  function racopapaConillPanel(){
-  return racopapaFileCard(racopapaConillPhotoDisk().info(),{key:'raco-conill',label:'Fotos del Conill al dispositiu',title:'FOTOS DEL CONILL A LA TAULETA',create:'CREA EL FITXER DE FOTOS',description:'Només les fotos de l’àlbum del Conill. No inclou els records d’INVENTEM.'});
+  return racopapaFileCard(racopapaConillPhotoDisk(),{key:'raco-conill',label:'Fotos del Conill al dispositiu',title:'FOTOS DEL CONILL A LA TAULETA',create:'CREA EL FITXER DE FOTOS',description:'Només les fotos de l’àlbum del Conill. No inclou els records d’INVENTEM.'});
  }
  async function racopapaConillAction(id){
   if(!racopapaAdultOk())return;

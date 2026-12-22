@@ -138,7 +138,7 @@ function makeUniversRecords(M) {
    await bound(h,await read(h),false);
   }catch{notifyChange();}
  }
- void boot();
- return Object.freeze({active,list,info,create,open,allow,save,remove,browserWrite});
+ const ready=boot();
+ return Object.freeze({active,list,info,create,open,allow,save,remove,browserWrite,ready});
 }
 if(typeof module!=='undefined')module.exports=makeUniversRecords;

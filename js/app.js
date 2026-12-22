@@ -120,7 +120,7 @@ function papaButton(){return '<button type="button" class="corner-papa" data-act
 function welcomeCorners(){return `<div class="corner-controls">${soundButton(false)}<button type="button" class="corner-full" data-action="fullscreen" aria-label="Pantalla completa">${FULL_ICON}</button></div>`}
 function art(place){const hs=hotspots[place]||[];const dots=FIREFLY[place]||{};const zones=hs.map(([id,label,,p])=>{const x=p[0],y=p[1],w=p[2]-p[0],h=p[3]-p[1];const dot=dots[id]||[x+18,y+18];const round=place==='map'||place==='library'||place==='tower'||place==='workshop',tag=round?'circle':'rect',shape=round?`cx="${dot[0]}" cy="${dot[1]}" r="${place==='map'?32:20}"`:`x="${x}" y="${y}" width="${w}" height="${h}"`;return `<${tag} tabindex="0" role="button" aria-label="${strip(label)}" data-hotspot="${id}" class="hit" ${shape}><title>${strip(label)}</title></${tag}><g class="firefly" aria-hidden="true"><circle cx="${dot[0]}" cy="${dot[1]}" r="20"></circle><circle cx="${dot[0]}" cy="${dot[1]}" r="9"></circle></g>`}).join('');return `<div class="art"><img src="${IMG(screens[place])}" alt="${strip(titles[place]||'Un món màgic')}" draggable="false">${place==='map'?'<enu-ambient-mapa></enu-ambient-mapa>':''}<svg class="hit-layer" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid meet">${place==='library'?'<image href="imagenes/llegim-retoc-llibre.webp" x="788" y="692" width="266" height="137" aria-hidden="true" pointer-events="none"></image>':''}${zones}</svg>${place==='map'?soundButton(true)+papaButton():place==='library'?'<enu-ambient-biblioteca></enu-ambient-biblioteca>':place==='tower'?'<enu-ambient-torre></enu-ambient-torre>':place==='workshop'?'<enu-ambient-taller></enu-ambient-taller>':''}</div>`}
 function renderF1(){document.body?.classList.toggle('welcome-open',state.place==='welcome');const place=state.place;
- if(place==='welcome')app.innerHTML=`<div class="world welcome"><div class="art"><img src="${IMG('benvinguda')}" alt="El nostre univers. Un món que creix amb tu" draggable="false"><enu-benvinguda></enu-benvinguda><button class="welcome-start" data-action="start" aria-label="COMENCEM!"></button>${welcomeCorners()}</div></div>`;
+ if(place==='welcome')app.innerHTML=`<div class="world welcome"><div class="art"><img src="${IMG('viatge/portada')}" fetchpriority="high" alt="El nostre univers. Un món que creix amb tu" draggable="false"><enu-benvinguda></enu-benvinguda><button class="welcome-start" data-action="start" aria-label="COMENCEM!"></button><enu-viatge></enu-viatge></div>${welcomeCorners()}</div>`;
  else if(screens[place])app.innerHTML=`<div class="world${place==='map'?' is-map':''}">${art(place)}${topbar(place)}<div class="footer">${place==='map'?'🦊 TOCA UN LLOC I DESCOBREIX QUÈ AMAGA':`🦊 ${rooms[place]} · TOCA ELS OBJECTES`}</div></div>`;
  else renderScene();
  if(place==='map')window.PD02Mirador?.onMap();
@@ -188,7 +188,13 @@ function hotspotF1(id){const place=state.place;
  if(place==='workshop')return go(({creature:'dragon',colors:'atelier',stars:'atelier',chest:'box',window:'window'})[id]);
 }
 function notify(t){document.querySelector('.notice')?.remove();const e=document.createElement('div');e.className='notice';e.setAttribute('role','status');e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),3000)}
-function actionF1(id){switch(id){case'start':nav('map');break;
+// The installed web app can have a system inset until an explicit fullscreen request.
+function installedWelcomeFullscreen(){
+ if(state.place!=='welcome'||document.fullscreenElement||!document.fullscreenEnabled)return;
+ if(!window.matchMedia('(display-mode: fullscreen)').matches&&!window.matchMedia('(display-mode: standalone)').matches)return;
+ try{document.documentElement.requestFullscreen().catch(()=>{});}catch{}
+}
+function actionF1(id){switch(id){case'start':installedWelcomeFullscreen();nav('map');break;
 case'next':if(state.place==='secret'&&state.step===1&&!state.unlocked.key){notify('LA CLAU ÉS AL COFRE DE LA TORRE!');break;}state.step=Math.min(state.step+1,3);render();break;
 case'reset-scene':state.step=0;render();break;
 case'back':back();break;

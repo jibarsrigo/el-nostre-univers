@@ -1,5 +1,5 @@
 'use strict';
-// All positions follow the painted 1672 × 941 cover, including object-fit margins.
+// La pintura original de 1672 × 941 ocupa (0,124,2400,1351) dins la portada de 2400 × 1600.
 customElements.define('enu-benvinguda',class extends HTMLElement {
   connectedCallback(){
     const canvas=document.createElement('canvas'), ctx=canvas.getContext('2d');
@@ -123,10 +123,9 @@ customElements.define('enu-benvinguda',class extends HTMLElement {
     fox.onclick=()=>{touch=clock;resume()};
     const box=this.parentElement;
     const fit=()=>{
-      const k=Math.min(box.clientWidth/1672,box.clientHeight/941);
+      const k=box.getBoundingClientRect().width/1672;
       if(!k)return;
-      const w=k*1672,h=k*941;
-      Object.assign(this.style,{width:w+'px',height:h+'px',left:(box.clientWidth-w)/2+'px',top:(box.clientHeight-h)/2+'px'});
+      Object.assign(this.style,{width:'100%',height:'84.4375%',left:'0',top:'7.75%'});
       const scale=Math.min(1,devicePixelRatio*k);
       canvas.width=Math.round(1672*scale);canvas.height=Math.round(941*scale);
       ctx.setTransform(canvas.width/1672,0,0,canvas.height/941,0,0);paint();

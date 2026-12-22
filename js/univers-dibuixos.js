@@ -126,8 +126,8 @@ const UniversDibuixos = (() => {
    await bound(h,await read(h),false);
   }catch{notifyChange();}
  }
- void boot();
- return Object.freeze({active,list,info,create,open,allow,save,remove,browserWrite});
+ const ready=boot();
+ return Object.freeze({active,list,info,create,open,allow,save,remove,browserWrite,ready});
 })();
 
 window.UniversDibuixosView=Object.freeze({active:UniversDibuixos.active,list:UniversDibuixos.list});
