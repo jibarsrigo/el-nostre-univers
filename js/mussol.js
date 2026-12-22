@@ -13,11 +13,11 @@
   const WAND = icon('<path d="m4 20 12-12 2 2L6 22zM15 3v4m-2-2h4M20 2v3m-1.5-1.5h3M20 13v4m-2-2h4"/>');
   const SOUND = icon('<path d="M4 10v4h4l5 4V6l-5 4H4m12-1a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/>');
   const STOP_SOUND = icon('<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" stroke="none"/>');
-  const synth = 'speechSynthesis' in window && typeof window.SpeechSynthesisUtterance === 'function'
-    ? window.speechSynthesis : null;
-  let caVoice = null;
-  let utterance = null;
-  let voiceRetry = 0;
+  // Veu balear Olga, Matxa-TTS original / alVoCat (Projecte AINA, BSC).
+  // Locucions MP3, ús no comercial; no depenen de les veus del dispositiu.
+  const VOICE_ROOT = 'audio/mussols/olga-v1/';
+  const VOICED_IDS = new Set(["L01", "L02", "L03", "L05", "L08", "L09", "L11", "L13", "L14", "L15", "L16", "L17", "L18", "L19", "I01", "I02", "I03", "I04", "I05", "I07", "I08", "I09", "I11", "I12", "I14", "I15", "I18", "I19", "I20", "I21", "I23", "I24", "L23", "L27", "L30", "I29", "I37", "I39", "I57", "I65", "L80", "L88", "I118", "L131"]);
+  let voiceAudio = null;
   const BOOK_LOCKED = 'Encara has de trobar el camí secret cap al castell.';
   const BOOK_SECTIONS = ['L', 'I', 'P'];
   let bookWorld = 'L';
@@ -314,23 +314,11 @@
 
   window.nostreOpenSharedFavoriteBook = (world = 'L') => openBook(world);
 
-  function refreshVoice() {
-    try {
-      const voices = synth?.getVoices() || [];
-      const catalan = voices.filter(v => /^ca(?:-|$)/i.test(String(v.lang).replaceAll('_', '-')));
-      // Prioritat a una veu catalana local; dins cada grup, ca-ES primer.
-      const score = v => (v.localService ? 2 : 0) + (/^ca-es$/i.test(v.lang.replaceAll('_', '-')) ? 1 : 0);
-      caVoice = catalan.sort((a,b) => score(b) - score(a))[0] || null;
-    } catch { caVoice = null; }
-    if (!caVoice && utterance) stopSpeech();
-    updateSpeechButton();
-  }
-
   function updateSpeechButton() {
     const button = $('mussol-speech');
     if (!button) return;
-    const speaking = !!utterance;
-    const visible = !!caVoice && !!current && open;
+    const speaking = !!voiceAudio;
+    const visible = open && !!current && VOICED_IDS.has(current.id) && !!(expanded ? current.more : current.text);
     const changed = button.hidden === visible;
     button.hidden = !visible;
     button.innerHTML = speaking ? STOP_SOUND : SOUND;
@@ -340,46 +328,45 @@
     if (changed) position();
   }
 
+  function releaseVoice(audio) {
+    // Allibera el fitxer i invalida els esdeveniments pendents.
+    audio.onended = null;
+    audio.onerror = null;
+    try {
+      audio.pause();
+      audio.removeAttribute('src');
+      audio.load();
+    } catch {}
+  }
+
   function stopSpeech() {
-    // Cancel·la la cua de Web Speech només quan aquest mussol té una locució activa.
-    if (!utterance) return;
-    utterance = null;
-    try { synth.cancel(); } catch {}
+    const audio = voiceAudio;
+    if (!audio) return;
+    voiceAudio = null;
+    releaseVoice(audio);
     updateSpeechButton();
   }
 
   function toggleSpeech() {
-    if (!open || !current) return;
-    if (utterance) { stopSpeech(); return; }
-    refreshVoice();
-    if (!caVoice) return;
-    const text = (expanded ? current.more : current.text) || '';
-    if (!text.trim()) return;
-    const u = new SpeechSynthesisUtterance(text.toLocaleLowerCase('ca'));
-    u.voice = caVoice;
-    u.lang = caVoice.lang.replaceAll('_', '-');
-    u.rate = 0.88;
-    u.pitch = 1.02;
-    u.onend = () => {
-      if (utterance !== u) return;
-      utterance = null;
-      updateSpeechButton();
+    if (!open || !current || document.hidden || !VOICED_IDS.has(current.id)) return;
+    if (voiceAudio) { stopSpeech(); return; }
+    if (!(expanded ? current.more : current.text)?.trim()) return;
+    const audio = new Audio();
+    audio.preload = 'none';
+    voiceAudio = audio;
+    const finish = (failed) => {
+      if (voiceAudio !== audio) return;
+      stopSpeech();
+      if (failed) speechFailure();
     };
-    u.onerror = event => {
-      if (utterance !== u) return;
-      utterance = null;
-      if (['language-unavailable', 'voice-unavailable'].includes(event.error)) caVoice = null;
-      updateSpeechButton();
-      speechFailure();
-    };
-    utterance = u;
+    audio.onended = () => finish(false);
+    audio.onerror = () => finish(true);
     updateSpeechButton();
-    try { synth.speak(u); }
-    catch {
-      utterance = null;
-      updateSpeechButton();
-      speechFailure();
-    }
+    try {
+      audio.src = VOICE_ROOT + current.id + (expanded ? '-mes.mp3' : '-secret.mp3');
+      // Reproducció sempre iniciada pel toc; no hi ha veu alternativa del sistema.
+      audio.play()?.catch(() => finish(true));
+    } catch { finish(true); }
   }
 
   function speechFailure() {
@@ -503,9 +490,6 @@
     const fx = $('mussol-fx');
     if (fx) { fx.hidden = false; fx.getAnimations().forEach((x) => x.cancel()); }
     openDialog();
-    refreshVoice();
-    clearTimeout(voiceRetry);
-    if (synth && !caVoice) voiceRetry = setTimeout(() => { if (open) refreshVoice(); }, 900);
     position();
     $('mussol-dialog').focus({ preventScroll: true });
   }
@@ -513,7 +497,6 @@
   function close(restoreFocus = false) {
     if (!open) return;
     open = false;
-    clearTimeout(voiceRetry);
     stopSpeech();
     current = null;
     expanded = false;
@@ -549,10 +532,9 @@
 
   ensureShell();
   ensureData();
-  synth?.addEventListener?.('voiceschanged', refreshVoice);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) stopSpeech(); else refreshVoice(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopSpeech(); });
   window.addEventListener('pagehide', stopSpeech);
-  refreshVoice();
+  updateSpeechButton();
 
   window.mussolTryOwl = (world) => {
     if (!S) return false;
