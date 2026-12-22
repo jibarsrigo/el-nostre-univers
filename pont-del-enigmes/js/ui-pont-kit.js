@@ -109,9 +109,34 @@
     if (onContinue) onContinue();
   }
 
+  // El mateix ordre que a aventures.html. Només s'ofereix després de
+  // l'abraçada, també al Jardí, que gestiona el retrobament pel seu compte.
+  function mountNextLevel() {
+    const scene = $('reunion');
+    if (!scene || !$('abracada') || $('next-level')) return;
+    const games = ['jardi', 'arrels', 'mecanic', 'canvia', 'simbols', 'lluernes'];
+    const folder = location.pathname.split('/').at(-2);
+    const n = folder === 'viatge'
+      ? Number(new URLSearchParams(location.search).get('n') || 7)
+      : games.indexOf(folder) + 1;
+    if (!Number.isInteger(n) || n < 1 || n > 18) return;
+    const url = n < games.length ? '../' + games[n] + '/play.html?v=fix02-musica01-nav01r2-lot04r2'
+      : n < 18 ? '../viatge/play.html?n=' + (n + 1) : '../aventures.html?lot=4#jocs';
+    const button = document.createElement('button');
+    button.id = 'next-level';
+    button.type = 'button';
+    button.textContent = n === 18 ? 'NIVELLS' : 'SEGÜENT';
+    button.setAttribute('aria-label', n === 18 ? 'Nivells' : 'Següent nivell, ' + (n + 1));
+    button.addEventListener('click', () => {
+      if (!scene.hidden && !$('abracada').hidden) location.replace(url);
+    });
+    scene.append(button);
+  }
+
   function mount(opts) {
     opts = opts || {};
     normalizeTitleMain();
+    mountNextLevel();
     const mission = $('mission');
     if (mission && !mission._uipontMission) {
       mission._uipontMission = true;

@@ -1,0 +1,68 @@
+#frame.pont-ui-master .title-main{font-size:clamp(11px,1.64cqw,26px)}
+#frame.pont-ui-master #mission:not(.has-continue){pointer-events:none}
+#frame.pont-ui-master #mission.has-continue{pointer-events:auto}
+#stage *{user-select:none;-webkit-user-drag:none}
+#stage .hot{cursor:pointer;outline:none}
+#stage .hot:focus-visible,#stage .hinted{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 6px #ffb600)}
+#stage .floor,#stage #notes,#guide,.pack{pointer-events:none}
+#guide{stroke:#fffde0;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 12;fill:none;filter:drop-shadow(0 0 3px #a95d04);animation:guide 1s linear infinite}
+#stage .mouse{cursor:grab}
+#stage .mouse:active{cursor:grabbing}
+#stage .shadow,.hot,.mouse .body{filter:drop-shadow(0px 2px 1.4px #38110a8f)}
+.ring{fill:#fff6bc3b;stroke:#fff;stroke-width:2;filter:drop-shadow(0 1px 2px #5d3215)}
+.here .ring{fill:#ffe271ba;stroke-width:3;filter:drop-shadow(0 0 4px #ffffbc)}
+.arrow,.check{stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-width:3;stroke:#fffdd0;filter:drop-shadow(0 1px 1px #431e00)}
+.check{stroke:#a8ff98;stroke-width:4;filter:drop-shadow(0 1px 2px #103a1d)}
+.flash,.landing{animation:light 1.4s ease-in-out infinite alternate}
+.flash{filter:drop-shadow(0 0 4px #fff79e)}
+#stage .hinted{animation:light .75s ease-in-out infinite alternate}
+@keyframes light{from{opacity:.68}to{opacity:1}}
+@keyframes guide{to{stroke-dashoffset:-26}}
+@media(prefers-reduced-motion:reduce){#stage *{animation:none!important}}
+
+#notes .score{pointer-events:all;cursor:pointer}
+#notes .score:focus-visible{outline:2px solid #fff4bb}
+
+
+/* Les illes del vent */
+#stage .light-ripple{stroke:#fff;stroke-width:3;stroke-dasharray:3 31;stroke-linecap:round;animation:light-current 1.4s linear infinite}
+#stage .ray-tip{cursor:grab}
+#stage #sea-mist ellipse{animation:mist-drift 6s ease-in-out infinite alternate}
+#stage #sea-mist ellipse:nth-child(even){animation-delay:-4s}
+@keyframes light-current{to{stroke-dashoffset:-68}}
+@keyframes mist-drift{from{opacity:.83}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#stage .light-ripple,#stage #sea-mist ellipse{animation:none}}
+
+/* El bosc, sa font i sa festa */
+#extras .hot,#stage .ray-tip{touch-action:none}
+#extras .current{stroke-dasharray:1 5 7 11 2 3 1 9;animation:canal .72s linear infinite}
+#stage .singing{filter:brightness(1.35) drop-shadow(0 0 3px #fff) drop-shadow(0 0 8px #ffc125)}
+#stage .turning{animation:moli 5s linear infinite;transform-origin:0 0}
+#notes .unlit{filter:brightness(.5) saturate(.75)}
+#notes .finished{pointer-events:none}
+#extras .sky-light{animation:al-vent 3.8s ease-in-out infinite alternate}
+#extras .sky-light:nth-child(even){animation-delay:-2.6s}
+@keyframes canal{to{stroke-dashoffset:-39}}
+@keyframes moli{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes al-vent{to{translate:3px -16px}}
+@media(prefers-reduced-motion:reduce){#extras .sky-light,#stage .turning,#extras .current{animation:none}}
+
+
+#stage.listening #action-score{visibility:hidden}
+#notes .waiting{filter:grayscale(.85) brightness(.74);opacity:.85}
+
+/* Horitzons */
+#stage .flutter{animation:als-aires 1.8s ease-in-out infinite alternate}
+#stage .float-air{animation:als-aires 2.6s ease-in-out infinite alternate}
+#stage .air{pointer-events:none;opacity:.73}
+#stage .starlit{stroke:#fff9b4;stroke-width:3;filter:drop-shadow(0 0 4px #ffb41c)}
+#stage .gem-light{filter:drop-shadow(0 1px 3px #661a12aa)}
+#stage .breeze{stroke-dasharray:1 7;stroke-width:5;animation:volant .87s linear infinite;filter:drop-shadow(0 1px 1px #461745)}
+@keyframes als-aires{from{translate:0 -3px}to{translate:0 3px}}
+@keyframes volant{to{stroke-dashoffset:-16}}
+@media(prefers-reduced-motion:reduce){#stage .flutter,#stage .float-air,#stage .breeze{animation:none}}
+
+#stage .gem-light{filter:none}
+#stage .sea-foam{pointer-events:none;animation:pujar 4s ease-in-out infinite}
+@keyframes pujar{0%{translate:0 10px;opacity:.1}50%{translate:4px -6px;opacity:.95}100%{translate:0 -26px;opacity:0}}
+@media(prefers-reduced-motion:reduce){#stage .sea-foam{animation:none}}

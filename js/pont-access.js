@@ -34,7 +34,7 @@
 
   // PONT-MUSICA-01: one soundtrack for the whole tower session.
   const towerRoot = new URL('pont-del-enigmes/', location.href);
-  const gameRoutes = new Set(['jardi','arrels','mecanic','canvia','simbols','lluernes'].map(n => n + '/play.html'));
+  const gameRoutes = new Set(['jardi','arrels','mecanic','canvia','simbols','lluernes','viatge'].map(n => n + '/play.html'));
   const musicVolume = 0.25;
   let soundtrack = null, musicActive = false, fadeTimer = null;
   let attempt = null;
@@ -188,7 +188,7 @@
     previousInert = app.inert;
     const el = document.createElement('iframe');
     el.title = 'EL PONT DELS ENIGMES';
-    el.src = 'pont-del-enigmes/pont01c.html?host=1&v=fix02-musica01-nav01r2';
+    el.src = 'pont-del-enigmes/pont01c.html?host=1&v=fix02-musica01-nav01r2-lot04r2';
     el.setAttribute('allowfullscreen', '');
     el.setAttribute('allow', 'fullscreen; autoplay');
     el.style.cssText =

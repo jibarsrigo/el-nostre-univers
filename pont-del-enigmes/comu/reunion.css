@@ -16,3 +16,25 @@
 /* The enlarged poses are a story insert, not a second map location. */
 #stage.reunion-active{filter:blur(2px) brightness(.77)}
 #frame.pont-ui-master #mission.has-continue{touch-action:manipulation}
+
+/* El botó comparteix el cicle de vida del retrobament. */
+#frame.pont-ui-master #reunion #abracada{bottom:26%;max-height:58%}
+#frame.pont-ui-master #next-level{
+ position:absolute;bottom:14%;left:0;right:0;margin:auto;width:max-content;
+ display:flex;align-items:center;justify-content:center;gap:.56em;
+ min-height:clamp(38px,5.25cqw,76px);padding:0 2cqw 0 2.4cqw;
+ font:900 clamp(14px,1.9cqw,28px)/1 Georgia,serif;color:#fff4d8;
+ background:transparent;border:0;border-radius:99px;box-shadow:none;
+ border-image:url('../assets/ui-boto-lila.webp') 0 138 fill / 0 4.8cqw / 0 stretch;
+ filter:drop-shadow(0 3px 3px #24111b99);text-shadow:0 2px 1px #47204a;
+ cursor:pointer;pointer-events:auto;touch-action:manipulation;
+}
+#next-level::after{
+ content:"";width:1.28em;height:1.28em;
+ background:url('../assets/ui-icon-fletxa.svg') center/contain no-repeat;transform:rotate(180deg)
+}
+#frame.pont-ui-master #abracada[hidden] ~ #next-level{display:none}
+@container (max-width: 700px){
+ #frame.pont-ui-master #next-level{bottom:18%;min-height:9cqw;font-size:2.55cqw;padding:0 4cqw}
+ #frame.pont-ui-master #reunion #abracada{bottom:35%;max-height:45%}
+}

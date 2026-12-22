@@ -179,7 +179,7 @@
         poly.setAttribute('aria-label', z.label || 'SA TORRE DES LABERINTS');
         poly.setAttribute('points', polygonPoints(z));
         const goTower = () => {
-          location.href = 'aventures.html?v=fix02-musica01-nav01r2';
+          location.href = 'aventures.html?v=fix02-musica01-nav01r2-lot04r2';
         };
         poly.addEventListener('click', goTower);
         poly.addEventListener('keydown', (e) => {
