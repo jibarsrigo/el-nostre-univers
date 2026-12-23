@@ -1063,6 +1063,7 @@ function pPortrait(i){
  let empty=flight>=0&&flight<.96&&(!reduced||flight>.02);
  let g=assist(),lead=g&&idleSide===i&&!(nTotal()===goal&&!party)&&(!guideAudible||guideIndexP()>=nTotal()),wig=airy(650+43*i)*((trip||lead)?.9:.34);
  let v=shownP()[i];
+ const faceLabel=(i?'EL CAPITÀ':'EL MOIX')+' · '+v+(v===1?' GRAÓ':' GRAONS');
  if(!empty){
   if(party?.done&&time-party.t<party.ms+1500)comic(i,xx,441,i?220:206,1,.025*wig);
   else if(trip&&trip.from===i)comic(2+i,xx,443,i?218:206,1,.025*wig);
@@ -1077,12 +1078,12 @@ function pPortrait(i){
   if(lead){light(xx,352,133,.48);magic(xx,346,110)}
   if(!trip&&!g&&!guessed)magic(xx,342,112);
   if(!trip&&!party&&nTotal()===0)markL(xx,412);
-  hit('face'+i,xx,342,277,385,(i?'EL CAPITÀ':'EL MOIX')+' · '+v+' GRAONS')
+  hit('face'+i,xx,342,277,385,faceLabel)
  }
  const m=lead&&!reduced?7*hump((time-guideAt)%790/790):0;
  signP(xx,501-m,i,'',50,lead);moonIcon(i,xx,501-m,24);
  if(locked===i&&nTotal()<goal)padHold(xx,508);
- if(show)hit('face'+i,xx,508,167,133,(i?'EL CAPITÀ':'EL MOIX')+' · '+v+' GRAONS')
+ if(show)hit('face'+i,xx,508,167,133,faceLabel)
 }
 function assist(){return time-guideAt<guideDurationP()}
 function guideDelayP(){return min(690,max(390,6000/max(1,nTotal())))}
@@ -2813,6 +2814,8 @@ async function load(){
   await Promise.all([document.fonts.load('700 36px Nu'),...Object.entries(assets).map(async([k,url])=>{let i=new Image();i.src=url;await i.decode();img[k]=i})]);
   init();lock=0;
   for(let [key,f] of Object.entries({pointerdown:down,pointermove:move,pointerup:up,pointercancel:cancelTouch,lostpointercapture:cancelTouch,contextmenu:e=>e.preventDefault()}))cv.addEventListener(key,f);
+  // Evita que el clic tàctil arribi al castell quan TORNAR retira el marc.
+  cv.addEventListener('touchstart',e=>{if(finger?.k==='back'&&e.cancelable)e.preventDefault()},{passive:false});
   document.addEventListener('keydown',e=>{if(e.repeat)return;if(e.key==='Escape'&&!document.fullscreenElement&&state!=='home'){if(paused)pauseToggle();else back()}if(e.key==='Escape')draw();if(e.code==='Space'&&document.activeElement===cv&&state!=='home'){e.preventDefault();pauseToggle();draw()}});
   document.addEventListener('visibilitychange',()=>{last=null;if(document.hidden&&!paused&&state!=='home'){pauseToggle();draw()}});
   draw();$('loading').hidden=true;requestAnimationFrame(tick)
