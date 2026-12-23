@@ -58,6 +58,10 @@ body.welcome-open .turn-hint-icon{width:36px;height:52px;border-width:4px;flex:n
 }
 @keyframes turn-tablet{0%,40%{transform:rotate(0deg)}70%,100%{transform:rotate(-90deg)}}
 @media(prefers-reduced-motion:reduce){.firefly circle:first-child,.turn-hint-icon{animation:none}.firefly circle:first-child{opacity:.6}}
+/* Quan no hi ha marge damunt el mapa, situam INICI a la dreta del cartell. */
+@media (max-height:calc(56.3vw + 132px)){
+ .world.is-map .topbar>div:first-child{margin-left:calc(50% - min(20vw,35.5vh))}
+}
 .world.is-map .topbar>div:last-child{margin-right:calc(11% - 12px)}
 .corner-sound,.corner-full{margin:0;padding:0;border:3px solid #8a5a32;border-radius:50%;background:#f3ddb0;color:#5c3b28;box-shadow:0 3px 8px #17082c66;display:grid;place-items:center}
 .corner-sound{position:absolute;z-index:6;left:88.88%;top:1.17%;width:4.55%;height:8.08%}
