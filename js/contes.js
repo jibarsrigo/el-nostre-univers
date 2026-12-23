@@ -119,7 +119,7 @@ let contesData=null,contesError='',contesLoading=null,conteId='',contePage=0,con
 function conteList(){return contesData&&Array.isArray(contesData.llibres)?contesData.llibres:[]}
 function conteBook(){return conteList().find(b=>b&&b.id===conteId)||null}
 function ensureContes(){
- if(contesData||contesLoading)return;
+ if(contesData||contesLoading||contesError)return;
  if(typeof fetch!=='function'){contesError='NO PUC OBRIR ELS CONTES.';return}
  contesLoading=fetch(CONTES_URL).then(r=>{if(!r.ok)throw new Error('contes');return r.json()}).then(data=>{
   contesData=data;contesLoading=null;contesError='';
@@ -251,7 +251,7 @@ function renderReader(){
  ensureContes();
  const book=conteBook();
  if(!book){
-  app.innerHTML=conteRoom(`<p class="conte-wait">${strip(contesError||'OBRINT EL CONTE...')}</p>`,'← CONTES','contes-shelf');
+  app.innerHTML=conteRoom(`<div class="conte-wait">OBRINT EL CONTE...</div>`,'← CONTES','contes-shelf');
   return;
  }
  const pages=Array.isArray(book.doblesPagines)?book.doblesPagines:[];
@@ -274,8 +274,58 @@ function renderReader(){
  app.innerHTML=conteRoom(`<div class="conte-stage">${body}${controls}</div>`,'← CONTES','contes-shelf');
  conteMotion='';
 }
+function showConteRetry(stage,message,retry){
+ const card=document.createElement('div');
+ card.className='conte-retry';
+ card.innerHTML=`<img src="imagenes/jocs-cartes/darrera-rosset-loss.webp" alt="Rosset" draggable="false">
+  <div><p role="alert">${message}</p>
+  <button class="conte-end" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>TORNA-HO A PROVAR</button></div>`;
+ card.querySelector('img').onerror=event=>{event.target.hidden=true};
+ const button=card.querySelector('button');
+ button.onclick=()=>{
+  button.disabled=true;
+  card.querySelector('p').textContent='UN MOMENT…';
+  retry();
+ };
+ stage.prepend(card);
+ return card;
+}
+function watchConteImage(){
+ const img=app.querySelector('.conte-full > img, .conte-cover > img');
+ if(!img)return;
+ const stage=img.closest('.conte-stage');
+ const message=img.closest('.conte-cover')?'NO S’HA OBERT LA PORTADA.':'NO S’HA OBERT LA PÀGINA.';
+ const src=img.src;
+ let card;
+ function failed(){
+  if(!stage.isConnected)return;
+  stage.classList.add('conte-failed');
+  card?.remove();
+  card=showConteRetry(stage,message,()=>{
+   const url=new URL(src);
+   url.searchParams.set('retry',Date.now());
+   img.src=url.href;
+  });
+ }
+ img.addEventListener('error',failed);
+ img.addEventListener('load',()=>{
+  if(!card||!stage.isConnected)return;
+  card.remove();
+  stage.classList.remove('conte-failed');
+  if(conteId==='sopar')placeSoparFlap();
+ });
+ if(img.complete&&!img.naturalWidth)failed();
+}
 function renderContes(){
- if(state.place==='contes')renderShelf();else renderReader();
+ if(state.place==='contes')renderShelf();
+ else{
+  renderReader();
+  if(contesError){
+   const stage=app.querySelector('.conte-wait');
+   stage.textContent='';
+   showConteRetry(stage,contesError,()=>{contesError='';render()});
+  }else watchConteImage();
+ }
  bindF1();
  if(state.place==='lector'&&(conteId==='boira'||conteId==='bosc')){
   window.VeusContes?.mount(app,conteId,contePage+1,()=>action('contes-open'));
