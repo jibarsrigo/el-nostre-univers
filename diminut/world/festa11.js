@@ -483,17 +483,18 @@
  g.restore()}
  function cabin(i,x,y,w,b){
  let list=seats[i],n=list.length
- for(let j=0;j<n;j++){let id=list[j],s=n===1?.59:n===2?.44:.31
- friend(id,x+(j-(n-1)/2)*w*(n===2?.4:.29),y-w*(.15+(id===1?.14*b:0)),w*s*(id===0?.73:1),.065*sin(t*3+id))}
- pic('nut',x,y+w*.13,w)
+ ctx.nutCabin(x,y+w*.13,w,()=>{
+   for(let j=0;j<n;j++){let id=list[j],s=n===1?.59:n===2?.44:.31
+   friend(id,x+(j-(n-1)/2)*w*(n===2?.4:.29),y-w*(.08+(id===1?.14*b:0)),w*s*(id===0?.73:1),.065*sin(t*3+id))}
+ })
  if(dusk>.35){ray(x,y+w*.22,w*.24,'#ffb931ab');spark(x,y+w*.22,w*.049)}
  if(chosen>=0&&w<200)dot(x,y+47,10)
  }
  function roster(){let a=S.people.map(o=>o.i);return a}
- function pos(j){return [1110+146*(j%3),165+128*Math.floor(j/3)]}
+ function pos(j){return [1164+136*(j%3),165+128*Math.floor(j/3)]}
  const party={destination(){if(chosen<0)return -1;let i=seats.findIndex(s=>!s.length);return i>=0?i:seats.findIndex(s=>s.length<3&&!s.includes(chosen))},bg,cabin,night:()=>dusk>.5,toggle:toggle12,
- seats(){box(1258,386,448,601,'#281335cb');roster().forEach((i,j)=>{let [x,y]=pos(j);disc(x,y,60,59,i===chosen?'#f6b732':'#8a5764');friend(i,x,y,i===0?54:87);if(chosen===i)dot(x+37,y-37,10)})
- label(1258,641,chosen<0?'TRIA UN AMIC':'TRIA UNA CISTELLA',26)},
+ seats(){box(1300,386,416,601,'#281335cb');roster().forEach((i,j)=>{let [x,y]=pos(j);disc(x,y,60,59,i===chosen?'#f6b732':'#8a5764');friend(i,x,y,i===0?54:87);if(chosen===i)dot(x+37,y-37,10)})
+ label(1300,641,chosen<0?'TRIA UN AMIC':'TRIA UNA CISTELLA',26)},
  pick(x,y){roster().forEach((i,j)=>{let [u,v]=pos(j);if(hypot(x-u,y-v)<68){chosen=chosen===i?-1:i;play(i)}})},
  assign(i){if(chosen<0)return false
  let old=seats.find(s=>s.includes(chosen)),dest=seats[i]

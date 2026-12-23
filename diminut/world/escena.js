@@ -95,6 +95,21 @@ window.escena08=(()=>{
    const h=w*f.height/f.width;g.save();g.translate(x,y);if(a)g.rotate(a);if(flip)g.scale(-1,1)
    g.drawImage(f,-w/2,-h/2,w,h);g.restore()
  }
+ // Els passatgers tapen el fons de la nou, però no la vora davantera.
+ function nutCabin(x,y,w,passengers){
+   pic('nut',x,y,w)
+   g.save()
+   g.beginPath()
+   const rim=(u,v)=>[x+(u-181)*w/362,y+(v-104.5)*w/362]
+   // Contorn interior de la closca a kitB08 (362 × 209).
+   g.moveTo(...rim(38,53))
+   g.bezierCurveTo(...rim(54,91),...rim(288,87),...rim(323,35))
+   g.lineTo(x+w,y-w*.5);g.lineTo(x+w,y-w*2)
+   g.lineTo(x-w,y-w*2);g.lineTo(x-w,y-w*.5)
+   g.closePath();g.clip()
+   passengers()
+   g.restore()
+ }
  function dot(x,y,r=12){
    g.save();g.beginPath();g.arc(x,y,r+3+2*Math.sin(clock*4),0,7);g.strokeStyle='#ffde8a';g.lineWidth=4;g.shadowColor='#ffbf27';g.shadowBlur=15;g.stroke()
    g.beginPath();g.arc(x,y,r,0,7);g.fillStyle='white';g.fill();g.shadowBlur=0;g.strokeStyle='#281529';g.lineWidth=Math.max(3,r*.36);g.stroke();g.restore()
@@ -127,7 +142,7 @@ window.escena08=(()=>{
     await Promise.all([link.ready,id===6?link.festa():id>=4?link.maduixa():link.background(['','port','llum','clot'][id]),window.obra09?.ready])
     if(seq!==epoch)return false
     const make=[null,window.taller08,window.concert08,window.pesols08,window.maduixa09,window.sol10,window.festa11][id]
-    game=make({g,art,pic,dot,play,spark,audioBus:()=>[ac,bus],song:song(),has:link.has,boat});stage.dataset.room=id
+    game=make({g,art,pic,nutCabin,dot,play,spark,audioBus:()=>[ac,bus],song:song(),has:link.has,boat});stage.dataset.room=id
     last=clock=0;pointer=null;loading=false;msg.hidden=true;soundUI();stage.hidden=false
     step(performance.now());back.focus({preventScroll:true})
     if(id>=1&&id<=5)link.visited(5-id)
@@ -165,7 +180,7 @@ window.escena08=(()=>{
  document.addEventListener('visibilitychange',()=>{last=0;if(!ac)return;if(document.hidden)ac.suspend().catch(()=>{});else if(!sailing)audio()})
  return {open,close,back:out,get sailing(){return sailing},get live(){return game}}
 })();
-window.sol10=({g,art,pic,dot,play,spark,party})=>{
+window.sol10=({g,art,pic,nutCabin,dot,play,spark,party})=>{
  const guide=pistaCollita(g,spark)
  let recordedMotion=false,lightMoved=false,puppetMoved=false,rode=false,played=false,turned=false
  const {sin,cos,PI,atan2,hypot}=Math,T=2*PI,cl=(v,a,b)=>Math.max(a,Math.min(v,b))
@@ -183,9 +198,10 @@ window.sol10=({g,art,pic,dot,play,spark,party})=>{
  function lights(){
  for(let i=0;i<32;i++){let x=730+740*sin(i*35+t*.18),y=410+315*cos(i*67+t*.38),r=5+3*sin(t*3+i);oval(x,y,r*5,r*5,glow(x,y,r*5,'#fff479'));spark(x,y,r)}}
  function pair(x,y,w){
- pic('girl',x-w*.17,y-w*.19,w*.32,.03*sin(5*t))
- pic('listen',x+w*.15,y-w*(.116+.22*bounce),w*.4,.09*sin(4*t),false)
- pic('nut',x,y+w*.13,w)}
+ nutCabin(x,y+w*.13,w,()=>{
+   pic('girl',x-w*.17,y-w*.085,w*.32,.03*sin(5*t))
+   pic('listen',x+w*.15,y-w*(.05+.22*bounce),w*.4,.09*sin(4*t),false)
+ })}
  function garden(){
  let f=party?.bg||art('panorama09'),h=(1-sin(a))/2
  if(party){g.drawImage(f,ride?f.width*(.12+.11*cos(a)):0,ride?f.height*.21*(1-h):0,f.width*(ride?.76:1),f.height*(ride?.76:1),0,0,1536,864);night=party.night()}else
@@ -209,7 +225,7 @@ window.sol10=({g,art,pic,dot,play,spark,party})=>{
  g.save();g.translate(X,Y);g.rotate(.15*v+.035*sin(3*t+i))
  for(let j of [-1,1])line(0,-35,j*76,30,'#ffda78',6)
  if(party){party.cabin(i,0,0,174,0);if(!i)dot(81,-39,10)}else if(!i){pair(0,0,211);dot(90,-24)}
- else{pic(slots[(i-1+guest)%5],0,-35+6*sin(3*t+i),98,.1*sin(3*t+i));pic('nut',0,26,164)}
+ else nutCabin(0,26,164,()=>pic(slots[(i-1+guest)%5],0,-21+6*sin(3*t+i),98,.1*sin(3*t+i)))
  g.restore()
  }
  dot(x,y,15);btn(party?208:1280,party?676:348,263,'MÉS DE PRESSA',()=>{auto=Math.sign(auto||1)*1.12},true)
@@ -288,7 +304,7 @@ window.sol10=({g,art,pic,dot,play,spark,party})=>{
      return
    }
    const dest=party?.destination?.()??-1
-   if(dest>=0){const b=a+dest*T/6;guide.show(t,'place','TRIA UNA CISTELLA',[706+275*cos(b),417+275*sin(b)],[1258,386]);return}
+   if(dest>=0){const b=a+dest*T/6;guide.show(t,'place','TRIA UNA CISTELLA',[706+275*cos(b),417+275*sin(b)],[1300,386]);return}
    const seat=[706+275*cos(a),417+275*sin(a)]
    if(!turned&&!auto&&Math.abs(v)<.07){
      if(guide.again)return guide.show(t,'start','TOCA ▶',[212,808],seat)
