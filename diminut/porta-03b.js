@@ -70,10 +70,11 @@
       output{top:auto;bottom:16%;right:50%;transform:translateX(50%);padding:10px 18px;white-space:nowrap;min-height:0}
       /* Punt blanc sobre la llavor marró. Mateixa paleta que els punts del mapa. */
       .seed,.tren,.ant,.invent{left:24.21875%;top:85.694444%;right:auto;transform:translate(-50%,-50%);
-        width:clamp(22px,2.4vw,36px);height:clamp(22px,2.4vw,36px);min-width:0;min-height:0;
+        width:2.65625%;height:auto;aspect-ratio:1;min-width:0;min-height:0;
         box-sizing:border-box;padding:0;appearance:none;border:4px solid #241430;border-radius:50%;
-        background:#fff;box-shadow:0 0 0 2px #fff3cc,0 0 14px 6px #ffc545;touch-action:manipulation}
-      .seed::before,.tren::before,.ant::before,.invent::before{content:"";position:absolute;inset:-22px;border-radius:50%}
+        background:#fff;box-shadow:0 0 14px 4px #ffc545;touch-action:manipulation}
+      .ambient-mirador{z-index:2}
+      .seed::before,.tren::before,.ant::before,.invent::before{content:none}
       .seed::after,.tren::after,.ant::after,.invent::after{content:"";position:absolute;inset:-13px;border:2px solid #fff4cc;
         border-radius:50%;animation:llum 1.65s ease-in-out infinite alternate;pointer-events:none}
       @keyframes llum{0%{transform:scale(.88);opacity:.48}100%{transform:scale(1.13);opacity:1}}
@@ -145,6 +146,111 @@
     const surface=document.createElement('canvas');
     surface.className='marcat';surface.hidden=true;surface.setAttribute('aria-hidden','true');
     stage.insertBefore(surface,seed);
+    const ambience = document.createElement('canvas');
+    ambience.className='marcat ambient-mirador';
+    ambience.width=1280;ambience.height=720;
+    ambience.setAttribute('aria-hidden','true');
+    stage.insertBefore(ambience,seed);
+    const context=ambience.getContext('2d');
+    const prefersReduced=matchMedia('(prefers-reduced-motion: reduce)');
+    const {sin,cos,PI,abs,hypot,min,max}=Math;
+    const tau=2*PI;
+    const upperFall=new Path2D('M431 28 Q469 25 506 30 L500 65 Q469 62 447 62Z');
+    const lowerFall=new Path2D('M454 93 Q476 96 497 89 L498 116 Q489 146 504 162 L446 161 Q461 144 457 120Z');
+    const river=document.createElementNS('http://www.w3.org/2000/svg','path');
+    river.setAttribute('d','M481 171 C526 176 482 194 463 200 C438 210 498 226 439 242 C400 253 315 278 343 298 C378 323 521 330 518 361 C516 380 465 379 553 405 C660 435 679 481 812 480');
+    const riverLength=river.getTotalLength();
+    const pond=new Path2D('M587 409 Q636 412 663 397 L841 397 Q858 422 841 446 L836 475 L807 520 Q721 520 682 500 L645 477 L615 448Z');
+    const droplets=[[29,79,14],[675,12,8],[728,27,11],[728,97,8],[931,271,52],[1237,281,13],[62,511,14]];
+    let ambientFrame=0,lastPaint=0,age=0;
+    let waterTap=null,dewTap=-10;
+    function spot(x,y,r,colour){
+      context.fillStyle=colour;context.beginPath();context.arc(x,y,r,0,tau);context.fill();
+    }
+    function waterfall(mask,startX,startY,width,drop,drift){
+      context.save();context.clip(mask);
+      for(let i=0;i<35;i++){
+        const phase=(age*(.65+i%4*.11)+i*.38197)%1;
+        const x=startX+(i*19%37)/37*width+phase*drift;
+        const y=startY+drop*phase;
+        context.strokeStyle='rgba(222,255,255,'+.77*sin(PI*phase)+')';
+        context.lineWidth=.85+(i%3)*.65;
+        context.beginPath();context.moveTo(x,y);
+        context.quadraticCurveTo(x+.5,y+4,x+drift*.18,y+12);
+        context.stroke();
+      }
+      context.restore();
+    }
+    function paintAmbient(){
+      context.clearRect(0,0,1280,720);
+      waterfall(upperFall,433,29,75,37,8);
+      waterfall(lowerFall,449,93,52,68,1);
+      for(let i=0;i<26;i++){
+        const p=(age*1.65+i*.38197)%1;
+        spot(449+i*17%59,164-6*sin(PI*p),.8+i%3*.56,'rgba(236,255,255,'+.78*(1-p)+')');
+      }
+      for(let i=0;i<47;i++){
+        const p=(i*.382+age*.092)%1;
+        const a=river.getPointAtLength(riverLength*p);
+        const b=river.getPointAtLength(min(riverLength,riverLength*p+7));
+        const offset=(i%5-2)*1.8;
+        context.strokeStyle='rgba(210,255,247,'+(.3+.48*max(0,sin(age*3+i)))+')';
+        context.lineWidth=1+i%3*.46;
+        context.beginPath();context.moveTo(a.x+offset,a.y+offset);
+        context.lineTo(b.x+offset,b.y+offset);context.stroke();
+      }
+      context.save();context.clip(pond);
+      for(let i=0;i<32;i++){
+        const opacity=max(0,sin(age*1.9+i*2.7))**3;
+        const x=620+i*37%219,y=417+i*49%92;
+        context.fillStyle='rgba(234,255,246,'+.74*opacity+')';
+        context.beginPath();context.ellipse(x,y,3+i%7,1.1,0,0,tau);context.fill();
+      }
+      if(waterTap){
+        const {x,y,t}=waterTap;
+        for(let i=0;i<3;i++){
+          const p=(age-t-i*.16)/1.45;
+          if(p<=0||p>=1)continue;
+          context.strokeStyle='rgba(222,253,255,'+.95*(1-p)+')';context.lineWidth=2;
+          context.beginPath();context.ellipse(x,y,5+55*p,2+17*p,0,0,tau);context.stroke();
+        }
+      }
+      context.restore();
+      for(const [i,[x,y,r]] of droplets.entries()){
+        const reaction=i===4?max(0,1-(age-dewTap)/1.65):0;
+        const glow=min(1,max(0,sin(age*1.65+i*1.4))**7+reaction);
+        const gx=x-r*.6+4*sin(age+i),gy=y-r*.63;
+        const light=context.createRadialGradient(gx,gy,0,gx,gy,7+r*.21);
+        light.addColorStop(0,'rgba(255,255,225,'+glow+')');
+        light.addColorStop(1,'rgba(255,243,191,0)');
+        context.fillStyle=light;context.fillRect(gx-20,gy-20,40,40);
+      }
+      for(let i=0;i<19;i++){
+        const k=(i*.617+age*.165)%1;
+        const opacity=max(0,sin(age*3+i))**3;
+        spot(600+44*sin(i+age*.8)+k*26,203+22*cos(i*2.2+age*.61)-16*k,
+          1.05+i%4*.46,'rgba(255,224,119,'+.85*opacity+')');
+      }
+    }
+    function animateAmbient(now){
+      ambientFrame=0;
+      if(mode!=='view'||document.hidden||prefersReduced.matches)return;
+      if(!lastPaint||now-lastPaint>=32){
+        age+=lastPaint?min(.12,(now-lastPaint)/1000):0;
+        lastPaint=now;
+        paintAmbient();
+      }
+      ambientFrame=requestAnimationFrame(animateAmbient);
+    }
+    function syncAmbient(){
+      cancelAnimationFrame(ambientFrame);ambientFrame=0;lastPaint=0;
+      context.clearRect(0,0,1280,720);
+      if(mode==='view'&&!document.hidden&&!prefersReduced.matches){
+        ambientFrame=requestAnimationFrame(animateAmbient);
+      }
+    }
+    listen(prefersReduced,'change',syncAmbient);
+    listen(document,'visibilitychange',syncAmbient);
     function paintView(){
       if(surface.hidden){
         surface.width=image.naturalWidth;surface.height=image.naturalHeight;
@@ -330,7 +436,7 @@
         if(child!==game||!waiting||mode!=='view')return;
         if(!started){cannotLoad();return}
         game.hidden=false;mode='flight';clearLaunch();note('');
-        points(false);stage.classList.add('playing');
+        points(false);stage.classList.add('playing');syncAmbient();
         game.focus({preventScroll:true});
       };
       // The song lasts 13 seconds longer than the picture. Fade only its live tail.
@@ -373,12 +479,34 @@
       tipTimer=setTimeout(()=>{if(waiting)note('UN MOMENT…')},650);
       prepareGame();enterGame();
     }
-    markers.forEach((b,i)=>b.onclick=()=>chooseSeed(names[i]));
+    function markerDistance(event,button){
+      const r=button.getBoundingClientRect();
+      return hypot(event.clientX-r.left-r.width/2,event.clientY-r.top-r.height/2)-r.width/2;
+    }
+    let pointerOrigin=null;
+    listen(stage,'pointerdown',event=>{
+      pointerOrigin=event.isPrimary&&event.button===0?event:null;
+    });
+    listen(stage,'pointercancel',()=>{pointerOrigin=null;});
+    listen(stage,'click',event=>{
+      if(!markers.includes(event.target)&&event.target!==stage)pointerOrigin=null;
+    });
+    markers.forEach((button,i)=>button.onclick=event=>{
+      const down=pointerOrigin??event;
+      pointerOrigin=null;
+      if(event.detail&&markerDistance(down,button)>0)return;
+      chooseSeed(names[i]);
+    });
     // The white light, the plume and its stalk use the coordinates of the painting.
     listen(stage,'click',e=>{
       if(mode!=='view'||e.target!==stage||seed.hidden)return;
+      const down=pointerOrigin??e;
+      pointerOrigin=null;
+      const origin=markers.find(button=>!button.hidden&&markerDistance(down,button)<=0);
+      if(origin)return chooseSeed(names[markers.indexOf(origin)]);
+      if(markers.some(button=>!button.hidden&&markerDistance(down,button)<=18))return;
       const r=stage.getBoundingClientRect();
-      const x=(e.clientX-r.left)*1280/r.width,y=(e.clientY-r.top)*720/r.height;
+      const x=(down.clientX-r.left)*1280/r.width,y=(down.clientY-r.top)*720/r.height;
       // Dibuixos en el mateix espai de la il·lustració que els punts blancs.
       const inside=(X,Y,w,h)=>((x-X)/w)**2+((y-Y)/h)**2<=1;
       if(badge&&inside(...badge))return chooseSeed(names[guideIndex]);
@@ -390,6 +518,10 @@
       if(((x-144)/148)**2+((y-332)/114)**2<1||Math.hypot(x-147,y-416)<53||
         Math.hypot(x-316,y-619)<48||(y>410&&y<621&&Math.abs(x-(148+.77*(y-410)-20*Math.sin((y-410)/210)))<36))return chooseSeed();
       if(inside(902,467,52,78)||inside(906,542,57,58)||inside(847,537,45,65))return askRosset(true);
+      if(!prefersReduced.matches){
+        if(context.isPointInPath(pond,x,y)){waterTap={x,y,t:age};return;}
+        if(hypot(x-931,y-271)<53){dewTap=age;return;}
+      }
       if(++misses<2)return;
       if(trail.hidden)askRosset(false);
       if(misses>=3)hint.hidden=false;
@@ -405,7 +537,7 @@
           video.style.transition='opacity 1.15s ease-in-out';
         }
         video.style.opacity='0';
-        points(true);paintView();guideOnReturn();
+        points(true);paintView();guideOnReturn();syncAmbient();
         if(!navigator.connection?.saveData)prepareGame();
       }else if(image.complete){
         note('TORNA-HO A PROVAR');
@@ -431,7 +563,7 @@
     }
     function start(first){
       hideGuide();clearLaunch();points(false);surface.hidden=true;
-      mode='intro';running=false;zoomed=!first||reduce;shouldResume=false;
+      mode='intro';syncAmbient();running=false;zoomed=!first||reduce;shouldResume=false;
       note('');skip.hidden=false;replay.hidden=true;
       prepare();paintSound();
       video.style.transition='none';video.style.zIndex='';
@@ -443,7 +575,7 @@
     }
     function close(){
       if(mode==='closed')return;
-      mode='closed';controller.abort();hideGuide();clearLaunch();discardGame();
+      mode='closed';syncAmbient();controller.abort();hideGuide();clearLaunch();discardGame();
       clearTimeout(introTimer);clearTimeout(waitTimer);cancelAnimationFrame(frame);
       video.pause();video.muted=true;
       if(video.readyState)video.currentTime=0;
