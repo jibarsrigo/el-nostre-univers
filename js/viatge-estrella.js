@@ -1,5 +1,5 @@
 'use strict';
-// El viatge de l’estrella · UNIVERS-APP-03D
+// El viatge de l’estrella · UNIVERS-APP-03E
 (()=>{
 function creaViatge(lienzo, art){
   const W=1536,H=1024, ctx=lienzo.getContext('2d',{alpha:false}), ratio=lienzo.width/W;
@@ -414,20 +414,64 @@ const origin='imagenes/viatge/origen.webp', star='imagenes/viatge/estrella.webp'
 const track='audio/viatge-estrella.mp3';
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const html=document.documentElement;
+const android=/Android/i.test(navigator.userAgent) || navigator.userAgentData?.platform==='Android';
 const installed=(matchMedia('(display-mode: standalone)').matches ||
   (matchMedia('(display-mode: fullscreen)').matches && !document.fullscreenElement)) &&
-  (/Android/i.test(navigator.userAgent) || navigator.userAgentData?.platform==='Android' || matchMedia('(pointer: coarse)').matches);
+  (android || matchMedia('(pointer: coarse)').matches);
 // El manifest pot indicar fullscreen mentre Chrome encara reserva la barra de dalt.
 // Comparam alçades només en horitzontal, a amplada completa i sense zoom.
-function faltaAltura(){
+function margeVertical(){
   const vista=window.visualViewport;
   const altura=Math.min(innerHeight,vista?.height || innerHeight);
   return innerWidth>innerHeight && Math.abs(innerWidth-screen.width)<=3 &&
-    Math.abs((vista?.scale ?? 1)-1)<.01 && screen.height-altura>4;
+    Math.abs((vista?.scale ?? 1)-1)<.01 ? screen.height-altura : null;
 }
-function potAmpliar(){
+function faltaAltura(){return margeVertical()>4}
+function potAmpliar(tocDurantAjust=false){
   return installed && !document.fullscreenElement && document.fullscreenEnabled &&
-    typeof html.requestFullscreen==='function' && faltaAltura();
+    typeof html.requestFullscreen==='function' && (tocDurantAjust || faltaAltura());
+}
+
+// Chrome pot conservar l'espai de la barra tot i haver-la amagat. Tornam a
+// aplicar cover un sol cop. La mida sense cover no és vàlida per iniciar el vol.
+let ajustFet=false;
+function reajustaViewport(signal,vol){
+  if(!android || !matchMedia('(display-mode: fullscreen)').matches)return;
+  const meta=document.querySelector('meta[name="viewport"]');
+  const original=meta?.content;
+  if(!original)return;
+  const temporal=original.split(',').filter(x=>!/^\s*viewport-fit\s*=\s*cover\s*$/i.test(x)).join(',');
+  if(temporal===original || !temporal.trim())return;
+  let pendent=!ajustFet, raf=0, limit=0, estables=0;
+  function revisa(){
+    if(!pendent && !raf && !signal.aborted)raf=requestAnimationFrame(mesura);
+  }
+  function mesura(){
+    raf=0;
+    if(signal.aborted || document.hidden)return;
+    const marge=margeVertical();
+    estables=marge!==null && Math.abs(marge)<=4 ? estables+1 : 0;
+    if(estables===2)return vol();
+    // Alguns dispositius recuperen l'altura sense avisar. Després només
+    // tornam a mesurar si arriba un resize o s'acaben de carregar les imatges.
+    if(estables || performance.now()<limit)revisa();
+  }
+  function restaura(){
+    cancelAnimationFrame(raf);raf=0;clearTimeout(seguretat);
+    if(!pendent)return;
+    if(meta.content===temporal)meta.content=original;
+    pendent=false;
+    limit=performance.now()+600;
+    revisa();
+  }
+  const seguretat=pendent?setTimeout(restaura,250):0;
+  signal.addEventListener('abort',restaura,{once:true});
+  if(pendent){
+    ajustFet=true;
+    meta.content=temporal;
+    raf=requestAnimationFrame(()=>{raf=requestAnimationFrame(restaura)});
+  }else revisa();
+  return revisa;
 }
 async function ampliaAbansDelVol(signal){
   try{
@@ -567,13 +611,14 @@ class Viatge extends HTMLElement {
       if(signal.aborted)return;
       ctl.abort();boto.remove();world.classList.remove('en-vol');
       this.firstElementChild.hidden=false;this.finish=null;
-      if(vol)this.start(auto);
+      if(vol)this.start(auto,!auto && !!ajust);
     };
     const atura=()=>sortir();
     this.finish=atura;
     boto.onclick=()=>sortir(true);
     // Si la barra desapareix tota sola, continuam sense demanar cap toc.
-    const revisa=()=>{if(!potAmpliar())sortir(true,true)};
+    const ajust=reajustaViewport(signal,()=>sortir(true,true));
+    const revisa=ajust || (()=>{if(!potAmpliar())sortir(true,true)});
     window.addEventListener('resize',revisa,{signal});
     window.visualViewport?.addEventListener('resize',revisa,{signal});
     document.addEventListener('visibilitychange',()=>{if(document.hidden)atura()},{signal});
@@ -581,7 +626,7 @@ class Viatge extends HTMLElement {
     motion.addEventListener('change',atura,{signal});
     Promise.all([getImage(origin),getImage(star)]).then(revisa,atura);
   }
-  async start(auto=false){
+  async start(auto=false,tocDurantAjust=false){
     if(!this.isConnected||this.finish||this.fallback||document.hidden||motion.matches)return;
     this.tail?.();
     const art=this.parentElement, world=art.parentElement, valley=art.querySelector('img');
@@ -622,7 +667,8 @@ class Viatge extends HTMLElement {
       ctl.abort();
     };
     this.finish=finish;
-    const ampliar=!auto && potAmpliar();
+    // La pulsació conserva el gest encara que l'altura sigui transitòria.
+    const ampliar=!auto && potAmpliar(tocDurantAjust);
     skip.disabled=ampliar;
     skip.onclick=finish;
     this.firstElementChild.hidden=true;this.append(skip);world.classList.add('en-vol');
@@ -649,9 +695,35 @@ class Viatge extends HTMLElement {
       let stamp=null,duration=0;
       const buffer=audio?await bounded(audio.buffer,auto?320:400):null;
       if(signal.aborted)return;
-      const song=initial&&wantsSong()?ask():null;
+      // Si torna la franja mentre preparam el so, encara no hem iniciat la cançó.
+      if(auto && ajustFet && potAmpliar()){finish();this.esperaEstrella();return}
+      const demana=initial&&wantsSong();
+      // La franja pot tornar mentre play() espera dades. Aturam només
+      // aquest intent i deixam la cançó a punt per reprendre el vol de zero.
+      let vigilant=demana && (auto || ampliar) && android && matchMedia('(display-mode: fullscreen)').matches;
+      const tornaSiFaltaAltura=()=>{
+        if(!vigilant || signal.aborted || document.hidden || !faltaAltura())return false;
+        vigilant=false;
+        pendingSong=null;
+        retryAtStart=true;
+        music.pause();
+        if(music.currentTime>0)music.currentTime=0;
+        finish();
+        this.esperaEstrella();
+        return true;
+      };
+      const mesura=()=>{
+        if(!signal.aborted && !tornaSiFaltaAltura())raf=requestAnimationFrame(mesura);
+      };
+      if(vigilant){
+        window.addEventListener('resize',tornaSiFaltaAltura,{signal});
+        window.visualViewport?.addEventListener('resize',tornaSiFaltaAltura,{signal});
+        raf=requestAnimationFrame(mesura);
+      }
+      const song=demana?ask():null;
       const playing=song?await bounded(song,auto?480:650):false;
-      if(signal.aborted)return;
+      if(signal.aborted || tornaSiFaltaAltura())return;
+      cancelAnimationFrame(raf);
       if(!playing)cancelPending();
       if(audio){
         // El primer re sona als 195 ms. El cop de sortida és als 40 ms del vol.
@@ -668,8 +740,9 @@ class Viatge extends HTMLElement {
       timer=setTimeout(finish,3550);
       const start=performance.now();
       const tick=()=>{
-        if(signal.aborted)return;
+        if(signal.aborted || tornaSiFaltaAltura())return;
         const t=stamp===null?(performance.now()-start)/1000:audio.ac.currentTime-stamp;
+        if(t>0)vigilant=false;
         if(!this.isConnected||(stamp!==null&&audio.ac.state!=='running'))return finish();
         if(t>=2.8){
           // La portada ja respon. Deixam que s'apagui l'acord fins a l'esdeveniment ended.
