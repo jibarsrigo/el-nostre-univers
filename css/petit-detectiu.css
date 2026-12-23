@@ -4,7 +4,7 @@
 .f2-scene.jocs-detectiu .f2-illustrated.f2-illustrated--detectiu{align-items:center;justify-content:center;overflow:visible}
 .f2-scene.jocs-detectiu:not(.f2-scene--detectiu-prep) .f2-window.f2-window--detectiu{width:min(100%,1240px);max-height:calc(100dvh - 50px);flex:1;display:flex;flex-direction:column;overflow:hidden;gap:3px;padding:clamp(4px,.8vw,8px) clamp(4px,.8vw,10px) clamp(6px,1vw,8px);border:5px solid #cba568;border-radius:30px;background:linear-gradient(135deg,#382456f2,#23193df7);box-shadow:0 15px 60px #000a}
 .f2-scene.jocs-detectiu .f2-illustrated.f2-illustrated--detectiu{flex:1 1 auto;min-height:0;max-height:none;background:transparent;box-shadow:none;border-radius:0;overflow:visible;padding:0}
-.f2-scene.jocs-detectiu:not(.f2-scene--detectiu-prep) .f2-illustrated.f2-illustrated--detectiu{flex:1 1 0;align-self:stretch;justify-content:center}
+.f2-scene.jocs-detectiu:not(.f2-scene--detectiu-prep) .f2-illustrated.f2-illustrated--detectiu{flex:1 1 0;align-self:stretch;justify-content:center;container-type:size}
 .f2-scene.jocs-detectiu .f2-story{margin:0;min-height:0}
 .f2-scene.jocs-detectiu .f2-story p{font-size:clamp(12px,1.5vw,17px);margin:0;font-weight:800;color:#fff3da}
 .f2-actions--detectiu{gap:clamp(8px,1.5vw,12px);flex-direction:column;align-items:center;width:100%}
@@ -41,7 +41,7 @@
 .pd-clue-media .pd-comp-decor--porta-tancada{width:clamp(58px,11vw,88px);height:clamp(76px,13vh,108px)}
 .jocs-lupa-card-bg--detectiu{object-position:center 40%!important}
 
-.pd-stage{position:relative;width:min(98vw,calc(94dvh * 16 / 9));max-width:100%;margin:0 auto;aspect-ratio:16/9;max-height:min(94dvh,calc(98vw * 9 / 16));border-radius:14px;overflow:visible;border:3px solid #e6bb7d;box-shadow:0 8px 22px rgba(0,0,0,.28);background:#1a1028}
+.pd-stage{position:relative;width:min(100cqw,calc(100cqh * 16 / 9));margin:0 auto;aspect-ratio:16/9;max-height:100%;container-type:inline-size;border-radius:14px;overflow:visible;border:3px solid #e6bb7d;box-shadow:0 8px 22px rgba(0,0,0,.28);background:#1a1028}
 .pd-stage-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center center;display:block;pointer-events:none;z-index:0;background:#1a1028}
 .pd-layer{position:absolute;z-index:2;pointer-events:none}
 .pd-left-column--rosset{z-index:6}
@@ -76,14 +76,14 @@
 .pd-clue:focus-visible,.pd-answer:focus-visible{outline:3px solid #fff8dc;outline-offset:2px}
 .pd-clue-label{font-size:clamp(9px,1.22vw,12px);font-weight:900;line-height:1.14;text-align:center;opacity:.95;text-shadow:0 1px 4px rgba(0,0,0,.5);letter-spacing:.02em;width:100%;padding:0 2px;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-overflow:ellipsis;min-height:2.2em;flex-shrink:0;box-sizing:border-box}
 .pd-answer-label{font-size:clamp(10px,1.32vw,14px);font-weight:900;line-height:1.12;text-align:center;text-shadow:0 1px 6px rgba(0,0,0,.45);width:100%;padding:0 2px;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-overflow:ellipsis;min-height:2.2em;flex-shrink:0;order:4}
-.pd-clue-media{width:100%;flex:1 1 auto;min-height:clamp(50px,10vh,76px);display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:8px;background:rgba(8,4,18,.22);overflow:hidden;position:relative;padding-bottom:clamp(22px,4.2vh,30px)}
+.pd-clue-media{width:100%;flex:1 1 auto;min-height:clamp(50px,10vh,76px);display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:8px;background:rgba(8,4,18,.22);overflow:hidden;position:relative;padding-bottom:0}
 .pd-clue-inner{flex:1 1 auto;width:100%;min-height:0;display:flex;align-items:center;justify-content:center}
-.pd-clue-label--in-card{position:absolute;left:0;right:0;bottom:0;margin:0;padding:clamp(3px,.5vw,5px) clamp(4px,.7vw,6px);border-radius:0 0 6px 6px;background:linear-gradient(180deg,transparent,rgba(12,6,22,.72) 18%,rgba(12,6,22,.88));font-size:clamp(8px,1.15vw,11px);min-height:auto;-webkit-line-clamp:2;z-index:3}
+.pd-clue-label--in-card{display:block;margin:0;padding:4px 2px;border-radius:0 0 6px 6px;background:linear-gradient(180deg,transparent,rgba(12,6,22,.72) 18%,rgba(12,6,22,.88));font-size:clamp(10px,1.5cqw,13px);min-height:auto;overflow-wrap:anywhere;z-index:3}
 .pd-clue--revealed .pd-clue-media{overflow:visible}
 .pd-clue-media img,.pd-answer img{max-width:94%;max-height:clamp(54px,11vh,86px);object-fit:contain}
 .pd-answer .pd-answer-portrait,.pd-answer img.pd-answer-portrait{filter:none!important;opacity:1!important}
 .pd-clue-media img.pd-clue-evidence-img{width:100%;height:100%;max-width:100%;max-height:clamp(72px,22vh,168px);object-fit:contain;object-position:center}
-.pd-clue--revealed .pd-clue-media:has(.pd-clue-evidence-img){min-height:clamp(72px,22vh,168px)}
+.pd-clue--revealed .pd-clue-media:has(.pd-clue-evidence-img){min-height:0}
 .pd-answer img{max-height:clamp(72px,15vh,122px);width:auto}
 .pd-answer--locked{opacity:.55;pointer-events:none;border-style:dashed;min-height:clamp(72px,14vh,118px)}
 .pd-answer-locked-mark{display:block;width:clamp(32px,6vw,48px);height:clamp(32px,6vw,48px);margin:auto;border-radius:50%;background:rgba(20,10,35,.35);border:2px dashed rgba(210,170,255,.5)}
@@ -91,7 +91,7 @@
 .pd-clue--sealed .pd-clue-label{display:none}
 .pd-clue--sealed .pd-clue-media{background:rgba(12,6,22,.38)}
 .pd-clue--sealed .pd-clue-media::before{content:'';position:relative;z-index:4;display:block;width:clamp(44px,8.5vw,68px);height:clamp(44px,8.5vw,68px);background:var(--pd-lupa,url('../imagenes/jocs-ombres/jocs-ombres-lupa-prop.webp')) center/contain no-repeat;background-size:contain;opacity:1;filter:drop-shadow(0 4px 12px rgba(0,0,0,.65)) drop-shadow(0 0 14px rgba(255,236,180,.55)) brightness(1.08)}
-.pd-clue--sealed .pd-clue-inner{opacity:0;transform:scale(.55)}
+.pd-clue--sealed .pd-clue-inner{display:none}
 .pd-clue--revealed.pd-clue--sealed .pd-clue-media::before{display:none}
 .pd-clue--revealed .pd-clue-inner{opacity:1;transform:scale(1)}
 .pd-clue--revealed{animation:pd-clue-pop .42s ease}
@@ -112,7 +112,7 @@
 .pd-clue-composicio--targeta-rompuda .pd-comp-decor--targeta-gap{flex:0 0 auto;align-self:stretch;margin:0 clamp(2px,.4vw,4px)}
 .pd-clue--text-only .pd-clue-media{min-height:clamp(58px,13vh,92px);background:rgba(8,4,18,.28)}
 .pd-clue-text-only-stack{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(4px,.8vh,7px);width:100%;flex:1 1 auto;padding:clamp(2px,.4vw,4px) clamp(4px,.6vw,6px)}
-.pd-stage[data-pd-case="D07"] .pd-clue--text-only .pd-clue-label--in-card{font-size:clamp(10px,1.45vw,14px);line-height:1.12}
+.pd-stage[data-pd-case="D07"] .pd-clue--text-only .pd-clue-label--in-card{font-size:clamp(10px,1.5cqw,14px);line-height:1.12}
 .pd-llista-noms{margin:0 0 clamp(2px,.4vh,4px);padding:0;width:100%;font-size:clamp(10px,1.4vw,14px);font-weight:900;line-height:1.2;text-align:center;color:#ffe4a8;letter-spacing:.04em;flex:0 0 auto}
 .pd-clue-composicio--llista-3{flex-direction:column;align-items:stretch;gap:clamp(3px,.5vh,5px)}
 .pd-clue-composicio--llista-3 .pd-comp-piece{max-width:28%;max-height:clamp(56px,12vh,96px)}
@@ -222,9 +222,42 @@
 .pd-head-title{font-size:clamp(13px,1.7vw,17px);font-weight:900;color:#e6bdf7;letter-spacing:.08em}
 .pd-head-prog{font-size:clamp(12px,1.45vw,15px);font-weight:900;color:#ffe4a8}
 .jocs-lupa-card-thumb--detectiu .pd-thumb-rosset{z-index:3}
+/* El tauler i els botons ocupen files separades, també al final de cada aventura. */
+.f2-window--detectiu:has(.pd-stage) .f2-actions--detectiu{flex-direction:row;justify-content:center}
+.f2-window--detectiu:has(.pd-stage) .f2-actions--detectiu>button{max-width:48%;min-width:0}
+.pd-head{padding-inline:100px 46px}
+.pd-clue-list,.pd-answer-list{gap:clamp(4px,1cqw,10px)}
+.pd-clue,.pd-answer{padding:clamp(2px,.5cqw,6px)}
+/* Mides relatives al tauler per conservar la imatge i totes les línies del text. */
+.pd-clue-list,.pd-answer-list{height:17cqw;flex:none}
+.pd-clue-zone--board{transform:translateY(2cqw);padding-inline:0}
+.pd-answer-zone--desk{padding-inline:1%}
+.pd-clue-media,.pd-clue--text-only .pd-clue-media,.pd-answer{min-height:0}
+.pd-clue-inner>img,.pd-clue-inner>.pd-simbols,.pd-clue-inner .pd-comp-decor{max-height:100%;max-width:100%}
+.pd-clue-inner>.pd-simbols{flex-wrap:nowrap;padding:1px}
+.pd-clue-inner .pd-simbol,.pd-clue-inner .pd-comp-decor--rodar{width:4cqw;height:4cqw}
+.pd-llista-noms{font-size:clamp(9px,1.45cqw,14px)}
+.pd-answer>img,.pd-answer-visual{min-height:0;flex:1 1 0}
+.pd-answer-visual img{min-width:0;max-height:100%}
+.pd-answer .pd-answer-label{flex:none;display:block;padding:0;overflow-wrap:anywhere;font-size:clamp(9px,1.4cqw,12px)}
+.pd-answer-atributs .pd-simbol,.pd-answer-placa .pd-simbol{width:2.8cqw;height:2.8cqw}
+.pd-titol-cas{font-size:clamp(12px,1.95cqw,19px)}
+.pd-pregunta{font-size:clamp(15px,2.8cqw,28px)}
+@media (max-height:500px) and (orientation:landscape){
+ .f2-scene.jocs-detectiu:not(.f2-scene--detectiu-prep) .f2-window.f2-window--detectiu{display:grid;grid-template-columns:minmax(0,1fr) 24%;grid-template-rows:auto 1fr auto 1fr;padding:3px}
+ .pd-head{grid-column:1/-1}
+ .f2-illustrated--detectiu:has(.pd-stage){grid-row:2/-1;min-width:0;width:100%}
+ .f2-window--detectiu:has(.pd-stage) .f2-story{align-self:end}
+ .f2-window--detectiu:has(.pd-stage) .f2-actions--detectiu{flex-direction:column}
+ .f2-window--detectiu:has(.pd-stage) .f2-actions--detectiu>button{max-width:100%;font-size:13px;padding:6px;min-height:44px}
+ .pd-rosset-portrait{min-height:0}
+ .pd-context,.pd-rosset-bubble{font-size:10px}
+ .pd-clue-label--in-card{font-size:9px;letter-spacing:0;padding:2px 0}
+ .pd-final-card{padding:8px;gap:4px}
+ .pd-final-title,.pd-final-sub{font-size:15px}
+}
 @media(max-width:720px){
   .f2-scene.jocs-detectiu:not(.f2-scene--detectiu-prep) .f2-actions--detectiu .ombres-level-btn--secondary{min-height:40px;padding:6px 10px;font-size:clamp(12px,1.85vw,16px)}
-  .pd-stage{width:min(98vw,calc(90dvh * 16 / 9));max-height:min(90dvh,calc(98vw * 9 / 16))}
   .pd-clue,.pd-answer{max-width:32%;min-width:30%}
   .pd-win{padding-left:38%}
 }

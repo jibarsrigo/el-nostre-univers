@@ -377,7 +377,7 @@ function pdClueBtnHtml(caso, ev) {
   const labelInCard = lbl
     ? `<span class="pd-clue-label pd-clue-label--in-card">${lbl}</span>`
     : `<span class="pd-clue-label pd-clue-label--pending" aria-hidden="true"></span>`;
-  const lupaVar = rev ? '' : ` style="--pd-lupa:url('${strip(pdClueLupaUrl())}')"`;
+  const lupaVar = rev ? '' : ` style="--pd-lupa:url('${strip(new URL(pdClueLupaUrl(), document.baseURI).href)}')"`;
   return `<button type="button" class="pd-clue${sealed}${revCls}${textOnlyCls}" data-pd-clue="${strip(ev.id)}" aria-expanded="${rev ? 'true' : 'false'}"${lupaVar}><span class="pd-clue-media"><span class="pd-clue-inner">${inner}</span>${labelInCard}</span></button>`;
 }
 function pdAnswerLockedHtml() {
