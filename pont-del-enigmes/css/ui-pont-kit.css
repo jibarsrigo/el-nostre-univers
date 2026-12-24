@@ -1,3 +1,4 @@
+:root{-webkit-tap-highlight-color:transparent}
 /* UI-PONT-01A — kit interfície comuna (estil R5 provisional) */
 :root{color-scheme:light;--plum:#65437d;--gold:#e5b761;--cream:#fff0cd;--ink:#46301e}
 *{box-sizing:border-box}
