@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ca"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>PONT04 · EL TEATRE DEL PONT</title>
+<link rel="stylesheet" href="../../css/ui-pont-kit.css">
+<link rel="stylesheet" href="../../css/ui-pont-art.css">
+<style>
+#app *{transition-property:none!important}
+#app{visibility:hidden}
+#app.loaded{visibility:visible}
+#frame #secondary.mission{pointer-events:auto!important;cursor:pointer}
+#secondary img{width:26px;transform:rotate(180deg)}
+#stage{outline:none}
+#frame .narrative-slot{width:min(56%,580px);max-width:56%}
+#frame #mission{min-height:var(--ui-secondary-h);padding-block:7px;line-height:1.04}
+#frame #mission-text{font-size:clamp(11px,1.42cqw,20px)}
+#frame #secondary{font-size:clamp(12px,1.53cqw,21px)}
+#frame #secondary:active{filter:brightness(1.3)}
+#frame header h1{z-index:2}
+</style>
+<main id="app"><section id="frame" class="pont-ui-master">
+<header><button id="back" class="secondary"><img class="pont-icon" src="../../assets/ui-icon-fletxa.svg" alt="">TORNAR</button>
+<h1><img class="title-gear" src="../../assets/ui-icon-engranatge.webp" alt=""><span class="title-text"><small>GRAN REPTE</small>EL TEATRE DEL PONT</span><img class="title-gear" src="../../assets/ui-icon-engranatge.webp" alt=""></h1>
+<button id="hint" class="secondary"><img class="pont-icon" src="../../assets/ui-icon-bombeta.svg" alt="">PISTA</button></header>
+<div id="board"><canvas id="stage" width="1664" height="936" aria-label="Circuit de caniques"></canvas></div>
+<footer><span></span><div class="narrative-slot">
+<div class="mission" id="mission"><span id="mission-text" aria-live="polite"></span></div>
+<button id="secondary" class="mission mission-lila" hidden>TORNAR</button></div>
+<button id="retry" class="secondary"><img class="pont-icon" src="../../assets/ui-icon-repetir.svg" alt="">REPETIR</button></footer>
+</section></main>
+<script src="../joc.js"></script>
+<script src="../enginys/taller.js"></script>
+<script src="play.js"></script>
+</html>

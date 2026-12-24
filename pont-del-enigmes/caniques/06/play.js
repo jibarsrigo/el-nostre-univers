@@ -149,7 +149,13 @@ $('hint').onclick=()=>{
  hint=selected>=0?selected:j<0?2:j;draw();
 };
 $('retry').onclick=reset;
-$('back').onclick=$('secondary').onclick=()=>Pont.sortir();
+$('back').onclick=()=>Pont.sortir();
+$('secondary').onclick=()=>{
+ if(phase!=='done')return;
+ if(!$('secondary').querySelector('img')){Pont.sortir();return}
+ if(parent!==window)Pont.sortir(true);
+ else {Pont.atura();location.replace('../07/index.html?so='+(Pont.silenci?'0':'1'))}
+};
 addEventListener('blur',cancel);addEventListener('resize',cancel);
 document.addEventListener('visibilitychange',()=>{
  cancelAnimationFrame(frame);last=acc=0;cancel();
