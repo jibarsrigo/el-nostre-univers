@@ -4,17 +4,23 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LES CANIQUES MÀGIQUES</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="menu.css">
+<link rel="stylesheet" href="menu.css?v=caniques12">
 </head>
 <body>
 <main id="menu" hidden>
  <section class="panel-wrap" aria-labelledby="name">
-  <header>
+  <header class="hub-head">
    <button id="back" class="purple">TORNAR</button>
-   <div><small>EL NOSTRE UNIVERS</small><h1 id="name">LES CANIQUES MÀGIQUES</h1></div>
+   <div><small>✦ EL NOSTRE UNIVERS ✦</small><h1 id="name">LES CANIQUES MÀGIQUES</h1></div>
    <button id="replay" class="round" aria-label="Torna a veure la intro"><img src="../assets/ui-icon-repetir.svg" alt=""></button>
   </header>
-  <div id="cards"></div>
+  <div id="cards" class="cards"></div>
+  <nav id="pages" aria-label="Tria les màquines" hidden>
+   <button id="prev" class="round" aria-label="Pàgina anterior"><img src="../assets/ui-icon-fletxa.svg" alt=""></button>
+   <button id="first" class="purple chapter" aria-label="Pàgina 1" aria-pressed="true">1</button>
+   <button id="more" class="purple chapter" aria-label="Pàgina 2" aria-pressed="false">2</button>
+   <button id="next" class="round" aria-label="Pàgina següent"><img src="../assets/ui-icon-fletxa.svg" alt=""></button>
+  </nav>
  </section>
 </main>
 <section id="entrada" aria-label="El viatge de la canica">
@@ -57,5 +63,5 @@
  <button id="skip" class="round" aria-label="Bota la intro"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#fff2c0" d="M5 5L22 18 5 31ZM24 5H30V31H24Z"/></svg></button>
 </section>
 <div id="load" hidden><div class="marble"></div><button id="cancel" class="purple">TORNAR</button></div>
-<script src="menu.js"></script>
+<script src="menu.js?v=caniques12"></script>
 </body></html>
