@@ -194,7 +194,7 @@ function installedWelcomeFullscreen(){
  if(!window.matchMedia('(display-mode: fullscreen)').matches&&!window.matchMedia('(display-mode: standalone)').matches)return;
  try{document.documentElement.requestFullscreen().catch(()=>{});}catch{}
 }
-function actionF1(id){switch(id){case'start':installedWelcomeFullscreen();nav('map');break;
+function actionF1(id){switch(id){case'start':installedWelcomeFullscreen();try{window.llumRosset?.(app)}catch{}nav('map');break;
 case'next':if(state.place==='secret'&&state.step===1&&!state.unlocked.key){notify('LA CLAU ÉS AL COFRE DE LA TORRE!');break;}state.step=Math.min(state.step+1,3);render();break;
 case'reset-scene':state.step=0;render();break;
 case'back':back();break;

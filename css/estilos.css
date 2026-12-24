@@ -120,3 +120,14 @@ enu-ambient-torre[data-paused] *{animation-play-state:paused!important}
  .torre-blue-fx.play .torre-bubble,.torre-violet-fx.play .torre-puff,.torre-violet-fx.play .torre-dust{animation:torre-quiet .7s ease-out both}
  @keyframes torre-quiet{12%{opacity:.8}to{opacity:0}}
 }
+
+/* La llum d'en Rosset: el mapa real queda sota la portada fins a l'aterratge. */
+button.llum-rosset-salta {
+ position:fixed;inset:0;z-index:10000;display:block;width:100%;height:100dvh;
+ margin:0;padding:0;border:0;border-radius:0;background:transparent;
+ touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+}
+.llum-rosset-salta canvas{display:block;width:100%;height:100%;pointer-events:none}
+#app.llum-rosset-activa .is-map .art{transform:scale(var(--llum-zoom,1.037))}
+#app.llum-rosset-activa .is-map :is(.topbar,.footer),
+#app.llum-rosset-activa .is-map .art > :not(img){opacity:var(--llum-controls,0)}
