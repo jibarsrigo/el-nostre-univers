@@ -182,7 +182,13 @@ function hotspotF1(id){const place=state.place;
  if(place==='tower'&&id==='chest')return universPending('EL COFRE ANTIC',app.querySelector('[data-hotspot="chest"]'));
  if(place==='tower'&&id==='small-door')return universPending('LA PORTA PETITA',app.querySelector('[data-hotspot="small-door"]'));
  if(place==='tower'&&id==='stairs')return universPending('LES ESCALES',app.querySelector('[data-hotspot="stairs"]'));
- if(place==='map')return go(({library:'library',tower:'tower',workshop:'workshop',secret:'secret',bridge:'bridge'})[id]||'map');
+ if(place==='map'&&['library','tower','workshop'].includes(id)){
+  const mapImage=app.querySelector('.is-map .art > img');
+  go(id);
+  try{window.entradaSala?.(app,mapImage,id)}catch{}
+  return;
+ }
+ if(place==='map')return go(id==='bridge'?'bridge':'map');
  if(place==='library')return go(({book:'book',chest:'chest',window:'window',cards:'letter',owl:'owl',ladder:'attic'})[id]);
  if(place==='tower')return go(({telescope:'telescope',orb:'orb',chest:'chest',map:'mapstudy','small-door':'secret',stairs:'stairs',owl:'owl'})[id]);
  if(place==='workshop')return go(({creature:'dragon',colors:'atelier',stars:'atelier',chest:'box',window:'window'})[id]);
