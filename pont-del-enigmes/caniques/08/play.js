@@ -32,9 +32,19 @@ rails.prop.next=rails.fora.next=hit;
 dial('valvula',340,532,2,'03-tambor',{angles:[.55,-.58]});
 anchors.push([130,155,.53],[361,269,-.52],[255,428,0],[437,486,.3],[674,170,.11],[1168,307,-.41],[830,413,.52]);
 function wheelAngle(){return sim.angle||0}
+// La copa inferior ja forma part de la il·lustració. La seva cara anterior
+// es pinta sobre la canica, sense una segona copa superposada a la roda.
+const copaVidre=new Path2D('M242 500 Q284 517 326 500 L322 525 Q318 544 305 547 L263 547 Q248 543 245 525Z');
+const copaLlauto=new Path2D('M241 499 L248 503 L253 526 Q258 542 284 542 Q310 542 316 526 L320 503 L327 499 L324 531 Q320 560 284 564 Q248 560 244 531Z');
+function copaDavant(a){
+ const img=art['e-noria'];
+ c.save();c.translate(583,336);c.rotate(a);c.scale(399/568,399/568);c.translate(-284,-284);
+ c.save();c.clip(copaVidre);c.globalAlpha*=.48;c.drawImage(img,0,0);c.restore();
+ c.save();c.clip(copaLlauto);c.drawImage(img,0,0);c.restore();c.restore();
+}
 build({
  num:8,goal:'FES GIRAR EL MÒBIL D’ESTRELLES!',
- images:['e-noria','01-bucket','01-lip','05-petal','e-lluna'],
+ images:['e-noria','05-petal','e-lluna'],
  step(b){
   if(b.mode!=='lift')return;
   sim.angle=Math.min(Math.PI,sim.angle+dt*(cfg.valvula?2.45:1.55));
@@ -64,10 +74,9 @@ build({
   pic('05-estrella',301,211,42);
  },
  behind(){
-  const a=wheelAngle(),x=583-170*Math.sin(a),y=336+170*Math.cos(a);
+  const a=wheelAngle();
   pic('e-noria',583,336,399,399,a);
   pic('06-roseta',583,336,72,72,a);
-  if(a<Math.PI)pic('01-bucket',x,y+9,69,55);
   const t=age('estels'),u=t>=0&&!reduced.matches?Math.sin(t*3.4)*.26:0;
   if(sim.balls[0].mode==='lift')for(let i=0;i<8;i++){
    const k=(sim.time*1.7+i*.37)%1;disc(392+i*9,488+65*k,3,'#cef7ffbc');
@@ -83,7 +92,7 @@ build({
  },
  front(){
   const a=wheelAngle();
-  if(sim.balls[0].mode==='lift')pic('01-lip',583-170*Math.sin(a),345+170*Math.cos(a),69,55);
+  if(sim.balls[0].mode==='lift')copaDavant(a);
   if(age('estels')>=0){
    cup(...mouths[cfg.mou],93,true);
    burst(1105,137,age('estels'),age('blau')>=0?'05-petal':'05-estrella',27,178,250);

@@ -72,6 +72,24 @@ function local(p,fn){
  const [x,y]=xy(origin(p),p.y);
  c.save();c.translate(x,y);c.scale(p.d,1);fn();c.restore();
 }
+// La copa de la nòria forma part de la pintura. El trajecte físic conserva
+// el radi 102 i els ports; sols ajustam la representació mentre la copa la duu.
+const copaVidre=new Path2D('M242 500 Q284 517 326 500 L322 525 Q318 544 305 547 L263 547 Q248 543 245 525Z');
+const copaLlauto=new Path2D('M241 499 L248 503 L253 526 Q258 542 284 542 Q310 542 316 526 L320 503 L327 499 L324 531 Q320 560 284 564 Q248 560 244 531Z');
+function wheelBall(p,b,phase){
+ const q=phase*Math.PI,t=smooth(Math.min(phase,1-phase)*16);
+ const [ox,oy]=xy(origin(p),p.y);
+ const x=ox+p.d*(98-87*Math.sin(q)),y=oy+102+87*Math.cos(q);
+ return [b.x+(x-b.x)*t,b.y+(y-b.y)*t,39-10*t];
+}
+function wheelFront(p,phase){
+ local(p,()=>{
+  const img=art['e-noria'];
+  c.translate(98,102);c.rotate(phase*Math.PI);c.scale(207/568,207/568);c.translate(-284,-284);
+  c.save();c.clip(copaVidre);c.globalAlpha*=.48;c.drawImage(img,0,0);c.restore();
+  c.save();c.clip(copaLlauto);c.drawImage(img,0,0);c.restore();
+ });
+}
 function machineArt(p,t=-1,phase=0,icon=false){
  const a=kind(p),on=t>=0,act=on&&!reduced.matches,osc=act?Math.sin(Math.min(1,t/.72)*Math.PI):0;
  const x=49;let y=-22;
@@ -100,7 +118,6 @@ function machineArt(p,t=-1,phase=0,icon=false){
    const q=phase*Math.PI;
    pic('e-noria',98,102,207,207,q);
    pic('06-roseta',98,102,39,39,q);
-   pic('01-bucket',98-102*Math.sin(q),109+102*Math.cos(q),52,42);
    if(act)light(98,102,32);
    break;
   }
@@ -219,5 +236,5 @@ function roller(m){
  run.start=()=>{run.phase='go';Pont.so('start');enter(start)};
  run.tick=tick;return run;
 }
-return {kinds,boxes,needed,X,Y,W,H,rows,cols,xy,kind,box,ports,fits,key,initial,network,prepare,local,machineArt,drawTrack,icon,roller};
+return {kinds,boxes,needed,X,Y,W,H,rows,cols,xy,kind,box,ports,fits,key,initial,network,prepare,local,machineArt,drawTrack,icon,roller,wheelBall,wheelFront};
 })();
