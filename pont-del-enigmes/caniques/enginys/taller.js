@@ -383,6 +383,7 @@ function hint(){
  if(sim.phase==='go'||sim.phase==='encore'||sim.phase==='done'||drag)return;
  if(sim.phase==='miss'){const mem=issue;init();issue=mem}
  const [key,txt,to]=level.help(),a=control(key);
+ if(key==='go')chosen=null; // Una única indicació visual quan toca iniciar.
  if(issue&&!guide){guide={from:[issue.x,issue.y]}}
  else{
   const dest=to??(a?.kind==='slot'?a.spot:null);
@@ -435,7 +436,7 @@ stage.onpointerup=e=>{
  const d=drag,p=pos(e),a=d.a;cancel();
  if(sim.phase==='done'){if(!a&&!d.ball)return;Pont.atura();init()}
  if(d.ball&&!d.moved&&dist(p,rails[starts[0].id].first)<44){
-  if(chosen){chosen=guide=null;return}
+  // Tocar la canica inicia la prova, encara que una peça estigui seleccionada.
   launch();return;
  }
  if(!d.moved&&chosen?.kind==='prop'&&level.put(chosen,p))return;

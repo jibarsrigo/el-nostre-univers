@@ -161,10 +161,16 @@ function renderBoard(){
   orb(x,y,0,model.copy?41:46);
   cup(x,y,78,true);
  }else if(b.mode!=='fall'||b.y<=506){
-  if(b.trail.length>2)path('M'+b.trail.join('L'),'#fffddf98',4);
-  orb(b.x,b.y,b.spin,39);
-  if(run.part?.p.k==='cup')cup(b.x,b.y,85,true);
-  if(run.part?.p.k==='wheel'&&b.mode==='run'&&run.progress.has(run.part.p)&&run.progress.get(run.part.p)<1)pic('01-lip',b.x,b.y+11,53,40);
+  const piece=run.part?.p,phase=run.progress.get(piece);
+  const carry=piece?.k==='wheel'&&b.mode==='run'&&phase!==undefined&&phase<1;
+  if(carry){
+   const [wx,wy,size]=I.wheelBall(piece,b,phase);
+   orb(wx,wy,b.spin,size);I.wheelFront(piece,phase);
+  }else{
+   if(b.trail.length>2)path('M'+b.trail.join('L'),'#fffddf98',4);
+   orb(b.x,b.y,b.spin,39);
+  }
+  if(piece?.k==='cup')cup(b.x,b.y,85,true);
  }else pic('06-ones',b.x,496,126,29);
  if(run.phase==='go'&&run.part?.p.k==='cross'&&run.part.i===0&&Math.abs(run.travel.x-98)<38)
   I.local(run.part.p,()=>track(kind(run.part.p).curves[1]));
