@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EL MEU CIRCUIT · LES CANIQUES MÀGIQUES</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../css/ui-pont-kit.css">
+<link rel="stylesheet" href="../../css/ui-pont-art.css">
+<link rel="stylesheet" href="invent.css">
+</head>
+<body>
+<main id="app"><section id="frame" class="pont-ui-master">
+<div id="board"><canvas id="stage" data-invent width="1664" height="936" aria-label="El meu circuit de caniques"></canvas></div>
+<header>
+ <div><button class="secondary" id="back"><img class="pont-icon" src="../../assets/ui-icon-fletxa.svg" alt="">TORNAR</button>
+ <button class="orb" id="book" aria-label="Els meus invents"><svg viewBox="0 0 36 36"><path d="M4 8Q11 5 18 10Q25 5 32 8V29Q25 26 18 30Q11 26 4 29ZM18 10V30"/><path d="M9 15h4m-4 5h4m10-5h4m-4 5h4"/></svg></button></div>
+ <h1><img class="title-gear" src="../../assets/ui-icon-engranatge.webp" alt=""><span class="title-text"><small>LES CANIQUES MÀGIQUES</small>EL MEU CIRCUIT</span><img class="title-gear" src="../../assets/ui-icon-engranatge.webp" alt=""></h1>
+ <div><button id="save">DESA</button><button class="secondary" id="hint"><img class="pont-icon" src="../../assets/ui-icon-bombeta.svg" alt="">PISTA</button></div>
+</header>
+<div id="machine" hidden></div>
+<button id="zoom" hidden class="orb" aria-label="Amplia la màquina"><svg viewBox="0 0 36 36"><circle cx="15" cy="15" r="10"/><path d="M23 23L32 32M10 15H20M15 10V20"/></svg></button>
+<div id="work">
+ <nav id="drawers" aria-label="Calaixos">
+ <button><img src="../art/03-vidre.webp" alt="">CAMINS</button>
+ <button><img src="../art/e-noria.webp" alt="">ENGINYS</button>
+ <button><img src="../art/01-rabbit.webp" alt="">SORPRESES</button>
+ </nav>
+ <div id="rack"></div>
+</div>
+<footer>
+ <div><button id="undo" class="secondary">↶ DESFÉS</button><button class="orb" id="remove" aria-label="Torna la peça al calaix"><svg viewBox="0 0 36 36"><path d="M6 22H30L33 31H3ZM18 4V19M11 12L18 19L25 12"/></svg></button></div>
+ <div class="narrative-slot"><div id="mission" class="mission"><span id="mission-text" role="status"></span></div></div>
+ <div><button class="orb" id="flip" aria-label="Canvia de sentit"><svg viewBox="0 0 36 36"><path d="M4 12H30L23 5M32 24H6L13 31"/></svg></button>
+ <button class="secondary" id="retry"><img class="pont-icon" src="../../assets/ui-icon-repetir.svg" alt="">REPETIR</button></div>
+</footer>
+<div id="library" hidden>
+ <section class="album"><h2>ELS MEUS INVENTS</h2>
+  <div id="shelf"></div>
+  <div class="turns"><button id="prev" class="orb" aria-label="Pàgina anterior"><img src="../../assets/ui-icon-fletxa.svg" alt=""></button><button id="close" class="secondary">TORNAR</button><button id="next" class="orb" aria-label="Pàgina següent"><img src="../../assets/ui-icon-fletxa.svg" alt=""></button></div>
+  <p id="notice" role="status" hidden></p>
+ </section>
+</div>
+</section></main>
+<script src="../joc.js"></script>
+<script src="../enginys/taller.js?v=invent1"></script>
+<script src="maquina.js"></script>
+<script src="peces.js"></script>
+<script src="model.js"></script>
+<script src="memoria.js"></script>
+<script src="invent.js"></script>
+</body></html>

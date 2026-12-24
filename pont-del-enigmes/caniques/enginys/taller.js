@@ -417,6 +417,8 @@ function changed(a,v){
  cfg[a.key]=v;dirty=true;chosen=guide=issue=null;
  level.edited?.(a.key);Pont.so(a.kind==='dial'?'cam':'snap');message(level.goal);
 }
+// El taller lliure reutilitza la geometria, la rodadura i el dibuix, amb els seus propis gestos.
+if (!stage.hasAttribute('data-invent')) {
 stage.onpointerdown=e=>{
  if(!e.isPrimary||e.button!==0||drag||!['ready','done'].includes(sim.phase))return;
  const p=pos(e),a=find(p),dest=chosen?.kind==='slot'&&dist(p,chosen.spot)<59;
@@ -475,13 +477,18 @@ document.addEventListener('visibilitychange',()=>{
  if(sim&&!closed&&!document.hidden)frame=requestAnimationFrame(loop);
 });
 window.report=()=>structuredClone({phase:sim.phase,time:sim.time,attempts,cfg,events:sim.events,balls:sim.balls,issue,chosen:chosen?.key,help:level.help(),guide});
+}
 async function build(spec){
  level=spec;
  for(const r of Object.values(rails)){
   if(r.next?.routes){const [key,a,b]=r.next.routes;control(key).routes=[a,b]}
  }
  level.bg=String(spec.num).padStart(2,'0')+'-fons';
- const files=[...new Set([...assets,...spec.images,level.bg])];
+ await loadPontArt([...spec.images,level.bg]);
+ init();render();$('app').classList.add('loaded');frame=requestAnimationFrame(loop);
+}
+async function loadPontArt(extra){
+ const files=[...new Set([...assets,...extra])];
  await Promise.all([...files.map(k=>[k,'../art/'+k+'.webp']),
  ...['ui-cartela-secundaria','ui-cartela-instruccio','ui-boto-lila','ui-cartela-titol'].map(k=>[k,'../../assets/'+k+'.webp'])].map(async([k,url])=>{
   const img=new Image();img.src=url;await img.decode();art[k]=img;
@@ -491,6 +498,4 @@ function bitmap(id,w,h,fn){
  }
  bitmap('green',112,112,g=>{g.filter='hue-rotate(228deg)';g.drawImage(art['01-vein'],0,0,112,112)});
  bitmap('grain',236,28,g=>{const img=art['06-balanci'];g.drawImage(img,img.width*.11,img.height*.23,img.width*.77,img.height*.49,0,0,236,28)});
- init();render();$('app').classList.add('loaded');frame=requestAnimationFrame(loop);
 }
-

@@ -20,6 +20,51 @@ function exit(){
 const pages=$('pages'), grid=$('cards'), perPage=6;
 const number=i=>String(i+1).padStart(2,'0');
 let page=0, requested=0;
+// Només desam les peces i les opcions del darrer llançament.
+const lastKey='nostre-caniques-darrer-v1';
+function restore(){
+ try{
+  const {n,cfg}=JSON.parse(localStorage.getItem(lastKey));
+  const checked=layout(n,cfg);
+  if(checked)return {n,cfg:checked};
+ }catch{}
+ return null;
+}
+let lastRun=restore(),theatre=null,observer;
+function connect(card,n){
+ if(!$('invent')||typeof layout!=='function')return;
+ const win=card.contentWindow,doc=card.contentDocument,stage=doc.getElementById('stage');
+ let attempts=0;
+ function capture(){
+  if(current!==card)return;
+  const r=win.report();
+  if(n===6){
+   if(r.phase!=='roll')return;
+  }else{
+   const count=r.attempts??r.shots;
+   if(!count||count===attempts)return;
+   attempts=count;
+  }
+  const cfg=layout(n,r.cfg??r);
+  if(!cfg)return;
+  lastRun={n,cfg};
+  try{localStorage.setItem(lastKey,JSON.stringify(lastRun))}catch{}
+ }
+ if(n===4){
+  // La granota pot deixar el tir en cua fins que acaba de pujar la rampa.
+  observer=new MutationObserver(capture);
+  observer.observe(stage,{attributes:true,attributeFilter:['data-phase']});
+ }else stage.addEventListener('pointerup',capture);
+ if(n===12&&win.pausaTeatre&&doc.getElementById('invent')){
+  const button=doc.getElementById('invent');
+  button.hidden=false;
+  button.onclick=()=>{
+   if(current!==card||!win.pausaTeatre(true))return;
+   theatre=card;card.hidden=true;current=null;
+   workshop();
+  };
+ }
+}
 async function chapter(n){
  requested=n;
  if(pages){
@@ -52,6 +97,10 @@ async function chapter(n){
 // Un document anterior a la memòria cau només té la primera pàgina.
 if(pages){
  pages.hidden=false;
+ if($('invent')&&typeof layout==='function'){
+  $('invent').hidden=false;
+  $('invent').onclick=()=>{if(!current)workshop()};
+ }
  $('first').onclick=$('prev').onclick=()=>chapter(1);
  $('more').onclick=$('next').onclick=()=>chapter(2);
 }
@@ -59,31 +108,51 @@ chapter(pages&&query.get('pagina')==='2'?2:1);
 function menu(focus=false){
  cancelTrip?.();cancelTrip=null;
  clearTimeout(loader);
+ observer?.disconnect();observer=null;
  current?.remove();current=null;
- $('entrada').hidden=true;$('load').hidden=true;$('menu').hidden=false;
- if(focus)grid.children[lastCard%perPage].focus({preventScroll:true});
+ $('load').hidden=true;
+ const invent=window.obreInvent;
+ delete window.obreInvent;
+ if(theatre){
+  current=theatre;theatre=null;current.hidden=false;
+  current.contentWindow.pausaTeatre(false);
+  current.contentDocument.getElementById('invent').focus({preventScroll:true});
+  return;
+ }
+ $('entrada').hidden=true;$('menu').hidden=false;
+ if(focus)(invent?$('invent'):grid.children[lastCard%perPage]).focus({preventScroll:true});
+}
+function mount(path,title,tag=''){
+ $('menu').hidden=true;
+ $('load').hidden=false;
+ const frame=current=document.createElement('iframe');
+ frame.title=title;frame.allow='autoplay';
+ frame.style.visibility='hidden';
+ frame.src=path+'/index.html?so='+(sound?'1':'0')+tag;
+ loader=setTimeout(()=>menu(true),25000);
+ document.body.append(frame);
 }
 function open(i){
  if(current||i>=names.length)return;
  lastCard=i;
- $('menu').hidden=true;
- $('load').hidden=false;
- const frame=current=document.createElement('iframe');
- frame.title=names[i];frame.allow='autoplay';
- frame.style.visibility='hidden';
- frame.src=number(i)+'/index.html?so='+(sound?'1':'0')+(i===5?'&v=segona':'');
- loader=setTimeout(()=>menu(true),25000);
- document.body.append(frame);
+ mount(number(i),names[i],i===5?'&v=segona':i===11?'&v=meucircuit':'');
+}
+function workshop(){
+ window.obreInvent={last:structuredClone(lastRun),theatre:!!theatre};
+ mount('lliure','EL MEU CIRCUIT');
 }
 addEventListener('message',e=>{
  if(e.origin!==location.origin||!current||e.source!==current.contentWindow||e.data?.joc!=='caniques')return;
  switch(e.data.action){
   case 'a_punt':
+   if(current.style.visibility!=='hidden')break;
+   if(!window.obreInvent)connect(current,lastCard+1);
    clearTimeout(loader);$('load').hidden=true;current.style.visibility='visible';current.focus();break;
   case 'error':case 'menu':menu(true);break;
   case 'seguent':
-   if(lastCard+1===names.length)menu(true);
+   if(window.obreInvent||lastCard+1===names.length)menu(true);
    else{
+    observer?.disconnect();observer=null;
     current.remove();current=null;
     if(lastCard+1===perPage)chapter(2);
     open(lastCard+1);

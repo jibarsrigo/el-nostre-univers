@@ -66,5 +66,5 @@ const Pont = (() => {
   document.getElementById('retry').addEventListener('click',atura,true);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)atura()});
   addEventListener('pagehide',()=>{atura();ctx?.close().catch(()=>{});ctx=null});
-  return {sortir,error,so,silenci,atura};
+  return {sortir,error,so,silenci,atura,obre};
 })();
