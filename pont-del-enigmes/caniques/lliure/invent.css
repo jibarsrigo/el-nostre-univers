@@ -68,3 +68,8 @@
 #frame #work button[aria-pressed=true]:after{content:'';position:absolute;inset:auto 41% 0;height:.35cqw;background:#fff2b1;box-shadow:0 0 .45cqw .22cqw #f3a927;border-radius:20px}
 
 #frame #flip.showme{filter:drop-shadow(0 0 .45cqw yellow) brightness(1.25);outline:.18cqw solid #fff9db}
+/* A la lupa, els tres medallons inferiors formen part de la màquina. */
+#frame.large.trams footer{grid-template-columns:37% 39% 24%}
+#frame.large.trams footer>div:first-child{justify-content:flex-end;padding-right:.8cqw}
+#frame.large.trams #remove{display:none}
+#frame.large.trams #mission{font-size:1.28cqw}

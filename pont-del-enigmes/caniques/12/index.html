@@ -8,7 +8,7 @@
 #app{visibility:hidden}
 #app.loaded{visibility:visible}
 #frame #secondary.mission{pointer-events:auto!important;cursor:pointer}
-#secondary img{width:26px;transform:rotate(180deg)}
+#secondary img{width:1.13em;transform:rotate(180deg)}
 #stage{outline:none}
 #frame .narrative-slot{width:min(56%,580px);max-width:56%}
 #frame #mission{min-height:var(--ui-secondary-h);padding-block:7px;line-height:1.04}
@@ -34,12 +34,12 @@
 <footer><span></span><div class="narrative-slot">
 <div class="mission" id="mission"><span id="mission-text" aria-live="polite"></span></div>
 <div class="final-actions">
- <button id="secondary" class="mission mission-lila" hidden>TORNAR</button>
+ <button id="secondary" data-next class="mission mission-lila" hidden>SEGÜENT <img src="../../assets/ui-icon-fletxa.svg" alt=""></button>
  <button id="invent" hidden><span class="joia" aria-hidden="true"></span>EL MEU CIRCUIT</button>
 </div></div>
 <button id="retry" class="secondary"><img class="pont-icon" src="../../assets/ui-icon-repetir.svg" alt="">REPETIR</button></footer>
 </section></main>
 <script src="../joc.js"></script>
 <script src="../enginys/taller.js?v=caniques-fix01"></script>
-<script src="play.js?v=meucircuit"></script>
+<script src="play.js?v=llargs1"></script>
 </html>

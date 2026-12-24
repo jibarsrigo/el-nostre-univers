@@ -138,6 +138,13 @@ build({
  front(){if(age('salut')>=0)cup(442,586,80,true)}
 }).catch(Pont.error);
 
+// La versió anterior del document només té TORNAR en acabar la funció.
+if($('secondary').hasAttribute('data-next'))$('secondary').onclick=()=>{
+ if(!pausaTeatre(true))return;
+ if(parent===window)location.replace('../13/index.html?so='+(Pont.silenci?'0':'1'));
+ else Pont.sortir(true);
+};
+
 // Quan el taller és obert, conservam la funció en aquest document sense animar-la.
 function pausaTeatre(pausa){
  if(sim.phase!=='done'||drag||closed===pausa)return false;

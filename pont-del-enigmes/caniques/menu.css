@@ -44,7 +44,7 @@ h1{margin:0;font-size:clamp(19px,3vw,37px);line-height:1.16;text-shadow:0 2px 4p
  #pages .chapter{min-width:40px;padding:.3em .52em}
  #pages #invent{font-size:clamp(12px,3vw,15px);padding-right:.7em}
 }
-@media(max-width:410px){#pages{flex-wrap:wrap}#pages #invent{margin:0 20%}}
+@media(max-width:490px){#pages{flex-wrap:wrap}#pages #invent{margin:0 20%}}
 #entrada{pointer-events:auto;overflow:hidden}
 #taller{width:min(100vw,177.7778vh);height:auto;filter:drop-shadow(0 0 28px #1d100d)}
 #skip,#cancel{position:absolute;right:2vw;top:2vh}
