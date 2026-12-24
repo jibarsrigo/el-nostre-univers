@@ -137,3 +137,12 @@ build({
  },
  front(){if(age('salut')>=0)cup(442,586,80,true)}
 }).catch(Pont.error);
+
+// Quan el taller és obert, conservam la funció en aquest document sense animar-la.
+function pausaTeatre(pausa){
+ if(sim.phase!=='done'||drag||closed===pausa)return false;
+ closed=pausa;cancelAnimationFrame(frame);last=0;
+ if(pausa)Pont.atura();
+ else if(!document.hidden)frame=requestAnimationFrame(loop);
+ return true;
+}

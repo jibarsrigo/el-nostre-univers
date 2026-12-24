@@ -27,6 +27,24 @@ h1{margin:0;font-size:clamp(19px,3vw,37px);line-height:1.16;text-shadow:0 2px 4p
 #pages img{width:68%;height:68%}
 #next img{transform:rotate(180deg)}
 #pages :disabled{opacity:.34;cursor:default}
+#pages #invent{
+ display:flex;align-items:center;justify-content:center;gap:.45em;flex:none;
+ height:clamp(46px,4.25vw,59px);margin-left:clamp(4px,1vw,20px);padding:0 1.05em 0 .45em;
+ color:#512147;white-space:nowrap;font:900 clamp(14px,1.55vw,21px)/1 Georgia,serif;
+ border-radius:999px;border:3px solid transparent;
+ background:linear-gradient(#fff8c2,#ffd25c 56%,#eba43b) padding-box,linear-gradient(#fff2b3,#c07521 58%,#ffe490) border-box;
+ box-shadow:inset 0 0 0 1px #fff3a2,0 3px 0 #79401a,0 5px 7px #130b26b0;text-shadow:0 1px 0 #fff0a2
+}
+#invent:hover{filter:brightness(1.08)}
+.joia{display:block;width:2em;height:2em;background:
+ center/64% no-repeat url('art/01-shine.webp'),center/64% no-repeat url('art/01-vein.webp'),
+ center/contain no-repeat url('../assets/ui-icon-engranatge.webp');filter:drop-shadow(0 1px 1px #64331e)}
+@media(max-width:610px){
+ #pages{gap:4px}
+ #pages .chapter{min-width:40px;padding:.3em .52em}
+ #pages #invent{font-size:clamp(12px,3vw,15px);padding-right:.7em}
+}
+@media(max-width:410px){#pages{flex-wrap:wrap}#pages #invent{margin:0 20%}}
 #entrada{pointer-events:auto;overflow:hidden}
 #taller{width:min(100vw,177.7778vh);height:auto;filter:drop-shadow(0 0 28px #1d100d)}
 #skip,#cancel{position:absolute;right:2vw;top:2vh}
