@@ -57,7 +57,11 @@
   let start;
   function location(event){
     const matrix=stage.getScreenCTM();
-    return matrix&&new DOMPoint(event.clientX,event.clientY).matrixTransform(matrix.inverse());
+    if(!matrix)return null;
+    // Els Chromium antics demanen un SVGPoint per a isPointInFill.
+    const point=stage.createSVGPoint();
+    point.x=event.clientX;point.y=event.clientY;
+    return point.matrixTransform(matrix.inverse());
   }
   stage.addEventListener('pointerdown', e=>{
     start=e.isPrimary&&e.button===0?e:null;

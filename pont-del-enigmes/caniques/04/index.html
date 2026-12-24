@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ca"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>PONT04 · 04 · El salt de la granota</title>
+<link rel="stylesheet" href="../../css/ui-pont-kit.css">
+<link rel="stylesheet" href="../../css/ui-pont-art.css">
+<style>
+#stage{background:radial-gradient(ellipse at 42% 52%,#22555a,#10222e)}
+#stage *{transform-box:view-box;transition-property:none}
+#frame #secondary.mission{pointer-events:auto!important;cursor:pointer}
+#frame #secondary[hidden]{display:none}
+#frame #secondary:active{filter:brightness(1.3)}
+#app{visibility:hidden}
+#app.loaded{visibility:visible}
+
+#stage{touch-action:none}
+#selector,#ball{cursor:pointer}#stage .lit{filter:drop-shadow(0 0 6px #ffff98) brightness(1.38)} .depth{filter:drop-shadow(3px 6px 3px #20100599)}
+#frame #mission[hidden]{display:none}
+#secondary img{width:26px;transform:rotate(180deg)}
+</style>
+<main id="app"><section id="frame" class="pont-ui-master">
+<header><button id="back" class="secondary"><img class="pont-icon" src="../../assets/ui-icon-fletxa.svg" alt="">TORNAR</button>
+<h1><img class="title-gear" src="../../assets/ui-icon-engranatge.webp" alt=""><span class="title-text"><small>DESCOBRIM</small>EL SALT DE LA GRANOTA</span><img class="title-gear" src="../../assets/ui-icon-engranatge.webp" alt=""></h1>
+<button id="hint" class="secondary"><img class="pont-icon" src="../../assets/ui-icon-bombeta.svg" alt="">PISTA</button></header>
+<div id="board"><svg id="stage" viewBox="0 0 1280 720">
+<defs>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fffaca"/><stop offset=".18" stop-color="#ffc058"/><stop offset=".49" stop-color="#b35816"/><stop offset=".7" stop-color="#ffbf41"/><stop offset="1" stop-color="#7d3219"/></linearGradient>
+ <linearGradient id="wood" x2=".95" y2=".3"><stop stop-color="#602512"/><stop offset=".27" stop-color="#b76328"/><stop offset=".36" stop-color="#75320f"/><stop offset=".7" stop-color="#b05621"/><stop offset="1" stop-color="#51200f"/></linearGradient>
+ <radialGradient id="shade"><stop stop-color="#271121" stop-opacity=".85"/><stop offset="1" stop-color="#271121" stop-opacity="0"/></radialGradient>
+ <pattern id="mesh" width="32" height="24" patternUnits="userSpaceOnUse"><path d="M0 0L32 24M0 24L32 0" stroke="#572a10" stroke-width="5"/><path d="M0 0L32 24M0 24L32 0" stroke="#ffdb8d" stroke-width="2.6"/></pattern>
+ <g id="bolt"><circle r="10" fill="url(#gold)" stroke="#48201a" stroke-width="2"/><path d="M-5 3L5 -3" stroke="#69280c" stroke-width="3"/></g>
+ <radialGradient id="gleam"><stop stop-color="#fffadf"/><stop offset=".51" stop-color="#ffdf72" stop-opacity=".85"/><stop offset="1" stop-color="#ffda67" stop-opacity="0"/></radialGradient>
+<g id="rings" fill="none" stroke-linecap="round">
+ <path d="M-110 0q28 -8 48 -6M-84 20q46 7 78 5M40 21q55 -2 72 -14" stroke="#d7fff7" stroke-width="3"/>
+ <path d="M-104 10q8 6 25 6M12 19q17 1 36 -1" stroke="#80cfd5" stroke-width="3"/>
+</g>
+</defs>
+<image href="../art/04-fons.webp" width="1280" height="720" preserveAspectRatio="none"/>
+<g class="depth">
+ <image href="../art/02-pilar.webp" x="337" y="350" width="42" height="154" preserveAspectRatio="none"/>
+ <image href="../art/03-biga.webp" x="355" y="458" width="101" height="20" transform="rotate(-43 355 468)" preserveAspectRatio="none"/>
+ <image href="../art/03-biga.webp" x="333" y="496" width="56" height="18" preserveAspectRatio="none"/>
+</g><g id="selector" class="depth">
+<image href="../art/04-guia.webp" x="24" y="116" width="62" height="208" preserveAspectRatio="none" /><g id="vacant"><circle r="19" fill="#331703" stroke="#ffe595" stroke-width="3" stroke-dasharray="5 4"/></g>
+<g id="lever"><image href="../art/02-llauto.webp" x="0" y="-11" width="110" height="22" preserveAspectRatio="none" /><image href="../art/04-boto.webp" x="-31" y="-31" width="62" height="62" preserveAspectRatio="none" />  <path d="M-13 -6L0 6L13 -6" id="chevron" fill="none" stroke="#fffabc" stroke-linejoin="round" stroke-linecap="round" stroke-width="6"/>
+</g>
+</g>
+<g id="plank" class="depth"><g id="canal0" display="none"><image href="../art/04-canal-0.webp" x="100" y="110" width="370" height="330" preserveAspectRatio="none" /></g>
+<g id="canal1" display="none"><image href="../art/04-canal-1.webp" x="100" y="110" width="370" height="330" preserveAspectRatio="none" /></g>
+<g id="canal2" display="none"><image href="../art/04-canal-2.webp" x="100" y="110" width="370" height="330" preserveAspectRatio="none" /></g>
+<g id="canal3" display="none"><image href="../art/04-canal-3.webp" x="100" y="110" width="370" height="330" preserveAspectRatio="none" /></g>
+<g id="canal4" display="none"><image href="../art/04-canal-4.webp" x="100" y="110" width="370" height="330" preserveAspectRatio="none" /></g>
+<g id="canal5" display="none"><image href="../art/04-canal-5.webp" x="100" y="110" width="370" height="330" preserveAspectRatio="none" /></g>
+<g id="canal6" display="none"><image href="../art/04-canal-6.webp" x="100" y="110" width="370" height="330" preserveAspectRatio="none" /></g>
+<g id="canal7" display="none"><image href="../art/04-canal-7.webp" x="100" y="110" width="370" height="330" preserveAspectRatio="none" /></g>
+<g id="canal8" display="none"><image href="../art/04-canal-8.webp" x="100" y="110" width="370" height="330" preserveAspectRatio="none" /></g>
+<g id="canal9" display="none"><image href="../art/04-canal-9.webp" x="100" y="110" width="370" height="330" preserveAspectRatio="none" /></g>
+<g id="canal10" display="none"><image href="../art/04-canal-10.webp" x="100" y="110" width="370" height="330" preserveAspectRatio="none" /></g>
+<g id="canal11" display="none"><image href="../art/04-canal-11.webp" x="100" y="110" width="370" height="330" preserveAspectRatio="none" /></g>
+<g id="canal12" display="none"><image href="../art/04-canal-12.webp" x="100" y="110" width="370" height="330" preserveAspectRatio="none" /></g>
+<g id="inici"><image href="../art/03-anella.webp" x="-42" y="-9" width="84" height="18" preserveAspectRatio="none" /></g>
+<image href="../art/03-anella.webp" x="406" y="368" width="86" height="20" preserveAspectRatio="none" transform="rotate(90 449 378)"/></g><g id="pads">
+ <ellipse cx="798" cy="544" rx="108" ry="25" fill="url(#shade)"/>
+ <ellipse cx="1040" cy="541" rx="105" ry="25" fill="url(#shade)"/>
+ <use href="#rings" x="807" y="542"/><use href="#rings" x="1040" y="539"/>
+<g id="first"><image href="../art/04-fulla.webp" x="698" y="484" width="218" height="78" preserveAspectRatio="none" /></g>
+<g id="second"><image href="../art/04-desti.webp" x="942" y="482" width="196" height="80" preserveAspectRatio="none" /></g>
+ <ellipse id="feet" rx="57" ry="10" fill="url(#shade)"/>
+<g id="frog"><g id="repos" display="none"><image href="../art/04-repos.webp" x="-68" y="-126" width="134" height="127" preserveAspectRatio="none"/></g>
+<g id="impuls" display="none"><image href="../art/04-impuls.webp" x="-69" y="-86" width="149" height="87" preserveAspectRatio="none"/></g>
+<g id="vol" display="none"><image href="../art/04-vol.webp" x="-100" y="-126" width="183" height="163" preserveAspectRatio="none"/></g>
+<g id="arribada" display="none"><image href="../art/04-arribada.webp" x="-95" y="-114" width="154" height="115" preserveAspectRatio="none"/></g>
+</g>
+</g>
+<g id="trail"></g>
+<ellipse id="shadow" fill="url(#shade)" rx="34" ry="7"/>
+<g id="ball">
+<g id="vein"><image href="../art/01-vein.webp" x="-31" y="-31" width="62" height="62" preserveAspectRatio="none" />
+</g><image href="../art/01-shine.webp" x="-31" y="-31" width="62" height="62" preserveAspectRatio="none" />
+ <circle r="49" fill="transparent"/>
+</g>
+<g id="rim" pointer-events="none"><g id="vora0" display="none"><image href="../art/04-canal-0-vora.webp" x="100" y="110" width="370" height="330" preserveAspectRatio="none" /></g>
+<g id="vora1" display="none"><image href="../art/04-canal-1-vora.webp" x="100" y="110" width="370" height="330" preserveAspectRatio="none" /></g>
+<g id="vora2" display="none"><image href="../art/04-canal-2-vora.webp" x="100" y="110" width="370" height="330" preserveAspectRatio="none" /></g>
+<g id="vora3" display="none"><image href="../art/04-canal-3-vora.webp" x="100" y="110" width="370" height="330" preserveAspectRatio="none" /></g>
+<g id="vora4" display="none"><image href="../art/04-canal-4-vora.webp" x="100" y="110" width="370" height="330" preserveAspectRatio="none" /></g>
+<g id="vora5" display="none"><image href="../art/04-canal-5-vora.webp" x="100" y="110" width="370" height="330" preserveAspectRatio="none" /></g>
+<g id="vora6" display="none"><image href="../art/04-canal-6-vora.webp" x="100" y="110" width="370" height="330" preserveAspectRatio="none" /></g>
+<g id="vora7" display="none"><image href="../art/04-canal-7-vora.webp" x="100" y="110" width="370" height="330" preserveAspectRatio="none" /></g>
+<g id="vora8" display="none"><image href="../art/04-canal-8-vora.webp" x="100" y="110" width="370" height="330" preserveAspectRatio="none" /></g>
+<g id="vora9" display="none"><image href="../art/04-canal-9-vora.webp" x="100" y="110" width="370" height="330" preserveAspectRatio="none" /></g>
+<g id="vora10" display="none"><image href="../art/04-canal-10-vora.webp" x="100" y="110" width="370" height="330" preserveAspectRatio="none" /></g>
+<g id="vora11" display="none"><image href="../art/04-canal-11-vora.webp" x="100" y="110" width="370" height="330" preserveAspectRatio="none" /></g>
+<g id="vora12" display="none"><image href="../art/04-canal-12-vora.webp" x="100" y="110" width="370" height="330" preserveAspectRatio="none" /></g>
+</g><g id="splash" pointer-events="none" fill="none">
+ <ellipse id="wave" stroke="#deffff" stroke-width="3"/>
+ <path id="foam" stroke="#dffffe" stroke-width="5" stroke-linejoin="round" fill="#56d8e8" fill-opacity=".72"/>
+ <g id="drops" fill="#bcfcff" stroke="#2693b5" stroke-width="1.5"></g>
+</g>
+</svg></div>
+<footer><span></span><div class="narrative-slot">
+<button id="secondary" class="mission mission-lila" hidden>SEGÜENT <img src="../../assets/ui-icon-fletxa.svg" alt=""></button></div>
+<button id="retry" class="secondary"><img class="pont-icon" src="../../assets/ui-icon-repetir.svg" alt="">REPETIR</button></footer>
+</section></main>
+<script src="../joc.js"></script><script src="physics.js"></script><script src="play.js"></script>

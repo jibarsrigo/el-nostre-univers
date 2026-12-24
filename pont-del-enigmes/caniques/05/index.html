@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ca"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>PONT04 · 05 · La música de na Meli</title>
+<link rel="stylesheet" href="../../css/ui-pont-kit.css">
+<link rel="stylesheet" href="../../css/ui-pont-art.css">
+<style>
+#stage{background:radial-gradient(ellipse at 42% 52%,#22555a,#10222e)}
+#stage *{transform-box:view-box;transition-property:none}
+#frame #secondary.mission{pointer-events:auto!important;cursor:pointer}
+#frame #secondary[hidden]{display:none}
+#frame #secondary:active{filter:brightness(1.3)}
+#app{visibility:hidden}
+#app.loaded{visibility:visible}
+
+#stage{touch-action:none}
+.handle,#sound,#ball{cursor:pointer}#stage .lit{filter:drop-shadow(0 0 6px #ffff98) brightness(1.38)} .depth{filter:drop-shadow(3px 6px 3px #20100599)}
+#frame #mission[hidden]{display:none}
+#secondary img{width:26px;transform:rotate(180deg)}
+</style>
+<main id="app"><section id="frame" class="pont-ui-master">
+<header><button id="back" class="secondary"><img class="pont-icon" src="../../assets/ui-icon-fletxa.svg" alt="">TORNAR</button>
+<h1><img class="title-gear" src="../../assets/ui-icon-engranatge.webp" alt=""><span class="title-text"><small>ENGINY</small>LA MÚSICA DE NA MELI</span><img class="title-gear" src="../../assets/ui-icon-engranatge.webp" alt=""></h1>
+<button id="hint" class="secondary"><img class="pont-icon" src="../../assets/ui-icon-bombeta.svg" alt="">PISTA</button></header>
+<div id="board"><svg id="stage" viewBox="0 0 1280 720">
+<defs>
+<linearGradient id="gold" x2=".22" y2="1"><stop stop-color="#ffed88"/><stop offset=".23" stop-color="#fffadf"/><stop offset=".48" stop-color="#fbba32"/><stop offset=".78" stop-color="#b35a05"/><stop offset="1" stop-color="#ffe089"/></linearGradient>
+<linearGradient id="teal" x2=".3" y2="1"><stop stop-color="white"/><stop offset=".3" stop-color="#8ffcf9"/><stop offset=".7" stop-color="#0aaeb8"/><stop offset="1" stop-color="#065468"/></linearGradient>
+<linearGradient id="oak" x2="0" y2="1"><stop stop-color="#ffd47d"/><stop offset=".13" stop-color="#b45a23"/><stop offset=".7" stop-color="#743011"/><stop offset=".9" stop-color="#e79138"/><stop offset="1" stop-color="#52210b"/></linearGradient>
+<radialGradient id="light"><stop stop-color="#ffffd5"/><stop offset=".48" stop-color="#ffdd62" stop-opacity=".8"/><stop offset="1" stop-color="#ffbe14" stop-opacity="0"/></radialGradient>
+<radialGradient id="cup"><stop stop-color="#200e0f"/><stop offset=".84" stop-color="#532516"/><stop offset="1" stop-color="#bb6d2d"/></radialGradient>
+<g id="bolt"><circle r="7" fill="url(#gold)" stroke="#592706" stroke-width="2"/><path d="M-3 2L3 -2" stroke="#794000" stroke-width="2"/></g>
+</defs>
+<defs><g id="petal"><image href="../art/05-petal.webp" x="-15" y="-66" width="30" height="54" preserveAspectRatio="none" /></g></defs>
+<image href="../art/05-fons.webp" width="1280" height="720" preserveAspectRatio="none"/>
+<g id="supports"><g class="depth"><image href="../art/03-biga.webp" x="133" y="344" width="121" height="18" preserveAspectRatio="none" transform="rotate(-43 133 353)"/><image href="../art/02-pilar.webp" x="116" y="178" width="38" height="227" preserveAspectRatio="none" /><image href="../art/02-pilar.webp" x="366" y="255" width="32" height="151" preserveAspectRatio="none" /><path d="M550 170Q560 266 490 366" stroke="#441e14" opacity="1" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M550 170Q560 266 490 366" stroke="#bc5b0d" opacity="1" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M550 170Q560 266 490 366" stroke="#ffb83c" opacity="1" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M550 170Q560 266 490 366" stroke="#fff2a1" opacity="1" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M550 170Q560 266 490 366" stroke="#a25313" opacity="1" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M550 170Q560 266 490 366" stroke="#6a310c" opacity="1" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M875 225Q885 356 790 456" stroke="#441e14" opacity="1" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M875 225Q885 356 790 456" stroke="#bc5b0d" opacity="1" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M875 225Q885 356 790 456" stroke="#ffb83c" opacity="1" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M875 225Q885 356 790 456" stroke="#fff2a1" opacity="1" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M875 225Q885 356 790 456" stroke="#a25313" opacity="1" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M875 225Q885 356 790 456" stroke="#6a310c" opacity="1" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><image href="../art/05-prestatge.webp" x="969" y="348" width="248" height="28" preserveAspectRatio="none" /></g></g>
+<g class="depth"><image href="../art/05-estoig.webp" x="110" y="389" width="330" height="155" preserveAspectRatio="none" /></g>
+<image id="meli" x="1008" y="147" opacity="1" width="170" height="208" href="../art/01-meli.webp"/>
+<image id="happy" x="1014" y="147.6" opacity="0" width="170" height="208" href="../art/01-meli-somriu.webp"/>
+<g id="flowers"><g transform="translate(550 170)" class="depth"><circle r="87" fill="url(#light)" stroke="none" stroke-width="0" id="aura0"/><g id="bloom0"><g transform="translate(0 0) rotate(0)"><use href="#petal"/></g><g transform="translate(0 0) rotate(36)"><use href="#petal"/></g><g transform="translate(0 0) rotate(72)"><use href="#petal"/></g><g transform="translate(0 0) rotate(108)"><use href="#petal"/></g><g transform="translate(0 0) rotate(144)"><use href="#petal"/></g><g transform="translate(0 0) rotate(180)"><use href="#petal"/></g><g transform="translate(0 0) rotate(216)"><use href="#petal"/></g><g transform="translate(0 0) rotate(252)"><use href="#petal"/></g><g transform="translate(0 0) rotate(288)"><use href="#petal"/></g><g transform="translate(0 0) rotate(324)"><use href="#petal"/></g></g><image href="../art/05-cor.webp" x="-24" y="-24" width="48" height="48" preserveAspectRatio="none" /><circle r="15" fill="#54250c" stroke="#fff0ad" stroke-width="1.8" id="gem0"/><ellipse cx="-5" cy="-7" rx="6" ry="3" fill="white" opacity=".58" transform="rotate(-24 -5 -7)"/></g><g transform="translate(875 225)" class="depth"><circle r="87" fill="url(#light)" stroke="none" stroke-width="0" id="aura1"/><g id="bloom1"><g transform="translate(0 0) rotate(0)"><use href="#petal"/></g><g transform="translate(0 0) rotate(36)"><use href="#petal"/></g><g transform="translate(0 0) rotate(72)"><use href="#petal"/></g><g transform="translate(0 0) rotate(108)"><use href="#petal"/></g><g transform="translate(0 0) rotate(144)"><use href="#petal"/></g><g transform="translate(0 0) rotate(180)"><use href="#petal"/></g><g transform="translate(0 0) rotate(216)"><use href="#petal"/></g><g transform="translate(0 0) rotate(252)"><use href="#petal"/></g><g transform="translate(0 0) rotate(288)"><use href="#petal"/></g><g transform="translate(0 0) rotate(324)"><use href="#petal"/></g></g><image href="../art/05-cor.webp" x="-24" y="-24" width="48" height="48" preserveAspectRatio="none" /><circle r="15" fill="#54250c" stroke="#fff0ad" stroke-width="1.8" id="gem1"/><ellipse cx="-5" cy="-7" rx="6" ry="3" fill="white" opacity=".58" transform="rotate(-24 -5 -7)"/></g></g>
+<g id="rail" class="depth"><image href="../art/05-vidre.webp" x="61" y="116" width="1100" height="394" preserveAspectRatio="none" /></g>
+<g id="holes"><g transform="translate(490 366)" id="hole0"><image href="../art/05-encaix.webp" x="-52" y="-52" width="104" height="104" preserveAspectRatio="none" /><circle r="38" fill="none" stroke="#ffe599" stroke-width="4" id="ring0" stroke-dasharray="9 7"/><path d="M-13 0H13M0 -13V13" stroke="#ffe79c" opacity="1" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(790 456)" id="hole1"><image href="../art/05-encaix.webp" x="-52" y="-52" width="104" height="104" preserveAspectRatio="none" /><circle r="38" fill="none" stroke="#ffe599" stroke-width="4" id="ring1" stroke-dasharray="9 7"/><path d="M-13 0H13M0 -13V13" stroke="#ffe79c" opacity="1" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(207 465)" id="hole2"><circle r="49" fill="url(#cup)" stroke="#a46337" stroke-width="3" id="ring2"/></g><g transform="translate(342 465)" id="hole3"><circle r="49" fill="url(#cup)" stroke="#a46337" stroke-width="3" id="ring3"/></g></g>
+<image href="../art/05-copa.webp" x="1056" y="461" width="108" height="49" preserveAspectRatio="none" />
+<ellipse id="shadow" rx="30" ry="7" fill="#241218" opacity=".65"/>
+<g id="ball">
+<g id="vein"><image href="../art/01-vein.webp" x="-31" y="-31" width="62" height="62" preserveAspectRatio="none" />
+</g><image href="../art/01-shine.webp" x="-31" y="-31" width="62" height="62" preserveAspectRatio="none" />
+ <circle r="49" fill="transparent"/>
+</g>
+<g id="rim"><image href="../art/05-reflexos.webp" x="61" y="116" width="1100" height="394" preserveAspectRatio="none" /><g transform="translate(146.49968 193.4497488) rotate(122.6131638463196)"><image href="../art/03-anella.webp" x="-43" y="-9" width="86" height="18" preserveAspectRatio="none" /></g><g transform="translate(385.7553768749999 252.97111807916667) rotate(105.12564620908263)"><image href="../art/03-anella.webp" x="-43" y="-9" width="86" height="18" preserveAspectRatio="none" /></g><g transform="translate(993.5978749999999 444.6262499999999) rotate(103.66629581110374)"><image href="../art/03-anella.webp" x="-43" y="-9" width="86" height="18" preserveAspectRatio="none" /></g></g>
+<image href="../art/05-copa-front.webp" x="1056" y="461" width="108" height="49" preserveAspectRatio="none" />
+<g id="pieces"><g transform="translate(207 465)" id="piece0" class="handle"><circle id="glow0" r="80" fill="url(#light)"/><g id="note0"><path d="M-5 -23L-9 -46" stroke="#763006" opacity="1" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-5 -23L-9 -46" stroke="#ffda7e" opacity="1" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><image href="../art/05-campana.webp" x="-38" y="-43" width="76" height="84" preserveAspectRatio="none" /></g></g><g transform="translate(342 465)" id="piece1" class="handle"><circle id="glow1" r="80" fill="url(#light)"/><g id="note1"><path d="M-5 -23L-9 -46" stroke="#763006" opacity="1" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-5 -23L-9 -46" stroke="#ffda7e" opacity="1" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><image href="../art/05-estrella.webp" x="-44" y="-43" width="88" height="84" preserveAspectRatio="none" /></g></g></g>
+<g id="exchange" pointer-events="none" display="none" stroke-linecap="round" stroke-linejoin="round" fill="none">
+ <defs><path id="arcs" d="M552 393Q637 370 724 437M699 438L724 437L718 413 M724 482Q612 519 527 426M530 451L527 426L552 429"/></defs>
+ <use href="#arcs" stroke="#572106" stroke-width="14"/>
+ <use href="#arcs" stroke="#ffb632" stroke-width="10"/>
+ <use href="#arcs" stroke="#fffacc" stroke-width="5"/>
+ <g stroke="#fff8a0" stroke-width="5"><circle cx="490" cy="366" r="52"/><circle cx="790" cy="456" r="52"/></g>
+</g><g id="guide" pointer-events="none"></g>
+<g id="sound" role="button" aria-label="So" transform="translate(78 566)" class="depth">
+<circle r="36" fill="url(#oak)" stroke="#ffdf77" stroke-width="4"/>
+<path d="M-22 -8H-13L-2 -18V18L-13 8H-22Z" fill="#fff4b1"/>
+<g stroke="#fff4b1" stroke-width="4" fill="none" stroke-linecap="round"><path id="waves" d="M7 -10Q17 0 7 10M15 -17Q31 0 15 17"/><path id="mute" d="M7 -9L23 9M7 9L23 -9"/></g></g>
+</svg></div>
+<footer><span></span><div class="narrative-slot">
+<button id="secondary" class="mission mission-lila" hidden>SEGÜENT <img src="../../assets/ui-icon-fletxa.svg" alt=""></button></div>
+<button id="retry" class="secondary"><img class="pont-icon" src="../../assets/ui-icon-repetir.svg" alt="">REPETIR</button></footer>
+</section></main>
+<script src="../joc.js"></script><script src="physics.js"></script><script src="play.js"></script>

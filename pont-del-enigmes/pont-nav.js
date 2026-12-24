@@ -200,3 +200,74 @@
   }
   wireLaberint();
 })();
+/* PONT04 · Un sol destí per a les dues rampes. Mateix espai que la il·lustració. */
+(() => {
+  const stage=document.getElementById('stage');
+  if (!stage || document.getElementById('hit-caniques')) return;
+  const svg=(tag,attrs,parent)=>{
+    const el=document.createElementNS(stage.namespaceURI,tag);
+    for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
+    parent.append(el);return el;
+  };
+  const entry=svg('g',{id:'hit-caniques',role:'button',tabindex:'0','aria-label':'LES CANIQUES MÀGIQUES',style:'cursor:pointer;touch-action:none'},stage);
+  const clip=svg('clipPath',{id:'limit-rampes'},stage);
+  svg('path',{d:'M0 0H1672V375H1487V509H1672V941H0Z'},clip);
+  entry.setAttribute('clip-path','url(#limit-rampes)');
+  // El traç està partit per no cobrir la finestra ni els voltants.
+  for(const d of [
+    'M1335 286 Q1519 304 1379 336 Q1281 357 1452 382 L1504 339 Q1508 276 1580 257 L1617 230',
+    'M1422 508 Q1323 546 1469 574 L1557 606 Q1580 615 1577 650'
+  ]) svg('path',{d,fill:'none',stroke:'transparent','stroke-width':67,'stroke-linecap':'round','stroke-linejoin':'round','pointer-events':'stroke'},entry);
+  const marker=svg('g',{'pointer-events':'none','aria-hidden':'true'},entry);
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const halo=svg('circle',{cx:1469,cy:597,r:21,fill:'#ffe4a8','fill-opacity':'.55'},marker);
+  const motion=()=>halo.setAttribute('class',reduced.matches?'':'pont-ambient-dot');
+  motion();reduced.addEventListener('change',motion);
+  svg('circle',{cx:1469,cy:597,r:9,fill:'#fffaf0',stroke:'#241430','stroke-width':4.5},marker);
+  let current;
+  function open(){
+    if(current || stage.closest('[inert]') || document.body.classList.contains('pont-welcome'))return;
+    const dialog=current=document.createElement('dialog');
+    dialog.style.cssText='position:fixed;inset:0;margin:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden;border:0;background:transparent';
+    const sound=document.getElementById('sound');
+    const on=sound?.getAttribute('aria-pressed')==='true';
+    const frame=document.createElement('iframe');
+    frame.title='LES CANIQUES MÀGIQUES';
+    frame.style.cssText='display:block;width:100%;height:100%;border:0;background:transparent';
+    frame.allow='autoplay';
+    const toolbar=document.getElementById('pont-host-toolbar');
+    const old=toolbar?.style.visibility;
+    const caption=document.getElementById('status');
+    const captionVisibility=caption?.style.visibility;
+    function receive(e){
+      if(e.origin!==location.origin || e.source!==frame.contentWindow || e.data?.joc!=='caniques')return;
+      if(e.data.action==='sortir')dialog.close();
+      if(e.data.action==='obert')clearTimeout(timer);
+    }
+    const timer=setTimeout(()=>dialog.close(),25000);
+    window.addEventListener('message',receive);
+    dialog.addEventListener('close',()=>{
+      clearTimeout(timer);
+      removeEventListener('message',receive);
+      frame.remove();dialog.remove();
+      stage.querySelector('#viatge-caniques')?.remove();
+      stage.style.removeProperty('transform');
+      stage.style.removeProperty('transform-origin');
+      marker.removeAttribute('visibility');
+      if(toolbar)toolbar.style.visibility=old;
+      if(caption)caption.style.visibility=captionVisibility;
+      if(on&&sound.getAttribute('aria-pressed')!=='true')sound.click();
+      current=null;entry.focus({preventScroll:true});
+    },{once:true});
+    marker.setAttribute('visibility','hidden');
+    if(on)sound.click();
+    if(toolbar)toolbar.style.visibility='hidden';
+    if(caption)caption.style.visibility='hidden';
+    frame.src='caniques/index.html?so='+(on?'1':'0');
+    dialog.append(frame);document.body.append(dialog);dialog.showModal();
+  }
+  entry.addEventListener('click',open);
+  entry.addEventListener('keydown',e=>{
+    if(!e.repeat&&(e.key===' '||e.key==='Enter')){e.preventDefault();open()}
+  });
+})();

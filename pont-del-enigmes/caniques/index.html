@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LES CANIQUES MÀGIQUES</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="menu.css">
+</head>
+<body>
+<main id="menu" hidden>
+ <section class="panel-wrap" aria-labelledby="name">
+  <header>
+   <button id="back" class="purple">TORNAR</button>
+   <div><small>EL NOSTRE UNIVERS</small><h1 id="name">LES CANIQUES MÀGIQUES</h1></div>
+   <button id="replay" class="round" aria-label="Torna a veure la intro"><img src="../assets/ui-icon-repetir.svg" alt=""></button>
+  </header>
+  <div id="cards"></div>
+ </section>
+</main>
+<section id="entrada" aria-label="El viatge de la canica">
+ <svg viewBox="0 0 1280 720" id="taller" opacity="0" aria-hidden="true">
+  <defs>
+   <radialGradient id="llum"><stop stop-color="#fffdd5"/><stop offset=".46" stop-color="#ffbc28" stop-opacity=".87"/><stop offset="1" stop-color="#ffe453" stop-opacity="0"/></radialGradient>
+   <linearGradient id="or" x2="0" y2="100%"><stop stop-color="#ffec96"/><stop offset=".32" stop-color="#c78018"/><stop offset=".49" stop-color="#ffca59"/><stop offset="1" stop-color="#8f440f"/></linearGradient>
+   <linearGradient id="seda"><stop stop-color="#380f3e"/><stop offset=".29" stop-color="#9d3463"/><stop offset=".56" stop-color="#591345"/><stop offset=".89" stop-color="#bb506f"/><stop offset="1" stop-color="#611943"/></linearGradient>
+   <pattern id="cortina" width="93" height="180" patternUnits="userSpaceOnUse"><rect width="93" height="180" fill="url(#seda)"/></pattern>
+   <g id="fanal">
+    <path d="M-26 -34H26L33 23 0 49 -33 23Z" fill="#70441d" stroke="#43200c" stroke-width="8"/>
+    <path d="M-26 -34H26L33 23 0 49 -33 23Z" fill="#ffc047" fill-opacity=".29" stroke="url(#or)" stroke-width="5"/>
+    <path d="M0 -57L42 -31H-42Z M-34 25Q0 57 34 25Z" fill="url(#or)" stroke="#612a0e" stroke-width="4"/>
+    <path d="M-14 -30L-11 30 M14 -30L11 30" stroke="#ec9f3c" stroke-width="4"/>
+   </g>
+   <g id="gleam"><circle r="126" fill="url(#llum)"/><path d="M0 -29L6 -6 21 0 6 6 0 25 -6 6 -21 0 -6 -6Z" fill="#fffdf3"/></g>
+  </defs>
+  <image href="art/05-fons.webp" width="1280" height="720"/>
+  <image href="art/02-pilar.webp" x="125" y="214" width="35" height="166" preserveAspectRatio="none"/>
+  <image href="art/02-pilar.webp" x="369" y="267" width="35" height="177" preserveAspectRatio="none"/>
+  <image href="art/03-biga.webp" x="925" y="368" width="350" height="32" preserveAspectRatio="none"/>
+  <image href="art/03-biga.webp" x="1031" y="500" width="178" height="25" preserveAspectRatio="none"/>
+  <image id="meli" href="art/01-meli.webp" x="1015" y="154" width="184" height="226"/>
+  <image id="happy" href="art/01-meli-somriu.webp" x="1021.5" y="154.65" width="184" height="226" opacity="0"/>
+  <image href="art/05-vidre.webp" x="61" y="116" width="1100" height="394" preserveAspectRatio="none"/>
+  <image href="art/05-copa.webp" x="1056" y="461" width="108" height="49" preserveAspectRatio="none"/>
+  <path id="via" d="M110 165C175 226 255 238.2 340 245C400 249.8 435 273.5 490 290C590 320 690 350 790 380C890 410 997 460 1110 460" fill="none"/>
+  <g id="bola"><image id="gir" href="art/01-vein.webp" x="-31" y="-31" width="62" height="62"/><image href="art/01-shine.webp" x="-31" y="-31" width="62" height="62"/></g>
+  <g id="rim"><image href="art/05-reflexos.webp" x="61" y="116" width="1100" height="394" preserveAspectRatio="none" /><g transform="translate(146.49968 193.4497488) rotate(122.6131638463196)"><image href="art/03-anella.webp" x="-43" y="-9" width="86" height="18" preserveAspectRatio="none" /></g><g transform="translate(385.7553768749999 252.97111807916667) rotate(105.12564620908263)"><image href="art/03-anella.webp" x="-43" y="-9" width="86" height="18" preserveAspectRatio="none" /></g><g transform="translate(993.5978749999999 444.6262499999999) rotate(103.66629581110374)"><image href="art/03-anella.webp" x="-43" y="-9" width="86" height="18" preserveAspectRatio="none" /></g></g>
+  <image href="art/05-copa-front.webp" x="1056" y="461" width="108" height="49" preserveAspectRatio="none"/>
+  <path d="M550 0V98 M865 0V145" stroke="#693610" stroke-width="9"/>
+  <path d="M550 0V98 M865 0V145" stroke="#fdd885" stroke-width="3"/>
+  <use href="#fanal" x="550" y="154"/><use href="#fanal" x="865" y="201"/>
+  <use id="light1" href="#gleam" x="550" y="154" opacity="0"/><use id="light2" href="#gleam" x="865" y="201" opacity="0"/>
+  <g id="clau"><path d="M610 341L626 313" stroke="#672306" stroke-width="14" stroke-linecap="round"/><path d="M610 341L626 313" stroke="url(#or)" stroke-width="9" stroke-linecap="round"/><image href="art/05-campana.webp" x="565" y="333" width="91" height="92"/></g>
+  <image href="art/01-tinet.webp" x="179" y="396" width="225" height="242"/>
+  <g id="corda"><path d="M386 -150V515" stroke="#5d2f19" stroke-width="10"/><path d="M386 -150V515" stroke="#ffda82" stroke-dasharray="4 2" stroke-width="7"/><circle cx="386" cy="516" r="13" fill="url(#or)"/></g>
+  <g id="telo"><path d="M0 -250H1280V62Q965 156 640 49Q310 154 0 62Z" fill="url(#cortina)" stroke="url(#or)" stroke-width="11"/></g>
+ </svg>
+ <button id="skip" class="round" aria-label="Bota la intro"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#fff2c0" d="M5 5L22 18 5 31ZM24 5H30V31H24Z"/></svg></button>
+</section>
+<div id="load" hidden><div class="marble"></div><button id="cancel" class="purple">TORNAR</button></div>
+<script src="menu.js"></script>
+</body></html>
