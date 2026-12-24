@@ -61,9 +61,12 @@ function advance(){
   }
  }else if(phase==='recover'&&age>1.3){reset();hint=fitted.findIndex(f=>!f)}
 }
+// Durant la renovació de la memòria cau també pot arribar el dibuix anterior.
+const teVora=$('beamFront')!==null;
 function draw(){
  stage.dataset.phase=phase;
  move('beam',560,296,(2*tilt-1)*21.1);
+ if(teVora)set('beamFront','transform',$('beam').getAttribute('transform'));
  set('arrow','transform',tilt>.5?'scale(-1 1)':'scale(1 1)');
  const rest=phase==='ready';
  for(let i=0;i<2;i++){
@@ -73,15 +76,21 @@ function draw(){
   move('piece'+i,p.x,p.y,sign*19.47);
   $('piece'+i).classList.toggle('glow',selected===i||hint===i||!!drag);
   set('gap'+i,'opacity',fitted[i]?0:1);
+  if(teVora){
+   move('pieceFront'+i,388,360.5,-19.47);
+   set('pieceFront'+i,'opacity',fitted[i]?1:0);
+  }
   set('gap'+i,'stroke-width',hint===i||selected===i||drag?8:4);
   move('ball'+i,b.x,b.y);
   set('core'+i,'transform','rotate('+(b.s*180/Math.PI/27)+')');
-  set('halo'+i,'opacity',active?hint===2?1:.72:0);
+  set('halo'+i,'opacity',active?hint===2?1:.62:0);
+  $('ball'+i).classList.toggle('active',active);
   $('ball'+i).classList.toggle('launch',active);
   $('ball'+i).classList.toggle('wait',turn<i);
   set('stop'+i,'visibility',turn<i?'visible':'hidden');
   const t=freed[i]?turn===i&&phase==='swim'?age:4:0;
-  move('lock'+i,0,-66*ease(t/.32));
+  if(teVora)move('lock'+i,244,506,92*ease(t/.36));
+  else move('lock'+i,0,-66*ease(t/.32));
   const q=ease((t-.23)/1.18), wave=Math.sin(q*Math.PI);
   const a=shaken&&phase==='swim'?clamp((age-1.48)/.86):0;
   const shake=reduced.matches?0:Math.sin(6*Math.PI*a)*Math.sin(Math.PI*a);
