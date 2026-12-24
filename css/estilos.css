@@ -131,3 +131,14 @@ button.llum-rosset-salta {
 #app.llum-rosset-activa .is-map .art{transform:scale(var(--llum-zoom,1.037))}
 #app.llum-rosset-activa .is-map :is(.topbar,.footer),
 #app.llum-rosset-activa .is-map .art > :not(img){opacity:var(--llum-controls,0)}
+
+/* Només durant el pas del mapa a una sala. Mateix enquadrament que .world i .art. */
+button.entrada-sala-salta{
+ position:fixed;inset:0;z-index:10000;display:grid;place-items:center;
+ width:100%;height:100dvh;background:radial-gradient(ellipse at 50% 35%,#47356b,#171129 85%);
+ margin:0;padding:0;border:0;border-radius:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+}
+.entrada-sala-salta canvas{
+ display:block;width:min(100vw,calc(100dvh * 1672 / 941));height:min(100dvh,calc(100vw * 941 / 1672));
+ box-shadow:0 18px 95px #08041599;pointer-events:none;
+}
