@@ -27,8 +27,23 @@ customElements.define('enu-ambient-mapa',class extends HTMLElement {
     const toggle=document.createElement('button');
     toggle.type='button';
     toggle.setAttribute('aria-label','Aigua i ocells');
-    toggle.style.cssText='position:absolute;z-index:5;left:86%;top:5.4%;transform:translate(-50%,-50%);width:clamp(40px,4.35vw,64px);aspect-ratio:1;border:2px solid #aa7239;border-radius:50%;background:linear-gradient(#ffebbc,#f5c983);box-shadow:0 2px 4px #38143060;display:grid;place-items:center;padding:0;touch-action:manipulation';
-    toggle.innerHTML='<svg viewBox="0 0 40 40" width="79%" aria-hidden="true"><path d="M20 3C18 10 8 17 8 24a12 12 0 0 0 24 0C32 17 22 10 20 3Z" stroke="#35183d" stroke-width="2.6" fill="#50cafd"/><path d="M13 24q0 5 5 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M5 5L35 35" stroke="#35183d" stroke-width="4" stroke-linecap="round"/></svg>';
+    // Match the shaded parchment and plum ink of the two buttons painted in mapa.webp.
+    toggle.style.cssText='position:absolute;z-index:5;left:85.62%;top:5.32%;transform:translate(-50%,-50%);width:max(40px,4.35%);aspect-ratio:1;border:0;border-radius:50%;background:transparent;box-shadow:0 2px 3px #38143042;display:grid;place-items:center;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent';
+    toggle.innerHTML=`<svg viewBox="0 0 72 72" width="100%" style="pointer-events:none;filter:blur(.38px)" aria-hidden="true">
+      <defs>
+        <linearGradient id="map-dew-paper" x2="0" y2="1">
+          <stop stop-color="#c7a781"/><stop offset=".5" stop-color="#d3b692"/><stop offset="1" stop-color="#e2be8b"/>
+        </linearGradient>
+      </defs>
+      <circle cx="36" cy="36" r="35" fill="url(#map-dew-paper)" stroke="#8e6044" stroke-width="2"/>
+      <circle cx="36" cy="36" r="33" fill="none" stroke="#ffe7bc" stroke-opacity=".34" stroke-width="1.5"/>
+      <path d="M36 16C32 26 22 32 22 42a14 14 0 0 0 28 0C50 32 40 26 36 16Z" stroke="#220c23" stroke-width="2.6" stroke-linejoin="round" fill="#50274c"/>
+      <path d="M28 42q0 6 6 8" fill="none" stroke="#d7b890" stroke-width="3" stroke-linecap="round"/>
+      <g class="map-dew-muted" fill="none" stroke-linecap="round">
+        <path d="M16 16l40 40" stroke="#d6b791" stroke-width="8"/>
+        <path d="M16 16l40 40" stroke="#220c23" stroke-width="4.5"/>
+      </g>
+    </svg>`;
     box.append(toggle);
     const audible=()=>active()&&mapNatureOn&&!music.muted&&music.volume>0;
     function play(a){
@@ -42,7 +57,7 @@ customElements.define('enu-ambient-mapa',class extends HTMLElement {
     }
     function sync(){
       toggle.setAttribute('aria-pressed',String(mapNatureOn));
-      toggle.querySelector('path:last-child').style.display=mapNatureOn?'none':'';
+      toggle.querySelector('.map-dew-muted').style.display=mapNatureOn?'none':'';
       if(audible())play(brook);else hush();
     }
     on(toggle,'click',()=>{mapNatureOn=!mapNatureOn;sync();if(mapNatureOn)chirp=time+1.6});
