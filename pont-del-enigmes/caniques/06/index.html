@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ca"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>PONT04 · Els dos aneguets</title>
+<link rel="stylesheet" href="../../css/ui-pont-kit.css">
+<link rel="stylesheet" href="../../css/ui-pont-art.css">
+<style>
+#stage{background:radial-gradient(ellipse at 42% 52%,#22555a,#10222e)}
+#stage *{transform-box:view-box;transition-property:none}
+#frame #secondary.mission{pointer-events:auto!important;cursor:pointer}
+#frame #secondary[hidden]{display:none}
+#frame #secondary:active{filter:brightness(1.3)}
+#app{visibility:hidden}
+#app.loaded{visibility:visible}
+
+#stage{touch-action:none}
+.handle,#sound,#ball{cursor:pointer}#stage .lit{filter:drop-shadow(0 0 6px #ffff98) brightness(1.38)} .depth{filter:drop-shadow(3px 6px 3px #20100599)}
+#frame #mission[hidden]{display:none}
+#secondary img{width:26px;transform:rotate(180deg)}
+
+#stage .piece{cursor:grab}#stage .launch{cursor:pointer}
+#stage .glow{filter:drop-shadow(0 0 6px #fff898) brightness(1.4)}
+#stage .wait{opacity:.68}
+#stage .glass{stroke-linejoin:round;stroke-linecap:round;fill:none}
+#stage .shine{stroke-dasharray:13 8;stroke-linecap:round}
+</style>
+<main id="app"><section id="frame" class="pont-ui-master">
+<header><button id="back" class="secondary"><img class="pont-icon" src="../../assets/ui-icon-fletxa.svg" alt="">TORNAR</button>
+<h1><img class="title-gear" src="../../assets/ui-icon-engranatge.webp" alt=""><span class="title-text"><small>ENGINY</small>ELS DOS ANEGUETS</span><img class="title-gear" src="../../assets/ui-icon-engranatge.webp" alt=""></h1>
+<button id="hint" class="secondary"><img class="pont-icon" src="../../assets/ui-icon-bombeta.svg" alt="">PISTA</button></header>
+<div id="board"><svg id="stage" viewBox="0 0 1280 720">
+<defs>
+<linearGradient id="or" x2="0" y2="100%"><stop stop-color="#fff5a9"/><stop offset=".18" stop-color="#e79632"/><stop offset=".38" stop-color="#ffdb75"/><stop offset=".68" stop-color="#b35511"/><stop offset="1" stop-color="#65270c"/></linearGradient>
+<linearGradient id="canal" x2="0" y2="100%"><stop stop-color="#54200e"/><stop offset=".4" stop-color="#a1350e"/><stop offset=".76" stop-color="#df7023"/><stop offset="1" stop-color="#ffb63b"/></linearGradient>
+<linearGradient id="cristall" x2="0" y2="100%"><stop stop-color="#bdfbff"/><stop offset=".13" stop-color="#4c8285"/><stop offset=".44" stop-color="#76c4c6" stop-opacity=".55"/><stop offset=".84" stop-color="#efefc9" stop-opacity=".72"/><stop offset="1" stop-color="#fffcbd"/></linearGradient>
+<radialGradient id="llum"><stop stop-color="#fff6bd"/><stop offset=".55" stop-color="#ffdb55" stop-opacity=".52"/><stop offset="1" stop-color="#ffe953" stop-opacity="0"/></radialGradient>
+<pattern id="corda" width="21" height="24" patternUnits="userSpaceOnUse"><path d="M0 0L21 24M21 0L0 24" stroke="#75401b" stroke-width="4"/><path d="M0 0L21 24M21 0L0 24" stroke="#ffdc89" stroke-width="2"/></pattern>
+<g id="cargol"><circle r="10" stroke="#60230d" stroke-width="3" fill="url(#or)"/><circle cx="-2" cy="-4" r="3" fill="#ffffcd"/></g>
+<g id="tram">
+ <rect x="-62" y="-25" width="124" height="53" rx="6" fill="url(#canal)" stroke="#652506" stroke-width="6"/>
+ <path d="M-59 -23H59M-59 27H59" stroke="#ffbf38" stroke-width="6"/>
+ <path d="M-57 -25H57M-57 24H57" stroke="#fff9b4" stroke-width="2"/>
+ <image href="../art/03-biga.webp" x="-60" y="25" width="120" height="11" preserveAspectRatio="none"/>
+ <image href="../art/03-anella.webp" x="-38" y="-9" width="76" height="18"/>
+ <rect x="-28" y="-9" width="56" height="20" rx="8" fill="#703408" stroke="#ffc356" stroke-width="3"/>
+ <path d="M-15 -5v12M-5 -5v12M5 -5v12M15 -5v12" stroke="#ffe494" stroke-width="4"/>
+</g>
+<g id="pas"><rect x="-6" y="-29" width="12" height="63" rx="5" fill="url(#or)" stroke="#622a0e" stroke-width="2"/><path d="M-3 -19V26" stroke="#ffe986" stroke-width="3"/></g>
+<g id="tassa"><image href="../art/05-copa.webp" x="-52" y="-5" width="104" height="47"/></g>
+<g id="front"><image href="../art/05-copa-front.webp" x="-52" y="-5" width="104" height="47"/></g>
+<g id="ona"><ellipse cy="4" rx="58" ry="9" fill="#063845" opacity=".57"/><path d="M-54 -6Q-75 -1 -48 7Q-12 17 42 9Q73 3 53 -4M-43 12Q-22 19 18 15" fill="none" stroke="#c1fffb" stroke-width="3" stroke-linecap="round"/></g>
+<g id="gotes" stroke-linecap="round" stroke="#dcfffc" stroke-width="6"><path d="M-36 -51l-17 -17M-46 -34l-19 -5M38 -53l18 -15M45 -35l19 -3M-14 -73l-6 -15M20 -73l6 -18"/></g>
+</defs>
+<image href="../art/06-fons.webp" width="1280" height="720"/>
+<g id="world" transform="translate(80 0)">
+<g class="depth">
+ <image href="../art/02-pilar.webp" x="540" y="238" width="40" height="180" preserveAspectRatio="none"/>
+ <image href="../art/03-biga.webp" x="327" y="277" width="466" height="29" preserveAspectRatio="none"/>
+ <image href="../art/03-biga.webp" x="317" y="338" width="113" height="18" transform="rotate(-49 317 347)" preserveAspectRatio="none"/>
+ <image href="../art/03-biga.webp" x="690" y="338" width="113" height="18" transform="rotate(49 803 347)" preserveAspectRatio="none"/>
+ <path class="glass" d="M475 166Q475 201 560 238Q645 201 645 166M560 238V296" stroke="#542513" stroke-width="62"/>
+ <path class="glass" d="M475 166Q475 201 560 238Q645 201 645 166M560 238V296" stroke="#ffe288" stroke-width="57"/>
+ <path class="glass" d="M475 166Q475 201 560 238Q645 201 645 166M560 238V296" stroke="url(#cristall)" stroke-width="51"/>
+ <path class="glass" d="M475 166Q475 201 560 238Q645 201 645 166M560 238V296" stroke="#7abec7" stroke-width="41" opacity=".64"/>
+ <path class="glass" d="M494 175Q506 195 560 218Q615 193 626 175M543 241V274" stroke="#fff9d8" stroke-width="4"/>
+ <image href="../art/03-anella.webp" x="525" y="240" width="70" height="18"/>
+ <circle cx="560" cy="296" r="50" fill="#682907" stroke="url(#or)" stroke-width="9"/>
+</g>
+<g transform="translate(0 0)">
+ <g class="depth">
+ <image href="../art/03-biga.webp" x="98" y="204" width="194" height="39" preserveAspectRatio="none"/>
+ <use href="#cargol" x="108" y="224"/><use href="#cargol" x="278" y="224"/>
+ <image href="../art/02-pilar.webp" x="308" y="278" width="27" height="178" preserveAspectRatio="none"/>
+ <path d="M331 414Q391 438 446 408L427 449Q387 470 347 450Z" fill="url(#corda)" stroke="#84430e" stroke-width="4"/>
+ <path d="M331 414Q391 438 446 408" stroke="#ffda77" stroke-width="5" fill="none"/>
+ <g transform="translate(330 381) rotate(-21.58)">
+ <rect x="-103" y="-25" width="103" height="56" rx="4" fill="url(#cristall)" stroke="#663310" stroke-width="5"/>
+ <path d="M-100 -23H-2M-100 28H-2" stroke="#ffe59a" stroke-width="4"/>
+ <path d="M-99 -15H-8" stroke="#fff" stroke-width="3"/>
+ <use href="#pas"/>
+ </g>
+ <use href="#tassa" x="239" y="429"/>
+ </g>
+ <g transform="translate(388 360.5) rotate(-19.47)">
+ <rect id="gap0" class="shine" x="-53" y="-22" width="106" height="44" rx="9" fill="#2a120e80" stroke="#ffe691" stroke-width="4"/>
+ </g>
+ <g id="lock0" class="depth">
+ <image href="../art/02-pilar.webp" x="226" y="452" width="26" height="51" preserveAspectRatio="none"/>
+ <image href="../art/03-biga.webp" x="175" y="495" width="104" height="23" preserveAspectRatio="none"/>
+ <use href="#cargol" x="262" y="506"/>
+ </g></g><g transform="translate(1120 0) scale(-1 1)">
+ <g class="depth">
+ <image href="../art/03-biga.webp" x="98" y="204" width="194" height="39" preserveAspectRatio="none"/>
+ <use href="#cargol" x="108" y="224"/><use href="#cargol" x="278" y="224"/>
+ <image href="../art/02-pilar.webp" x="308" y="278" width="27" height="178" preserveAspectRatio="none"/>
+ <path d="M331 414Q391 438 446 408L427 449Q387 470 347 450Z" fill="url(#corda)" stroke="#84430e" stroke-width="4"/>
+ <path d="M331 414Q391 438 446 408" stroke="#ffda77" stroke-width="5" fill="none"/>
+ <g transform="translate(330 381) rotate(-21.58)">
+ <rect x="-103" y="-25" width="103" height="56" rx="4" fill="url(#cristall)" stroke="#663310" stroke-width="5"/>
+ <path d="M-100 -23H-2M-100 28H-2" stroke="#ffe59a" stroke-width="4"/>
+ <path d="M-99 -15H-8" stroke="#fff" stroke-width="3"/>
+ <use href="#pas"/>
+ </g>
+ <use href="#tassa" x="239" y="429"/>
+ </g>
+ <g transform="translate(388 360.5) rotate(-19.47)">
+ <rect id="gap1" class="shine" x="-53" y="-22" width="106" height="44" rx="9" fill="#2a120e80" stroke="#ffe691" stroke-width="4"/>
+ </g>
+ <g id="lock1" class="depth">
+ <image href="../art/02-pilar.webp" x="226" y="452" width="26" height="51" preserveAspectRatio="none"/>
+ <image href="../art/03-biga.webp" x="175" y="495" width="104" height="23" preserveAspectRatio="none"/>
+ <use href="#cargol" x="262" y="506"/>
+ </g></g>
+<g id="beam" class="depth">
+ <rect x="-122" y="-22" width="244" height="51" fill="url(#canal)" stroke="#5b2007" stroke-width="5" rx="5"/>
+ <path d="M-119 -21H119M-118 26H118" stroke="#ffd862" stroke-width="5"/>
+ <path d="M-117 23H118" stroke="#fffbcf" stroke-width="2"/>
+ <use href="#pas" x="-122"/><use href="#pas" x="122"/>
+ <path id="arrow" d="M-38 -5H-81V-14L-107 3L-81 19V10H-38Z" stroke="#773510" stroke-width="3" fill="#fff5a1"/>
+</g>
+<g id="family">
+ <g transform="translate(560 545)"><use href="#ona" transform="scale(1.4)"/><image href="../art/06-mare.webp" x="-74" y="-130" width="148" height="135"/></g>
+<g id="duck0"><use href="#ona"/><g id="pose0"><image href="../art/06-petit.webp" x="-41" y="-72" width="82" height="78"/></g><use id="drops0" href="#gotes" opacity="0"/></g><g id="duck1"><use href="#ona"/><g id="pose1"><image href="../art/06-ales.webp" x="-41" y="-72" width="82" height="78"/></g><use id="drops1" href="#gotes" opacity="0"/></g></g><g class="piece" id="piece0"><use href="#tram"/></g>
+ <g id="ball0"><circle id="halo0" r="62" fill="url(#llum)"/><image id="core0" href="../art/01-vein.webp" x="-28" y="-28" width="56" height="56" style="filter:hue-rotate(0deg)"/><image href="../art/01-shine.webp" x="-28" y="-28" width="56" height="56"/></g>
+ <use href="#front" x="239" y="429"/>
+ <g id="stop0"><use href="#cargol" x="453" y="190"/></g><g class="piece" id="piece1"><use href="#tram"/></g>
+ <g id="ball1"><circle id="halo1" r="62" fill="url(#llum)"/><image id="core1" href="../art/01-vein.webp" x="-28" y="-28" width="56" height="56" style="filter:hue-rotate(228deg)"/><image href="../art/01-shine.webp" x="-28" y="-28" width="56" height="56"/></g>
+ <use href="#front" x="881" y="429"/>
+ <g id="stop1"><use href="#cargol" x="667" y="190"/></g>
+<g transform="translate(560 326)"><use href="#cargol" transform="scale(1.6)"/></g>
+<path id="hintPath" fill="none" stroke="#fffbae" stroke-width="6" stroke-dasharray="10 14" stroke-linecap="round" class="depth"/>
+</g></svg></div>
+<footer><span></span><div class="narrative-slot">
+<button id="secondary" class="mission mission-lila" hidden>TORNAR</button></div>
+<button id="retry" class="secondary"><img class="pont-icon" src="../../assets/ui-icon-repetir.svg" alt="">REPETIR</button></footer>
+</section></main>
+<script src="../joc.js"></script><script src="play.js"></script>

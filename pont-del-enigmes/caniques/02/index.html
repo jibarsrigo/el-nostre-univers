@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ca"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>PONT04 · 02 · La barca de paper</title>
+<link rel="stylesheet" href="../../css/ui-pont-kit.css">
+<link rel="stylesheet" href="../../css/ui-pont-art.css">
+<style>
+#stage{background:radial-gradient(ellipse at 42% 52%,#22555a,#10222e)}
+#stage *{transform-box:view-box;transition-property:none}
+#frame #secondary.mission{pointer-events:auto!important;cursor:pointer}
+#frame #secondary[hidden]{display:none}
+#frame #secondary:active{filter:brightness(1.3)}
+#ramp,#ball{cursor:pointer}
+#app{visibility:hidden}
+#app.loaded{visibility:visible}
+
+#ramp{filter:drop-shadow(2px 4px 2px #321507a0)}
+#guide{filter:drop-shadow(0 1px 2px #280c02)}
+#fixed{filter:drop-shadow(2px 4px 3px #311103ab)}
+#stage{touch-action:none}
+#ramp{cursor:grab}
+#ramp.active,.hint{filter:drop-shadow(0 0 7px #fff4a8) brightness(1.23)}
+#guide{opacity:.84}
+#guide.lit{opacity:1;filter:drop-shadow(0 1px 2px #280c02) drop-shadow(0 0 6px #f7ffad)}
+#frame #mission[hidden]{display:none}
+#secondary img{width:26px;transform:rotate(180deg)}
+</style>
+<main id="app"><section id="frame" class="pont-ui-master">
+<header><button id="back" class="secondary"><img class="pont-icon" src="../../assets/ui-icon-fletxa.svg" alt="">TORNAR</button>
+<h1><img class="title-gear" src="../../assets/ui-icon-engranatge.webp" alt=""><span class="title-text"><small>DESCOBRIM</small>LA BARCA DE PAPER</span><img class="title-gear" src="../../assets/ui-icon-engranatge.webp" alt=""></h1>
+<button id="hint" class="secondary"><img class="pont-icon" src="../../assets/ui-icon-bombeta.svg" alt="">PISTA</button></header>
+<div id="board"><svg id="stage" viewBox="0 0 1280 720">
+<defs>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fffaca"/><stop offset=".18" stop-color="#ffc058"/><stop offset=".49" stop-color="#b35816"/><stop offset=".7" stop-color="#ffbf41"/><stop offset="1" stop-color="#7d3219"/></linearGradient>
+ <linearGradient id="wood" x2=".95" y2=".3"><stop stop-color="#602512"/><stop offset=".27" stop-color="#b76328"/><stop offset=".36" stop-color="#75320f"/><stop offset=".7" stop-color="#b05621"/><stop offset="1" stop-color="#51200f"/></linearGradient>
+ <radialGradient id="shade"><stop stop-color="#271121" stop-opacity=".85"/><stop offset="1" stop-color="#271121" stop-opacity="0"/></radialGradient>
+ <pattern id="mesh" width="32" height="24" patternUnits="userSpaceOnUse"><path d="M0 0L32 24M0 24L32 0" stroke="#572a10" stroke-width="5"/><path d="M0 0L32 24M0 24L32 0" stroke="#ffdb8d" stroke-width="2.6"/></pattern>
+ <g id="bolt"><circle r="10" fill="url(#gold)" stroke="#48201a" stroke-width="2"/><path d="M-5 3L5 -3" stroke="#69280c" stroke-width="3"/></g>
+ <radialGradient id="gleam"><stop stop-color="#fffadf"/><stop offset=".51" stop-color="#ffdf72" stop-opacity=".85"/><stop offset="1" stop-color="#ffda67" stop-opacity="0"/></radialGradient>
+<!-- Atenuar la madera en el corte interior sin superponer sombra a la canica. -->
+<linearGradient id="tunnelFade" gradientUnits="userSpaceOnUse" x1="125" y1="175" x2="130" y2="201">
+ <stop stop-color="white" stop-opacity=".04"/><stop offset=".44" stop-color="white" stop-opacity=".64"/><stop offset="1" stop-color="white"/>
+</linearGradient>
+<mask id="tunnel" maskUnits="userSpaceOnUse" x="76" y="156" width="770" height="346">
+ <rect x="76" y="156" width="770" height="346" fill="url(#tunnelFade)"/>
+</mask>
+<radialGradient id="waterShade">
+ <stop stop-color="#034744"/><stop offset=".68" stop-color="#06555b" stop-opacity=".88"/><stop offset="1" stop-color="#07676d" stop-opacity="0"/>
+</radialGradient>
+<clipPath id="catch"><path d="M845 378H939V479H891V470H845Z"/></clipPath>
+<clipPath id="near"><rect x="610" y="291" width="270" height="240"/></clipPath>
+</defs>
+<image href="../art/02-fons.webp" x="0" y="0" width="1280" height="720" preserveAspectRatio="none" />
+<g id="supports">
+<ellipse cx="350" cy="523" rx="26" ry="7" fill="url(#shade)" transform="rotate(-5 350 523)"/>
+<ellipse cx="347" cy="523" rx="18" ry="4" fill="url(#shade)"/>
+<image href="../art/02-pilar.webp" x="329" y="280" width="36" height="246" preserveAspectRatio="none" />
+<image href="../art/02-pilar.webp" x="640" y="390" width="40" height="151" preserveAspectRatio="none" />
+<path d="M353 397L396 509M660 426L717 511" stroke="#533327" stroke-width="15"/>
+<path d="M353 397L396 509M660 426L717 511" stroke="#c58441" stroke-width="8"/>
+</g>
+<g id="netting">
+<path fill="#144345" fill-opacity=".72"/>
+<path fill="url(#mesh)" stroke="#b57b45" stroke-width="5"/>
+<path stroke="#492415" stroke-width="10" fill="none"/><path stroke="#ffdb94" stroke-width="5" fill="none"/>
+<use href="#bolt" x="390" y="510"/><use href="#bolt" x="720" y="510"/>
+</g>
+<!-- Estela bajo el embarcadero y el papel. El motor conserva su recorrido y opacidad. -->
+<g id="wake" fill="none" stroke="#dcfff2" stroke-linecap="round" opacity="0">
+ <path d="M922 477q-18 -1 -34 -5m-6 -1l-9 -1" stroke-width="1.7" opacity=".66"/>
+ <path d="M929 480q-21 2 -39 7m-6 1q-6 2 -13 2" stroke-width="2" opacity=".78"/>
+ <path d="M917 482q-10 0 -18 2" stroke-width="1.3" opacity=".51"/>
+</g>
+<g id="dock">
+
+<ellipse fill="url(#waterShade)" opacity=".55" cx="785" cy="537" rx="39" ry="6"/>
+<ellipse fill="url(#waterShade)" opacity=".55" cx="886" cy="537" rx="40" ry="6"/>
+<image href="../art/02-moll.webp" x="756" y="449" width="161" height="91" preserveAspectRatio="none" />
+
+<g stroke="#dbfff6" fill="none" stroke-linecap="round">
+ <path d="M759 539q5 -1 9 0m4 0q11 2 19 0m6 0q6 -2 14 -1M860 538q10 -1 16 1m5 1q12 1 24 -1m5 0l6 1" opacity=".57" stroke-width="1.6"/>
+ <path d="M783 543q7 1 14 0m68 0q8 1 17 0" opacity=".38" stroke-width="1.2"/>
+</g>
+</g>
+<g id="boat">
+<ellipse cx="957" cy="478" rx="56" ry="5" fill="url(#waterShade)" opacity=".38"/>
+<image href="../art/02-barca.webp" x="883" y="389" width="147" height="90" preserveAspectRatio="none" />
+<g stroke="#e1fff5" stroke-linecap="round" fill="none">
+ <path d="M909 477q10 2 20 1" stroke-width="1.6" opacity=".65"/>
+ <path d="M939 480q6 1 14 0" stroke-width="1.2" opacity=".49"/>
+ <path d="M979 478q11 1 25 -2" stroke-width="1.8" opacity=".71"/>
+</g>
+</g>
+
+
+<g clip-path="url(#near)" opacity=".55" style="filter:brightness(.15) blur(4px)" transform="translate(4 11)">
+<image mask="url(#tunnel)" href="../art/02-vies.webp" x="78" y="158" width="764" height="340" preserveAspectRatio="none" />
+</g>
+<g id="fixed">
+<image mask="url(#tunnel)" href="../art/02-vies.webp" x="78" y="158" width="764" height="340" preserveAspectRatio="none" />
+
+<path d="M833 395H865V472H833" fill="#632c11"/>
+<path d="M833 399H865M833 464H865" stroke="#e89938" stroke-width="5"/>
+<image href="../art/02-llauto.webp" x="332" y="258" width="82" height="12" preserveAspectRatio="none" transform="rotate(111.27 373 264)"/>
+<image href="../art/02-llauto.webp" x="614" y="368" width="82" height="12" preserveAspectRatio="none" transform="rotate(111.27 655 374)"/>
+</g>
+<path id="guide" stroke="#fff5b0" stroke-width="3.5" stroke-dasharray="11 9" fill="#251329" fill-opacity=".31" pointer-events="none"/>
+<g id="ramp">
+<image href="../art/02-rampa.webp" x="361" y="224" width="306" height="202" preserveAspectRatio="none" />
+<g id="grip"></g></g>
+<g clip-path="url(#catch)"><g id="pin">
+<image href="../art/02-passador.webp" x="856" y="387" width="74" height="83" preserveAspectRatio="none" />
+</g></g>
+<image href="../art/02-llauto.webp" x="853" y="462" width="39" height="15" preserveAspectRatio="none" />
+<g id="trail"></g>
+<ellipse id="strike" rx="65" ry="17" fill="url(#gleam)" opacity="0"/>
+<circle id="returnLight" cx="125" cy="175" r="63" fill="url(#gleam)" opacity="0"/>
+<ellipse id="shadow" fill="url(#shade)" rx="34" ry="7"/>
+<g id="ball">
+<g id="vein"><image href="../art/01-vein.webp" x="-31" y="-31" width="62" height="62" preserveAspectRatio="none" />
+</g><image href="../art/01-shine.webp" x="-31" y="-31" width="62" height="62" preserveAspectRatio="none" />
+ <circle r="49" fill="transparent"/>
+</g>
+<g pointer-events="none">
+<image mask="url(#tunnel)" href="../art/02-vies-vora.webp" x="78" y="158" width="764" height="340" preserveAspectRatio="none" />
+<g id="rampEdge"><image href="../art/02-rampa-vora.webp" x="361" y="224" width="306" height="202" preserveAspectRatio="none" />
+</g></g></svg></div>
+<footer><span></span><div class="narrative-slot"><div id="mission" class="mission"><span id="mission-text">TOCA LA CANICA!</span></div>
+<button id="secondary" class="mission mission-lila" hidden>SEGÜENT <img src="../../assets/ui-icon-fletxa.svg" alt=""></button></div>
+<button id="retry" class="secondary"><img class="pont-icon" src="../../assets/ui-icon-repetir.svg" alt="">REPETIR</button></footer>
+</section></main>
+<script src="../joc.js"></script><script src="physics.js"></script><script src="play.js"></script>

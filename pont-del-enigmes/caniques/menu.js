@@ -1,0 +1,151 @@
+'use strict';
+const $=id=>document.getElementById(id);
+const query=new URLSearchParams(location.search);
+const sound=query.get('so')!=='0', reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const KEY='nostre-caniques-entrada-v1';
+const names=['EL CAPELL MÀGIC','LA BARCA DE PAPER','EL TUB AMAGAT','EL SALT DE LA GRANOTA','LA MÚSICA DE NA MELI','ELS DOS ANEGUETS'];
+let bridge=null, current=null, lastCard=0, loader=0, cancelTrip, audio;
+try{ if(parent!==window)bridge=parent.document.getElementById('stage'); }catch{}
+if(!bridge)document.body.classList.add('solo');
+function tell(action){if(bridge)parent.postMessage({joc:'caniques',action},location.origin)}
+function exit(){
+ if(bridge)tell('sortir');
+ else location.replace('../pont01c.html');
+}
+const cards=names.map((name,i)=>{
+ const b=document.createElement('button'),pic=new Image(),label=document.createElement('span');
+ pic.src='art/menu-0'+(i+1)+'.webp';pic.alt='';label.textContent=name;
+ b.append(pic,label);b.onclick=()=>open(i);$('cards').append(b);return b;
+});
+function menu(focus=false){
+ cancelTrip?.();cancelTrip=null;
+ clearTimeout(loader);
+ current?.remove();current=null;
+ $('entrada').hidden=true;$('load').hidden=true;$('menu').hidden=false;
+ if(focus)cards[lastCard].focus({preventScroll:true});
+}
+function open(i){
+ if(current||i>=names.length)return;
+ lastCard=i;
+ $('menu').hidden=true;
+ $('load').hidden=false;
+ const frame=current=document.createElement('iframe');
+ frame.title=names[i];frame.allow='autoplay';
+ frame.style.visibility='hidden';
+ frame.src='0'+(i+1)+'/index.html?so='+(sound?'1':'0');
+ loader=setTimeout(()=>menu(true),25000);
+ document.body.append(frame);
+}
+addEventListener('message',e=>{
+ if(e.origin!==location.origin||!current||e.source!==current.contentWindow||e.data?.joc!=='caniques')return;
+ switch(e.data.action){
+  case 'a_punt':
+   clearTimeout(loader);$('load').hidden=true;current.style.visibility='visible';current.focus();break;
+  case 'error':case 'menu':menu(true);break;
+  case 'seguent':
+   if(lastCard+1===names.length)menu(true);
+   else{current.remove();current=null;open(lastCard+1)}
+   break;
+ }
+});
+$('cancel').onclick=()=>menu(true);
+$('back').onclick=exit;
+$('replay').onclick=()=>travel(false);
+const opacity=(id,v)=>$(id).setAttribute('opacity',v);
+const clamp=t=>Math.max(0,Math.min(t,1));
+const ease=t=>(t=clamp(t),t*t*(3-2*t));
+function note(f,end,d){
+ if(!audio||audio.state!=='running'||document.hidden)return;
+ const t=audio.currentTime,o=audio.createOscillator(),v=audio.createGain();
+ o.frequency.value=f;o.frequency.exponentialRampToValueAtTime(end,t+d);
+ v.gain.value=0;v.gain.linearRampToValueAtTime(.135,t+.009);
+ v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v).connect(audio.destination);o.start();o.stop(t+d+.02);
+}
+// El retall del mateix carril tapa la canica de la pintura mentre surt.
+function prepareBridge(){
+ if(!bridge)return null;
+ const layer=document.createElementNS(bridge.namespaceURI,'g');
+ layer.id='viatge-caniques';
+ layer.innerHTML='<clipPath id="petjada"><circle cx="1508" cy="588" r="14.7"/></clipPath>'+
+  '<g clip-path="url(#petjada)"><use href="#original" x="27" y="10"/></g>'+
+  '<path id="pista-entrada" d="M1508 588Q1540 596 1564 608Q1584 615 1577 666" fill="none"/>'+
+  '<g id="viatgera"><image href="caniques/art/01-vein.webp" x="-13" y="-13" width="26" height="26"/><image href="caniques/art/01-shine.webp" x="-13" y="-13" width="26" height="26"/></g>'+
+  '<path id="topall" d="M1518 602L1528 583" stroke="#884316" stroke-width="6" stroke-linecap="round"/>'+
+  '<clipPath id="llauto-entrada"><path d="M1530 625 Q1533 573 1580 578 L1580 594 Q1550 599 1547 629Z"/></clipPath>'+
+  '<g clip-path="url(#llauto-entrada)"><use href="#original"/></g>';
+ bridge.append(layer);
+ const path=layer.querySelector('path#pista-entrada'),len=path.getTotalLength(),ball=layer.querySelector('#viatgera'),peg=layer.querySelector('#topall');
+ bridge.style.transformOrigin='99% 65%';
+ return t=>{
+  const q=ease((t-.18)/1.44),p=path.getPointAtLength(q*len);
+  ball.setAttribute("opacity",1-ease((p.y-627)/22));
+  ball.setAttribute('transform','translate('+p.x+' '+p.y+') rotate('+q*400+')');
+  peg.setAttribute('transform','rotate('+(-90*ease(t/.22))+' 1518 602)');
+  bridge.style.transform='scale('+(1+3.45*ease((t-.32)/1.48))+')';
+ };
+}
+function clearBridge(){
+ if(!bridge)return;
+ bridge.querySelector('#viatge-caniques')?.remove();
+ bridge.style.removeProperty('transform');bridge.style.removeProperty('transform-origin');
+}
+const ready=Promise.all([...new Set(Array.from($('taller').querySelectorAll('image'),el=>el.href.baseVal))].map(src=>{
+ const img=new Image();img.src=src;return img.decode();
+})).then(()=>true,()=>false);
+async function travel(short){
+ $('menu').hidden=true;$('entrada').hidden=false;opacity('taller',0);
+ const route=$('via'),length=route.getTotalLength();
+ let t=0,last=0,raf,cancelled=false,clicked=false,rang=false,cleared=false;
+ function pause(){last=0;if(document.hidden){audio?.suspend().catch(()=>{})}else audio?.resume().catch(()=>{})}
+ document.addEventListener('visibilitychange',pause);
+ cancelTrip=()=>{
+  cancelled=true;cancelAnimationFrame(raf);clearBridge();
+  document.removeEventListener('visibilitychange',pause);audio?.close().catch(()=>{});audio=null;
+  $('entrada').style.background='';opacity('taller',0);
+ };
+ function finish(){
+  if(cancelled)return;
+  try{localStorage.setItem(KEY,'1')}catch{}
+  menu();
+ }
+ $('skip').onclick=finish;
+ if(sound&&window.AudioContext)try{audio=new AudioContext();audio.resume().catch(()=>{})}catch{}
+ if(!await ready){finish();return}
+ if(cancelled)return;
+ const move=short||reduced.matches?null:prepareBridge();
+ function tick(now){
+  if(cancelled)return;
+  if(!document.hidden&&last)t+=Math.min(.1,(now-last)/1000);
+  last=now;
+  if(reduced.matches){
+   const a=Math.sin(Math.min(1,t/.42)*Math.PI);
+   $('entrada').style.background='rgba(255,230,164,'+(a*.64)+')';
+   if(t>.42)return finish();
+  }else{
+   const u=short?1.52+t*2.52:t;
+   if(u>=4.5)return finish();
+   if(u<1.88)move?.(u);else if(!cleared){cleared=true;clearBridge()}
+   if(!clicked&&u>.15){clicked=true;note(340,115,.105)}
+   const a=ease((u-1.42)/.43)*(1-ease((u-4.1)/.4));
+   $('entrada').style.background='rgba(44,23,29,'+a+')';opacity('taller',a);
+   const v=clamp((u-1.76)/1.74),d=length*(v*.8+.2*v*v);
+   const p=route.getPointAtLength(d);
+   $('bola').setAttribute('transform','translate('+p.x+' '+p.y+')');
+   $('gir').setAttribute('transform','rotate('+(d*1.86)+')');
+   if(p.x>=610&&!rang){rang=true;note(659,659,.52)}
+   $('clau').setAttribute('transform','rotate('+(rang?Math.sin((p.x-610)/18)*14*Math.exp(-(p.x-610)/88):0)+' 610 341)');
+   opacity('light1',ease((p.x-610)/42));opacity('light2',ease((p.x-725)/48));
+   opacity('meli',+(u<3.51));opacity('happy',+(u>=3.51));
+   const lift=ease((u-3.52)/.67);
+   $('corda').setAttribute('transform','translate(0 '+lift*82+')');
+   $('telo').setAttribute('transform','translate(0 '+(-lift*128)+')');
+  }
+  raf=requestAnimationFrame(tick);
+ }
+ raf=requestAnimationFrame(tick);
+}
+addEventListener('pagehide',()=>cancelTrip?.());
+tell('obert');
+let seen=false;
+try{seen=localStorage.getItem(KEY)==='1'}catch{}
+if(query.has('menu'))menu();else travel(seen);
