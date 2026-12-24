@@ -7,7 +7,9 @@ const names=[
  'EL CAPELL MÀGIC','LA BARCA DE PAPER','EL TUB AMAGAT',
  'EL SALT DE LA GRANOTA','LA MÚSICA DE NA MELI','ELS DOS ANEGUETS',
  'LA PLUJA DE PÈTALS','LA NÒRIA DE VIDRE','ELS CAMINS CREUATS',
- 'PRIMER, EL TELÓ!','LA GRAN CARAMBOLA','EL TEATRE DEL PONT'
+ 'PRIMER, EL TELÓ!','LA GRAN CARAMBOLA','EL TEATRE DEL PONT',
+ 'EL CORREU DEL BOSC','LA FIRA DEL RIU','EL JARDÍ DE LES ALES',
+ 'EL TREN DELS NÚVOLS','LA COVA DELS CRISTALLS','LA FESTA DEL PONT'
 ];
 let bridge=null, current=null, lastCard=0, loader=0, cancelTrip, audio;
 try{ if(parent!==window)bridge=parent.document.getElementById('stage'); }catch{}
@@ -19,6 +21,7 @@ function exit(){
 }
 const pages=$('pages'), grid=$('cards'), perPage=6;
 const number=i=>String(i+1).padStart(2,'0');
+const total=Math.ceil(names.length/perPage);
 let page=0, requested=0;
 // Només desam les peces i les opcions del darrer llançament.
 const lastKey='nostre-caniques-darrer-v1';
@@ -41,7 +44,7 @@ function connect(card,n){
   if(n===6){
    if(r.phase!=='roll')return;
   }else{
-   const count=r.attempts??r.shots;
+   const count=r.gest??r.attempts??r.shots;
    if(!count||count===attempts)return;
    attempts=count;
   }
@@ -55,7 +58,7 @@ function connect(card,n){
   observer=new MutationObserver(capture);
   observer.observe(stage,{attributes:true,attributeFilter:['data-phase']});
  }else stage.addEventListener('pointerup',capture);
- if(n===12&&win.pausaTeatre&&doc.getElementById('invent')){
+ if((n===12||n===18)&&win.pausaTeatre&&doc.getElementById('invent')){
   const button=doc.getElementById('invent');
   button.hidden=false;
   button.onclick=()=>{
@@ -69,9 +72,8 @@ async function chapter(n){
  requested=n;
  if(pages){
   $('prev').disabled=n===1;
-  $('next').disabled=n===2;
-  $('first').setAttribute('aria-pressed',String(n===1));
-  $('more').setAttribute('aria-pressed',String(n===2));
+  $('next').disabled=n===total;
+  pages.querySelectorAll('.chapter').forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i+1===n)));
  }
  if(n!==page){
   const start=(n-1)*perPage;
@@ -101,10 +103,16 @@ if(pages){
   $('invent').hidden=false;
   $('invent').onclick=()=>{if(!current)workshop()};
  }
- $('first').onclick=$('prev').onclick=()=>chapter(1);
- $('more').onclick=$('next').onclick=()=>chapter(2);
+ // El tercer botó també es crea quan el navegador encara conserva l'HTML de dues pàgines.
+ const third=$('more').cloneNode(false);
+ third.id='third';third.textContent='3';third.setAttribute('aria-label','Pàgina 3');
+ $('more').after(third);
+ pages.querySelectorAll('.chapter').forEach((btn,i)=>btn.onclick=()=>chapter(i+1));
+ $('prev').onclick=()=>chapter(Math.max(1,requested-1));
+ $('next').onclick=()=>chapter(Math.min(total,requested+1));
 }
-chapter(pages&&query.get('pagina')==='2'?2:1);
+const initial=Number(query.get('pagina'));
+chapter(pages&&Number.isInteger(initial)&&initial>0&&initial<=total?initial:1);
 function menu(focus=false){
  cancelTrip?.();cancelTrip=null;
  clearTimeout(loader);
@@ -135,11 +143,11 @@ function mount(path,title,tag=''){
 function open(i){
  if(current||i>=names.length)return;
  lastCard=i;
- mount(number(i),names[i],i===5?'&v=segona':i===11?'&v=meucircuit':'');
+ mount(number(i),names[i],i===5?'&v=segona':i>=11?'&v=llargs1':'');
 }
 function workshop(){
  window.obreInvent={last:structuredClone(lastRun),theatre:!!theatre};
- mount('lliure','EL MEU CIRCUIT');
+ mount('lliure','EL MEU CIRCUIT','&v=llargs1');
 }
 addEventListener('message',e=>{
  if(e.origin!==location.origin||!current||e.source!==current.contentWindow||e.data?.joc!=='caniques')return;
@@ -154,7 +162,7 @@ addEventListener('message',e=>{
    else{
     observer?.disconnect();observer=null;
     current.remove();current=null;
-    if(lastCard+1===perPage)chapter(2);
+    if((lastCard+1)%perPage===0)chapter((lastCard+1)/perPage+1);
     open(lastCard+1);
    }
    break;

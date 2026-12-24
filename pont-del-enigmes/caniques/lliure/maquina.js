@@ -13,7 +13,7 @@ window.Maquina = (() => {
  }
  async function open(el,{n,cfg},callbacks={}){
   close();
-  if(!Number.isInteger(n)||n<1||n>12)throw new Error('Màquina desconeguda');
+  if(!Number.isInteger(n)||n<1||n>18)throw new Error('Màquina desconeguda');
   const frame=document.createElement('iframe'),item=current={frame};
   const source=new URL('../'+String(n).padStart(2,'0')+'/index.html',location.href);
   source.searchParams.set('so',new URLSearchParams(location.search).get('so')==='0'?'0':'1');

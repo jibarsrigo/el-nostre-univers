@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ca"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>PONT04 · EL TREN DELS NÚVOLS</title>
+<link rel="stylesheet" href="../../css/ui-pont-kit.css">
+<link rel="stylesheet" href="../../css/ui-pont-art.css">
+<link rel="stylesheet" href="../enginys/viatge.css">
+<main id="app"><section id="frame" class="pont-ui-master">
+<header><button id="back" class="secondary"><img class="pont-icon" src="../../assets/ui-icon-fletxa.svg" alt="">TORNAR</button>
+<h1><img class="title-gear" src="../../assets/ui-icon-engranatge.webp" alt=""><span class="title-text"><small>LES CANIQUES MÀGIQUES</small>EL TREN DELS NÚVOLS</span><img class="title-gear" src="../../assets/ui-icon-engranatge.webp" alt=""></h1>
+<button id="hint" class="secondary"><img class="pont-icon" src="../../assets/ui-icon-bombeta.svg" alt="">PISTA</button></header>
+<div id="board"><canvas id="stage" data-invent data-viatge="16" width="1664" height="936" aria-label="Circuit de caniques"></canvas></div>
+<footer><span></span><div class="narrative-slot">
+<div class="mission" id="mission"><span id="mission-text" aria-live="polite"></span></div>
+<div class="final-actions">
+ <button id="secondary" data-next class="mission mission-lila" hidden>SEGÜENT <img src="../../assets/ui-icon-fletxa.svg" alt=""></button>
+</div></div>
+<button id="retry" class="secondary"><img class="pont-icon" src="../../assets/ui-icon-repetir.svg" alt="">REPETIR</button></footer>
+</section></main>
+<script src="../joc.js"></script>
+<script src="../enginys/taller.js?v=caniques-fix01"></script>
+<script src="../enginys/camins.js"></script>
+<script src="../enginys/finals.js"></script>
+<script src="../enginys/viatge.js"></script>

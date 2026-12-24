@@ -18,6 +18,7 @@ function say(msg,warn=false){
  $('mission').classList.toggle('warn',warn);
 }
 function defaultText(){
+ if(zoomed&&model.copy?.n>=13)return 'TRIA UN TRAM I CANVIA EL CAMÍ.';
  if(model.copy)return 'TOCA LA CANICA I ALLARGA EL CIRCUIT!';
  if(!model.tiles.length)return 'TRIA UNA PEÇA I TOCA LA LLUMETA.';
  return 'TOCA LA CANICA PER PROVAR-HO!';
@@ -194,6 +195,7 @@ function renderBoard(){
  }
 }
 function sync(){
+ $('frame').classList.toggle('trams',model.copy?.n>=13);
  const blocked=inside||run?.phase==='go'||busy;
  $('undo').disabled=!history.length||busy;
  $('remove').disabled=blocked||!model.tiles.length;
@@ -256,7 +258,15 @@ function edit(fn){
  if(update(m))Pont.so('snap');
 }
 function tip(){
- if(inside||zoomed){Maquina.hint();return}
+ if(inside){if(model.copy?.n<13)Maquina.hint();return}
+ if(zoomed){
+  Maquina.hint();
+  if(model.copy?.n>=13){
+   const text=machine.querySelector('iframe')?.contentDocument?.getElementById('mission-text');
+   if(text?.textContent)say(text.textContent);
+  }
+  return;
+ }
  if(run.phase==='go')return;
  if(lastMiss&&!help){help=lastMiss;say('LA CANICA HA CAIGUT AQUÍ.');needsFrame=true;return}
  // Una sortida ocupada per una peça girada no és una unió.
@@ -276,7 +286,7 @@ function tip(){
  if(pick?.targets.length){
   const [x,y,w,h]=box(pick.targets[0]);help=[x+w/2,y+h/2];say('AQUÍ HI ENCAIXA!');return;
  }
- if(model.copy&&!help){Maquina.hint();help=xy(...initial(model));say('PROVA LA MÀQUINA. DESPRÉS SORTIRÀ LA CANICA!');return}
+ if(model.copy&&!help){if(model.copy.n<13)Maquina.hint();help=xy(...initial(model));say('PROVA LA MÀQUINA. DESPRÉS SORTIRÀ LA CANICA!');return}
  for(const k of ['wood','curve','wheel','spring','cup']){
   const p=targets({k,from:-1})[0];
   if(p){
@@ -290,7 +300,10 @@ function tip(){
 function zoom(flag){
  zoomed=flag;$('frame').classList.toggle('large',flag);
  $('zoom').setAttribute('aria-label',flag?'Torna al circuit':'Amplia la màquina');
- say(flag?'CANVIA LES PECES I PROVA LA MÀQUINA.':defaultText());sync();
+ if(model.copy?.n>=13){
+  machine.querySelector('iframe')?.contentWindow?.netejaPista?.();help=null;
+ }
+ say(flag&&model.copy?.n<13?'CANVIA LES PECES I PROVA LA MÀQUINA.':defaultText());sync();
 }
 function shoot(){
  if(inside||run.phase==='go'||busy)return;
@@ -607,7 +620,7 @@ async function open(){
  art['ui-boto-circular-daurat']=plus;
  resetBall();fixed();renderBoard();
  $('app').classList.add('loaded');frame=requestAnimationFrame(animate);
- if(source?.theatre&&lastCopy.n===12)await load({model:fresh(lastCopy)});
+ if(source?.theatre&&(lastCopy.n===12||lastCopy.n===18))await load({model:fresh(lastCopy)});
  else library();
 }
 open().catch(Pont.error);
