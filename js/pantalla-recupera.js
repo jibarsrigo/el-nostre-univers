@@ -20,8 +20,10 @@
     selectors.push('button[data-full]', 'button[data-cp-full]');
   if (/\/pont-del-enigmes\/pont01c\.html$/.test(location.pathname))
     selectors.push('button#full');
-  legacy.textContent = selectors.map(s => 'html[' + FLAG + '] ' + s).join(',') +
-    '{visibility:hidden!important;pointer-events:none!important}';
+  legacy.textContent = selectors.map(s => 'html[' + FLAG + '] ' + s + ':not(.corner-full[data-action="fullscreen"])').join(',') +
+    '{visibility:hidden!important;pointer-events:none!important}' +
+    'body.welcome-open .corner-controls .corner-full .ico-enter{display:block!important}' +
+    'body.welcome-open .corner-controls .corner-full .ico-exit{display:none!important}';
   doc.head.append(legacy);
   const applyFlag = () => html.toggleAttribute(FLAG, owner.documentElement.hasAttribute(FLAG));
   if (top !== window) {
@@ -112,7 +114,7 @@
     const zooming = vv && Math.abs(vv.scale-1)>.01;
     const capable = doc.fullscreenEnabled && typeof root.requestFullscreen === 'function';
     const showControl = armed && capable && !doc.fullscreenElement && !nativeFull &&
-      !doc.hidden && !zooming && !inputActive();
+      !doc.body.classList.contains('welcome-open') && !doc.hidden && !zooming && !inputActive();
     if (showControl) show(); else hide();
   }
   function schedule() {
@@ -132,7 +134,10 @@
     }).catch(() => { /* Si el navegador ho rebutja, el botó queda disponible. */ })
       .finally(() => { pending=false; schedule(); });
   }
-  window.nostrePantallaCompleta = Object.freeze({managed:() => armed});
+  window.nostrePantallaCompleta = Object.freeze({managed:() => armed,isFull:() => !!doc.fullscreenElement || seedNativeFullscreen()});
+  // La portada conserva el seu botó circular; al mapa tornam al control global.
+  const welcomeObserver = new MutationObserver(schedule);
+  welcomeObserver.observe(doc.body,{attributes:true,attributeFilter:['class']});
   doc.addEventListener('fullscreenchange',sync);
   doc.addEventListener('visibilitychange',schedule);
   doc.addEventListener('focusin',schedule);
