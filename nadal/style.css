@@ -342,10 +342,14 @@ button.gold-pulse:not(:disabled){border-color:#f5ca72;animation:gold-pulse 1.8s 
 
 /* R3: cartela under its image, sidebar occupies the entire content height. */
 #app{grid-template-rows:auto minmax(0,1fr) auto}
-.scene-stack{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:6px;min-width:0;min-height:0;justify-items:center}
+/* La columna té una mida independent del text. No retroalimentam l’altura de la imatge amb l’amplada de la cartela. */
+.scene-stack{--stack-gap:6px;--card-reserve:max(48px,calc(clamp(15px,1.85vw,21px)*1.25 + 22px));display:grid;grid-template-rows:minmax(0,1fr) auto;gap:var(--stack-gap);min-width:0;min-height:0;justify-items:center;container-type:size}
 .scene-stack>.stage{width:100%;height:100%;container-type:size}
 .scene-stack>.stage>.frame{width:min(100cqw,160cqh);max-height:100%;aspect-ratio:8/5}
-.scene-stack>.cartela{width:100%;max-width:100%;margin:0 auto}
+.scene-stack>.cartela{width:100%;width:min(100%,max(560px,calc((100cqh - var(--card-reserve) - var(--stack-gap))*1.6)));max-width:100%;min-width:0;margin:0 auto;overflow-wrap:anywhere}
+.scene-stack>.cartela.next>span:first-child{min-width:0}
+.scene-stack>.cartela.next>span:last-child{flex-shrink:0}
+.scene-stack:has(>.stage>.workshop)>.cartela{width:100%}
 button,a{-webkit-tap-highlight-color:transparent}
 button:focus:not(:focus-visible){outline:none}
 button:focus-visible{outline:2px solid #ffe4a3;outline-offset:2px}
@@ -365,8 +369,8 @@ button.sel{outline:2px solid #fada8b;outline-offset:1px}
 .plan-trap small{font-size:9px}
 .plan-heading .combine{min-height:36px;padding:2px 5px}
 .plan-heading .ingredient span{font-size:20px}
-@media(max-height:650px){.route-panel.compact{padding:3px}.route-panel.compact .routes img{height:30px}.plan-group{padding:4px}.plan-trap{font-size:10px}.scene-stack{gap:4px}}
-@media(orientation:portrait){#app{grid-template-rows:auto auto auto}.scene-stack{grid-template-rows:auto auto}.scene-stack>.stage{height:auto;min-height:0;container-type:normal;aspect-ratio:8/5}.scene-stack>.stage>.frame{width:100%}.scene-stack:has(.workshop)>.stage{aspect-ratio:auto;min-height:340px}.scene-stack>.cartela{width:100%}}
+@media(max-height:650px){.route-panel.compact{padding:3px}.route-panel.compact .routes img{height:30px}.plan-group{padding:4px}.plan-trap{font-size:10px}.scene-stack{--stack-gap:4px;--card-reserve:max(44px,calc(clamp(15px,1.85vw,21px)*1.25 + 16px))}}
+@media(orientation:portrait){#app{grid-template-rows:auto auto auto}.scene-stack{grid-template-rows:auto auto;container-type:normal}.scene-stack>.stage{height:auto;min-height:0;container-type:normal;aspect-ratio:8/5}.scene-stack>.stage>.frame{width:100%}.scene-stack:has(.workshop)>.stage{aspect-ratio:auto;min-height:340px}.scene-stack>.cartela{width:100%}}
 
 /* New confrontation shot: keep the three characters on the visible rug. */
 .frame[data-room="sala"].tonet-confront .actor.llamp{left:18%;right:auto;width:23%;height:62%;bottom:10%}
