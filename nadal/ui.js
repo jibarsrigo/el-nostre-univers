@@ -117,13 +117,10 @@ function speech(id,line){return `<div class="speech ${id}" data-speaker="${id}">
 function bg(r){return `<img class="bg" src="${art(roomArt[r])}" alt="${roomNames[r]}">`}
 function button(label,cmd,v='',cls='',extra=''){return `<button class="${cls}" data-cmd="${cmd}" data-v="${v}" ${extra}>${label}</button>`}
 function hot(label,cmd,v,x,y,cls='',extra=''){return `<button class="hit ${cls}" data-cmd="${cmd}" data-v="${v}" style="left:${x}%;top:${y}%" ${extra}>${label}</button>`}
-let cardObserver=null;
 function shell(main,text,side='',next=false,nextcmd='next',back=true){
- cardObserver?.disconnect();
  const card=next?`<button class="cartela next" data-cmd="${nextcmd}"><span>${text}</span><span>❯</span></button>`:`<div class="cartela">${text}</div>`;
  A.innerHTML=`<header>${button('← TORNAR','back','','alt',back?'':'disabled')}<h1>TONIET, TENIM VISITA!</h1>${button(sound?'♫ SO':'♪ SO','sound','','alt','aria-pressed="'+sound+'"')}</header><div class="content ${side?'':'full'} ${screen==='craft'||screen==='crafted'?'craft-mode':''}"><div class="scene-stack"><div class="stage">${main}</div>${card}</div>${side?`<aside class="side">${side}</aside>`:''}</div><div class="footer">${screen==='action'||(screen==='intro'&&intro[introIndex]?.room==='sala')||screen==='prep'&&room==='sala'?giftHUD():''}</div>`;
- const picture=A.querySelector('.stage > :first-child'),cart=A.querySelector('.cartela');
- if(picture&&cart){const align=()=>{const w=picture.getBoundingClientRect().width;if(w>0)cart.style.width=w+'px';};align();cardObserver=new ResizeObserver(align);cardObserver.observe(picture);}
+ // La cartela es dimensiona amb la columna, mai amb la mida resultant de la imatge.
  animateTrainIfPresent();
 }
 // 10F visual gifts. Engine counts are the only authoritative source.

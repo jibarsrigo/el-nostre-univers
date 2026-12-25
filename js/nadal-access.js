@@ -4,11 +4,37 @@
   const origin = location.origin;
   let active = null;
   const TIMEOUT = 25000;
+  // Android pot canviar l’altura visible en mostrar la barra del navegador.
+  // Ajustam només aquest overlay, sense recrear l’iframe ni demanar fullscreen.
+  function watchViewport(s) {
+    const ctl = new AbortController();
+    const vv = window.visualViewport;
+    let pending = 0;
+    const sync = () => {
+      pending = 0;
+      if (active !== s) return;
+      const normal = vv && Math.abs(vv.scale - 1) < .01 && vv.height >= 1;
+      const height = normal ? Math.floor(vv.height) + 'px' : '';
+      const top = normal ? Math.max(0, Math.floor(vv.offsetTop)) + 'px' : '';
+      if (s.overlay.style.height !== height) s.overlay.style.height = height;
+      if (s.overlay.style.top !== top) s.overlay.style.top = top || '0px';
+    };
+    const schedule = () => { if (!pending) pending = requestAnimationFrame(sync); };
+    const opts = {signal:ctl.signal};
+    window.addEventListener('resize',schedule,opts);
+    document.addEventListener('fullscreenchange',schedule,opts);
+    document.addEventListener('visibilitychange',schedule,opts);
+    vv?.addEventListener('resize',schedule,opts);
+    vv?.addEventListener('scroll',schedule,opts);
+    sync();
+    return () => { ctl.abort(); if (pending) cancelAnimationFrame(pending); };
+  }
   function close(reason = '', exitToWorkshop = false) {
     const s = active;
     if (!s) return false;
     active = null;
     clearTimeout(s.timer);
+    s.stopViewport?.();
     s.overlay.remove();
     s.app.inert = s.priorInert;
     const restoreFocus = () => {
@@ -55,9 +81,10 @@
       s.app.dispatchEvent(new CustomEvent('nostre-nadal-unavailable',{detail:reason}));
     };
     frame.addEventListener('error',()=>s.fail('load'));
-    frame.src='nadal/index.html?nostre=1&v=toniet-musica01fix03';
+    frame.src='nadal/index.html?nostre=1&v=toniet-fix04';
     overlay.append(frame,loading);
     (document.fullscreenElement || document.body).append(overlay);
+    s.stopViewport=watchViewport(s);
     s.timer=setTimeout(()=>s.fail('timeout'),TIMEOUT);
     back.focus({preventScroll:true});
     return true;
