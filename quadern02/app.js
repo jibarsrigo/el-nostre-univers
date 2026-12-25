@@ -52,7 +52,7 @@
  $('#pen-notice-close').onclick=()=>{penNoticeSeen=true;$('#pen-notice').close();$(paintScene.hidden?'#input-mode':'#paint-input-mode').focus({preventScroll:true});};$('#clear').onclick=()=>ask('VOLS NETEJAR EL DIBUIX?',()=>motor.clear());
  function leave(){motor.finish();guide.pause();practice.hidden=true;chooser.hidden=false;selectFamily(current.group,current.level||1);chooser.querySelector(`[data-model="${current.id}"]`).focus({preventScroll:true});}
  $('#back').onclick=leave;
- $('#fullscreen').onclick=()=>{try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p?.catch(()=>{});}catch{}};
+ $('#fullscreen').onclick=()=>{try{const p=document.fullscreenElement?null:document.documentElement.requestFullscreen();p?.catch(()=>{});}catch{}};
 
  const paintColors=[['VERMELL','#d84e57'],['CORALL','#ed826c'],['TARONJA','#f39c47'],['GROC','#efd062'],['VERD CLAR','#b3d66f'],['VERD','#76b76d'],['VERD FOSC','#31836d'],['TURQUESA','#57b4bf'],['CEL','#8bc6dc'],['BLAU','#477fd2'],['LILA','#7652c8'],['LILA CLAR','#c9a0dc'],['ROSA','#e55f79'],['MARRÓ','#996f4c'],['NEGRE','#2c2835'],['BLANC','#ffffff']];
  // Distinct silhouettes, warm material colors and accessible names; no text labels on tool buttons.

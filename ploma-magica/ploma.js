@@ -91,7 +91,7 @@ board.addEventListener('pointerdown',down);board.addEventListener('pointermove',
 function enter(){home=false;$('home').hidden=true;$('game').hidden=false;showGarden();resetStage();$('reward').textContent='CADA TRAÇ DESPERTA UNA MICA DE MÀGIA.'}
 function leave(){visit++;stopPointer();cancelDemo();$('album-panel').hidden=true;home=true;$('game').hidden=true;$('home').hidden=false;$('home-art').innerHTML=gardenSVG('',true)}
 $('enter').onclick=enter;$('back').onclick=()=>{if(!$('album-panel').hidden){$('album-panel').hidden=true;return}if(!home){leave();return}if(window.parent!==window&&location.origin!=='null'){window.parent.postMessage({type:'nostre-ploma-close'},location.origin)}};
-$('full').onclick=async()=>{try{if(window.parent!==window&&location.origin!=='null'){window.parent.nostrePlomaFullscreen?.(window);return}if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}};
+$('full').onclick=async()=>{try{if(window.parent!==window&&location.origin!=='null'){window.parent.nostrePlomaFullscreen?.(window);return}if(!document.fullscreenElement)await document.documentElement.requestFullscreen()}catch{}};
 $('prev').onclick=()=>changeTask(-1);$('next').onclick=()=>changeTask(1);
 $('continue').onclick=()=>{if(!done)return;if(word<words().length-1){word++;resetStage()}else changeTask(1)};
 $('finish').onclick=()=>{if(mode==='copy'&&!$('finish').disabled&&!done)complete()};

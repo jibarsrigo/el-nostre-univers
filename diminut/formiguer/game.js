@@ -6700,7 +6700,7 @@ button('dig',()=>{orienta.explore();setTool('dig');sons.play('tap')})
 button('fill',()=>{orienta.explore();setTool('fill');sons.play('fill')})
 button('ring',()=>callTrain(true));button('sound',()=>{setSound(!muted);parent.enllac.quiet=muted;save()})
 button('full',async()=>{
- try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
+ try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen()}
  catch{notify('NO ES POT OBRIR A PANTALLA COMPLETA')}
 })
 button('undo',()=>hort.on()?hort.edit(true):coves.on()?coves.edit(true):historyStep(true));button('redo',()=>hort.on()?hort.edit(false):coves.on()?coves.edit(false):historyStep(false))

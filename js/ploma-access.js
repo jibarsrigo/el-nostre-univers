@@ -122,7 +122,7 @@
   window.nostrePlomaFullscreen = source => {
     if (!session?.frame || source !== session.frame.contentWindow) return;
     try {
-      const op = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+      const op = document.fullscreenElement ? null : document.documentElement.requestFullscreen();
       op?.catch(()=>{});
     } catch {}
   };

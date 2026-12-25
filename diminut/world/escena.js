@@ -175,7 +175,7 @@ window.escena08=(()=>{
  document.getElementById('ajuda08').onclick=window.ajudaRosset
  back.onclick=out
  mute.onclick=()=>{link.quiet=!link.quiet;soundUI();audio();if(bus)bus.gain.value=link.quiet?0:.56;play(1,.34)}
- full.hidden=!document.fullscreenEnabled;full.onclick=()=>{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{})}
+ full.hidden=!document.fullscreenEnabled;full.onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{})}
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.fullscreenElement)out()})
  document.addEventListener('visibilitychange',()=>{last=0;if(!ac)return;if(document.hidden)ac.suspend().catch(()=>{});else if(!sailing)audio()})
  return {open,close,back:out,get sailing(){return sailing},get live(){return game}}
