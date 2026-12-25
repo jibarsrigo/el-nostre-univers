@@ -206,7 +206,7 @@ case'reset-scene':state.step=0;render();break;
 case'back':back();break;
 case'home':state.history=[];nav(state.place==='map'?'welcome':'map');break;
 case'music':toggleMusic();break;
-case'fullscreen':if(document.fullscreenElement)break;else if(document.fullscreenEnabled)document.documentElement.requestFullscreen().catch(()=>{});else notify('PANTALLA COMPLETA NO DISPONIBLE');break;
+case'fullscreen':if(document.fullscreenElement||window.nostrePantallaCompleta?.isFull?.())break;else if(document.fullscreenEnabled)document.documentElement.requestFullscreen().catch(()=>{});else notify('PANTALLA COMPLETA NO DISPONIBLE');break;
 case'help':notify('TOCA ELS OBJECTES DEL DIBUIX. POTS TORNAR ENRERE SEMPRE.');break;
 case'finish-book':remember('book');notify('HAS CONEGUT EL CONILL!');back();break;
 case'finish-key':remember('key');notify('JA TENS LA CLAU!');back();break;
