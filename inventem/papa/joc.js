@@ -378,8 +378,7 @@
   full.hidden = !document.fullscreenEnabled;
   full.addEventListener('click', async () => {
     try {
-      if (document.fullscreenElement) await document.exitFullscreen();
-      else await document.documentElement.requestFullscreen();
+      if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
     } catch {
       full.hidden = true;
     }

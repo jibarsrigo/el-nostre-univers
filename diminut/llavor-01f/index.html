@@ -1,4 +1,4 @@
-<!doctype html><html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>El viatge de la llavor</title>
+<!doctype html><html lang="ca" translate="no"><head><meta charset="utf-8"><meta name="google" content="notranslate"><script defer src="../../js/pantalla-recupera.js?v=pantalla-recupera01"></script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>El viatge de la llavor</title>
 <style>
 *{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
 body{margin:0;display:grid;place-items:center;height:100dvh;background:radial-gradient(ellipse,#34411e,#121f1d);overflow:hidden;font-family:system-ui}
@@ -79,7 +79,7 @@ function updateSound(){sound.setAttribute('aria-label',muted?'Activa el so':'Sil
 // The outer page owns fullscreen, including when it was entered on the map.
 const outer = window.frameElement?.classList.contains('llavor') ? window.frameElement : null;
 const displayDoc = outer ? outer.ownerDocument : document;
-$('#full').onclick=async()=>{try{if(displayDoc.fullscreenElement)await displayDoc.exitFullscreen();else await displayDoc.documentElement.requestFullscreen()}catch{}};
+$('#full').onclick=async()=>{try{if(!displayDoc.fullscreenElement)await displayDoc.documentElement.requestFullscreen()}catch{}};
 if(!displayDoc.fullscreenEnabled)$('#full').hidden=true;
 let frozenT=0,t=0,last=0,mode='map',transition=0,ptr=null,aim,down,at,move,dragY,dragX,x,y,vx,vy,tilt,rest,when,charge,steam,armed,fx,trail,next,ready=false,played=false,visited=false,sneeze,ring,entry,visit=0;
 function reset(){

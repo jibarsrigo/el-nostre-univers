@@ -1,4 +1,4 @@
-<!doctype html><html lang="ca"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>La volta del trèvol</title><link rel="author" type="text/plain" href="CREDITS.txt">
+<!doctype html><html lang="ca" translate="no"><meta charset=utf-8><meta name="google" content="notranslate"><script defer src="../../js/pantalla-recupera.js?v=pantalla-recupera01"></script><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>La volta del trèvol</title><link rel="author" type="text/plain" href="CREDITS.txt">
 <style>:root{-webkit-tap-highlight-color:transparent}*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none}body{margin:0;display:grid;place-items:center;height:100dvh;background:#151408;overflow:hidden}main{position:relative;width:min(100vw,177.78dvh);aspect-ratio:1672/941}canvas{width:100%;height:100%;display:block}nav{position:absolute;top:2%;left:1.3%;display:flex;gap:8px}button{background:#321808e8;color:#fff4cd;border:2px solid #ffdc84;border-radius:99px;height:clamp(38px,5vw,68px);min-width:clamp(38px,5vw,68px);font:bold clamp(20px,3vw,38px) Georgia;box-shadow:0 3px 6px #37160466;cursor:pointer}#view{width:clamp(70px,9vw,125px);overflow:hidden;background-size:cover;background-position:center;border:3px solid #ffe296}button:active{transform:scale(.94)}#veil{position:absolute;inset:0;pointer-events:none}
 main{container-type:inline-size}
 nav{width:25.25%;height:7.6%;gap:1%}
@@ -142,7 +142,7 @@ window.addEventListener('blur',()=>{if(blow)release()});
 
 function select(m){if(secret12.request&&m)return;if(secret12.pause&&m){secret12.pause=false;secret12.lap=lap;guiaTren.celebrate();}if(m&&(locked()||selecting))return;if(abs(v)>180&&m===0){slip=Math.sign(v);react('brake')}if(m>0&&!mode&&at>=0)guiaTren.celebrate();mode=m;target=[-300,0,305,650][m+1];note(190,.16,.28,false,78)}
 $('ajudaTren').onclick=()=>{start();window.ajudaRosset()}
-$('view').onclick=()=>{start();change()};$('full').onclick=()=>top.document.fullscreenElement?top.document.exitFullscreen():top.document.documentElement.requestFullscreen().catch(()=>{})
+$('view').onclick=()=>{start();change()};$('full').onclick=()=>top.document.fullscreenElement?null:top.document.documentElement.requestFullscreen().catch(()=>{})
 $('sound').onclick=()=>{start();muted=!muted;parent.parent.enllac.quiet=muted;parent.bridge.mute10=muted;if(muted)parent.bridge.quiet10();bus.gain.setTargetAtTime(muted?0:.45,ctx.currentTime,.018);$('sound').textContent=muted?'×♫':'♫'}
 let offset=760,lever=0,drift=0,fall=0,hit=0
 function curve(z){let branch=(x,d)=>d*600*sin(pi*cl((z-x)/4080))**2;return branch(1830,first?first===1?-1:1:0)+branch(8080,second?second===3?1:-1:0)+185*sin((z-5200)/920)+95*sin(z/570)}

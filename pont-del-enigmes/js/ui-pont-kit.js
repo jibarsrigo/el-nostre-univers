@@ -100,8 +100,7 @@
   async function toggleFullscreen(targetId) {
     const el = $(targetId || 'app');
     try {
-      if (document.fullscreenElement) await document.exitFullscreen();
-      else if (el) await el.requestFullscreen();
+      if (!document.fullscreenElement && el) await el.requestFullscreen();
     } catch (_) { /* ignore */ }
   }
 

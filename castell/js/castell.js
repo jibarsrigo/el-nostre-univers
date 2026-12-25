@@ -106,7 +106,7 @@ function full(){
  try {
   const doc=fullDocument();
   // Call synchronously from the native click to preserve transient user activation.
-  const operation=doc.fullscreenElement?doc.exitFullscreen():doc.documentElement.requestFullscreen();
+  const operation=doc.fullscreenElement?null:doc.documentElement.requestFullscreen();
   Promise.resolve(operation).then(syncFull,failed);
  } catch(e){failed(e);}
 }
