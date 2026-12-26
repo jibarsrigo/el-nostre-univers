@@ -196,6 +196,7 @@ function renderBoard(){
 }
 function sync(){
  $('frame').classList.toggle('trams',model.copy?.n>=13);
+ $('frame').classList.toggle('sis-trams',model.copy?.n>=19);
  const blocked=inside||run?.phase==='go'||busy;
  $('undo').disabled=!history.length||busy;
  $('remove').disabled=blocked||!model.tiles.length;
@@ -620,7 +621,7 @@ async function open(){
  art['ui-boto-circular-daurat']=plus;
  resetBall();fixed();renderBoard();
  $('app').classList.add('loaded');frame=requestAnimationFrame(animate);
- if(source?.theatre&&(lastCopy.n===12||lastCopy.n===18))await load({model:fresh(lastCopy)});
+ if(source?.theatre&&(lastCopy.n===12||lastCopy.n===18||lastCopy.n===24))await load({model:fresh(lastCopy)});
  else library();
 }
 open().catch(Pont.error);

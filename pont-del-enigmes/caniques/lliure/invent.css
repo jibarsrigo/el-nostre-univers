@@ -73,3 +73,6 @@
 #frame.large.trams footer>div:first-child{justify-content:flex-end;padding-right:.8cqw}
 #frame.large.trams #remove{display:none}
 #frame.large.trams #mission{font-size:1.28cqw}
+/* Deixam lliures els sis medallons per triar un tram amb la lupa. */
+#frame.large.sis-trams footer{left:38%;grid-template-columns:auto 1fr 22.5cqw}
+#frame.large.sis-trams #mission{padding-inline:2cqw}

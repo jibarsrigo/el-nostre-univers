@@ -1,0 +1,13 @@
+#frame.pont-ui-master .narrative-slot{left:37.5%;width:47%;max-width:47%;transform:none}
+#frame #guia{width:100%;display:flex;align-items:center;gap:.45cqw}
+#frame #guia #mission{order:0;min-width:0;padding:6px 3.2cqw;min-height:var(--ui-nav-h)}
+#frame #guia #mission-text{font-size:clamp(10px,1.36cqw,20px)}
+#frame #pausa{min-height:var(--ui-nav-h);min-width:10cqw;padding:4px 1.1cqw;border-radius:4cqw;font:900 clamp(10px,1.36cqw,20px)/1 Georgia,serif;color:#482052;pointer-events:auto}
+#frame.pont-ui-master #secondary.mission.mission-lila{pointer-events:auto;min-width:22%;padding:.4em 1.9cqw}
+#frame.pont-ui-master .final-actions :is(#invent,#film){font-size:clamp(10px,1.32cqw,20px);padding-inline:.88cqw;white-space:nowrap}
+#frame #invent .joia{width:1.75em;height:1.75em}
+#frame.pont-ui-master :is(#hint,#back,#retry){font-size:clamp(10px,1.55cqw,22px)}
+@container (max-width: 760px){
+ #frame.pont-ui-master .final-actions :is(#invent,#film,#secondary){font-size:1.45cqw}
+ #frame.pont-ui-master .final-actions #invent .joia{display:none}
+}

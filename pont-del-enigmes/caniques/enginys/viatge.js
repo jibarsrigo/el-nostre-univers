@@ -166,7 +166,7 @@ function torna(seguent){
  if(parent!==window)Pont.sortir(seguent);
  else location.replace((seguent?'../'+(num+1)+'/index.html?':'../index.html?menu=1&pagina=3&')+'so='+(Pont.silenci?'0':'1'));
 }
-$('back').onclick=()=>torna(false);$('secondary').onclick=()=>torna(num<18);
+$('back').onclick=()=>torna(false);$('secondary').onclick=()=>torna($('secondary').hasAttribute('data-next'));
 function pausaTeatre(pausa){
  if(sim.phase!=='done'||drag||closed===pausa)return false;
  closed=pausa;cancelAnimationFrame(frame);last=0;
