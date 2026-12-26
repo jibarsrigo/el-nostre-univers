@@ -2,6 +2,7 @@
 (() => {
   const $ = id => document.getElementById(id);
   const ROOT = $('correu'), canvas = $('ink'), ctx = canvas.getContext('2d');
+  const friends=makeForestFriends($('picture'));
   const W=1000,H=480, KEY='nostre-correu-bosc-v1', MAX_POINTS=2200, MAX_STROKES=80;
   const colors=['#294e69','#795090','#386c58'], tasks=Object.values(CORREU_TASKS).flat();
   const validIds=new Set(tasks.map(t=>t.id)), kinds=Object.keys(CORREU_TASKS);
@@ -146,7 +147,7 @@
   }
   function endPointer(){
     if(!active)return;
-    const id=active.id;active=null;
+    const id=active.id;active=null;friends.pause(false);
     try{if(canvas.hasPointerCapture(id))canvas.releasePointerCapture(id);}catch{}
     stash();updateControls();queueDraw();
   }
@@ -154,6 +155,7 @@
     cancelSend();
     delivered=false;undoClear=null;
     const t=current();strokes=clone(book.drafts[t.id]||[]);
+    friends.select(t.to,kind);
     $('recipient').textContent=t.to;
     $('address').textContent=t.to;
     $('prompt').textContent=t.prompt;
@@ -180,7 +182,7 @@
       try{if(canvas.hasPointerCapture(id))canvas.releasePointerCapture(id);}catch{}
     }
     if(strokes.length>=MAX_STROKES||pointCount(strokes)>=MAX_POINTS){message('POTS ENVIAR LA CARTA O ESBORRAR UN TRAÇ.');return;}
-    e.preventDefault();undoClear=null;
+    e.preventDefault();undoClear=null;friends.pause(true);
     const s={c:color,p:[position(e)]};strokes.push(s);
     active={id:e.pointerId,type:e.pointerType,s,count:pointCount(strokes)};
     if(e.pointerType==='pen')lastPen=performance.now();
@@ -206,11 +208,11 @@
   for(const name of ['pointercancel','lostpointercapture'])canvas.addEventListener(name,e=>{if(active?.id===e.pointerId)endPointer();});
   canvas.addEventListener('contextmenu',e=>e.preventDefault());
   function mailboxTarget(){
-    const r=$('picture').getBoundingClientRect(), im=$('carter'), iw=im.naturalWidth||1536,ih=im.naturalHeight||1024;
+    const r=$('picture').getBoundingClientRect(), iw=1254,ih=1254;
     const s=Math.max(r.width/iw,r.height/ih), ow=iw*s,oh=ih*s;
     // The slot centre is measured in the illustrated source, with the same cover transformation.
-    const x=r.left+(r.width-ow)*.49+(925/1536)*ow;
-    const y=r.top+(r.height-oh)*.5+(393/1024)*oh;
+    const x=r.left+(r.width-ow)*.58+(876/1254)*ow;
+    const y=r.top+(r.height-oh)*.64+(447/1254)*oh;
     return {x:clamp(x,r.left+16,r.right-16),y:clamp(y,r.top+16,r.bottom-16),r};
   }
   function send(){
@@ -218,6 +220,7 @@
     const t=current();busy=true;delivered=true;undoClear=null;
     book.sent[t.id]=clone(strokes);delete book.drafts[t.id];save();
     buildDots();updateControls();message();
+    friends.look();
     const end=mailboxTarget(), start=$('writing-area').getBoundingClientRect();
     const el=document.createElement('div');el.className='flying-envelope';el.setAttribute('aria-hidden','true');
     el.style.left=`${start.left+start.width*.5-45}px`;el.style.top=`${start.top+start.height*.5-29}px`;document.body.append(el);envelope=el;
@@ -226,12 +229,14 @@
     el.animate([{transform:'scale(1) rotate(-5deg)'},{transform:`translate(${dx*.5}px,${dy*.5-45}px) rotate(8deg) scale(.8)`,offset:.55},{transform:`translate(${dx}px,${dy}px) rotate(0) scale(.18)`,opacity:0}],{duration:ms,easing:'ease-in-out',fill:'forwards'});
     sendTimer=setTimeout(()=>{
       cancelSend();
+      friends.receive();
       const p=mailboxTarget(), glow=$('mail-glow');glow.style.left=`${p.x-p.r.left}px`;glow.style.top=`${p.y-p.r.top}px`;glow.classList.add('glow');
       updateControls();$('again').focus({preventScroll:true});
     },ms);
   }
   function showAlbum(){
     if(busy)return;endPointer();
+    friends.pause(true);
     previousFocus=document.activeElement;
     const list=$('album-grid');list.replaceChildren();
     const sent=tasks.filter(t=>book.sent[t.id]);
@@ -248,6 +253,7 @@
     $('album-close').focus({preventScroll:true});
   }
   function closeAlbum(){
+    friends.pause(false);
     $('album-panel').hidden=true;
     for(const el of [ROOT.querySelector('.top'),ROOT.querySelector('.tabs'),ROOT.querySelector('.workspace')])el.inert=false;
     if(previousFocus?.isConnected)previousFocus.focus({preventScroll:true});previousFocus=null;
@@ -296,16 +302,22 @@
   };
   $('script-mode').onclick=()=>{cursive=!cursive;setModel();};
   $('model-toggle').onclick=()=>{showModel=!showModel;setModel();};
+  $('picture').onclick=()=>{if(!active&&!busy)friends.tap();};
   $('send').onclick=send;$('again').onclick=()=>changeTask(1);
   $('album').onclick=showAlbum;$('album-close').onclick=closeAlbum;
   function close(){
-    endPointer();stash();cancelSend();
+    endPointer();stash();cancelSend();friends.stop();
     if(window.parent!==window&&location.origin!=='null'){window.parent.postMessage({type:'nostre-correu-close'},location.origin);}
   }
   $('back').onclick=close;
   if(window.parent===window)$('back').hidden=true;
   addEventListener('keydown',e=>{if(!$('album-panel').hidden){if(e.key==='Escape'){e.preventDefault();closeAlbum();}else if(e.key==='Tab'){e.preventDefault();$('album-close').focus();}}});
-  addEventListener('pagehide',()=>{resetButtonTap();endPointer();stash();cancelSend();if(frameId)cancelAnimationFrame(frameId);});
+  addEventListener('pagehide',()=>{resetButtonTap();endPointer();stash();cancelSend();friends.stop();if(frameId)cancelAnimationFrame(frameId);});
   loadTask();
-  ROOT.dataset.correuReady='1';
+  // The host checks this flag at iframe load and already offers a retry on failure.
+  addEventListener('load',()=>{
+    const complete=[...$('picture').querySelectorAll('img')].every(im=>im.naturalWidth===1254 && im.naturalHeight===1254);
+    if(complete) ROOT.dataset.correuReady='1';
+    else message('NO S’HAN POGUT CARREGAR ELS DIBUIXOS.');
+  },{once:true});
 })();

@@ -6,11 +6,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#30253b">
 <title>El correu del bosc · El nostre univers</title>
-<link rel="stylesheet" href="correu.css?v=correu01">
+<link rel="stylesheet" href="correu.css?v=correu02">
 <script defer src="../js/pantalla-recupera.js?v=pantalla-recupera01"></script>
 <script defer src="../ploma-magica/ploma-data.js?v=ploma01-llengua01"></script>
 <script defer src="correu-data.js?v=correu01"></script>
-<script defer src="correu.js?v=correu01"></script>
+<script defer src="personatges.js?v=correu02"></script>
+<script defer src="correu.js?v=correu02"></script>
 </head>
 <body>
 <main id="correu" aria-label="El correu del bosc">
@@ -26,17 +27,28 @@
   </nav>
   <div class="workspace">
     <aside class="post-office">
-      <div class="picture" id="picture"><img id="carter" src="carter.webp" alt="Un conill negre amb una carta, vora la bústia del bosc" draggable="false"><span id="mail-glow" aria-hidden="true"></span></div>
+      <button type="button" class="picture" id="picture" aria-label="SALUDA EL MUSSOL">
+        <img id="carter" src="clariana.webp" alt="" draggable="false">
+        <img id="mussol" src="mussol.webp" alt="" hidden>
+        <img id="conill" src="conill.webp" alt="" hidden>
+        <img id="rosset" src="rosset.webp" alt="" hidden>
+        <span class="cast" aria-hidden="true">
+          <span class="ground"></span>
+          <canvas id="friend" width="480" height="430"></canvas>
+        </span>
+        <span id="mail-glow" aria-hidden="true"></span>
+      </button>
       <div class="post-note" aria-live="polite">
-        <p id="recipient" class="recipient"></p>
-        <p id="prompt"></p>
+        <div class="correspondence">
+          <div class="request"><p id="recipient" class="recipient"></p><p id="prompt"></p></div>
+          <div class="seal" id="receipt" hidden><span>✦</span><strong>CARTA ENVIADA!</strong><p id="reply"></p></div>
+        </div>
         <div class="post-nav">
           <button type="button" class="small secondary" id="prev" aria-label="Carta anterior">‹</button>
           <div id="dots" aria-label="Cartes disponibles"></div>
           <button type="button" class="small secondary" id="next" aria-label="Carta següent">›</button>
         </div>
       </div>
-      <div class="seal" id="receipt" hidden aria-live="polite"><span>✦</span><strong>CARTA ENVIADA!</strong><p id="reply"></p></div>
     </aside>
     <section class="letter" aria-label="La teva carta">
       <div class="letter-head">

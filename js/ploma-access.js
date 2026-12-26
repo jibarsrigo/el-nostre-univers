@@ -7,7 +7,7 @@
   const entryId = 'nostre-ploma-entry';
   const activities = {
     ploma: {title:'LA PLOMA MÀGICA', url:'ploma-magica/index.html?v=ploma01-nav01r2-llengua01', root:'ploma', ready:'plomaReady', focus:'enter', exit:'nostre-ploma-close'},
-    correu: {title:'EL CORREU DEL BOSC', url:'correu-bosc/index.html?v=correu01', root:'correu', ready:'correuReady', focus:'back', exit:'nostre-correu-close'}
+    correu: {title:'EL CORREU DEL BOSC', url:'correu-bosc/index.html?v=correu02', root:'correu', ready:'correuReady', focus:'back', exit:'nostre-correu-close'}
   };
   function disposeFrame(s) {
     clearTimeout(s.timer); s.timer = null;
