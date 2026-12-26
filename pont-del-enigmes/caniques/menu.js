@@ -9,7 +9,9 @@ const names=[
  'LA PLUJA DE PÈTALS','LA NÒRIA DE VIDRE','ELS CAMINS CREUATS',
  'PRIMER, EL TELÓ!','LA GRAN CARAMBOLA','EL TEATRE DEL PONT',
  'EL CORREU DEL BOSC','LA FIRA DEL RIU','EL JARDÍ DE LES ALES',
- 'EL TREN DELS NÚVOLS','LA COVA DELS CRISTALLS','LA FESTA DEL PONT'
+ 'EL TREN DELS NÚVOLS','LA COVA DELS CRISTALLS','LA FESTA DEL PONT',
+ 'L’ILLA DEL TRESOR','LA PASTISSERIA DEL BOSC','EL PALAU DE CORALL',
+ 'ELS GLOBUS DE COLORS','EL TALLER DE LA NEU','EL BALL DE LES LLUERNES'
 ];
 let bridge=null, current=null, lastCard=0, loader=0, cancelTrip, audio;
 try{ if(parent!==window)bridge=parent.document.getElementById('stage'); }catch{}
@@ -58,7 +60,7 @@ function connect(card,n){
   observer=new MutationObserver(capture);
   observer.observe(stage,{attributes:true,attributeFilter:['data-phase']});
  }else stage.addEventListener('pointerup',capture);
- if((n===12||n===18)&&win.pausaTeatre&&doc.getElementById('invent')){
+ if((n===12||n===18||n===24)&&win.pausaTeatre&&doc.getElementById('invent')){
   const button=doc.getElementById('invent');
   button.hidden=false;
   button.onclick=()=>{
@@ -103,10 +105,12 @@ if(pages){
   $('invent').hidden=false;
   $('invent').onclick=()=>{if(!current)workshop()};
  }
- // El tercer botó també es crea quan el navegador encara conserva l'HTML de dues pàgines.
- const third=$('more').cloneNode(false);
- third.id='third';third.textContent='3';third.setAttribute('aria-label','Pàgina 3');
- $('more').after(third);
+ // L'HTML anterior també té els dos primers botons.
+ for(const [id,n] of [['third',3],['fourth',4]]){
+  const btn=$('more').cloneNode(false);
+  btn.id=id;btn.textContent=n;btn.setAttribute('aria-label','Pàgina '+n);
+  $('next').before(btn);
+ }
  pages.querySelectorAll('.chapter').forEach((btn,i)=>btn.onclick=()=>chapter(i+1));
  $('prev').onclick=()=>chapter(Math.max(1,requested-1));
  $('next').onclick=()=>chapter(Math.min(total,requested+1));
@@ -143,11 +147,11 @@ function mount(path,title,tag=''){
 function open(i){
  if(current||i>=names.length)return;
  lastCard=i;
- mount(number(i),names[i],i===5?'&v=segona':i>=11?'&v=llargs1':'');
+ mount(number(i),names[i],i===5?'&v=segona':i>=17?'&v=gran1':i>=11?'&v=llargs1':'');
 }
 function workshop(){
  window.obreInvent={last:structuredClone(lastRun),theatre:!!theatre};
- mount('lliure','EL MEU CIRCUIT','&v=llargs1');
+ mount('lliure','EL MEU CIRCUIT','&v=gran1');
 }
 addEventListener('message',e=>{
  if(e.origin!==location.origin||!current||e.source!==current.contentWindow||e.data?.joc!=='caniques')return;

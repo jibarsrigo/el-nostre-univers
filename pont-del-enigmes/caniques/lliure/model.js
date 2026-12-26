@@ -7,7 +7,7 @@ const switches=[
 ];
 function layout(n,r){
  const bit=x=>x===0||x===1;
- if(!r||!Number.isInteger(n)||n<1||n>18)return null;
+ if(!r||!Number.isInteger(n)||n<1||n>24)return null;
  switch(n){
   case 1:return ['A','B'].includes(r.side)?{side:r.side}:null;
   case 2:return typeof r.fitted==='boolean'?{fitted:r.fitted}:null;
@@ -20,7 +20,7 @@ function layout(n,r){
   }
   case 6:return Array.isArray(r.fitted)&&r.fitted.length===2&&r.fitted.every(x=>typeof x==='boolean')?{fitted:[...r.fitted]}:null;
  }
- const keys=(n>12?'a b c d e f':switches[n-7]).split(' ');
+ const keys=n>18?[...'abcdefghijkl']:n>12?[...'abcdef']:switches[n-7].split(' ');
  if(!keys.every(k=>k.startsWith('acte')?Number.isInteger(r[k])&&r[k]>=0&&r[k]<=6:bit(r[k])))return null;
  return Object.fromEntries(keys.map(k=>[k,r[k]]));
 }
