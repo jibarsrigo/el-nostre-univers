@@ -1,0 +1,51 @@
+/* Escola d'encanteris · només dins l'activitat. */
+.cm-game .cm-content{position:relative;isolation:isolate}
+.cm-result.vr-on>:is(.cm-vector,.cm-reward-art,.cm-reward-burst,.pl11-stage){display:none}
+.cm-game .cm-result.vr-on{
+ background:linear-gradient(180deg,#100923aa,#241334a1 62%,#21132ab0 87%,#1d1034 88%),url(../imagenes/laboratori-fons.webp) center 55%/cover;
+}
+.cm-result .vr-scene,.vr-flight{
+ position:absolute;display:block;inset:0;width:100%;height:100%;pointer-events:none
+}
+.cm-result .vr-scene[hidden],.vr-flight[hidden],.vr-again[hidden]{display:none}
+.cm-game .cm-result .vr-scene{height:88%}
+.cm-game .cm-result.vr-on .cm-spell-elf{width:18%;height:36%;right:0;bottom:12%;z-index:3}
+.cm-game .cm-result.vr-on p{width:100%;font-size:clamp(12px,min(1.54vw,3vh),21px);line-height:1.04}
+.cm-game .cm-result.vr-on:before{
+ content:"";position:absolute;inset:0 0 12%;background:radial-gradient(ellipse at 42% 42%,#170e320d 10%,#1107216b);pointer-events:none
+}
+.cm-game .cm-result.vr-on[data-spell=llum].vr-hit:before{background:#ffbb492d}
+.cm-game .cm-result.vr-on[data-spell=patronum]:before{background:#08183d9c}
+.cm-content .vr-flight,.pl13-board .vr-flight{z-index:6}
+.cm-game .vr-again,.pl13-board .vr-again{
+ position:absolute;z-index:7;right:9px;top:9px;padding:6px;cursor:pointer;touch-action:manipulation;
+ color:#ffdf91;background:#291536ed;border:2px solid #e3b976;border-radius:50%;
+ width:clamp(42px,4vw,56px);aspect-ratio:1;box-shadow:0 2px 6px #14061982
+}
+.vr-again:active{scale:.93}
+.cm-result .vr-again svg,.pl13-board .vr-again svg{display:block;width:100%;height:100%}
+.cm-game .cm-panel.cm-paper{
+ background:radial-gradient(ellipse at 50% 46%,#fff5db 15%,#f7e4bf 67%,#ddb782);
+ box-shadow:inset 0 0 0 5px #f7deb0,inset 0 0 0 7px #c0995e78,0 6px 16px #10071e85
+}
+.cm-game .cm-paper h2{padding-top:5px}
+.cm-game .cm-content .cm-node.next{stroke:#5d247a;stroke-width:3}
+.cm-game .cm-content .cm-node.done{fill:#fff6c4;stroke:#aa6e21}
+.cm-game .cm-content .cm-node-emblem{filter:drop-shadow(0 1px 5px #f0ad3899)}
+.cm-game .cm-board:has(.vr-on.is-magic) [data-mode]:disabled{display:none}
+.pl13-board .stage:has(.vr-on) .trail{stroke:#ffffdb;filter:drop-shadow(0 0 3px #f9b425) drop-shadow(0 0 6px #ec984e)}
+@media(max-height:520px){
+ .cm-game .cm-actions:has([data-next-spell]) button{min-height:36px;font-size:clamp(11px,1.66vw,16px);padding:5px 12px}
+ .cm-game .cm-result.vr-on p{font-size:clamp(10px,1.44vw,14px)}
+}
+.cm-game .cm-result .vr-again{
+ display:flex;align-items:center;justify-content:center;gap:8px;
+ inset:auto 0 0;width:100%;height:12%;min-height:36px;aspect-ratio:auto;
+ border:0;border-top:1px solid #c79954;border-radius:0;padding:2px;
+ font-size:clamp(11px,min(1.54vw,3vh),21px);font-weight:900;background:#31194a
+}
+.cm-game .cm-result .vr-again[hidden]{display:none}
+.cm-game .cm-result .vr-again svg{height:80%;width:auto;aspect-ratio:1}
+.cm-game .cm-result.is-magic.vr-on p{visibility:hidden}
+.cm-game .cm-result .vr-again:active{scale:1;background:#5a3872}
+.cm-game .cm-result .vr-again:focus-visible{outline-offset:-4px}
