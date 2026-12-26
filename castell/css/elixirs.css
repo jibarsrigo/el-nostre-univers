@@ -1,0 +1,54 @@
+/* Lab only. Preserve the 16:9 art surface and native hit areas. */
+.cp-board .cp-hub-choice[data-cp-recipes],.cp-board .cp-hub-choice[data-cp-free]{
+ border:0;background:none;box-shadow:none;padding:0;justify-content:flex-end;
+}
+.cp-board .cp-hub-choice[data-cp-recipes]{left:28%;width:23%;height:34%}
+.cp-board .cp-hub-choice[data-cp-free]{top:31%;height:48%}
+.cp-hub-choice span,.cp-show-again span,.cp-brew-list{
+ display:flex;align-items:center;justify-content:center;white-space:nowrap;
+ padding:.74cqw 1.4cqw;border:2px solid #f1c47c;border-radius:4cqw;
+ background:linear-gradient(#533567,#26163f);box-shadow:0 3px 0 #673521,0 6px 12px #38122d77;
+ color:#fff0c2;font-size:clamp(12px,1.58cqw,22px);font-weight:900;line-height:1.15;
+}
+.cp-hub-pot{height:82%;filter:drop-shadow(0 6px 4px #56184766)}
+.cp-board .cp-hub-choice:active span,.cp-show-again:active span{
+ background:linear-gradient(#fff5c3,#f3bc61);color:#381946;text-shadow:none;
+}
+.cp-board .cp-recipe{background:radial-gradient(ellipse at 50% 40%,#735287bb,#29173df7 78%);border-color:#efc480}
+.cp-recipe .cp-found{text-shadow:0 0 9px #f78211,0 2px 3px #502534}
+.cp-board .cp-goal-item{border-radius:1.5cqw;padding:0 .45cqw;gap:2px}
+.cp-board .cp-goal-item.is-ready{background:#d9ecbd;color:#21533b;box-shadow:inset 0 0 0 1px #679268}
+.cp-board .cp-goal-item.is-ready:after{content:"✓";font-size:1.5cqw}
+.cp-board .cp-ingredient{background:linear-gradient(95deg,#51212f12,#350d2388);border-color:#ffdc9594}
+.cp-board .cp-ingredient:active{border-color:#fff1b7;box-shadow:inset 0 0 20px #ffc85288}
+.cp-board .cp-quantity{font-size:clamp(11px,1.46cqw,20px)}
+.cp-board .cp-tray-panel{left:28%;width:54%}
+.cp-board .cp-dose{width:clamp(34px,4.35cqw,50px);height:clamp(34px,4.35cqw,50px)}
+.cp-board .cp-stir-guide,.cp-board .cp-spoon{z-index:3}
+.cp-board .cp-goal,.cp-board .cp-tray-panel{z-index:3}
+.cp-board .cp-stir-guide{left:41%;top:10%;color:white;text-shadow:0 1px 5px #1c064a,0 1px 2px #1c064a}
+.cp-board .cp-mix-pot .cp-spoon{animation:cp-brew 1.95s ease-in-out both}
+@keyframes cp-brew{
+ 0%,100%{transform:translate(0,0) rotate(0)}
+ 18%,60%{transform:translate(-72%,-4%) rotate(-32deg)}
+ 38%,81%{transform:translate(2%,6%) rotate(9deg)}
+}
+.cp-elixirs{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.cp-lit :is(.cp-result-target,.cp-free-effects,.cp-sparks,.cp-ripples){display:none}
+.cp-show-again{
+ position:absolute;z-index:3;left:52%;width:41%;height:67%;top:20%;padding:0;
+ background:none;border:0;display:flex;align-items:flex-end;justify-content:center;
+ border-radius:2cqw;touch-action:manipulation;
+}
+.cp-show-again span{padding:.52cqw 1.4cqw;font-size:clamp(12px,1.42cqw,19px);min-height:36px}
+.cp-brew-list{position:absolute;left:4%;top:37%;padding:.85cqw 1.15cqw;gap:.45cqw;flex-direction:column;border-radius:1.5cqw}
+.cp-brew-list div{display:flex;align-items:center;gap:.65cqw}
+.cp-brew-list img{width:4cqw;height:4cqw;object-fit:contain}
+.cp-board[data-cp-phase=result] .cp-bg{filter:brightness(.63) saturate(.87)}
+.cp-board[data-cp-phase=result] .cp-reveal .cp-elf{left:23%}
+.cp-board[data-cp-phase=result] .cp-actions{left:14%;right:5%}
+.cp-board[data-cp-phase=result] .cp-cartela{font-size:clamp(14px,1.9cqw,25px)}
+@media(prefers-reduced-motion:reduce){
+ .cp-board .cp-mix-pot .cp-spoon,.cp-board .cp-spoon,.cp-board .cp-stir-guide{animation:none;transform:none}
+}
+.cp-board .cp-show-again[hidden]{display:none}
