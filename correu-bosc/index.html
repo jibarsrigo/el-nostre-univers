@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ca" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#30253b">
+<title>El correu del bosc · El nostre univers</title>
+<link rel="stylesheet" href="correu.css?v=correu01">
+<script defer src="../js/pantalla-recupera.js?v=pantalla-recupera01"></script>
+<script defer src="../ploma-magica/ploma-data.js?v=ploma01-llengua01"></script>
+<script defer src="correu-data.js?v=correu01"></script>
+<script defer src="correu.js?v=correu01"></script>
+</head>
+<body>
+<main id="correu" aria-label="El correu del bosc">
+  <header class="top">
+    <button id="back" class="secondary" type="button">‹ TORNAR</button>
+    <h1>EL CORREU DEL BOSC</h1>
+    <button id="album" class="secondary" type="button" aria-label="Cartes enviades">✉ <span>ÀLBUM</span><span id="count" class="count">0</span></button>
+  </header>
+  <nav class="tabs" aria-label="Tria què vols escriure">
+    <button type="button" data-kind="words">PARAULES</button>
+    <button type="button" data-kind="messages">MISSATGES</button>
+    <button type="button" data-kind="free">CARTA LLIURE</button>
+  </nav>
+  <div class="workspace">
+    <aside class="post-office">
+      <div class="picture" id="picture"><img id="carter" src="carter.webp" alt="Un conill negre amb una carta, vora la bústia del bosc" draggable="false"><span id="mail-glow" aria-hidden="true"></span></div>
+      <div class="post-note" aria-live="polite">
+        <p id="recipient" class="recipient"></p>
+        <p id="prompt"></p>
+        <div class="post-nav">
+          <button type="button" class="small secondary" id="prev" aria-label="Carta anterior">‹</button>
+          <div id="dots" aria-label="Cartes disponibles"></div>
+          <button type="button" class="small secondary" id="next" aria-label="Carta següent">›</button>
+        </div>
+      </div>
+      <div class="seal" id="receipt" hidden aria-live="polite"><span>✦</span><strong>CARTA ENVIADA!</strong><p id="reply"></p></div>
+    </aside>
+    <section class="letter" aria-label="La teva carta">
+      <div class="letter-head">
+        <div class="address"><span>PER A:</span> <strong id="address"></strong></div>
+        <button id="pen-only" class="pen-only" type="button" aria-pressed="false" title="Només llapis digital">✎ <span>NOMÉS LLAPIS</span></button>
+      </div>
+      <div class="sample" id="sample">
+        <div class="sample-controls"><span id="sample-label">MODEL</span><div class="sample-buttons"><button id="script-mode" type="button" title="Canvia de lletra" aria-label="Canvia de lletra" aria-pressed="false">A / a</button><button type="button" id="model-toggle" aria-pressed="true" aria-label="Mostra o amaga el model">AMAGA</button></div></div>
+        <div class="model" id="model"><span id="cap-model"></span><svg id="cursive-model" viewBox="0 0 760 145" hidden aria-label="Model de lletra lligada"></svg></div>
+      </div>
+      <div class="writing-area" id="writing-area">
+        <canvas id="ink" aria-label="Espai d'escriptura amb llapis"></canvas>
+        <div id="write-hint" class="write-hint">ESCRIU AQUÍ</div>
+        <span id="sent-seal" class="sent-seal" hidden>ENVIADA ✦</span>
+      </div>
+      <div class="tools">
+        <div class="ink-colors" aria-label="Color de la tinta">
+          <button class="swatch" data-color="0" type="button" aria-label="Tinta blava" style="--swatch:#294e69"></button>
+          <button class="swatch" data-color="1" type="button" aria-label="Tinta lila" style="--swatch:#795090"></button>
+          <button class="swatch" data-color="2" type="button" aria-label="Tinta verda" style="--swatch:#386c58"></button>
+        </div>
+        <button id="undo" type="button" class="tool" aria-label="Desfés el darrer traç" title="Desfés">↶</button>
+        <button id="clear" type="button" class="tool" aria-label="Esborra la carta" title="Esborra">↺</button>
+        <button id="send" type="button" class="primary" disabled>✉ ENVIAR</button>
+        <button id="again" type="button" class="primary" hidden>UNA ALTRA ›</button>
+      </div>
+      <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+  <section id="album-panel" class="album-panel" role="dialog" aria-modal="true" aria-labelledby="album-title" hidden>
+    <div class="album-box">
+      <header><h2 id="album-title">LES TEVES CARTES</h2><button id="album-close" class="secondary" type="button" aria-label="Tancar l'àlbum">✕</button></header>
+      <p id="album-empty">AQUÍ TROBARÀS LES CARTES QUE ENVIÏS.</p>
+      <div class="album-grid" id="album-grid"></div>
+    </div>
+  </section>
+  <div id="portrait" class="portrait" role="status" hidden>↻<br>POSA LA TAULETA EN HORITZONTAL</div>
+</main>
+</body>
+</html>

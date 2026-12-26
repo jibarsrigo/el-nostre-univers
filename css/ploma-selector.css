@@ -1,0 +1,27 @@
+/* Selector of handwriting activities: confined to the existing Ploma overlay. */
+#nostre-ploma-overlay{position:fixed;inset:0;z-index:2147483640;overflow:hidden;isolation:isolate}
+#nostre-ploma-overlay.ploma-in-game{background:#372545}
+#nostre-ploma-overlay .ploma-hub{position:absolute;inset:0;display:grid;place-items:center;padding:clamp(10px,2.4vh,24px);background:#1f15293b}
+#nostre-ploma-overlay [hidden]{display:none!important}
+#nostre-ploma-overlay .ploma-hub-panel{position:relative;width:min(760px,88vw);max-height:95%;padding:clamp(12px,2.3vh,24px);border:2px solid #dcb875;border-radius:22px;background:rgba(59,38,78,.58);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 12px 35px #180f23a0;color:#ffedc7;font-family:Trebuchet MS,Arial,sans-serif;display:flex;flex-direction:column;align-items:center;gap:clamp(7px,1.3vh,13px)}
+#nostre-ploma-overlay .ploma-hub-panel header{text-align:center;padding:0 46px;line-height:1.04}
+#nostre-ploma-overlay .ploma-hub-panel header p{font-size:clamp(11px,1.2vw,15px);font-weight:900;letter-spacing:.13em;color:#e9c989;margin:0 0 7px}
+#nostre-ploma-overlay .ploma-hub-panel h2{font-size:clamp(25px,3.8vw,40px);margin:0;color:#ffedc5;text-shadow:0 2px 6px #211529;letter-spacing:.04em}
+#nostre-ploma-overlay .ploma-x{width:44px;height:44px;min-width:44px;min-height:44px;position:absolute;top:7px;right:7px;background:transparent;border:0;border-radius:50%;font:800 21px/1 Trebuchet MS,Arial,sans-serif;color:#f8d78e;display:grid;place-items:center;cursor:pointer}
+#nostre-ploma-overlay .ploma-x::before{content:'';position:absolute;inset:5px;border:2px solid #e6c27b;border-radius:50%;pointer-events:none}
+#nostre-ploma-overlay .ploma-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,23px);width:100%}
+#nostre-ploma-overlay .ploma-card{padding:0;min-width:0;display:flex;flex-direction:column;border:2px solid #d5af6d;border-radius:15px;overflow:hidden;background:linear-gradient(#fff0cc,#e5c899);color:#4b3441;font-family:Trebuchet MS,Arial,sans-serif;box-shadow:0 5px 12px #23172b9c;cursor:pointer;touch-action:manipulation}
+#nostre-ploma-overlay .ploma-card img{width:100%;height:clamp(115px,30vh,250px);object-fit:cover;display:block;pointer-events:none;border-bottom:1px solid #ba8c50}
+#nostre-ploma-overlay .ploma-card:first-child img{object-position:center 55%}
+#nostre-ploma-overlay .ploma-card strong{font-size:clamp(16px,2.3vw,24px);line-height:1.08;display:block;padding:10px 7px 4px;white-space:normal}
+#nostre-ploma-overlay .ploma-card small{font-weight:800;font-size:clamp(11px,1.5vw,16px);padding:3px 7px 11px;white-space:normal;color:#79533f}
+#nostre-ploma-overlay .ploma-guide{display:flex;align-items:center;justify-content:center;gap:8px;max-width:100%;min-height:0}
+#nostre-ploma-overlay .ploma-guide img{height:clamp(45px,9vh,78px);width:auto;object-fit:contain;filter:drop-shadow(0 3px 4px #160c1b65)}
+#nostre-ploma-overlay .ploma-guide p{margin:0;padding:9px 14px;border:1px solid #cfa86e;border-radius:12px;background:#fff0d0;color:#4b3546;font-size:clamp(14px,1.7vw,19px);font-weight:800;text-align:center}
+#nostre-ploma-overlay button:focus-visible{outline:3px solid #fff4ad;outline-offset:3px}
+#nostre-ploma-overlay .ploma-loading{position:absolute;inset:0;text-align:center;padding:20vh 20px 20px;color:#ffe9af}
+#nostre-ploma-overlay .ploma-loading p{font-weight:900;font-size:clamp(20px,4vw,36px)}
+@media(max-height:500px) and (orientation:landscape){#nostre-ploma-overlay .ploma-hub-panel{padding:10px;gap:6px}#nostre-ploma-overlay .ploma-card img{height:27vh}#nostre-ploma-overlay .ploma-card strong{padding:6px}#nostre-ploma-overlay .ploma-card small{padding:2px 5px 7px}}
+@media(orientation:portrait){#nostre-ploma-overlay .ploma-hub-panel{width:95vw;padding:12px}#nostre-ploma-overlay .ploma-card img{height:23vh}#nostre-ploma-overlay .ploma-hub-panel header{padding:0 32px}}
+/* Hide only the inert room's controls while the selector is present; keep its art geometry. */
+body:has(#nostre-ploma-overlay) #app .world > :is(.topbar,.footer){visibility:hidden}
