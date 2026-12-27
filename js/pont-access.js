@@ -226,7 +226,7 @@
           font:900 clamp(14px,1.5vw,20px) Georgia,serif;color:#fff4d7;min-height:46px;min-width:94px;
           border:0;background:transparent;border-image:url("pont-del-enigmes/assets/ui-boto-lila.webp") 0 138 fill / 0 34px;
           filter:drop-shadow(0 3px 3px #24183266);text-shadow:0 2px 1px #47204a;cursor:pointer}
-        #pont-entrada .so,#pont-entrada .bota{left:auto;right:2%}
+        #pont-entrada .bota{left:auto;right:2%}
         #pont-entrada .bota,#pont-entrada output{top:auto;bottom:4%;border:2px solid #d59b41;border-radius:26px;
           background:#fff1cf;color:#502f1d;text-shadow:none}
         #pont-entrada output{left:50%;transform:translateX(-50%);line-height:42px;pointer-events:none}
@@ -235,12 +235,11 @@
       </style>
       <img src="imagenes/mapa.webp" alt="">
       <video playsinline disablepictureinpicture preload="none"></video>
-      <button type="button" class="tornar">TORNAR</button>
-      <button type="button" class="so"></button>
+      <button type="button" class="tornar" hidden>TORNAR</button>
       <button type="button" class="bota">BOTA »</button>
       <output hidden>UN MOMENT…</output>`;
     const film = screen.querySelector('video');
-    const sound = screen.querySelector('.so');
+    screen.tabIndex = -1;
     const skip = screen.querySelector('.bota');
     const back = screen.querySelector('.tornar');
     const note = screen.querySelector('output');
@@ -251,7 +250,11 @@
     function clearWait() {
       clearTimeout(waiting);
       clearTimeout(limit);
-      note.hidden = true;
+      note.hidden = back.hidden = true;
+    }
+    function showWait() {
+      // TORNAR només si la càrrega s'allarga, mai damunt la pel·lícula.
+      waiting = setTimeout(() => { note.hidden = back.hidden = false; }, 1200);
     }
     function dispose() {
       life.abort();
@@ -282,7 +285,6 @@
       if (!active()) return;
       clearWait();
       screen.style.opacity = '0';
-      back.disabled = true;
       reveal = setTimeout(handover, reduce.matches ? 0 : 440);
     }
     el.addEventListener('load', () => {
@@ -322,9 +324,9 @@
       el._pontSilent = film.muted;
       film.pause();
       clearWait();
-      sound.hidden = skip.hidden = true;
-      back.focus({ preventScroll: true });
-      waiting = setTimeout(() => { note.hidden = false; }, 1200);
+      skip.hidden = true;
+      screen.focus({ preventScroll: true });
+      showWait();
       limit = setTimeout(cancel, LOAD_TIMEOUT_MS);
       document.body.insertBefore(el, screen);
     }
@@ -340,14 +342,12 @@
     function stalled() {
       if (loading || !active() || document.hidden) return;
       clearWait();
-      waiting = setTimeout(() => { note.hidden = false; }, 1200);
+      showWait();
       watchProgress();
     }
     function mute(on) {
       film.muted = on;
       blendRiver();
-      sound.setAttribute('aria-pressed', String(!on));
-      sound.textContent = on ? 'SO NO' : 'SO SÍ';
     }
     async function play() {
       if (!active() || loading || document.hidden) return;
@@ -373,7 +373,10 @@
     window.addEventListener('blur', () => pressed.clear(), opts);
     back.addEventListener('click', cancel, opts);
     skip.addEventListener('click', enter, opts);
-    sound.addEventListener('click', () => mute(!film.muted), opts);
+    // Si el navegador ha exigit silenci, un toc al dibuix recupera el so.
+    screen.addEventListener('click', e => {
+      if (e.target === screen && film.muted && !loading) mute(false);
+    }, opts);
     screen.addEventListener('keydown', e => { if (e.key === 'Escape') cancel(); }, opts);
     window.addEventListener('pagehide', cancel, opts);
     document.addEventListener('visibilitychange', () => {
