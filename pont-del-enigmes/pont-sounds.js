@@ -10,10 +10,13 @@
   };
   const VOL = 0.48;
   const cache = new Map();
-  const river = new Audio('../audio/mapa-expedicions/aigua-continu.mp3');
-  river.preload = 'none';
-  river.loop = true;
-  river.volume = 0.018;
+  const host = window.frameElement;
+  const river = host?._pontRiver || new Audio('../audio/mapa-expedicions/aigua-continu.mp3');
+  if (!host?._pontRiver) {
+    river.preload = 'none';
+    river.loop = true;
+    river.volume = 0.018;
+  }
   let pageActive = true;
   let lastCrankPlay = 0;
 
@@ -52,9 +55,15 @@
   }
 
   function hookAmbient() {
-    document.getElementById('sound')?.addEventListener('click', syncRiver);
+    const button = document.getElementById('sound');
+    if (host?._pontSilent) {
+      host._pontSilent = false;
+      if (soundOn()) button?.click();
+    }
+    button?.addEventListener('click', syncRiver);
     document.addEventListener('click', syncRiver, true);
     syncRiver();
+    if (host?._pontRiver) host._pontRiverReady = true;
 
     const layerMap = [
       ['ducks-layer', 'ducks'],

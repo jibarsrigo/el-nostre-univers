@@ -175,6 +175,7 @@
     disposeMusic();
     frame = null;
     el._pontDispose?.();
+    el._pontRiver?.pause();
     el.remove();
     releaseMapUi();
     restoreHostMusic();
@@ -191,7 +192,12 @@
     const el = document.createElement('iframe');
     frame = el;
     el.title = 'EL PONT DELS ENIGMES';
-    el.src = 'pont-del-enigmes/pont01c.html?host=1&v=fix02-musica01-nav01r2-lot04r2';
+    el.src = 'pont-del-enigmes/pont01c.html?host=1&v=fix02-musica01-nav01r2-lot04r2-so01';
+    // El mateix riu acompanya el darrer fos i continua dins el pont.
+    const river = new Audio('audio/mapa-expedicions/aigua-continu.mp3');
+    river.loop = true;
+    river.volume = 0.18;
+    el._pontRiver = river;
     el.setAttribute('allow', 'fullscreen; autoplay');
     el.style.cssText =
       'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2147483639;background:#241832;';
@@ -288,16 +294,32 @@
           cancel();
           return;
         }
+        // Si falta el controlador del pont, no hi deixem un riu sense control.
+        if (!el._pontRiverReady) {
+          river.pause();
+          const button = doc.getElementById('sound');
+          if (el._pontSilent && button?.getAttribute('aria-pressed') === 'true') button.click();
+          el._pontSilent = false;
+        }
         requestAnimationFrame(ready);
       }
       musicOnFrameLoad(el);
     });
     el.addEventListener('error', () => { if (frame === el) close(); });
 
-    // El riu comença a sonar en crear el document. Carregam el marc només en arribar.
+    // En obrir el marc, pont-sounds es fa càrrec del riu i del botó de so.
+    function blendRiver() {
+      if (!active() || loading) return;
+      if (film.muted || document.hidden || film.currentTime < 23.3) {
+        river.pause();
+      } else if (river.paused && !film.paused) {
+        river.play().catch(() => {});
+      }
+    }
     function enter() {
       if (!active() || loading) return;
       loading = true;
+      el._pontSilent = film.muted;
       film.pause();
       clearWait();
       sound.hidden = skip.hidden = true;
@@ -323,6 +345,7 @@
     }
     function mute(on) {
       film.muted = on;
+      blendRiver();
       sound.setAttribute('aria-pressed', String(!on));
       sound.textContent = on ? 'SO NO' : 'SO SÍ';
     }
@@ -355,12 +378,14 @@
     window.addEventListener('pagehide', cancel, opts);
     document.addEventListener('visibilitychange', () => {
       pressed.clear();
+      if (document.hidden) river.pause();
       if (loading) return;
       if (document.hidden) {
         clearWait();
         film.pause();
       } else play();
     }, opts);
+    film.addEventListener('timeupdate', blendRiver, opts);
     film.addEventListener('ended', enter, opts);
     film.addEventListener('error', enter, opts);
     film.addEventListener('waiting', stalled, opts);
@@ -380,10 +405,10 @@
     document.body.append(screen);
     if (reduce.matches) { enter(); return; }
     reduce.addEventListener('change', e => { if (e.matches) enter(); }, opts);
-    const music = hostMusicEl();
-    mute(!!music && (music.muted || !music.volume || (!hostMusicWasPlaying && !music.ended && music.currentTime > 0)));
+    // Aturar la cançó del mapa no silencia la pel·lícula.
+    mute(false);
     skip.focus({ preventScroll: true });
-    film.src = new URL('despertar-01.mp4', towerRoot).href;
+    film.src = new URL('despertar-01.mp4?v=dawn01', towerRoot).href;
     play();
   }
 
