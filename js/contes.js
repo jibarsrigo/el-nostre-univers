@@ -333,11 +333,68 @@ function renderContes(){
 }
 const hotspotContesPrev=hotspot;
 hotspot=function(id){if(state.place==='library'&&id==='contes')return openShelf();if(state.place==='contes'&&id)return openBook(id);return hotspotContesPrev(id)};
+
+let soparIntro=null;
+function startSoparIntro(){
+ if(soparIntro||matchMedia('(prefers-reduced-motion: reduce)').matches||document.hidden)return;
+ const room=app.querySelector('.conte-room');
+ if(!room)return;
+ const film=document.createElement('video');
+ film.src='videos/contes/sopar-intro.mp4';
+ film.playsInline=true;film.preload='auto';film.disablePictureInPicture=true;
+ film.setAttribute('disableremoteplayback','');
+ const overlay=document.createElement('button');
+ overlay.type='button';overlay.className='sopar-intro';overlay.setAttribute('aria-label','Salta el vídeo i obre el conte');
+ overlay.append(film);
+ const music=document.getElementById('music');
+ const wasPlaying=!!music&&!music.paused&&!music.ended;
+ film.muted=!!music?.muted||music?.volume===0||(typeof mapNatureOn!=='undefined'&&!mapNatureOn);
+ film.volume=music?.volume??1;
+ if(wasPlaying)music.pause();
+ const oldInert=room.inert;
+ room.inert=true;
+ const listeners=new AbortController(),opts={signal:listeners.signal};
+ let closing=false,timeout=0,fade=0,observer;
+ const restore=()=>{
+  if(soparIntro!==restore)return;
+  soparIntro=null;listeners.abort();observer?.disconnect();
+  clearTimeout(timeout);clearTimeout(fade);film.pause();film.removeAttribute('src');film.load();
+  overlay.remove();room.inert=oldInert;
+  if(wasPlaying&&!document.hidden)music.play().catch(()=>{});
+ };
+ const finish=()=>{
+  if(closing)return;
+  closing=true;clearTimeout(timeout);film.pause();
+  overlay.classList.add('sopar-intro-ending');fade=setTimeout(restore,350);
+ };
+ soparIntro=restore;
+ overlay.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();finish()},opts);
+ film.addEventListener('ended',finish,opts);
+ film.addEventListener('error',finish,opts);
+ film.addEventListener('playing',()=>{clearTimeout(timeout);timeout=setTimeout(finish,14000)},opts);
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'||e.key==='Backspace'){e.preventDefault();e.stopImmediatePropagation();restore();action('contes-shelf')}
+  else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();e.stopImmediatePropagation()}
+ },{capture:true,signal:listeners.signal});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)restore()},opts);
+ window.addEventListener('pagehide',restore,opts);
+ app.append(overlay);
+ observer=new MutationObserver(()=>{if(!overlay.isConnected||state.place!=='lector'||conteId!=='sopar')restore()});
+ observer.observe(app,{childList:true});
+ overlay.focus({preventScroll:true});
+ timeout=setTimeout(finish,5000);
+ film.play().catch(error=>{
+  if(closing||soparIntro!==restore)return;
+  if(error.name==='NotAllowedError'&&!film.muted){film.muted=true;film.play().catch(finish)}
+  else finish();
+ });
+}
+
 const actionContesPrev=action;
 action=function(id){
  if(id==='contes-library'){leaveShelf();return}
  if(id==='contes-shelf'||id==='contes-close'){pipaObert=false;soparObert=false;boscObert=false;boiraObert=false;trocObert=false;nusObert=false;brunaObert=false;backToShelf();return}
- if(id==='contes-open'){if(conteId==='sopar')soparObert=true;else if(conteId==='bosc')boscObert=true;else if(conteId==='boira')boiraObert=true;else if(conteId==='troc')trocObert=true;else if(conteId==='nus')nusObert=true;else if(conteId==='bruna')brunaObert=true;else pipaObert=true;contePage=window.VeusContes?.firstPage(conteId)??0;conteMotion='forward';render();return}
+ if(id==='contes-open'){const soparFirst=conteId==='sopar'&&!soparObert;if(conteId==='sopar')soparObert=true;else if(conteId==='bosc')boscObert=true;else if(conteId==='boira')boiraObert=true;else if(conteId==='troc')trocObert=true;else if(conteId==='nus')nusObert=true;else if(conteId==='bruna')brunaObert=true;else pipaObert=true;contePage=window.VeusContes?.firstPage(conteId)??0;conteMotion='forward';render();if(soparFirst)startSoparIntro();return}
  if(id==='contes-prev'){turnPage(-1);return}
  if(id==='contes-next'){turnPage(1);return}
  if(id==='contes-flap'){const page=SOPAR_PAGINES[contePage];if(conteId!=='sopar'||!page||!page.solapa)return;solapaOberta=!solapaOberta;conteMotion='';render();return}
