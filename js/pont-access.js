@@ -27,7 +27,7 @@
     }
     const music = hostMusicEl();
     hostMusicWasPlaying = null;
-    if (!music || typeof music.play !== 'function') return;
+    if (document.hidden || !music || typeof music.play !== 'function') return;
     const pending = music.play();
     if (pending && typeof pending.catch === 'function') pending.catch(() => {});
   }
@@ -174,43 +174,217 @@
     const el = frame;
     disposeMusic();
     frame = null;
-  const sess = el._pontLoad;
-    if (sess?.timer) clearTimeout(sess.timer);
+    el._pontDispose?.();
     el.remove();
     releaseMapUi();
     restoreHostMusic();
   }
 
+  // Una visita al pont. El vídeo pertany al mapa, no a les navegacions de la torre.
   function open(focusTarget) {
     if (frame) return;
-    pauseHostMusic();
     previousFocus = focusTarget || null;
     previousInert = app.inert;
+    app.inert = true;
+    pauseHostMusic();
+
     const el = document.createElement('iframe');
+    frame = el;
     el.title = 'EL PONT DELS ENIGMES';
     el.src = 'pont-del-enigmes/pont01c.html?host=1&v=fix02-musica01-nav01r2-lot04r2';
-    el.setAttribute('allowfullscreen', '');
     el.setAttribute('allow', 'fullscreen; autoplay');
     el.style.cssText =
       'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2147483639;background:#241832;';
-    const sess = { timer: null, cancelled: false };
-    el._pontLoad = sess;
-    sess.timer = setTimeout(() => {
-      if (!frame) return;
-      close();
-    }, LOAD_TIMEOUT_MS);
+    el.inert = true;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const life = new AbortController();
+    const opts = { signal: life.signal };
+    const screen = document.createElement('section');
+    screen.id = 'pont-entrada';
+    screen.setAttribute('aria-label', 'EL DESPERTAR DEL PONT');
+    screen.innerHTML = `
+      <style>
+        #pont-entrada{position:fixed;inset:0;z-index:2147483640;background:#241832;overflow:hidden;
+          display:flex;flex-direction:column;align-items:center;box-sizing:border-box;padding:0 4px 4px;
+          touch-action:manipulation;user-select:none;transition:opacity .42s ease-in-out}
+        #pont-entrada video,#pont-entrada img{position:absolute;inset:0;margin:auto;width:100%;height:100%;
+          object-fit:contain;pointer-events:none}
+        #pont-entrada img{transform-origin:56.2% 65.2%;animation:pont-apropa .95s ease-out both;transition:opacity .4s}
+        @keyframes pont-apropa{to{transform:scale(1.6)}}
+        /* Mateix espai que l'SVG del pont, amb la franja de peu reservada. */
+        #pont-entrada video{position:relative;flex:1;min-height:0;max-width:1672px;
+          opacity:0;background:#241832;transition:opacity .4s}
+        #pont-entrada::after{content:' ';visibility:hidden;box-sizing:border-box;min-height:22px;
+          font:clamp(10px,1.4vw,16px) system-ui,sans-serif;padding:2px 6px}
+        #pont-entrada button,#pont-entrada output{position:absolute;top:2%;left:2%;padding:0 20px;
+          font:900 clamp(14px,1.5vw,20px) Georgia,serif;color:#fff4d7;min-height:46px;min-width:94px;
+          border:0;background:transparent;border-image:url("pont-del-enigmes/assets/ui-boto-lila.webp") 0 138 fill / 0 34px;
+          filter:drop-shadow(0 3px 3px #24183266);text-shadow:0 2px 1px #47204a;cursor:pointer}
+        #pont-entrada .so,#pont-entrada .bota{left:auto;right:2%}
+        #pont-entrada .bota,#pont-entrada output{top:auto;bottom:4%;border:2px solid #d59b41;border-radius:26px;
+          background:#fff1cf;color:#502f1d;text-shadow:none}
+        #pont-entrada output{left:50%;transform:translateX(-50%);line-height:42px;pointer-events:none}
+        #pont-entrada button:focus-visible{outline:3px solid #ffe4a8;outline-offset:3px}
+        @media(prefers-reduced-motion:reduce){#pont-entrada,#pont-entrada img{animation:none;transition:none}}
+      </style>
+      <img src="imagenes/mapa.webp" alt="">
+      <video playsinline disablepictureinpicture preload="none"></video>
+      <button type="button" class="tornar">TORNAR</button>
+      <button type="button" class="so"></button>
+      <button type="button" class="bota">BOTA »</button>
+      <output hidden>UN MOMENT…</output>`;
+    const film = screen.querySelector('video');
+    const sound = screen.querySelector('.so');
+    const skip = screen.querySelector('.bota');
+    const back = screen.querySelector('.tornar');
+    const note = screen.querySelector('output');
+    const hint = document.createElement('link');
+    let waiting, limit, reveal, loading = false, firstLoad = true;
+    const pressed = new Set();
+    const active = () => frame === el && !life.signal.aborted;
+    function clearWait() {
+      clearTimeout(waiting);
+      clearTimeout(limit);
+      note.hidden = true;
+    }
+    function dispose() {
+      life.abort();
+      clearWait();
+      clearTimeout(reveal);
+      film.pause();
+      film.removeAttribute('src');
+      film.load();
+      hint.remove();
+      screen.remove();
+    }
+    el._pontDispose = dispose;
+    function cancel() {
+      if (active()) close();
+    }
+    function handover() {
+      if (!active()) return;
+      if (pressed.size) {
+        reveal = setTimeout(handover, 90);
+        return;
+      }
+      dispose();
+      el._pontDispose = null;
+      el.inert = false;
+      el.focus({ preventScroll: true });
+    }
+    function ready() {
+      if (!active()) return;
+      clearWait();
+      screen.style.opacity = '0';
+      back.disabled = true;
+      reveal = setTimeout(handover, reduce.matches ? 0 : 440);
+    }
     el.addEventListener('load', () => {
-      if (sess.timer) {
-        clearTimeout(sess.timer);
-        sess.timer = null;
+      if (frame !== el) return;
+      if (firstLoad) {
+        firstLoad = false;
+        const doc = el.contentDocument;
+        if (!doc?.getElementById('stage') || !doc.getElementById('pont-host-toolbar')) {
+          cancel();
+          return;
+        }
+        requestAnimationFrame(ready);
       }
       musicOnFrameLoad(el);
     });
-    el.addEventListener('error', () => close());
-    frame = el;
-    app.inert = true;
-    document.body.append(el);
-    el.focus();
+    el.addEventListener('error', () => { if (frame === el) close(); });
+
+    // El riu comença a sonar en crear el document. Carregam el marc només en arribar.
+    function enter() {
+      if (!active() || loading) return;
+      loading = true;
+      film.pause();
+      clearWait();
+      sound.hidden = skip.hidden = true;
+      back.focus({ preventScroll: true });
+      waiting = setTimeout(() => { note.hidden = false; }, 1200);
+      limit = setTimeout(cancel, LOAD_TIMEOUT_MS);
+      document.body.insertBefore(el, screen);
+    }
+    function watchProgress() {
+      const t = film.currentTime;
+      clearTimeout(limit);
+      limit = setTimeout(() => {
+        if (!active() || loading || document.hidden) return;
+        if (film.currentTime > t) watchProgress();
+        else enter();
+      }, 8000);
+    }
+    function stalled() {
+      if (loading || !active() || document.hidden) return;
+      clearWait();
+      waiting = setTimeout(() => { note.hidden = false; }, 1200);
+      watchProgress();
+    }
+    function mute(on) {
+      film.muted = on;
+      sound.setAttribute('aria-pressed', String(!on));
+      sound.textContent = on ? 'SO NO' : 'SO SÍ';
+    }
+    async function play() {
+      if (!active() || loading || document.hidden) return;
+      stalled();
+      try {
+        await film.play();
+      } catch (error) {
+        if (!active() || loading || document.hidden) return;
+        if (error.name === 'NotAllowedError' && !film.muted) {
+          mute(true);
+          play();
+        } else enter();
+      }
+    }
+    // Un dit que encara toca la pel·lícula no ha d'activar el pont en aixecar-se.
+    screen.addEventListener('pointerdown', e => {
+      pressed.add(e.pointerId);
+      e.target.setPointerCapture(e.pointerId);
+    }, opts);
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+      screen.addEventListener(type, e => pressed.delete(e.pointerId), opts);
+    }
+    window.addEventListener('blur', () => pressed.clear(), opts);
+    back.addEventListener('click', cancel, opts);
+    skip.addEventListener('click', enter, opts);
+    sound.addEventListener('click', () => mute(!film.muted), opts);
+    screen.addEventListener('keydown', e => { if (e.key === 'Escape') cancel(); }, opts);
+    window.addEventListener('pagehide', cancel, opts);
+    document.addEventListener('visibilitychange', () => {
+      pressed.clear();
+      if (loading) return;
+      if (document.hidden) {
+        clearWait();
+        film.pause();
+      } else play();
+    }, opts);
+    film.addEventListener('ended', enter, opts);
+    film.addEventListener('error', enter, opts);
+    film.addEventListener('waiting', stalled, opts);
+    film.addEventListener('playing', () => {
+      if (loading || document.hidden) { film.pause(); return; }
+      clearWait();
+      watchProgress();
+      film.style.opacity = '1';
+      screen.querySelector('img').style.opacity = '0';
+      if (!hint.isConnected && !navigator.connection?.saveData) {
+        hint.rel = 'prefetch';
+        hint.as = 'document';
+        hint.href = el.src;
+        document.head.append(hint);
+      }
+    }, opts);
+    document.body.append(screen);
+    if (reduce.matches) { enter(); return; }
+    reduce.addEventListener('change', e => { if (e.matches) enter(); }, opts);
+    const music = hostMusicEl();
+    mute(!!music && (music.muted || !music.volume || (!hostMusicWasPlaying && !music.ended && music.currentTime > 0)));
+    skip.focus({ preventScroll: true });
+    film.src = new URL('despertar-01.mp4', towerRoot).href;
+    play();
   }
 
   function hookGo() {
@@ -218,8 +392,7 @@
     const legacy = go;
     globalThis.go = function pontGo(id) {
       if (id === 'bridge') {
-        state.previous = state.place;
-        state.history.push(state.place);
+        if (frame) return;
         const btn = app.querySelector('[data-hotspot="bridge"]');
         open(btn || undefined);
         return;
