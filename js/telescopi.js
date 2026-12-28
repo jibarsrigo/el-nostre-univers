@@ -78,7 +78,12 @@ const telJourneyAudio = (() => {
   }
   document.addEventListener('visibilitychange', () => { if (document.hidden) leave(false); });
   window.addEventListener('pagehide', () => leave(false));
-  return Object.freeze({ start, portal, reveal, finish, leave, sync });
+  function time() {
+    const a = session?.audio;
+    if (!a || a.error || a.ended || a.muted || a.volume === 0) return null;
+    return a.currentTime;
+  }
+  return Object.freeze({ start, portal, reveal, finish, leave, sync, time });
 })();
 // TEL8: durations include the last staggered particle/wave.
 const TEL8_FX_MS = Object.freeze({ rosset: 6800, rings: 4800, comet: 5000, radio: 3600, motor: 3200 });
@@ -143,6 +148,7 @@ function telEnabled() {
 }
 
 function telResetSession() {
+  telFlight14.stop();
   telJourneyAudio.leave();
   tel.phase = 'prep';
   tel.index = 0;
@@ -917,11 +923,13 @@ function telBindPanelShield() {
 
 const telBindPrevious = bindExtras;
 bindExtras = function telBindExtras() {
+  telFlight14.sync();
   telJourneyAudio.sync();
   telBindPrevious();
   if (state.place !== 'telescope') return;
   telBindPanelShield();
   telBindArt(app);
+  telFlight14.bind();
   const opening = app.querySelector('.tel-opening');
   if (opening) telBindActions(opening, { onlyObserve: true });
   const wrap = app.querySelector('.tel-opening .tel-object-wrap');
@@ -996,12 +1004,6 @@ function telArrow(dir, label) {
   return `<button type="button" class="tel-arrow tel-${dir}" data-action="tel-${dir}" aria-label="${label}"${off}><svg viewBox="0 0 64 64" aria-hidden="true"><path class="tel9-arrow-mark" d="M27 8l5-3 5 3-5 3z M27 56l5-3 5 3-5 3z"/><path class="tel9-arrow-line" d="M24 18l16 14-16 14M12 32h27"/></svg></button>`;
 }
 
-const TEL9_JOURNEY = Object.freeze([
-  ['COMENÇA EL VIATGE!', 'Viatjam cap a les estrelles'],
-  ['TRAVESSAM UN MAR D’ESTRELLES!', 'Un camí de llum entre estrelles'],
-  ['JA HEM ARRIBAT! TOCA LA PORTA PER ENTRAR!', 'El castell entre els núvols'],
-]);
-
 // LA PORTA MÀGICA: original 1920 × 1080 artwork, one shared camera for art and touch.
 function telPortaHtml(src, alt) {
   const sparks = [[39,92],[128,79],[75,30],[111,44],[61,64],[89,113]].map(([x,y],i) =>
@@ -1009,27 +1011,189 @@ function telPortaHtml(src, alt) {
   return `<div class="tel-porta-flight"><div class="tel9-journey-castle tel-porta-approach"><div class="tel-porta-plane">${telArt(src, 'tel-porta-art', alt)}<button type="button" class="tel-porta-hit" data-action="tel-journey-enter" aria-label="ENTRA PER LA PORTA"><svg viewBox="0 0 170 145" aria-hidden="true"><path class="tel-porta-halo" d="M32 116V65Q32 27 86 13Q140 27 140 65V116"/><path class="tel-porta-outline" d="M32 116V65Q32 27 86 13Q140 27 140 65V116"/>${sparks}</svg></button></div></div></div><span class="tel-porta-wash" aria-hidden="true"></span>`;
 }
 
+// TEL-VIATGE14-01. The motor owns one timeline. Only the real door opens the portal.
+const telFlight14 = (() => {
+  const CLIP = 3.8, LAND = 11.8, END = 14;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = x => Math.max(0, Math.min(1, x));
+  const ease = x => { const p = clamp(x); return p * p * (3 - 2 * p); };
+  let flight = null;
+
+  function release(f) {
+    const v = f.video;
+    if (!v) return;
+    f.video = null;
+    v.removeAttribute('src');
+    v.pause();
+    v.load();
+    v.remove();
+  }
+
+  function stop() {
+    if (!flight) return;
+    cancelAnimationFrame(flight.raf);
+    release(flight);
+    flight = null;
+  }
+
+  function start() {
+    stop();
+    flight = { time: 0, last: performance.now(), stalled: 0, clock: true,
+      root: null, raf: 0, video: null, attempted: false, still: reduced.matches };
+  }
+
+  function active() {
+    return state.place === 'telescope' && tel.phase === 'journey' && tel.journeyOrigin === 'ship';
+  }
+
+  function sync() {
+    if (!active()) stop();
+  }
+
+  function bind() {
+    const f = flight;
+    if (!f || !active()) return;
+    const root = app.querySelector('.tel14');
+    if (!root || root === f.root) return;
+    cancelAnimationFrame(f.raf);
+    f.root = root;
+    f.film = root.querySelector('.tel14-film');
+    f.sky = root.querySelector('.tel14-sky');
+    f.ship = root.querySelector('.tel14-ship');
+    f.stars = root.querySelector('.tel14-stars');
+    f.lastFrame = root.querySelector('.tel14-last');
+    f.landing = root.querySelector('.tel-porta-flight');
+    if (!f.still && f.time < LAND) {
+      if (!f.video) {
+        const v = document.createElement('video');
+        v.muted = v.defaultMuted = v.playsInline = true;
+        v.disablePictureInPicture = true;
+        v.preload = 'auto';
+        v.src = 'videos/telescopi/viatge14.mp4';
+        f.video = v;
+      }
+      f.film.append(f.video);
+    }
+    tick(f);
+  }
+
+  // A pending play() or a short rebuffer is not a denial. Never count that
+  // wait as travelled time. After five seconds without progress, detach the
+  // soundtrack before continuing silently from the last displayed instant.
+  function elapsed(f) {
+    const now = performance.now();
+    const dt = (now - f.last) / 1000;
+    f.last = now;
+    if (f.clock) {
+      const audio = telJourneyAudio.time();
+      if (Number.isFinite(audio)) {
+        f.stalled = audio > f.time ? 0 : f.stalled + dt;
+        if (f.stalled < 5) return Math.max(f.time, audio);
+      }
+      telJourneyAudio.finish();
+      f.clock = false;
+      f.stalled = 0;
+    }
+    return f.time + dt;
+  }
+
+  function intro(f, t) {
+    const p = clamp(t / CLIP), u = f.still ? 0 : 1 - p;
+    f.sky.style.transform = `scale(${1 + u * .066}) translate(${-2.7*u}%,${.85*u}%)`;
+    f.ship.style.transform = `translate(${-1 + 13*u}%,${-5*u - 2*Math.sin(p*2*Math.PI)*u}%) rotate(${-3.7*u}deg) scale(${1 - .1*u})`;
+    f.stars.style.opacity = u === 0 ? 0 : 1 - ease((t - 3.1) / .56);
+    if (u) for (let i = 0; i < f.stars.children.length; i++) {
+      const s = f.stars.children[i];
+      s.style.opacity = .46 + .37*Math.sin(3*t + i*1.89);
+      s.style.transform = `translateX(${p*(34+12*(i%8))}px) scale(${i%4*.32+.32})`;
+    }
+  }
+
+  function movie(f, t) {
+    const v = f.video;
+    if (!f.attempted) intro(f, CLIP);
+    // Ignore clock quantisation. Freeze only the silent video while the MP3
+    // is stuck. On recovery correct accumulated drift before resuming.
+    if (v && f.stalled > .08) {
+      if (!v.paused) v.pause();
+      f.held = true;
+      return;
+    }
+    if (!f.attempted || f.held) {
+      f.attempted = true;
+      if (v && !v.error) {
+        try {
+          const offset = t - CLIP;
+          if (f.held && v.readyState && Math.abs(v.currentTime - offset) > .055) v.currentTime = offset;
+          f.held = false;
+          v.play()?.catch(() => {
+            if (flight === f && f.video === v && !f.held && v.paused) release(f);
+          });
+        } catch { release(f); }
+      }
+    }
+    if (v && (v.error || t - CLIP - v.currentTime > .32)) release(f);
+    if (f.video && v.readyState >= 2) v.style.opacity = ease((t - CLIP) / .085);
+    if (!f.video) f.lastFrame.style.opacity = ease((t - CLIP) / .6);
+  }
+
+  function tick(f) {
+    if (flight !== f || document.hidden) return;
+    if (!active() || !f.root.isConnected) return stop();
+    const t = f.time = elapsed(f);
+    if (t < CLIP) intro(f, t);
+    else if (t < LAND) movie(f, t);
+    else {
+      const p = f.still ? 1 : clamp((t - LAND) / (END - LAND));
+      f.landing.style.setProperty('--tel14-open', ease(p));
+      f.landing.style.setProperty('--tel14-delay', (-2.2*p) + 's');
+      f.landing.style.opacity = f.still ? 1 : ease((t - LAND) / .105);
+      if (t >= LAND + .11) { release(f); f.film.hidden = true; }
+      if (t >= END) {
+        tel.journeyStep = 2;
+        f.root.dataset.tel9Step = '2';
+        f.landing.style.cssText = '';
+        f.film.remove();
+        stop();
+        return;
+      }
+    }
+    f.raf = requestAnimationFrame(() => tick(f));
+  }
+
+  function suspend() {
+    const f = flight;
+    if (!f) return;
+    cancelAnimationFrame(f.raf);
+    if (f.time >= CLIP) f.lastFrame.style.opacity = 1;
+    f.still = true;
+    release(f);
+  }
+  function resume() {
+    if (!flight || document.hidden) return;
+    cancelAnimationFrame(flight.raf);
+    flight.last = performance.now();
+    tick(flight);
+  }
+  document.addEventListener('visibilitychange', () => document.hidden ? suspend() : resume());
+  window.addEventListener('pagehide', suspend);
+  window.addEventListener('pageshow', resume);
+  return { start, stop, sync, bind };
+})();
+
 function telJourneyScene() {
   const cfg = telCfg();
-  const step = tel.journeyStep;
-  const [copy, alt] = TEL9_JOURNEY[step];
-  // Deterministic decorative stars, no timers or automated narrative transitions.
-  const rays = Array.from({length: 28}, (_, i) => {
-    const a = i * 2.39996323;
-    const r = 76 + (i * 43 % 250);
-    const x = 500 + Math.cos(a) * r;
-    const y = 281 + Math.sin(a) * r * .65;
-    const x2 = 500 + Math.cos(a) * (r + 80 + i % 4 * 19);
-    const y2 = 281 + Math.sin(a) * (r + 80 + i % 4 * 19) * .65;
-    return `<path d="M${x.toFixed(1)} ${y.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}" style="--i:${i % 7}"/>`;
-  }).join('');
-  const sky = step === 2 ? telPortaHtml(cfg.castell.revealAsset, alt) : telArt(cfg.panorama, 'tel9-journey-sky', alt);
-  const launch = step === 0 && tel.journeyOrigin === 'ship' ? `<div class="tel10-launch" aria-hidden="true">${telArt(cfg.discovers.find(d=>d.id==='telescope_nau').asset,'tel10-launch-ship')}<svg class="tel10-launch-flame" viewBox="0 0 512 512"><defs><linearGradient id="tel10-flame"><stop stop-color="#e4faff"/><stop offset=".55" stop-color="#7be1ff"/><stop offset="1" stop-color="#8d8cff" stop-opacity="0"/></linearGradient></defs><path d="M405 240 Q455 193 551 192 Q512 242 413 267 Q437 246 405 240Z" fill="url(#tel10-flame)"/><path d="M418 241 Q466 213 518 208 Q474 249 418 253Z" fill="#e4faff"/></svg></div>` : '';
-  const fx = step < 2 ? `<div class="tel9-journey-tunnel" aria-hidden="true"><span></span><span></span><span></span></div><svg class="tel9-journey-rays" viewBox="0 0 1000 562" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${rays}</svg><span class="tel9-journey-star" aria-hidden="true">✦</span>` : '<span class="tel9-arrival-light" aria-hidden="true"></span>';
-  const caption = step === 2
-    ? `<p class="tel-caption tel9-journey-cta tel-porta-caption" role="status">${copy}</p>`
-    : `<button type="button" class="tel-caption tel9-journey-cta" data-action="tel-journey-next-${step}">${copy}<span aria-hidden="true">→</span></button>`;
-  return sceneFrame(`<div class="tel9-journey" data-tel9-step="${step}"><div class="tel9-journey-art tel9-journey-art--${step}">${sky}${fx}${launch}</div><div class="tel9-journey-bottom"><div class="tel9-journey-progress" aria-label="${step+1} de 3">${[0,1,2].map(i=>`<span class="${i===step?'is-current':''}">✦</span>`).join('')}</div>${caption}</div></div>`, 'torre');
+  const ship = cfg.discovers.find(d => d.id === 'telescope_nau').asset;
+  const stars = Array.from({length: 63}, (_, i) =>
+    `<i style="left:${i*37.706%109-7}%;top:${i*i*5.41%95+1}%"></i>`).join('');
+  const film = tel.journeyStep === 2 ? '' : `<div class="tel14-film" aria-hidden="true">
+    ${telArt(cfg.panorama, 'tel14-sky')}<div class="tel14-stars">${stars}</div>
+    ${telArt(ship, 'tel14-ship')}${telArt(cfg.castell.revealAsset, 'tel14-last')}
+  </div>`;
+  return sceneFrame(`<div class="tel9-journey tel14" data-tel9-step="${tel.journeyStep}">
+    <div class="tel9-journey-art">${film}${telPortaHtml(cfg.castell.revealAsset, 'El castell entre els núvols')}</div>
+    <div class="tel9-journey-bottom"><p class="tel-caption tel9-journey-cta tel-porta-caption" role="status">JA HEM ARRIBAT! TOCA LA PORTA PER ENTRAR!</p></div>
+  </div>`, 'torre');
 }
 
 function telStartJourney(origin) {
@@ -1041,18 +1205,15 @@ function telStartJourney(origin) {
   tel.phase = 'journey';
   tel.journeyStep = 0;
   tel.journeyTapAt = performance.now();
+  telFlight14.start();
   telJourneyAudio.start();
   render();
 }
 
 function telAdvanceJourney(id) {
   if (tel.phase !== 'journey' || tel.journeyOrigin !== 'ship' || performance.now() - tel.journeyTapAt < 420) return;
-  const step = tel.journeyStep;
-  if (step < 2 && id === `tel-journey-next-${step}`) {
-    tel.journeyStep += 1;
+  if (tel.journeyStep === 2 && id === 'tel-journey-enter' && !app.querySelector('.tel-porta-entering')) {
     tel.journeyTapAt = performance.now();
-    render();
-  } else if (step === 2 && id === 'tel-journey-enter') {
     if (typeof window.nostreOpenCastellFromTelescope === 'function') window.nostreOpenCastellFromTelescope();
     else notify('EL CASTELL ENCARA NO ESTÀ PREPARAT.');
   }
@@ -1087,6 +1248,7 @@ action = function(id) {
   if (id === 'telescope-go') return telEnter();
   if (state.place !== 'telescope' || !telEnabled()) return actionTel(id);
   if (id === 'home') {
+    telFlight14.stop();
     telJourneyAudio.leave();
     ++tel.entry;
     telCancelShift();
@@ -1095,8 +1257,9 @@ action = function(id) {
   }
   if (id === 'back' && tel.phase === 'journey') {
     telJourneyAudio.leave();
-    if (tel.journeyStep > 0) tel.journeyStep -= 1;
-    else { tel.phase = 'explore'; }
+    telFlight14.stop();
+    tel.journeyStep = 0;
+    tel.phase = 'explore';
     tel.journeyTapAt = performance.now();
     render();
     return;
