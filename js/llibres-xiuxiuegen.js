@@ -1698,7 +1698,75 @@ function lxBindHit(sel, handler) {
   });
 }
 
+// Accés autònom. El prestatge, la visita i els tres llibres romanen al mateix lloc.
+function lxPrestades(shelf) {
+  if (!shelf || shelf.querySelector('[data-lx-prestades]')) return;
+  const entry = document.createElement('button');
+  entry.type = 'button';
+  entry.className = 'pill';
+  entry.dataset.lxPrestades = '';
+  entry.textContent = 'LLETRES PRESTADES';
+  entry.setAttribute('aria-haspopup', 'dialog');
+  entry.style.cssText = 'position:absolute;z-index:7;right:10%;bottom:7%;min-height:46px;padding:5px 11px;white-space:normal;max-width:25%;font-size:clamp(14px,1.48vw,19px);line-height:1.1;touch-action:manipulation';
+  shelf.append(entry);
+  const caption = shelf.querySelector('.lx-cartela');
+  if (caption) {
+    const fit = () => {
+      if (!shelf.isConnected) { layout.disconnect(); return; }
+      const edge = (shelf.clientWidth - caption.offsetWidth) / 2;
+      entry.style.maxWidth = Math.max(0, edge - 16) + 'px';
+      entry.style.right = Math.max(6, Math.min(shelf.clientWidth * .11, edge - entry.offsetWidth - 14)) + 'px';
+      entry.style.bottom = 'calc(7% + ' + Math.max(0, (caption.offsetHeight - entry.offsetHeight) / 2) + 'px)';
+    };
+    const layout = new ResizeObserver(fit);
+    fit();
+    layout.observe(caption);
+    layout.observe(shelf);
+  }
+  const origin = location.protocol === 'file:' ? 'null' : location.origin;
+  let panel, frame, receive;
+  entry.onclick = () => {
+    if (panel?.open || !entry.isConnected) return;
+    const reopen = !!panel;
+    if (!panel) {
+      panel = document.createElement('dialog');
+      panel.setAttribute('aria-label', 'Lletres prestades');
+      panel.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;margin:0;border:0;overflow:hidden;background:#21152f';
+      const back = document.createElement('button');
+      back.type = 'button';
+      back.className = 'pill';
+      back.textContent = '← LLIBRES';
+      back.style.cssText = 'position:absolute;left:3%;top:3%;z-index:1';
+      back.onclick = () => panel.close();
+      frame = document.createElement('iframe');
+      frame.title = 'Lletres prestades';
+      frame.style.cssText = 'display:block;width:100%;height:100%;border:0';
+      frame.src = 'lletres-prestades/index.html#lx';
+      panel.append(back, frame);
+      shelf.append(panel);
+      receive = e => {
+        if (e.source !== frame.contentWindow || e.origin !== origin) return;
+        if (e.data === 'lx-prestades-ready') {
+          back.remove();
+          frame.focus();
+        } else if (e.data === 'lx-prestades-back') panel.close();
+      };
+      panel.onclose = () => {
+        window.removeEventListener('message', receive);
+        if (!document.hidden) lxShelfLifeResume();
+        if (entry.isConnected) entry.focus({ preventScroll: true });
+      };
+    }
+    lxShelfLifePause();
+    window.addEventListener('message', receive);
+    panel.showModal();
+    if (reopen) frame.contentWindow.postMessage('lx-prestades-open', origin === 'null' ? '*' : origin);
+    frame.focus();
+  };
+}
+
 function lxBindExtras() {
+  lxPrestades(app.querySelector('.lx-stage--shelf:not(.lx-stage--intro-ready)'));
   lxSyncCaptionPhase();
   lxScheduleIntro();
   lxShelfLifeSync();
