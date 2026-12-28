@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ca" translate="no">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="google" content="notranslate"><meta name="theme-color" content="#201432">
+<title>EL PONT TRENCAT · EL NOSTRE UNIVERS</title>
+<link rel="icon" href="data:,">
+<script defer src="../../js/pantalla-recupera.js?v=pantalla-recupera01"></script>
+<link rel="stylesheet" href="estil.css">
+<link rel="stylesheet" href="aprendre.css">
+<link rel="stylesheet" href="viatge.css">
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<symbol id="i-full" viewBox="0 0 48 48"><path d="M9 19V9h10M29 9h10v10M9 29v10h10M29 39h10V29"/></symbol>
+<symbol id="i-sound" viewBox="0 0 48 48"><path d="M6 17h8L25 8v32l-11-9H6z" fill="currentColor"/><path d="M32 17q6 7 0 14M38 10q11 14 0 28"/></symbol>
+<symbol id="i-mute" viewBox="0 0 48 48"><path d="M6 17h8L25 8v32l-11-9H6z" fill="currentColor"/><path d="M32 18l11 12M43 18L32 30"/></symbol>
+<symbol id="i-light" viewBox="0 0 48 48"><path d="M17 33v-5c-10-10-4-22 7-22s17 12 7 22v5M18 37h12M21 42h6"/><path d="M24 13v9" stroke-width="2"/></symbol>
+<symbol id="i-undo" viewBox="0 0 48 48"><path d="M18 8L5 20l13 11M6 20h21c12 0 15 6 15 18"/></symbol>
+<symbol id="i-folder" viewBox="0 0 48 48"><path d="M4 36V12Q4 8 8 8h13l6 7h13v6M4 38h35l5-17H10z"/></symbol>
+<symbol id="i-stop" viewBox="0 0 48 48"><rect x="10" y="10" width="28" height="28" rx="4" fill="currentColor"/></symbol>
+<symbol id="i-run" viewBox="0 0 48 48"><path d="M13 8v32l26-16z" fill="currentColor"/></symbol>
+<symbol id="i-retry" viewBox="0 0 48 48"><path d="M10 19a16 16 0 1 1 3 19M10 7v13h13"/></symbol>
+<symbol id="i-tick" viewBox="0 0 48 48"><path d="M8 24l12 12L40 12" stroke-width="7"/></symbol>
+<symbol id="i-close" viewBox="0 0 48 48"><path d="M11 11l26 26M11 37L37 11"/></symbol>
+<symbol id="i-water" viewBox="0 0 48 48"><path d="M4 32q5-6 10 0t10 0t10 0t10 0M4 41q5-6 10 0t10 0t10 0t10 0M24 4c-9 12-10 19 0 19S33 16 24 4z"/></symbol>
+<symbol id="i-edit" viewBox="0 0 48 48"><path d="M9 31L33 7q3-3 7 1t1 7L17 39 5 43zM27 13l8 8M9 31l8 8"/></symbol>
+<symbol id="i-bin" viewBox="0 0 48 48"><path d="M6 12h36M18 10V6h12v4M10 14l3 27h22l3-27M20 20v13M28 20v13"/></symbol>
+<symbol id="i-save" viewBox="0 0 48 48"><path d="M9 6h25l7 7v28H7V6zM16 7v12h15V7M15 40V27h18v13"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 48 48"><path d="M7 24h34M27 10l14 14-14 14"/></symbol>
+</defs></svg>
+<main id="frame" class="pont-ui-master" aria-label="El pont trencat">
+<section id="cover">
+ <button class="purple" id="tornarPont" hidden>TORNAR</button>
+ <div class="pennant"><small>EL NOSTRE UNIVERS</small><h1>EL PONT TRENCAT</h1></div>
+ <div id="options"><button id="learn" class="purple"><img data-art="mestre" alt="">APRENEM AMB EN TINET</button><button id="adventure" class="gold"><svg><use href="#i-run"/></svg> AVENTURES</button><button id="workshop" class="purple"><img data-art="ui-icon-engranatge" alt="">EL MEU TALLER</button></div>
+</section>
+<section id="map" aria-label="Tria una aventura" hidden>
+ <button id="leaveMap" class="purple">TORNAR</button>
+ <div class="pennant"><small id="mapKind">EL PONT TRENCAT</small><h1 id="mapTitle">TRIA UNA AVENTURA</h1></div>
+ <div id="cards"></div>
+ <button class="purple" id="mapBench"><img data-art="ui-icon-engranatge" alt="">EL MEU TALLER</button>
+</section>
+<section id="game" hidden>
+ <canvas id="water" width="1672" height="941" aria-hidden="true"></canvas>
+ <canvas id="stage" width="1672" height="941" tabindex="0" aria-label="Construeix el pont. Mou, ajusta i prova les peces."></canvas>
+ <div id="ribbon"><img data-art="ui-icon-engranatge" alt=""><span><small>EL PONT TRENCAT</small><strong id="place"></strong></span><img data-art="ui-icon-flor" alt=""></div>
+ <div id="left"><button class="purple" id="back">TORNAR</button><button class="circle" id="undo" aria-label="Desfés" title="DESFÉS"><svg><use href="#i-undo"/></svg></button><button id="new" class="circle" aria-label="Torna a començar" title="TORNA A COMENÇAR"><svg><use href="#i-retry"/></svg></button></div>
+ <button class="purple" id="hint"><svg><use href="#i-light"/></svg>PISTA</button>
+ <nav id="routeStrip" aria-label="Tria un tram del viatge" hidden></nav>
+ <div id="steer" hidden>
+  <button id="prevPart" class="circle" aria-label="Tram anterior"><svg><use href="#i-arrow"/></svg></button>
+  <button id="nextPart" class="circle" aria-label="Tram següent"><svg><use href="#i-arrow"/></svg></button>
+ </div>
+ <div id="desk" hidden>
+   <button id="save" class="purple"><svg><use href="#i-save"/></svg>DESA</button>
+   <button id="files" class="circle" title="ELS MEUS PONTS" aria-label="Els meus ponts"><svg><use href="#i-folder"/></svg></button>
+   <button id="friction" class="purple" title="CANVIA EL FREGAMENT"><img data-art="ui-icon-engranatge" alt=""><span></span></button>
+ </div>
+ <div id="pass" aria-label="Qui ha passat?"></div>
+ <div id="tutor" hidden><img data-art="mestre" alt=""></div>
+ <div id="mission" role="status" aria-live="polite"></div>
+ <div id="tray">
+  <div id="materials"></div>
+  <div id="controls">
+   <button id="changeWater" class="circle" title="CANVIA EL RIU" aria-label="Canvia el nivell del riu" hidden><svg><use href="#i-water"/></svg><i></i></button>
+   <button id="parade" class="circle" title="LA DESFILADA" aria-label="La desfilada" hidden><img data-art="06-petit" alt=""></button>
+   <button id="grain" class="tool" hidden><span class="symbol"><img data-art="taula" alt=""></span><span>FUSTA NORMAL</span></button>
+   <button id="play" class="gold"><svg><use href="#i-run"/></svg>PROVA!</button>
+  </div>
+ </div>
+ <div id="trials" hidden><button id="fast" hidden class="purple" aria-label="Avança més de pressa"><svg><use href="#i-run"/></svg><svg><use href="#i-run"/></svg></button><button class="purple" id="again"><svg><use href="#i-run"/></svg>TORNA-HO A PROVAR</button><button id="change" class="gold"><svg><use href="#i-edit"/></svg><span>ARREGLA EL PONT</span></button></div>
+</section>
+<div id="right">
+ <button class="circle" id="sound" aria-label="So" aria-pressed="true"><svg><use href="#i-sound"/></svg></button>
+ <button class="circle" id="full" aria-label="Pantalla completa"><svg><use href="#i-full"/></svg></button>
+</div>
+<dialog id="pop" aria-labelledby="popTitle"><div id="box"></div></dialog>
+<div id="busy" aria-live="polite"><div class="spinner"></div>UN MOMENT…</div>
+</main>
+<script src="recursos.js"></script>
+<script src="aventures.js"></script>
+<script src="mon.js"></script>
+<script src="rutes.js"></script>
+<script src="escena.js"></script>
+<script src="tardor.js"></script>
+<script src="llum.js"></script>
+<script src="gest.js"></script>
+<script src="aprendre.js"></script>
+<script src="paisatge.js"></script>
+<script src="viatge.js"></script>
+<script src="joc.js"></script>
+</body></html>

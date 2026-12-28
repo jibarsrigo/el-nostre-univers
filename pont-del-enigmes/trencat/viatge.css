@@ -1,0 +1,27 @@
+/* V4. Les miniatures segueixen la forma del pont que es construeix. */
+#game.journey #ribbon{top:.4%;height:6.7cqw}
+#routeStrip{position:absolute;display:flex;justify-content:center;align-items:center;gap:.46cqw;top:11.5%;left:50%;transform:translateX(-50%)}
+#routeStrip button{height:4.15cqw;width:6.15cqw;background:linear-gradient(#76408e,#381849);border-radius:1.04cqw;border:.17cqw solid #f9cc68;box-shadow:inset 0 .11cqw .15cqw #fff9,0 .17cqw .25cqw #180823a8}
+#routeStrip button:disabled{opacity:1;filter:none}
+#routeStrip canvas{width:93%}
+#routeStrip button[aria-current=step]{background:linear-gradient(#c17a28,#723503);border-color:#fffbc3;box-shadow:0 0 0 .19cqw #f0ad2e,0 0 .9cqw #ffdb39}
+#routeStrip button.fault{background:linear-gradient(#ba553a,#902b20)}
+#routeStrip svg{display:none;position:absolute;right:-.27cqw;bottom:-.24cqw;background:#31654c;color:#fff4af;border-radius:100%;width:1.78cqw;height:1.78cqw;border:.11cqw solid #fae7a3}
+#routeStrip button.visited svg{display:block}
+#steer{position:absolute;bottom:16.5%;left:13%;right:13%;display:flex;justify-content:space-between;pointer-events:none;--btn:5.4cqw}
+#steer button{pointer-events:auto}
+#steer button:disabled{visibility:hidden}
+#prevPart svg{transform:scaleX(-1)}
+#game.journey #tray{gap:1.16cqw}
+#game.journey:not(.free) .tool{width:7.95cqw;font-size:1.09cqw}
+#game.journey #grain .symbol img{width:83%;transform:rotate(-17deg);height:1.65cqw;object-fit:fill}
+#grain[data-surface="0"] .symbol img{filter:brightness(1.34) saturate(.72)}
+#grain[data-surface="2"] .symbol img{filter:brightness(.7) contrast(1.35)}
+#game.journey.playing #trials{justify-content:space-between}
+#game.journey.playing #mission{left:18%;width:58%}
+#fast{gap:0;min-width:11.9cqw}
+#fast[aria-pressed=true]{color:#ffdc50;filter:drop-shadow(0 0 .54cqw #ffeb70)}
+#fast svg+svg{margin-left:-.29em}
+#box button.saved.segment canvas{width:17cqw}
+#game.journey #mission{padding-left:3cqw;padding-right:3cqw}
+#game.journey #mission.long{font-size:1.27cqw}

@@ -1,0 +1,48 @@
+/* El taller d'en Tinet reutilitza les carteles i les proporcions del pont. */
+#options{gap:1.55cqw;bottom:3.85%}
+#options button{--btn:6.42cqw;font-size:1.83cqw;padding:0 2.3cqw;gap:.77cqw;min-width:23cqw}
+#options #learn{padding-left:1.32cqw;padding-right:2.4cqw;font-size:1.66cqw;gap:.22cqw}
+#options #learn img{width:7.25cqw;height:7.8cqw;max-height:unset;margin-top:-1.67cqw;filter:drop-shadow(.05cqw .13cqw .11cqw #35102399)}
+#map.study{background:linear-gradient(#42173660,#3b113ca3),var(--taller) center/cover}
+#map.study .pennant{top:2.4%;left:28%;width:44%;height:8.73cqw}
+#map.study h1{font-size:2.45cqw}
+#map.study #cards{grid-template-columns:repeat(3,1fr);inset:21% 7.3% 6.4%;gap:2.05cqw 2.45cqw}
+#map.study #cards b{font-size:1.62cqw;height:28%}
+#map.study #cards canvas{height:72%}
+#game.study #mission{left:25.7%;width:52.4%;font-size:1.51cqw;padding-left:4.7cqw;padding-right:4cqw}
+#game.study #mission.long{font-size:1.32cqw}
+#tutor{position:absolute;width:8.8cqw;height:8.8cqw;bottom:15.05%;left:20.33%;pointer-events:none;z-index:1;display:grid;place-items:center;
+background:linear-gradient(#fff4c0,#f6ba4d) padding-box,linear-gradient(#fff6ba,#a5561c 75%,#ffe47a) border-box;
+border:.35cqw solid transparent;box-shadow:0 .25cqw .47cqw #35102394,inset 0 0 .11cqw .15cqw #fff5c3;border-radius:50%}
+#tutor img{position:absolute;bottom:.22cqw;width:9.58cqw;left:-.3cqw;filter:drop-shadow(0 .15cqw .08cqw #6f391463)}
+#game.study #materials .tool{width:10.4cqw}
+#game .cue:not(:active){outline:.28cqw solid #fff9b7;outline-offset:.08cqw;box-shadow:0 0 .96cqw .34cqw #ffad09,0 0 .34cqw .15cqw #fff3bd;animation:indica 1.65s ease-in-out infinite}
+#game .cue::after{content:'';position:absolute;top:-1.33cqw;left:50%;margin-left:-.8cqw;width:0;height:0;
+border:solid transparent;border-width:1.08cqw .8cqw 0;border-top-color:#fff6a8;filter:drop-shadow(0 .15cqw .18cqw #823610)}
+@keyframes indica{0%,100%{outline-color:#fff9b7}50%{outline-color:#fff;filter:brightness(1.09) drop-shadow(0 0 .52cqw #ffe770)}}
+#game.trial.one-action #trials{justify-content:flex-end}
+#game.trial.one-action #mission,#game.playing #mission,#game.trial.study #mission{left:9.6%;width:58%;padding:0 4cqw .31cqw}
+#game.trial #change{min-width:17.1cqw;font-size:1.64cqw;padding:0 1.66cqw;gap:.48cqw}
+#game.trial #again{font-size:1.18cqw;padding:0 1.49cqw}
+#game.trial.free:not(.playing) #mission{width:51%;left:24%;font-size:1.31cqw;padding-left:3cqw;padding-right:3cqw}
+#game.trial.free #change{font-size:1.39cqw;padding:0 1.55cqw}
+#pop.victory{width:min(71vw,118vh)}
+#pop.victory #box{gap:1.08cqw;padding:2.6cqw 1cqw 2.35cqw}
+#pop.victory h2{font-size:2.48cqw}
+#pop.victory p{font-size:1.55cqw;line-height:1.18;margin:0 2.4cqw;text-wrap:balance}
+#pop.victory .line.end{gap:2cqw;--btn:5.74cqw}
+#pop.victory .line.end button{min-width:21cqw;padding:0 2.31cqw;font-size:1.78cqw}
+#pop.victory .line.end .purple{font-size:1.6cqw}
+#pop.victory .people{height:16.5cqw;filter:drop-shadow(0 .23cqw .21cqw #25102988)}
+@media(prefers-reduced-motion:no-preference){
+ #pop.victory[open] .people{animation:saluda .52s cubic-bezier(.15,.83,.34,1)}
+ @keyframes saluda{0%{scale:.82;transform:translateY(.57cqw)}69%{scale:1.04;transform:translateY(-.21cqw)}100%{scale:1;transform:none}}
+}
+
+
+#game .cue:not(:active):hover{scale:1}
+#game.study #materials .tool[aria-pressed=false]:not(.cue){background:linear-gradient(#fff4d8,#f2d89e)}
+#game.study #materials .tool.cue{background:linear-gradient(#fffdf1,#ffda70)}
+#game.study #materials .tool.cue::before{content:'';position:absolute;inset:0;border:.24cqw solid #fff9db;border-radius:.9cqw;pointer-events:none}
+#game.study #materials .tool[aria-pressed=true]:not(.cue)::after{display:none}
+#game.study #tray .cue::after{border-top-color:#fff7d3;filter:drop-shadow(0 .12cqw .15cqw #873717)}
