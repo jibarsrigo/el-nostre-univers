@@ -188,7 +188,7 @@
   }
   function tick(now){
     frame=0;
-    if(document.hidden||reduce.matches)return;
+    if(document.hidden||reduce.matches||stage.hasAttribute('data-pont-obert'))return;
     if(now-last>30){paint(now);last=now;}
     frame=requestAnimationFrame(tick);
   }
@@ -206,6 +206,7 @@
   }
   const obs=new ResizeObserver(size);
   obs.observe(stage);
+  stage.addEventListener('pont-repren',sync);
   document.addEventListener('visibilitychange',sync);
   reduce.addEventListener('change',sync);
   window.addEventListener('pagehide',event=>{
