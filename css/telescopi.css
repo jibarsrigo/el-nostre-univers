@@ -707,3 +707,34 @@
   box-shadow:0 4px 25px #08072f70,inset 0 0 12px #ffdc8118; padding:.7em 1.16em;
   font:700 clamp(15px,2.12vw,28px) system-ui,sans-serif; letter-spacing:.03em; text-wrap:balance;
 }
+
+/* TEL-ENLAIRAMENT01. The ship and its engine share the film's anchor. */
+.scene.tel14-scope {
+  position:absolute; inset:0; z-index:4; overflow:hidden; isolation:isolate;
+  will-change:transform,opacity;
+}
+.tel14-scope, .tel14-scope * { pointer-events:none !important; }
+.tel14-scope .stage { overflow:visible !important; }
+.tel14-scope .tel-frame { will-change:transform; }
+.tel14-film .tel14-passage { right:auto; bottom:auto; max-width:none; max-height:none; }
+.tel14-echo { position:absolute; inset:0; width:100%; height:100%; object-fit:fill; transform:scale(1.03); pointer-events:none; }
+.tel14-engine {
+  position:absolute; left:45%; top:12%; width:43%; aspect-ratio:1;
+  pointer-events:none; mix-blend-mode:screen;
+}
+.tel14-engine i {
+  position:absolute; left:85.2%; top:45.2%; width:74%; height:58%; border-radius:50%;
+  background:radial-gradient(ellipse,#fffce8 0%,#fff4ccdf 5%,#ffbf648c 15%,#f29c4944 25%,#9fdfff2e 38%,#548bff17 53%,transparent 71%);
+  transform:translate(-50%,-50%) rotate(-23deg);
+  animation:tel14-ignition 720ms cubic-bezier(.22,.6,.24,1) var(--tel14-ignition,0s) both paused;
+}
+.tel14-engine i::after {
+  content:""; position:absolute; left:-7%; right:-8%; top:47%; height:5%;
+  background:radial-gradient(ellipse,#fffff9d9,#ffd8a084 23%,#9abfff38 45%,transparent 68%);
+  filter:blur(1px);
+}
+@keyframes tel14-ignition {
+  from { scale:.21; opacity:.18; }
+  60% { scale:1.04; opacity:1; }
+  to { scale:.94; opacity:.92; }
+}
