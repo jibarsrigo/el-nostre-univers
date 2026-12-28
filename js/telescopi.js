@@ -436,7 +436,9 @@ function telBindArt(root) {
     const decoded = telDecoded.get(slot.dataset.telArt);
     if (!decoded) continue;
     // Journey/sky and discovery sparks must never inherit WAAPI effects from a reused decoded node.
-    const freshJourney = slot.classList.contains('tel9-journey-sky') || slot.classList.contains('tel9-journey-castle') || slot.classList.contains('tel-porta-art') || slot.classList.contains('tel10-launch-ship') || slot.classList.contains('tel-panorama') || slot.classList.contains('tel-spark');
+    // Keep inline flight transforms off the cached ship and panorama on TORNAR.
+    const freshJourney = slot.matches('.tel14-ship, .tel14-sky, .tel14-last') ||
+      slot.classList.contains('tel9-journey-sky') || slot.classList.contains('tel9-journey-castle') || slot.classList.contains('tel-porta-art') || slot.classList.contains('tel10-launch-ship') || slot.classList.contains('tel-panorama') || slot.classList.contains('tel-spark');
     const img = freshJourney || decoded.isConnected ? decoded.cloneNode(true) : decoded;
     img.className = slot.className;
     img.alt = slot.dataset.alt || '';
@@ -1032,6 +1034,7 @@ const telFlight14 = (() => {
   function stop() {
     if (!flight) return;
     cancelAnimationFrame(flight.raf);
+    dropScope(flight);
     release(flight);
     flight = null;
   }
@@ -1039,7 +1042,8 @@ const telFlight14 = (() => {
   function start() {
     stop();
     flight = { time: 0, last: performance.now(), stalled: 0, clock: true,
-      root: null, raf: 0, video: null, attempted: false, still: reduced.matches };
+      root: null, raf: 0, video: null, attempted: false, still: reduced.matches,
+      scope: reduced.matches ? null : captureScope() };
   }
 
   function active() {
@@ -1097,10 +1101,114 @@ const telFlight14 = (() => {
     return f.time + dt;
   }
 
+  // TEL-ENLAIRAMENT01. Keep only the painted ocular during the handoff.
+  // Measure the actual ship before render replaces the telescope scene.
+  function captureScope() {
+    const scene = app.querySelector('.tel-panel-scene');
+    const sprite = scene?.querySelector('.tel-sprite');
+    const lens = scene?.querySelector('.tel-opening');
+    const sky = scene?.querySelector('.tel-panorama');
+    if (!sprite || !lens || !sky) return null;
+    const ship = sprite.getBoundingClientRect();
+    const eye = lens.getBoundingClientRect();
+    if (!ship.width || !eye.height) return null;
+    const old = scene.cloneNode(true);
+    old.classList.add('tel14-scope');
+    old.inert = true;
+    old.setAttribute('aria-hidden', 'true');
+    old.querySelector('.topbar')?.remove();
+    old.querySelector('.tel-object-wrap')?.remove();
+    old.querySelectorAll('[data-action]').forEach(el => el.removeAttribute('data-action'));
+    return { old, ship, eye, pano: sky.getBoundingClientRect(), sky,
+      pos: getComputedStyle(sky).objectPosition, width: innerWidth, height: innerHeight };
+  }
+
+  function mountScope(f, q) {
+    const r = f.film.getBoundingClientRect();
+    const { eye, old, pano, ship } = q;
+    const cx = q.cx = eye.x + eye.width / 2;
+    const cy = q.cy = eye.y + eye.height / 2;
+    q.frame = old.querySelector('.tel-frame');
+    q.faders = old.querySelectorAll('.tel-story, .tel-arrow');
+    old.style.transformOrigin = `${cx}px ${cy}px`;
+    f.root.closest('.scene').append(old);
+    const fr = q.frame.getBoundingClientRect();
+    q.frame.style.transformOrigin = `${cx - fr.left}px ${cy - fr.top}px`;
+
+    // Screen coordinates become film coordinates, including any letterboxing.
+    q.x = ship.left + ship.width / 2 - r.left;
+    q.y = ship.top + ship.height / 2 - r.top;
+    q.size = f.ship.offsetWidth;
+    q.destX = f.ship.offsetLeft + q.size / 2;
+    q.destY = f.ship.offsetTop + q.size / 2;
+    // Reuse the decoded panorama, including the first frame with a cold HTTP cache.
+    const sky = q.sky;
+    sky.removeAttribute('style');
+    sky.alt = '';
+    sky.className = 'tel14-passage';
+    Object.assign(sky.style, {
+      width: pano.width + 'px', height: pano.height + 'px',
+      left: (pano.left - r.left) + 'px', top: (pano.top - r.top) + 'px',
+      objectPosition: q.pos, transformOrigin: `${cx - pano.left}px ${cy - pano.top}px`
+    });
+    f.sky.after(sky);
+    const engine = document.createElement('div');
+    engine.className = 'tel14-engine';
+    engine.setAttribute('aria-hidden', 'true');
+    engine.append(document.createElement('i'));
+    f.ship.after(engine);
+    const echo = f.sky.cloneNode();
+    echo.className = 'tel14-echo';
+    echo.alt = '';
+    echo.removeAttribute('style');
+    f.film.before(echo);
+    Object.assign(q, { engine, echo, film: f.film });
+  }
+
+  function dropScope(f) {
+    const q = f.scope;
+    if (!q) return;
+    q.old.remove();
+    q.sky?.remove();
+    q.echo?.remove();
+    q.engine?.remove();
+    f.scope = null;
+  }
+
+  function openScope(f, t, p, u) {
+    const q = f.scope;
+    if (!q.film) mountScope(f, q);
+    const rise = ease((t - .17) / 1.65), shift = ease((t - .24) / 2.24);
+    const mix = (a, b, k) => a + (b - a) * k;
+    const x = mix(q.x, q.destX + q.size * (-.01 + .13*u), shift);
+    const y = mix(q.y, q.destY + q.size * (-.05*u - .02*Math.sin(p*2*Math.PI)*u), shift)
+      - Math.sin(rise*Math.PI) * .038 * q.size;
+    const k = mix(q.ship.width / q.size, 1 - .1*u, rise);
+    const tr = `translate(${x - q.destX}px,${y - q.destY}px) rotate(${-3.7*u*rise}deg) scale(${k})`;
+    f.ship.style.transform = tr;
+    q.engine.style.transform = tr;
+    q.engine.style.setProperty('--tel14-ignition', -Math.min(.72, t) + 's');
+    q.engine.style.opacity = 1 - ease((t - .76) / .83);
+    q.echo.style.opacity = 1 - ease((t - .48) / 1.05);
+    q.sky.style.opacity = 1 - ease((t - .12) / 1.08);
+    q.sky.style.transform = `scale(${1 + .28*ease(t / 1.4)})`;
+    if (!q.old.isConnected) return;
+    const s = 1 + Math.pow(clamp((t - .13) / 1.3), 2) * 3.5;
+    const outer = 1 + .46 * ease((t - .08) / .85);
+    q.old.style.transform = `scale(${outer})`;
+    q.frame.style.transform = `scale(${s / outer})`;
+    const rad = q.eye.height * .46 * s / outer;
+    q.old.style.maskImage = `radial-gradient(circle at ${q.cx}px ${q.cy}px, transparent ${.925*rad}px, black ${rad}px)`;
+    q.old.style.opacity = 1 - ease((t - .54) / .8);
+    q.faders.forEach(el => el.style.opacity = 1 - ease(t / .42));
+    if (t >= 1.34) q.old.remove();
+  }
+
   function intro(f, t) {
     const p = clamp(t / CLIP), u = f.still ? 0 : 1 - p;
     f.sky.style.transform = `scale(${1 + u * .066}) translate(${-2.7*u}%,${.85*u}%)`;
-    f.ship.style.transform = `translate(${-1 + 13*u}%,${-5*u - 2*Math.sin(p*2*Math.PI)*u}%) rotate(${-3.7*u}deg) scale(${1 - .1*u})`;
+    if (f.scope) openScope(f, t, p, u);
+    else f.ship.style.transform = `translate(${-1 + 13*u}%,${-5*u - 2*Math.sin(p*2*Math.PI)*u}%) rotate(${-3.7*u}deg) scale(${1 - .1*u})`;
     f.stars.style.opacity = u === 0 ? 0 : 1 - ease((t - 3.1) / .56);
     if (u) for (let i = 0; i < f.stars.children.length; i++) {
       const s = f.stars.children[i];
@@ -1141,6 +1249,11 @@ const telFlight14 = (() => {
     if (flight !== f || document.hidden) return;
     if (!active() || !f.root.isConnected) return stop();
     const t = f.time = elapsed(f);
+    // By 2.48 s the approved motion meets the original path. Also release
+    // on a large time jump, a new viewport or a rebuilt film surface.
+    const q = f.scope;
+    if (q && (t >= 2.48 || f.still || q.width !== innerWidth || q.height !== innerHeight ||
+        (q.film && q.film !== f.film))) dropScope(f);
     if (t < CLIP) intro(f, t);
     else if (t < LAND) movie(f, t);
     else {
@@ -1166,6 +1279,7 @@ const telFlight14 = (() => {
     if (!f) return;
     cancelAnimationFrame(f.raf);
     if (f.time >= CLIP) f.lastFrame.style.opacity = 1;
+    dropScope(f);
     f.still = true;
     release(f);
   }
