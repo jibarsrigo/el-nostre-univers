@@ -24,9 +24,20 @@ function plomaBook({canOpen, stopDemo, board, rules}) {
       const s = JSON.parse(localStorage.getItem(key));
       const valid = group => Array.isArray(group) && group.length <= names.length &&
         new Set(group).size === group.length && group.every(id => names.includes(id));
-      if (s && valid(s.order) && s.order.length === names.length && valid(s.album) &&
-          Number.isInteger(s.pos) && s.pos >= 0 && s.pos < names.length &&
-          [0,1,2].includes(s.step)) return s;
+      if (s && valid(s.order) && valid(s.album) &&
+          Number.isInteger(s.pos) && s.pos >= 0 && s.pos < s.order.length &&
+          [0,1,2].includes(s.step)) {
+        if (s.order.length === names.length) return s;
+        // Update the original seven-story rotation without losing an unfinished
+        // page, repeating earlier chapters or changing the child's album.
+        const firstEdition = ['ou','pastis','drac','tren','pocio','llavor','sirena'];
+        if (s.order.length === firstEdition.length && firstEdition.every(k=>s.order.includes(k))
+            && s.album.every(k=>firstEdition.includes(k))) {
+          const additions = names.filter(k=>!s.order.includes(k));
+          s.order.splice(s.pos + (s.step ? 1 : 0), 0, ...additions);
+          return s;
+        }
+      }
     } catch { /* Storage is optional. */ }
     return {order:newOrder(), pos:0, step:0, album:[]};
   }
@@ -84,6 +95,7 @@ function plomaBook({canOpen, stopDemo, board, rules}) {
   function setCover() {
     const story = PLOMA_STORIES[id];
     $('story-title').textContent = story.cover || story.title;
+    $('home-art').dataset.story = id;
     $('home-art').querySelector('img').src = plates[page].src;
     $('home-art').querySelector('img').alt = story.pages[page][0];
     $('opening').textContent = ['ESCRIU TRES LLETRES O PARAULES.\nCADA VEGADA, UNA SORPRESA!', 'DUES MÉS I HO DESCOBRIREM!', 'NOMÉS EN FALTA UNA!'][page];
@@ -101,6 +113,7 @@ function plomaBook({canOpen, stopDemo, board, rules}) {
   }
   function cover() {
     onCover = true;
+    clearCue($('story-plate'));
     dismissFlight();
     if (page >= 3) nextIfComplete();
     else if (plates.length) setCover();
@@ -181,6 +194,7 @@ function plomaBook({canOpen, stopDemo, board, rules}) {
   function layer(host,name,n,lines,img,hideLast=false) {
     const plate = host.querySelector('.plate');
     const art = plate.querySelector('img');
+    plate.classList.toggle('reverse-art',name==='patins' && n===4);
     if (art.src !== img.src) host.querySelector('.backdrop').src = art.src = img.src;
     const ctx = plate.querySelector('canvas').getContext('2d');
     ctx.clearRect(0,0,1000,1000);
@@ -227,7 +241,16 @@ function plomaBook({canOpen, stopDemo, board, rules}) {
     host.dataset.page = page;
     host.dataset.story = id;
     $('page-title').textContent = story.title;
-    $('reward').textContent = [caption,prompt].filter(Boolean).join(' ');
+    const clue = story.targets?.[page-3];
+    $('reward-tip').hidden = !!clue;
+    clearCue($('story-plate'));
+    $('reward').textContent = clue ? caption : [caption,prompt].filter(Boolean).join(' ');
+    if (clue) {
+      const phrase = document.createElement('span');
+      phrase.className = 'read-clue';
+      phrase.textContent = prompt;
+      $('reward').append(phrase);
+    }
     $('reward-tip').textContent = page<3 ? '⤢' : '✦';
     $('scene-action').setAttribute('aria-label',prompt || 'AMPLIA LA IMATGE');
     $('blots').querySelectorAll('i').forEach((drop,i)=>drop.classList.toggle('full',i<page));
@@ -253,12 +276,76 @@ function plomaBook({canOpen, stopDemo, board, rules}) {
     present(true);
   }
   const nextGag = n => n===5 ? 3 : n+1;
-  function play() {
+  // New stories use the coordinate system of the painted square, in both
+  // the writing spread and the album. No guide appears until the first miss.
+  function clearCue(plate) {
+    plate.querySelectorAll('.reading-ring,.reading-effect').forEach(el => el.remove());
+  }
+  function cueNode(plate,kind,x,y) {
+    const node = document.createElement('span');
+    node.className = kind;
+    node.setAttribute('aria-hidden','true');
+    node.style.left = x/10+'%';
+    node.style.top = y/10+'%';
+    plate.append(node);
+    return node;
+  }
+  function accepts(event,plate,target) {
+    if (!target || (!event.detail && !event.clientX && !event.clientY)) return true;
+    const [x,y,rx,ry,angle=0] = target;
+    const bounds = plate.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) return false;
+    const dx = (event.clientX - bounds.left) * 1000 / bounds.width - x;
+    const dy = (event.clientY - bounds.top) * 1000 / bounds.height - y;
+    const a = angle * Math.PI / 180;
+    const u = dx*Math.cos(a) + dy*Math.sin(a);
+    const v = dy*Math.cos(a) - dx*Math.sin(a);
+    const unit = 1000 / bounds.width;
+    const reach = r => Math.max(28*unit, r + 10*unit);
+    if ((u/reach(rx))**2 + (v/reach(ry))**2 <= 1) return true;
+    clearCue(plate);
+    const ring = cueNode(plate,'reading-ring',x,y);
+    ring.style.width = rx/5+'%';
+    ring.style.height = ry/5+'%';
+    ring.style.transform = 'translate(-50%,-50%) rotate('+angle+'deg)';
+    if (motion.matches) setTimeout(()=>ring.remove(),1700);
+    else ring.animate([{opacity:0},{opacity:1,offset:.12},{opacity:1,offset:.7},
+      {opacity:0}],{duration:1650,easing:'ease-in-out'}).onfinish=()=>ring.remove();
+    return false;
+  }
+  function celebrate(plate,target) {
+    if (!target) { sparkles(plate,.5,.4); return; }
+    if (motion.matches) return;
+    const [x,y,,,,effect] = target;
+    const colors = ['#ffc960','#f98979','#82dbca','#eaa0ce','#fcf0ad'];
+    const size = plate.clientWidth;
+    for (let i=0;i<10;i++) {
+      const t = i*Math.PI*.2;
+      const dx = Math.cos(t)*size*(.115+i%3*.045);
+      const dy = Math.sin(t)*size*(.1+i%3*.03);
+      const node = cueNode(plate,'reading-effect '+effect,x,y);
+      const rise = effect==='bubbles' || effect==='notes';
+      node.textContent = effect==='notes' ? (i%2?'♪':'♫') : effect==='stars' ? '✦' : '';
+      node.style.setProperty('--tone',colors[i%colors.length]);
+      const pose = (u,v,k,angle) => 'translate(-50%,-50%) translate('+u+'px,'+v+
+        'px) rotate('+angle+'deg) scale('+k+')';
+      const fx = node.animate([
+        {transform:pose(0,0,.2,0),opacity:0},
+        {transform:pose(.6*dx,.48*dy-.03*size,1,18*Math.cos(t)),opacity:1,offset:.32},
+        {transform:pose(dx,dy+(rise?-.2:.09)*size,.65,(rise?28:125)*Math.cos(t)),opacity:0}
+      ],{duration:600+i%4*85,delay:i*21,easing:'ease-out'});
+      fx.onfinish=()=>node.remove();
+    }
+  }
+  function play(event) {
     if (!canOpen()) return;
     if (page<3) return readBook(true);
+    const target = PLOMA_STORIES[id].targets?.[page-3];
+    const plate = $('story-plate');
+    if (!accepts(event,plate,target)) return;
     page = nextGag(page);
     present();
-    sparkles($('story-plate'),.5,.4);
+    celebrate(plate,target);
   }
   function manuscript(lines) {
     const paper=$('manuscript');
@@ -276,7 +363,8 @@ function plomaBook({canOpen, stopDemo, board, rules}) {
       x+=mark.w*k+gap;
     }
   }
-  async function drawReader() {
+  async function drawReader(tapped) {
+    clearCue($('album-plate'));
     const token = ++readerTicket;
     const {name,n,lines} = records[reading];
     const story = PLOMA_STORIES[name];
@@ -296,6 +384,8 @@ function plomaBook({canOpen, stopDemo, board, rules}) {
       layer(host,name,n,lines,img);
       host.classList.remove('loading');
       $('reader-action').hidden = n<3;
+      $('reader-action').setAttribute('aria-label',story.pages[n][1] || 'AMPLIA LA IMATGE');
+      if (tapped) celebrate($('album-plate'),tapped);
       $('folio-caption').textContent = story.pages[n].slice(0,2).filter(Boolean).join('\n');
       manuscript(lines);
     } catch {
@@ -318,16 +408,20 @@ function plomaBook({canOpen, stopDemo, board, rules}) {
     $('reader-close').focus({preventScroll:true});
   }
   function closeReader() {
+    clearCue($('album-plate'));
     ++readerTicket;
     $('reader').hidden=true;
     $('ploma').inert=false;
     previousFocus?.focus({preventScroll:true});
   }
   $('reader-close').onclick=$('reader-play').onclick=closeReader;
-  $('reader-retry').onclick=drawReader;
-  $('reader-action').onclick=()=>{
+  $('reader-retry').onclick=()=>drawReader();
+  $('reader-action').onclick=event=>{
     const r=records[reading];
-    if(r.n>=3){r.n=nextGag(r.n);drawReader()}
+    const target=PLOMA_STORIES[r.name].targets?.[r.n-3];
+    if (r.n<3 || !accepts(event,$('album-plate'),target)) return;
+    r.n=nextGag(r.n);
+    drawReader(target);
   };
   $('turn-left').onclick=()=>{if(reading>0){reading--;drawReader()}};
   $('turn-right').onclick=()=>{if(reading<records.length-1){reading++;drawReader()}};

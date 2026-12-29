@@ -99,3 +99,31 @@ body{background:#251835}#ploma{background:radial-gradient(ellipse at 38% -25%,#7
 @media (max-width:900px){.garden-head b{font-size:11px}.garden-head{gap:4px}#blots{gap:5px}#blots i{width:9px;height:9px}.home-card h2{font-size:4.4vw}}
 @media (orientation:portrait){.home-card h2{font-size:clamp(28px,6.8vw,45px)}#home-art{mask-image:none}}
 button:focus-visible{outline-color:#975b25}.bar button:focus-visible{outline-color:#ffe8a6}
+
+/* Reading clues stay in the coordinate space of each illustration. */
+.reading-ring,.reading-effect{position:absolute;z-index:2;pointer-events:none}
+.reading-ring{
+  border-radius:50%;border:3px solid #fff9d1;
+  box-shadow:0 0 0 1px #bc7915,0 0 12px 4px #ffdb65d9,inset 0 0 12px 4px #ffe16da8;
+}
+.reading-effect{
+  opacity:0;font:700 clamp(20px,7cqw,35px)/1 Georgia,serif;
+  color:#fff9b8;text-shadow:0 1px 3px #8e3b0d,0 0 9px #f5982a;
+}
+.reading-effect.bubbles{
+  width:5%;aspect-ratio:1;border:1.5px solid white;border-radius:50%;
+  background:radial-gradient(circle at 30% 26%,#fff 6%,transparent 16%),linear-gradient(140deg,#9ef8ff88,#c0afff88,#ffbef683);
+  box-shadow:0 1px 4px #258aaf99,inset 0 -2px 3px white
+}
+.reading-effect.confetti,.reading-effect.feathers{
+  width:2.5%;height:4.7%;border-radius:24%;background:var(--tone);box-shadow:0 1px 2px #6b2b2080
+}
+.reading-effect.feathers{border-radius:90% 10%;background:linear-gradient(45deg,#d9baef 44%,white 48%,#ac85da 55%)}
+.reading-effect.notes{color:#ffeb81;text-shadow:0 0 4px #614068,1px 2px 1px #5c3051}
+#reward .read-clue{display:block;color:#6b3873;font-size:1.08em;letter-spacing:.028em}
+/* The upper edge of the balloon, duck and alarm clock must stay visible. */
+#garden-art:is([data-story="pirata"],[data-story="patins"],[data-story="lluna"]) .plate{width:min(100cqw,100cqh)}
+/* The balloon and bird appear on opposite sides. The lettering stays upright. */
+.plate.reverse-art .illustration,.garden-art:has(> .reverse-art) > .backdrop{transform:scaleX(-1)}
+#home-art:is([data-story="pirata"],[data-story="patins"],[data-story="lluna"]) img{object-position:center 7%}
+#home:has(#home-art[data-story="lluna"]) h2{max-width:8em}

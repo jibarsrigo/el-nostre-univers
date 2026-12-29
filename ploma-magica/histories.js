@@ -78,5 +78,54 @@ const PLOMA_STORIES = {
       ['NO HI VEIG GENS!','TOCA EL POP.',[681,671,328,174]],
       ['QUANTES PILOTES!','TOCA’N UNA.',[681,671,328,174]]
     ]
+  },
+  // Touch targets on pages 3, 4 and 5: centre, radii, angle and celebration.
+  patins: {
+    title:'L’OSSET PATINADOR',
+    targets:[
+      [691,148,151,145,0,'confetti'],
+      [287,165,204,163,0,'feathers'],
+      [517,166,253,161,0,'confetti']
+    ],
+    pages:[
+      ['OH! UNS PATINS PER A MI?'],
+      ['EM FERM ELS CORDONS.',null,[500,818,560,182]],
+      ['UI, UI, UI… QUE CAIC!',null,[500,818,560,182]],
+      ['MIRA COM VAIG!','TOCA EL GLOBUS VERMELL.',[500,818,560,182]],
+      ['EI, COM PUC BAIXAR?','TOCA L’OCELL BLAU.',[500,818,560,182]],
+      ['COT, COT! QUIN CAPELL!','TOCA LA GALLINA.',[500,818,560,182]]
+    ]
+  },
+  pirata: {
+    title:'EL PIRATA DEL BANY',
+    targets:[
+      [810,218,206,254,0,'bubbles'],
+      [409,332,349,326,0,'bubbles'],
+      [481,120,157,127,0,'notes']
+    ],
+    pages:[
+      ['UN VAIXELL DINS LA BANYERA?'],
+      ['TOTHOM A BORD!',null,[500,871,522,140]],
+      ['TERRA A LA VISTA!',null,[500,871,522,140]],
+      ['NI UNA ONA!','TOCA L’AIXETA.',[500,871,522,140]],
+      ['UN PIRATA VOLADOR!','TOCA LA BOMBOLLA.',[500,871,522,140]],
+      ['PLOF! QUIN BIGOTI!','TOCA L’ANEGUET GROC.',[500,871,522,140]]
+    ]
+  },
+  lluna: {
+    title:'LA LLUNA TÉ SON',
+    targets:[
+      [718,427,165,184,0,'notes'],
+      [334,306,96,95,0,'feathers'],
+      [548,232,158,155,0,'stars']
+    ],
+    pages:[
+      ['QUINA SON QUE TENC!'],
+      ['UN GORRET BEN CALENT!',null,[500,767,610,202]],
+      ['TAPA’M UN POQUET MÉS…',null,[500,767,610,202]],
+      ['XIT… LA LLUNA DORM.','TOCA EL RELLOTGE.',[500,767,610,202]],
+      ['RING, RING! JA ESTIC DESPERTA!','TOCA EL NAS DE LA LLUNA.',[500,767,610,202]],
+      ['AI, QUINES PESSIGOLLES!','TOCA L’ESTRELLA.',[500,767,610,202]]
+    ]
   }
 };
