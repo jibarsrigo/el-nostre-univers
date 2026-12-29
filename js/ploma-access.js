@@ -6,7 +6,7 @@
   const loadTimeout = 15000;
   const entryId = 'nostre-ploma-entry';
   const activities = {
-    ploma: {title:'LA PLOMA MÀGICA', url:'ploma-magica/index.html?v=contes01', root:'ploma', ready:'plomaReady', focus:'enter', exit:'nostre-ploma-close'},
+    ploma: {title:'LA PLOMA MÀGICA', url:'ploma-magica/index.html?v=contes02', root:'ploma', ready:'plomaReady', focus:'enter', exit:'nostre-ploma-close'},
     correu: {title:'EL CORREU DEL BOSC', url:'correu-bosc/index.html?v=correu02', root:'correu', ready:'correuReady', focus:'back', exit:'nostre-correu-close'}
   };
   function disposeFrame(s) {
@@ -88,7 +88,7 @@
       <button class="ploma-x" type="button" aria-label="Tancar">×</button>
       <header><p>✦ EL NOSTRE UNIVERS ✦</p><h2>ESCRIVIM!</h2></header>
       <div class="ploma-cards">
-        <button class="ploma-card" data-activity="ploma" type="button"><img src="correu-bosc/ploma-preview.webp" alt="" draggable="false"><strong>LA PLOMA MÀGICA</strong><small>SEGUEIX ELS TRAÇOS</small></button>
+        <button class="ploma-card" data-activity="ploma" type="button"><img src="ploma-magica/ploma-contes.webp" alt="" draggable="false"><strong>LA PLOMA MÀGICA</strong><small>ESCRIU I DESCOBREIX CONTES</small></button>
         <button class="ploma-card" data-activity="correu" type="button"><img src="correu-bosc/carter.webp" alt="" draggable="false"><strong>EL CORREU DEL BOSC</strong><small>ESCRIU I ENVIA CARTES</small></button>
       </div>
       <div class="ploma-guide"><img src="imagenes/personatges/personatge-guineu.webp" alt="EN ROSSET" draggable="false"><p>QUÈ VOLS ESCRIURE AVUI?</p></div>

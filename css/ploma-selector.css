@@ -11,7 +11,7 @@
 #nostre-ploma-overlay .ploma-x::before{content:'';position:absolute;inset:5px;border:2px solid #e6c27b;border-radius:50%;pointer-events:none}
 #nostre-ploma-overlay .ploma-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,23px);width:100%}
 #nostre-ploma-overlay .ploma-card{padding:0;min-width:0;display:flex;flex-direction:column;border:2px solid #d5af6d;border-radius:15px;overflow:hidden;background:linear-gradient(#fff0cc,#e5c899);color:#4b3441;font-family:Trebuchet MS,Arial,sans-serif;box-shadow:0 5px 12px #23172b9c;cursor:pointer;touch-action:manipulation}
-#nostre-ploma-overlay .ploma-card img{width:100%;height:clamp(115px,30vh,250px);object-fit:cover;display:block;pointer-events:none;border-bottom:1px solid #ba8c50}
+#nostre-ploma-overlay .ploma-card img{width:100%;height:clamp(min(40vh,234px),30vh,250px);object-fit:cover;display:block;pointer-events:none;border-bottom:1px solid #ba8c50}
 #nostre-ploma-overlay .ploma-card:first-child img{object-position:center 55%}
 #nostre-ploma-overlay .ploma-card strong{font-size:clamp(16px,2.3vw,24px);line-height:1.08;display:block;padding:10px 7px 4px;white-space:normal}
 #nostre-ploma-overlay .ploma-card small{font-weight:800;font-size:clamp(11px,1.5vw,16px);padding:3px 7px 11px;white-space:normal;color:#79533f}
