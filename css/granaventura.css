@@ -126,3 +126,5 @@
 .ga7 .g7ticket:before{left:-8px;border-radius:0 20px 20px 0;border-left:none}
 .ga7 .g7ticket:after{right:-8px;border-radius:20px 0 0 20px;border-right:none}
 .ga7 .g7ticket span{padding:4vh 3vw}
+/* Un avís d'inici de missió ha de quedar per damunt de la carta oberta. */
+body:has(#ga-carta-portal) > .notice{z-index:9002;pointer-events:none}

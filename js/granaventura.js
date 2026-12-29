@@ -5,7 +5,25 @@ const GRAN_AVENTURA_V=1;
 const granAventuraCat={list:null,ready:false,failed:false};
 
 function granAventuraNormalizeId(id){return String(id||'').trim()}
-function granAventuraLoad(cb){if(granAventuraCat.list)return cb(granAventuraCat.list);if(granAventuraCat.failed)return cb(null);if(typeof fetch!=='function'){granAventuraCat.failed=true;return cb(null)}fetch(GRAN_AVENTURA_DIES_URL).then(r=>r.json()).then(d=>{granAventuraCat.list=Array.isArray(d?.aventures)?d.aventures:[];granAventuraCat.ready=true;cb(granAventuraCat.list)}).catch(()=>{granAventuraCat.failed=true;cb(null)})}
+// El catàleg v1 conté set capítols. Una resposta parcial no pot decidir el final de la volta.
+function granAventuraCatalegValid(dies){
+  return Array.isArray(dies)&&dies.length===7&&dies.every(a=>a?.id&&Array.isArray(a.slots)&&
+    a.slots.length===3&&a.slots.every(s=>s?.instanciaId&&s.plantillaMissioId))&&
+    new Set(dies.map(a=>a.id)).size===dies.length&&
+    new Set(dies.flatMap(a=>a.slots.map(s=>s.instanciaId))).size===3*dies.length;
+}
+function granAventuraLoad(cb){
+  if(granAventuraCat.list)return cb(granAventuraCat.list);
+  if(granAventuraCat.failed)return cb(null);
+  if(typeof fetch!=='function'){granAventuraCat.failed=true;return cb(null)}
+  fetch(GRAN_AVENTURA_DIES_URL).then(r=>r.ok===false?null:r.json()).then(d=>{
+    const dies=d?.aventures;
+    if(d?.versio!==1||!granAventuraCatalegValid(dies))throw Error('Catàleg incomplet');
+    granAventuraCat.list=dies;
+    granAventuraCat.ready=true;
+    cb(dies);
+  }).catch(()=>{granAventuraCat.failed=true;cb(null)})
+}
 function granAventuraDies(){return granAventuraCat.list||[]}
 function granAventuraById(avId){const id=granAventuraNormalizeId(avId);return granAventuraDies().find(a=>a.id===id)||null}
 function granAventuraInstanciaSlot(instanciaId){
@@ -27,6 +45,98 @@ function granAventuraCoerceBloc(g){
   if(re&&typeof re==='object')out.recompensesInventem={...re};
   return out
 }
+
+function granAventuraDadesValides(p){
+  if(p==null)return true;
+  const g=p.granAventura;
+  const objecte=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+  if(!objecte(p)||p.v!==1||g!=null&&(!objecte(g)||g.v!=null&&g.v!==GRAN_AVENTURA_V))return false;
+  if(p.missions!=null&&!objecte(p.missions))return false;
+  if(g?.lap!=null&&(!Number.isSafeInteger(g.lap)||g.lap<1))return false;
+  if(![g?.aventures,g?.recompensesInventem,p.missions?.registre].every(x=>x==null||objecte(x)))return false;
+  for(const a of Object.values(g?.aventures||{})){
+    if(!objecte(a)||a.slots!=null&&(!Array.isArray(a.slots)||a.slots.length>3||
+      a.slots.some(s=>typeof s!=='boolean')))return false;
+  }
+  for(const [k,m] of Object.entries(p.missions?.registre||{})){
+    if(!granAventuraParseClau(k))continue;
+    if(!objecte(m)||m.completacions!=null&&(!Array.isArray(m.completacions)||
+      m.completacions.some(c=>!objecte(c)||typeof c.sessionId!=='string'||!c.sessionId)))return false;
+  }
+  return true;
+}
+
+// També comprovam els identificadors desats abans de fusionar o reparar.
+function granAventuraCatalegCobreix(p){
+  const dies=granAventuraDies(),g=p?.granAventura;
+  if(!granAventuraCatalegValid(dies))return false;
+  const capitols=new Set(dies.map(d=>d.id));
+  const instancies=new Set(dies.flatMap(d=>d.slots.map(s=>s.instanciaId)));
+  function inclosa(k,ids){
+    const c=granAventuraParseClau(k);
+    return c&&Number.isSafeInteger(c.lap)&&c.lap>0&&ids.has(c.aventuraId)&&
+      k===granAventuraClau(c.aventuraId,c.lap);
+  }
+  return (!g?.aventuraActiva||capitols.has(g.aventuraActiva))&&
+    [...Object.keys(g?.aventures||{}),...Object.keys(g?.recompensesInventem||{})].every(k=>inclosa(k,capitols))&&
+    Object.keys(p?.missions?.registre||{}).every(k=>!granAventuraParseClau(k)||inclosa(k,instancies));
+}
+
+// El número del sobre no indica la seva posició. La defineix el catàleg de cada dia.
+function granAventuraFusiona(local,copia){
+  const a=local.granAventura,b=copia.granAventura;
+  const ra=local.missions.registre,rb=copia.missions.registre;
+  const registre={...ra,...rb},lap=Math.max(a.lap,b.lap);
+  const aventures={...a.aventures,...b.aventures};
+  const premis={...b.recompensesInventem,...a.recompensesInventem};
+  const voltes=new Set();
+  for(const k of [...Object.keys(aventures),...Object.keys(registre)]){
+    const clau=granAventuraParseClau(k);
+    if(clau&&Number.isSafeInteger(clau.lap)&&clau.lap>0)voltes.add(clau.lap);
+  }
+  const obertes=[],enCurs=[];
+  for(const volta of voltes)for(const dia of granAventuraDies()){
+    const k=granAventuraClau(dia.id,volta),x=a.aventures[k],y=b.aventures[k];
+    const ids=dia.slots.map(s=>granAventuraRegistreMissioId(s.instanciaId,volta));
+    if(!x&&!y&&!ids.some(id=>registre[id]))continue;
+    const acabada=x?.estat==='completada'||y?.estat==='completada';
+    let darrera=0;
+    const slots=ids.map((id,i)=>{
+      const u=ra[id],v=rb[id];
+      const feta=acabada||x?.slots[i]||y?.slots[i]||u?.estat==='completada'||v?.estat==='completada';
+      if(!feta&&!u&&!v)return false;
+      const sessions=new Map();
+      for(const c of [...(u?.completacions||[]),...(v?.completacions||[])]){
+        if(!sessions.has(c.sessionId))sessions.set(c.sessionId,c);
+        if(Number.isFinite(c.ts))darrera=Math.max(darrera,c.ts);
+      }
+      const oberta=[u,v].find(m=>m?.estat==='en_curs'&&m.sessioActiva);
+      registre[id]={...v,...u,estat:feta?'completada':'pendent',sessioActiva:null,
+        completacions:[...sessions.values()],recompensaClaimed:!!(u?.recompensaClaimed||v?.recompensaClaimed)};
+      if(!feta&&oberta&&volta===lap)enCurs.push({id,dia:dia.id,sessio:oberta.sessioActiva});
+      return feta;
+    });
+    const completa=slots.every(Boolean);
+    const iniciada=slots.some(Boolean)||x?.estat==='en_curs'||y?.estat==='en_curs'||
+      ids.some(id=>ra[id]?.estat==='en_curs'||rb[id]?.estat==='en_curs');
+    const estat=completa?'completada':iniciada?'en_curs':'pendent';
+    const recompensaClaimed=!!(x?.recompensaClaimed||y?.recompensaClaimed||premis[k]);
+    if(recompensaClaimed&&dia.recompensaInventemId&&!premis[k])premis[k]=dia.recompensaInventemId;
+    const completadaAt=completa?Math.max(x?.completadaAt||0,y?.completadaAt||0)||darrera:0;
+    aventures[k]={estat,slots,completadaAt,recompensaClaimed};
+    if(volta===lap&&estat==='en_curs')obertes.push(dia.id);
+  }
+  // No avançam de volta ni repetim premis. La celebració final espera el toc de la nina.
+  const actual=[a,b].find(g=>g.lap===lap&&obertes.includes(g.aventuraActiva));
+  const aventuraActiva=actual?.aventuraActiva||obertes[0]||null;
+  const activa=enCurs.find(m=>m.dia===aventuraActiva);
+  if(activa&&!Object.values(registre).some(m=>m?.estat==='en_curs')){
+    registre[activa.id].estat='en_curs';
+    registre[activa.id].sessioActiva=activa.sessio;
+  }
+  return {registre,granAventura:{v:GRAN_AVENTURA_V,lap,aventuraActiva,aventures,recompensesInventem:premis}};
+}
+
 function granAventuraBloc(){
   const p=typeof progresLoad==='function'?progresLoad():{};
   return granAventuraCoerceBloc(p.granAventura)

@@ -145,10 +145,80 @@ function racopapaDiskPanel(){
   }catch(e){if(e.name!=='AbortError')racopapa.fileStatus['raco-conill']=e.message||'No s’ha pogut enllaçar el fitxer.';}
   if(state.place==='racopapa')render();
  }
- function racopapaPanelScene(){
+// Només carregam el catàleg quan l'operació necessita comparar sobres i missions.
+async function racopapaCatalegGA(boto){
+  if(granAventuraDies().length)return true;
+  boto.disabled=true;
+  const titol=boto.textContent;
+  boto.textContent='UN MOMENT…';
+  granAventuraCat.failed=false;
+  const dies=await new Promise(resolve=>granAventuraLoad(resolve));
+  boto.disabled=false;
+  boto.textContent=titol;
+  return !!dies?.length;
+}
+
+const RACO_GA_ANTERIOR='nostre-gran-aventura-abans-reparacio-v1';
+function racopapaPanellGA(){
+  let anterior=false;
+  try{anterior=!!localStorage.getItem(RACO_GA_ANTERIOR)}catch{}
+  return `<section class="raco-ga">
+    ${f2btn('REVISA EL PROGRÉS DE L’AVENTURA','raco-ga-revisa')}
+    <p id="raco-ga-estat" role="status"></p>
+    <a id="raco-ga-anterior" download="progres-abans-de-reparar.json" href="#" ${anterior?'':'hidden'}>Descarrega la còpia del progrés anterior a la reparació</a>
+  </section>`;
+}
+
+async function racopapaRevisaGA(){
+  const missatge=app.querySelector('#raco-ga-estat');
+  if(!missatge||!racopapaAdultOk())return;
+  function informa(text){
+    missatge.textContent=text;
+    missatge.scrollIntoView({block:'nearest'});
+  }
+  try{
+    const llest=await racopapaCatalegGA(app.querySelector('[data-action="raco-ga-revisa"]'));
+    if(!missatge.isConnected||!racopapaAdultOk())return;
+    if(!llest)return informa('No s’ha pogut llegir el catàleg. Torna-ho a provar.');
+    const text=localStorage.getItem(PROGRES_LS_KEY),original=JSON.parse(text);
+    if(!granAventuraDadesValides(original))return informa('No s’ha pogut revisar el progrés. No s’ha canviat res.');
+    if(!granAventuraTeDades(original))return informa('Encara no hi ha cap aventura per revisar.');
+    if(!granAventuraCatalegCobreix(original))return informa('El catàleg no inclou tot el progrés. No s’ha canviat res.');
+    const abans=progresCoerce(original);
+    const {registre,granAventura}=granAventuraFusiona(abans,progresEmpty());
+    // L'ordre de les claus d'un JSON no és cap discrepància de progrés.
+    const ordenat=v=>JSON.stringify(v,(_,d)=>d&&typeof d==='object'&&!Array.isArray(d)
+      ? Object.fromEntries(Object.keys(d).sort().map(k=>[k,d[k]])) : d);
+    if(ordenat(abans.granAventura)===ordenat(granAventura)&&
+       ordenat(abans.missions.registre)===ordenat(registre)){
+      return informa('Els sobres i les missions de la Gran Aventura coincideixen.');
+    }
+    const anterior=localStorage.getItem(RACO_GA_ANTERIOR);
+    const avis=anterior?' La còpia local de la reparació anterior se substituirà.':'';
+    if(!window.confirm('Els sobres i les missions no coincideixen. Vols guardar una còpia del progrés actual en aquest navegador i reparar la Gran Aventura?'+avis)){
+      return informa('No s’ha canviat res.');
+    }
+    if(!racopapaAdultOk()||!missatge.isConnected)return;
+    const nou={...original,granAventura,missions:{...original.missions,registre},
+      meta:{...original.meta,updatedAt:Date.now()}};
+    const copia=JSON.stringify({backupVersion:BACKUP_VERSION,app:BACKUP_APP,exportedAt:Date.now(),keys:{[PROGRES_LS_KEY]:original}});
+    if(localStorage.getItem(PROGRES_LS_KEY)!==text||localStorage.getItem(RACO_GA_ANTERIOR)!==anterior){
+      return informa('El progrés ha canviat. Torna a revisar-lo.');
+    }
+    localStorage.setItem(RACO_GA_ANTERIOR,copia);
+    if(localStorage.getItem(RACO_GA_ANTERIOR)!==copia)return informa('No s’ha pogut verificar la còpia. No s’ha reparat res.');
+    app.querySelector('#raco-ga-anterior').hidden=false;
+    const resultat=JSON.stringify(nou);
+    if(localStorage.getItem(PROGRES_LS_KEY)!==text)return informa('El progrés ha canviat. Torna a revisar-lo.');
+    localStorage.setItem(PROGRES_LS_KEY,resultat);
+    informa(localStorage.getItem(PROGRES_LS_KEY)===resultat?'Progrés reparat. Ja pots continuar la Gran Aventura.':'Torna a revisar el progrés. No s’ha pogut confirmar la reparació.');
+  }catch{informa('No s’ha pogut completar la revisió. Comprova l’espai disponible i torna-ho a provar.')}
+}
+
+function racopapaPanelScene(){
   const msg=strip(racopapa.status||'');
   const estrella=typeof racopapaEstrellaSectionHtml==='function'?racopapaEstrellaSectionHtml():'';
-  return f2Scene('EL RACÓ DE PAPA',`<p class="raco-lead">DESA I RECUPERA EL PROGRÉS DEL DISPOSITIU.</p><div class="raco-device-files">${racopapaDiskPanel()}${racopapaCreaturePanel()}${racopapaInventPanel()}${racopapaRecordPanel()}${racopapaConillPanel()}</div>${estrella}<textarea id="raco-json" class="raco-textarea" rows="9" spellcheck="false" placeholder="Enganxa aquí el JSON de la còpia de seguretat..." aria-label="JSON de la còpia">${strip(racopapa.draft)}</textarea><label class="raco-check"><input type="checkbox" id="raco-replace-ok"> <span>ENTENC QUE SUBSTITUIRÉ TOTES LES DADES LOCALS DEL JOC</span></label>`,`<p id="raco-panel-msg" class="raco-msg" role="status">${msg}</p>`,f2btn('📤 EXPORTAR CÒPIA','raco-export')+f2btn('📥 FUSIONAR','raco-import-merge')+f2btn('⚠️ SUBSTITUIR TOT','raco-import-replace')+f2btn('SORTIR','raco-exit'),'mapa','raco-panel')
+  return f2Scene('EL RACÓ DE PAPA',`<p class="raco-lead">DESA I RECUPERA EL PROGRÉS DEL DISPOSITIU.</p><div class="raco-device-files">${racopapaDiskPanel()}${racopapaCreaturePanel()}${racopapaInventPanel()}${racopapaRecordPanel()}${racopapaConillPanel()}</div>${estrella}${racopapaPanellGA()}<textarea id="raco-json" class="raco-textarea" rows="9" spellcheck="false" placeholder="Enganxa aquí el JSON de la còpia de seguretat..." aria-label="JSON de la còpia">${strip(racopapa.draft)}</textarea><label class="raco-check"><input type="checkbox" id="raco-replace-ok"> <span>ENTENC QUE SUBSTITUIRÉ TOTES LES DADES LOCALS DEL JOC</span></label>`,`<p id="raco-panel-msg" class="raco-msg" role="status">${msg}</p>`,f2btn('📤 EXPORTAR CÒPIA','raco-export')+f2btn('📥 FUSIONAR','raco-import-merge')+f2btn('⚠️ SUBSTITUIR TOT','raco-import-replace')+f2btn('SORTIR','raco-exit'),'mapa','raco-panel')
 }
 
 function racopapaSetStatus(t){racopapa.status=String(t||'')}
@@ -180,7 +250,7 @@ function racopapaExport(){
   }catch{}
 }
 
-function racopapaImport(mode){
+async function racopapaImport(mode){
   racopapaSaveDraft();
   let pack;
   try{pack=JSON.parse(racopapa.draft)}catch{racopapaSetStatus('EL TEXT NO ÉS UN JSON VÀLID.');return}
@@ -195,9 +265,18 @@ function racopapaImport(mode){
   }
   if(typeof progresBackupImport!=='function'){racopapaSetStatus('NO ES POT IMPORTAR ARA.');return}
   const opts=mode==='replace'?{mode:'replace',replaceConfirmed:true}:{mode:'merge'};
-  const r=progresBackupImport(pack,opts);
+  let r=progresBackupImport(pack,opts);
+  if(r.reason==='cataleg'){
+    const camp=app.querySelector('#raco-json'),text=camp.value;
+    const llest=await racopapaCatalegGA(app.querySelector('[data-action="raco-import-merge"]'));
+    if(!camp.isConnected||!racopapaAdultOk()||camp.value!==text)return;
+    if(!llest)return racopapaSetStatus('NO S’HA POGUT LLEGIR EL CATÀLEG. NO S’HA FUSIONAT RES.');
+    r=progresBackupImport(pack,opts);
+  }
   if(!r.ok){
-    const why=r.reason==='validacio'?'LA CÒPIA NO ÉS CORRECTA.':r.reason==='replace'?'CAL CONFIRMAR LA SUBSTITUCIÓ.':'NO S’HA POGUT DESAR.';
+    const why=r.reason==='motor'?'EL MOTOR DE L’AVENTURA NO ESTÀ DISPONIBLE. NO S’HA FUSIONAT RES.':
+      r.reason==='incompatible'?'EL CATÀLEG NO INCLOU TOT EL PROGRÉS. NO S’HA FUSIONAT RES.':
+      r.reason==='validacio'?'LA CÒPIA NO ÉS CORRECTA.':r.reason==='replace'?'CAL CONFIRMAR LA SUBSTITUCIÓ.':'NO S’HA POGUT DESAR.';
     racopapaSetStatus(why);
     return
   }
@@ -227,7 +306,16 @@ action=function(id){
     case'raco-record-create':case'raco-record-open':case'raco-record-allow':void racopapaRecordAction(id);return;
     case'raco-conill-create':case'raco-conill-open':case'raco-conill-allow':void racopapaConillAction(id);return;
     case'raco-export':racopapaExport();render();return;
-    case'raco-import-merge':racopapaImport('merge');render();return;
+    case'raco-ga-revisa':void racopapaRevisaGA();return;
+    case'raco-import-merge':{
+      const camp=app.querySelector('#raco-json'),text=camp.value;
+      racopapaImport('merge').then(()=>{
+        if(!camp.isConnected||camp.value!==text||!racopapaAdultOk())return;
+        render();
+        app.querySelector('#raco-panel-msg')?.scrollIntoView({block:'nearest'});
+      });
+      return;
+    }
     case'raco-import-replace':racopapaImport('replace');render();return;
     case'raco-exit':racopapaClose();return;
   }
@@ -240,6 +328,18 @@ const renderRacoGate=render;
 render=function(){
   if(state.place==='racopapa'&&!racopapaAdultOk()){nav('racopapa-gate');return}
   const out=renderRacoGate();
-  if(state.place==='racopapa'&&racopapaAdultOk())window.VeusLocals?.panel(app.querySelector('.raco-device-files'));
+  if(state.place==='racopapa'&&racopapaAdultOk()){
+    window.VeusLocals?.panel(app.querySelector('.raco-device-files'));
+    const link=app.querySelector('#raco-ga-anterior');
+    if(link)link.onclick=e=>{
+      try{
+        const copia=localStorage.getItem(RACO_GA_ANTERIOR);
+        if(!copia||!racopapaAdultOk())throw Error();
+        const url=URL.createObjectURL(new Blob([copia],{type:'application/json'}));
+        link.href=url;
+        setTimeout(()=>URL.revokeObjectURL(url),1000);
+      }catch{e.preventDefault();app.querySelector('#raco-ga-estat').textContent='No s’ha pogut llegir la còpia anterior.'}
+    };
+  }
   return out
 };
