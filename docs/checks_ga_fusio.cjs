@@ -194,7 +194,9 @@ test('Dues sessions obertes · només una queda activa', () => {
 test('Sense motor o catàleg no es modifica el progrés', () => {
   const data = play(profile(), 0, [0], 'dades');
   const empty = backup(profile());
-  for (const [local, incoming] of [[data, empty], [empty, data]]) {
+  empty.keys[key] = profile().progresEmpty(); // Progrés inicial vàlid, no un paquet sense claus.
+  const blank = backup(profile());
+  for (const [local, incoming] of [[data, empty], [empty, data], [blank, data], [data, blank]]) {
     for (const [reason, script] of [['cataleg', 'granAventuraCat.list=null'],
                                    ['motor', 'granAventuraFusiona=undefined']]) {
       const p = profile(local);
@@ -202,7 +204,7 @@ test('Sense motor o catàleg no es modifica el progrés', () => {
       vm.runInContext(script, p);
       const result = p.progresBackupImport(incoming, {mode: 'merge'});
       assert.equal(result.ok, false);
-      assert.equal(result.reason, reason);
+      assert.equal(result.reason, incoming === blank ? 'buida' : reason);
       assert.deepEqual(backup(p).keys, before);
     }
   }
@@ -219,8 +221,10 @@ test('Catàleg incomplet o incompatible · cap escriptura en cap dels dos sentit
   wrongDay[6].id = 'altre-dia';
   wrongSlot[6].slots[0].instanciaId = 'altra-instancia';
   const empty = backup(profile());
+  empty.keys[key] = profile().progresEmpty(); // Progrés inicial vàlid, no un paquet sense claus.
+  const blank = backup(profile());
   for (const cat of [days.slice(0, 6), wrongDay, wrongSlot]) {
-    for (const [local, incoming] of [[fullRun, other], [other, fullRun], [empty, fullRun], [fullRun, empty]]) {
+    for (const [local, incoming] of [[fullRun, other], [other, fullRun], [empty, fullRun], [fullRun, empty], [blank, fullRun], [fullRun, blank]]) {
       const p = profile(local, cat);
       const before = backup(p).keys;
       p.localStorage.setItem = p.localStorage.removeItem = () => assert.fail('escriptura inesperada');

@@ -56,26 +56,101 @@ function progresMergeProgres(a,b){
     missions:{v:Math.max(pa.missions.v,pb.missions.v),registre},granAventura,meta:{updatedAt:Date.now()}};
 }
 function progresMergeRecords(a,b){const o={...(a||{})};Object.keys(b||{}).forEach(k=>{if(b[k])o[k]=true});return o}
-function progresMergeCreacions(a,b){const m=new Map();(a||[]).forEach(x=>{if(x?.id)m.set(x.id,x)});(b||[]).forEach(x=>{if(x?.id&&!m.has(x.id))m.set(x.id,x)});return[...m.values()]}
+function progresGaleriaAmbIds(galeria){
+  return galeria.every(x=>typeof x.id==='string'&&x.id.trim())&&
+    new Set(galeria.map(x=>x.id)).size===galeria.length;
+}
+function progresMergeCreacions(a,b){
+  const perId=new Map((a||[]).map(x=>[x.id,x]));
+  for(const x of b){
+    const anterior=perId.get(x.id);
+    if(anterior){
+      const camps=new Set([...Object.keys(x),...Object.keys(anterior)]);
+      if([...camps].some(k=>JSON.stringify(anterior[k])!==JSON.stringify(x[k])))return null;
+    }else perId.set(x.id,x);
+  }
+  return [...perId.values()];
+}
 function progresMergeSessions(a,b){const o={...(a||{})};Object.keys(b||{}).forEach(id=>{const ids=new Set([...(o[id]?.completedSessionIds||[]),...(b[id]?.completedSessionIds||[])]);o[id]={completedSessionIds:[...ids].slice(-BACKUP_SESSIONS_CAP)}});return o}
-function progresBackupCompute(mode,pack){const cur={};BACKUP_KEYS.forEach(k=>{cur[k]=progresBackupReadKey(k)});const imp=pack.keys,out={};if(mode==='replace'){BACKUP_KEYS.forEach(k=>{if(imp[k]!=null)out[k]=imp[k]});return out}out[PROGRES_LS_KEY]=progresMergeProgres(cur[PROGRES_LS_KEY]||progresEmpty(),imp[PROGRES_LS_KEY]||progresEmpty());out['nostre-fase1-records']=progresMergeRecords(cur['nostre-fase1-records'],imp['nostre-fase1-records']);out['nostre-creacions-v3']=progresMergeCreacions(cur['nostre-creacions-v3'],imp['nostre-creacions-v3']);out['nostre-activitats-sessions-v1']=progresMergeSessions(cur['nostre-activitats-sessions-v1'],imp['nostre-activitats-sessions-v1']);return out}
-function progresBackupSnapshot(){const s={};BACKUP_KEYS.forEach(k=>{s[k]=localStorage.getItem(k)});return s}
-function progresBackupRestoreSnapshot(s){BACKUP_KEYS.forEach(k=>{if(s[k]==null)localStorage.removeItem(k);else localStorage.setItem(k,s[k])})}
-function progresBackupWriteAll(out){const snap=progresBackupSnapshot();try{for(const k of BACKUP_KEYS){if(out[k]==null)continue;localStorage.setItem(k,JSON.stringify(out[k]))}return true}catch{progresBackupRestoreSnapshot(snap);return false}}
-function progresBackupSyncRuntime(){try{const rec=progresBackupReadKey('nostre-fase1-records');if(rec&&typeof state!=='undefined'&&state.unlocked)Object.assign(state.unlocked,rec)}catch{}try{const gal=progresBackupReadKey('nostre-creacions-v3');if(Array.isArray(gal)&&typeof f3LoadGalleryFromStorage==='function')f3LoadGalleryFromStorage(gal);else if(Array.isArray(gal)&&typeof f3!=='undefined'&&Array.isArray(f3.gallery))f3.gallery=gal.filter(x=>x&&['creature','drawing','object'].includes(x.kind))}catch{}}
+// La galeria antiga pot contenir dibuixos, criatures i invents. Quan hi ha
+// un fitxer vinculat, ni la fusió ni la substitució han de tocar aquesta clau.
+const BACKUP_GALERIA='nostre-creacions-v3';
+function progresBackupAbast(pack){
+  const valid=progresBackupValidaPack(pack);
+  if(!valid.ok)return {ok:false,reason:'validacio',errors:valid.errors};
+  const protegida=pack.keys[BACKUP_GALERIA]!=null&&
+    typeof UniversDibuixos!=='undefined'&&UniversDibuixos.active();
+  const claus=BACKUP_KEYS.filter(k=>pack.keys[k]!=null&&!(protegida&&k===BACKUP_GALERIA));
+  if(!claus.length)return {ok:false,reason:protegida?'nomesGaleria':'buida'};
+  if(claus.includes(BACKUP_GALERIA)&&!progresGaleriaAmbIds(pack.keys[BACKUP_GALERIA])){
+    return {ok:false,reason:'validacio'};
+  }
+  return {ok:true,claus,protegida};
+}
+function progresBackupCompute(mode,pack,claus,snap){
+  const out={};
+  for(const k of claus){
+    const entrant=pack.keys[k];
+    if(mode==='replace'){out[k]=entrant;continue}
+    const local=JSON.parse(snap[k]);
+    if(local!=null&&!progresBackupValidaPack({...pack,keys:{[k]:local}}).ok)throw Error('Dades locals');
+    if(k===PROGRES_LS_KEY)out[k]=progresMergeProgres(local||progresEmpty(),entrant);
+    if(k==='nostre-fase1-records')out[k]=progresMergeRecords(local,entrant);
+    if(k===BACKUP_GALERIA){
+      if(local&&!progresGaleriaAmbIds(local))throw Error('Galeria local');
+      out[k]=progresMergeCreacions(local,entrant);
+      if(!out[k])return null;
+    }
+    if(k==='nostre-activitats-sessions-v1')out[k]=progresMergeSessions(local,entrant);
+  }
+  return out;
+}
+function progresBackupWriteAll(out,snap){
+  const escrites=[];
+  try{
+    for(const k of Object.keys(out)){
+      const text=JSON.stringify(out[k]);
+      if(text===snap[k])continue;
+      localStorage.setItem(k,text);
+      escrites.push(k);
+    }
+    return true;
+  }catch{
+    for(const k of escrites.reverse()){
+      if(snap[k]==null)localStorage.removeItem(k);
+      else localStorage.setItem(k,snap[k]);
+    }
+    return false;
+  }
+}
+function progresBackupSyncRuntime(out){
+  const rec=out['nostre-fase1-records'],gal=out[BACKUP_GALERIA];
+  if(rec&&typeof state!=='undefined'&&state.unlocked)state.unlocked={...rec};
+  if(out['nostre-activitats-sessions-v1']&&typeof activitatsResetMem==='function')activitatsResetMem();
+  if(Array.isArray(gal)){
+    if(typeof f3LoadGalleryFromStorage==='function')f3LoadGalleryFromStorage(gal);
+    else if(typeof f3!=='undefined'&&Array.isArray(f3.gallery))f3.gallery=gal.slice();
+  }
+}
 function progresBackupImport(pack,opts){
   const o=opts||{},mode=o.mode==='replace'?'replace':'merge';
   if(mode==='replace'&&!o.replaceConfirmed)return {ok:false,reason:'replace'};
-  const valid=progresBackupValidaPack(pack);
-  if(!valid.ok)return {ok:false,reason:'validacio',errors:valid.errors};
-  if(mode==='merge'){
+  const abast=progresBackupAbast(pack);
+  if(!abast.ok)return abast;
+  const {claus,protegida}=abast;
+  if(protegida!==!!o.senseGaleria)return {ok:false,reason:'galeria'};
+  const snap={};
+  try{for(const k of claus)snap[k]=localStorage.getItem(k)}
+  catch{return {ok:false,reason:'lectura'}}
+  if(claus.includes(PROGRES_LS_KEY)){
     let local;
-    try{local=JSON.parse(localStorage.getItem(PROGRES_LS_KEY))}catch{return {ok:false,reason:'validacio'}}
+    try{if(mode==='merge')local=JSON.parse(snap[PROGRES_LS_KEY])}
+    catch{return {ok:false,reason:'lectura'}}
     const dades=[local,pack.keys[PROGRES_LS_KEY]];
     if(typeof granAventuraDadesValides==='function'&&!dades.every(granAventuraDadesValides)){
       return {ok:false,reason:'validacio'};
     }
-    if(dades.some(granAventuraTeDades)){
+    if(mode==='merge'&&dades.some(granAventuraTeDades)){
       if(typeof granAventuraFusiona!=='function'||typeof granAventuraCatalegCobreix!=='function'){
         return {ok:false,reason:'motor'};
       }
@@ -83,8 +158,11 @@ function progresBackupImport(pack,opts){
       if(!dades.every(granAventuraCatalegCobreix))return {ok:false,reason:'incompatible'};
     }
   }
-  const computed=progresBackupCompute(mode,pack);
-  if(!progresBackupWriteAll(computed))return {ok:false,reason:'escriptura'};
-  progresBackupSyncRuntime();
-  return {ok:true,mode}
+  let computed;
+  try{computed=progresBackupCompute(mode,pack,claus,snap)}
+  catch{return {ok:false,reason:'lectura'}}
+  if(!computed)return {ok:false,reason:'conflicte'};
+  if(!progresBackupWriteAll(computed,snap))return {ok:false,reason:'escriptura'};
+  progresBackupSyncRuntime(computed);
+  return {ok:true,mode};
 }
