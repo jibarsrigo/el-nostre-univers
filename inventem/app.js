@@ -408,6 +408,20 @@ function openPapa(){
  frame.addEventListener('papa-close',close);
  frame.addEventListener('papa-ready',()=>{
   if(!dialog.open)return;
+  // Només el dibuix reconstruït amb peces del catàleg. Cap nom, registre ni fitxer.
+  try {
+   const doc=frame.contentDocument, target=doc?.getElementById('guestArt');
+   if(target&&frame.contentWindow.location.origin===location.origin){
+    const source=playData().c, look=M.fresh('creature');
+    for(const key of ['body','eyes','mouth','ears','wings','feet','tail','mark','accessory','color','accent','nature']){
+     if(M.cats[key].some(option=>option.id===source[key]))look[key]=source[key];
+    }
+    target.innerHTML=A.creature(look);
+    doc.dispatchEvent(new CustomEvent('papa-guest',{detail:{
+     body:look.body,eyes:look.eyes,mouth:look.mouth,accessory:look.accessory,nature:look.nature
+    }}));
+   }
+  } catch { /* Sense acompanyant es pot jugar igualment. */ }
   back.hidden=true;
   frame.focus();
  },{once:true});
@@ -424,7 +438,7 @@ function openPapa(){
   scheduleIdle();
  },{once:true});
  // Mantenim el jardí muntat per conservar la criatura, els objectes i les bombolles.
- frame.src='papa/index.html?v=caseta01-llengua01&so='+(soundOn?1:0);
+ frame.src='papa/index.html?v=caseta01-llengua01-jugam-tots-tres-r21&so='+(soundOn?1:0);
  root.append(dialog);
  dialog.showModal();
 }

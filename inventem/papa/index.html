@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#38214c">
   <title>Feim el burro! · El nostre univers</title>
-  <link rel="stylesheet" href="joc.css">
+  <link rel="stylesheet" href="joc.css?v=jugam-tots-tres-r21">
   <script defer src="sons.js"></script>
-  <script defer src="joc.js?v=pantalla01"></script>
+  <script defer src="joc.js?v=pantalla01-jugam-tots-tres-r21"></script>
 </head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -67,6 +67,24 @@
      <use href="#gleam" transform="translate(14 114) scale(.8)"/><use href="#gleam" transform="translate(98 30)"/>
     </svg>
    </button>
+   <div id="guestBox" hidden>
+    <div id="guestLift"><div id="guestArt" aria-hidden="true"></div></div>
+    <button id="guest" aria-label="Convida la criatura a jugar"></button>
+    <span id="guestZ" aria-hidden="true">Z z z</span>
+   </div>
+   <button id="pillow" aria-label="El coixí per dormir" hidden>
+    <img src="../scenes/joc-cushion.webp" alt=""><span aria-hidden="true">Zz</span>
+   </button>
+   <span id="dadZ" aria-hidden="true" hidden>Z z z</span>
+   <button id="withdraw" aria-label="Retira la ploma" hidden>
+    <svg viewBox="0 0 80 80" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+     <circle cx="40" cy="40" r="36" fill="#632e62" stroke="#ffe4a7" stroke-width="3"/>
+     <path d="M52 20Q28 22 29 38L36 40L28 41Q25 52 32 53Q46 51 49 39L43 40L50 35Z" fill="#f780a3" stroke="#ffdfa3" stroke-width="2.4"/>
+     <path d="M25 60L44 31" stroke="#fff5c6" stroke-width="3"/>
+     <path d="M60 38Q63 55 43 58 M49 49L41 58 52 64" stroke="#fff6be" stroke-width="4.6"/>
+    </svg>
+   </button>
+   <div id="traces" aria-hidden="true"></div>
    <div id="caption" role="status" aria-atomic="true"></div>
  </section>
  <div id="fx" aria-hidden="true"></div>
