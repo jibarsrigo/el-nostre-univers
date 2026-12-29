@@ -1,5 +1,5 @@
 'use strict';
-/* PADRINA-01 · Identificadors estables: no renumerar. */
+/* PADRINA-MISSATGES-01 · Identificadors estables: no renumerar. */
 const PADRINA_MISSATGES = Object.freeze([
   {
     "id": "p001",
@@ -13,7 +13,7 @@ const PADRINA_MISSATGES = Object.freeze([
   },
   {
     "id": "p003",
-    "text": "No hi ha cap estrella que brilli com tu.",
+    "text": "Ai, filleta meva, quin gust fa veure't créixer!",
     "pose": "emocionada"
   },
   {
@@ -38,7 +38,7 @@ const PADRINA_MISSATGES = Object.freeze([
   },
   {
     "id": "p008",
-    "text": "Les coses més polides no sempre es poden veure. A vegades se senten dins el cor.",
+    "text": "Saps quin regal m'agrada més? Que passem una estoneta juntes.",
     "pose": "orgull"
   },
   {
@@ -48,77 +48,77 @@ const PADRINA_MISSATGES = Object.freeze([
   },
   {
     "id": "p010",
-    "text": "Si no te surt a la primera, ho pots tornar a provar.",
+    "text": "Si t'has embolicat amb un nus, atura't. Desfés-lo a poc a poc.",
     "pose": "tendresa"
   },
   {
     "id": "p011",
-    "text": "Les flors no creixen totes en un dia.",
+    "text": "Una flor necessita temps per obrir-se. Tu també en tens, de temps.",
     "pose": "calma"
   },
   {
     "id": "p012",
-    "text": "Cada petita passa és una passa endavant.",
+    "text": "De mica en mica s'omple la pica. Una goteta rere l'altra!",
     "pose": "aplaudiment"
   },
   {
     "id": "p013",
-    "text": "No fa falta fer-ho tot tot d'una.",
+    "text": "Si encara no ho has acabat, ho pots deixar per demà. No passa res.",
     "pose": "paciencia"
   },
   {
     "id": "p014",
-    "text": "A vegades, descansar és la millor manera de continuar.",
+    "text": "Quan el cos te demana repòs, escolta'l, tresor.",
     "pose": "somni"
   },
   {
     "id": "p015",
-    "text": "Fins i tot les padrines necessitam practicar!",
+    "text": "Fent i desfent, es fa l'aprenent. Idò sí, les padrines també aprenem!",
     "pose": "rialla"
   },
   {
     "id": "p016",
-    "text": "Les coses difícils poden tornar més fàcils amb el temps.",
+    "text": "Cada cosa a son temps, i a Nadal neules! No tot ha de ser avui.",
     "pose": "calma"
   },
   {
     "id": "p017",
-    "text": "Aquest univers és ple de coses que encara no has descobert.",
+    "text": "Has mirat mai com canvia el color del cel quan es pon el sol?",
     "pose": "curiositat"
   },
   {
     "id": "p018",
-    "text": "Mira bé els racons petits. Hi pot haver grans sorpreses!",
+    "text": "Mira davall una fulla, amb esment. Potser hi ha una marieta!",
     "pose": "ulleres"
   },
   {
     "id": "p019",
-    "text": "No deixis mai de fer preguntes.",
+    "text": "Si no ho saps, demana-ho. Jo tampoc no ho sé tot, reina.",
     "pose": "escolta"
   },
   {
     "id": "p020",
-    "text": "A vegades, canviar de camí és una bona idea.",
+    "text": "Si una peça no encaixa, gira-la un poc. No fa falta fer força.",
     "pose": "idea"
   },
   {
     "id": "p021",
-    "text": "Què creus que s'amaga darrere aquella porta?",
+    "text": "Mira les formigues! Amb un trosset cada vegada, fan molta feina.",
     "pose": "pensativa"
   },
   {
     "id": "p022",
-    "text": "M'encanta quan descobreixes coses noves.",
+    "text": "M'agrada quan me dius «per què?». Així podem aprendre plegades.",
     "pose": "aplaudiment"
   },
   {
     "id": "p023",
-    "text": "El món és molt més gran del que pareix.",
+    "text": "Quan plou i fa sol, mira el cel. Potser hi trobaràs un arc de Sant Martí.",
     "pose": "sorpresa"
   },
   {
     "id": "p024",
-    "text": "Avui podria ser un bon dia per explorar un lloc diferent.",
+    "text": "Si anam a passejar sense pressa, podem sentir cantar els ocells.",
     "pose": "salut"
   },
   {
@@ -128,17 +128,17 @@ const PADRINA_MISSATGES = Object.freeze([
   },
   {
     "id": "p026",
-    "text": "Tancant els ulls, pots arribar a llocs meravellosos.",
+    "text": "Abans de dormir, pots pensar en una cosa polida que voldries somiar.",
     "pose": "somni"
   },
   {
     "id": "p027",
-    "text": "Una petita idea pot convertir-se en una gran aventura.",
+    "text": "Amb una capsa de cartró i una manta podem fer una caseta!",
     "pose": "idea"
   },
   {
     "id": "p028",
-    "text": "Inventa una cosa que no hagi vist mai ningú!",
+    "text": "D'un retall de paper en poden sortir unes ales. No el tiris encara!",
     "pose": "magia"
   },
   {
@@ -148,32 +148,32 @@ const PADRINA_MISSATGES = Object.freeze([
   },
   {
     "id": "p030",
-    "text": "Les coses més originals comencen amb un «I si...?».",
+    "text": "Què hi veus, en aquell núvol? Jo hi veig un conill amb una coa ben llarga.",
     "pose": "curiositat"
   },
   {
     "id": "p031",
-    "text": "Amb un llapis pots crear un món sencer.",
+    "text": "Dibuixa'm una flor com tu vulguis. No importa si no n'hi ha cap d'igual.",
     "pose": "magia"
   },
   {
     "id": "p032",
-    "text": "No fa falta que el teu dibuix sigui perfecte. Ha de ser teu.",
+    "text": "M'agraden els teus dibuixos perquè els has fets tu.",
     "pose": "orgull"
   },
   {
     "id": "p033",
-    "text": "No tenguis por de provar coses noves.",
+    "text": "Si qualque cosa te fa por, conta-ho a un gran de qui et fiïs.",
     "pose": "salut"
   },
   {
     "id": "p034",
-    "text": "Ser valenta no vol dir no tenir por.",
+    "text": "Pots tenir por i ser valenta alhora, amor meu.",
     "pose": "consol"
   },
   {
     "id": "p035",
-    "text": "Pots fer més coses de les que t'imagines.",
+    "text": "Recordes quan una cosa no te sortia i ara ja la saps fer? Quina alegria!",
     "pose": "aplaudiment"
   },
   {
@@ -183,22 +183,22 @@ const PADRINA_MISSATGES = Object.freeze([
   },
   {
     "id": "p037",
-    "text": "No passa res si t'equivoques.",
+    "text": "Qui té boca s'equivoca. I les padrines també!",
     "pose": "tendresa"
   },
   {
     "id": "p038",
-    "text": "Està molt bé demanar ajuda quan la necessites.",
+    "text": "Quan no pots fer una cosa tota sola, demana ajuda. Ho feim tots!",
     "pose": "escolta"
   },
   {
     "id": "p039",
-    "text": "Cada dia pots descobrir qualque cosa nova de tu mateixa.",
+    "text": "Si una cosa se romp, mira si la podem adobar abans de tirar-la.",
     "pose": "curiositat"
   },
   {
     "id": "p040",
-    "text": "Confia en tu, petita meva.",
+    "text": "T'has atrevit a provar-ho? Idò me n'alegr molt, t'hagi sortit o no.",
     "pose": "orgull"
   },
   {
@@ -208,7 +208,7 @@ const PADRINA_MISSATGES = Object.freeze([
   },
   {
     "id": "p042",
-    "text": "També hi ha dies per estar tranquil·la.",
+    "text": "Si hi ha massa renou, un raconet tranquil va molt bé.",
     "pose": "calma"
   },
   {
@@ -218,7 +218,7 @@ const PADRINA_MISSATGES = Object.freeze([
   },
   {
     "id": "p044",
-    "text": "Si estàs trista, no has d'amagar les llàgrimes.",
+    "text": "Si tens ganes de plorar, plora, tresor. Papà i mamà et poden consolar.",
     "pose": "consol"
   },
   {
@@ -233,27 +233,27 @@ const PADRINA_MISSATGES = Object.freeze([
   },
   {
     "id": "p047",
-    "text": "Pren-te el temps que necessitis.",
+    "text": "Quan estàs enfadada, espera un poc abans de contestar.",
     "pose": "paciencia"
   },
   {
     "id": "p048",
-    "text": "Avui pots jugar, descansar o simplement imaginar.",
+    "text": "Hi ha dies que tot surt tort, amor meu. Demà serà un altre dia.",
     "pose": "somni"
   },
   {
     "id": "p049",
-    "text": "Un petit gest pot alegrar el dia a qualcú.",
+    "text": "Si qualcú està tot sol, li pots dir: «Vols jugar amb mi?».",
     "pose": "tendresa"
   },
   {
     "id": "p050",
-    "text": "És ben polit compartir les coses que ens fan riure.",
+    "text": "Si compartim una taronja, berenam totes dues i ens feim companyia.",
     "pose": "rialla"
   },
   {
     "id": "p051",
-    "text": "Els millors amics no han de ser tots iguals.",
+    "text": "A tu t'agraden els conills i a una amiga els cans. I tan amigues!",
     "pose": "pensativa"
   },
   {
@@ -263,22 +263,22 @@ const PADRINA_MISSATGES = Object.freeze([
   },
   {
     "id": "p053",
-    "text": "Pots ser amable i també dir que no.",
+    "text": "Si no vols una besada, pots dir que no. Una besada s'ha de voler.",
     "pose": "calma"
   },
   {
     "id": "p054",
-    "text": "Demanar perdó pot ser un acte de valentia.",
+    "text": "Si has fet mal a qualcú, demana-li perdó i mira com el pots ajudar.",
     "pose": "orgull"
   },
   {
     "id": "p055",
-    "text": "Tracta els animals amb tendresa.",
+    "text": "Si un conill s'amaga, deixa'l tranquil. També li agrada tenir un raconet seu.",
     "pose": "tendresa"
   },
   {
     "id": "p056",
-    "text": "Sempre hi ha lloc per a un amic més.",
+    "text": "Quan una nina no sap com entrar al joc, fes-li un lloc devora tu.",
     "pose": "salut"
   },
   {
@@ -288,12 +288,12 @@ const PADRINA_MISSATGES = Object.freeze([
   },
   {
     "id": "p058",
-    "text": "Volia fer aparèixer una flor i m'ha sortit una patata!",
+    "text": "Una coca que ha sortit un poc torta també pot ser ben bona!",
     "pose": "sorpresa"
   },
   {
     "id": "p059",
-    "text": "Crec que la meva vareta avui té son.",
+    "text": "Si els calcetins no fan parella, avui en durem un de cada color!",
     "pose": "entremaliada"
   },
   {
@@ -303,57 +303,57 @@ const PADRINA_MISSATGES = Object.freeze([
   },
   {
     "id": "p061",
-    "text": "He intentat ensenyar a ballar a una granota. Era més bona que jo!",
+    "text": "Si ens equivocam ballant, ho arreglam amb una rialla i una volta més!",
     "pose": "rialla"
   },
   {
     "id": "p062",
-    "text": "Què fa una padrina sense ulleres? Cercar les ulleres!",
+    "text": "A vegades cercam tan enfora que no veim el que tenim davant el nas.",
     "pose": "ulleres"
   },
   {
     "id": "p063",
-    "text": "He perdut una estrella... No serà dins la meva bossa?",
+    "text": "Una pedra lluenta, una copinya, una fulla… Quants de tresors dins una butxaca!",
     "pose": "sorpresa"
   },
   {
     "id": "p064",
-    "text": "Si veus un núvol amb bigotis, avisa'm!",
+    "text": "Pobre caragol, com ha de fer via si du la casa a l'esquena?",
     "pose": "entremaliada"
   },
   {
     "id": "p065",
-    "text": "Guarda les coses que te fan somriure.",
+    "text": "Si una fotografia te fa somriure, guarda-la com un tresor.",
     "pose": "emocionada"
   },
   {
     "id": "p066",
-    "text": "Un dibuix pot guardar un record molt especial.",
+    "text": "De vegades, el regal més polit és un dibuix fet per tu.",
     "pose": "tendresa"
   },
   {
     "id": "p067",
-    "text": "No tots els tresors són d'or.",
+    "text": "No tots els tresors són d'or. N'hi ha que són estones de rialles.",
     "pose": "secret"
   },
   {
     "id": "p068",
-    "text": "M'agraden les històries que inventes.",
+    "text": "Conta'm un conte inventat per tu. Avui seré jo qui escolti.",
     "pose": "escolta"
   },
   {
     "id": "p069",
-    "text": "A vegades, els millors moments són els més senzills.",
+    "text": "Un pa amb oli i una estona de conversa. Hi ha alegries ben senzilles.",
     "pose": "calma"
   },
   {
     "id": "p070",
-    "text": "Pots fer un dibuix de qualque cosa que t'hagi fet feliç.",
+    "text": "Una flor feta de paper i regalada amb estimació no es marcirà mai.",
     "pose": "idea"
   },
   {
     "id": "p071",
-    "text": "Les coses petites també mereixen un lloc dins els teus records.",
+    "text": "Els dies polits tornen una miqueta quan els recordam.",
     "pose": "orgull"
   },
   {
@@ -363,42 +363,42 @@ const PADRINA_MISSATGES = Object.freeze([
   },
   {
     "id": "p073",
-    "text": "El bosc amaga més secrets dels que t'imagines.",
+    "text": "Atura't un poc al bosc. Sentiràs coses que si corres no sentiries.",
     "pose": "secret"
   },
   {
     "id": "p074",
-    "text": "En Rosset sempre està a punt per viure una aventura!",
+    "text": "Fins i tot En Rosset necessita una estoneta de repòs després de jugar.",
     "pose": "salut"
   },
   {
     "id": "p075",
-    "text": "Has anat a veure el teu conill?",
+    "text": "Mira com el teu conill mou el nas! Els animals també ens diuen coses.",
     "pose": "curiositat"
   },
   {
     "id": "p076",
-    "text": "Dins el castell hi ha màgies que encara no coneixes.",
+    "text": "Una mà que ajuda pot fer més màgia que una vareta.",
     "pose": "secret"
   },
   {
     "id": "p077",
-    "text": "Cada llibre pot ser una porta cap a un altre món.",
+    "text": "Quan obres un llibre, pots fer un viatge sense moure't de la cadira.",
     "pose": "magia"
   },
   {
     "id": "p078",
-    "text": "El Pont dels Enigmes està ple de sorpreses.",
+    "text": "Si no saps per on anar, mira bé el camí abans de fer la primera passa.",
     "pose": "sorpresa"
   },
   {
     "id": "p079",
-    "text": "Fins i tot les criatures més petites poden viure grans aventures.",
+    "text": "No ho pareix, veritat? D'una llavor tan petita en pot sortir un arbre!",
     "pose": "emocionada"
   },
   {
     "id": "p080",
-    "text": "Records, històries, amics i aventures... Aquesta és la màgia del nostre univers.",
+    "text": "Quan tornis d'una aventura, conta a ca teva què has descobert.",
     "pose": "magia"
   },
   {
@@ -453,7 +453,7 @@ const PADRINA_MISSATGES = Object.freeze([
   },
   {
     "id": "p091",
-    "text": "Quan tu fas un cor i jo en faig un altre, ja en tenim dos!",
+    "text": "Quan pens en tu, se m'omple el cor d'alegria.",
     "pose": "cor"
   },
   {
@@ -463,7 +463,7 @@ const PADRINA_MISSATGES = Object.freeze([
   },
   {
     "id": "p093",
-    "text": "Psst! En Rosset ha deixat una petjada dins el meu llibre.",
+    "text": "Psst! Un dibuix davall el coixí de mamà li pot alegrar el matí.",
     "pose": "secret"
   },
   {
@@ -478,12 +478,12 @@ const PADRINA_MISSATGES = Object.freeze([
   },
   {
     "id": "p096",
-    "text": "Si poguessis dur una estrella dins la butxaca, on la duries?",
+    "text": "Quan miris les estrelles, demana a papà si també les mirava de petit.",
     "pose": "curiositat"
   },
   {
     "id": "p097",
-    "text": "Bravo! Ara fes una reverència, que jo encara aplaudesc!",
+    "text": "M'encanta veure't provar coses noves, encara que no te surtin a la primera!",
     "pose": "aplaudiment"
   },
   {
@@ -502,3 +502,73 @@ const PADRINA_MISSATGES = Object.freeze([
     "pose": "cor"
   }
 ].map(Object.freeze));
+
+/* Textos anteriors: només per conservar els favorits marcats abans de la revisió. */
+const PADRINA_MISSATGES_ANTICS = Object.freeze({
+  "p003": "No hi ha cap estrella que brilli com tu.",
+  "p008": "Les coses més polides no sempre es poden veure. A vegades se senten dins el cor.",
+  "p010": "Si no te surt a la primera, ho pots tornar a provar.",
+  "p011": "Les flors no creixen totes en un dia.",
+  "p012": "Cada petita passa és una passa endavant.",
+  "p013": "No fa falta fer-ho tot tot d'una.",
+  "p014": "A vegades, descansar és la millor manera de continuar.",
+  "p015": "Fins i tot les padrines necessitam practicar!",
+  "p016": "Les coses difícils poden tornar més fàcils amb el temps.",
+  "p017": "Aquest univers és ple de coses que encara no has descobert.",
+  "p018": "Mira bé els racons petits. Hi pot haver grans sorpreses!",
+  "p019": "No deixis mai de fer preguntes.",
+  "p020": "A vegades, canviar de camí és una bona idea.",
+  "p021": "Què creus que s'amaga darrere aquella porta?",
+  "p022": "M'encanta quan descobreixes coses noves.",
+  "p023": "El món és molt més gran del que pareix.",
+  "p024": "Avui podria ser un bon dia per explorar un lloc diferent.",
+  "p026": "Tancant els ulls, pots arribar a llocs meravellosos.",
+  "p027": "Una petita idea pot convertir-se en una gran aventura.",
+  "p028": "Inventa una cosa que no hagi vist mai ningú!",
+  "p030": "Les coses més originals comencen amb un «I si...?».",
+  "p031": "Amb un llapis pots crear un món sencer.",
+  "p032": "No fa falta que el teu dibuix sigui perfecte. Ha de ser teu.",
+  "p033": "No tenguis por de provar coses noves.",
+  "p034": "Ser valenta no vol dir no tenir por.",
+  "p035": "Pots fer més coses de les que t'imagines.",
+  "p037": "No passa res si t'equivoques.",
+  "p038": "Està molt bé demanar ajuda quan la necessites.",
+  "p039": "Cada dia pots descobrir qualque cosa nova de tu mateixa.",
+  "p040": "Confia en tu, petita meva.",
+  "p042": "També hi ha dies per estar tranquil·la.",
+  "p044": "Si estàs trista, no has d'amagar les llàgrimes.",
+  "p047": "Pren-te el temps que necessitis.",
+  "p048": "Avui pots jugar, descansar o simplement imaginar.",
+  "p049": "Un petit gest pot alegrar el dia a qualcú.",
+  "p050": "És ben polit compartir les coses que ens fan riure.",
+  "p051": "Els millors amics no han de ser tots iguals.",
+  "p053": "Pots ser amable i també dir que no.",
+  "p054": "Demanar perdó pot ser un acte de valentia.",
+  "p055": "Tracta els animals amb tendresa.",
+  "p056": "Sempre hi ha lloc per a un amic més.",
+  "p058": "Volia fer aparèixer una flor i m'ha sortit una patata!",
+  "p059": "Crec que la meva vareta avui té son.",
+  "p061": "He intentat ensenyar a ballar a una granota. Era més bona que jo!",
+  "p062": "Què fa una padrina sense ulleres? Cercar les ulleres!",
+  "p063": "He perdut una estrella... No serà dins la meva bossa?",
+  "p064": "Si veus un núvol amb bigotis, avisa'm!",
+  "p065": "Guarda les coses que te fan somriure.",
+  "p066": "Un dibuix pot guardar un record molt especial.",
+  "p067": "No tots els tresors són d'or.",
+  "p068": "M'agraden les històries que inventes.",
+  "p069": "A vegades, els millors moments són els més senzills.",
+  "p070": "Pots fer un dibuix de qualque cosa que t'hagi fet feliç.",
+  "p071": "Les coses petites també mereixen un lloc dins els teus records.",
+  "p073": "El bosc amaga més secrets dels que t'imagines.",
+  "p074": "En Rosset sempre està a punt per viure una aventura!",
+  "p075": "Has anat a veure el teu conill?",
+  "p076": "Dins el castell hi ha màgies que encara no coneixes.",
+  "p077": "Cada llibre pot ser una porta cap a un altre món.",
+  "p078": "El Pont dels Enigmes està ple de sorpreses.",
+  "p079": "Fins i tot les criatures més petites poden viure grans aventures.",
+  "p080": "Records, històries, amics i aventures... Aquesta és la màgia del nostre univers.",
+  "p091": "Quan tu fas un cor i jo en faig un altre, ja en tenim dos!",
+  "p093": "Psst! En Rosset ha deixat una petjada dins el meu llibre.",
+  "p096": "Si poguessis dur una estrella dins la butxaca, on la duries?",
+  "p097": "Bravo! Ara fes una reverència, que jo encara aplaudesc!"
+});
