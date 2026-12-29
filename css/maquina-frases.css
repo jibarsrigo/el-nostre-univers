@@ -428,3 +428,46 @@
 .mos-machine .mf-slot-btn.mos-hint {box-shadow:0 0 15px 3px #ffd451}
 .mos-tip {position:absolute;top:6%;left:5%;width:90%;z-index:3;font-size:clamp(14px,1.65vw,22px);color:#ffe49a}
 .mos-machine .mf-slot-btn--on:disabled {opacity:1}
+
+/* Llibres Mossegats · tres aventures al mateix prestatge. */
+.jocs-lupa-menu.jocs-lupa-menu--monster {
+  width: min(940px, 100%);
+}
+.jocs-lupa-menu--monster .jocs-lupa-card-label {
+  margin: auto 0;
+  text-wrap: balance;
+}
+.jocs-lupa-menu--monster .words-hub-thumb {
+  display: grid;
+  grid-template-rows: 67% 29%;
+  justify-items: center;
+  align-items: center;
+  background: radial-gradient(ellipse at 50% 40%, #fce48f88, #49305866 55%, #261535cc), url("../imagenes/biblioteca.webp") center / cover;
+}
+.words-hub-thumb > img {
+  width: 94%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 4px #250e33aa);
+}
+.words-hub-thumb > span {
+  display: flex;
+  height: 85%;
+  gap: 6px;
+}
+.words-hub-thumb b {
+  display: grid;
+  place-items: center;
+  background: #ffefc7;
+  color: #46244e;
+  text-shadow: none;
+  border-radius: 20%;
+  aspect-ratio: 1;
+  height: 100%;
+  font-size: clamp(18px, 2.6vw, 29px);
+  box-shadow: 0 2px 0 #b37b42, 0 3px 6px #210f32b3;
+}
+.words-hub-thumb b:nth-child(2) {
+  color: #fff6d5;
+  background: #70529c;
+}

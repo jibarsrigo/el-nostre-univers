@@ -336,8 +336,16 @@ function jocsMaquinaFrasesScene() {
   return mfF2Wrap(stage, actions, prep);
 }
 
+function wordsHubCardHtml() {
+  const thumb = `<span class="jocs-lupa-card-thumb words-hub-thumb" aria-hidden="true">
+    <img src="imagenes/personatges/personatge-gat.webp" alt="" draggable="false">
+    <span><b>G</b><b>?</b><b>T</b></span>
+  </span>`;
+  return jocsLupaCard('words-open', 'PARAULES SECRETES', thumb);
+}
+
 function monsterHubSceneWithMf() {
-  const menu = `<div class="jocs-lupa-menu jocs-lupa-menu--monster">${jocsLupaCard('mm-open-joc', 'DONA MENJAR AL MONSTRET', mmHubThumbHtml())}${mfHubCardHtml()}</div>`;
+  const menu = `<div class="jocs-lupa-menu jocs-lupa-menu--monster">${jocsLupaCard('mm-open-joc', 'DONA MENJAR AL MONSTRET', mmHubThumbHtml())}${mfHubCardHtml()}${wordsHubCardHtml()}</div>`;
   return f2Scene(
     'LLIBRES MOSSEGATS',
     menu,
