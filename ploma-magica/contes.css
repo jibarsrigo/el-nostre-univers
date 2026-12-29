@@ -121,8 +121,8 @@ button:focus-visible{outline-color:#975b25}.bar button:focus-visible{outline-col
 .reading-effect.feathers{border-radius:90% 10%;background:linear-gradient(45deg,#d9baef 44%,white 48%,#ac85da 55%)}
 .reading-effect.notes{color:#ffeb81;text-shadow:0 0 4px #614068,1px 2px 1px #5c3051}
 #reward .read-clue{display:block;color:#6b3873;font-size:1.08em;letter-spacing:.028em}
-/* The upper edge of the balloon, duck and alarm clock must stay visible. */
-#garden-art:is([data-story="pirata"],[data-story="patins"],[data-story="lluna"]) .plate{width:min(100cqw,100cqh)}
+/* Keep edge targets visible and the frame stable across all six pages. */
+#garden-art .plate{width:min(100cqw,100cqh)}
 /* The balloon and bird appear on opposite sides. The lettering stays upright. */
 .plate.reverse-art .illustration,.garden-art:has(> .reverse-art) > .backdrop{transform:scaleX(-1)}
 #home-art:is([data-story="pirata"],[data-story="patins"],[data-story="lluna"]) img{object-position:center 7%}
