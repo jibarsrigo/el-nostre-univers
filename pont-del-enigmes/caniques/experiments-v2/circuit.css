@@ -1,0 +1,58 @@
+body{overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+#frame.pont-ui-master{--ui-nav-h:4.65cqw;--ui-msg-h:5.45cqw;--ui-title-h:6.65cqw}
+#frame.pont-ui-master header{top:1.55%;height:6.5cqw;align-items:flex-start}
+#frame.pont-ui-master header>div{display:flex;align-items:center;gap:.65cqw}
+#frame.pont-ui-master h1{position:absolute;left:50%;transform:translateX(-50%);width:38cqw;display:grid;top:-.35cqw;gap:.6cqw;padding:.7cqw 2.4cqw 1.24cqw;grid-template-columns:3cqw 1fr 3cqw}
+#frame.pont-ui-master h1 .title-main{font-size:2cqw}
+#frame.pont-ui-master h1 small{font-size:.87cqw}
+#frame.pont-ui-master :is(#back,#hint,#retry){font-size:1.57cqw;gap:.4cqw;padding:0 1.8cqw;min-width:12cqw;line-height:1}
+#frame.pont-ui-master #sound{background:url('../../assets/ui-boto-circular-lila.webp') center/contain no-repeat;width:var(--ui-nav-h);height:var(--ui-nav-h);padding:0;border:0;box-shadow:none;display:grid;place-items:center;min-height:0;filter:drop-shadow(0 3px 2px #29140166)}
+#sound svg{width:53%}#sound[aria-pressed=true] .off,#sound[aria-pressed=false] .on{display:none}
+#frame.pont-ui-master footer{bottom:1.2%;justify-content:flex-end;height:var(--ui-msg-h)}
+#frame.pont-ui-master #mission{position:absolute;left:15.5%;width:40cqw;display:grid;place-items:center;white-space:nowrap;font-size:1.59cqw;padding:0 2cqw .19cqw}
+#frame.pont-ui-master #mission-text{white-space:nowrap}
+#frame.pont-ui-master #mission-text.compact{font-size:1.32cqw}
+#frame.pont-ui-master button:disabled{opacity:.62;cursor:default}
+#frame.pont-ui-master #hint[aria-pressed="true"]{filter:drop-shadow(0 0 .6cqw #fff174) brightness(1.13)}
+#load{position:absolute;inset:0;z-index:7;display:grid;place-items:center;font:700 2.25cqw Georgia;color:#ffe9bc;background:radial-gradient(ellipse at center,#644581,#271739)}
+@media (orientation:portrait){#app{background:#12272d}}
+#frame.pont-ui-master h1{width:41cqw}
+#frame.pont-ui-master h1 .title-main{font-size:1.88cqw}
+#frame.pont-ui-master #mission{left:50%;transform:translateX(-50%);width:43cqw}
+#frame.pont-ui-master #all{position:absolute;left:0;min-height:var(--ui-nav-h);padding:0 1.8cqw;display:flex;align-items:center;gap:.45cqw;color:#fff4d6;text-shadow:0 .12cqw .15cqw #351449;font:900 1.53cqw/1 Georgia,serif;background:transparent;box-shadow:none;border:0;border-image:url('../../assets/ui-boto-lila.webp') 0 138 fill / 0 calc(var(--ui-nav-h)*.92) / 0 stretch;filter:drop-shadow(0 3px 2px #160c2555)}
+#frame.pont-ui-master #all img{width:1.16em;height:auto}
+#load{background:radial-gradient(ellipse at center,#254261,#160f32)}
+
+
+#frame.pont-ui-master #all{font-size:1.29cqw}
+#frame.pont-ui-master header{height:5cqw}
+#frame.pont-ui-master #mission-text{pointer-events:none}
+#frame.pont-ui-master #mission{pointer-events:none}
+#frame header .right{gap:.65cqw}
+#frame.pont-ui-master h1 .title-main{white-space:nowrap;font-size:1.76cqw}
+
+/* Final del circuit. La cartela conserva l'acció de la il·lustració. */
+#frame.pont-ui-master footer.final #retry{position:absolute;left:0;margin:0}
+#frame.pont-ui-master #next{display:flex;align-items:center;justify-content:center;gap:.68cqw;
+ min-height:var(--ui-nav-h);height:var(--ui-nav-h);border-radius:8cqw;padding:0 1.65cqw;
+ border:.17cqw solid #793814; color:#5e2a10;font:900 1.68cqw/1 Georgia,serif;
+ text-shadow:0 .08cqw .04cqw #fffdd0; background:linear-gradient(#fffbd2,#ffe494 38%,#ffc755 63%,#f8a728 86%,#ffdc59);
+ box-shadow:inset 0 0 0 .19cqw #fff5a2,inset 0 0 0 .3cqw #df8c2f,inset 0 .6cqw .45cqw #fffdf47a,0 .16cqw 0 #934410,0 .33cqw .5cqw #35152288}
+#next svg{width:1.26em;height:1.26em}
+#frame.pont-ui-master #next:hover{filter:brightness(1.09)}
+#frame.pont-ui-master #next:active{transform:translateY(.12cqw);filter:brightness(.94)}
+
+#frame.pont-ui-master #invent{display:none}
+#frame.pont-ui-master footer.final #invent:not([hidden]){
+ display:flex;align-items:center;justify-content:center;min-height:var(--ui-nav-h);
+ position:absolute;right:15.5%;width:17%;padding:0;font:900 1.24cqw Georgia,serif;
+ color:#fff4d6;text-shadow:0 .12cqw .15cqw #351449;background:transparent;
+ border:0;border-image:url('../../assets/ui-boto-lila.webp') 0 138 fill / 0 calc(var(--ui-nav-h)*.92) / 0 stretch;
+ filter:drop-shadow(0 3px 2px #160c2555)
+}
+body[data-n="18"] #frame.pont-ui-master footer.final:has(#invent:not([hidden])) #mission{left:41%;width:43%}
+#frame.pont-ui-master[data-extrem] #all{font-size:1.45cqw}
+body[data-n="24"] #frame.pont-ui-master footer.final #all{left:15%;font-size:1.22cqw;padding:0 1.25cqw}
+body[data-n="24"] #frame.pont-ui-master footer.final #mission{left:48%;width:33%;font-size:1.47cqw}
+body[data-n="24"] #frame.pont-ui-master footer.final #mission-text.compact{font-size:1.12cqw}
+body[data-n="13"] #frame.pont-ui-master footer:not(.final) #mission{left:35.5%;width:40cqw}

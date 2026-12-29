@@ -179,7 +179,7 @@
         poly.setAttribute('aria-label', z.label || 'LA TORRE DELS LABERINTS');
         poly.setAttribute('points', polygonPoints(z));
         const goTower = () => {
-          location.href = 'aventures.html?v=fix02-musica01-nav01r2-lot04r2-llengua01-trencat01-videos01';
+          location.href = 'aventures.html?v=fix02-musica01-nav01r2-lot04r2-llengua01-trencat01-videos01-caniquesv2';
         };
         poly.addEventListener('click', goTower);
         poly.addEventListener('keydown', (e) => {
@@ -263,7 +263,7 @@
     if(on)sound.click();
     if(toolbar)toolbar.style.visibility='hidden';
     if(caption)caption.style.visibility='hidden';
-    frame.src='caniques/index.html?so='+(on?'1':'0');
+    frame.src='caniques/index.html?v=caniquesv2&so='+(on?'1':'0');
     dialog.append(frame);document.body.append(dialog);dialog.showModal();
   }
   entry.addEventListener('click',open);

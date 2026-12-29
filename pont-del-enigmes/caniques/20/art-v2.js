@@ -1,0 +1,28 @@
+'use strict';
+const FONTS={
+ "01-shine": "../art/01-shine.webp",
+ "01-tinet-aire": "../art/01-tinet-aire.webp",
+ "01-tinet-esternut": "../art/01-tinet-esternut.webp",
+ "01-tinet-nas": "../art/01-tinet-nas.webp",
+ "01-tinet": "../art/01-tinet.webp",
+ "01-vein": "../art/01-vein.webp",
+ "01-wheel": "../art/01-wheel.webp",
+ "02-llauto": "../art/02-llauto.webp",
+ "02-pilar": "../art/02-pilar.webp",
+ "03-berenar": "../art/03-berenar.webp",
+ "03-biga": "../art/03-biga.webp",
+ "03-flor": "../art/03-flor.webp",
+ "04-boto": "../art/04-boto.webp",
+ "05-cor": "../art/05-cor.webp",
+ "05-estrella": "../art/05-estrella.webp",
+ "06-roseta": "../art/06-roseta.webp",
+ "06-tram": "../art/06-tram.webp",
+ "20-fons": "../art/20-fons.webp",
+ "e-carro": "../art/e-carro.webp",
+ "llum": "../experiments-v2/art/llum.webp",
+ "maniga": "../experiments-v2/art/maniga.webp",
+ "nata": "../experiments-v2/art/nata.webp",
+ "nou": "../../trencat/art/nou.webp",
+ "pastis": "../experiments-v2/art/pastis.webp",
+ "poma": "../../trencat/art/poma.webp"
+};

@@ -1,0 +1,21 @@
+'use strict';
+const FONTS={
+ "01-shine": "../art/01-shine.webp",
+ "01-vein": "../art/01-vein.webp",
+ "01-wheel": "../art/01-wheel.webp",
+ "02-pilar": "../art/02-pilar.webp",
+ "03-biga": "../art/03-biga.webp",
+ "06-roseta": "../art/06-roseta.webp",
+ "06-tram": "../art/06-tram.webp",
+ "23-fons": "../art/23-fons.webp",
+ "avet": "../experiments-v2/art/avet.webp",
+ "conill": "../experiments-v2/art/conill.webp",
+ "iglu": "../experiments-v2/art/iglu.webp",
+ "llum": "../experiments-v2/art/llum.webp",
+ "neu": "../experiments-v2/art/neu.webp",
+ "ninot": "../experiments-v2/art/ninot.webp",
+ "pit-roig": "../experiments-v2/art/pit-roig.webp",
+ "raspall": "../experiments-v2/art/raspall.webp",
+ "regals": "../experiments-v2/art/regals.webp",
+ "trineu": "../experiments-v2/art/trineu.webp"
+};
