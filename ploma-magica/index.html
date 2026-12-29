@@ -1,8 +1,20 @@
 <!doctype html>
-<html lang="ca" translate="no"><head><meta charset="utf-8"><meta name="google" content="notranslate"><script defer src="../js/pantalla-recupera.js?v=pantalla-recupera01"></script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#372545"><title>La ploma màgica · El nostre univers</title><link rel="stylesheet" href="ploma.css?v=ploma01"></head>
+<html lang="ca" translate="no"><head><meta charset="utf-8"><meta name="google" content="notranslate"><script defer src="../js/pantalla-recupera.js?v=pantalla-recupera01"></script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#372545"><title>La ploma màgica · El nostre univers</title><link rel="stylesheet" href="ploma.css?v=ploma01"><link rel="stylesheet" href="contes.css?v=contes01"></head>
 <body><main id="ploma" class="ploma" aria-label="La ploma màgica">
 <header class="bar"><button id="back" class="secondary">‹ TORNAR</button><div class="brand"><small>LLEGIM!</small><h1>LA PLOMA MÀGICA</h1></div><button id="full" class="secondary" aria-label="Pantalla completa" hidden style="display:none!important">⛶</button></header>
-<section id="home" class="home" hidden><div class="home-card"><p class="eyebrow">UN LLIBRE PLE DE VIDA</p><h2>EL JARDÍ DE LES LLETRES</h2><p>LES LLETRES HAN PERDUT LA MÀGIA.<br>ESCRIU I FES QUE TORNIN A VIURE!</p><button id="enter" class="primary">OBRE EL LLIBRE ›</button></div><div id="home-art" class="home-art" aria-hidden="true"></div></section>
+
+<section id="home" class="home" hidden>
+ <div class="home-card">
+  <p class="eyebrow">EL LLIBRE DE LA TINTA</p>
+  <h2 id="story-title"></h2>
+  <p id="opening" class="opening"></p>
+  <div class="actions">
+   <button id="enter" class="primary" disabled>OBRE EL LLIBRE ›</button>
+   <button id="shelf" class="peek" hidden>EL MEU LLIBRE</button>
+  </div>
+ </div>
+ <div id="home-art" class="home-art"><img alt="" draggable="false"></div>
+</section>
 <section id="game" class="game" hidden>
 <nav class="levels" aria-label="Tria què vols escriure"><button data-level="upper">A <span>MAJÚSCULES</span></button><button data-level="lower">a <span>MINÚSCULES</span></button><button data-level="word">Aa <span>PARAULES</span></button><button data-level="phrase">✦ <span>FRASES</span></button></nav>
 <div class="book"><section class="paper" aria-label="Pàgina d'escriptura"><div class="paper-top"><button id="prev" class="round secondary" aria-label="Anterior">‹</button><div class="task-title"><div id="label" class="label"></div><div id="wordstep" class="wordstep"></div></div><button id="next" class="round secondary" aria-label="Següent">›</button></div>
@@ -10,6 +22,44 @@
 <div id="writing" class="writing"><svg id="board" viewBox="0 0 760 310" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Camí de la lletra"><defs><filter id="goldGlow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g id="rules"></g><g id="guides"></g><g id="ink"></g><g id="markers"></g></svg></div>
 <div class="tools"><div class="modes" aria-label="Ajuda"><button data-mode="guide">CAMÍ</button><button data-mode="dots">PUNTS</button><button data-mode="copy">COPIA</button></div><button id="demo" class="secondary" aria-label="Mostra com s'escriu">▷ MOSTRA</button><button id="undo" class="secondary" aria-label="Desfer">↶</button><button id="clear" class="secondary" aria-label="Torna a començar">↺</button></div>
 <div class="bottom"><button id="finish" class="primary" hidden>JA ESTÀ!</button><button id="continue" class="primary" hidden>SEGÜENT ›</button><span id="hint" class="hint">COMENÇA PEL PUNT DAURAT.</span></div></section>
-<section class="garden" aria-label="El jardí màgic"><div class="garden-head"><span>EL JARDÍ MÀGIC</span><button id="album" class="secondary small">EL MEU JARDÍ</button></div><div id="garden-art" class="garden-art"></div><div class="garden-message" id="reward" role="status" aria-live="polite">CADA TRAÇ DESPERTA UNA MICA DE MÀGIA.</div><div id="album-panel" class="album-panel" hidden><div class="album-head"><h2>LES TEVES DESCOBERTES</h2><button id="close-album" class="secondary" aria-label="Tanca">✕</button></div><div id="album-list" class="album-list"></div></div></section></div></section>
+
+<section class="garden" aria-label="El llibre de la tinta">
+  <div class="garden-head">
+   <b id="page-title"></b>
+   <div id="blots" role="img"><i></i><i></i><i></i></div>
+   <button id="album" class="small secondary">EL MEU LLIBRE</button>
+  </div>
+  <div class="garden-art" id="garden-art">
+   <img class="backdrop" alt="" draggable="false"><div id="story-plate" class="plate"><img class="illustration" alt="" draggable="false"><canvas width="1000" height="1000" aria-hidden="true"></canvas></div>
+   <button class="stage-button" id="scene-action"><span id="reward-tip" aria-hidden="true"></span></button>
+  </div>
+  <div class="garden-message"><p id="reward" role="status" aria-live="polite"></p></div>
+</section></div></section>
+<div class="waiting" id="waiting" hidden><span id="load-text" role="status"></span><button class="primary" id="retry" hidden>TORNA-HO A PROVAR</button></div>
 <div class="portrait" aria-hidden="true">↻<br>POSA LA TABLET EN HORITZONTAL</div>
-</main><script src="ploma-data.js?v=ploma01-llengua01"></script><script src="ploma.js?v=ploma01-llengua01-pantalla01"></script></body></html>
+
+</main>
+<section id="reader" hidden role="dialog" aria-modal="true" aria-labelledby="folio-title">
+ <div class="folio">
+  <div class="garden-art" id="folio-art">
+   <img class="backdrop" alt="" draggable="false"><div id="album-plate" class="plate"><img class="illustration" alt="" draggable="false"><canvas width="1000" height="1000" aria-hidden="true"></canvas></div>
+   <button class="stage-button" id="reader-action" aria-label="Torna a jugar amb el dibuix"></button>
+  </div>
+  <article>
+   <button class="secondary" id="reader-close" aria-label="Tanca">×</button>
+   <h2 id="folio-title"></h2><p id="folio-caption" role="status"></p>
+   <canvas id="manuscript" width="600" height="178" hidden></canvas>
+   <div id="folio-turn">
+    <button id="turn-left" class="secondary" aria-label="Anterior">‹</button>
+    <span id="page-count"></span>
+    <button id="turn-right" class="secondary" aria-label="Següent">›</button>
+   </div>
+   <button id="reader-retry" class="primary" hidden>TORNA-HO A PROVAR</button>
+   <button id="reader-play" class="primary">TORNA A ESCRIURE ›</button>
+  </article>
+ </div>
+</section>
+<script src="ploma-data.js?v=ploma01-llengua01"></script>
+<script src="histories.js?v=contes01"></script>
+<script src="contes.js?v=contes01"></script>
+<script src="ploma.js?v=contes01"></script></body></html>
