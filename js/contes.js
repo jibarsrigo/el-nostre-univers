@@ -340,7 +340,7 @@ function startSoparIntro(){
  const room=app.querySelector('.conte-room');
  if(!room)return;
  const film=document.createElement('video');
- film.src='videos/contes/sopar-intro.mp4';
+ film.src='https://jibarsrigo.github.io/el-nostre-univers-biblioteca/videos/contes/sopar-intro.mp4';
  film.playsInline=true;film.preload='auto';film.disablePictureInPicture=true;
  film.setAttribute('disableremoteplayback','');
  const overlay=document.createElement('button');

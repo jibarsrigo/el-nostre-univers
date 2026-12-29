@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const base = document.currentScript.src;
-  const film = new URL('entrada-03b.mp4',base).href;
+  const film = new URL('https://jibarsrigo.github.io/el-nostre-univers-biblioteca/diminut/entrada-03b.mp4',base).href;
   const view = new URL('mirador-03.webp?v=llavor01fr4',base).href;
   const gameURL = new URL('world/index.html?v=autonomia04',base).href;
   const endPicture = 537 / 24;
