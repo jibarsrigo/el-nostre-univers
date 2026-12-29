@@ -276,7 +276,7 @@ function plomaBook({canOpen, stopDemo, board, rules}) {
     present(true);
   }
   const nextGag = n => n===5 ? 3 : n+1;
-  // New stories use the coordinate system of the painted square, in both
+  // All stories use the coordinate system of the painted square, in both
   // the writing spread and the album. No guide appears until the first miss.
   function clearCue(plate) {
     plate.querySelectorAll('.reading-ring,.reading-effect').forEach(el => el.remove());
@@ -290,19 +290,30 @@ function plomaBook({canOpen, stopDemo, board, rules}) {
     plate.append(node);
     return node;
   }
-  function accepts(event,plate,target) {
-    if (!target || (!event.detail && !event.clientX && !event.clientY)) return true;
-    const [x,y,rx,ry,angle=0] = target;
+  function hitTarget(event,plate,target) {
+    if (!target) return null;
+    const zones = Array.isArray(target[0]) ? target : [target];
+    const [x,y,rx,ry,angle=0,effect] = zones[0];
+    // Keyboard and assistive button activation have no pointing coordinates.
+    if (!event.detail && !event.pointerType && !event.clientX && !event.clientY)
+      return {x,y,effect};
     const bounds = plate.getBoundingClientRect();
-    if (!bounds.width || !bounds.height) return false;
-    const dx = (event.clientX - bounds.left) * 1000 / bounds.width - x;
-    const dy = (event.clientY - bounds.top) * 1000 / bounds.height - y;
-    const a = angle * Math.PI / 180;
-    const u = dx*Math.cos(a) + dy*Math.sin(a);
-    const v = dy*Math.cos(a) - dx*Math.sin(a);
+    if (!bounds.width || !bounds.height) return null;
+    const px = (event.clientX - bounds.left) * 1000 / bounds.width;
+    const py = (event.clientY - bounds.top) * 1000 / bounds.height;
     const unit = 1000 / bounds.width;
-    const reach = r => Math.max(28*unit, r + 10*unit);
-    if ((u/reach(rx))**2 + (v/reach(ry))**2 <= 1) return true;
+    // A 44 px minimum keeps small details playable without swallowing neighbours.
+    const reach = r => Math.max(22*unit, r + Math.min(10*unit, r*.5));
+    // The blurred margins are decorative, even when close to a valid object.
+    if (px >= 0 && px <= 1000 && py >= 0 && py <= 1000) {
+      for (const [cx,cy,w,h,deg=0] of zones) {
+        const a = deg * Math.PI / 180;
+        const u = (px-cx)*Math.cos(a) + (py-cy)*Math.sin(a);
+        const v = (py-cy)*Math.cos(a) - (px-cx)*Math.sin(a);
+        if ((u/reach(w))**2 + (v/reach(h))**2 <= 1)
+          return {x:cx,y:cy,effect};
+      }
+    }
     clearCue(plate);
     const ring = cueNode(plate,'reading-ring',x,y);
     ring.style.width = rx/5+'%';
@@ -311,12 +322,10 @@ function plomaBook({canOpen, stopDemo, board, rules}) {
     if (motion.matches) setTimeout(()=>ring.remove(),1700);
     else ring.animate([{opacity:0},{opacity:1,offset:.12},{opacity:1,offset:.7},
       {opacity:0}],{duration:1650,easing:'ease-in-out'}).onfinish=()=>ring.remove();
-    return false;
+    return null;
   }
-  function celebrate(plate,target) {
-    if (!target) { sparkles(plate,.5,.4); return; }
+  function celebrate(plate,{x,y,effect}) {
     if (motion.matches) return;
-    const [x,y,,,,effect] = target;
     const colors = ['#ffc960','#f98979','#82dbca','#eaa0ce','#fcf0ad'];
     const size = plate.clientWidth;
     for (let i=0;i<10;i++) {
@@ -340,9 +349,9 @@ function plomaBook({canOpen, stopDemo, board, rules}) {
   function play(event) {
     if (!canOpen()) return;
     if (page<3) return readBook(true);
-    const target = PLOMA_STORIES[id].targets?.[page-3];
     const plate = $('story-plate');
-    if (!accepts(event,plate,target)) return;
+    const target = hitTarget(event,plate,PLOMA_STORIES[id].targets?.[page-3]);
+    if (!target) return;
     page = nextGag(page);
     present();
     celebrate(plate,target);
@@ -418,8 +427,9 @@ function plomaBook({canOpen, stopDemo, board, rules}) {
   $('reader-retry').onclick=()=>drawReader();
   $('reader-action').onclick=event=>{
     const r=records[reading];
-    const target=PLOMA_STORIES[r.name].targets?.[r.n-3];
-    if (r.n<3 || !accepts(event,$('album-plate'),target)) return;
+    if (r.n<3) return;
+    const target=hitTarget(event,$('album-plate'),PLOMA_STORIES[r.name].targets?.[r.n-3]);
+    if (!target) return;
     r.n=nextGag(r.n);
     drawReader(target);
   };
