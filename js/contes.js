@@ -35,32 +35,32 @@ const SOPAR_PAGINES=[
  {src:'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/sopar-12-nomes-pagines.webp'}
 ];
 const BOSC_PAGINES=[
- 'bosc-01-nomes-pagines.webp',
- 'bosc-02-nomes-pagines.webp',
- 'bosc-03-nomes-pagines.webp',
- 'bosc-04-nomes-pagines.webp',
- 'bosc-05-nomes-pagines.webp',
- 'bosc-06-nomes-pagines.webp',
- 'bosc-07-nomes-pagines.webp',
- 'bosc-08-nomes-pagines.webp',
- 'bosc-09-nomes-pagines.webp',
- 'bosc-10-nomes-pagines.webp',
- 'bosc-11-nomes-pagines.webp',
- 'bosc-12-nomes-pagines.webp'
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/bosc-01-nomes-pagines.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/bosc-02-nomes-pagines.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/bosc-03-nomes-pagines.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/bosc-04-nomes-pagines.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/bosc-05-nomes-pagines.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/bosc-06-nomes-pagines.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/bosc-07-nomes-pagines.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/bosc-08-nomes-pagines.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/bosc-09-nomes-pagines.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/bosc-10-nomes-pagines.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/bosc-11-nomes-pagines.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/bosc-12-nomes-pagines.webp'
 ];
 const BOIRA_PAGINES=[
- 'boira-01-nomes-pagines.webp',
- 'boira-02-nomes-pagines.webp',
- 'boira-03-nomes-pagines.webp',
- 'boira-04-nomes-pagines.webp',
- 'boira-05-nomes-pagines.webp',
- 'boira-06-nomes-pagines.webp',
- 'boira-07-nomes-pagines.webp',
- 'boira-08-nomes-pagines.webp',
- 'boira-09-nomes-pagines.webp',
- 'boira-10-nomes-pagines.webp',
- 'boira-11-nomes-pagines.webp',
- 'boira-12-nomes-pagines.webp'
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/boira-01-nomes-pagines.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/boira-02-nomes-pagines.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/boira-03-nomes-pagines.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/boira-04-nomes-pagines.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/boira-05-nomes-pagines.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/boira-06-nomes-pagines.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/boira-07-nomes-pagines.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/boira-08-nomes-pagines.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/boira-09-nomes-pagines.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/boira-10-nomes-pagines.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/boira-11-nomes-pagines.webp',
+ 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/boira-12-nomes-pagines.webp'
 ];
 const TROC_PAGINES=[
  'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/troc-01-amb-lletres.webp',
