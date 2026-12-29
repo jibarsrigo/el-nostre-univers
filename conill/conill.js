@@ -26,12 +26,81 @@ const HIDE={box:{clip:'boxclip',x:2080,y:402,w:126,h:135,delta:65,exit:[1780,960
 const SAFE={minX:165,maxX:2235,minY:890,maxY:1275};
 const cleanName=v=>typeof v==='string'?v.replace(/[\u0000-\u001f\u007f]/g,'').trim().slice(0,20):'';
 const validToy=v=>typeof v==='string'&&v.length<180000&&/^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/.test(v);
-function read(){let p={};try{p=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch{};return {v:1,coat:p.coat==='blanc'?'blanc':'negre',name:cleanName(p.name),hat:HATS.includes(p.hat)?p.hat:'cap',visits:Number.isSafeInteger(p.visits)&&p.visits>=0&&p.visits<100000?p.visits:0,met:p.met===true,chosen:p.chosen===true,lastHide:Object.hasOwn(HIDE,p.lastHide)?p.lastHide:null,mem:Array.isArray(p.mem)?[...new Set(p.mem.filter(x=>Object.hasOwn(MOMENTS,x)))]:[],toy:validToy(p.toy)?p.toy:'',toyVisible:p.toyVisible!==false,photo:p.photo&&['blanc','negre'].includes(p.photo.coat)&&['seu','ensuma','dorm'].includes(p.photo.pose)?{coat:p.photo.coat,pose:p.photo.pose}:null};}
-let prefs=read();let storageFailed=false;
-function save(){try{localStorage.setItem(KEY,JSON.stringify(prefs));storageFailed=false;return true}catch{storageFailed=true;return false}}
+let stored,pendingSave;
+function read(){
+ let p={};
+ try{
+  const raw=localStorage.getItem(KEY),value=raw===null?{}:JSON.parse(raw);
+  if(value&&typeof value==='object'&&!Array.isArray(value)&&(value.v==null||value.v===1)){
+   p=value;stored=raw;
+  }
+ }catch{} // Si no podem llegir la partida, no la substituïm pels valors inicials.
+ return {v:1,coat:p.coat==='blanc'?'blanc':'negre',name:cleanName(p.name),hat:HATS.includes(p.hat)?p.hat:'cap',visits:Number.isSafeInteger(p.visits)&&p.visits>=0&&p.visits<100000?p.visits:0,met:p.met===true,chosen:p.chosen===true,lastHide:Object.hasOwn(HIDE,p.lastHide)?p.lastHide:null,mem:Array.isArray(p.mem)?[...new Set(p.mem.filter(x=>Object.hasOwn(MOMENTS,x)))]:[],toy:validToy(p.toy)?p.toy:'',toyVisible:p.toyVisible!==false,photo:p.photo&&['blanc','negre'].includes(p.photo.coat)&&['seu','ensuma','dorm'].includes(p.photo.pose)?{coat:p.photo.coat,pose:p.photo.pose}:null};}
+let prefs=read();
+function saveError(text){
+ const note=modal.open&&$('modal-body').querySelector('.modal-copy');
+ if(note){
+  note.dataset.warning='1';
+  note.setAttribute('role','alert');
+  note.textContent=text;
+ }else{
+  $('save-status').textContent=pendingSave?'NO HEM POGUT CONFIRMAR EL DESAMENT.':'NO S’HA POGUT DESAR EL CANVI';
+  $('save-status').dataset.warning='1';
+ }
+ return false;
+}
+// Si la lectura de comprovació va fallar, reconeixem només l'escriptura exacta.
+// No repetim l'escriptura ni substituïm els canvis d'una altra pestanya.
+function checkSave(){
+ const current=localStorage.getItem(KEY);
+ if(pendingSave&&current===pendingSave.raw){
+  const before=prefs;
+  prefs=pendingSave.next;
+  stored=current;
+  if(prefs.toy!==before.toy||prefs.toyVisible!==before.toyVisible){
+   S.toy=!!prefs.toy&&prefs.toyVisible;
+   toyPos();
+  }
+  if(prefs.coat!==before.coat||prefs.hat!==before.hat){
+   drawRabbit();
+   if(S.mode!=='free')updatePeek();
+   for(const a of modal.querySelectorAll('[data-coat]'))a.setAttribute('aria-pressed',String(a.dataset.coat===prefs.coat));
+  }
+ }
+ pendingSave=null;
+ return current;
+}
+// L'escena i els records només canvien després de comprovar el desament.
+function save(changes){
+ try{
+  if(stored===undefined)return saveError('NO PODEM LLEGIR LES DADES DEL CAU. NO S’HA DESAT EL CANVI.');
+  const current=checkSave(),next={...prefs,...changes};
+  if(changes.mem)next.mem=[...new Set([...prefs.mem,...changes.mem])];
+  const raw=JSON.stringify(next);
+  if(current!==raw){
+   if(current!==stored)return saveError('EL CAU HA CANVIAT. NO S’HA DESAT. DEMANA AJUDA A UN ADULT.');
+   localStorage.setItem(KEY,raw);
+   pendingSave={raw,next};
+   if(localStorage.getItem(KEY)!==raw)return saveError('NO HEM POGUT CONFIRMAR EL DESAMENT.');
+   pendingSave=null;
+  }
+  stored=raw;
+  prefs=next;
+ }catch(e){
+  if(pendingSave)return saveError('NO HEM POGUT CONFIRMAR EL DESAMENT.');
+  return saveError(e?.name==='QuotaExceededError'?'NO S’HA DESAT. FALTA ESPAI. DEMANA AJUDA A UN ADULT.':'NO S’HA POGUT DESAR EL CANVI. TORNA-HO A PROVAR.');
+ }
+ const status=$('save-status');
+ if(status.dataset.warning){delete status.dataset.warning;status.textContent='✦ EL NOSTRE UNIVERS ✦'}
+ return true;
+}
 function post(act){if(hosted)parent.postMessage({type:'nostre:conill:v1',session,act},location.origin)}
-function remember(key){if(!prefs.mem.includes(key)){prefs.mem.push(key);save()}}
-function met(){if(!prefs.met){prefs.met=true;save()}remember('trobat');if(!S.metSent){S.metSent=true;post('met')}}
+function memories(key){return prefs.mem.includes(key)?prefs.mem:[...prefs.mem,key]}
+function remember(key){return prefs.mem.includes(key)||save({mem:memories(key)})}
+function met(){
+ if(!prefs.met||!prefs.mem.includes('trobat'))save({met:true,mem:memories('trobat')});
+ if(!S.metSent){S.metSent=true;post('met')}
+}
 const world=$('room'),rabbit=$('rabbit'),modal=$('modal'),msg=$('message');
 const S={mode:'free',spot:null,pose:'seu',x:1250,y:1120,face:1,night:false,weather:0,butterfly:0,ball:false,bx:1350,by:1180,toy:false,tx:1200,ty:1050,gift:false,gx:1350,gy:1100,kindness:0,given:false,moving:false,token:0,raf:0,disposed:false,pet:null,drag:null,modal:'',draftToy:null,ready:false,trail:null,wrong:0,metSent:false,petLast:0,guide:0,water:2,extra:null,ex:1320,ey:1150,hideGame:false,basketTab:'adorns',idleAt:performance.now(),idlePhase:0,idleSniff:false,cameraToken:0};
 const set=(el,attrs)=>{for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));return el};
@@ -85,7 +154,7 @@ function pet(){if(S.mode!=='free')return;endTrail();cancelActions();if(S.pose===
 function come(x=1250,y=1110){makeFree();met();const [tx,ty]=safe(x,y);say('VINE, CONILLET!');goto(tx,ty,()=>{say(hello());spark(S.x,S.y-245,'star',3);noteKindness()})}
 function glints(){for(const el of $('spots').querySelectorAll('[data-do]')){const m=el.querySelector('.quiet-glint');if(m)m.setAttribute('visibility',S.mode==='hidden'?(Object.hasOwn(HIDE,el.dataset.do)?'visible':'hidden'):S.mode==='peek'?(el.dataset.do===S.spot?'visible':'hidden'):'visible')}}
 function updatePeek(){const p=HIDE[S.spot];if(!p)return;show($('peek-layer'),true);set($('peek-clip'),{'clip-path':`url(#${p.clip})`});set($('peek-art'),{href:pathArt('cap'),x:p.x,y:p.y+(S.mode==='hidden'?p.delta:0),width:p.w,height:p.h});show(rabbit,false,true);glints();}
-function startHide(initial=false){endTrail();cancelActions();S.wrong=0;const keys=Object.keys(HIDE).filter(x=>x!==prefs.lastHide);S.spot=initial&&prefs.visits===1?'box':keys[Math.floor(Math.random()*keys.length)];prefs.lastHide=S.spot;save();S.mode='hidden';S.hideGame=true;S.pose='seu';updatePeek();say('ON S’HA FICAT? CERCA LES ORELLES!');$('hint-layer').replaceChildren()}
+function startHide(initial=false){endTrail();cancelActions();S.wrong=0;const keys=Object.keys(HIDE).filter(x=>x!==prefs.lastHide);S.spot=initial&&prefs.visits===1?'box':keys[Math.floor(Math.random()*keys.length)];save({lastHide:S.spot});S.mode='hidden';S.hideGame=true;S.pose='seu';updatePeek();say('ON S’HA FICAT? CERCA LES ORELLES!');$('hint-layer').replaceChildren()}
 function find(id){if(S.mode!=='hidden')return false;if(!HIDE[id])return false;if(id!==S.spot){const p=SPOTS.find(x=>x.id===id);spark(p.cx,p.cy,'star',2);S.wrong++;say('NO HI ÉS! PROVA UN ALTRE RACÓ.');if(S.wrong>=2)hint();return true}S.mode='peek';updatePeek();met();spark(SPOTS.find(x=>x.id===id).cx,SPOTS.find(x=>x.id===id).cy-25,'star',5);say('T’HE TROBAT! TOCA’M I SORTIRÉ!');$('guide').focus({preventScroll:true});return true}
 function sleep(){makeFree();say('ANAM A DESCANSAR?');goto(491,831,()=>{S.pose='dorm';S.face=1;drawRabbit();remember('dorm');say('BONA NIT, CONILLET. TOCA’L PER DESPERTAR-LO.');const z=svg('text',{x:S.x+76,y:S.y-115,class:'sleepfx'},$('floating'));z.textContent='Z z';});}
 function foodMarkup(type){
@@ -113,7 +182,7 @@ function ballToggle(){endTrail();if(S.ball){cancelActions();S.ball=false;toyPos(
 function ballChase(){if(!S.ball)return;makeFree();met();let [tx,ty]=safe(S.bx+(S.bx>1200?-155:155),S.by+45);say('VA, CONILLET!');goto(tx,ty,()=>{S.face=S.bx>S.x?-1:1;drawRabbit();const [bx,by]=safe(S.bx+(S.bx>S.x?120:-120),S.by-22,'ball');[S.bx,S.by]=[bx,by];toyPos();spark(S.bx,S.by-30,'star',3);remember('pilota');noteKindness();say('ARA TE TOCA A TU!')})}
 function toyInspect(kind='drawing'){if(kind==='drawing'&&!S.toy||kind==='extra'&&!S.extra)return;makeFree();met();const [x,y]=kind==='extra'?[S.ex,S.ey]:[S.tx,S.ty];const [nx,ny]=noseOffset();const direction=x>1200?-1:1;const [tx,ty]=safe(x-nx*direction,y-ny+12);goto(tx,ty,()=>{S.pose='ensuma';S.face=direction;drawRabbit();if(kind==='drawing')remember('dibuix');noteKindness();say('QUINA JUGUETA MÉS GUAPA!');spark(x,y-90);later(()=>{S.pose='seu';drawRabbit()},1800)})}
 function dance(){makeFree();met();say('UN, DOS, TRES… BOT!');const x=clamp(S.x,1040,1510),y=clamp(S.y,1020,1160);goto(x,y,()=>pathMove([[x-110,y],[x+110,y],[x,y-75],[x,y],[x+135,y-45],[x-135,y-45],[x,y+65],[x,y]],()=>{remember('ball');noteKindness();spark(x,y-240,'star',6);say('VISCA! HEM BALLAT JUNTS!')}))}
-function gift(){if(!S.gift||S.trail)return;S.gift=false;show($('gift'),false,true);remember('flor');spark(S.gx,S.gy-50);say('UNA FLOR PER A TU! LA POTS VEURE A L’ÀLBUM.')}
+function gift(){if(!S.gift||S.trail)return;if(!remember('flor')){say('NO S’HA DESAT LA FLOR. TORNA-LA A TOCAR.');return}S.gift=false;show($('gift'),false,true);spark(S.gx,S.gy-50);say('UNA FLOR PER A TU! LA POTS VEURE A L’ÀLBUM.')}
 const IDEAS=[['rabbit','FES-LI UNA CARÍCIA!'],['hay','TOCA EL FENC. NYAM, NYAM!'],['water','TOCA EL BOL D’AIGUA!'],['tunnel','TOCA EL TÚNEL!'],['pillow','TOCA EL COIXÍ PER DESCANSAR.'],['basket','OBRI EL CISTELL DE LES SORPRESES!'],['window','MIRA PER LA FINESTRA!'],['book','OBRI EL NOSTRE ÀLBUM!']];
 let hintSerial=0;
 function hint(){const layer=$('hint-layer');layer.replaceChildren();let p;const token=++hintSerial;
@@ -276,20 +345,64 @@ function setupDraw(){const canvas=$('draw-canvas'),ctx=canvas.getContext('2d',{a
  function paint(a,b){ctx.strokeStyle=D.ink;ctx.fillStyle=D.ink;ctx.lineWidth=D.width;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.beginPath();ctx.arc(b[0],b[1],D.width/2,0,Math.PI*2);ctx.fill();D.has=true}
  canvas.addEventListener('pointerdown',e=>{if(D.id!==null||e.button!==0)return;e.preventDefault();D.id=e.pointerId;canvas.setPointerCapture(e.pointerId);D.last=coords(e);paint(D.last,D.last)});canvas.addEventListener('pointermove',e=>{if(D.id!==e.pointerId)return;const p=coords(e);paint(D.last,p);D.last=p});for(const ev of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(ev,e=>{if(D.id===e.pointerId){D.id=null;D.last=null}});
 }
-function saveProfile(){const inp=$('pet-name');if(inp)prefs.name=cleanName(inp.value);prefs.chosen=true;save();modal.close();say(storageFailed?'PODEM JUGAR, PERÒ NO S’HA POGUT DESAR EL NOM.':S.mode==='hidden'?'ON S’HA FICAT? CERCA LES ORELLES!':S.mode==='peek'?'T’HE TROBAT! DIGUES-LI VINE!':hello())}
+function canLeaveEditor(clear=false){
+ const drawing=S.modal==='draw'&&S.draftToy?.failed;
+ if(pendingSave){
+  let current;
+  try{current=checkSave()}catch{} // Sense lectura no sabem si la jugueta ha quedat desada.
+  if(drawing&&(current===undefined||current!==stored)){
+   return window.confirm('NO HEM POGUT CONFIRMAR EL DESAMENT. '+(clear?'VOLS ESBORRAR EL DIBUIX DE LA PANTALLA?':'VOLS TANCAR EL DIBUIX?'));
+  }
+  if(drawing&&prefs.toy===cropDrawing(S.draftToy.canvas)&&S.toy){
+   say('LA JUGUETA ESTÀ DESADA.');
+   return true;
+  }
+ }
+ if(!drawing)return true;
+ return window.confirm('ELS DARRERS CANVIS NO ESTAN DESATS. ELS VOLS DESCARTAR?');
+}
+function saveProfile(){return save({name:cleanName($('pet-name').value),chosen:true})}
+function playWithProfile(){if(!saveProfile())return;modal.close();say(S.mode==='hidden'?'ON S’HA FICAT? CERCA LES ORELLES!':S.mode==='peek'?'T’HE TROBAT! DIGUES-LI VINE!':hello())}
 function modalAction(e){const btn=e.target.closest('button');if(!btn)return;
  if(btn.dataset.photoFile){void conillPhotoFileAction(btn.dataset.photoFile);return;}
- if(btn.dataset.coat){prefs.coat=btn.dataset.coat;prefs.chosen=true;save();for(const a of modal.querySelectorAll('[data-coat]'))a.setAttribute('aria-pressed',String(a===btn));drawRabbit();if(S.mode!=='free')updatePeek();return}
+ if(btn.dataset.coat){
+  if(!save({coat:btn.dataset.coat,chosen:true}))return;
+  const note=modal.querySelector('.modal-copy');
+  if(note.dataset.warning){delete note.dataset.warning;note.removeAttribute('role');note.textContent='POTS CANVIAR DE CONILL SEMPRE QUE VULGUIS.'}
+  for(const a of modal.querySelectorAll('[data-coat]'))a.setAttribute('aria-pressed',String(a===btn));drawRabbit();if(S.mode!=='free')updatePeek();return}
  if(btn.dataset.tab){S.basketTab=btn.dataset.tab;renderBasket();return}
- if(btn.dataset.hat){prefs.hat=btn.dataset.hat;save();modal.close();makeFree();spark(S.x,S.y-290,'star',3);say(prefs.hat==='cap'?'JA NO DU CAP ADORN.':'QUIN ADORN MÉS GUAPO!');return}
+ if(btn.dataset.hat){if(!save({hat:btn.dataset.hat}))return;modal.close();makeFree();spark(S.x,S.y-290,'star',3);say(prefs.hat==='cap'?'JA NO DU CAP ADORN.':'QUIN ADORN MÉS GUAPO!');return}
  if(btn.dataset.food){modal.close();feed(btn.dataset.food);return}
- if(btn.dataset.toy){const k=btn.dataset.toy;modal.close();if(k==='ball'){if(!S.ball)ballToggle();else say('LA PILOTA JA ÉS AQUÍ!')}else if(k==='drawing'){S.toy=!S.toy;prefs.toyVisible=S.toy;save();toyPos();say(S.toy?'LA TEVA JUGUETA!':'HEM GUARDAT LA JUGUETA.')}else{S.extra=S.extra===k?null:k;toyPos();say(S.extra?'JUGAM AMB LA JUGUETA!':'HEM GUARDAT LA JUGUETA.')}return}
+ if(btn.dataset.toy){const k=btn.dataset.toy;
+  if(k==='drawing'&&!save({toyVisible:!S.toy}))return;
+  modal.close();if(k==='ball'){if(!S.ball)ballToggle();else say('LA PILOTA JA ÉS AQUÍ!')}else if(k==='drawing'){S.toy=prefs.toyVisible;toyPos();say(S.toy?'LA TEVA JUGUETA!':'HEM GUARDAT LA JUGUETA.')}else{S.extra=S.extra===k?null:k;toyPos();say(S.extra?'JUGAM AMB LA JUGUETA!':'HEM GUARDAT LA JUGUETA.')}return}
  if(btn.dataset.deletePhoto){const id=btn.dataset.deletePhoto;btn.disabled=true;deletePhoto(id).then(()=>{if(modal.open&&S.modal==='album')renderAlbum()}).catch(()=>{btn.disabled=false;say('NO S’HA POGUT ESBORRAR LA FOTO.');if(modal.open&&S.modal==='album')showPhotoRecovery()});return}
  if(btn.dataset.cameraSide){if(camera.busy)return;camera.side=btn.dataset.cameraSide;updateCameraPreview();return}
  if(btn.dataset.cameraFrame){if(camera.busy)return;camera.frame=btn.dataset.cameraFrame==='1';updateCameraPreview();return}
  if(btn.dataset.ink!==undefined&&S.draftToy){S.draftToy.ink=COLORS[Number(btn.dataset.ink)];for(const a of modal.querySelectorAll('[data-ink]'))a.setAttribute('aria-pressed',String(a===btn));return}
  if(btn.dataset.width&&S.draftToy){S.draftToy.width=Number(btn.dataset.width);for(const a of modal.querySelectorAll('[data-width]'))a.setAttribute('aria-pressed',String(a===btn));return}
- switch(btn.dataset.modal){case 'save-profile':saveProfile();break;case 'photo':if(S.modal==='profile'){const inp=$('pet-name');prefs.name=cleanName(inp?.value);prefs.chosen=true;save()}roomPhoto();break;case 'album-drawing':saveAlbumDrawing(btn);break;case 'camera':openModal('camera');break;case 'retake':openModal('camera');break;case 'live-camera':startCamera();break;case 'snap':captureLive();break;case 'camera-save':saveCamera();break;case 'album-back':openModal('album');break;case 'done':modal.close();break;case 'carrot':modal.close();feed('carrot');break;case 'draw':modal.close();openModal('draw');break;case 'clear':if(S.draftToy){S.draftToy.ctx.clearRect(0,0,480,240);S.draftToy.has=false}break;case 'save-draw':if(!S.draftToy?.has){$('draw-note').textContent='PRIMER FES UN PETIT DIBUIX.';return}const data=cropDrawing(S.draftToy.canvas);if(!validToy(data)){$('draw-note').textContent='EL DIBUIX ÉS MASSA GRAN. PROVA UN DE MÉS PETIT.';return}prefs.toy=data;prefs.toyVisible=true;remember('dibuix');save();S.toy=true;S.tx=1250;S.ty=1070;toyPos();modal.close();toyInspect();break;}
+ switch(btn.dataset.modal){case 'save-profile':playWithProfile();break;case 'photo':if(S.modal!=='profile'||saveProfile())roomPhoto();break;case 'album-drawing':saveAlbumDrawing(btn);break;case 'camera':openModal('camera');break;case 'retake':openModal('camera');break;case 'live-camera':startCamera();break;case 'snap':captureLive();break;case 'camera-save':saveCamera();break;case 'album-back':openModal('album');break;case 'done':modal.close();break;case 'carrot':modal.close();feed('carrot');break;case 'draw':modal.close();openModal('draw');break;
+  case 'clear':
+   if(S.draftToy&&canLeaveEditor(true)){
+    S.draftToy.failed=false;
+    S.draftToy.ctx.clearRect(0,0,480,240);S.draftToy.has=false;
+    const note=$('draw-note');delete note.dataset.warning;note.removeAttribute('role');
+    note.textContent='DIBUIXA AMB EL DIT O EL LLAPIS.';
+    modal.querySelector('[data-modal="save-draw"]').textContent='DONA-LI VIDA!';
+   }
+   break;
+  case 'save-draw':{
+   if(!S.draftToy?.has){$('draw-note').textContent='PRIMER FES UN PETIT DIBUIX.';return}
+   const data=cropDrawing(S.draftToy.canvas);
+   if(!validToy(data)){$('draw-note').textContent='EL DIBUIX ÉS MASSA GRAN. PROVA UN DE MÉS PETIT.';return}
+   if(!save({toy:data,toyVisible:true,mem:memories('dibuix')})){
+    S.draftToy.failed=true;
+    btn.textContent='TORNA-HO A PROVAR';
+    return;
+   }
+   S.toy=true;S.tx=1250;S.ty=1070;toyPos();modal.close();toyInspect();break;
+  }
+ }
 }
 function act(id,e){if(!S.ready||S.disposed||modal.open||S.pet||S.drag)return;if(S.trail&&id==='floor'){say('TRIA UNA PETJADA QUE ENCARA BRILLA!');return}if(S.trail)endTrail();if(S.mode==='hidden'&&find(id))return;if(S.mode==='peek'&&id===S.spot){come();return}
  switch(id){case 'floor':{const p=e&&Number.isFinite(e.clientX)?transformPoint(e):{x:1250,y:1100};come(p.x,p.y);break}case 'pillow':sleep();break;case 'hay':feed();break;case 'water':water();break;case 'jug':refill();break;case 'box':shelter('box');break;case 'tunnel':tunnel();break;case 'bench':shelter('bench');break;case 'lamp':lamp();break;case 'window':windowAct();break;case 'basket':openModal('hats');break;case 'book':openModal('album');break;}
@@ -304,7 +417,18 @@ function bind(){for(const p of SPOTS){const g=svg('g',{class:'touchzone','data-d
  function dragEnd(e,cancel=false){const a=S.drag;if(!a||e.pointerId!==a.id)return;S.drag=null;if(cancel){if(a.kind==='ball')[S.bx,S.by]=a.old;else if(a.kind==='extra')[S.ex,S.ey]=a.old;else [S.tx,S.ty]=a.old;toyPos();return}if(a.kind==='ball'){if(!a.moved){[S.bx,S.by]=safe(S.bx+(S.bx>1320?-130:130),S.by,'ball');toyPos()}else{[S.bx,S.by]=safe(S.bx+clamp((a.vx||0)*2,-90,90),S.by+clamp((a.vy||0)*2,-60,60),'ball');toyPos()}ballChase()}else toyInspect(a.kind)}
  for(const [id,kind] of [['ball','ball'],['drawing-toy','drawing'],['extra-toy','extra']]){const e=$(id);e.addEventListener('pointerdown',v=>dragStart(v,kind));e.addEventListener('pointermove',dragMove);e.addEventListener('pointerup',v=>dragEnd(v));e.addEventListener('pointercancel',v=>dragEnd(v,true));e.addEventListener('lostpointercapture',v=>dragEnd(v,true))}
  $('gift').addEventListener('click',gift);$('butterfly').addEventListener('click',butterflyMove);
- document.querySelectorAll('[data-cmd]').forEach(b=>b.addEventListener('click',()=>cmd(b.dataset.cmd)));$('profile').addEventListener('click',()=>{if(S.ready)openModal('profile')});$('help').addEventListener('click',()=>{if(S.ready)hint()});$('guide').addEventListener('click',()=>{if(S.ready){if(S.mode==='peek')come();else hint()}});$('close').addEventListener('click',()=>{if(S.modal==='profile'&&!prefs.chosen){prefs.chosen=true;save()}modal.close()});$('modal-body').addEventListener('click',modalAction);modal.addEventListener('close',()=>{if(!modal.open){stopCamera();S.modal='';S.draftToy=null}});modal.addEventListener('cancel',()=>{stopCamera();S.modal='';S.draftToy=null});
+ document.querySelectorAll('[data-cmd]').forEach(b=>b.addEventListener('click',()=>cmd(b.dataset.cmd)));$('profile').addEventListener('click',()=>{if(S.ready)openModal('profile')});$('help').addEventListener('click',()=>{if(S.ready)hint()});$('guide').addEventListener('click',()=>{if(S.ready){if(S.mode==='peek')come();else hint()}});
+ $('close').addEventListener('click',()=>{
+  if(!canLeaveEditor())return;
+  const first=S.modal==='profile'&&!prefs.chosen;
+  modal.close();if(first)save({chosen:true});
+ });
+ $('modal-body').addEventListener('click',modalAction);
+ modal.addEventListener('close',()=>{if(!modal.open){stopCamera();S.modal='';S.draftToy=null}});
+ modal.addEventListener('cancel',e=>{
+  if(!canLeaveEditor()){e.preventDefault();return}
+  stopCamera();S.modal='';S.draftToy=null;
+ });
  $('exit').addEventListener('click',()=>leave('exit'));$('home').addEventListener('click',()=>leave('home'));$('full').addEventListener('click',async()=>{try{const doc=hosted?parent.document:document;if(!doc.fullscreenElement)await doc.documentElement.requestFullscreen()}catch{say('PANTALLA COMPLETA NO DISPONIBLE.')}});
  if(q.get('craft')==='1'&&hosted)$('craft').hidden=false;
  window.addEventListener('pagehide',dispose);document.addEventListener('visibilitychange',()=>{if(document.hidden){resetGestures();endTrail();cancelActions();if(camera.stream||camera.busy){S.cameraToken++;camera.busy=false;stopLive();if(S.modal==='camera')camStatus('TORNA A OBRIR LA CÀMERA O TRIA UNA FOTO.')}}});
@@ -312,7 +436,7 @@ function bind(){for(const p of SPOTS){const g=svg('g',{class:'touchzone','data-d
 function dispose(){stopCamera();clearInterval(idleTimer);S.disposed=true;resetGestures();endTrail();cancelActions()}
 function leave(kind){dispose();if(hosted){post(kind);return}location.href='../index.html'}
 async function preload(){const urls=['../imagenes/cau-conill-fons.webp'];for(const c of ['negre','blanc'])for(const p of ['seu','ensuma','dorm','cap'])urls.push(pathArt(p,c));const results=await Promise.allSettled(urls.map(async src=>{const img=new Image();img.src=src;await img.decode();if(!img.naturalWidth)throw Error(src);return img}));const bad=results.findIndex(r=>r.status==='rejected');if(bad>=0)throw Error(urls[bad]);}
-function visit(){prefs.visits++;save();const n=(prefs.visits-1)%5;S.mode='free';S.pose='seu';if(n===0||n===3){startHide(true)}else if(n===1){S.x=491;S.y=831;S.pose='dorm';drawRabbit();say('EL CONILL DESCANSA. TOCA’L PER SALUDAR-LO.')}else if(n===2){S.x=1260;S.y=1115;drawRabbit();say(hello())}else{S.x=1720;S.y=1090;S.pose='ensuma';S.face=-1;drawRabbit();say('HOLA, JA ETS AQUÍ!')}if(prefs.toy){S.toy=prefs.toyVisible;toyPos()}renderWater();updateGuide()}
+function visit(){const n=prefs.visits%5;save({visits:prefs.visits+1});S.mode='free';S.pose='seu';if(n===0||n===3){startHide(true)}else if(n===1){S.x=491;S.y=831;S.pose='dorm';drawRabbit();say('EL CONILL DESCANSA. TOCA’L PER SALUDAR-LO.')}else if(n===2){S.x=1260;S.y=1115;drawRabbit();say(hello())}else{S.x=1720;S.y=1090;S.pose='ensuma';S.face=-1;drawRabbit();say('HOLA, JA ETS AQUÍ!')}if(prefs.toy){S.toy=prefs.toyVisible;toyPos()}renderWater();updateGuide()}
 async function init(){bind();rainInit();show(rabbit,false,true);for(const id of ['ball','drawing-toy','gift','butterfly'])show($(id),false,true);$('load-note').hidden=false;try{await preload();if(S.disposed)return;S.ready=true;$('load-note').hidden=true;visit();post('ready');if(photoSession.pending)void resumePhotoAfterReturn();else if(!prefs.chosen)openModal('profile')}catch(e){$('load-note').textContent='NO HEM POGUT OBRIR EL CAU. TORNA-HO A PROVAR.';say('POTS TORNAR ENRERE.');console.error('CONILL load:',e.message)}}
 const idleTimer=setInterval(()=>{if(!S.ready||S.disposed||document.hidden||modal.open||S.mode!=='free'||S.moving||S.pet||S.drag||S.trail||S.pose!=='seu'||timeouts.size||performance.now()-S.idleAt<13000)return;S.idleAt=performance.now();const phase=S.idlePhase++%3;if(phase===1){S.idleSniff=true;S.pose='ensuma';drawRabbit();rabbit.classList.add('nibbling');later(()=>{S.idleSniff=false;S.pose='seu';rabbit.classList.remove('nibbling');drawRabbit()},1400)}else if(phase===2&&!reduced.matches){const [x,y]=safe(S.x+(S.face===1?-55:55),S.y);pathMove([[x,y]],()=>{})}else{rabbit.classList.add('curious');later(()=>rabbit.classList.remove('curious'),1200)}},2000);
 init();
