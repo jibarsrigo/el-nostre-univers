@@ -94,7 +94,7 @@
   }
 
   const BOOK_PORTAL_MS = 6200, BOOK_PORTAL_REDUCED_MS = 120;
-  const BOOK_PORTAL_VIDEO = 'imagenes/llibre-viatge.webm';
+  const BOOK_PORTAL_VIDEO = 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/imagenes/llibre-viatge.webm';
   let bookPortalImage = null;
   function prewarmBookPortal() {
     if (bookPortalImage) return;

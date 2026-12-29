@@ -192,7 +192,7 @@
     const el = document.createElement('iframe');
     frame = el;
     el.title = 'EL PONT DELS ENIGMES';
-    el.src = 'pont-del-enigmes/pont01c.html?host=1&v=fix02-musica01-nav01r2-lot04r2-so01-trencat01';
+    el.src = 'pont-del-enigmes/pont01c.html?host=1&v=fix02-musica01-nav01r2-lot04r2-so01-trencat01-videos01';
     // El mateix riu acompanya el darrer fos i continua dins el pont.
     const river = new Audio('audio/mapa-expedicions/aigua-continu.mp3');
     river.loop = true;
@@ -411,7 +411,7 @@
     // Aturar la cançó del mapa no silencia la pel·lícula.
     mute(false);
     skip.focus({ preventScroll: true });
-    film.src = new URL('despertar-01.mp4?v=dawn01', towerRoot).href;
+    film.src = new URL('https://jibarsrigo.github.io/el-nostre-univers-biblioteca/pont-del-enigmes/despertar-01.mp4?v=dawn01', towerRoot).href;
     play();
   }
 

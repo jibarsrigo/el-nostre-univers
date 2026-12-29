@@ -1073,7 +1073,7 @@ const telFlight14 = (() => {
         v.muted = v.defaultMuted = v.playsInline = true;
         v.disablePictureInPicture = true;
         v.preload = 'auto';
-        v.src = 'videos/telescopi/viatge14.mp4';
+        v.src = 'https://jibarsrigo.github.io/el-nostre-univers-biblioteca/videos/telescopi/viatge14.mp4';
         f.video = v;
       }
       f.film.append(f.video);
