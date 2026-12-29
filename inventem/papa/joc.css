@@ -68,3 +68,103 @@ button:focus-visible{outline:4px solid #fffbc9;box-shadow:0 0 0 7px #532467}
 .toy{touch-action:none;cursor:grab;transition:translate .23s ease-out}
 .toy[data-drag]{cursor:grabbing;transition:none;z-index:3}
 .toy[data-drag] svg{animation-play-state:paused}
+
+/* Feim el burro! · La visita a la caseta. */
+#guestBox{position:absolute;left:89%;top:82%;width:min(22vw,32dvh);aspect-ratio:360/340;transform:translate(-50%,-50%);pointer-events:none;isolation:isolate;z-index:4}
+#guestLift,#guestArt,#guestArt>svg{width:100%;height:100%;overflow:visible;transform-origin:50% 80%}
+#guestArt{filter:drop-shadow(0 3px 3px #4912373b)}
+#guest{position:absolute;inset:9% 10% 4%;border-radius:46%;pointer-events:auto;touch-action:none;cursor:grab}
+#stage:not(.duet) #guestBox:before{content:"";position:absolute;inset:0 -10% -8%;background:radial-gradient(ellipse closest-side,#fffce5,#ffea88a3 63%,transparent);z-index:-1}
+#stage:not(.duet) #guestLift{animation:hello 2.7s ease-in-out infinite}
+#stage:not(.duet) #guest:after{content:"✦";position:absolute;top:5%;right:8%;color:#fffde3;font-size:clamp(18px,5vmin,35px);text-shadow:0 1px 4px #b16121,0 0 8px #ffde35}
+@keyframes hello{0%,55%,100%{translate:0 2%}70%{translate:0 -6%;rotate:-6deg}88%{translate:0 -1%;rotate:4deg}}
+.duet #play{pointer-events:auto;touch-action:none;overflow:clip}
+.duet #play button{touch-action:none}
+.duet #dad{left:33%;top:1.5%;bottom:auto;--s:min(97dvh,87vw);width:var(--s);height:var(--s);z-index:2;pointer-events:none;transform-origin:50% 80%}
+.duet #guestBox[data-behind]{z-index:1}
+.duet #guestBox[data-behind] #guestArt{mask-image:linear-gradient(#000 53%,transparent 77%)}
+.duet #guestBox[data-behind] #guest{bottom:28%}
+.duet #guestBox[data-bow] #guestLift{transform:scale(1.05,.87);animation:ready 1.6s ease-in-out infinite}
+@keyframes ready{50%{transform:translateY(3%) scale(1.08,.79)}}
+.duet #aura{pointer-events:none}
+.duet #caption{z-index:7;bottom:2%;font-size:clamp(16px,3.4vmin,27px);max-width:71vw}
+.duet[data-place=seat] #caption{left:69%;bottom:10%}
+.duet #butterfly{left:10%;top:23%;width:clamp(38px,7vmin,67px);transition:none}
+.duet .toy{width:clamp(49px,15vmin,10vw);z-index:5}
+.duet #feather{left:8%;top:55%}
+.duet #wand{left:92%;top:31%}
+.duet #feather svg{transform-origin:center;transform:rotate(var(--angle,0deg))}
+.duet #feather[data-point] svg{animation:quiver 1.15s ease-in-out infinite}
+@keyframes quiver{60%{rotate:0deg}68%,88%{rotate:-8deg}77%,97%{rotate:8deg}}
+#pillow{position:absolute;left:85%;top:84%;width:clamp(72px,min(24dvh,16vw),195px);aspect-ratio:1.24;transform:translate(-50%,-50%);z-index:3;pointer-events:auto;cursor:grab;border-radius:38%}
+#pillow img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 2px #fffccc) drop-shadow(0 4px 4px #41213a77)}
+#pillow span,#dadZ,#guestZ{position:absolute;pointer-events:none;color:#fffce6;font:900 clamp(20px,4vmin,40px) Georgia;text-shadow:1px 2px 2px #441a35,0 0 6px #59214c}
+#pillow span{left:61%;top:0;rotate:12deg}
+#guestZ{display:none;right:4%;top:7%}
+#dadZ{left:42%;top:15%;z-index:3}
+.duet[data-place=pillow] #guestZ{display:block}
+.duet[data-place=pillow] #guestArt .iv-eyes{filter:brightness(.32);scale:1 .14;transform-box:fill-box;transform-origin:center}
+#dadZ,#guestZ{animation:dream 2.8s ease-in-out infinite}
+@keyframes dream{50%{translate:4px -10px;rotate:5deg;opacity:.7}}
+.duet[data-nap] #person,.duet[data-nap][data-place=belly] #guestLift{animation:ronca 2.8s ease-in-out infinite}
+@keyframes ronca{0%,100%{translate:0 0}58%{translate:0 var(--breath,-9px)}80%{translate:0 1px}}
+.duet[data-place=pillow] #guestLift{animation:ronca 2.8s -.86s ease-in-out infinite}
+.duet[data-place=bun] #guestLift{animation:sway 2.4s ease-in-out infinite}
+@keyframes sway{0%,100%{rotate:-5deg}50%{rotate:5deg}}
+.duet[data-return] #guestLift{animation:inhale 1.9s ease-in-out infinite}
+@keyframes inhale{50%{scale:1.08 1.02;translate:0 -2%}}
+.duet [data-held]{cursor:grabbing;z-index:9!important;pointer-events:none!important;transition:none}
+.duet [data-held] *{animation-play-state:paused!important;pointer-events:none!important}
+.duet[data-select] #butterfly{pointer-events:none}
+.duet [data-bright]{filter:drop-shadow(0 0 3px white) drop-shadow(0 0 9px #ffe97c)}
+#traces{pointer-events:none;position:absolute;inset:0;z-index:6;overflow:clip}
+.trail{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1}
+.trail svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 1px 1px #702e4dcc) drop-shadow(0 0 5px #fff8b9);animation:invite 1.65s ease-in-out infinite}
+.trail[data-near] svg{scale:1.2;filter:drop-shadow(0 0 4px white) drop-shadow(0 0 10px gold)}
+.trail[data-quiet] svg{opacity:.82}
+@keyframes invite{0%,100%{transform:scale(.97)}50%{transform:scale(1.055)}}
+@media(max-aspect-ratio:9/10){
+ #guestBox{left:83%;top:64%;width:32vw}
+ .duet #dad{left:47%;top:5%;--s:min(118vw,60dvh)}
+ .duet .toy{width:16vw}
+ .duet #feather{left:11%;top:56%}
+ .duet #wand{left:89%;top:20%}
+ .duet #butterfly{top:23%;left:6%}
+ .duet #caption{max-width:91vw}
+ .duet[data-place=seat] #caption{left:50%;bottom:5%}
+ #pillow{left:19%;top:83%;width:29vw}
+ #dadZ{left:64%;top:9%}
+}
+@supports(overflow:clip){#stage,#play,#fireflies,#fx{overflow:clip}}
+
+
+.duet[data-place=pillow] #guest{bottom:23%}
+.duet[data-place=pillow] .iv-mouth{scale:.51 .49;transform-box:fill-box;transform-origin:center}
+.duet[data-return] .iv-mouth{scale:.55 .93;transform-box:fill-box;transform-origin:center}
+.duet:not([data-place=home],[data-place=seat]) #guestArt>svg>ellipse{opacity:0}
+.duet[data-place=peek] #guestLift{animation:hello 2.8s ease-in-out infinite}
+.duet[data-place=seat] #dad{animation:lookOut 2.6s ease-in-out infinite}
+@keyframes lookOut{68%{translate:0 -6px}85%{translate:0 0}}
+
+/* La ploma espera una decisió. La pista també és visible sense animació. */
+#withdraw{position:absolute;left:8%;top:55%;width:clamp(48px,10.4vmin,78px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;z-index:6;pointer-events:auto;filter:drop-shadow(0 3px 4px #50203070)}
+#withdraw svg{width:100%}
+#withdraw:active{filter:brightness(1.2)}
+@media(max-aspect-ratio:9/10){#withdraw{left:11%;top:56%}}
+.duet[data-select] #withdraw{opacity:.83}
+.duet[data-select] #traces{z-index:10}
+.duet[data-select] .trail[data-near] svg{filter:drop-shadow(0 0 2px #541d41) drop-shadow(0 0 7px #ffdf55)}
+.duet[data-select] .trail[data-near] circle:first-child{stroke-dasharray:none;stroke:#ffffd2}
+.duet[data-select] #guestBox[data-held]{filter:none}
+.duet[data-return] #guestArt{rotate:-6deg}
+.duet[data-return] .iv-eyes{translate:-3.6px -1.4px}
+.duet[data-return] #feather[data-point] svg{animation:answer 1.6s ease-in-out infinite}
+@keyframes answer{0%,53%,100%{translate:0 0;rotate:0deg}65%,89%{translate:-9% -4%;rotate:-12deg}76%{translate:-1% 1%;rotate:9deg}}
+.tap-sign{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;filter:drop-shadow(0 2px 2px #44204976)}
+.tap-sign svg{width:100%;overflow:visible;pointer-events:none}
+.tap-sign .wave{transform-box:fill-box;transform-origin:center;animation:tapRipple 2s ease-in-out infinite}
+.tap-sign .finger{animation:tapInvite 2s ease-in-out infinite}
+@keyframes tapInvite{0%,38%,100%{translate:5px 9px}55%,70%{translate:0 0}}
+@keyframes tapRipple{0%,52%{opacity:.8;scale:.68}76%{opacity:.96;scale:1.5}96%,100%{opacity:0;scale:1.65}}
+@media(prefers-reduced-motion:reduce){.tap-sign .wave,.tap-sign .finger,.duet[data-return] #feather[data-point] svg{animation:none!important}}
+.duet #traces:has(.trail[data-near]) .trail:not([data-near]){opacity:.68}
