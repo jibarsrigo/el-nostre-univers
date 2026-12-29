@@ -1,0 +1,25 @@
+'use strict';
+const FONTS={
+ "01-bucket": "../art/01-bucket.webp",
+ "01-lip": "../art/01-lip.webp",
+ "01-shine": "../art/01-shine.webp",
+ "01-vein": "../art/01-vein.webp",
+ "01-wheel": "../art/01-wheel.webp",
+ "02-moll": "../art/02-moll.webp",
+ "02-pilar": "../art/02-pilar.webp",
+ "03-biga": "../art/03-biga.webp",
+ "03-boca": "../art/03-boca.webp",
+ "05-copa-front": "../art/05-copa-front.webp",
+ "05-copa": "../art/05-copa.webp",
+ "06-roseta": "../art/06-roseta.webp",
+ "06-tram": "../art/06-tram.webp",
+ "21-fons": "../art/21-fons.webp",
+ "cavallet": "../experiments-v2/art/cavallet.webp",
+ "corona": "../../trencat/art/corona.webp",
+ "cristall": "../../trencat/art/cristall.webp",
+ "e-embut": "../art/e-embut.webp",
+ "llum": "../experiments-v2/art/llum.webp",
+ "moll": "../../trencat/art/moll.webp",
+ "palau": "../experiments-v2/art/palau.webp",
+ "roca": "../../trencat/art/roca.webp"
+};

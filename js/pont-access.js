@@ -192,7 +192,7 @@
     const el = document.createElement('iframe');
     frame = el;
     el.title = 'EL PONT DELS ENIGMES';
-    el.src = 'pont-del-enigmes/pont01c.html?host=1&v=fix02-musica01-nav01r2-lot04r2-so01-trencat01-videos01';
+    el.src = 'pont-del-enigmes/pont01c.html?host=1&v=fix02-musica01-nav01r2-lot04r2-so01-trencat01-videos01-caniquesv2';
     // El mateix riu acompanya el darrer fos i continua dins el pont.
     const river = new Audio('audio/mapa-expedicions/aigua-continu.mp3');
     river.loop = true;

@@ -1,0 +1,26 @@
+'use strict';
+const FONTS={
+ "01-bucket": "../art/01-bucket.webp",
+ "01-lip": "../art/01-lip.webp",
+ "01-shine": "../art/01-shine.webp",
+ "01-tinet-aire": "../art/01-tinet-aire.webp",
+ "01-tinet-esternut": "../art/01-tinet-esternut.webp",
+ "01-tinet": "../art/01-tinet.webp",
+ "01-vein": "../art/01-vein.webp",
+ "01-wheel": "../art/01-wheel.webp",
+ "02-moll": "../art/02-moll.webp",
+ "02-pilar": "../art/02-pilar.webp",
+ "03-biga": "../art/03-biga.webp",
+ "03-tambor": "../art/03-tambor.webp",
+ "05-campana": "../art/05-campana.webp",
+ "05-cor": "../art/05-cor.webp",
+ "05-estrella": "../art/05-estrella.webp",
+ "06-roseta": "../art/06-roseta.webp",
+ "06-tram": "../art/06-tram.webp",
+ "14-fons": "../art/14-fons.webp",
+ "bandera": "../../trencat/art/bandera.webp",
+ "e-carrusel": "../art/e-carrusel.webp",
+ "flors": "../../trencat/art/flors.webp",
+ "herbes": "../../trencat/art/herbes.webp",
+ "llum": "../experiments-v2/art/llum.webp"
+};

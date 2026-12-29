@@ -1,0 +1,28 @@
+'use strict';
+const FONTS={
+ "01-bellows": "../art/01-bellows.webp",
+ "01-meli-riu": "../art/01-meli-riu.webp",
+ "01-meli-somriu": "../art/01-meli-somriu.webp",
+ "01-meli": "../art/01-meli.webp",
+ "01-shine": "../art/01-shine.webp",
+ "01-vein": "../art/01-vein.webp",
+ "01-wheel": "../art/01-wheel.webp",
+ "02-pilar": "../art/02-pilar.webp",
+ "03-biga": "../art/03-biga.webp",
+ "03-cistell": "../art/03-cistell.webp",
+ "03-davant": "../art/03-davant.webp",
+ "04-boto": "../art/04-boto.webp",
+ "05-estrella": "../art/05-estrella.webp",
+ "06-roseta": "../art/06-roseta.webp",
+ "06-tram": "../art/06-tram.webp",
+ "22-fons": "../art/22-fons.webp",
+ "bandera": "../../trencat/art/bandera.webp",
+ "cim": "../../trencat/art/cim.webp",
+ "globus": "../../trencat/art/globus.webp",
+ "globusblau": "../experiments-v2/art/globusblau.webp",
+ "llum": "../experiments-v2/art/llum.webp",
+ "nigul": "../experiments-v2/art/nigul.webp",
+ "niu": "../experiments-v2/art/niu.webp",
+ "niuet": "../experiments-v2/art/niuet.webp",
+ "ocell": "../experiments-v2/art/ocell.webp"
+};

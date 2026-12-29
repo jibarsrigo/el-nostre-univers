@@ -1,0 +1,26 @@
+'use strict';
+const FONTS={
+ "01-bucket": "../art/01-bucket.webp",
+ "01-meli-riu": "../art/01-meli-riu.webp",
+ "01-meli-somriu": "../art/01-meli-somriu.webp",
+ "01-meli": "../art/01-meli.webp",
+ "01-shine": "../art/01-shine.webp",
+ "01-vein": "../art/01-vein.webp",
+ "01-wheel": "../art/01-wheel.webp",
+ "02-moll": "../art/02-moll.webp",
+ "02-pilar": "../art/02-pilar.webp",
+ "03-biga": "../art/03-biga.webp",
+ "04-repos": "../art/04-repos.webp",
+ "04-vol": "../art/04-vol.webp",
+ "05-campana": "../art/05-campana.webp",
+ "05-copa-front": "../art/05-copa-front.webp",
+ "05-copa": "../art/05-copa.webp",
+ "06-roseta": "../art/06-roseta.webp",
+ "06-tram": "../art/06-tram.webp",
+ "24-fons": "../art/24-fons.webp",
+ "falca": "../../trencat/art/falca.webp",
+ "flors": "../../trencat/art/flors.webp",
+ "herbes": "../../trencat/art/herbes.webp",
+ "llum": "../experiments-v2/art/llum.webp",
+ "nenufar": "../../trencat/art/nenufar.webp"
+};

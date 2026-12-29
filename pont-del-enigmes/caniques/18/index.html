@@ -1,24 +1,28 @@
-<!doctype html>
-<html lang="ca" translate="no"><meta charset="utf-8"><meta name="google" content="notranslate"><script defer src="../../../js/pantalla-recupera.js?v=pantalla-recupera01"></script><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><title>PONT04 · LA FESTA DEL PONT</title>
+<!DOCTYPE html>
+<html lang="ca" translate="no"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="google" content="notranslate"><link rel="icon" href="data:,">
+<title>PONT04 · LA FESTA DEL PONT</title>
+<script defer src="../../../js/pantalla-recupera.js?v=pantalla-recupera01"></script>
 <link rel="stylesheet" href="../../css/ui-pont-kit.css">
 <link rel="stylesheet" href="../../css/ui-pont-art.css">
-<link rel="stylesheet" href="../enginys/viatge.css">
-<main id="app"><section id="frame" class="pont-ui-master">
-<header><button id="back" class="secondary"><img class="pont-icon" src="../../assets/ui-icon-fletxa.svg" alt="">TORNAR</button>
-<h1><img class="title-gear" src="../../assets/ui-icon-engranatge.webp" alt=""><span class="title-text"><small>LES CANIQUES MÀGIQUES</small>LA FESTA DEL PONT</span><img class="title-gear" src="../../assets/ui-icon-engranatge.webp" alt=""></h1>
-<button id="hint" class="secondary"><img class="pont-icon" src="../../assets/ui-icon-bombeta.svg" alt="">PISTA</button></header>
-<div id="board"><canvas id="stage" data-invent data-viatge="18" width="1664" height="936" aria-label="Circuit de caniques"></canvas></div>
-<footer><span></span><div class="narrative-slot">
-<div class="mission" id="mission"><span id="mission-text" aria-live="polite"></span></div>
-<div class="final-actions">
- <button id="secondary" data-next class="mission mission-lila" hidden>SEGÜENT <img src="../../assets/ui-icon-fletxa.svg" alt=""></button>
- <button id="invent" hidden><span class="joia" aria-hidden="true"></span>EL MEU CIRCUIT</button>
-</div></div>
-<button id="retry" class="secondary"><img class="pont-icon" src="../../assets/ui-icon-repetir.svg" alt="">REPETIR</button></footer>
+<link rel="stylesheet" href="../experiments-v2/circuit.css"></head>
+<body data-n="18"><main id="app">
+<section id="frame" class="pont-ui-master">
+<div id="board"><canvas id="stage" width="1920" height="1080" aria-label="TOCA LA CANICA PER FER-LA RODAR. CANVIA L’ALTURA, LES PECES I ELS MECANISMES."></canvas></div>
+<header><div class="left">
+<button id="back" class="secondary"><img class="pont-icon" src="../../assets/ui-icon-fletxa.svg" alt="">TORNAR</button>
+<button id="sound" aria-label="LLEVA EL SO" aria-pressed="true"><svg viewBox="0 0 32 32"><path fill="#fff5cc" d="M3 11H9L16 5V27L9 21H3Z"/><g stroke="#fff5cc" fill="none" stroke-width="2.7" stroke-linecap="round"><path class="on" d="M20 11Q25 16 20 21M24 7Q33 16 24 25"/><path class="off" d="M21 12L29 20M29 12L21 20"/></g></svg></button>
+</div>
+<h1><img class="title-gear" src="../../assets/ui-icon-engranatge.webp" alt=""><span class="title-text"><small>LES CANIQUES MÀGIQUES</small><span class="title-main">LA FESTA DEL PONT</span></span><img class="title-gear" src="../../assets/ui-icon-engranatge.webp" alt=""></h1>
+<div class="right"><button id="hint" class="secondary"><img class="pont-icon" src="../../assets/ui-icon-bombeta.svg" alt="">PISTA</button></div>
+</header>
+<footer><button id="all" hidden><img class="pont-icon" alt="" src="../../assets/ui-icon-repetir.svg">TORNA A COMENÇAR</button><div class="mission" id="mission"><span id="mission-text" aria-live="polite"></span></div>
+<button id="retry" class="secondary"><img class="pont-icon" src="../../assets/ui-icon-repetir.svg" alt=""><span id="retry-label">REPETIR</span></button>
+<button id="next" hidden><span>SEGÜENT</span><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16h23M17 6l10 10-10 10" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="invent" hidden>EL MEU CIRCUIT</button></footer>
+<div id="load">LA FESTA DEL PONT</div>
 </section></main>
-<script src="../joc.js"></script>
-<script src="../enginys/taller.js?v=caniques-fix01"></script>
-<script src="../enginys/camins.js"></script>
-<script src="../enginys/finals.js"></script>
-<script src="../enginys/viatge.js?v=gran1"></script>
+<script src="../experiments-v2/circuit.js"></script>
+<script src="../experiments-v2/sons.js"></script>
+<script src="art-v2.js"></script>
+<script src="../experiments-v2/reptes.js"></script></body></html>

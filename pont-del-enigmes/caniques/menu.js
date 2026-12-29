@@ -35,6 +35,16 @@ function restore(){
  }catch{}
  return null;
 }
+// El so i les estrelles dels experiments només duren aquesta visita.
+let experimentsSound=sound;
+const completed=new Set();
+function mark(card){
+ if(!card||card.querySelector('.star'))return;
+ const star=new Image();star.className='star';star.alt='ACONSEGUIT';star.src='art/05-estrella.webp';
+ card.style.position='relative';
+ star.style.cssText='position:absolute;top:3%;right:2%;width:17%;aspect-ratio:1;border:0;background:none;pointer-events:none;filter:drop-shadow(0 2px 3px #402041)';
+ card.append(star);
+}
 let lastRun=restore(),theatre=null,observer;
 function connect(card,n){
  if(!$('invent')||typeof layout!=='function')return;
@@ -59,7 +69,7 @@ function connect(card,n){
   // La granota pot deixar el tir en cua fins que acaba de pujar la rampa.
   observer=new MutationObserver(capture);
   observer.observe(stage,{attributes:true,attributeFilter:['data-phase']});
- }else stage.addEventListener('pointerup',capture);
+ }else if(n<=12)stage.addEventListener('pointerup',capture); // Les còpies antigues empren desviaments binaris.
  if((n===12||n===18||n===24)&&win.pausaTeatre&&doc.getElementById('invent')){
   const button=doc.getElementById('invent');
   button.hidden=false;
@@ -83,7 +93,7 @@ async function chapter(n){
    const i=start+k,b=document.createElement('button'),pic=new Image(),label=document.createElement('span');
    b.dataset.repte=number(i);
    pic.src='art/menu-'+number(i)+'.webp';pic.alt='';label.textContent=name;
-   b.append(pic,label);b.onclick=()=>open(i);return b;
+   b.append(pic,label);if(completed.has(i))mark(b);b.onclick=()=>open(i);return b;
   });
   // Mantén les sis imatges anteriors fins que les noves siguin a punt.
   if(page){
@@ -132,7 +142,7 @@ function menu(focus=false){
   return;
  }
  $('entrada').hidden=true;$('menu').hidden=false;
- if(focus)(invent?$('invent'):grid.children[lastCard%perPage]).focus({preventScroll:true});
+ if(focus)(invent?$('invent'):grid.querySelector('[data-repte="'+number(lastCard)+'"]'))?.focus({preventScroll:true});
 }
 function mount(path,title,tag=''){
  $('menu').hidden=true;
@@ -140,22 +150,32 @@ function mount(path,title,tag=''){
  const frame=current=document.createElement('iframe');
  frame.title=title;frame.allow='autoplay';
  frame.style.visibility='hidden';
- frame.src=path+'/index.html?so='+(sound?'1':'0')+tag;
+ const audible=Number(path)>=13?experimentsSound:sound;
+ frame.src=path+'/index.html?so='+(audible?'1':'0')+tag;
  loader=setTimeout(()=>menu(true),25000);
  document.body.append(frame);
 }
 function open(i){
  if(current||i>=names.length)return;
  lastCard=i;
- mount(number(i),names[i],i===5?'&v=segona':i>=17?'&v=gran1':i>=11?'&v=llargs1':'');
+ mount(number(i),names[i],i>=12?'&v=caniquesv2':i===5?'&v=segona':i>=11?'&v=llargs1':'');
 }
 function workshop(){
- window.obreInvent={last:structuredClone(lastRun),theatre:!!theatre};
+ window.obreInvent={last:structuredClone(lastRun),theatre:!!theatre&&lastCard<12};
  mount('lliure','EL MEU CIRCUIT','&v=gran1');
 }
 addEventListener('message',e=>{
  if(e.origin!==location.origin||!current||e.source!==current.contentWindow||e.data?.joc!=='caniques')return;
  switch(e.data.action){
+  case 'so':
+   if(!window.obreInvent&&lastCard>=12&&typeof e.data.actiu==='boolean')experimentsSound=e.data.actiu;
+   break;
+  case 'fet':
+   if(!window.obreInvent&&lastCard>=12){
+    completed.add(lastCard);
+    mark(grid.querySelector('[data-repte="'+number(lastCard)+'"]'));
+   }
+   break;
   case 'a_punt':
    if(current.style.visibility!=='hidden')break;
    if(!window.obreInvent)connect(current,lastCard+1);
