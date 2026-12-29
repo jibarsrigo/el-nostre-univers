@@ -35,8 +35,26 @@ function progresBackupValidaPack(pack){const err=[];if(!pack||typeof pack!=='obj
 function progresBackupParse(raw){try{const o=typeof raw==='string'?JSON.parse(raw):raw;return progresBackupValidaPack(o).ok?o:null}catch{return null}}
 function progresBackupExport(){const keys={};BACKUP_KEYS.forEach(k=>{const v=progresBackupReadKey(k);if(v!=null)keys[k]=v});return{backupVersion:BACKUP_VERSION,app:BACKUP_APP,exportedAt:Date.now(),keys}}
 function progresBackupExportString(){return JSON.stringify(progresBackupExport())}
-function progresMergeProgres(a,b){const pa=progresCoerce(a),pb=progresCoerce(b),amics=new Set([...pa.permanent.amics,...pb.permanent.amics]);const fonts={...pa.permanent.fonts};Object.keys(pb.permanent.fonts||{}).forEach(g=>{const gg=progresNormalizeGrup(g);if(!gg)return;fonts[gg]=[...new Set([...(fonts[gg]||[]),...(pb.permanent.fonts[g]||[]).map(progresNormalizeFont).filter(Boolean)])]});const ga=typeof granAventuraCoerceBloc==='function'?granAventuraCoerceBloc({...pa.granAventura,aventures:{...pa.granAventura?.aventures,...pb.granAventura?.aventures},recompensesInventem:{...pa.granAventura?.recompensesInventem,...pb.granAventura?.recompensesInventem},lap:Math.max(pa.granAventura?.lap||1,pb.granAventura?.lap||1)}):pa.granAventura;
-return{v:PROGRES_SCHEMA,permanent:{amics:[...amics].sort(),fonts},missions:{v:Math.max(pa.missions.v,pb.missions.v),registre:{...pa.missions.registre,...pb.missions.registre}},granAventura:ga,meta:{updatedAt:Date.now()}}}
+// Detectam les dades encara que el navegador no hagi carregat el motor de l'aventura.
+function granAventuraTeDades(p){
+  const g=p?.granAventura;
+  return !!g?.aventuraActiva || g?.lap>1 || Object.keys(g?.aventures||{}).length>0 ||
+    Object.keys(g?.recompensesInventem||{}).length>0 ||
+    Object.keys(p?.missions?.registre||{}).some(k=>/~L\d+$/.test(k));
+}
+function progresMergeProgres(a,b){
+  const pa=progresCoerce(a),pb=progresCoerce(b);
+  const amics=new Set([...pa.permanent.amics,...pb.permanent.amics]);
+  const fonts={...pa.permanent.fonts};
+  for(const [g,llista] of Object.entries(pb.permanent.fonts)){
+    fonts[g]=[...new Set([...(fonts[g]||[]),...llista])];
+  }
+  const {registre,granAventura}=typeof granAventuraFusiona==='function'
+    ? granAventuraFusiona(pa,pb)
+    : {registre:{...pa.missions.registre,...pb.missions.registre},granAventura:pa.granAventura};
+  return {v:PROGRES_SCHEMA,permanent:{amics:[...amics].sort(),fonts},
+    missions:{v:Math.max(pa.missions.v,pb.missions.v),registre},granAventura,meta:{updatedAt:Date.now()}};
+}
 function progresMergeRecords(a,b){const o={...(a||{})};Object.keys(b||{}).forEach(k=>{if(b[k])o[k]=true});return o}
 function progresMergeCreacions(a,b){const m=new Map();(a||[]).forEach(x=>{if(x?.id)m.set(x.id,x)});(b||[]).forEach(x=>{if(x?.id&&!m.has(x.id))m.set(x.id,x)});return[...m.values()]}
 function progresMergeSessions(a,b){const o={...(a||{})};Object.keys(b||{}).forEach(id=>{const ids=new Set([...(o[id]?.completedSessionIds||[]),...(b[id]?.completedSessionIds||[])]);o[id]={completedSessionIds:[...ids].slice(-BACKUP_SESSIONS_CAP)}});return o}
@@ -45,4 +63,28 @@ function progresBackupSnapshot(){const s={};BACKUP_KEYS.forEach(k=>{s[k]=localSt
 function progresBackupRestoreSnapshot(s){BACKUP_KEYS.forEach(k=>{if(s[k]==null)localStorage.removeItem(k);else localStorage.setItem(k,s[k])})}
 function progresBackupWriteAll(out){const snap=progresBackupSnapshot();try{for(const k of BACKUP_KEYS){if(out[k]==null)continue;localStorage.setItem(k,JSON.stringify(out[k]))}return true}catch{progresBackupRestoreSnapshot(snap);return false}}
 function progresBackupSyncRuntime(){try{const rec=progresBackupReadKey('nostre-fase1-records');if(rec&&typeof state!=='undefined'&&state.unlocked)Object.assign(state.unlocked,rec)}catch{}try{const gal=progresBackupReadKey('nostre-creacions-v3');if(Array.isArray(gal)&&typeof f3LoadGalleryFromStorage==='function')f3LoadGalleryFromStorage(gal);else if(Array.isArray(gal)&&typeof f3!=='undefined'&&Array.isArray(f3.gallery))f3.gallery=gal.filter(x=>x&&['creature','drawing','object'].includes(x.kind))}catch{}}
-function progresBackupImport(pack,opts){const o=opts&&typeof opts==='object'?opts:{};const mode=o.mode==='replace'?'replace':'merge';if(mode==='replace'&&!o.replaceConfirmed)return{ok:false,reason:'replace'};const valid=progresBackupValidaPack(pack);if(!valid.ok)return{ok:false,reason:'validacio',errors:valid.errors};const computed=progresBackupCompute(mode,pack);if(!progresBackupWriteAll(computed))return{ok:false,reason:'escriptura'};progresBackupSyncRuntime();return{ok:true,mode}}
+function progresBackupImport(pack,opts){
+  const o=opts||{},mode=o.mode==='replace'?'replace':'merge';
+  if(mode==='replace'&&!o.replaceConfirmed)return {ok:false,reason:'replace'};
+  const valid=progresBackupValidaPack(pack);
+  if(!valid.ok)return {ok:false,reason:'validacio',errors:valid.errors};
+  if(mode==='merge'){
+    let local;
+    try{local=JSON.parse(localStorage.getItem(PROGRES_LS_KEY))}catch{return {ok:false,reason:'validacio'}}
+    const dades=[local,pack.keys[PROGRES_LS_KEY]];
+    if(typeof granAventuraDadesValides==='function'&&!dades.every(granAventuraDadesValides)){
+      return {ok:false,reason:'validacio'};
+    }
+    if(dades.some(granAventuraTeDades)){
+      if(typeof granAventuraFusiona!=='function'||typeof granAventuraCatalegCobreix!=='function'){
+        return {ok:false,reason:'motor'};
+      }
+      if(!granAventuraDies().length)return {ok:false,reason:'cataleg'};
+      if(!dades.every(granAventuraCatalegCobreix))return {ok:false,reason:'incompatible'};
+    }
+  }
+  const computed=progresBackupCompute(mode,pack);
+  if(!progresBackupWriteAll(computed))return {ok:false,reason:'escriptura'};
+  progresBackupSyncRuntime();
+  return {ok:true,mode}
+}

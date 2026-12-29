@@ -12,3 +12,8 @@
 .raco-estrella-msg{min-height:1.4em;margin:0.35rem 0;font-size:0.9rem}
 .raco-estrella-actions{display:flex;flex-wrap:wrap;gap:0.5rem;justify-content:center}
 .raco-estrella-file{display:none}
+.raco-ga{max-width:36rem;text-align:center;margin:1rem auto}
+.raco-ga p{margin:.5rem auto;color:#fff4d6;font-size:1rem}
+.raco-ga p:empty{display:none}
+.raco-ga a{display:block;color:#ffdf92;font-size:1rem;padding:.7rem}
+.raco-ga a[hidden]{display:none}
