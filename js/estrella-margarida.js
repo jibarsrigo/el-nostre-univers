@@ -218,7 +218,7 @@ function estrellaModalHtml(){
       <div class="estrella-personatge"></div>
       <div class="estrella-cartela" hidden>
         <svg class="estrella-cua" aria-hidden="true" focusable="false"><path fill="#fff3dc" stroke="#c79d55" stroke-width="2" stroke-linejoin="round"/></svg>
-        <button type="button" class="estrella-text" data-action="estrella-close"><span id="estrella-msg"></span><span class="estrella-arrow" aria-hidden="true">›</span></button>
+        <button type="button" class="estrella-text" data-action="estrella-next"><span id="estrella-msg"></span><span class="estrella-arrow" aria-hidden="true">›</span></button>
         <button type="button" class="estrella-favorit" aria-label="Guardar com a favorit" aria-pressed="false">☆</button>
       </div>
     </div>
@@ -289,7 +289,7 @@ async function estrellaOpen(){
   estrellaModalOpen=true;
   const el=document.createElement('div');el.innerHTML=estrellaModalHtml();
   const dialog=el.firstElementChild;
-  const visit={dialog,oldInert:app.inert,trigger:app.querySelector('.estrella-map-hit'),closing:false,timer:null,id:null};
+  const visit={dialog,oldInert:app.inert,trigger:app.querySelector('.estrella-map-hit'),closing:false,loading:false,timer:null,id:null};
   estrellaVisit=visit;app.inert=true;document.body.appendChild(dialog);
   estrellaLayout();window.addEventListener('resize',estrellaLayout);document.addEventListener('fullscreenchange',estrellaLayout);
   dialog.querySelectorAll('[data-action="estrella-close"]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();estrellaClose()}));
@@ -302,25 +302,40 @@ async function estrellaOpen(){
       (buttons.length?buttons[(index+(e.shiftKey?-1:1)+buttons.length)%buttons.length]:dialog).focus({preventScroll:true});
     }
   });
-  dialog.focus({preventScroll:true});
-  const pick=estrellaNext();
-  let img=await estrellaLoadPose(pick.message.pose);
-  if(!img)img=await estrellaLoadPose('calma');
-  if(estrellaVisit!==visit||visit.closing||state.place!=='map')return;
-  if(img){
-    const picture=img.cloneNode();picture.alt='La padrina';picture.draggable=false;
-    dialog.querySelector('.estrella-personatge').appendChild(picture);
-  }
-  const cartela=dialog.querySelector('.estrella-cartela'),favorite=cartela.querySelector('.estrella-favorit');
-  dialog.querySelector('#estrella-msg').textContent=pick.message.text;visit.id=pick.message.id;
-  dialog.dataset.messageId=pick.message.id;dialog.dataset.pose=pick.message.pose;
-  estrellaPaintFavorite(favorite,visit.id);
+  const next=dialog.querySelector('[data-action="estrella-next"]');
+  next.addEventListener('click',e=>{e.stopPropagation();estrellaShowNext(visit)});
+  const favorite=dialog.querySelector('.estrella-favorit');
   favorite.addEventListener('click',e=>{
-    e.stopPropagation();if(visit.closing)return;
+    e.stopPropagation();if(visit.closing||!visit.id)return;
     estrellaFavorite(visit.id);estrellaPaintFavorite(favorite,visit.id);
   });
-  cartela.hidden=false;estrellaCua(dialog.querySelector('.estrella-scene'));dialog.classList.add('estrella-visible');estrellaSaveRotation(pick.next);
-  cartela.querySelector('.estrella-text').focus({preventScroll:true});
+  dialog.focus({preventScroll:true});
+  await estrellaShowNext(visit);
+}
+async function estrellaShowNext(visit){
+  if(!visit||estrellaVisit!==visit||visit.closing||visit.loading||state.place!=='map')return;
+  visit.loading=true;
+  const dialog=visit.dialog;
+  try{
+    const pick=estrellaNext();
+    let img=await estrellaLoadPose(pick.message.pose);
+    if(!img)img=await estrellaLoadPose('calma');
+    // No consumir el missatge si la visita ha acabat durant la càrrega.
+    if(estrellaVisit!==visit||visit.closing||state.place!=='map')return;
+    const portrait=dialog.querySelector('.estrella-personatge');
+    if(img){
+      const picture=img.cloneNode();picture.alt='La padrina';picture.draggable=false;
+      portrait.replaceChildren(picture);
+    }else portrait.replaceChildren();
+    const cartela=dialog.querySelector('.estrella-cartela'),favorite=cartela.querySelector('.estrella-favorit');
+    const first=!visit.id;
+    dialog.querySelector('#estrella-msg').textContent=pick.message.text;visit.id=pick.message.id;
+    dialog.dataset.messageId=pick.message.id;dialog.dataset.pose=pick.message.pose;
+    estrellaPaintFavorite(favorite,visit.id);
+    // Mantenir la mateixa visita oberta; només canvien les paraules i el gest.
+    cartela.hidden=false;estrellaCua(dialog.querySelector('.estrella-scene'));dialog.classList.add('estrella-visible');estrellaSaveRotation(pick.next);
+    if(first)cartela.querySelector('.estrella-text').focus({preventScroll:true});
+  }finally{visit.loading=false}
 }
 function estrellaClose(){
   const v=estrellaVisit;if(!v||v.closing)return;
@@ -342,6 +357,7 @@ if(actionEstrella){
   action=function(id){
     if(id==='estrella-open'){estrellaOpen();return}
     if(id==='estrella-close'){estrellaClose();return}
+    if(id==='estrella-next'){estrellaShowNext(estrellaVisit);return}
     if(id==='raco-estrella-pick'){estrellaRacoPick();return}
     if(id==='raco-estrella-clear'){estrellaRacoClear();return}
     return actionEstrella(id);
