@@ -74,11 +74,18 @@ function estrellaPortraitHtml(){
 
 /* PADRINA-01 · Estat lleuger de rotació i favorits; cap fitxer de Papà. */
 const ESTRELLA_ROTACIO_LS='nostre-padrina-rotacio-v1';
-const ESTRELLA_FAVORITS_LS='nostre-padrina-favorits-v1';
+const ESTRELLA_FAVORITS_ANTICS_LS='nostre-padrina-favorits-v1';
+const ESTRELLA_FAVORITS_LS='nostre-padrina-favorits-v2';
 const estrellaCatalog=new Map(PADRINA_MISSATGES.map(m=>[m.id,m]));
+// Els favorits antics amb text revisat tenen una identitat separada del missatge nou.
+const estrellaCatalogFavorits=new Map([
+  ...PADRINA_MISSATGES.map(m=>[m.id,m.text]),
+  ...Object.entries(PADRINA_MISSATGES_ANTICS).map(([id,text])=>[id+'-v1',text])
+]);
 const estrellaPoses=new Map();
 let estrellaRotation=null;
 let estrellaFavorites=null;
+let estrellaFavoritesReadable=true;
 let estrellaVisit=null;
 
 function estrellaShuffle(last,firstVisit=false){
@@ -123,16 +130,46 @@ function estrellaSaveRotation(next){
   estrellaRotation=next;
   try{localStorage.setItem(ESTRELLA_ROTACIO_LS,JSON.stringify(next))}catch{}
 }
+function estrellaNormalizeFavorites(ids,catalog=estrellaCatalogFavorits){
+  return Array.isArray(ids)?[...new Set(ids.filter(id=>typeof id==='string'&&catalog.has(id)))]:[];
+}
 function estrellaReadFavorites(){
   if(estrellaFavorites)return estrellaFavorites;
-  let ids=[];try{ids=JSON.parse(localStorage.getItem(ESTRELLA_FAVORITS_LS)||'[]')}catch{}
-  estrellaFavorites=Array.isArray(ids)?[...new Set(ids.filter(id=>estrellaCatalog.has(id)))]:[];
+  let stored=null,legacy=[];
+  estrellaFavoritesReadable=false;
+  try{stored=localStorage.getItem(ESTRELLA_FAVORITS_LS)}catch{return []}
+  if(stored!==null){
+    try{const parsed=JSON.parse(stored);if(Array.isArray(parsed)){
+      estrellaFavoritesReadable=true;
+      estrellaFavorites=estrellaNormalizeFavorites(parsed);
+      return estrellaFavorites;
+    }}catch{}
+  }
+  // Migració idempotent: no es modifica ni s'esborra el registre v1.
+  let rawLegacy;
+  try{rawLegacy=localStorage.getItem(ESTRELLA_FAVORITS_ANTICS_LS)}catch{return []}
+  estrellaFavoritesReadable=true;
+  try{legacy=JSON.parse(rawLegacy||'[]')}catch{}
+  const ids=estrellaNormalizeFavorites(legacy,estrellaCatalog).map(id=>
+    estrellaCatalogFavorits.has(id+'-v1')?id+'-v1':id);
+  estrellaFavorites=ids;
+  try{localStorage.setItem(ESTRELLA_FAVORITS_LS,JSON.stringify(ids))}catch{}
   return estrellaFavorites;
 }
+function estrellaSaveFavorites(next){
+  try{
+    localStorage.setItem(ESTRELLA_FAVORITS_LS,JSON.stringify(next));
+    estrellaFavorites=next;
+    return true;
+  }catch{return false}
+}
 function estrellaFavorite(id){
-  const ids=estrellaReadFavorites();const next=ids.includes(id)?ids.filter(i=>i!==id):[...ids,id];
-  estrellaFavorites=next;
-  try{localStorage.setItem(ESTRELLA_FAVORITS_LS,JSON.stringify(next))}catch{}
+  if(!estrellaCatalog.has(id))return false;
+  estrellaFavorites=null;
+  const ids=estrellaReadFavorites();
+  if(!estrellaFavoritesReadable)return false;
+  const next=ids.includes(id)?ids.filter(i=>i!==id):[...ids,id];
+  return estrellaSaveFavorites(next);
 }
 function estrellaPaintFavorite(button,id){
   const selected=estrellaReadFavorites().includes(id);
@@ -141,25 +178,22 @@ function estrellaPaintFavorite(button,id){
   button.textContent=selected?'★':'☆';
 }
 window.nostrePadrinaFavoriteEntries=function(){
-  return estrellaReadFavorites().slice().reverse().map(id=>({id,text:estrellaCatalog.get(id).text}));
+  return estrellaReadFavorites().slice().reverse().map(id=>({id,text:estrellaCatalogFavorits.get(id)}));
 };
 window.nostrePadrinaFavoriteMessages=function(){
   return window.nostrePadrinaFavoriteEntries().map(entry=>entry.text);
 };
 window.nostreRemovePadrinaFavorite=function(id){
-  if(!estrellaCatalog.has(id))return false;
-  try{
-    const ids=JSON.parse(localStorage.getItem(ESTRELLA_FAVORITS_LS)||'[]');
-    if(!Array.isArray(ids))return false;
-    const next=ids.filter(i=>i!==id);
-    if(next.length!==ids.length)localStorage.setItem(ESTRELLA_FAVORITS_LS,JSON.stringify(next));
-    estrellaFavorites=null;
-    return true;
-  }catch{return false;}
+  if(!estrellaCatalogFavorits.has(id))return false;
+  estrellaFavorites=null;
+  const ids=estrellaReadFavorites();
+  if(!estrellaFavoritesReadable)return false;
+  if(!ids.includes(id))return true;
+  return estrellaSaveFavorites(ids.filter(i=>i!==id));
 };
 window.addEventListener('storage',e=>{
   if(e.key===ESTRELLA_ROTACIO_LS||e.key===null)estrellaRotation=null;
-  if(e.key===ESTRELLA_FAVORITS_LS||e.key===null){
+  if(e.key===ESTRELLA_FAVORITS_LS||e.key===ESTRELLA_FAVORITS_ANTICS_LS||e.key===null){
     estrellaFavorites=null;
     const v=estrellaVisit;if(v?.id)estrellaPaintFavorite(v.dialog.querySelector('.estrella-favorit'),v.id);
   }

@@ -207,7 +207,7 @@
   function padrinaBookItems() {
     try {
       const entries = window.nostrePadrinaFavoriteEntries?.();
-      if (Array.isArray(entries)) return entries.filter(entry => typeof entry?.id === 'string' && typeof entry.text === 'string' && entry.text.trim()).slice(0, 100);
+      if (Array.isArray(entries)) return entries.filter(entry => typeof entry?.id === 'string' && typeof entry.text === 'string' && entry.text.trim()).slice(0, 166);
     } catch {}
     return [];
   }
@@ -300,7 +300,7 @@
       }
       document.body.append(dialog);
       window.addEventListener('storage', event => {
-        if (dialog.open && (event.key === KEY || event.key === 'nostre-padrina-favorits-v1' || event.key === null)) {
+        if (dialog.open && (event.key === KEY || event.key === 'nostre-padrina-favorits-v1' || event.key === 'nostre-padrina-favorits-v2' || event.key === null)) {
           // The Padrina's own storage listener invalidates its cache first.
           setTimeout(() => { if (dialog.open) renderBook(); }, 0);
         }
