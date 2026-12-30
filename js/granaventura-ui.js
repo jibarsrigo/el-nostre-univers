@@ -65,9 +65,7 @@ function gaMiniTap(i){
  const r=m.rounds[m.pos];
  m.wrong=m.books?r.choices[i]!==r.id:m.path[m.pos]!==i;
  if(!m.wrong&&++m.pos===(m.books?3:m.path.length)){
-  const result=missioActivitatCompleta(g.missioId,g.activitatId,{sessionId:g.sessionId,mode:'missio'});
-  if(!result.ok){m.pos--;notify('NO S’HA POGUT DESAR. TORNA-HO A PROVAR.')}
-  else{gaUi.mini=null;granAventuraUiClearMissio()}
+  gaDesaMissio(g.activitatId,{missioId:g.missioId,sessionId:g.sessionId,mode:'missio'});
  }
  render();
 }
@@ -83,22 +81,40 @@ function granAventuraUiAventuraHub(){
   }
   return granAventuraUiAventuraActiva();
 }
-function gaDiaProgres(avOpt,stOpt){
-  const gm=f2.granMissio;
-  let av=avOpt;
-  if(!av&&gm?.aventuraId&&typeof granAventuraById==='function')av=granAventuraById(gm.aventuraId);
-  if(!av)av=granAventuraUiAventuraHub();
-  const total=Math.max(1,av?.slots?.length||3);
-  let slots=stOpt?.slots;
-  if(!slots&&av)slots=granAventuraUiClauEstat(av).st.slots;
-  if(!Array.isArray(slots))slots=[];
-  let done=0;
-  for(let i=0;i<total;i++)if(slots[i])done++;
-  if(gm?.instanciaId&&av?.slots){
-    const idx=av.slots.findIndex(s=>s?.instanciaId===gm.instanciaId);
-    if(idx>=0&&!slots[idx])done=Math.min(total,done+1);
+// La victòria depèn de la comprovació de la missió i el sobre, no del recompte visual.
+function gaDesaMissio(id,detail){
+  const g=f2.granMissio;
+  if(!g||id!==g.activitatId||g.sessionId!==detail.sessionId||g.missioId!==detail.missioId){
+    return {ok:false,reason:'sessio'};
   }
-  return{total,done,aventuraId:av?.id||null};
+  const result=missioActivitatCompleta(g.missioId,id,{...detail,registreId:g.registreId});
+  if(!result.ok){
+    g.pendent={detail,reason:result.reason};
+    return result;
+  }
+  g.pendent=null;
+  g.slots=result.slots;
+  if(gaUi.mini){gaUi.mini=null;granAventuraUiClearMissio()}
+  return result;
+}
+function gaReintentaDesar(){
+  const g=f2.granMissio;
+  if(!g?.pendent)return;
+  const detail={...g.pendent.detail,reintent:true};
+  if(gaUi.mini)gaDesaMissio(g.activitatId,detail);
+  else if(activitatCompleta(g.activitatId,detail)&&g.activitatId==='cartes')jocsCartesOnWin();
+  render();
+}
+function gaAvisDesament(reason){
+  const incert=reason==='confirmacio'||reason==='lectura';
+  const titol=incert?'NO HEM POGUT COMPROVAR EL DESAMENT':'NO S’HA DESAT LA MISSIÓ';
+  const text=reason==='espai'?'FALTA ESPAI. DEMANA AJUDA A UN ADULT.':
+    ['conflicte','sessio','sessio_activa','no_activa','aventura_inactiva'].includes(reason)?
+    'LA PARTIDA HA CANVIAT. DEMANA AJUDA A UN ADULT.':'DEMANA AJUDA A UN ADULT SI CAL.';
+  return gaPanel(`<div class="g7label">LA GRAN AVENTURA</div>
+    <h2 class="ga-save-warning" role="alert">${titol}</h2>
+    <p>${text}</p><p>DEIXA AQUESTA PANTALLA OBERTA PER TORNAR-HO A PROVAR.</p>
+    <button type="button" class="g7gold" data-action="ga-retry">TORNA-HO A PROVAR</button>`,'ga-discard');
 }
 function gaDiaProgresStarsHtml(done,total,pop){
   const n=Math.max(1,Math.floor(total)||3);
@@ -108,7 +124,9 @@ function gaDiaProgresStarsHtml(done,total,pop){
 }
 function gaMissioVictoryHtml(subtitle){
   const sub=strip(String(subtitle||'MOLT BÉ!').toUpperCase());
-  const prog=gaDiaProgres();
+  const slots=f2.granMissio?.slots;
+  if(!slots)return '';
+  const prog={done:slots.filter(Boolean).length,total:slots.length};
   const stars=`<div class="ga-dia-progres-stars" aria-label="${prog.done} de ${prog.total} missions de l'aventura">${gaDiaProgresStarsHtml(prog.done,prog.total,true)}</div>`;
   const btn=typeof ombresLevelBtn==='function'?ombresLevelBtn('TORNA A L\'AVENTURA','ga-return-hub','primary'):'';
   return `<div class="ga-missio-victoria" role="region" aria-labelledby="ga-missio-title"><div class="ga-missio-victoria-card cartes-party-card cartes-party-card--gran-missio">${stars}<p id="ga-missio-title" class="cartes-party-title">MISSIÓ FETA!</p><p class="cartes-party-sub">${sub}</p><div class="cartes-party-btns ombres-level-btns"><div class="ombres-level-btns-primary">${btn}</div></div></div></div>`;
@@ -156,14 +174,18 @@ function gaLeaveGame(){
   if(act==='diferencies'){difClearAuto();jocs.diferencies.context=difContextLliure()}
   if(act==='ombres')ombresClearAuto();
   if(act==='monstre-menja'){
-    if(mmLmState.overlay==='ga')dismissSuccessOverlay();
+    if(mmLmState.overlay==='ga'){
+      dismissSuccessOverlay();
+      if(f2.granMissio?.pendent)return false;
+    }
     clearGameTimers();
   }
   if(act==='cartes')clearTimeout(f2.pairsTimer);
   granAventuraUiAbandonMissio();
+  return true;
 }
 function granAventuraUiReturnHub(){
-  gaLeaveGame();
+  if(!gaLeaveGame())return;
   if(state.history.at(-1)==='granAventura')state.history.pop();
   gaUi.cartaSlot=null;
   granAventuraUiCartaPortalClear();
@@ -173,7 +195,7 @@ function granAventuraUiReturnHub(){
 
 function granAventuraUiAbandonMissio(){
   const gm=f2.granMissio;
-  if(gm?.missioId&&typeof missioAbandona==='function')missioAbandona(gm.missioId);
+  if(gm?.missioId&&!gm.slots&&!gm.pendent&&typeof missioAbandona==='function')missioAbandona(gm.missioId,gm.sessionId);
   granAventuraUiClearMissio();
 }
 
@@ -185,8 +207,9 @@ function granAventuraUiIniciaMissio(instanciaId){
   const def=typeof missionsById==='function'?missionsById(meta.plantillaId):meta.def;
   const sid=typeof activitatsSessionId==='function'?activitatsSessionId():`ga${Date.now().toString(36)}`;
   const ini=typeof missioInicia==='function'?missioInicia(instanciaId,sid):{ok:false};
-  if(!ini.ok)return notify('NO PUC COMENÇAR LA MISSIÓ ARA.');
-  f2.granMissio={instanciaId,missioId:instanciaId,activitatId:def?.activitatId||null,sessionId:sid,aventuraId:meta.aventuraId||null};
+  if(!ini.ok)return notify(ini.reason==='ja_completada'?'DEMANA A UN ADULT QUE REVISI EL PROGRÉS AL RACÓ DE PAPÀ.':
+    ini.reason==='espai'?'FALTA ESPAI. DEMANA AJUDA A UN ADULT.':'NO PUC COMENÇAR LA MISSIÓ ARA.');
+  f2.granMissio={instanciaId,registreId:ini.registreId,missioId:instanciaId,activitatId:def?.activitatId||null,sessionId:sid,aventuraId:meta.aventuraId||null};
   gaUi.cartaSlot=null;
   const act=def?.activitatId;
   if(act==='portades'||act==='constellacio')return gaMiniStart(act);
@@ -285,9 +308,18 @@ function granAventuraUiOpen(instanciaId){
 
 const actionGaUi=action;
 action=function(id){
+  if(f2.granMissio?.pendent){
+    if(id==='ga-retry')return gaReintentaDesar();
+    if(['ga-discard','ga-return-hub','back','home','map-go'].includes(id)&&
+       window.confirm('VOLS SORTIR SENSE TORNAR-HO A PROVAR? POT SER QUE HAGIS DE REPETIR LA MISSIÓ.')){
+      gaUi.mini=null;
+      granAventuraUiReturnHub();
+    }
+    return;
+  }
   if(f2.granMissio&&!gaUi.mini){
     if(['back','end-jocs-ombres','end-jocs-diferencies','end-pairs'].includes(id))return granAventuraUiReturnHub();
-    if(id==='home'||id==='map-go')gaLeaveGame();
+    if((id==='home'||id==='map-go')&&!gaLeaveGame())return;
   }
   if(gaUi.mini){
     if(/^ga-pick-[0-4]$/.test(id))return gaMiniTap(Number(id.slice(-1)));
@@ -312,6 +344,21 @@ Object.assign(SCENES,{granAventura:granAventuraHubScene});
 
 const renderGaUi=render;
 render=function(){
+  if(f2.granMissio?.pendent){
+    granAventuraUiCartaPortalClear();
+    app.innerHTML=gaAvisDesament(f2.granMissio.pendent.reason);
+    // El toc que acaba el joc no ha de prémer un botó que acaba d'aparèixer davall el dit.
+    app.querySelectorAll('button[data-action]').forEach(bt=>{
+      let iniciat=false;
+      bt.addEventListener('pointerdown',()=>{iniciat=true});
+      bt.addEventListener('pointercancel',()=>{iniciat=false});
+      bt.addEventListener('click',e=>{
+        if(iniciat||e.detail===0)action(bt.dataset.action);
+        iniciat=false;
+      });
+    });
+    return;
+  }
   if(gaUi.mini&&state.place!=='granAventura'){gaUi.mini=null;granAventuraUiAbandonMissio()}
   const out=renderGaUi();
   if(f2.granMissio)app.querySelectorAll('[data-action="end-jocs-ombres"],[data-action="end-jocs-diferencies"]').forEach(btn=>{

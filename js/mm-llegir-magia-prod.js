@@ -865,7 +865,7 @@ function successOverlayHtml() {
     return `
       <div class="mmpt-lm-done mmpt-lm-done--ga mmpt-layer--interactive" role="dialog" aria-labelledby="mmpt-lm-title">
         <div class="mmpt-lm-done-card">
-          <p class="mmpt-lm-headline" id="mmpt-lm-title">MISSIÓ COMPLETADA!</p>
+          <p class="mmpt-lm-headline" id="mmpt-lm-title">HO HAS ENCERTAT!</p>
           <p class="mmpt-lm-sub">EL MONSTRET ESTÀ CONTENT A LA GRAN AVENTURA.</p>
           <p class="mmpt-lm-word">${word}</p>
           <div class="mmpt-lm-stars" aria-label="Progrés GA">${sessionStarsHtml(mmLmState.gaEncerts)}</div>
