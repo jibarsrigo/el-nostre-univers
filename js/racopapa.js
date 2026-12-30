@@ -218,7 +218,7 @@ async function racopapaRevisaGA(){
 function racopapaPanelScene(){
   const msg=strip(racopapa.status||'');
   const estrella=typeof racopapaEstrellaSectionHtml==='function'?racopapaEstrellaSectionHtml():'';
-  return f2Scene('EL RACÓ DE PAPA',`<p class="raco-lead">DESA I RECUPERA EL PROGRÉS DEL DISPOSITIU.</p><div class="raco-device-files">${racopapaDiskPanel()}${racopapaCreaturePanel()}${racopapaInventPanel()}${racopapaRecordPanel()}${racopapaConillPanel()}</div>${estrella}${racopapaPanellGA()}<textarea id="raco-json" class="raco-textarea" rows="9" spellcheck="false" placeholder="Enganxa aquí el JSON de la còpia de seguretat..." aria-label="JSON de la còpia">${strip(racopapa.draft)}</textarea><label class="raco-check"><input type="checkbox" id="raco-replace-ok"> <span>ENTENC QUE LES DADES QUE RECUPERI SUBSTITUIRAN LES ACTUALS</span></label>`,`<p id="raco-panel-msg" class="raco-msg" role="status">${msg}</p>`,f2btn('📤 EXPORTAR CÒPIA','raco-export')+f2btn('📥 FUSIONAR','raco-import-merge')+f2btn('⚠️ SUBSTITUIR','raco-import-replace')+f2btn('SORTIR','raco-exit'),'mapa','raco-panel')
+  return f2Scene('EL RACÓ DE PAPA',`<p class="raco-lead">CÒPIA DEL PROGRÉS I DE LA GALERIA ANTIGA. NO INCLOU TOTS ELS JOCS NI ELS FITXERS DE LA TAULETA.</p><div class="raco-device-files">${racopapaDiskPanel()}${racopapaCreaturePanel()}${racopapaInventPanel()}${racopapaRecordPanel()}${racopapaConillPanel()}</div>${estrella}${racopapaPanellGA()}<textarea id="raco-json" class="raco-textarea" rows="9" spellcheck="false" placeholder="Enganxa aquí el JSON de la còpia de seguretat..." aria-label="JSON de la còpia">${strip(racopapa.draft)}</textarea><label class="raco-check"><input type="checkbox" id="raco-replace-ok"> <span>SUBSTITUEIX NOMÉS LES CATEGORIES INCLOSES. HE TANCAT LES ALTRES PESTANYES.</span></label>`,`<p id="raco-panel-msg" class="raco-msg" role="status">${msg}</p>`,f2btn('📤 EXPORTAR CÒPIA','raco-export')+f2btn('📥 FUSIONAR','raco-import-merge')+f2btn('⚠️ SUBSTITUIR','raco-import-replace')+f2btn('SORTIR','raco-exit'),'mapa','raco-panel')
 }
 
 function racopapaSetStatus(t){racopapa.status=String(t||'')}
@@ -230,24 +230,49 @@ function racopapaSaveDraft(){
   racopapa.draft=racopapaReadJson()
 }
 
-function racopapaExport(){
-  if(typeof progresBackupExportString!=='function')return racopapaSetStatus('NO ES POT EXPORTAR ARA.');
-  const json=progresBackupExportString();
-  racopapa.draft=json;
-  racopapaSetStatus('CÒPIA LLESTA. REVISA EL TEXT I DESA’L EN UN LLOC SEGUR.');
-  const el=app.querySelector('#raco-json');
-  if(el)el.value=json;
+function racopapaAbast(claus){
+  const noms=['desbloquejos','galeria antiga','progrés i missions','sessions de joc'];
+  return 'Inclou '+claus.length+' de 4 categories ('+noms.filter((_,i)=>claus.includes(BACKUP_KEYS[i])).join(', ')+').';
+}
+async function racopapaExport(){
+  const camp=app.querySelector('#raco-json');
+  if(!camp||camp.readOnly)return;
+  camp.readOnly=true;
   try{
-    if(typeof navigator!=='undefined'&&navigator.clipboard?.writeText)navigator.clipboard.writeText(json).catch(()=>{})
-  }catch{}
-  try{
-    const blob=new Blob([json],{type:'application/json'});
+    await UniversDibuixos.ready;
+    if(!Restauracio.disponible())throw Error();
+    const pack=progresBackupExport();
+    if(!Object.keys(pack.keys).length)return racopapaSetStatus('NO HI HA CATEGORIES DE LA CÒPIA GENERAL PER EXPORTAR.');
+    if(!progresBackupValidaPack(pack).ok||!await progresVerificaImatges(pack.keys[F3_KEY]||[]))throw Error();
+    const progres=pack.keys[PROGRES_LS_KEY];
+    if(progres&&(granAventuraTeDades(progres)||Object.keys(progres.missions.registre).length)){
+      if(!await racopapaCatalegGA(app.querySelector('[data-action="raco-export"]')))throw Error();
+      missionsCatalog.failed=false;
+      await new Promise(resolve=>missionsLoadCatalog(resolve));
+      if(!progresComprovaAventura(progres,true))throw Error();
+    }
+    if(!camp.isConnected||!racopapaAdultOk())return;
+    if(!Restauracio.disponible()||JSON.stringify(progresBackupExport().keys)!==JSON.stringify(pack.keys))throw Error();
+    const json=JSON.stringify(pack);
+    racopapa.draft=json;
+    camp.value=json;
     const a=document.createElement('a');
-    a.href=URL.createObjectURL(blob);
+    a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));
     a.download='el-nostre-univers-copia.json';
     a.click();
-    setTimeout(()=>URL.revokeObjectURL(a.href),500);
-  }catch{}
+    setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+    try{navigator.clipboard?.writeText(json).catch(()=>{})}catch{}
+    const avis=UniversDibuixos.active()?' Els dibuixos del fitxer van a part. Els del navegador poden ser antics.':'';
+    racopapaSetStatus('COMPROVA LA DESCÀRREGA. '+racopapaAbast(Object.keys(pack.keys))+avis);
+  }catch{
+    racopapaSetStatus('NO HEM POGUT VERIFICAR LA CÒPIA. CONSERVA L’ANTERIOR.');
+  }finally{
+    camp.readOnly=false;
+    if(camp.isConnected&&racopapaAdultOk()){
+      render();
+      app.querySelector('#raco-panel-msg')?.scrollIntoView({block:'nearest'});
+    }
+  }
 }
 
 function racopapaConfirmaParcial(mode,claus,galeria){
@@ -280,9 +305,16 @@ function racopapaConfirmaParcial(mode,claus,galeria){
 
 function racopapaErrorImport(r){
   const missatges={
+    rebut:'NO S’HA POGUT PROTEGIR LA RECUPERACIÓ. NO S’HA IMPORTAT RES. CONSERVA LA CÒPIA ORIGINAL.',
+    espai:'NO HI HA ESPAI PER PROTEGIR LES DADES. ES CONSERVEN LES ANTERIORS.',
+    locals:'NO PODEM VALIDAR LES DADES ACTUALS. NO S’HA SUBSTITUÏT RES.',
+    pestanyes:'TANCA LES ALTRES PESTANYES DEL JOC I TORNA-HO A PROVAR.',
+    suport:'OBRE EL JOC A CHROME AMB UNA CONNEXIÓ SEGURA PER RECUPERAR LA CÒPIA.',
+    pendent:'CAL REVISAR LA RECUPERACIÓ ABANS DE CONTINUAR.',
+    escriptura:'NO S’HA POGUT DESAR. ES CONSERVEN LES DADES ANTERIORS.',
     motor:'EL MOTOR DE L’AVENTURA NO ESTÀ DISPONIBLE. NO S’HA FUSIONAT RES.',
-    incompatible:'EL CATÀLEG NO INCLOU TOT EL PROGRÉS. NO S’HA FUSIONAT RES.',
-    cataleg:'NO S’HA POGUT LLEGIR EL CATÀLEG. NO S’HA FUSIONAT RES.',
+    incompatible:'EL PROGRÉS NO COINCIDEIX AMB LES MISSIONS. NO S’HA IMPORTAT RES.',
+    cataleg:'NO S’HA POGUT LLEGIR EL CATÀLEG. NO S’HA IMPORTAT RES.',
     validacio:'LA CÒPIA NO ÉS CORRECTA.',
     buida:'LA CÒPIA NO CONTÉ DADES QUE ES PUGUIN RECUPERAR.',
     nomesGaleria:'AQUESTA CÒPIA NOMÉS CONTÉ LA GALERIA. NO S’HA CANVIAT RES.',
@@ -309,42 +341,32 @@ async function racopapaImport(mode){
   if(!pla.ok)return racopapaErrorImport(pla);
   const marcat=()=>app.querySelector('#raco-replace-ok')?.checked;
   if(substituir&&!marcat())return racopapaErrorImport({reason:'replace'});
-  const anteriors=substituir?pla.claus.map(k=>localStorage.getItem(k)):null;
+  const anteriors=Object.fromEntries(pla.claus.map(k=>[k,Restauracio.llegeix(k)]));
   if(pla.protegida){
     if(!await racopapaConfirmaParcial(mode,pla.claus,pack.keys[F3_KEY])){
       if(vigent())racopapaSetStatus('NO S’HA CANVIAT RES.');
       return;
     }
-  }else if(substituir&&!window.confirm('SUBSTITUIR LES DADES INCLOSES A LA CÒPIA? AQUEST PAS NO ES POT DESFER FÀCILMENT.'))return;
-  const opts={mode,replaceConfirmed:substituir,senseGaleria:pla.protegida};
-  // El fitxer es pot haver activat en una altra pestanya mentre es carregava el catàleg.
-  async function aplica(){
-    let r;
-    function escriu(){
-      if(!vigent())return;
-      if(substituir&&!marcat()){r={ok:false,reason:'replace'};return}
-      if(anteriors&&pla.claus.some((k,i)=>localStorage.getItem(k)!==anteriors[i])){
-        r={ok:false,reason:'canvi'};return;
-      }
-      r=progresBackupImport(pack,opts);
-    }
-    if(pla.claus.includes(F3_KEY)){
-      if(!await UniversDibuixos.browserWrite(escriu))return {ok:false,reason:'galeria'};
-    }else escriu();
-    return r;
-  }
-  let r=await aplica();
+  }else if(substituir&&!window.confirm('SUBSTITUIR LES DADES INCLOSES A LA CÒPIA? AQUEST PAS NO ES POT DESFER FÀCILMENT.'))return racopapaSetStatus('NO S’HA CANVIAT RES.');
+  const opts={mode,replaceConfirmed:substituir,senseGaleria:pla.protegida,anteriors,
+    vigent:()=>vigent()&&(!substituir||marcat())};
+  let r=await progresBackupImport(pack,opts);
   if(!vigent())return;
   if(r?.reason==='cataleg'){
-    const llest=await racopapaCatalegGA(app.querySelector('[data-action="raco-import-merge"]'));
+    const boto=app.querySelector('[data-action="raco-import-'+mode+'"]');
+    const llest=await racopapaCatalegGA(boto);
     if(!vigent())return;
-    if(llest)r=await aplica();
+    if(llest&&typeof missionsLoadCatalog==='function'){
+      missionsCatalog.failed=false;
+      await new Promise(resolve=>missionsLoadCatalog(resolve));
+      if(vigent())r=await progresBackupImport(pack,opts);
+    }
   }
   if(!r||!vigent())return;
   if(!r.ok)return racopapaErrorImport(r);
-  if(pla.protegida){
-    racopapaSetStatus((substituir?'DADES SUBSTITUÏDES.':'DADES FUSIONADES.')+' EL FITXER DE DIBUIXOS I LA GALERIA NO HAN CANVIAT.');
-  }else racopapaSetStatus(substituir?'DADES SUBSTITUÏDES.':'DADES FUSIONADES CORRECTAMENT.')
+  const ambit=racopapaAbast(r.claus);
+  const nota=pla.protegida?' EL FITXER DE DIBUIXOS I LA GALERIA NO HAN CANVIAT.':'';
+  racopapaSetStatus((r.igual?'LES DADES JA COINCIDEIXEN. ':'APLICADA EN AQUESTA SESSIÓ. PENDENT DE COMPROVAR. ')+ambit+nota);
 }
 
 function racopapaTryEnter(){
@@ -369,7 +391,7 @@ action=function(id){
     case'raco-invent-create':case'raco-invent-open':case'raco-invent-allow':void racopapaInventAction(id);return;
     case'raco-record-create':case'raco-record-open':case'raco-record-allow':void racopapaRecordAction(id);return;
     case'raco-conill-create':case'raco-conill-open':case'raco-conill-allow':void racopapaConillAction(id);return;
-    case'raco-export':racopapaExport();render();return;
+    case'raco-export':void racopapaExport();return;
     case'raco-ga-revisa':void racopapaRevisaGA();return;
     case'raco-import-merge':case'raco-import-replace':{
       const camp=app.querySelector('#raco-json'),text=camp.value;
