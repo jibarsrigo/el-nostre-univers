@@ -23,6 +23,7 @@
         },
         {
           "instanciaId": "ga-dia-001-slot-3",
+          "escenaId": "biblioteca",
           "plantillaMissioId": "ga-exp-dif-biblioteca-01",
           "emissorId": "troc",
           "cartaText": "QUINA TRAPELLERIA!\nALGÚ HA CANVIAT SET COSES DE LA BIBLIOTECA!\nLES POTS TROBAR?",
@@ -48,8 +49,8 @@
           "instanciaId": "ga-dia-002-slot-3",
           "plantillaMissioId": "ga-monstre-menjar-4",
           "emissorId": "monstret",
-          "cartaText": "TENC FAM DESPRÉS DE NEDAR!\nTRIA QUATRE PARAULES QUE EM PUGUI MENJAR.",
-          "objectiuVisible": "TRIA QUATRE PARAULES QUE EM PUGUI MENJAR."
+          "cartaText": "TENC FAM DESPRÉS DE NEDAR!\nENCERTA QUATRE PARAULES.",
+          "objectiuVisible": "ENCERTA QUATRE PARAULES."
         },
         {
           "instanciaId": "ga-dia-002-slot-1",
@@ -106,10 +107,11 @@
         },
         {
           "instanciaId": "ga-dia-004-slot-2",
+          "escenaId": "cuina-bruna",
           "plantillaMissioId": "ga-exp-dif-biblioteca-01",
           "emissorId": "troc",
-          "cartaText": "ON ÉS EL LLIBRE DE RECEPTES?\nTROBA SET CANVIS A LA BIBLIOTECA.",
-          "objectiuVisible": "TROBA SET CANVIS A LA BIBLIOTECA."
+          "cartaText": "QUIN EMBULL A LA CUINA DE NA BRUNA!\nHI TROBES ELS SET CANVIS?",
+          "objectiuVisible": "TROBA SET CANVIS A LA CUINA DE NA BRUNA."
         },
         {
           "instanciaId": "ga-dia-004-slot-3",
@@ -159,10 +161,11 @@
       "slots": [
         {
           "instanciaId": "ga-dia-006-slot-3",
+          "escenaId": "torre",
           "plantillaMissioId": "ga-exp-dif-biblioteca-01",
           "emissorId": "nus",
-          "cartaText": "EL FIL HA MOGUT SET COSES!\nTROBA ELS CANVIS A LA BIBLIOTECA.",
-          "objectiuVisible": "TROBA ELS CANVIS A LA BIBLIOTECA."
+          "cartaText": "EL FIL HA ARRIBAT A L’OBSERVATORI!\nHI TROBES ELS SET CANVIS?",
+          "objectiuVisible": "TROBA SET CANVIS A L’OBSERVATORI."
         },
         {
           "instanciaId": "ga-dia-006-slot-2",
@@ -175,7 +178,7 @@
           "instanciaId": "ga-dia-006-slot-1",
           "plantillaMissioId": "ga-constellacio",
           "emissorId": "bosc",
-          "cartaText": "ELS GRAONS S’ENCENEN D’UN EN UN.\nRECORDA EN QUIN ORDRE!",
+          "cartaText": "ELS GRAONS TENEN NÚMEROS.\nRECORDA EN QUIN ORDRE!",
           "objectiuVisible": "RECORDA EN QUIN ORDRE!"
         }
       ],
