@@ -292,17 +292,24 @@ function roadStep(){
   }
  }
  if(t.x<t.exit-.001)return;
- t.success.push(d.part);v.doc.done=Math.max(v.doc.done,d.part+1);drawStrip();
- shineWorld(d.part*STRIDE+R+149,profile(d,R)-96,.85);
- if(d.part<v.doc.span.length-1){
-  if(v.id===0&&d.part<2)fx('fusta',.17);
-  runPart(d.part+1,t.ride?.v||0);return
- }
- t.phase='end';t.clock=0;saveState()
+ const last=d.part===v.doc.span.length-1;
+ const done=Math.max(v.doc.done,d.part+1),index=last?d.part:d.part+1;
+ const roads=db.roads.slice(),won=last&&!db.won.includes(v.id)?[...db.won,v.id]:db.won;
+ roads[v.id]={...v.doc,done,index};
+ // El tram superat i el següent punt de represa formen un sol desament.
+ saveProgress({roads,won},()=>{
+  v.doc.done=done;v.doc.index=index;db.won=won;
+  t.success.push(d.part);drawStrip();
+  shineWorld(d.part*STRIDE+R+149,profile(d,R)-96,.85);
+  if(!last){
+   if(v.id===0&&d.part<2)fx('fusta',.17);
+   runPart(index,t.ride?.v||0);return
+  }
+  t.phase='end';t.clock=0
+ })
 }
 function roadWin(){
  const t=trial,v=voyage; t.playing=false;
- if(!db.won.includes(v.id))db.won.push(v.id);saveState();
  const last=v.id===routes.length-1;
  const art=['tinet-meli-regal-flor','06-mare','tinet-meli-abracada','barca','globus','cristall','fanal','tinet-meli-celebracio'][v.id];
  dialog('HO HEM ACONSEGUIT!',v.def.end,image(art,'people')+
@@ -320,7 +327,7 @@ function roadFrame(dt){
  if(t){
   if(t.phase==='run'){
    t.acc+=dt*(reduced.matches?12:v.fast?4:1.55);
-   while(t.acc>=step&&t.phase==='run'){t.acc-=step;roadStep()}
+   while(t.acc>=step&&t.phase==='run'&&!pendingSave){t.acc-=step;roadStep()}
   }else{
    t.clock+=dt*(reduced.matches?6:1);
    if(t.phase==='end'&&t.clock>(v.def.party?3.7:1.85)){roadWin();return}
