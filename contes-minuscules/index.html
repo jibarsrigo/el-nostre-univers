@@ -8,8 +8,9 @@
 <link rel="stylesheet" href="../css/contes.css">
 <link rel="stylesheet" href="../css/univers-navegacio.css">
 <link rel="stylesheet" href="planxes.css">
-<link rel="stylesheet" href="sala.css">
-<script type="module" src="lector.js"></script>
+<link rel="stylesheet" href="sala.css?v=prestatges03-tacte01">
+<script defer src="../js/ambient-contes.js?v=prestatgeria1-llengua01"></script>
+<script type="module" src="lector.js?v=prestatges03"></script>
 </head>
 <body>
 <main id="app"></main>
@@ -19,15 +20,27 @@
  <button id="retry" type="button" class="pill" hidden>Torna-ho a provar</button>
 </dialog>
 <template id="prestatge">
- <div id="ambient">
-  <div id="fons"></div>
-  <div id="pla"><section id="sala" aria-labelledby="titol">
-   <img class="paisatge" src="art/sala.webp" alt="" draggable="false">
-   <h1 id="titol"><svg viewBox="0 0 1672 225" width="1672" height="225"><path id="arc" fill="none" d="M 502 127 Q 847 92 1192 127"/><text text-anchor="middle" textLength="684" lengthAdjust="spacingAndGlyphs"><textPath href="#arc" startOffset="50%">Contes en minúscules</textPath></text></svg></h1>
-  </section></div>
-  <button type="button" id="tornar" class="pill" data-action="torna">← Llegim!</button>
+ <div class="world">
+  <div class="art shelf-art">
+   <img class="moble" src="../biblioteca-contes-vius-para-cursor/biblioteca-contes-vius/recursos/prestatgeria-contes-vius-bruna01.webp" alt="La biblioteca dels contes vius" draggable="false">
+   <div id="ambient"><div id="pla">
+    <section id="sala" aria-label="Segon prestatge. Contes en minúscules">
+     <img class="paisatge" src="art/prestatgeria02.webp" alt="" draggable="false">
+     <div class="volums"></div>
+    </section>
+   </div></div>
+   <svg class="hit-layer" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="pointer-events:none"></svg>
+   <enu-ambient-contes></enu-ambient-contes>
+  </div>
+  <div class="topbar">
+   <div><button type="button" class="pill" data-action="home">⌂ INICI</button></div>
+   <div><button type="button" class="pill icon univers-nav-close" data-action="contes-library" aria-label="Tancar" title="← LLEGIM!">×</button></div>
+  </div>
+  <div class="footer">🦊 TOCA UNA PORTADA</div>
+  <button type="button" id="tornar" class="pill" data-action="torna" hidden>← Tornar</button>
  </div>
 </template>
+
 <template id="mar0"><div class="tapa mar"><div class="camps"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 404 520"><defs><path id="cmar1" d="M 0 97 Q 202 59 404 97"/></defs><text font-size="65" text-anchor="middle" textLength="240" lengthAdjust="spacingAndGlyphs"><textPath href="#cmar1" startOffset="50%">La mar</textPath></text><defs><path id="cmar2" d="M 0 163 Q 202 119 404 163"/></defs><text font-size="62" text-anchor="middle" textLength="311" lengthAdjust="spacingAndGlyphs"><textPath href="#cmar2" startOffset="50%">al telèfon</textPath></text></svg></div></div></template>
 <template id="mar1"><div class="fulls mar primer">
  <div class="art motiu corn esquerre"></div>

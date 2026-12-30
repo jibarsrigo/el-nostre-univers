@@ -1,33 +1,45 @@
-#ambient,#fons{position:fixed;inset:0;width:100%;height:100%;overflow:hidden}
-#ambient{background:#1b1223;font-family:Lletra,sans-serif}
+#ambient{position:absolute;inset:0;pointer-events:none}
 #ambient .volum{border:0;background:transparent}
 #espera{background:#211734;color:#ffe9af;padding:22px 30px 28px;border:2px solid #e8b96a;border-radius:23px;text-align:center;max-width:90vw}
 #espera::backdrop{background:#140b21b8}
 #estat{font:700 22px Titol,serif;margin:0 auto 22px}
 #espera button[hidden]{display:none}
 button{touch-action:manipulation}
-#fons{background:center/cover url("art/sala.webp");transform:scale(1.1);filter:blur(19px) brightness(.42)}
 #pla{position:absolute;top:50%;left:50%;transform-origin:top left;width:1672px;height:941px;overflow:hidden}
 #pla>section,.paisatge{position:absolute;inset:0;width:100%;height:100%}
-#ambient button{display:block;position:absolute;border:0;background:none;cursor:pointer;touch-action:manipulation;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 img,svg{user-select:none;pointer-events:none;-webkit-user-drag:none}
+#ambient button{display:block;position:absolute;pointer-events:auto;border:0;background:none;cursor:pointer;touch-action:manipulation;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 #ambient button:focus-visible{outline:5px solid #fffcc3;outline-offset:5px}
-#ambient .pill{color:#ffe9af;border:2px solid #d8a85f;border-radius:99px;background:#2e194bf5;box-shadow:0 4px 15px #17082c99;min-height:47px;padding:7px 17px;font:700 clamp(16px,1.8vw,21px) Titol,serif;white-space:nowrap;left:12px;top:12px}
-#ambient .pill:active{transform:translateY(2px)}
-h1{position:absolute;inset:0 0 auto;margin:0;pointer-events:none}
-h1 text{font:700 65px Titol,serif;letter-spacing:-1.7px;fill:#501f16}
-.volum{height:625px;width:600px;top:690px;border-radius:39px;transform-origin:0 0;isolation:isolate;}
-.volum>img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#mar{left:382px;--r:-1deg}
-#sucre{left:881px;--r:.9deg}
-.volum{transform:translateY(-467px) scale(.7472) rotate(var(--r))}
-#sucre{top:682px}
+/* Només hi afegim el fons de les dues lleixes. El moble, el rètol i els personatges són els originals. */
+#sala .paisatge{clip-path:path('M282 236 L563 223 L635 230 L886 226 L1035 220 L1300 217 L1578 217 L1588 290 L1613 534 L1592 537 L309 538 L309 519 L279 500 L296 336 Z M437 574 L740 571 L1000 571 L1447 568 L1488 609 L1515 675 L1508 806 L1504 894 L451 895 L449 828 L461 784 L453 741 L426 752 L436 659 L441 630 Z')}
+/* Coordenades sobre el mateix dibuix de 1672 × 941. Cada portada ocupa un sol lloc. */
+.volums{position:absolute;inset:0 0 404px;overflow:hidden;overflow:clip}
+.volum{transform-origin:center;isolation:isolate}
+.volum::before{position:absolute;z-index:-1;inset:7% 10% 3%;content:"";box-shadow:4px 1px 11px 10px #210800a1;border-radius:19px}
+.art .volum>img{display:block;width:100%;height:100%;object-fit:fill}
+#mar{left:278px;top:242px;width:344px;height:314px;transform:skew(-1.65deg,-1deg)}
+#sucre{left:580px;top:240px;width:362px;height:320px;transform:skew(.5deg,-.7deg)}
+/* Cada botó conserva el focus. Només el contorn de la seva coberta rep el toc. */
+#ambient .volum{pointer-events:none}
+.volum::after{content:"";position:absolute;inset:0;pointer-events:auto}
+#mar::after{clip-path:polygon(
+ 17.07% 0.00%,13.72% 0.88%,10.93% 2.47%,8.61% 4.94%,
+ 7.74% 7.42%,7.18% 92.58%,7.74% 95.30%,8.93% 97.37%,
+ 10.69% 98.88%,13.56% 99.92%,19.14% 99.92%,87.96% 99.76%,
+ 90.03% 98.88%,91.23% 97.21%,91.55% 90.59%,92.98% 87.56%,
+ 92.19% 18.26%,91.39% 16.19%,91.31% 6.86%,90.11% 4.31%,
+ 88.12% 2.87%,85.81% 2.31%,24.16% 1.67%,20.81% 0.00%
+)}
+#sucre::after{clip-path:polygon(
+ 13.40% 0.16%,9.49% 1.20%,7.10% 3.67%,6.46% 14.59%,
+ 6.94% 31.26%,6.38% 92.50%,7.66% 97.85%,9.33% 99.20%,
+ 11.56% 99.60%,13.24% 99.60%,87.72% 99.36%,90.27% 97.61%,
+ 90.75% 92.50%,91.95% 89.00%,91.95% 5.18%,91.15% 2.63%,
+ 88.92% 1.12%,85.49% 0.80%,18.58% 0.64%,16.59% 0.16%
+)}
 .volum:active{filter:brightness(1.13) drop-shadow(0px 0 15px #ffda85)}
 .volum:focus-visible{outline-width:7px}
 @media(hover:hover){.volum:hover{filter:brightness(1.07) drop-shadow(0 6px 11px #ffda85aa)}}
-
-.volum>img{filter:drop-shadow(0 8px 4px #270900aa) drop-shadow(-7px 1px 11px #17080070)}
-
 .tacte #ambient button:focus-visible,.tacte #app button:focus-visible,.tacte #espera button:focus-visible{outline:none}
 .conte-cover:focus-visible{outline:none}
 .conte-cover:focus-visible img{outline:4px solid #f5ca74;outline-offset:4px;border-radius:8%}

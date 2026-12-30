@@ -1,7 +1,7 @@
 export const cataleg = {
   "mar": {
     "titol": "La mar al telèfon",
-    "base": "../nus-portada.webp",
+    "base": "art/portada-mar-r3.webp",
     "inici": "actors",
     "descripcions": [
       "La mar al telèfon",
@@ -27,7 +27,7 @@ export const cataleg = {
   },
   "sucre": {
     "titol": "La darrera ensaïmada",
-    "base": "../bruna-portada.webp",
+    "base": "art/portada-sucre-r3.webp",
     "inici": "audience",
     "descripcions": [
       "La darrera ensaïmada",
