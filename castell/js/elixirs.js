@@ -303,6 +303,100 @@
      bubble(x,y,r);
     }
   }
+function rigBolet(c,ingredient,dancer){
+ const paths={
+  cap:'M0 0H920V576H523Q504 527 508 481L384 452Q372 516 351 574H0Z',
+  front:'M0 0H920V596L794 511Q780 442 674 456C592 469 538 493 422 453S215 467 164 481Q120 499 149 526L0 578Z',
+  body:'M338 285L481 273L513 336L545 398L578 419L568 457Q520 515 541 572Q549 620 509 663Q459 720 352 716Q250 684 291 609L366 562Q381 545 392 532Q391 517 370 506L356 502L345 453L338 412Z',
+  left:'M174 469L329 482L358 508Q414 502 410 532Q408 555 368 551L153 580Z',
+  right:'M532 524Q527 489 562 460L603 404L619 386L619 362L648 358L665 351L695 355L728 382L719 444L569 548L534 529Z',
+  leg:'M356 702L424 703L455 848L301 848Z',
+  kick:'M479 633Q502 607 551 589L679 600L670 729L544 731L532 648Q466 672 479 633Z',
+  stem:'M387 438L454 456L505 464L512 540L531 595L656 900H213L336 606L359 548Z'
+ };
+ for(const k in paths)paths[k]=new Path2D(paths[k]);
+ function piece(k){
+  const cap=k==='cap'||k==='front'||k==='stem',w=cap?920:850;
+  c.save();c.clip(paths[k]);c.drawImage(cap?ingredient:dancer,0,0,w,w);c.restore();
+ }
+ function part(k,x,y,a,z=1){
+  c.save();c.translate(x,y);c.rotate(a);c.scale(z,z);c.translate(-x,-y);piece(k);c.restore();
+ }
+ function pose(x,y,q){
+  const {crouch=0,nod=0,tilt=0,armL=0,armR=0,kick=0,lean=0,birth=1,open=1,feet=1}=q;
+  c.save();c.translate(x,y);c.scale(.287,.287);c.translate(-392,-841);
+  const fold=66*(1-feet),bend=76*crouch+fold;
+  const hat=(k)=>{
+   c.save();c.translate(411+10*nod-18*(1-open),295+nod*64+220*(1-open)-fold);c.rotate(-.29+tilt*.76);
+   c.scale(.842+.15*(1-open),.785-.05*nod+.085*(1-open));c.translate(-454,-454);piece(k);c.restore();
+  };
+  c.save();c.translate(392,841);c.scale(1,1-bend/140);c.translate(-392,-841);piece('leg');c.restore();
+  c.translate(389,705+bend);c.rotate(lean);c.translate(-389,-705);
+  hat('cap');
+  part('right',535,503,armR,birth);
+  part('kick',507,632,kick,feet);
+  piece('body');
+  part('left',389,530,armL,birth);
+  hat('front');
+  c.restore();
+ }
+ return {piece,pose};
+}
+
+  let actor;
+  function wakeBolet(t){
+   const E=(a,b)=>ease((t-a)/(b-a));
+   const rig=actor||(actor=rigBolet(c,icons[2],pic.bolet));
+   const rise=E(.635,1.09),step=E(.725,1.165),face=E(.74,1.01);
+   const press=E(.3,.636);
+   const k=E(0,.26),x=870-2*k,y=550-50*k;
+   const h=137+96*(t/.31)**2;
+   if(t<.31){
+    glow(x,h,35,'#8ce6ff',.65);
+    draw(icons[1],x,h,47,54);
+   }
+   if(t<.635){
+    const w=372-97*k-13*press;
+    oval(x,y,54,10,'#3619308c');
+    const bottom=(y-175+51*k+49*press);
+    c.save();c.translate(x-16*w/920+4.8*press,y);const turn=E(.455,.658);c.transform(w/920*(1-.23*turn),0,-.035*turn,(y-bottom)/432,0,0);c.translate(-444,-886);
+    rig.piece('stem');c.restore();
+    c.save();c.translate(x-16*w/920+4.8*press,bottom);c.scale(w/920,(w/920)*(1-.145*press));c.translate(-444,-454);
+    rig.piece('cap');c.restore();
+    if(t>.26)glow(x,y-238+82*press,58,'#ffeb9f',.4*sin(PI*E(.26,.63)));
+    return;
+   }
+   // Pas de costat, bot llarg i tornada al centre. El peu queda quiet durant els canvis de pes.
+   const u=clamp((t-1.21)/.655),v=clamp((t-2.61)/.49);
+   const w=clamp((t-3.315)/.825),z=clamp((t-4.65)/.71);
+   const arch=a=>4*a*(1-a),pulse=(a,b)=>sin(PI*E(a,b));
+   const hop=arch(u),bounce=arch(v),high=arch(w),home=arch(z);
+   const dx=-64*u+61*v+102*w-99*z;
+   const dy=82*hop+52*bounce+108*high+79*home;
+   const land=pulse(1.865,2.17),l2=pulse(3.10,3.315),l3=pulse(4.14,4.43),l4=pulse(5.36,5.61);
+   const leap=E(1.08,1.35),fall=E(1.55,1.955),wave=E(2.025,2.35);
+   const prep=pulse(2.35,2.68)+pulse(4.36,4.73);
+   const bow=pulse(5.60,6.48),salute=E(6.10,6.5),flourish=pulse(6.45,7.27);
+   const landings=land+l2+l3+l4;
+   // Les mans segueixen el desplaçament amb un retard curt, el capell abaixa la visera en saludar.
+   const left=-1.12+.79*step+.53*leap-.95*fall+.55*wave
+    -.68*prep+.38*bounce-.56*l2+.39*high-.45*l3+.25*home-.45*l4-.91*bow+.22*salute;
+   const right=1.60-.89*step-.77*leap+1.16*fall-1.15*wave
+    +.79*prep+.48*bounce+.9*l2-.04*high+1.13*l3+.63*home+.69*l4+1.26*bow
+    +flourish*(.15+.21*cos((t-6.45)*16));
+   const kick=1.26-.31*step-1.11*leap+1.4*fall-.87*wave+.65*prep-.51*bounce
+    +.87*l2-.63*high+.86*l3-.55*home+.83*l4+.68*bow-.26*salute;
+   oval(x+dx,y,51-20*dy/110,8-4*dy/110,'rgba(40,14,42,'+(.57-.34*dy/110)+')');
+   rig.pose(x+dx,y-dy,{
+    birth:step,open:rise,feet:E(.635,.83),
+    crouch:.86*(1-step)+.38*E(1.05,1.18)*(1-leap)+.78*landings+.61*prep+.41*bow,
+    tilt:.38*(1-face)+.28*landings-.1*hop+.17*bounce+.17*high-.11*home+.46*bow+.045*flourish,
+    lean:-.03*step-.11*hop+.12*land+.085*bounce+.115*high-.105*home-.13*bow+.06*salute,
+    nod:.08*step+.51*landings+.26*prep-.12*high+.93*bow,
+    armL:left,armR:right,kick
+   });
+  }
+
   function reveal(t){
    const action=Math.max(0,t-.45);
    const id=recipe?.id;
@@ -314,6 +408,7 @@
     const a=turn*i/18+t*.43;
     star(x+190*cos(a),y+30*sin(a),6+3*sin(a*4),a);
    }
+   if(id==='bolet'&&!reduce.matches){wakeBolet(t);return;}
    if(t<.45&&id){
     const im=id==='peix'?pic.nuvol:id==='bolet'?icons[2]:pic[id];
     draw(im,868,374,342,274,id==='paraigues'?PI:0);
