@@ -123,7 +123,7 @@ function drawRabbit(){
 function clearEffects(){ $('floating').replaceChildren();$('hint-layer').replaceChildren();$('effects').replaceChildren();rabbit.classList.remove('petting','nibbling','curious');show($('ripples'),false);show($('pour'),false);show($('hay-art'),false);$('hay-art').style.opacity='1'}
 const timeouts=new Set();function later(fn,ms){const id=setTimeout(()=>{timeouts.delete(id);if(!S.disposed)fn()},ms);timeouts.add(id);return id}
 function cancelMove(){S.token++;if(S.raf)cancelAnimationFrame(S.raf);S.raf=0;S.moving=false;$('hop').removeAttribute('transform');}
-function cancelActions(){if(S.idleSniff){S.idleSniff=false;S.pose='seu';drawRabbit()}cancelMove();for(const t of timeouts)clearTimeout(t);timeouts.clear();clearEffects();}
+function cancelActions(){stopPass();if(S.idleSniff){S.idleSniff=false;S.pose='seu';drawRabbit()}cancelMove();for(const t of timeouts)clearTimeout(t);timeouts.clear();clearEffects();}
 function transformPoint(e){const p=world.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const m=world.getScreenCTM();return m?p.matrixTransform(m.inverse()):{x:1250,y:1100}}
 function clamp(v,min,max){return Math.max(min,Math.min(max,v))}
 function safe(x,y,kind='rabbit'){
@@ -179,7 +179,110 @@ function butterflyMove(){if(S.trail)endTrail();S.butterfly=(S.butterfly+1)%flyPo
 function windowAct(){S.weather=(S.weather+1)%3;show($('butterfly'),S.weather===1,true);show($('rain'),S.weather===2);if(S.weather===1){const [x,y]=flyPoints[0];S.butterfly=0;set($('butterfly'),{transform:`translate(${x} ${y}) scale(.68)`});say('OH, UNA PAPALLONA! TOCA-LA!')}else say(S.weather===2?'PLOU DEFORA. QUE BÉ QUE S’ESTÀ AQUÍ!':'HA SORTIT EL SOL!')}
 function toyPos(){document.querySelector('[data-cmd=ball]').setAttribute('aria-pressed',String(S.ball));set($('ball'),{transform:`translate(${S.bx} ${S.by})`});set($('drawing-toy'),{transform:`translate(${S.tx} ${S.ty})`});show($('ball'),S.ball&&!S.trail,true);show($('drawing-toy'),S.toy&&!!prefs.toy&&!S.trail,true);set($('extra-toy'),{transform:`translate(${S.ex} ${S.ey})`});show($('extra-toy'),!!S.extra&&!S.trail,true);$('extra-art').innerHTML=S.extra?toyMarkup(S.extra):'';if(prefs.toy)$('toy-img').setAttribute('href',prefs.toy)}
 function ballToggle(){endTrail();if(S.ball){cancelActions();S.ball=false;toyPos();say('GUARDAM LA PILOTA.');return}S.ball=true;S.bx=1400;S.by=1160;toyPos();makeFree();say('EMPENY LA PILOTA AMB EL DIT O EL LLAPIS!')}
-function ballChase(){if(!S.ball)return;makeFree();met();let [tx,ty]=safe(S.bx+(S.bx>1200?-155:155),S.by+45);say('VA, CONILLET!');goto(tx,ty,()=>{S.face=S.bx>S.x?-1:1;drawRabbit();const [bx,by]=safe(S.bx+(S.bx>S.x?120:-120),S.by-22,'ball');[S.bx,S.by]=[bx,by];toyPos();spark(S.bx,S.by-30,'star',3);remember('pilota');noteKindness();say('ARA TE TOCA A TU!')})}
+// The head and ears are cut from the same seated pose. All coordinates
+// below are native pixels. The paws, haunches and contact shadow stay put.
+function nodRig(){
+ const white=prefs.coat==='blanc', [w,h]=PICS[prefs.coat].seu, z=425/h;
+ const [nx,ny]=white?[64,220]:[60,213], [ex,ey]=white?[161,158]:[158,146];
+ const chin=white?'M0 246L78 269Q152 307 212 243L340 232':
+                       'M0 238L86 261Q159 288 211 230L340 224';
+ const brow=white?'M0 105L112 130Q163 133 207 173L311 164':
+                       'M0 106L113 124Q157 120 204 169L312 159';
+ const body=white?'M0 294L85 287C160 287 185 243 236 251L350 234':
+                       'M0 285L85 277C160 279 185 231 236 239L350 226';
+ const root=$('rabbit-pose'), img=$('rabbit-img'), hat=$('hat-art'), initial=hat.getAttribute('transform');
+ const defs=svg('defs',{},root), basis='translate('+(-w*z/2)+' -425) scale('+z+')';
+ function clip(id,d,transform){
+  const mask=svg('clipPath',{id,clipPathUnits:'userSpaceOnUse'},defs);
+  svg('path',{d,transform},mask);
+  return 'url(#'+id+')';
+ }
+ const neck=svg('g',{transform:basis,'pointer-events':'none'},root);
+ const head=svg('g',{},neck);
+ const ears=svg('g',{},head);
+ const art={href:pathArt(),width:w,height:h};
+ svg('image',{...art,'clip-path':clip('pilota-orelles',white?'M109 0V132Q147 164 202 177L315 159V0Z':'M112 0V122Q159 152 200 166L302 147V0Z','')},ears);
+ svg('image',{...art,'clip-path':clip('pilota-cap',chin+'V0H0Z '+brow+'V0H0Z','')},head);
+ defs.lastChild.firstChild.setAttribute('clip-rule','evenodd');
+ img.setAttribute('clip-path',clip('pilota-cos',body+'V480H0Z',basis));
+ root.append(hat);
+ const u=(nx-w/2)*z, v=(ny-h)*z;
+ return {
+  pose(f,turn,lag){
+   const x=u+f*(turn.x-u), y=v+f*(turn.y-v), angle=turn.angle*f;
+   const m='translate('+(x/z+w/2)+' '+(y/z+h)+') rotate('+angle+') translate('+(-nx)+' '+(-ny)+')';
+   head.setAttribute('transform',m);
+   ears.setAttribute('transform','rotate('+(-angle*.59+lag)+' '+ex+' '+ey+')');
+   if(hat.childElementCount)hat.setAttribute('transform',basis+' '+m+' translate('+(w*.565)+' '+(h*.235)+') scale('+.64/z+')');
+  },
+  clear(){img.removeAttribute('clip-path');defs.remove();neck.remove();hat.setAttribute('transform',initial)}
+ };
+}
+let pass=null;
+function stopPass(catchBall=false){
+ if(!pass)return;
+ const p=pass;pass=null;
+ cancelAnimationFrame(p.raf);p.rig?.clear();
+ if(catchBall)[S.bx,S.by]=[p.x,p.y];
+ set($('ball'),{transform:'translate('+S.bx+' '+S.by+')'});
+}
+function ballChase(x0=S.bx,y0=S.by){
+ if(!S.ball)return;
+ makeFree();met();
+ const x=S.bx,y=S.by, [tx,ty]=safe(x+(x>1200?-155:155),y+45);
+ const [bx,by]=safe(x+(x>tx?120:-120),y-22,'ball');
+ function deliver(){
+  [S.bx,S.by]=[bx,by];toyPos();
+  remember('pilota');noteKindness();say('ARA TE TOCA A TU!');
+ }
+ say('VA, CONILLET!');
+ if(reduced.matches){goto(tx,ty,()=>{S.face=x>S.x?-1:1;drawRabbit();deliver();spark(bx,by-30,'star',3)});return}
+ const b=$('ball'), seam=b.querySelector('path'), rad=180/(52*Math.PI);
+ const p=pass={x:x0,y:y0,raf:0,arrival:0,done:false,rig:null};
+ const start=performance.now(), roll=Math.min(206,Math.hypot(x0-x,y0-y)*1.8);
+ const retreat=Math.abs(tx-S.x)<=205&&S.x>750&&S.x<1800&&S.y>=940&&tx<=1800&&tx>=750&&ty>=940;
+ const face=x>tx?-1:1, offset=face*(x-tx), drop=y-ty;
+ const turn={x:clamp(offset+29,-141,-93),y:clamp(drop-43,-235,-62),angle:clamp(-(drop+226)*.232,-42,0)};
+ const canNod=offset<-123&&offset>-189&&drop>=-182&&drop<20;
+ const angle0=Number(seam.dataset.roll||0);
+ const ease=t=>t*t*(3-2*t);
+ function move(a,c){
+  p.x=a;p.y=c;
+  const angle=angle0+(a-x0)*rad;
+  set(b,{transform:'translate('+a+' '+c+')'});
+  set(seam,{transform:'rotate('+angle+')'});seam.dataset.roll=String(angle%360);
+ }
+ function frame(now){
+  if(pass!==p||S.disposed)return;
+  const skip=reduced.matches, t=skip||!roll?1:clamp((now-start)/roll,0,1);
+  if(t<1){const left=(1-t)**2;move(x+(x0-x)*left,y+(y0-y)*left)}
+  else if(!p.arrival){move(x,y);p.raf=0;return}
+  else {
+   const ms=skip?1000:Math.max(0,now-Math.max(start+roll,p.arrival));
+   const hit=canNod?218:0;
+   if(canNod&&ms<560){
+    p.rig??=nodRig();
+    const f=ms<58?-.045*ease(ms/58):ms<hit?-.045+1.045*ease((ms-58)/160):
+     ms<270?1+.07*ease((ms-hit)/52):ms<495?1.07-1.09*ease((ms-270)/225):-.02+.02*ease((ms-495)/65);
+    p.rig.pose(f,turn,Math.sin(ms*Math.PI/140)*Math.min(1,ms/90,(560-ms)/150)*6);
+   }else if(p.rig){p.rig.clear();p.rig=null}
+   if(ms>=hit&&!p.done){p.done=true;deliver()}
+   const r=clamp((ms-hit-(canNod?34:0))/374,0,1),dist=1-(1-r)**2;
+   move(x+(bx-x)*dist,y+(by-y)*dist);
+   if(r===1){stopPass();spark(bx,by-30,'star',3);return}
+  }
+  p.raf=requestAnimationFrame(frame);
+ }
+ move(x0,y0);
+ p.raf=requestAnimationFrame(frame);
+ goto(tx,ty,()=>{
+  if(pass!==p)return;
+  S.face=face;drawRabbit();p.arrival=performance.now();
+  if(!p.raf)p.raf=requestAnimationFrame(frame);
+ });
+ if(retreat&&S.face!==face){S.face=face;set($('rabbit-direction'),{transform:'scale('+face+' 1)'})}
+}
+
 function toyInspect(kind='drawing'){if(kind==='drawing'&&!S.toy||kind==='extra'&&!S.extra)return;makeFree();met();const [x,y]=kind==='extra'?[S.ex,S.ey]:[S.tx,S.ty];const [nx,ny]=noseOffset();const direction=x>1200?-1:1;const [tx,ty]=safe(x-nx*direction,y-ny+12);goto(tx,ty,()=>{S.pose='ensuma';S.face=direction;drawRabbit();if(kind==='drawing')remember('dibuix');noteKindness();say('QUINA JUGUETA MÉS GUAPA!');spark(x,y-90);later(()=>{S.pose='seu';drawRabbit()},1800)})}
 function dance(){makeFree();met();say('UN, DOS, TRES… BOT!');const x=clamp(S.x,1040,1510),y=clamp(S.y,1020,1160);goto(x,y,()=>pathMove([[x-110,y],[x+110,y],[x,y-75],[x,y],[x+135,y-45],[x-135,y-45],[x,y+65],[x,y]],()=>{remember('ball');noteKindness();spark(x,y-240,'star',6);say('VISCA! HEM BALLAT JUNTS!')}))}
 function gift(){if(!S.gift||S.trail)return;if(!remember('flor')){say('NO S’HA DESAT LA FLOR. TORNA-LA A TOCAR.');return}S.gift=false;show($('gift'),false,true);spark(S.gx,S.gy-50);say('UNA FLOR PER A TU! LA POTS VEURE A L’ÀLBUM.')}
@@ -412,9 +515,9 @@ function bind(){for(const p of SPOTS){const g=svg('g',{class:'touchzone','data-d
  world.addEventListener('click',e=>{const pad=e.target.closest('[data-trail]');if(pad){trailTap(Number(pad.dataset.trail));return}const el=e.target.closest('[data-do]');if(el)act(el.dataset.do,e)});
  world.addEventListener('keydown',e=>{if(!['Enter',' '].includes(e.key))return;e.preventDefault();const pad=e.target.closest('[data-trail]');if(pad){trailTap(Number(pad.dataset.trail));return}const el=e.target.closest('[data-do]');if(el){act(el.dataset.do);return}switch(e.target.id){case 'rabbit':pet();break;case 'ball':ballChase();break;case 'drawing-toy':toyInspect();break;case 'extra-toy':toyInspect('extra');break;case 'gift':gift();break;case 'butterfly':butterflyMove();break}});
  rabbit.addEventListener('pointerdown',e=>{if(!S.ready||S.mode!=='free'||S.pet||S.drag||S.trail||e.button!==0||modal.open)return;e.preventDefault();cancelActions();rabbit.setPointerCapture(e.pointerId);S.pet={id:e.pointerId,x:e.clientX,y:e.clientY,d:0};});rabbit.addEventListener('pointermove',e=>{if(S.pet?.id!==e.pointerId)return;const a=S.pet;a.d+=Math.hypot(e.clientX-a.x,e.clientY-a.y);a.x=e.clientX;a.y=e.clientY;if(a.d>25&&performance.now()-S.petLast>180){a.d=0;S.petLast=performance.now();spark(S.x,S.y-235,'heart',2);rabbit.classList.add('petting');say('LI AGRADEN LES CARÍCIES!')}});rabbit.addEventListener('pointerup',e=>{if(S.pet?.id!==e.pointerId)return;S.pet=null;pet()});for(const ev of ['pointercancel','lostpointercapture'])rabbit.addEventListener(ev,e=>{if(S.pet?.id===e.pointerId)S.pet=null});
- function dragStart(e,kind){if(!S.ready||S.drag||S.pet||S.trail||e.button!==0||modal.open)return;e.preventDefault();const el=kind==='ball'?$('ball'):kind==='extra'?$('extra-toy'):$('drawing-toy');el.setPointerCapture(e.pointerId);const pos=kind==='ball'?[S.bx,S.by]:kind==='extra'?[S.ex,S.ey]:[S.tx,S.ty];S.drag={id:e.pointerId,kind,old:pos,startX:e.clientX,startY:e.clientY,moved:false};cancelActions()}
+ function dragStart(e,kind){if(!S.ready||S.drag||S.pet||S.trail||e.button!==0||modal.open)return;e.preventDefault();const el=kind==='ball'?$('ball'):kind==='extra'?$('extra-toy'):$('drawing-toy');el.setPointerCapture(e.pointerId);if(kind==='ball')stopPass(true);const pos=kind==='ball'?[S.bx,S.by]:kind==='extra'?[S.ex,S.ey]:[S.tx,S.ty];S.drag={id:e.pointerId,kind,old:pos,startX:e.clientX,startY:e.clientY,moved:false};cancelActions()}
  function dragMove(e){const a=S.drag;if(!a||e.pointerId!==a.id)return;const p=transformPoint(e),[x,y]=safe(p.x,p.y,a.kind);if(Math.hypot(e.clientX-a.startX,e.clientY-a.startY)>5)a.moved=true;if(a.kind==='ball'){a.vx=x-S.bx;a.vy=y-S.by;S.bx=x;S.by=y}else if(a.kind==='extra'){S.ex=x;S.ey=y}else{S.tx=x;S.ty=y}toyPos()}
- function dragEnd(e,cancel=false){const a=S.drag;if(!a||e.pointerId!==a.id)return;S.drag=null;if(cancel){if(a.kind==='ball')[S.bx,S.by]=a.old;else if(a.kind==='extra')[S.ex,S.ey]=a.old;else [S.tx,S.ty]=a.old;toyPos();return}if(a.kind==='ball'){if(!a.moved){[S.bx,S.by]=safe(S.bx+(S.bx>1320?-130:130),S.by,'ball');toyPos()}else{[S.bx,S.by]=safe(S.bx+clamp((a.vx||0)*2,-90,90),S.by+clamp((a.vy||0)*2,-60,60),'ball');toyPos()}ballChase()}else toyInspect(a.kind)}
+ function dragEnd(e,cancel=false){const a=S.drag;if(!a||e.pointerId!==a.id)return;S.drag=null;if(cancel){if(a.kind==='ball')[S.bx,S.by]=a.old;else if(a.kind==='extra')[S.ex,S.ey]=a.old;else [S.tx,S.ty]=a.old;toyPos();return}if(a.kind==='ball'){const from=[S.bx,S.by];if(!a.moved){[S.bx,S.by]=safe(S.bx+(S.bx>1320?-130:130),S.by,'ball');toyPos()}else{[S.bx,S.by]=safe(S.bx+clamp((a.vx||0)*2,-90,90),S.by+clamp((a.vy||0)*2,-60,60),'ball');toyPos()}ballChase(...from)}else toyInspect(a.kind)}
  for(const [id,kind] of [['ball','ball'],['drawing-toy','drawing'],['extra-toy','extra']]){const e=$(id);e.addEventListener('pointerdown',v=>dragStart(v,kind));e.addEventListener('pointermove',dragMove);e.addEventListener('pointerup',v=>dragEnd(v));e.addEventListener('pointercancel',v=>dragEnd(v,true));e.addEventListener('lostpointercapture',v=>dragEnd(v,true))}
  $('gift').addEventListener('click',gift);$('butterfly').addEventListener('click',butterflyMove);
  document.querySelectorAll('[data-cmd]').forEach(b=>b.addEventListener('click',()=>cmd(b.dataset.cmd)));$('profile').addEventListener('click',()=>{if(S.ready)openModal('profile')});$('help').addEventListener('click',()=>{if(S.ready)hint()});$('guide').addEventListener('click',()=>{if(S.ready){if(S.mode==='peek')come();else hint()}});
