@@ -134,3 +134,29 @@ body:has(#ga-carta-portal) > .notice{z-index:9002;pointer-events:none}
 .ga7 .g7friend .g7hero{height:16vh;max-width:25vw;object-fit:contain}
 .ga7 .g7path button.lit:disabled{opacity:1;cursor:default}
 .ga7 .g7cards button:focus-visible,.ga7 .g7books button:focus-visible,.ga7 .g7path button:focus-visible{outline:4px solid white;outline-offset:4px}
+
+/* GA-PASSE01 · una postal de nit */
+.ga7 .gp-sky{--tint:#713868;--hor:#f79558;position:relative;width:min(76vw,136vh,940px);height:42vh;max-height:380px;background:
+ radial-gradient(ellipse at 62% 118%,var(--hor),transparent 55%),
+ radial-gradient(ellipse at 10% 105%,var(--tint),transparent 70%),
+ linear-gradient(#0e143e 1%,#352362 58%,var(--tint));border:5px double #f6d394;border-radius:16px;box-shadow:0 8px 16px #090320ad,inset 0 0 42px #08032166;overflow:hidden}
+.ga7 .gp-sky1{--hor:#6cfff3;--tint:#1a6693}
+.ga7 .gp-sky2{--hor:#ffb8d4;--tint:#754498}
+.ga7 .gp-sky:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 40%,#fff9 1px,transparent 1.5px) 0 0/53px 71px,radial-gradient(circle at 74% 60%,#ffe2ac99 1.2px,transparent 1.9px) 0 0/97px 64px,radial-gradient(circle at 24% 15%,#fff8 1px,transparent 1.4px) 0 0/33px 47px}
+.ga7 .gp-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 0 5px #ffc457)}
+.ga7 .gp-star{position:absolute;transform:translate(-50%,-50%);width:clamp(48px,min(9vw,13vh),110px);aspect-ratio:1;display:grid;place-items:center;padding:0;background:radial-gradient(#bd8be8,#604577);border:2px solid #dec8ff;border-radius:50%;box-shadow:0 5px 10px #130f40;opacity:1}
+.ga7 .gp-star img{position:absolute;width:106%;height:106%;bottom:2%;object-fit:contain;filter:drop-shadow(0 3px 3px #1b0c42a8)}
+.ga7 .gp-star svg{position:absolute;width:42%;bottom:-15%;right:-6%;color:#ad9acb;filter:drop-shadow(0 2px 1px #14052f)}
+.ga7 .gp-star.gp-lit{background:radial-gradient(#fffada,#e78832);border-color:#ffe995;box-shadow:0 0 19px #ffc969,0 0 4px 2px #ffdc79}
+.ga7 .gp-lit svg{color:#ffeb75;filter:drop-shadow(0 0 4px #d45611)}
+.ga7 .gp-row{display:flex;justify-content:center;gap:1em}
+.ga7 .gp-btn{background:#392240;color:#ffedba;border:1px solid #e9c272;border-radius:15px;min-height:44px;padding:0 1em;font-weight:bold}
+.ga7 .gp-album{position:absolute;left:12px;top:8px;font-size:.86em}
+.ga7 .gp-seal{color:#ffdd88;font-size:.94em}
+.ga7 .gp-star:focus-visible{outline:4px solid white;outline-offset:4px}
+.jocs-chest-hub .jocs-lupa-card-thumb.gp-key{aspect-ratio:1200/1250;background:radial-gradient(ellipse,#ffec8e,#904366 85%)}
+.jocs-chest-hub .gp-key img{width:100%;height:100%;object-fit:contain}
+@media(prefers-reduced-motion:no-preference){
+ .ga7 .gp-lit svg{animation:gpBrilla 3s ease-in-out infinite alternate}
+ @keyframes gpBrilla{to{transform:rotate(14deg) scale(1.12);filter:drop-shadow(0 0 7px #ffbc33)}}
+}

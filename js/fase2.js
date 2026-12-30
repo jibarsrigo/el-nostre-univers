@@ -6,12 +6,124 @@ const BIB_FOREST_HIDES=['forest','cabin','bird','water'];
 const BIB_FOREST_KEY_SPOTS=[[72,448,152,518],[128,358,208,428],[248,428,328,498],[388,448,468,518],[638,372,718,442],[692,488,772,558],[872,478,952,548]];
 function bibInLibraryContext(prev){if(BIB_LIBRARY_CTX.has(prev))return true;return prev==='jocsPuzle'&&(jocs.puzle.viaChestHub||state.history.includes('libraryChestHub'))}
 function bibHasLibraryKey(){return !!(f2.bibForestKey||f2.libraryKeySession)}
-// Pase Gran Aventura: desbloqueig persistent `library-ga-pass` (recompensa del cofre, library-chest-done). Gating d’entrada: granaventura-ui.js → open-gran-aventura.
-function bibHasGaPass(){return !!state.unlocked['library-ga-pass']}
+// El cofre i els seus jocs són permanents. El passe és per a una sola volta.
+function bibVolta(){
+ const ed=progresObreEdicio();
+ return ed?gaPasseEstat(ed.p.granAventura):null;
+}
+function bibCofreObert(v=bibVolta()){
+ return !!(state.unlocked['library-chest']||state.unlocked['library-ga-pass']||v?.iniciada||v?.segellat);
+}
+function bibHasGaPass(v=bibVolta()){return !!v&&!v.segellat&&bibCofreObert(v)}
+function bibDesaDistintius(...noms){
+ try{
+  const raw=localStorage.getItem(KEY),antics=JSON.parse(raw??'{}');
+  if(!progresValidaV1({[KEY]:antics}))return false;
+  const nous={...antics};
+  for(const nom of noms)nous[nom]=true;
+  const txt=JSON.stringify(nous);
+  if(!progresValidaV1({[KEY]:nous})||localStorage.getItem(KEY)!==raw)return false;
+  if(!noms.every(k=>antics[k]))localStorage.setItem(KEY,txt);
+  if(localStorage.getItem(KEY)!==txt)return false;
+  Object.assign(state.unlocked,nous);
+  return true;
+ }catch{return false}
+}
+function bibGastaClau(){f2.libraryKeySession=false;bibResetForestSession()}
+// El permís de 0A7 només dura fins al primer avís o fins a sortir de la pàgina.
+// El comprovant també detecta un canvi que encara no ha emès «storage».
+const bibMarcaPasse='nostre-restauracio-verificada-v2';
+let bibSessioPasse=new AbortController();
+const bibVersioPasse=(()=>{
+ try{return localStorage.getItem(bibMarcaPasse)}catch{return undefined}
+})();
+function bibAturaPasse(){bibSessioPasse.abort()}
+window.addEventListener('pagehide',bibAturaPasse,{once:true});
+window.addEventListener('storage',e=>{
+ if(e.storageArea===localStorage&&[null,bibMarcaPasse,'nostre-restauracio-v1'].includes(e.key))bibAturaPasse();
+});
+// Hi ha diàlegs que també fan inert el joc. Quan es tanquen, només
+// s'admeten gestos nous. Els anteriors conserven el senyal cancel·lat.
+new MutationObserver(()=>{
+ bibAturaPasse();
+ if(!document.getElementById('app').inert)bibSessioPasse=new AbortController();
+}).observe(document.getElementById('app'),{attributes:true,attributeFilter:['inert']});
+function bibIntentPasse(selector){
+ return {vista:app.querySelector(selector),signal:bibSessioPasse.signal};
+}
+function bibPasseVigent(intent){
+ try{
+  return !!intent?.vista&&app.contains(intent.vista)&&!intent.signal.aborted&&!app.inert&&
+   document.getElementById('restauracio').hidden&&Restauracio.disponible()&&
+   bibVersioPasse!==undefined&&localStorage.getItem(bibMarcaPasse)===bibVersioPasse;
+ }catch{return false}
+}
+// Només les escriptures del passe necessiten exclusió entre pestanyes.
+// Dins el torn rellegim la volta i el traçat i escrivim sense cap espera.
+async function bibTornPasse(intent,fn){
+ if(!bibPasseVigent(intent))return;
+ const avisa=text=>{
+  if(!bibPasseVigent(intent))return;
+  const p=intent.vista.querySelector('p');
+  if(p){p.setAttribute('role','status');p.textContent=text}else notify(text);
+ };
+ try{
+  if(typeof navigator.locks?.request!=='function'){
+   avisa('NO S’HA DESAT. PER SEGURETAT, EMPRA UN NAVEGADOR ACTUALITZAT.');
+   return;
+  }
+  await navigator.locks.request('univers-ga-passe-v1',{signal:intent.signal},pany=>{
+   if(!pany||pany.mode!=='exclusive')return avisa('NO S’HA POGUT CONFIRMAR. TORNA-HO A PROVAR.');
+   if(bibPasseVigent(intent))fn();
+  });
+ }catch{avisa('NO S’HA POGUT CONFIRMAR. TORNA-HO A PROVAR.')}
+}
+function bibActualitzaPasse(){
+ try{
+  const fitxes=JSON.parse(localStorage.getItem(KEY)??'{}');
+  if(!progresValidaV1({[KEY]:fitxes}))return;
+  for(const nom of Object.keys(fitxes)){
+   if(nom==='library-chest'||nom==='library-ga-pass'||nom.startsWith('ga-cel-L'))state.unlocked[nom]=true;
+  }
+ }catch{}
+}
+window.addEventListener('storage',e=>{
+ if(e.key===KEY)bibActualitzaPasse();
+ if(e.key===PROGRES_LS_KEY&&bibHasLibraryKey()){
+  try{
+   const abans=JSON.parse(e.oldValue)?.granAventura?.lap||1;
+   const ara=JSON.parse(e.newValue)?.granAventura?.lap||1;
+   if(ara>abans)bibGastaClau();
+  }catch{}
+ }
+});
+function bibAcceptaPasse(){
+ if(state.place!=='libraryChest'||!bibHasLibraryKey())return;
+ const lap=f2.passeVolta,intent=bibIntentPasse('.g7prize');
+ if(!bibPasseVigent(intent))return;
+ if(lap===1&&state.step!==2)return;
+ const acaba=ok=>{
+  if(!bibPasseVigent(intent))return;
+  if(!ok){notify('NO S’HA POGUT CONFIRMAR EL PASSE. TORNA-HO A PROVAR.');return}
+  f2.passeVolta=null;bibGastaClau();leaveTo('libraryChestHub');
+ };
+ const accepta=()=>bibTornPasse(intent,()=>{
+  if(state.place!=='libraryChest'||f2.passeVolta!==lap||!bibHasLibraryKey())return;
+  if(lap===1)return acaba(state.step===2&&bibVolta()?.lap===1&&bibDesaDistintius('library-chest','library-ga-pass'));
+  acaba(gaPasseRenova(lap).ok);
+ });
+ if(lap===1)return accepta();
+ if(lap>1)granAventuraUiEnsure(accepta);
+}
+function bibPasseCard(){
+ if(!bibVolta()?.segellat)return '';
+ return jocsLupaCard('ga-passe-nou',bibHasLibraryKey()?'OBRE EL PASSE':'PASSE NOU',
+  `<span class="jocs-lupa-card-thumb gp-key"><img src="${BIB_KEY_ART}" alt=""></span>`);
+}
 function bibPickKeyAnchor(hide){const pool=BIB_KEY_ANCHOR_POOLS[hide];return pool?pool[Math.floor(Math.random()*pool.length)]:null}
 function bibResetForestSession(){f2.bibForestKey=false;f2.bibForestChestPrompt=false;f2.bibForestHide=BIB_FOREST_HIDES[Math.floor(Math.random()*BIB_FOREST_HIDES.length)];f2.bibForestKeySpot=BIB_FOREST_KEY_SPOTS[Math.floor(Math.random()*BIB_FOREST_KEY_SPOTS.length)];f2.bibForestKeyAnchor=f2.bibForestHide==='forest'?null:bibPickKeyAnchor(f2.bibForestHide)}
 function bibEnsureKeyAnchor(){if(f2.bibForestHide==='forest')return;if(!f2.bibForestKeyAnchor)f2.bibForestKeyAnchor=bibPickKeyAnchor(f2.bibForestHide)}
-function bibForestGoChest(){f2.bibForestChestPrompt=false;state.unlocked['library-chest']?go('libraryChestHub'):go('libraryChest')}
+function bibForestGoChest(){f2.bibForestChestPrompt=false;bibCofreObert()?go('libraryChestHub'):go('libraryChest')}
 function bibOnEnterLibrary(){const p=state.previous;if(bibInLibraryContext(p))return;f2.libraryKeySession=false;bibResetForestSession();let migrated=false;if(state.unlocked['library-chest-key']){delete state.unlocked['library-chest-key'];migrated=true}if(state.unlocked['library-chest']&&!state.unlocked['library-ga-pass']){state.unlocked['library-ga-pass']=true;migrated=true}if(migrated)persist()}
 const esc2=strip;
 const f2Pics={monster:['monstret.svg','monstret-2.svg','monstret-3.svg'],rabbit:['conill-0.svg','conill-1.svg','conill-2.svg','conill-3.svg'],nest:['niu-0.svg','niu-1.svg','niu-2.svg','niu-3.svg']};
@@ -22,7 +134,7 @@ hotspots.library.push(['monster','LLIBRES MOSSEGATS AL TERRA','rect',[298,712,49
 hotspots.tower.push(['nest','EL MIRADOR MÀGIC','rect',[308,50,630,228]],['pairs','ELS OBJECTES MÀGICS','rect',[900,570,1065,805]],['experiments','EL LLIBRE DELS EXPERIMENTS','rect',[8,24,220,420]],['lupa','LA LUPA MÀGICA','rect',[680,600,870,780]]);
 hotspots.workshop.push(['search','LA CAPSA DE JOCS','rect',[1235,310,1455,445]]);
 // El mussol de la torre condueix a l'escola (la carta antiga és a la biblioteca).
-function hotspot(id){if(state.place==='library'&&id==='owl'){if(typeof mussolTryOwl==='function'&&mussolTryOwl('L'))return;return hotspotOld(id)}if(state.place==='tower'&&id==='owl'){if(typeof mussolTryOwl==='function'&&mussolTryOwl('I'))return;return go('school')}if(state.place==='library'&&id==='ladder'){if(typeof lxOnLadder==='function')lxOnLadder();return goF2('attic')}if(state.place==='library'&&id==='chest')return state.unlocked['library-chest']?go('libraryChestHub'):go('libraryChest');if(state.place==='library'&&id==='window')return goF2('libraryForest');if(state.place==='library'&&id==='cards'){go('quinaCartaHub');return}if(state.place==='library'&&id==='monster'){f2.pieces.clear();go('monsterHub');return}if(state.place==='library'&&id==='rabbit')return go('rabbit');if(state.place==='tower'&&id==='experiments')return openExperimentsBook();if(state.place==='tower'&&['school','pairs'].includes(id))return go(id);if(state.place==='workshop'&&id==='search')return go(id);return hotspotOld(id)}
+function hotspot(id){if(state.place==='library'&&id==='owl'){if(typeof mussolTryOwl==='function'&&mussolTryOwl('L'))return;return hotspotOld(id)}if(state.place==='tower'&&id==='owl'){if(typeof mussolTryOwl==='function'&&mussolTryOwl('I'))return;return go('school')}if(state.place==='library'&&id==='ladder'){if(typeof lxOnLadder==='function')lxOnLadder();return goF2('attic')}if(state.place==='library'&&id==='chest')return bibCofreObert()?go('libraryChestHub'):go('libraryChest');if(state.place==='library'&&id==='window')return goF2('libraryForest');if(state.place==='library'&&id==='cards'){go('quinaCartaHub');return}if(state.place==='library'&&id==='monster'){f2.pieces.clear();go('monsterHub');return}if(state.place==='library'&&id==='rabbit')return go('rabbit');if(state.place==='tower'&&id==='experiments')return openExperimentsBook();if(state.place==='tower'&&['school','pairs'].includes(id))return go(id);if(state.place==='workshop'&&id==='search')return go(id);return hotspotOld(id)}
 // Manté la torre muntada mentre el llibre és obert. Les anotacions viuen dins el marc.
 function openExperimentsBook(){
  const entry=app.querySelector('[data-hotspot="experiments"]');
@@ -272,7 +384,11 @@ function bibChestTreasure(done,hasPass){
    done?'library-chest-hub-go':'library-chest-done','library-chest-close',done?'ENTRAR ALS JOCS':'VEURE EL PASSE');
 }
 function atticSecretScene(){return typeof llibresXiuxiuegenAtticScene==='function'?llibresXiuxiuegenAtticScene():f2Scene('L’ESCALA SECRETA','<p class="conte-wait">CARREGANT...</p>','',bibBackBtn(),'biblioteca','f2-scene--bib-secret')}
-function libraryChestScene(){const hasKey=bibHasLibraryKey(),done=!!state.unlocked['library-chest'],open=done||state.step>=1,hasPass=bibHasGaPass();
+function libraryChestScene(){const hasKey=bibHasLibraryKey(),done=bibCofreObert(),open=done||state.step>=1,hasPass=bibHasGaPass();
+ if(open&&hasKey&&(!done&&state.step===2||done&&bibVolta()?.segellat)){
+  f2.passeVolta=bibVolta()?.lap;
+  return gaTicket();
+ }
  if(!open){
   const key=hasKey?`<img src="${BIB_KEY_ART}" alt="" draggable="false">`:'';
   const preview=`<div class="ac03-lock"><img src="${BIB_LOCK_ART}" alt="" draggable="false">${key}</div>`;
@@ -280,7 +396,7 @@ function libraryChestScene(){const hasKey=bibHasLibraryKey(),done=!!state.unlock
    hasKey?'JA TENS LA CLAU! OBRIM EL COFRE?':'CERCA LA CLAU AL BOSC QUE ES VEU PER LA FINESTRA!',
    hasKey?'library-chest-use-key':'bib-forest-go','library-chest-close',hasKey?'OBRIR EL COFRE':'MIRAR LA FINESTRA');
  }
- if(!done&&state.step===2)return gaTicket();
+
  return bibChestTreasure(done,hasPass);}
 function pairsTxtSubstitute(s,n){return strip(String(s||'').replaceAll('{n}',String(n)))}
 function setupPairs(){if(f2.pairsTimer){clearTimeout(f2.pairsTimer);f2.pairsTimer=0}if(typeof jocsSetupPairsRound==='function')jocsSetupPairsRound();const p=typeof jocsPairIds==='function'?jocsPairIds():['🐇','🦊','🐉'];f2.match=[...p,...p];for(let i=f2.match.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[f2.match[i],f2.match[j]]=[f2.match[j],f2.match[i]];}f2.flipped=[];f2.matched=[];f2.busy=false;f2.attempts=0;const gmSid=f2.granMissio?.activitatId==='cartes'?f2.granMissio.sessionId:null;f2.sessionId=gmSid||(typeof activitatsSessionId==='function'?activitatsSessionId():`p${Date.now().toString(36)}`)}
@@ -482,9 +598,10 @@ case'library-chest-open':if(!bibHasLibraryKey()){notify('NECESSITES LA CLAU D’
 case'library-chest-done':
  if(state.place!=='libraryChest'||state.step!==1||!bibHasLibraryKey())return;
  state.step=2;render();return;
-case'ga-accept':
- if(state.place!=='libraryChest'||state.step!==2||!bibHasLibraryKey())return;
- remember('library-chest');remember('library-ga-pass');goF2('libraryChestHub');return;
+case'ga-passe-nou':
+ if(state.place!=='libraryChestHub'||!bibVolta()?.segellat)return;
+ if(bibHasLibraryKey())go('libraryChest');else goF2('libraryForest');return;
+case'ga-accept':bibAcceptaPasse();return;
 case'library-chest-hub-go':goF2('libraryChestHub');return;
 case'rabbit-cau-replay':f2.rabbitCau={found:false,wrong:null};render();return;
 case'lx-shelf':case'lx-drac-replay':case'lx-drac-farina-replay':case'lx-eric-replay':case'lx-eric-eruga-replay':case'lx-peix-replay':case'lx-peix-pedreta-replay':if(typeof lxAction==='function'&&lxAction(id))return;break;
