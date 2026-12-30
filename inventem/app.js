@@ -62,9 +62,9 @@ function refreshRecordControls(){
  if(!['home','gallery','play','record'].includes(S.view))return;
  const i=recordDisk.info();if(!pendingRecord&&(!i.enabled||i.writable))return;
  const blocked=i.enabled&&!i.writable;
- const status=pendingRecord?(blocked?'La foto encara no s’ha desat. '+(i.handle?'Dona permís a Chrome per desar-la.':'Recupera el mateix fitxer per desar-la.'):'La foto encara no s’ha desat. Pots tornar-ho a provar.'):(i.handle?'Dona permís a Chrome per desar els records.':'Recupera el mateix fitxer de records.');
+ const status=pendingRecord?.submitted?'No hem pogut comprovar el record.':pendingRecord?(blocked?'La foto encara no s’ha desat. '+(i.handle?'Dona permís a Chrome per desar-la.':'Recupera el mateix fitxer per desar-la.'):'La foto encara no s’ha desat. Pots tornar-ho a provar.'):(i.handle?'Dona permís a Chrome per desar els records.':'Recupera el mateix fitxer de records.');
  const reconnect=blocked?fileRecoveryActions(i,'records','records',!!pendingRecord):'';
- const retry=pendingRecord?(!blocked?btn('TORNA A DESAR EL RECORD','records-retry'):'')+'<details><summary>Més opcions</summary>'+btn('DESCARTA EL RECORD PENDENT','records-discard')+'</details>':'';
+ const retry=pendingRecord?(!blocked?btn(pendingRecord.submitted?'COMPROVA EL RECORD':'TORNA A DESAR EL RECORD','records-retry'):'')+'<details><summary>Més opcions</summary>'+btn(pendingRecord.submitted?'DEIXA DE COMPROVAR':'DESCARTA EL RECORD PENDENT','records-discard')+'</details>':'';
  root.querySelector('.shell')?.insertAdjacentHTML('beforeend','<aside class="row creature-file record-file" aria-label="Fitxer de records"><small role="status">'+status+'</small>'+reconnect+retry+'</aside>');
 }
 function seedRecords(){return M.read(localStorage).records;}
@@ -72,7 +72,7 @@ async function recordFileAction(action){
  if(creatureBusy)return;creatureBusy=true;
  let retry=false;
  try{
-  if(action==='records-open')await recordDisk.open(seedRecords);else await recordDisk.allow();
+  if(action==='records-open')await recordDisk.open(seedRecords,!!pendingRecord);else await recordDisk.allow();
   load();const info=recordDisk.info();
   retry=info.writable&&!!pendingRecord;
   S.message=info.writable?'FITXER DE RECORDS LLEST.':'FITXER LLEGIT. ACTIVA EL PERMÍS PER DESAR.';
@@ -81,22 +81,43 @@ async function recordFileAction(action){
  finally{creatureBusy=false;if(!retry)refreshCreatureControls();}
  if(retry)await commitRecord();
 }
-function appendBrowserRecord(r){
- const write=x=>M.write(localStorage,d=>{if(!d.records.some(v=>v.id===x.id))d.records.push(x);return d;});
- try{write(r);return !!r.photo;}
- catch(e){if(e.name!=='QuotaExceededError'||!r.photo)throw e;const {photo,...without}=r;write(without);return false;}
+function appendBrowserRecord(attempt){
+ const r=attempt.item;
+ const find=()=>M.read(localStorage).records.find(x=>x.id===r.id);
+ const existing=find();
+ if(existing){
+  if(!recordDisk.eq(existing,r))throw Error('HI HA UN RECORD DIFERENT AMB AQUEST IDENTIFICADOR.');
+  return;
+ }
+ if(attempt.submitted)throw Error('EL RECORD JA NO HI ÉS. NO L’HEM TORNAT A CREAR.');
+ const write=x=>{
+  M.write(localStorage,d=>{d.records.push(x);return d;});
+  attempt.item=x;
+  attempt.submitted=true;
+ };
+ try{write(r);}
+ catch(e){
+  if(e.name!=='QuotaExceededError'||!r.photo)throw e;
+  const {photo,...without}=r;write(without);
+ }
+ if(!recordDisk.eq(find(),attempt.item))throw Error('NO HEM POGUT COMPROVAR EL RECORD.');
 }
 async function commitRecord(){
  if(creatureBusy||!pendingRecord)return;
- const item=pendingRecord,gen=generation;creatureBusy=true;
+ const attempt=pendingRecord,gen=generation;creatureBusy=true;
  try{
-  let savedPhoto=!!item.photo;
-  if(!await recordDisk.browserWrite(()=>{savedPhoto=appendBrowserRecord(item);}))await recordDisk.save(item);
+  if(!photoBusy)caption(attempt.submitted?'COMPROVANT EL RECORD…':'DESANT EL RECORD…');
+  if(!await recordDisk.browserWrite(()=>appendBrowserRecord(attempt)))await recordDisk.save(attempt.item,attempt);
+  const savedPhoto=!!attempt.item.photo;
   pendingRecord=null;load();
   const msg=savedPhoto?'FOTO DESADA A EL MEU RACÓ!':'RECORD DESAT SENSE FOTO.';
-  if(gen===generation&&S.view==='play'){caption(msg);if(savedPhoto)burst($('.field'),'light');}
+  // Ocultar el jardí cancel·la les animacions, però no el resultat del desament.
+  if(S.view==='play'){
+   caption(msg);
+   if(savedPhoto&&gen===generation&&!document.hidden)burst($('.field'),'light');
+  }
   else if(['home','gallery','record'].includes(S.view)){S.message=msg;render();}
- }catch(e){caption(e.message||'NO S’HA POGUT DESAR EL RECORD.');}
+ }catch(e){caption(e.name==='QuotaExceededError'?'FALTA ESPAI. DEMANA AJUDA A UN ADULT.':e.name==='SecurityError'?'NO PUC ACCEDIR ALS RECORDS.':e.message||'NO S’HA POGUT DESAR EL RECORD.');}
  finally{creatureBusy=false;refreshCreatureControls();}
 }
 async function deleteSavedRecord(id){
@@ -155,7 +176,22 @@ function uiButton(k,label,act,extra=''){return btn(uiIcon(k),act,'',`aria-label=
 const anims=new Set();let generation=0;const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 function clearAnimations(){closeRideMenu();moving.object?.cleanup?.();stopPersonality();heldPointers.clear();idleRepeats=0;clearJocTransient();stopSwing();S.gardenJob=null;generation++;S.cast++;S.courseToken++;S.courseBusy=false;S.boarding=false;S.challenge=null;S.balloonPops=[];$('.field')?.classList.remove('tunnel-dark');clearTimeout(S.idleTimer);S.idleTimer=0;for(const a of anims)a.cancel();anims.clear();S.drag=null;for(const k of Object.keys(moving))moving[k]=null;root.querySelectorAll('.iv-spell,.iv-burst,.iv-grown,.iv-aura,.iv-water-ripple,.iv-garden-spell').forEach(n=>n.remove());}
 function animate(el,frames,opts){if(!el)return Promise.resolve(false);const a=el.animate(frames,{...opts,duration:reduce()?1:opts.duration});anims.add(a);return a.finished.then(()=>true,()=>false).finally(()=>anims.delete(a));}
-function send(act){if(hosted)parent.postMessage({type:'nostre:inventem:v1',session,act},location.origin);}
+function discardPending(next){
+ const attempt=pendingRecord;
+ if(!attempt)return next?.();
+ const question=attempt.submitted?'VOLS DEIXAR DE COMPROVAR EL RECORD? POT SER QUE JA S’HAGI DESAT.':'VOLS DESCARTAR EL RECORD QUE ENCARA NO S’HA DESAT?';
+ confirmAction(question,()=>{
+  if(attempt!==pendingRecord||creatureBusy||photoBusy)return;
+  pendingRecord=null;
+  refreshRecordControls();
+  if(next)next();else caption(attempt.submitted?'HEM ATURAT LA COMPROVACIÓ.':'RECORD PENDENT DESCARTAT.');
+ });
+}
+function send(act){
+ if(!hosted)return;
+ const post=()=>parent.postMessage({type:'nostre:inventem:v1',session,act},location.origin);
+ if(act==='ready')post();else discardPending(post);
+}
 function caption(s){S.message=s;const n=$('.cartela');if(n)n.textContent=storageError||s;}
 function safeWrite(fn,success){try{fn();load();if(success)S.message=success;return true;}catch{caption('NO S’HA POGUT DESAR. LA CREACIÓ ENCARA ÉS AQUÍ.');return false;}}
 function confirmAction(text,yes){S.confirm={text,yes};const layer=document.createElement('div');layer.className='confirm-layer';layer.innerHTML=`<div class="confirm" role="dialog" aria-modal="true" aria-label="${esc(text)}"><h2>${esc(text)}</h2><div class="row">${btn('NO, TORNAR','cancel')}${btn('SÍ','confirm','gold')}</div></div>`;root.append(layer);const shell=$('.shell');if(shell)shell.inert=true;layer.querySelector('[data-act=cancel]').focus();}
@@ -680,21 +716,23 @@ async function record(){
  const snap=M.remember(temp,c,o,S.scene,currentPos('creature'),currentPos('object'),A.sceneVersion?.(S.scene),S.mounted,gardenMemory()).records[0];
  photoBusy=true;const button=$('[data-act=record]');if(button)button.disabled=true;
  try{
+  caption('DESANT EL RECORD…');
   let layers;try{layers=captureLayers();}catch{}
   if(layers){try{const photo=await freezeMemory(layers);if(M.validPhoto(photo))snap.photo=photo;}catch{}}
-  pendingRecord=snap;
+  pendingRecord={item:snap,submitted:false};
   await commitRecord();
  }catch(e){caption(e.message||'NO S’HA POGUT DESAR EL RECORD.');}
  finally{photoBusy=false;const b=$('[data-act=record]');if(b)b.disabled=!(S.replay||M.active(data,'creature'));refreshCreatureControls();}
 }
 function chooseRoute(v){if(v==='quadern'&&hosted){send('quadern');return;}route(v);}
-root.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled||creatureBusy)return;if(S.view==='play')gardenInput();const [action,arg]=b.dataset.act.split(':');if(['files-open','files-allow'].includes(action)){await creatureFileAction(action);return;}if(['invents-open','invents-allow'].includes(action)){await inventFileAction(action);return;}if(['records-open','records-allow'].includes(action)){await recordFileAction(action);return;}if(action==='records-retry'){await commitRecord();return;}if(action==='records-discard'){confirmAction('VOLS DESCARTAR EL RECORD QUE ENCARA NO S’HA DESAT?',()=>{pendingRecord=null;caption('RECORD PENDENT DESCARTAT.');refreshCreatureControls();});return;}if(S.view==='play'&&action!=='record'){stopBridge();stopSwing();if(!['more','joc','joc-tab'].includes(action))jocToken++;}if(S.view==='play'&&!['more','joc','joc-tab','magic','aim-invent'].includes(action)){aim=null;updateAim();}if(S.view==='play'&&!['more','joc','joc-tab'].includes(action))closeMore();if(S.view==='play'&&action!=='mount')cancelBoarding();if(S.view==='play'&&action!=='carry')cancelGardenJob();if(S.confirm&&action!=='cancel'&&action!=='confirm')return;if(action==='cancel'){closeConfirm();return;}if(action==='confirm'){const yes=S.confirm?.yes;closeConfirm();yes?.();return;}switch(action){case'back':leave();break;case'switch':switchTab='creature';load();route('switcher');break;case'switch-tab':if(arg==='creature'||arg==='object'){switchTab=arg;render();}break;case'switch-use':useFromSwitcher(arg);break;case'switch-demo':if(S.stack.at(-1)?.play){leave();caption('JA PODEM JUGAR!');}break;case'switch-create':if(S.stack.at(-1)?.play)route(switchTab);break;case'go':chooseRoute(arg);break;case'group':S.group=+arg;S.field=groups[S.draft.kind][S.group][2][0];render();break;case'field':S.field=arg;render();break;case'choice':change(S.field,arg);break;case'undo':undo();break;case'redo':undo(true);break;case'random':mutate(d=>M.randomize(d));burst($('[data-stage]'),'light');reactPreview('wings');caption('QUINA SORPRESA!');break;case'name':nameRandom();break;case'save':save();break;case'save-play':save(true);break;case'life':life();break;case'scene':route('play',{scene:arg,push:S.view!=='play'});break;case'magic':toggleAim('creature');break;case'more':if(b.classList.contains('joc-close')){closeMore();$('.playtools [data-act=more]')?.focus();}else toggleMore();break;case'joc-tab':changeMoreTab(arg);break;case'joc':jocAction(arg);break;case'aim-invent':toggleAim('object');break;case'magic-pair':magic(S.joc.tool?'object':'creature');break;case'flight':setFlight(!S.airborne);break;case'dance':performNature($('[data-actor=creature]'),'dance','manual');caption('BALLAM JUNTS!');break;case'mount':if(canRideMenu())openRideMenu();else board();break;case'ride-trick':rideTrick(arg);break;case'ride-down':unboard();$('[data-act=mount]')?.focus();break;case'ride-close':closeRideMenu(true);break;case'drive':gardenDrive();break;case'follow':followInvent();break;case'carry':toggleCarry();break;case'test-invent':testInvent();break;case'record':record();break;case'tab':S.tab=arg;render();break;case'enlarge':showLargePreview(b);break;case'view-record':if(data.records.some(r=>r.id===arg)){S.recordId=arg;route('record');}break;case'record-step':{const a=[...data.records].reverse(),i=a.findIndex(r=>r.id===S.recordId)+(arg==='next'?1:-1);if(a[i]){S.recordId=a[i].id;render();}break;}case'replay-record':{const r=data.records.find(x=>x.id===arg&&x.scene==='garden'&&x.garden);if(r)route('play',{replay:r});break;}case'drawings':S.tab='drawing';route('gallery');break;case'edit':{const x=data.items.find(y=>y.id===arg);if(x)route(x.kind,{item:x});break;}case'copy':{const x=data.items.find(y=>y.id===arg);if(x&&await copyInvent(x))render();break;}case'select':{const x=data.items.find(y=>y.id===arg);if(x&&(x.kind==='creature'?await selectCreature(x):await selectInvent(x)))route('play');break;}case'delete':case'delete-record':confirmAction('VOLS ESBORRAR AQUESTA CREACIÓ?',async()=>{if(action==='delete-record'){await deleteSavedRecord(arg);return;}const x=data.items.find(y=>y.id===arg);if(x?.kind==='creature'){if(await creatureChange(()=>M.remove(localStorage,arg,false),async()=>{await creatureDisk.remove(arg,x);if(data.active.creature===arg)setActiveCreature(null);})){S.message='CRIATURA ESBORRADA.';render();}}else if(x?.kind==='object'){if(await inventChange(()=>M.remove(localStorage,arg,false),async()=>{await inventDisk.remove(arg,x);if(data.active.object===arg)setActiveInvent(null);})){S.message='INVENT ESBORRAT.';render();}}else if(safeWrite(()=>M.remove(localStorage,arg,action==='delete-record'),'JA ESTÀ.'))render();});break;case'oldgames':send('oldgames');break;case'legacy':send('legacy');break;case'quadern':send('quadern');break;case'fullscreen':if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{});break;}});
+root.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled||creatureBusy||photoBusy)return;if(S.view==='play')gardenInput();const [action,arg]=b.dataset.act.split(':');if(['files-open','files-allow'].includes(action)){await creatureFileAction(action);return;}if(['invents-open','invents-allow'].includes(action)){await inventFileAction(action);return;}if(['records-open','records-allow'].includes(action)){await recordFileAction(action);return;}if(action==='records-retry'){await commitRecord();return;}if(action==='records-discard'){discardPending();return;}if(S.view==='play'&&action!=='record'){stopBridge();stopSwing();if(!['more','joc','joc-tab'].includes(action))jocToken++;}if(S.view==='play'&&!['more','joc','joc-tab','magic','aim-invent'].includes(action)){aim=null;updateAim();}if(S.view==='play'&&!['more','joc','joc-tab'].includes(action))closeMore();if(S.view==='play'&&action!=='mount')cancelBoarding();if(S.view==='play'&&action!=='carry')cancelGardenJob();if(S.confirm&&action!=='cancel'&&action!=='confirm')return;if(action==='cancel'){closeConfirm();return;}if(action==='confirm'){const yes=S.confirm?.yes;closeConfirm();yes?.();return;}switch(action){case'back':if(S.view==='play'&&pendingRecord)discardPending(leave);else leave();break;case'switch':switchTab='creature';load();route('switcher');break;case'switch-tab':if(arg==='creature'||arg==='object'){switchTab=arg;render();}break;case'switch-use':useFromSwitcher(arg);break;case'switch-demo':if(S.stack.at(-1)?.play){leave();caption('JA PODEM JUGAR!');}break;case'switch-create':if(S.stack.at(-1)?.play)route(switchTab);break;case'go':chooseRoute(arg);break;case'group':S.group=+arg;S.field=groups[S.draft.kind][S.group][2][0];render();break;case'field':S.field=arg;render();break;case'choice':change(S.field,arg);break;case'undo':undo();break;case'redo':undo(true);break;case'random':mutate(d=>M.randomize(d));burst($('[data-stage]'),'light');reactPreview('wings');caption('QUINA SORPRESA!');break;case'name':nameRandom();break;case'save':save();break;case'save-play':save(true);break;case'life':life();break;case'scene':route('play',{scene:arg,push:S.view!=='play'});break;case'magic':toggleAim('creature');break;case'more':if(b.classList.contains('joc-close')){closeMore();$('.playtools [data-act=more]')?.focus();}else toggleMore();break;case'joc-tab':changeMoreTab(arg);break;case'joc':jocAction(arg);break;case'aim-invent':toggleAim('object');break;case'magic-pair':magic(S.joc.tool?'object':'creature');break;case'flight':setFlight(!S.airborne);break;case'dance':performNature($('[data-actor=creature]'),'dance','manual');caption('BALLAM JUNTS!');break;case'mount':if(canRideMenu())openRideMenu();else board();break;case'ride-trick':rideTrick(arg);break;case'ride-down':unboard();$('[data-act=mount]')?.focus();break;case'ride-close':closeRideMenu(true);break;case'drive':gardenDrive();break;case'follow':followInvent();break;case'carry':toggleCarry();break;case'test-invent':testInvent();break;case'record':record();break;case'tab':S.tab=arg;render();break;case'enlarge':showLargePreview(b);break;case'view-record':if(data.records.some(r=>r.id===arg)){S.recordId=arg;route('record');}break;case'record-step':{const a=[...data.records].reverse(),i=a.findIndex(r=>r.id===S.recordId)+(arg==='next'?1:-1);if(a[i]){S.recordId=a[i].id;render();}break;}case'replay-record':{const r=data.records.find(x=>x.id===arg&&x.scene==='garden'&&x.garden);if(r)route('play',{replay:r});break;}case'drawings':S.tab='drawing';route('gallery');break;case'edit':{const x=data.items.find(y=>y.id===arg);if(x)route(x.kind,{item:x});break;}case'copy':{const x=data.items.find(y=>y.id===arg);if(x&&await copyInvent(x))render();break;}case'select':{const x=data.items.find(y=>y.id===arg);if(x&&(x.kind==='creature'?await selectCreature(x):await selectInvent(x)))route('play');break;}case'delete':case'delete-record':confirmAction('VOLS ESBORRAR AQUESTA CREACIÓ?',async()=>{if(action==='delete-record'){await deleteSavedRecord(arg);return;}const x=data.items.find(y=>y.id===arg);if(x?.kind==='creature'){if(await creatureChange(()=>M.remove(localStorage,arg,false),async()=>{await creatureDisk.remove(arg,x);if(data.active.creature===arg)setActiveCreature(null);})){S.message='CRIATURA ESBORRADA.';render();}}else if(x?.kind==='object'){if(await inventChange(()=>M.remove(localStorage,arg,false),async()=>{await inventDisk.remove(arg,x);if(data.active.object===arg)setActiveInvent(null);})){S.message='INVENT ESBORRAT.';render();}}else if(safeWrite(()=>M.remove(localStorage,arg,action==='delete-record'),'JA ESTÀ.'))render();});break;case'oldgames':send('oldgames');break;case'legacy':send('legacy');break;case'quadern':send('quadern');break;case'fullscreen':if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{});break;}});
 root.addEventListener('error',e=>{if(!e.target.matches?.('img.iv-record-photo'))return;const key=e.target.closest('[data-record-id]')?.dataset.recordId,r=data.records.find(x=>x.id===key),preview=e.target.closest('.record-preview');if(r&&preview)preview.outerHTML=recPreview({...r,photo:undefined});},true);
 root.addEventListener('pointerdown',e=>{if(S.view==='play'){heldPointers.add(e.pointerId);gardenInput();}},true);
 for(const event of ['pointerup','pointercancel'])document.addEventListener(event,e=>{if(heldPointers.delete(e.pointerId))scheduleIdle();},true);
 root.addEventListener('keydown',()=>{if(S.view==='play')gardenInput();},true);
 window.addEventListener('blur',()=>{heldPointers.clear();stopPersonality();stopCues();clearTimeout(S.idleTimer);});
 window.addEventListener('focus',()=>{if(S.view==='play')scheduleIdle();});
+window.addEventListener('beforeunload',e=>{if(pendingRecord||photoBusy){e.preventDefault();e.returnValue=true;}});
 window.addEventListener('pagehide',clearAnimations);document.addEventListener('visibilitychange',()=>{if(document.hidden)clearAnimations();else if(S.view==='play'){rideUI();refreshCourse();refreshGarden();scheduleIdle();}});window.addEventListener('storage',e=>{if(e.key===M.KEY||e.key===M.LEGACY){if(S.view==='gallery'||S.view==='home'){load();render();}}});creatureEventTarget.addEventListener('univers-criatures-canvi',()=>{if(creatureBusy)return;load();if(['home','gallery'].includes(S.view))render();else refreshCreatureControls();},{signal:(()=>{const c=new AbortController();window.addEventListener('pagehide',()=>c.abort(),{once:true});return c.signal;})()});
 creatureEventTarget.addEventListener('univers-invents-canvi',()=>{if(creatureBusy)return;load();if(['home','gallery'].includes(S.view))render();else refreshCreatureControls();},{signal:(()=>{const c=new AbortController();window.addEventListener('pagehide',()=>c.abort(),{once:true});return c.signal;})()});
 creatureEventTarget.addEventListener('univers-records-canvi',()=>{if(creatureBusy)return;load();if(['home','gallery','record'].includes(S.view))render();else refreshCreatureControls();},{signal:(()=>{const c=new AbortController();window.addEventListener('pagehide',()=>c.abort(),{once:true});return c.signal;})()});

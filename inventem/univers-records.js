@@ -33,10 +33,12 @@ function makeUniversRecords(M) {
  async function read(h){
   const f=await h.getFile();if(f.size>maxBytes)fail('EL FITXER ÉS MASSA GROS.');return f.text();
  }
- async function write(h,raw){
+ async function write(h,raw,attempt){
   if(new Blob([raw]).size>maxBytes)fail('EL FITXER ÉS MASSA GROS.');
   const w=await h.createWritable();
   try{await w.write(raw);await w.close();}catch(e){try{await w.abort()}catch{}throw e;}
+  // Després de tancar el fitxer, un reintent només pot verificar el record.
+  if(attempt)attempt.submitted=true;
   if(await read(h)!==raw)fail('NO S’HA POGUT COMPROVAR EL DESAT.');
  }
  async function bound(h,raw,persist){
@@ -77,12 +79,13 @@ function makeUniversRecords(M) {
    });
   });
  }
- async function open(seedReader){
+ async function open(seedReader,keepFile=false){
   if(!supported())fail('OBRE EL NOSTRE UNIVERS EN CHROME PER RECUPERAR EL FITXER.');
   return once(async()=>{
    const [h]=await showOpenFilePicker({id:'univers-records',multiple:false,types:[{description:'Records d’El Nostre Univers',accept:{'application/json':['.json']}}]});
    if(!h)return;
    await locked(async()=>{
+    if(keepFile&&handle&&h!==handle&&!await handle.isSameEntry(h))fail('RECUPERA EL MATEIX FITXER DE RECORDS.');
     const raw=await read(h),data=parse(raw);
     if(!active()&&seedReader().some(d=>!data.records.some(x=>eq(x,d))))fail('HI HA RECORDS DEL NAVEGADOR QUE NO SÓN EN AQUEST FITXER. NO S’HA CANVIAT RES.');
     await bound(h,raw,true);
@@ -96,7 +99,7 @@ function makeUniversRecords(M) {
    await bound(handle,await read(handle),true);
   });
  }
- async function mutate(fn){
+ async function mutate(fn,attempt){
   return once(()=>locked(async()=>{
    if(!handle||!writable||!record)fail('El record no s’ha desat. Recupera el fitxer o activa el permís.');
    let current;
@@ -110,19 +113,20 @@ function makeUniversRecords(M) {
    if(current!==last){writable=false;fail('EL FITXER HA CANVIAT. RECUPERA’L ABANS DE CONTINUAR.');}
    const records=fn(record.records.map(canonical));if(!records)return;
    const next={format,version:1,revision:record.revision+1,records},raw=JSON.stringify(next);parse(raw);
-   try{await write(handle,raw);}catch{writable=false;fail('No s’ha pogut confirmar el canvi al fitxer. Recupera’l abans de continuar.');}
+   try{await write(handle,raw,attempt);}catch{writable=false;fail('No s’ha pogut confirmar el canvi al fitxer. Recupera’l abans de continuar.');}
    record=next;last=raw;notifyChange();
   }));
  }
  // Records are immutable. Repeating a failed read-back does not create duplicates.
- function save(r){
+ function save(r,attempt){
   if(!isRecord(r))fail('No s’ha pogut validar el record.');
   const next=canonical(r);
   return mutate(all=>{
    const before=all.find(x=>x.id===next.id);
    if(before){if(eq(before,next))return null;fail('Ja hi ha un record diferent amb el mateix identificador.');}
+   if(attempt?.submitted)fail('EL RECORD JA NO HI ÉS. NO L’HEM TORNAT A CREAR.');
    return [...all,next];
-  });
+  },attempt);
  }
  function remove(id,expected){return mutate(all=>{
   const before=all.find(x=>x.id===id);if(!before)return null;
@@ -139,6 +143,6 @@ function makeUniversRecords(M) {
   }catch{notifyChange();}
  }
  const ready=boot();
- return Object.freeze({active,list,info,create,open,allow,save,remove,browserWrite,ready});
+ return Object.freeze({active,list,info,create,open,allow,save,remove,browserWrite,ready,eq});
 }
 if(typeof module!=='undefined')module.exports=makeUniversRecords;
