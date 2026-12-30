@@ -8,7 +8,6 @@
   const STORAGE_KEY = "nostre-traductor-magic-v1";
   const SCHEMA = 2;
   const ROUNDS_PER_GAME = 4;
-  const CELEBRATION_MS = 2000;
   const IDLE_CURIOUS_MS = 8000;
   const DOUBLE_TAP_MS = 900;
   const HIT_R = 40;
@@ -259,6 +258,8 @@
       lastOrigTap: 0,
       idleTimer: null,
       curiosActive: false,
+      reading: false,
+      expressionTimer: null,
       tracePoints: [],
       drawing: false,
     };
@@ -300,6 +301,10 @@
     }
 
     function setScreen(name) {
+      if (name !== "p3") {
+        stopReading();
+        clearIdleTimer();
+      }
       screen = name;
       const acces = name === "p1" || name === "p2";
       const fullStage = acces || name === "p3";
@@ -324,6 +329,9 @@
     }
 
     function startLevel(nivell, replay) {
+      // Una partida antiga desada a l'índex 4 ja s'ha acabat.
+      if (persist.partida && persist.partida.nivellActiu === nivell &&
+          persist.partida.indexActual >= ROUNDS_PER_GAME) replay = true;
       state.nivell = nivell;
       const pool = getLevelBank(bank, nivell);
       let resume = null;
@@ -381,6 +389,8 @@
     let muralCol;
 
     function hideP5Ui() {
+      // El confeti és del final, mai de la lectura següent.
+      confettiLayer.replaceChildren();
       if (p5Bar) p5Bar.classList.remove("is-visible");
       tilesCol.classList.remove("tm-play-hidden");
       origenBtn.classList.remove("tm-play-hidden");
@@ -412,6 +422,7 @@
     }
 
     function beginRound() {
+      stopReading();
       hideP5Ui();
       resetRoundUi();
       if (state.indexActual >= ROUNDS_PER_GAME) {
@@ -479,7 +490,7 @@
       const val = (btn.dataset.value || "").toLowerCase();
       const ok = val === round.correcta.toLowerCase();
       if (ok) {
-        handleSuccess(round);
+        handleSuccess(btn);
       } else {
         handleError(btn);
       }
@@ -496,13 +507,17 @@
       setTraceReady(false);
 
       const dur = reducedMotion() ? 200 : 600;
-      setTimeout(() => setBookState("neutral"), dur);
+      clearTimeout(state.expressionTimer);
+      state.expressionTimer = setTimeout(() => {
+        if (!state.inputLocked && screen === "p3") setBookState("neutral");
+      }, dur);
       resetIdleTimer();
     }
 
-    function handleSuccess(round) {
+    function handleSuccess(btn) {
       state.inputLocked = true;
       clearIdleTimer();
+      clearTimeout(state.expressionTimer);
       setBookState("content");
 
       const nvKey = String(state.nivell);
@@ -517,25 +532,421 @@
       );
       updateHudStars(state.indexActual);
 
-      const delay =
-        round.sorpresa && round.sorpresa.durada
-          ? round.sorpresa.durada
-          : CELEBRATION_MS;
-      const wait = reducedMotion() ? 400 : delay;
+      // El progrés s'anota una vegada. La pàgina llegida queda a la vista.
+      state.indexActual++;
+      state.persist.partida.indexActual = state.indexActual;
+      const last = state.indexActual >= ROUNDS_PER_GAME;
+      if (last) {
+        state.persist.nivells[nvKey].completat = true;
+        state.persist.partida = null;
+      }
+      savePersist(state.persist);
+      state.reading = true;
+      screenP3.classList.add("tm-reading");
+      btn.classList.add("tm-matched");
+      const keyboard = btn.matches(":focus-visible");
+      for (const tile of tilesStack.children) tile.disabled = true;
+      nextLabel.textContent = "SEGÜENT";
+      next.hidden = false;
+      celebrate();
+      if (keyboard) {
+        next.focus({ preventScroll: true });
+      }
+    }
 
-      setTimeout(() => {
-        state.indexActual++;
-        state.persist.partida.indexActual = state.indexActual;
-        if (state.indexActual >= ROUNDS_PER_GAME) {
-          state.persist.nivells[nvKey].completat = true;
-          state.persist.partida = null;
-          savePersist(state.persist);
-          showP5();
-        } else {
-          savePersist(state.persist);
-          beginRound();
+    // Una fulla entremaliada. El llom, les tapes i les fulles comparteixen frontissa.
+    let stopFlight;
+    function endFlight() {
+      if (stopFlight) stopFlight();
+      stopFlight = null;
+      bookWrap.classList.remove("tm-flying");
+    }
+    function celebrate() {
+      endFlight();
+      if (!state.reading || screen !== "p3" || reducedMotion()) return;
+      const quiet = global.matchMedia("(prefers-reduced-motion: reduce)");
+      const layer = document.createElement("canvas");
+      layer.className = "tm-flight";
+      layer.setAttribute("aria-hidden", "true");
+      const k = Math.min(.86, Math.max(.5, bookWrap.clientWidth * Math.max(1.65,devicePixelRatio) / 900));
+      layer.width = Math.round(1125*k);
+      layer.height = Math.round(1150*k);
+      const c = layer.getContext("2d");
+      if (!c) return;
+      const {PI, sin,cos,pow,min,max,abs,exp}=Math;
+      const mix=(a,b,x)=>a+(b-a)*x;
+      const clamp=x=>max(0,min(1,x));
+      function ramp(t,from,to) {
+        const a=clamp((t-from)/(to-from));
+        return a*a*(3-2*a);
+      }
+      const hold=(t,a,b,d,e)=>ramp(t,a,b)*(1-ramp(t,d,e));
+      const rise=(t,a,b,d)=>hold(t,a,b,b,d);
+      // Interpolació cúbica amb tangents limitades, per frenar a cada extrem.
+      function curve(t,keys) {
+        const n=keys.length;
+        if(t<=keys[0])return keys[1];
+        if(t>=keys[n-2])return keys[n-1];
+        let i=0;
+        while(t>keys[i+2])i+=2;
+        const y=keys[i+1],z=keys[i+3],span=keys[i+2]-keys[i],u=(t-keys[i])/span;
+        const slope=j=>(keys[j+3]-keys[j+1])/(keys[j+2]-keys[j]);
+        function velocity(j) {
+          if(j===0 || j===n-2)return 0;
+          const a=slope(j-2),b=slope(j);
+          return a*b<=0?0:2*a*b/(a+b);
         }
-      }, wait);
+        return mix(y,z,u*u*(3-2*u))+span*u*(1-u)*((1-u)*velocity(i)-u*velocity(i+2));
+      }
+      function box(w,h) {
+        const a=document.createElement("canvas");
+        a.width=w;a.height=h;return a;
+      }
+      function grad(x,y,u,v,inks) {
+        const g=c.createLinearGradient(x,y,u,v);
+        inks.forEach((ink,j)=>g.addColorStop(j/(inks.length-1),ink));
+        return g;
+      }
+      function line(p,fill,edge,w=2) {
+        if(typeof p==="string")p=new Path2D(p);
+        if(fill){c.fillStyle=fill;c.fill(p)}
+        if(edge){c.strokeStyle=edge;c.lineWidth=w;c.stroke(p)}
+      }
+      function oval(x,y,a,b,color) {
+        c.beginPath();c.ellipse(x,y,max(.01,a),max(.01,b),0,0,PI*2);
+        c.fillStyle=color;c.fill();
+      }
+      function soft(x,y,w,h,color) {
+        c.save();c.translate(x,y);c.scale(w,h);
+        const g=c.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,color);g.addColorStop(1,"#88330700");
+        c.fillStyle=g;c.fillRect(-1,-1,2,2);c.restore();
+      }
+      const base=new Image();
+      base.src=resolveAsset(BOOK_SRC.neutral);
+      const skin=box(900,1100), paper=box(380,420);
+      let grain,ready=false;
+      function prepare(){
+        // Les tapes i el llom provenen del retrat. El paper conserva el gra original.
+        const q=skin.getContext("2d");
+        q.drawImage(base,0,0,900,1100);
+        const p=paper.getContext("2d");
+        p.drawImage(skin,110,435,218,341,0,0,380,420);
+        grain=c.createPattern(paper,"repeat");
+        // Els detalls mòbils de la cara es dibuixen a part.
+        q.drawImage(base,281,468,51,46,354,464,48,46);
+        q.drawImage(base,543,462,46,44,489,462,46,44);
+        q.drawImage(base,414,406,64,30,414,616,64,56);
+        const g=q.createLinearGradient(410,0,483,0);
+        ["#8a3553","#ca5471","#f48a92","#ba4667","#852649"].forEach((v,i)=>g.addColorStop(i/4,v));
+        q.fillStyle=g;q.fillRect(412,614,66,60);
+        ready=true;
+      }
+      // Becades i impulsos. Després del bot el pes torna al peu del llom.
+      const hops=[0,0,.25,5,.47,0,1.55,0,1.89,12,2.25,0,2.64,7,
+        2.95,0,3.31,149,3.61,204,4.00,139,4.37,244,4.77,159,
+        5.1,223,5.52,153,5.79,184,6.08,104,6.27,0,6.48,40,6.69,0,
+        7.61,0,7.83,12,7.99,0,8.31,89,8.54,0,8.72,27,8.87,0,
+        9.05,24,9.24,0,9.42,28,9.61,0,10.18,0,10.48,16,10.73,0];
+      const rolls=[0,0,.2,-3,.47,1,.89,-6,1.49,5,1.83,7,2.23,-6,2.55,-3,
+        2.88,1,3.37,-8,3.82,-5,4.35,7,4.93,3,5.39,-8,5.86,-10,6.18,6,
+        6.32,5,6.55,-4,6.83,0,7.12,0,7.57,-8,7.8,1,8.07,7,
+        8.3,-10,8.57,4,8.84,-2,9.14,2,9.53,-3,9.86,2,10.19,4,10.71,-1,11.04,0];
+      const spine=[0,1,.19,.93,.44,1.045,.76,1,1.48,.97,1.87,1.05,2.2,.96,2.53,1.015,
+        2.88,.8,3.12,1.14,3.42,1,4,.96,4.31,1.06,4.76,.96,5.08,1.05,5.41,1,
+        5.86,.98,6.17,1.09,6.32,.77,6.5,1.04,6.69,.96,6.92,1,7.43,1.05,7.76,.94,
+        8.09,.86,8.28,1.085,8.54,.9,8.74,1.01,8.88,.96,9.04,1.035,9.24,.94,
+        9.41,1.05,9.64,.95,9.82,1,10.12,.82,10.27,.83,10.53,1.04,10.84,.99,11,1];
+      // Angles dels cartrons i retard de les tres làmines de cada costat.
+      const beat=[0,0,.23,.08,.54,.025,1.6,.11,1.89,.28,2.25,.05,2.58,.18,2.91,.96,
+        3.2,.16,3.46,-.31,3.95,1.13,4.34,-.36,4.76,1.13,5.06,-.30,
+        5.54,1.02,5.89,.20,6.15,.85,6.28,-.045,6.5,.18,6.72,0,
+        7.57,.11,7.77,.04,8.06,.38,8.34,-.08,8.59,.1,8.83,.02,
+        9.03,.23,9.24,.05,9.42,.26,9.59,.035,9.82,.12,10.12,.61,10.55,.015,10.8,.06,11,0];
+      function hinge(t,s) {
+        const air=hold(t,2.8,3.4,5.98,6.27);
+        return curve(t-(s===1?.073:.0)*air,beat)
+          +.10*s*air*sin(t*4.7)+.016*(1+sin(t*1.72+s*.57))*ramp(t,10.6,11.4);
+      }
+      function cover(side,a){
+        c.save();
+        const joint=450+side*52;
+        c.translate(joint,650);
+        c.transform(cos(a),-side*.49*sin(a),0,1,0,0);
+        c.translate(-joint,-650);
+        const x=side<0?0:497,w=side<0?399:403;
+        c.drawImage(skin,x,328,w,595,x,328,w,595);
+        c.restore();
+      }
+      // Una secció de fulla inextensible. Integram l'angle de cada tira i
+      // projectam el relleu i la profunditat sobre el pla de l'atril.
+      function sheet(t,s,j,fan,fold) {
+        const a=hinge(t-.032*(j+1),s);
+        const wing=hold(t,2.52,3.02,6.01,6.42);
+        const fanOpen=(.045+wing*.44+fan)*(.25+.375*j);
+        const crimp=fold*(s===1&&j===2?1:0);
+        const angle=min(1.285,a*.99+fanOpen);
+        const top=[],low=[],N=22;
+        let X=450+49*s,H=0,Z=0;
+        const width=346-8*j;
+        // El full lliure pot tombar per damunt del vidre, doblegat per la cantonada.
+        const roll=crimp*2.11,amount=ramp(crimp,.23,.93);
+        const hood=ramp(crimp,.32,.73);
+        const peek=hold(t,6.89,7.26,7.53,7.83);
+        const wag=rise(t,6.46,6.71,6.97)-rise(t,7.62,7.83,8.1);
+        const tipTime=ramp(t,8.18,8.82);
+        for(let i=0;i<=N;i++){
+          const u=i/N;
+          const arc=angle+(.20+.25*wing)*sin(PI*(u*1.39+.17))
+            +.14*wing*sin(t*8-u*3-j*.3)+roll*(.18+.82*ramp(u,0,.43));
+          const theta=crimp>.01 ? min(1.55,arc) : min(1.43,arc);
+          if(i){
+            X+=s*width/N*cos(theta);
+            Z+=width/N*sin(theta);
+            H-=width/N*(.56*sin(theta)+.13*wing*sin(u*5-t*7));
+          }
+          const ridge=sin(PI*u),turn=amount*ridge,tip=pow(u,3)*amount;
+          const x=X+5*s*ridge;
+          const y=H-9*j+Z*.03+10*u;
+          const high=446+y-33*ridge+3*u-55*turn+74*tip;
+          const bottom=855+y-30*ridge-20*u-69*turn-89*tip;
+          // En topar amb la muntura, la punta es recolza damunt el vidre.
+          const across=499+171*u-408*u*u+peek*48*u;
+          const flap=pow(u,3)*(38*wag-26*peek);
+          const edge=655-62*(1-pow(1-u,7))-16*u+flap-peek*(69+56*ridge);
+          top.push([mix(x-s*(38*u-40*turn),across,hood),
+            mix(high,426-138*ridge-30*u+flap-peek*55*ridge,hood)]);
+          low.push([mix(x+8*s*u-45*s*tip,499-273*pow(u,1.64)+peek*48*u,hood),
+            mix(bottom,edge,hood)]);
+
+        }
+        const p=new Path2D();
+        p.moveTo(...top[0]);for(let i=1;i<=N;i++)p.lineTo(...top[i]);
+        p.quadraticCurveTo((low[N][0]+top[N][0])*.5-11*s,(low[N][1]+top[N][1])*.5,...low[N]);
+        for(let i=N-1;i>=0;i--)p.lineTo(...low[i]);p.closePath();
+        const back=crimp>.54;
+        const lx=top[0][0]+hood*54,rx=low[N][0];
+        c.save();
+        c.translate(1,5+j*2+hood*8);line(p,hood>.1?"#67132a70":"#76203b44");c.restore();
+        const paperLight=j===2?gradeForPage(lx,rx,j,back):grad(lx,0,rx,0,
+          ["#bb5d1f","#f5a94d","#ffe7ae","#f8b353","#da7f36"]);
+        line(p,paperLight,"#ad5420",4.8);
+        if(j!==2)return;
+        c.save();c.clip(p);
+        if(j===2) {
+          c.save();
+          c.translate(467,189);c.scale(s*1.11,1.66);
+          c.globalAlpha=.97;c.fillStyle=grain;c.fillRect(-460,-365,920,791);
+          c.restore();
+        }
+        const shading=grad(lx,0,rx,0,["#974026a3","#cc5c1a40","#ffeb9300","#fffce349","#e78c1e13","#bc5e1538"]);
+        c.fillStyle=shading;c.fillRect(0,12,900,900);
+        // Llum rasant sobre la cresta i gruix a la vora.
+        if(j===2){
+          const glow=tipTime*(.7+.15*sin(t*3+s));
+          const sx=top[N][0],sy=top[N][1];
+          const light=low[N][0],ly=low[N][1];
+          soft(sx,sy,113,151,"#ff9f259a");
+          soft(light,ly,150,100,"#ffbf2885");
+          if(hood>.01){
+            c.save();c.globalAlpha=hood;
+            soft(401,low[15][1]-34,156,66,"#fff8cacf");
+            const flapEdge=low[N];
+            const px=flapEdge[0],py=flapEdge[1];
+            c.save();c.translate(px,py);
+            line("M-2 3 L74 2 Q26 -14 12 -87 Z",grad(0,0,53,-37,["#bd6b25","#ffd27c","#fffbd4","#fed589"]),"#db8727",2);
+            c.restore();
+            soft(521,422,95,192,"#a3512550");
+            c.restore();
+          }
+          if(glow>.001){
+            c.save();c.globalAlpha=glow;
+            soft(light,ly,189,167,"#ffcc38dc");
+            glint(light-47*s,ly-38,.85+sin(2.7*t+s)*.23);
+            c.restore();
+          }
+        }
+        const rim = new Path2D();
+        rim.moveTo(top[0][0],top[0][1]+4);
+        for(let i=1;i<=N;i++)rim.lineTo(top[i][0],top[i][1]+4);
+        rim.moveTo(low[0][0],low[0][1]-6);
+        for(let i=1;i<=N;i++)rim.lineTo(low[i][0],low[i][1]-6);
+        line(rim,null,"#fff5c1",5);
+        c.restore();
+      }
+      function gradeForPage(a,b,j,back){
+        return grad(a,494,b,494+j,back?["#e98d32","#fff0b3","#fffce0","#ffd388","#fee3a1"]:
+          j===2?["#f0a646","#ffe2a4","#ffe7b6","#fff0c4","#fff0be","#ffdb94"]:
+          ["#c97c32","#fdb75b","#ffd88f","#ffdf9c","#ffb053"]);
+      }
+      // Una cara amb l’ull, les celles i la boca independents del cos.
+      function mouth(strength,round,laugh) {
+        c.save();c.translate(446,640+8*laugh);
+        const w=mix(48+10*laugh,22,round),height=6+48*strength+8*round;
+        const top=-height*.30, y=height*.71;
+        const p=new Path2D();
+        p.moveTo(-w,top-11*(1-round));
+        p.bezierCurveTo(-w*.66,top+7-30*round,w*.71,top+8-32*round,w,top-13*(1-round));
+        p.bezierCurveTo(w*.73,y+8,w*.35,y+3,0,y+3);
+        p.bezierCurveTo(-w*.35,y+3,-w*.65,y+7,-w,top-11*(1-round));
+        line(p,grad(0,top,0,y,["#230812","#5e1317","#91210f"]),"#681328",6);
+        c.clip(p);
+        oval(0,y+3,w*.7,height*.43,grad(0,y-height*.41,0,y+5,["#ff9d83","#fe493f"]));
+        if(laugh>.05){c.globalAlpha=laugh;oval(-3,top-7,w*.84,14,"#fff1cd")}
+        c.restore();
+      }
+      function glint(x,y,k){
+        if(k<.01)return;
+        c.save();c.translate(x,y);c.scale(k,k);soft(0,0,67,67,"#ffdd54c0");
+        line("M0 -34 Q4 -4 25 0 Q4 4 0 34 Q-4 4 -25 0 Q-4 -4 0 -34Z","#fffde1","#ffc438",1.6);
+        c.restore();
+      }
+      function face(t){
+        const wink=rise(t,.10,.27,.57)+rise(t,1.11,1.23,1.36)+hold(t,2.39,2.77,3.37,3.57)
+          +hold(t,3.77,4.08,4.83,5.19)+rise(t,6.09,6.26,6.55)
+          +hold(t,7.86,8.04,8.21,8.37)+hold(t,8.68,8.91,9.78,10.11)
+          +ramp(t,10.2,10.42)*(1-hold((t-10.42)%10,3.07,3.38,4.86,5.17));
+        const concern=hold(t,1.06,1.43,2.5,2.86)+hold(t,5.13,5.45,6.15,6.3)
+          +hold(t,6.59,7.10,8.29,8.81);
+        const squint=hold(t,2.51,2.76,2.95,3.16)+hold(t,7.85,8.02,8.18,8.39);
+        const laugh=hold(t,3.11,3.35,5.02,5.45)+hold(t,8.83,9.01,9.70,9.98);
+        const bright=rise(t,.01,.32,.66)+rise(t,4.18,4.32,4.52)+rise(t,10.29,10.7,11.2);
+        const gx=curve(t,[0,16,.38,0,.65,25,1.51,24,1.83,13,2.26,-23,2.57,0,
+          3.24,0,3.69,-17,4.87,20,5.22,18,5.75,-12,6.21,-6,6.8,3,
+          7.23,-13,7.65,16,8.05,21,8.39,24,8.85,-4,9,1,10.32,21,10.6,0])+15*sin((t-12)*1.2)*ramp(t,11,13);
+        const gy=curve(t,[0,-6,.38,0,.71,-11,1.37,-23,1.88,-17,2.47,8,3.4,0,3.73,-19,4.61,0,
+          5.22,18,5.83,24,6.53,-10,7.20,9,7.55,-5,8.23,-13,8.5,-23,9,0,10.1,16,10.6,0]);
+        const gap=.78+.19*abs(sin(t*11))*laugh-.44*squint;
+        const smile=gap+.12*wink+.085*sin(t*2.3)-.24*concern;
+        const offset=sin(t*15)*laugh;
+        for(const s of [-1,1])soft(450+101*s,600,66,38,"#ff745766");
+        mouth(smile,concern,laugh);
+        c.save();c.translate(450+gx*.134,544+gy*.14+offset*4+5*squint);
+        const scale=1.20+.088*concern-.035*squint+.038*bright;
+        c.scale(scale,scale);
+        // L'or del marc és el de la il·lustració original, amb el seu passador.
+        soft(0,21,90,71,"#621322a0");
+        c.save();
+        c.beginPath();c.arc(0,1,65,0,2*PI);c.moveTo(-55,-11);c.arc(-69,-10,15,0,2*PI);
+        c.clip();c.drawImage(base,362,477,157,137,-88,-67,157,137);c.restore();
+        const white=c.createRadialGradient(-4,-3,3,0,1,51);
+        white.addColorStop(0,"#fffffa");white.addColorStop(.72,"#fff8e8");white.addColorStop(1,"#ebbd93");
+        oval(0,1,49.5,49,white);
+        c.save();c.beginPath();c.ellipse(0,1,49,48,0,0,2*PI);c.clip();
+        if(wink<.65){
+          c.save();
+          const u=1-ramp(wink,.17,.67);
+          c.beginPath();c.ellipse(1,3,52,max(.2,51*u),0,0,2*PI);c.clip();
+          c.translate(gx*1.14*(.34+.66*u),gy*1.17*u);c.scale(1,1-.69*wink);
+          const r=25-4*concern+1.2*sin(t*3);
+          oval(0,0,r,r+1,grad(0,-r,0,r,["#1b0a14","#49221c","#8b4930"]));
+          oval(0,-2,r*.69,r*.78,"#271119");
+          oval(7,-12,7,7.4,"#fffffc"); oval(-10,10,3,2.7,"#ffeab9");
+          c.restore();
+        }
+        if(wink>.29){
+          const h=ramp(wink,.29,.74);
+          c.globalAlpha=ramp(wink,.28,.53);c.lineCap='round';
+          const p=new Path2D();p.moveTo(-30,12-7*squint);
+          p.bezierCurveTo(-14,11-34*h+38*squint,14,11-34*h+38*squint,31,11-6*squint);
+          line(p,null,"#41160e",9+3*h);
+        }
+        c.restore();glint(-37,-49,bright*.92);
+        c.restore();
+        for(const side of [-1,1]) {
+          const raised=(side*gx)*.64+concern*8+(1-wink)*5;
+          c.save();c.translate(449+side*91,455-raised-6*offset+15*squint);
+          c.scale(side,1);c.rotate(.1-.57*concern+.35*squint);
+          line("M-29 9 Q-24 -10 -7 -11 Q25 -12 36 28 Q37 37 31 30 Q1 1 -21 13 Q-27 15 -29 9",grad(0,-9,0,27,["#421419","#79311d","#451411"]),"#552118",1.5);
+          c.restore();
+        }
+        // La claror queda ancorada al rombe de la pell i a les cantoneres.
+        const gleam=ramp(t,8.63,9.05)*(.79+.2*sin(2.98*t));
+        glint(445,749,.71*bright+gleam);
+        if(gleam>.01){
+          for(const s of [-1,1]){
+            const θ=hinge(t,s);
+            const x=450+(52+325*cos(θ))*s;
+            const y=408-160*sin(θ);
+            const flash=.5+.5*cos(t*2.68+1.69*s);
+            soft(x,y,81,84,"#ffd96688");
+            glint(x,y,gleam*(.66+.72*flash));
+          }
+        }
+      }
+      function paint(t) {
+        c.setTransform(layer.width/1125,0,0,layer.height/1150,layer.width*200/1125,layer.height*50/1150);
+        c.clearRect(-200,-50,1125,1150);c.lineJoin="round";c.lineCap="round";
+        const rest=ramp(t,10.7,11.11);
+        const bend=curve(t,spine)+.012*rest*sin(2.15*t);
+        const hop=curve(t,hops);
+        const a=curve(t,rolls)*PI/180+.012*rest*sin(1.45*t);
+        const dx=curve(t,[0,0,1.24,-21,1.83,1,2.3,-25,2.89,-8,3.48,-92,4.31,-31,4.98,-57,5.7,-105,6.27,-35,6.8,-22,7.63,-47,8.14,-18,8.32,-83,8.75,-31,9.38,-12,10.26,0]);
+        const airy=hold(t,3.04,3.37,5.94,6.28);
+        const sx=1-.19*(bend-1)+.03*airy;
+        const fl=hinge(t,-1),fr=hinge(t,1);
+        // Quan un cantó baixa primer, és aquest cantó que suporta el llibre.
+        const support=max(0, -211*sin(fl)-395*sin(a)-16, -211*sin(fr)+395*sin(a)-16);
+        const baseY=904-hop-support*(1-clamp(hop/54));
+        c.save();c.globalAlpha=1-clamp(hop/395);
+        soft(441+dx*.73,904,395-155*clamp(hop/240),38,"#441035e8");
+        soft(455+dx*.86,907,224,18,"#4513349f");
+        c.restore();
+        c.save();c.translate(450+dx,baseY);c.rotate(a);c.scale(sx,bend);c.translate(-450,-904);
+        cover(-1,fl);cover(1,fr);
+        const paperKick=.32*rise(t,6.18,6.43,6.78)+.16*rise(t,8.27,8.55,8.88);
+        const curious=curve(t,[0,0,.52,.04,.84,.5,1.08,.25,1.37,.94,1.62,.62,1.82,1.22,2.27,0]);
+        const snag=curve(t,[0,0,6.18,0,6.51,1.06,6.79,.97,7.04,1,
+          7.18,.98,7.46,.77,7.62,.8,7.76,1.02,8.11,1.04,8.40,0,8.52,.06,8.78,0]);
+        const wake=rest*.032*(1+sin(t*2.7));
+        const folds=[];
+        for(const s of [-1,1]){
+          const fan=paperKick+wake+rest*.32*rise((t-10.6+1.34*s+16)%8,2.3,2.81,3.65)+(s>0?curious:0)+.11*rise(t,9.14,9.42,9.63);
+          for(let j=0;j<3;j++){
+            const over=s===1&&j===2&&snag>.025;
+            if(over)folds.push([s,j,fan,snag]);
+            else sheet(t,s,j,fan,0);
+          }
+        }
+        c.drawImage(skin,397,322,106,600,397,322,106,600);
+        face(t);
+        for(const f of folds)sheet(t,...f);
+        c.restore();
+      }
+      const started=performance.now();
+      let frame=0,last=-100;
+      function tick(now) {
+        if (!state.reading || !root.isConnected || screen !== "p3" || quiet.matches) {
+          endFlight();
+          return;
+        }
+        const ms=max(0,now-started);
+        if(base.complete && base.naturalWidth===900 && ms-last>=(ms<11050?14:45)){
+          if(!ready)prepare();
+          paint(ms/1000);last=ms;
+          if(!layer.parentNode){bookWrap.appendChild(layer);bookWrap.classList.add("tm-flying")}
+        } else if(!ready && ms>1700){endFlight();return}
+        frame=requestAnimationFrame(tick);
+      }
+      stopFlight=()=>{cancelAnimationFrame(frame);layer.remove()};
+      frame=requestAnimationFrame(tick);
+    }
+
+    function stopReading() {
+      clearTimeout(state.expressionTimer);
+      state.reading = false;
+      endFlight();
+      screenP3.classList.remove("tm-reading");
+      next.hidden = true;
+    }
+
+    function nextRound() {
+      if (!state.reading || screen !== "p3") return;
+      if (state.indexActual >= ROUNDS_PER_GAME) {
+        stopReading();
+        showP5();
+      } else {
+        beginRound();
+      }
     }
 
     function showP5() {
@@ -808,7 +1219,8 @@
       });
 
       hud.querySelector(".tm-back-p2").addEventListener("click", () => {
-        savePartidaSnapshot();
+        if (!state.inputLocked) savePartidaSnapshot();
+        else if (state.indexActual >= ROUNDS_PER_GAME) hideP5Ui();
         setScreen("p2");
         clearIdleTimer();
       });
@@ -924,8 +1336,19 @@
     const p5Title = p5Bar.querySelector(".tm-p5-label");
     const p5Stars = p5Bar.querySelector(".tm-p5-stars");
 
+    // Els controls són fora del dibuix animat. No es desplacen amb el llibre.
+    const next = document.createElement("button");
+    next.type = "button";
+    next.className = "tm-next";
+    next.innerHTML = '<span></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h15m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const nextLabel = next.querySelector("span");
+    next.addEventListener("click", nextRound);
+    screenP3.appendChild(next);
+    // Preparar l'expressió alegre abans del primer encert.
+    const happy = new Image();
+    happy.src = resolveAsset(BOOK_SRC.content);
     global.addEventListener("beforeunload", () => {
-      if (state.nivell != null && screen === "p3") {
+      if (root.isConnected && state.nivell != null && screen === "p3" && !state.inputLocked) {
         state.persist.partida = {
           nivellActiu: state.nivell,
           rondaIds: state.rondaIds.slice(),

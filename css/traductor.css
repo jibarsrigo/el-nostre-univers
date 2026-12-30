@@ -1126,3 +1126,82 @@
 #app .f2-scene--traductor.univers-vidre-prep > .f2-window--traductor > .f2-illustrated--traductor {
   display: contents;
 }
+
+/* Lectura al seu ritme. Les coordenades segueixen l'atril del fons en mode cover. */
+.tm-p3 { container-type: size; }
+.tm-p3 .tm-book-anchor {
+  --page-w: min(26cqw, 52cqh);
+  left: clamp(18cqw, 50cqw - max(25.83cqw, 45.92cqh), 24.2cqw);
+  top: calc(50cqh + max(3.5cqw, 6.22cqh));
+  width: var(--page-w);
+  transform: translate(-50%, -82.36%);
+}
+.tm-p3 .tm-book-wrap { aspect-ratio: 9 / 11; }
+.tm-p3 .tm-book-wrap.is-content { animation: none; transition: none; }
+.tm-p3 .tm-book-wrap.is-content .tm-book-glow { animation: none; opacity: .36; }
+.tm-p3 .tm-next[hidden] { display: none; }
+.tm-p3 .tm-next {
+  position: absolute;
+  touch-action: manipulation;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.tm-p3 .tm-next {
+  background: linear-gradient(#674078,#3d1d54 70%,#301742);
+  color: #fff0bd;
+  border: 2px solid #f6c773;
+  box-shadow: 0 3px 0 #5e2b25, inset 0 1px 3px #fff3d53b, 0 4px 10px #2a112675;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 99px;
+}
+.tm-p3 .tm-next {
+  left: 81%;
+  bottom: max(10px, min(5.4cqh, 32px));
+  transform: translateX(-50%);
+  gap: .6em;
+  font: 800 clamp(16px,1.65cqw,21px)/1 system-ui, sans-serif;
+  letter-spacing: .045em;
+  min-height: clamp(48px,7.3cqh,60px);
+  padding: 0 1.2em;
+  z-index: 10;
+}
+.tm-next svg { width: 1.3em; }
+.tm-p3 .tm-next:hover { filter: brightness(1.13); }
+.tm-p3 .tm-next:active { filter: brightness(1.28); }
+.tm-p3 .tm-next:focus-visible {
+  outline: 3px solid white; outline-offset: 2px;
+}
+.tm-p3.tm-reading :is(.tm-origen,.tm-tile) { cursor: default; }
+.tm-reading .tm-tile:disabled { opacity: 1; color: var(--tm-ink); -webkit-text-fill-color: currentColor; }
+.tm-reading .tm-tile:disabled:not(.tm-matched) { opacity: .61; }
+.tm-reading .tm-matched { filter: drop-shadow(0 0 .32rem #fff5a5); }
+.tm-reading .tm-matched::after {
+  content: "✓";
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: -9px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #2b6252;
+  color: white;
+  border: 2px solid #ffe3a1;
+  font: 900 22px/1 system-ui, sans-serif;
+  box-shadow: 0 2px 5px #391f4399;
+}
+/* Només es retira el retrat quan el primer fotograma ja està pintat. */
+.tm-book-wrap .tm-flight {
+  position: absolute;
+  left: -22.222222%;
+  top: -4.5454545%;
+  width: 125%;
+  height: 104.5454545%;
+  pointer-events: none;
+  will-change: transform;
+}
+.tm-p3 .tm-book-wrap.tm-flying :is(.tm-book-img,.tm-book-glow) { opacity: 0; }
