@@ -1,13 +1,12 @@
-import {cataleg} from './cataleg.js';
+import {cataleg} from './cataleg.js?v=prestatges03';
 
 const id = name => document.getElementById(name);
 const app = id('app'), espera = id('espera');
 const model = name => id(name).content.cloneNode(true);
-const marc = 'art/frame.webp', tapes = 'art/portades.webp';
+const marc = 'art/frame.webp';
 const imatges = new Map();
 let actual = null, pendent = null, ajusta = null, darrer = '';
 const cssURL = src => 'url("' + src + '")';
-document.documentElement.style.setProperty('--portades', cssURL(tapes));
 
 function imatge(src, baixa=false) {
  if (!imatges.has(src)) {
@@ -24,9 +23,9 @@ function art({llibre,n}) {
  return n<=3 ? 'art/'+cataleg[llibre].inici+'.webp' : llibre+'/'+String(n).padStart(2,'0')+'.webp';
 }
 function recursos(p) {
- const comuns = [tapes,...Object.values(cataleg).map(l=>l.base),'art/sala.webp'];
+ const comuns = [...Object.values(cataleg).map(l=>l.base),...Array.from(id('prestatge').content.querySelectorAll('img[src]'),img=>img.getAttribute('src'))];
  if (!p.llibre) return comuns;
- if (!p.n) return [tapes,cataleg[p.llibre].base,'../imagenes/biblioteca.webp'];
+ if (!p.n) return [cataleg[p.llibre].base,'../imagenes/biblioteca.webp'];
  return [marc,art(p)];
 }
 const carregades = new Map();
@@ -63,15 +62,15 @@ function surt(desti='llegim') {
  document.dispatchEvent(new CustomEvent('tanca-minuscules',{detail:desti}));
 }
 function prestatge() {
- const vista = model('prestatge'), sala = vista.getElementById('sala');
+ const vista = model('prestatge'), volums = vista.querySelector('.volums');
  for (const [key,fitxa] of Object.entries(cataleg)) {
   const boto = document.createElement('button'), img = new Image();
   boto.type='button'; boto.className='volum'; boto.id=key;
   boto.setAttribute('aria-label',fitxa.titol);
   img.src=fitxa.base;img.alt='';img.draggable=false;
-  boto.append(img,model(key+'0'));
+  boto.append(img);
   boto.onclick=()=>anar({llibre:key,n:0});
-  sala.append(boto);
+  volums.append(boto);
  }
  app.replaceChildren(vista);
  const pla=id('pla');
@@ -96,19 +95,24 @@ function llegir(p) {
  darrer=llibre;
  const img=app.querySelector('.conte-stage img'),pare=img.parentElement;
  img.alt=fitxa.descripcions[n]; img.src=n?marc:fitxa.base;
- if (!n) pare.setAttribute('aria-label','Obrir '+fitxa.titol);
- const pla=document.createElement('div');
- pla.className='planxa '+(n?'interior':'coberta');
- if (n) pla.style.setProperty('--'+(n<=3?fitxa.inici:'art'+n),cssURL(art(p)));
- pla.append(model(llibre+n));pare.append(pla);
- ajusta=()=>{
-  if (!img.isConnected||!img.naturalWidth||!img.width) return;
-  const r=img.getBoundingClientRect();
-  pla.style.transform='scale('+(r.width/(n?1200:600))+','+(r.height/(n?800:625))+') translate(-50%,-50%)';
+ if (!n) {
+  pare.setAttribute('aria-label','Obrir '+fitxa.titol);
   pare.classList.add('muntat');
- };
- img.addEventListener('load',ajusta,{once:true});
- ajusta();
+  ajusta=null;
+ } else {
+  const pla=document.createElement('div');
+  pla.className='planxa interior';
+  pla.style.setProperty('--'+(n<=3?fitxa.inici:'art'+n),cssURL(art(p)));
+  pla.append(model(llibre+n));pare.append(pla);
+  ajusta=()=>{
+   if (!img.isConnected||!img.naturalWidth||!img.width) return;
+   const r=img.getBoundingClientRect();
+   pla.style.transform='scale('+(r.width/1200)+','+(r.height/800)+') translate(-50%,-50%)';
+   pare.classList.add('muntat');
+  };
+  img.addEventListener('load',ajusta,{once:true});
+  ajusta();
+ }
  const enrere=actual?.llibre===llibre&&actual.n>n&&n>1;
  focus(!n?pare:app.querySelector('[data-action="contes-'+(last?'close':enrere?'prev':'next')+'"]'));
 }
@@ -159,6 +163,7 @@ app.addEventListener('click',e=>{
  if (!b||b.disabled) return;
  switch (b.dataset.action) {
   case 'home':surt('inici');break;
+  case 'contes-library':surt('sala');break;
   case 'torna':case 'contes-shelf':case 'contes-close':torna();break;
   case 'contes-open':anar({llibre:actual.llibre,n:1});break;
   case 'contes-prev':passa(-1);break;
