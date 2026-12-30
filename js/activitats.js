@@ -59,12 +59,23 @@ function activitatCompleta(id,detail){
   const memKey=`${id}:${sessionId}`;
   if(memCompleted.has(memKey))return false;
 
+  // No consumim la sessió ni donam recompenses mentre la missió estigui pendent.
+  const missio=detail.mode==='missio'&&detail.missioId;
+  if(missio){
+    const r=typeof gaDesaMissio==='function'&&typeof f2!=='undefined'&&f2.granMissio?gaDesaMissio(id,detail):
+      typeof missioActivitatCompleta==='function'&&missioActivitatCompleta(detail.missioId,id,detail);
+    if(!r?.ok)return false;
+  }
   const store=activitatsLoadSessions();
   const prev=store[id]?.completedSessionIds;
   if(Array.isArray(prev)&&prev.includes(sessionId))return false;
 
   memCompleted.add(memKey);
-  const bucket=store[id]||{completedSessionIds:[]};
+  const legacy=activitatsLegacyKey(id);
+  const marca=legacy&&typeof remember==='function'&&activitatsRecordLegacy(id,detail);
+  // La missió ja conté l'identificador. La marca té prioritat sobre l'índex auxiliar.
+  if(missio&&marca)remember(legacy);
+  const bucket=store[id]&&typeof store[id]==='object'?store[id]:{completedSessionIds:[]};
   const ids=Array.isArray(bucket.completedSessionIds)?bucket.completedSessionIds:[];
   if(!ids.includes(sessionId)){
     bucket.completedSessionIds=activitatsTrimIds([...ids,sessionId]);
@@ -72,9 +83,7 @@ function activitatCompleta(id,detail){
     activitatsSaveSessions(store);
   }
 
-  const legacy=activitatsLegacyKey(id);
-  if(legacy&&typeof remember==='function'&&activitatsRecordLegacy(id,detail))remember(legacy);
-  if(detail?.mode==='missio'&&detail?.missioId&&typeof missioActivitatCompleta==='function')missioActivitatCompleta(detail.missioId,id,detail);
+  if(!missio&&marca)remember(legacy);
   return true;
 }
 

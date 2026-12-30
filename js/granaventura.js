@@ -141,19 +141,19 @@ function granAventuraBloc(){
   const p=typeof progresLoad==='function'?progresLoad():{};
   return granAventuraCoerceBloc(p.granAventura)
 }
-function granAventuraSaveBloc(bloc){
-  if(typeof progresLoad!=='function'||typeof progresSave!=='function')return false;
-  const p=progresLoad();
-  p.granAventura=granAventuraCoerceBloc(bloc);
-  return progresSave(p)
+function granAventuraEdicio(){
+  const ed=progresObreEdicio();
+  if(!ed||!granAventuraCatalegCobreix(ed.p))return null;
+  const bloc=ed.p.granAventura??={};
+  for(const [k,v] of Object.entries(granAventuraEmptyBloc()))bloc[k]??=v;
+  return ed;
 }
 function granAventuraRegistreMissioId(instanciaId,lap){return`${granAventuraNormalizeId(instanciaId)}~L${lap}`}
-function granAventuraMissioInstancia(instanciaId){
+function granAventuraMissioInstancia(instanciaId,bloc=granAventuraBloc()){
   const hit=granAventuraInstanciaSlot(instanciaId);
   if(!hit||!hit.slot?.plantillaMissioId)return null;
   const def=typeof missionsById==='function'?missionsById(hit.slot.plantillaMissioId):null;
   if(!def)return null;
-  const bloc=granAventuraBloc();
   const regId=granAventuraRegistreMissioId(instanciaId,bloc.lap);
   return{registreId:regId,def,plantillaId:hit.slot.plantillaMissioId,instanciaId:granAventuraNormalizeId(instanciaId),aventuraId:hit.aventura.id,slotIndex:hit.slotIndex,emissorId:hit.slot.emissorId||null}
 }
@@ -181,18 +181,23 @@ function granAventuraTotesCompletadesLap(lap,blocOpt){
   const avents=bloc.aventures||{};
   return dies.every(av=>((avents[granAventuraClau(av.id,lap)]||{}).estat==='completada'))
 }
-function granAventuraInicia(aventuraId){
+function granAventuraInicia(aventuraId,ed=granAventuraEdicio()){
   const avId=granAventuraNormalizeId(aventuraId);
-  const av=granAventuraById(avId);
-  if(!av)return{ok:false,reason:'aventura'};
-  const bloc=granAventuraBloc();
-  if(bloc.aventuraActiva&&bloc.aventuraActiva!==avId){const actClau=granAventuraClau(bloc.aventuraActiva,bloc.lap);const act=granAventuraAventuraEstat(actClau);if(act.estat==='en_curs')return{ok:false,reason:'altra_activa',aventuraId:bloc.aventuraActiva}}
+  if(!granAventuraById(avId))return {ok:false,reason:'aventura'};
+  if(!ed)return {ok:false,reason:'lectura'};
+  const bloc=ed.p.granAventura;
+  if(bloc.aventuraActiva&&bloc.aventuraActiva!==avId){
+    const act=bloc.aventures[granAventuraClau(bloc.aventuraActiva,bloc.lap)];
+    if(act?.estat==='en_curs')return {ok:false,reason:'altra_activa',aventuraId:bloc.aventuraActiva};
+  }
   const clau=granAventuraClau(avId,bloc.lap);
-  const cur=granAventuraAventuraEstat(clau);
-  if(cur.estat==='completada')return{ok:false,reason:'ja_completada'};
+  const cur=bloc.aventures[clau];
+  if(cur?.estat==='completada')return {ok:false,reason:'ja_completada'};
   bloc.aventuraActiva=avId;
-  bloc.aventures[clau]={...cur,estat:'en_curs',slots:cur.slots.slice(0,3)};
-  return granAventuraSaveBloc(bloc)?{ok:true,clau,lap:bloc.lap}:{ok:false,reason:'escriptura'}
+  bloc.aventures[clau]={completadaAt:0,recompensaClaimed:false,...cur,estat:'en_curs',
+    slots:[0,1,2].map(i=>!!cur?.slots?.[i])};
+  const desat=progresDesaEdicio(ed);
+  return desat.ok?{ok:true,clau,lap:bloc.lap,aventuraId:avId}:desat;
 }
 function granAventuraIniciaPropera(){
   const bloc=granAventuraBloc();
@@ -202,12 +207,14 @@ function granAventuraIniciaPropera(){
   return granAventuraInicia(id)
 }
 function granAventuraNovaLap(){
-  const bloc=granAventuraBloc();
-  bloc.lap=Math.max(1,Math.floor(Number(bloc.lap))||1)+1;
+  const ed=granAventuraEdicio();
+  if(!ed)return {ok:false,reason:'lectura'};
+  const bloc=ed.p.granAventura;
+  bloc.lap++;
   bloc.aventuraActiva=null;
-  if(!granAventuraSaveBloc(bloc))return{ok:false,reason:'escriptura'};
-  const seg=granAventuraIniciaPropera();
-  return seg?.ok?{ok:true,lap:granAventuraBloc().lap,...seg}:{ok:false,reason:seg?.reason||'inici'}
+  const seg=granAventuraDies().find(av=>granAventuraDiaPreparat(av)&&
+    bloc.aventures[granAventuraClau(av.id,bloc.lap)]?.estat!=='completada');
+  return seg?granAventuraInicia(seg.id,ed):{ok:false,reason:'sense_aventures'};
 }
 function granAventuraReprendre(){
   const bloc=granAventuraBloc();
@@ -218,51 +225,40 @@ function granAventuraReprendre(){
   if(e.estat!=='en_curs')return granAventuraInicia(bloc.aventuraActiva);
   return{ok:true,aventuraId:bloc.aventuraActiva,clau,lap:bloc.lap,reprendre:true}
 }
-function granAventuraPotIniciarInstancia(instanciaId){
-  const meta=granAventuraMissioInstancia(instanciaId);
-  if(!meta)return{ok:false,reason:'instancia'};
-  const bloc=granAventuraBloc();
-  if(bloc.aventuraActiva!==meta.aventuraId)return{ok:false,reason:'aventura_inactiva'};
+function granAventuraPotIniciarInstancia(instanciaId,bloc=granAventuraBloc()){
+  const meta=granAventuraMissioInstancia(instanciaId,bloc);
+  if(!meta)return {ok:false,reason:'instancia'};
+  if(bloc.aventuraActiva!==meta.aventuraId)return {ok:false,reason:'aventura_inactiva'};
   const clau=granAventuraClau(meta.aventuraId,bloc.lap);
-  const st=granAventuraAventuraEstat(clau);
-  if(st.estat!=='en_curs')return{ok:false,reason:'aventura_estat'};
-  if(st.slots[meta.slotIndex])return{ok:false,reason:'slot_fet'};
-  return{ok:true,meta,clau}
+  const st=bloc.aventures?.[clau];
+  if(st?.estat!=='en_curs'||st.slots?.length!==3)return {ok:false,reason:'aventura_estat'};
+  if(st.slots[meta.slotIndex])return {ok:false,reason:'slot_fet'};
+  return {ok:true,meta,clau};
 }
-function granAventuraMarcaSlotFet(instanciaId){
-  const meta=granAventuraMissioInstancia(instanciaId);
-  if(!meta)return{ok:false,reason:'instancia'};
-  const bloc=granAventuraBloc();
+// Preparam el sobre dins la mateixa edició que la missió. Aquí no escrivim res.
+function granAventuraMarcaSlotFet(bloc,meta,ts){
   const clau=granAventuraClau(meta.aventuraId,bloc.lap);
-  const st=granAventuraAventuraEstat(clau);
-  if(st.slots[meta.slotIndex])return{ok:true,jaMarcada:true,clau};
-  const slots=st.slots.slice(0,3);
-  slots[meta.slotIndex]=true;
-  const completada=slots.every(Boolean);
-  bloc.aventures[clau]={...st,slots,estat:completada?'completada':st.estat==='pendent'?'en_curs':st.estat,completadaAt:completada?Date.now():st.completadaAt||0};
-  if(completada){
+  const st=bloc.aventures[clau];
+  st.slots[meta.slotIndex]=true;
+  if(st.slots.every(Boolean)){
+    st.estat='completada';
+    st.completadaAt=ts;
     bloc.aventuraActiva=null;
-    // Keep the final celebration until the player chooses a new journey.
   }
-  return granAventuraSaveBloc(bloc)?{ok:true,completada,clau,lap:bloc.lap}:{ok:false,reason:'escriptura'}
-}
-function granAventuraOnMissioCompletada(registreId){
-  const raw=String(registreId||'');
-  const instanciaId=raw.includes('~L')?raw.split('~L')[0]:'';
-  if(!instanciaId)return{ok:false,reason:'id'};
-  return granAventuraMarcaSlotFet(instanciaId)
 }
 function granAventuraReclamaInventem(aventuraId,lap){
   const avId=granAventuraNormalizeId(aventuraId);
   const av=granAventuraById(avId);
   if(!av||!av.recompensaInventemId)return{ok:false,reason:'sense_recompensa'};
+  const ed=granAventuraEdicio();
+  if(!ed)return {ok:false,reason:'lectura'};
+  const bloc=ed.p.granAventura;
   const clau=granAventuraClau(avId,lap);
-  const st=granAventuraAventuraEstat(clau);
-  if(st.estat!=='completada')return{ok:false,reason:'incompleta'};
-  const bloc=granAventuraBloc();
+  const st=bloc.aventures[clau];
+  if(st?.estat!=='completada')return{ok:false,reason:'incompleta'};
   const key=`${clau}`;
   if(bloc.recompensesInventem[key])return{ok:false,reason:'duplicat'};
   bloc.recompensesInventem[key]=av.recompensaInventemId;
   bloc.aventures[clau]={...st,recompensaClaimed:true};
-  return granAventuraSaveBloc(bloc)?{ok:true,id:av.recompensaInventemId}:{ok:false,reason:'escriptura'}
+  return progresDesaEdicio(ed).ok?{ok:true,id:av.recompensaInventemId}:{ok:false,reason:'escriptura'}
 }
