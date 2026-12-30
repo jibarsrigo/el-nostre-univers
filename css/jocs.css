@@ -681,3 +681,33 @@
  .puz01 .pz-model{height:17vh}
  .puz01 .pz-btn{min-height:44px}
 }
+
+/* Gran Aventura · Monstret. L'espai de joc exclou el títol i el retorn. */
+.f2-illustrated--monstre-lm > .mmpt-prod-host:has(.mmpt-hud-ga) {
+  container: ga-monstret / size;
+}
+@container ga-monstret (min-width: 0px) {
+  .mmpt-prod-host > .mmpt-stage-wrap {
+    width: min(100%, calc(100cqh * 16 / 9));
+    max-height: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .mmpt-stage .mmpt-btn-pista {
+    position: absolute;
+    min-width: 108px;
+    min-height: 44px;
+  }
+  .mmpt-hud--min { justify-content: center; opacity: 1; }
+  .mmpt-hud .mmpt-hud-ga { color: var(--mmpt-ink); }
+  .mmpt-stage .mmpt-demand-box {
+    padding: 0 2%;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .mmpt-demand-box:has(.mmpt-pista-text) { min-height: max(17%, 84px); }
+  .mmpt-demand-box p { line-height: 1.1; }
+  .mmpt-demand-box .mmpt-pista-text { margin-top: 3px; }
+  .mmpt-stage .mmpt-card--llegir { padding: 4px; }
+  .mmpt-card .mmpt-card-word--llegir { font-size: clamp(16px, 4.8cqh, 22px); }
+}
