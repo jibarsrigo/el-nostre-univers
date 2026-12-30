@@ -446,7 +446,7 @@ case'ombres-play-level-3':ombresStartLevel(3);render();return;
 case'reset-jocs-ombres':resetOmbres();render();return;
 case'jocs-lupa-ombres':resetOmbres();ensureOmbres(()=>go('jocsOmbres'));return;
 case'jocs-lupa-diferencies':ensureDiferencies(()=>{difPrepareFreeSession();resetDiferencies();go('jocsDiferencies')});return;
-case'jocs-lupa-detectiu':if(typeof resetDetectiu==='function')resetDetectiu();if(typeof ensureDetectiu==='function')ensureDetectiu(()=>go('jocsDetectiu'));else go('jocsDetectiu');return;
+case'jocs-lupa-detectiu':if(typeof pdEnterFromLupa==='function')pdEnterFromLupa();else go('jocsDetectiu');return;
 case'pd-back-lupa':if(typeof pdLeaveScene==='function')pdLeaveScene();else go('jocsLupa');return;
 case'pd-comencar':if(typeof pdComencar==='function')pdComencar();return;
 case'pd-pick-aventura-1':if(typeof pdPickAventura==='function')pdPickAventura('1');return;

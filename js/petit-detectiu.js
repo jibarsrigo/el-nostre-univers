@@ -229,32 +229,42 @@ function resetDetectiu() {
   jocs.detectiu.adventureId = null;
   jocs.detectiu.phase = 'prep';
 }
-function ensureDetectiu(cb) {
+// Cada petició pertany a una sola visita a la lupa. La descàrrega es pot compartir.
+let pdPendingEntry = null;
+function pdEnterFromLupa() {
+  if (state.place !== 'jocsLupa') return;
+  resetDetectiu();
+  const ticket = pdPendingEntry = {};
+  const live = () => pdPendingEntry === ticket && state.place === 'jocsLupa';
+  ensureDetectiu(() => {
+    if (!live()) return;
+    pdPendingEntry = null;
+    go('jocsDetectiu');
+  }, live);
+}
+function ensureDetectiu(cb, live = () => state.place === 'jocsDetectiu') {
   if (jocs.detectiu.data) {
     pdPreloadRossetPoses();
     cb();
     return;
   }
-  if (jocs.detectiu.load) {
-    jocs.detectiu.load.then(cb);
-    return;
-  }
-  jocs.detectiu.load = Promise.all([
-    fetch(DETECTIU_URL).then(r => r.json()),
-    fetch(DETECTIU_ASSETS_URL)
-      .then(r => r.json())
-      .catch(() => ({ global: {} }))
-  ])
-    .then(([casos, assets]) => {
+  if (!jocs.detectiu.load) {
+    jocs.detectiu.load = Promise.all([
+      fetch(DETECTIU_URL).then(r => r.json()),
+      fetch(DETECTIU_ASSETS_URL)
+        .then(r => r.json())
+        .catch(() => ({ global: {} }))
+    ]).then(([casos, assets]) => {
       jocs.detectiu.data = casos;
       jocs.detectiu.assets = assets;
       pdPreloadRossetPoses();
-      cb();
-    })
-    .catch(() => {
-      notify('NO PUC CARREGAR EL DETECTIU');
-      cb();
-    });
+    }).finally(() => { jocs.detectiu.load = null; });
+  }
+  jocs.detectiu.load.then(() => {
+    if (live()) cb();
+  }, () => {
+    if (live()) notify('NO PUC CARREGAR EL DETECTIU');
+  });
 }
 
 function pdSimbolHtml(id) {
@@ -668,7 +678,8 @@ function pdPickAnswer(id) {
   jocs.detectiu.wrongMsg = PD_WRONG_MSGS[Math.floor(Math.random() * PD_WRONG_MSGS.length)];
   jocs.detectiu.feedbackLock = true;
   render();
-  jocs.detectiu.feedbackTimer = setTimeout(() => {
+  const timer = jocs.detectiu.feedbackTimer = setTimeout(() => {
+    if (timer !== jocs.detectiu.feedbackTimer || state.place !== 'jocsDetectiu') return;
     jocs.detectiu.feedbackTimer = null;
     jocs.detectiu.feedback = null;
     jocs.detectiu.feedbackLock = false;
@@ -710,7 +721,117 @@ function jocsLupaDetectiuThumbHtml() {
 
 Object.assign(SCENES, { jocsDetectiu: jocsDetectiuScene });
 
+// D01. Estat visual local. La partida i els seus temporitzadors continuen al motor.
+let pdD01View = null;
+function pdD01Present(root) {
+  if (!root || pdD01View?.game !== jocs.detectiu.revealed) {
+    pdD01View?.stop();
+    pdD01View = null;
+  }
+  if (!root || pdD01View?.root === root) return;
+  if (!pdD01View) pdD01View = pdD01Start();
+  pdD01View.show(root);
+}
+
+function pdD01Start() {
+  const quiet = matchMedia('(prefers-reduced-motion: reduce)');
+  const seen = new Map();
+  const poses = new Map();
+  const feet = { portrait:901, investigant:792, idea:913, pensatiu:884, celebrant:897 };
+  // Les cinc imatges són quadrades. El suport depèn del costat visible amb object-fit: contain.
+  const align = new ResizeObserver(entries => {
+    for (const {target, contentRect} of entries) {
+      if (target !== current || !target.isConnected) continue;
+      const side = Math.min(contentRect.width, contentRect.height);
+      const dy = side * (901 - feet[target.dataset.pose]) / 1000;
+      target.style.objectPosition = 'center calc(100% + ' + dy + 'px)';
+    }
+  });
+  const origin = performance.now();
+  const view = { game:jocs.detectiu.revealed, root:null, show, stop };
+  let slot, wanted, current, idle;
+  const inFlight = new Set();
+
+  function still() {
+    idle?.cancel();
+    idle = null;
+    for (const a of inFlight) a.cancel();
+    inFlight.clear();
+  }
+  function stop() {
+    view.root = null;
+    quiet.removeEventListener('change', still);
+    still();
+    align.disconnect();
+    poses.clear();
+  }
+  function show(root) {
+    view.root = root;
+    const now = performance.now();
+    still();
+    for (const card of root.querySelectorAll('.pd-clue--revealed')) {
+      const id = card.dataset.pdClue;
+      if (!seen.has(id)) {
+        seen.set(id, now);
+        continue; // La primera vegada es conserva el gest CSS de 420 ms.
+      }
+      card.style.animation = 'none';
+      const age = now - seen.get(id);
+      if (age < 420 && !quiet.matches) {
+        // Un altre toc ha reconstruït la carta. Només queda el tram pendent.
+        const a = card.animate([
+          { transform:'scale(.93)', easing:'ease' },
+          { transform:'scale(1.04)', offset:.55, easing:'ease' },
+          { transform:'scale(1)' }
+        ], {duration:420, delay:-age});
+        inFlight.add(a);
+        a.onfinish = () => inFlight.delete(a);
+      }
+    }
+    slot = root.querySelector('img.pd-rosset-portrait');
+    wanted = pdRossetPoseKey(pdCasoActual()).replace('rosset-detectiu-', '');
+    if (!slot || !Object.hasOwn(feet, wanted)) return;
+    present();
+  }
+  function present() {
+    if (!view.root?.isConnected || !slot?.isConnected) return;
+    const next = poses.get(wanted) || current || poses.get('portrait') || poses.get('investigant');
+    if (!next || next === slot) return;
+    idle?.cancel();
+    align.disconnect();
+    slot.replaceWith(next);
+    align.observe(next);
+    current = slot = next;
+    if (!quiet.matches && ['portrait','investigant'].includes(next.dataset.pose)) {
+      idle = next.animate([{transform:'rotate(0deg)'}, {transform:'rotate(-.85deg)'}, {transform:'rotate(0deg)'}],
+        { duration:4200, iterations:Infinity, easing:'ease-in-out', delay:-((performance.now()-origin)%4200) });
+    }
+  }
+  function prepare(key) {
+    const src = pdAssetPath('rosset-detectiu-' + key, '');
+    if (!src) return;
+    const image = new Image();
+    image.src = src;
+    image.decode().then(() => {
+      if (!view.root?.isConnected) return;
+      image.className = 'pd-rosset-portrait';
+      image.alt = '';
+      image.draggable = false;
+      image.dataset.pose = key;
+      image.style.transformOrigin = '50% 90.1%';
+      poses.set(key, image);
+      present();
+    }).catch(() => { /* Fins que hi hagi una altra postura, mantenir la visible. */ });
+  }
+  quiet.addEventListener('change', still);
+  for (const key of Object.keys(feet)) prepare(key);
+  return view;
+}
+
 function pdBind() {
+  if (state.place !== 'jocsLupa') pdPendingEntry = null;
+  if (state.place !== 'jocsDetectiu' && jocs.detectiu.feedbackTimer) pdClearState();
+  pdD01Present(app.querySelector('[data-pd-case="D01"]'));
   app.querySelectorAll('[data-pd-clue]').forEach(el => {
     if (el.dataset.pdBound) return;
     el.dataset.pdBound = '1';
