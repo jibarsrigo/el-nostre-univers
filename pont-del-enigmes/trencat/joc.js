@@ -11,10 +11,14 @@ const key='nostre-pont-trencat-v1', soundBank={}, icon=t=>'<svg aria-hidden="tru
 function image(id,cl=''){return '<img class="'+cl+'" alt="" draggable="false" src="'+PACK[id]+'">'}
 let db={roads:routes.map((_,i)=>roadDoc(i)),stories:chapters.slice(0,WORK).map((_,i)=>fresh(i)),bench:fresh(WORK),shelf:[],won:[],learned:[],sound:true,last:0},persistent=true;
 let histories=chapters.map(()=>[]),passed={},running=false,hintNum=0,lastCause=null,lastTime=0,fromMap=false;
+let savedRaw,unconfirmed,saveIssue='',pendingSave=false;
 const targets={cart:'EN TINET',boat:'NA MELI',ducks:'ELS ANEGUETS'}, pics={cart:'carro',boat:'barca',ducks:'06-petit'};
 try{
- let own=localStorage.getItem(key),z=JSON.parse(own);
+ const own=localStorage.getItem(key),z=JSON.parse(own);
+ if(own!==null&&(!z||typeof z!=='object'||Array.isArray(z)))throw Error('DADES NO VÀLIDES');
  if(z){
+  if(['roads','stories','shelf','learned','won'].some(k=>z[k]!=null&&!Array.isArray(z[k])))throw Error('DADES NO VÀLIDES');
+  db={...z,...db};
   const good=(d,i)=>valid(d)&&d.id===i&&d.lesson===undefined;
   db.stories=db.stories.map((d,i)=>good(z.stories?.[i],i)?z.stories[i]:d);
   if(good(z.bench,WORK))db.bench=z.bench;
@@ -26,16 +30,60 @@ try{
   db.learned=Array.isArray(z.learned)?[...new Set(z.learned.filter(i=>Number.isInteger(i)&&i>=0&&i<lessons.length))]:[];
   if(Number.isInteger(z.last)&&z.last>=0&&z.last<WORK)db.last=z.last
  }
+ savedRaw=own;
 }catch{persistent=false}
 if(desDelPont){
  db.sound=entrada.get('so')!=='0';
  $('tornarPont').hidden=false;
  $('tornarPont').onclick=tornaAlPont
 }
-function saveState(){
+function saveState(changes){
  if(running&&lesson<0&&!voyage){if(free)db.bench=copy(m);else db.stories[m.id]=copy(m)}
- try{localStorage.setItem(key,JSON.stringify(db));persistent=true}catch{persistent=false}
+ persistent=false;
+ saveIssue='NO HEM POGUT DESAR EL PROGRÉS.';
+ try{
+  if(savedRaw===undefined){saveIssue='NO HEM POGUT LLEGIR LA PARTIDA.';return false}
+  const raw=localStorage.getItem(key);
+  if(raw===unconfirmed){savedRaw=raw;unconfirmed=undefined}
+  if(raw!==savedRaw){saveIssue='LA PARTIDA HA CANVIAT. DEMANA AJUDA A UN ADULT.';return false}
+  const next=JSON.stringify(changes?{...db,...changes}:db);
+  if(raw!==next){
+   localStorage.setItem(key,next);
+   unconfirmed=next;
+   saveIssue='NO HEM POGUT COMPROVAR EL DESAMENT.';
+   if(localStorage.getItem(key)!==next)return false;
+   savedRaw=next;unconfirmed=undefined;
+  }
+  persistent=true;return true
+ }catch(e){
+  if(e.name==='QuotaExceededError')saveIssue='NO S’HA DESAT EL PROGRÉS. FALTA ESPAI. DEMANA AJUDA A UN ADULT.';
+  return false
+ }
 }
+// No mostram la marca ni canviam de tram fins que es pot rellegir el progrés.
+function saveProgress(changes,resume){
+ if(saveState(changes)){resume();return}
+ pendingSave=true;
+ function warning(){
+  dialog(saveIssue,'DEIXA AQUESTA PANTALLA OBERTA PER TORNAR-HO A PROVAR.',
+   '<div class="line"><button id="retrySave" class="gold">TORNA-HO A PROVAR</button><button id="leaveSave" class="purple">SORTIR</button></div>');
+  box.querySelector('.close').remove();
+  $('retrySave').onclick=()=>{
+   if(!saveState(changes)){warning();return}
+   pendingSave=false;closeBox();resume()
+  };
+  $('leaveSave').onclick=()=>{
+   dialog('VOLS SORTIR SENSE TORNAR-HO A PROVAR?','POT SER QUE HAGIS DE REPETIR AQUESTA PART.',
+    '<div class="line"><button id="cancelLeave" class="gold">TORNAR</button><button id="confirmLeave" class="purple">SÍ, SORTIR</button></div>');
+   box.querySelector('.close').remove();
+   $('cancelLeave').onclick=warning;
+   // Tornam a llegir el que hi ha desat, sense escriure la partida descartada.
+   $('confirmLeave').onclick=()=>{pendingSave=false;location.reload()}
+  }
+ }
+ warning()
+}
+window.addEventListener('beforeunload',e=>{if(pendingSave){e.preventDefault();e.returnValue=true}});
 function quiet(){
  for(let a of Object.values(soundBank)){a.pause();if(!a.loop)a.currentTime=0}
 }
@@ -158,7 +206,7 @@ function home(){
  $('map').hidden=true;$('game').hidden=true;$('cover').hidden=false;
  $('adventure').querySelector('use').setAttribute('href',db.won.length===WORK?'#i-tick':'#i-run')
 }
-function goBack(){if(voyage){mapView();return}if(free&&!fromMap)home();else mapView(lesson>=0)}
+function goBack(){if(voyage){saveProgress(null,()=>mapView());return}if(free&&!fromMap)home();else mapView(lesson>=0)}
 function cargo(){
  if(trial||!running||!chapter(m).loadable)return;
  let z=copy(m);z.nuts=(z.nuts+1)%4;let msg=['EL CARRETÓ ÉS BUIT. COM ANIRÀ?','HI HA UNA AVELLANA.','HI HA DUES AVELLANES.','TRES AVELLANES! DUIM EL BERENAR?'][z.nuts];
@@ -260,9 +308,12 @@ function finish(){
  const s=trial;s.playing=false;s.phase='end';s.problem=s.issues[0]||null;refresh();
  if(s.problem){message(explain(s.problem.type));return}
  if(fullSuccess()){
-  if(lesson>=0){if(!db.learned.includes(lesson))db.learned.push(lesson)}
-  else if(!db.won.includes(m.id))db.won.push(m.id);
-  saveState();message(chapter(m).final);celebrate();return
+  const field=lesson>=0?'learned':'won',id=lesson>=0?lesson:m.id;
+  const marks=db[field].includes(id)?db[field]:[...db[field],id];
+  saveProgress({[field]:marks},()=>{
+   db[field]=marks;message(chapter(m).final);celebrate()
+  });
+  return
  }
  if(free){message(s.order.length>1?'TOTHOM HA PASSAT! FEIM UN ALTRE PONT?':targets[s.who]+(s.who==='ducks'?' HAN PASSAT!':' HA PASSAT!'));return}
  if(m.id===2)message('EL CARRETÓ HA PASSAT! ARA FALTEN TRES AVELLANES.');
@@ -319,7 +370,7 @@ function loop(time){
 }
 const pop=$('pop'), box=$('box');
 function closeBox(){if(pop.open)pop.close()}
-pop.addEventListener('cancel',e=>{if(pop.classList.contains('victory'))e.preventDefault()});
+pop.addEventListener('cancel',e=>{if(pendingSave||pop.classList.contains('victory'))e.preventDefault()});
 function dialog(head,info,content,win=false){
  pop.classList.toggle('victory',win);
  drag=null;box.innerHTML='<button class="close circle" aria-label="Tanca">'+icon('close')+'</button><h2 id="popTitle">'+head+'</h2>'+(info?'<p>'+info+'</p>':'')+content;
