@@ -154,3 +154,35 @@ button.qcf-card:focus-visible{outline:3px solid #ffe08a;outline-offset:3px}
  #app .qcf-hub .jocs-lupa-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  #app .qcf-hub .jocs-lupa-card{width:100%;max-width:none}
 }
+
+/* Entremaliades. Dues cares de la mateixa fila, sense crear còpies. */
+.qcf-entremaliades .qcf-card{transition:none;transform-style:flat;perspective:none}
+.qcf-entremaliades .qcf-card.revealed .f2-card-inner,
+.qcf-entremaliades .qcf-card .f2-card-front{transform:none;transition:none;transform-style:flat}
+.qcf-entremaliades .f2-card-back,.qcf-in-flight .qcf-ui-wood{display:none}
+.qcf-in-flight .qcf-card:disabled{opacity:1;cursor:default}
+@media(prefers-reduced-motion:no-preference){
+ .qcf-in-flight .qcf-ui-hint{opacity:0}
+ .qcf-in-flight .qcf-mat{z-index:1}
+ .qcf-entremaliades [data-qcf-cami]{
+  --inici:calc(var(--passos)*(100% + var(--qcf-ref-gap)*100cqi/var(--qcf-ref-stage-w)));
+  --via:103%;
+  z-index:2;will-change:transform;animation:qcf-intercanvi 414ms linear both;
+ }
+ .qcf-entremaliades [data-qcf-cami="alt"]{--via:-103%;z-index:3}
+ .qcf-entremaliades .qcf-short{--via:67%}
+ .qcf-entremaliades .qcf-short[data-qcf-cami="alt"]{--via:-67%}
+ @keyframes qcf-intercanvi{
+   0%{transform:translate3d(var(--inici),0,0) scale(1) rotateY(4deg)}
+   8%{transform:translate3d(calc(var(--inici)*.999),calc(var(--via)*.19),0) scale(.968) rotateY(4deg)}
+  16%{transform:translate3d(calc(var(--inici)*.993),calc(var(--via)*.66),0) scale(.89) rotateY(4deg)}
+  22%{transform:translate3d(calc(var(--inici)*.97),calc(var(--via)*.93),0) scale(.815) rotateY(4deg)}
+  29%{transform:translate3d(calc(var(--inici)*.89),calc(var(--via)*.99),0) scale(.80) rotateY(4deg)}
+  50%{transform:translate3d(calc(var(--inici)*.5),var(--via),0) scale(.80) rotateY(4deg)}
+  71%{transform:translate3d(calc(var(--inici)*.11),calc(var(--via)*.99),0) scale(.80) rotateY(4deg)}
+  78%{transform:translate3d(calc(var(--inici)*.03),calc(var(--via)*.93),0) scale(.815) rotateY(4deg)}
+  84%{transform:translate3d(calc(var(--inici)*.007),calc(var(--via)*.66),0) scale(.89) rotateY(4deg)}
+  92%{transform:translate3d(calc(var(--inici)*.001),calc(var(--via)*.19),0) scale(.968) rotateY(4deg)}
+ 100%{transform:translate3d(0,0,0) scale(1) rotateY(4deg)}
+ }
+}
