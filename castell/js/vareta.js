@@ -226,6 +226,62 @@ function mount(host,id,already,bind){
   scatter(X,365,time-.13,tint,33,178,-183);
  }
  function summon(){
+  if(reduced.matches)return summonStatic();
+  // Cada joia arriba per un arc propi i queda darrere la vora de la bossa.
+  const bx=X-123,by=302,step=.43,hit=1.02;
+  let impact=0;
+  for(let j=0;j<3;j++){
+   const s=time-hit-j*step;
+   if(s>0&&s<.33)impact+=sin(s*24)*Math.exp(-10*s);
+  }
+  const squash=.092*impact,dy=82*squash;
+  glow(bx+15,by-20,160,gold,.4+.55*impact);
+  sprite('bag',bx,by+dy,260,0,1,1-squash);
+  for(let j=0;j<3;j++){
+   const t=time-j*step,dt=t-hit;
+   const col=['#f0aaff',blue,gold][j];
+   const sx=X+[106,226,155][j],sy=[98,195,311][j]+6*sin(age*2+j);
+   const ex=bx+[-6,25,55][j],ey=by-[37,46,35][j];
+   // Retrocés breu, acceleració i caiguda quasi vertical.
+   function pos(s){
+    const p=clamp((s-.13)/.89),q=p*p*(2-p),r=1-q;
+    const pull=ramp(s,.01,.13)*(1-ramp(s,.14,.24));
+    return [ex+(sx-ex)*r*r*(1+1.54*q)+16*pull,
+     sy*r+ey*q-4*[103,147,168][j]*q*r+10*pull];
+   }
+   if(t>0&&dt<.25){
+    for(let i=1;i<=12;i++){
+     const [a,b]=pos(t-i*.021),k=(1-i/13)*(1-ramp(dt,0,.17));
+     glow(a,b,13,col,.45*k);
+     spark(a,b+6*sin(i+age*7),4,col,k);
+    }
+   }
+   let [x,y]=pos(t);
+   const u=ramp(t,.16,.86),lean=[-.31,.03,.32][j];
+   if(dt>=0){
+    const lift=clamp(dt/.245);
+    y+=(by+82-ey)*squash-14*4*lift*(1-lift);
+   }
+   const angle=(1-u)*sin(age+j)*.25+u*(tau+lean)+.28*impact;
+   const width=76-35*ramp(t,.51,.5);
+   glow(x,y,65-32*u,col,.47-.19*u);
+   c.save();
+   if(t>.91){
+    // Contorn de la boca en les coordenades de la il·lustració (714 × 522).
+    const rim=v=>by+dy+(v-261)*(260/714)*(1-squash);
+    c.beginPath();c.moveTo(bx-110,0);c.lineTo(bx-110,rim(161));
+    c.lineTo(bx-27,rim(161));c.bezierCurveTo(bx-20,rim(197),bx+38,rim(233),bx+88,rim(185));
+    c.lineTo(bx+124,rim(175));c.lineTo(bx+124,0);c.closePath();c.clip();
+   }
+   sprite('gem'+j,x,y,width,angle);c.restore();
+   if(dt>=0&&dt<.6){
+    scatter(ex,ey,dt*2.4,col,12,72,75);
+    glow(ex,ey,52,col,.64*(1-ramp(dt,0,.23)));
+   }
+   if(dt>.15)spark(ex-5,ey-21,6+2*sin(age*3+j),col,ramp(dt,.15,.12));
+  }
+ }
+ function summonStatic(){
   const bx=X-123,by=302;
   const pulse=[0,.36,.72].reduce((a,d)=>a+Math.exp(-((time-1.11-d)**2)*98),0);
   glow(bx,by,160,gold,.4+.5*pulse);sprite('bag',bx,by+9*pulse,260,0,1,1-.08*pulse);
