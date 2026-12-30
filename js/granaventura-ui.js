@@ -4,10 +4,10 @@ const gaUi={cartaSlot:null,ready:false,err:false};
 const GA_STAR='<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M32 2 37 22 52 12 42 27 62 32 42 37 52 52 37 42 32 62 27 42 12 52 22 37 2 32 22 27 12 12 27 22Z"/></svg>';
 
 function gaTicket(){
- return `<div class="ga7" style="${universVidreSceneBg('biblioteca')}"><section class="g7panel g7prize" role="dialog" aria-labelledby="g7title">
+ return `<div class="ga7" style="${universVidreSceneBg('biblioteca')}"><section class="g7panel g7prize" role="dialog" aria-labelledby="g7title">${universVidreCloseBtn("library-chest-close")}
  <div class="g7shine">✦　★　✦</div><h2 id="g7title">HAS TROBAT EL PASSE DE LA GRAN AVENTURA!</h2>
  <div class="g7ticket"><img src="imagenes/personatges/personatge-pipa.webp" alt="Na Pipa">
- <div>✦ ENTRADA ESPECIAL ✦<b>LA GRAN AVENTURA</b>EL NOSTRE UNIVERS</div><span>★</span></div>
+ <div>✦ ENTRADA ESPECIAL ✦<b>LA GRAN AVENTURA</b>VÀLID PER A UNA AVENTURA</div><span>★</span></div>
  <p>SET ESTRELLES HAN CAIGUT DINS ELS CONTES.<br>CERCA LA GRAN AVENTURA AL MAPA I AJUDA’NS A TORNAR-LES AL CEL!</p>
  <button class="g7gold" data-action="ga-accept">ACCEPT EL PASSE</button></section></div>`;
 }
@@ -20,8 +20,8 @@ function gaSky(av,st){
   return `<button data-ga-sobre="${s.instanciaId}" ${st.slots[k]?'disabled':''}>
   <img src="${em.img}" alt=""><b>${strip(em.label.toUpperCase())}</b><small>${st.slots[k]?'★ MISSIÓ FETA':granAventuraUiActivitatLabel(s.plantillaMissioId)}</small></button>`;
  }).join('');
- const cta=finished?'TORNA A JUGAR':'CAPÍTOL SEGÜENT ›';
- return gaPanel(`<div class="g7label">LA GRAN AVENTURA　·　${i+1} / ${all.length}</div>
+ const cta=finished?'ENCÉN EL CEL':'CAPÍTOL SEGÜENT ›';
+ return gaPanel(`${gaPassePostals(granAventuraBloc()).length?'<button class="gp-btn gp-album" data-action="gp-album">LES MEVES POSTALS</button>':''}<div class="g7label">LA GRAN AVENTURA　·　${i+1} / ${all.length}</div>
  <h2>${finished?'HAS COMPLETAT LA GRAN AVENTURA!':av.titol}</h2>
  <div class="g7sky" role="img" aria-label="${all.filter(d=>granAventuraUiClauEstat(d).st.estat==='completada').length} de 7 estrelles">${route}</div>
  <p>${done?av.final:av.intro}</p>
@@ -337,6 +337,11 @@ function granAventuraUiCartaPortalSync(){
 function granAventuraHubScene(){
   if(gaUi.err)return f2Scene('LA GRAN AVENTURA','<p class="ga-wait">NO PUC CARREGAR LES AVENTURES.</p>','',f2btn('🗺️ EXPLORA LLIUREMENT','map-go')+f2back(),'mapa','f2-gran-aventura');
   if(!gaUi.ready)return f2Scene('LA GRAN AVENTURA','<p class="ga-wait">CARREGANT...</p>','',f2back(),'mapa','f2-gran-aventura');
+  const ed=granAventuraEdicio();
+  if(!ed)return gaPanel('<p>NO PUC LLEGIR LA PARTIDA. TORNA-HO A PROVAR.</p>','map-go');
+  const vista=gpVista(ed.p.granAventura);
+  if(vista)return vista;
+  if(!bibHasGaPass(gaPasseEstat(ed.p.granAventura)))return gaPanel('<p>CERCA EL PASSE AL COFRE DE LLEGIM.</p>','map-go');
   const av=granAventuraUiAventuraHub();
   if(!av||!granAventuraDiaPreparat(av)){
     return f2Scene('LA GRAN AVENTURA','<p class="ga-wait">AVIAT HI HAURÀ MÉS AVENTURES!</p>','<small>ESTEM PREPARANT LES SEGÜENTS CARTES.</small>',f2btn('🗺️ EXPLORA LLIUREMENT','map-go')+f2back(),'mapa','f2-gran-aventura');
@@ -358,6 +363,7 @@ function granAventuraUiEnsure(cb){
 }
 
 function granAventuraUiOpen(instanciaId){
+  if(gaUi.postal||!bibHasGaPass())return;
   const av=granAventuraUiAventuraActiva();
   if(!av)return;
   const slot=av.slots?.find(s=>s.instanciaId===instanciaId);
@@ -391,14 +397,22 @@ action=function(id){
     }
     if(id==='ga-mini-exit'||id==='back'){gaUi.mini=null;granAventuraUiAbandonMissio();render();return}
   }
+  if(id.startsWith('gp-'))return gpAccio(id);
+  if(id==='back'&&state.place==='granAventura'&&gaUi.postal)return action('map-go');
   switch(id){
-    case'open-gran-aventura':if(typeof bibHasGaPass==='function'&&!bibHasGaPass()){notify('PRIMER HAS DE TROBAR EL PASSE DEL COFRE DE LA BIBLIOTECA!');return}gaUi.cartaSlot=null;granAventuraUiCartaPortalClear();granAventuraUiEnsure(()=>go('granAventura'));return;
+    case'open-gran-aventura':gaUi.postal=null;if(!bibVolta()){notify('NO PUC LLEGIR LA PARTIDA. TORNA-HO A PROVAR.');return}if(!bibCofreObert()){notify('PRIMER HAS DE TROBAR EL PASSE DEL COFRE DE LA BIBLIOTECA!');return}gaUi.cartaSlot=null;granAventuraUiCartaPortalClear();granAventuraUiEnsure(()=>go('granAventura'));return;
     case'open-quest':goF2('quest');return;
     case'ga-missio-start':if(gaUi.cartaSlot&&!f2.granMissio)granAventuraUiIniciaMissio(gaUi.cartaSlot.instanciaId);return;
     case'ga-carta-tanca':gaUi.cartaSlot=null;granAventuraUiCartaPortalClear();render();return;
     case'ga-return-hub':granAventuraUiReturnHub();return;
-    case'ga-nova-aventura':gaUi.cartaSlot=null;granAventuraUiCartaPortalClear();granAventuraUiClearMissio();{const r=granAventuraTotesCompletadesLap(granAventuraBloc().lap)?granAventuraNovaLap():granAventuraIniciaPropera();if(!r.ok){notify('NO PUC COMENÇAR UNA NOVA AVENTURA ARA.');return}render();return}
-    case'map-go':gaUi.cartaSlot=null;granAventuraUiCartaPortalClear();nav('map');return;
+    case'ga-nova-aventura':{
+      if(state.place!=='granAventura'||gaUi.postal||!bibHasGaPass()||f2.granMissio)return;
+      const g=granAventuraBloc();
+      if(granAventuraTotesCompletadesLap(g.lap,g)){gpObre(g.lap);render();return}
+      if(g.aventuraActiva||!granAventuraIniciaPropera().ok){notify('NO PUC COMENÇAR EL CAPÍTOL.');return}
+      render();return;
+    }
+    case'map-go':gaUi.postal=null;gaUi.cartaSlot=null;granAventuraUiCartaPortalClear();nav('map');return;
   }
   return actionGaUi(id);
 };
@@ -450,3 +464,87 @@ render=function(){
   });
   return out;
 };
+
+/* Un dibuix opcional per volta. No atorga ni desbloqueja cap premi. */
+const gpAmics=[
+ ['pipa','ARA TOTES LES CARTES TENEN PARELLA!'],['bruna','HEM TROBAT LES OMBRES!'],
+ ['bosc','CADA CONTE TÉ LA SEVA PORTADA!'],['monstret','M’HAS AJUDAT A LLEGIR!'],
+ ['nus','HAS TROBAT LES DIFERÈNCIES!'],['boira','JA VEIG LES ESTRELLES!'],['troc','MIRA QUIN CEL QUE HEM DIBUIXAT!']
+];
+function gpOrdre(lap){
+ bibActualitzaPasse();
+ const prefix='ga-cel-L'+lap+'-';
+ return Object.keys(state.unlocked).filter(k=>k.startsWith(prefix)).map(k=>k.slice(prefix.length))
+   .filter(s=>/^[1-7]{7}$/.test(s)&&new Set(s).size===7).sort()[0]||'';
+}
+function gpObre(lap,album=false){
+ gaUi.postal={lap,album,ordre:gpOrdre(lap)||(album?'1234567':''),record:'',error:''};
+}
+function gpVista(g){
+ const llista=gaPassePostals(g),segellat=gaPasseEstat(g).segellat;
+ if(segellat&&!gaUi.postal&&llista.length)gpObre(llista[0],true);
+ const s=gaUi.postal;
+ if(!s)return segellat?gaPanel('<h2>EL PASSE ESTÀ SEGELLAT</h2><p>CERCA EL COFRE A LLEGIM.</p>','map-go'):'';
+ const {lap,ordre,album}=s,pos=llista.indexOf(lap),perfil=(lap-1)%3;
+ const punts=[[9,53],[21,21],[35,66],[49,29],[64,77],[78,27],[91,56]];
+ const traç=[...ordre].map(n=>punts[n-1].join(',')).join(' ');
+ const cel=['EL CEL DE MEL','EL CEL DE LA MAR','EL CEL DE LA ROSADA'][perfil];
+ const cares=gpAmics.map(([id],i)=>{
+  const em=granAventuraUiEmissorMeta(id),encès=ordre.includes(String(i+1));
+  return `<button class="gp-star${encès?' gp-lit':''}" style="left:${punts[i][0]}%;top:${punts[i][1]}%" data-action="gp-star-${i+1}" aria-label="${strip(em.label)}${encès&&!album?', estrella encesa':''}" ${encès&&!album?'disabled':''}><img src="${em.img}" alt="">${GA_STAR}</button>`;
+ }).join('');
+ const btn=(id,t,cls='gp-btn')=>`<button class="${cls}" data-action="gp-${id}">${t}</button>`;
+ const pista=album?s.record||'TOCA UN AMIC I RECORDA L’AVENTURA.':ordre.length===7?'JA HI SÓN TOTS!':'TOCA ELS SET AMICS EN L’ORDRE QUE VULGUIS.';
+ const mou=llista.length>1&&album;
+ return gaPanel(`<div class="g7label">${album?'LES MEVES POSTALS　·　'+lap:'LA GRAN AVENTURA　·　'+ordre.length+' / 7'}</div>
+ <h2>${album?cel:'DIBUIXA EL TEU CEL'}</h2>
+ <div class="gp-sky gp-sky${perfil}"><svg class="gp-lines" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
+ <path fill="#130d36" opacity=".6" d="M0 70 Q12 82 21 90 T50 91 Q65 105 76 88 T100 75 V100 H0Z"/>
+ <polyline stroke="#fff2b7" stroke-linejoin="round" vector-effect="non-scaling-stroke" fill="none" stroke-width="3" points="${traç}"/></svg>${cares}</div>
+ <p role="status">${s.error||pista}</p>
+ <div class="gp-row">${mou&&pos<llista.length-1?btn('prev','‹ ANTERIOR'):''}
+ ${album?(segellat?btn('map','TORNA AL MAPA','g7gold'):btn('close','TORNA A L’AVENTURA','g7gold')):ordre.length===7?(s.error&&!gpOrdre(lap)?btn('retry','TORNA-HO A PROVAR','g7gold'):btn('claim','RECULL LA POSTAL','g7gold')):btn('redraw','TORNA A DIBUIXAR')}
+ ${mou&&pos>0?btn('next','SEGÜENT ›'):''}</div>
+ ${segellat?'<p class="gp-seal">PASSE SEGELLAT　·　PER TORNAR A JUGAR, CERCA EL COFRE A LLEGIM.</p>':''}`,'map-go');
+}
+function gpAccio(id,intent=null){
+ if(intent&&!bibPasseVigent(intent))return;
+ if(state.place!=='granAventura'||f2.granMissio||gaUi.cartaSlot)return;
+ const ed=granAventuraEdicio(),g=ed?.p.granAventura;
+ if(!g)return notify('NO PUC LLEGIR LA PARTIDA. TORNA-HO A PROVAR.');
+ const s=gaUi.postal,ls=gaPassePostals(g);
+ if(id==='gp-map')return action('map-go');
+ if(id==='gp-album'&&ls.length){gpObre(ls[0],true);render();return}
+ if(!s)return;
+ const i=ls.indexOf(s.lap),n=/^gp-star-([1-7])$/.exec(id)?.[1];
+ if(!intent&&!s.album&&(id==='gp-claim'||id==='gp-retry'||n&&s.ordre.length===6)){
+  const torn=bibIntentPasse('.g7panel'),ordre=s.ordre;
+  return bibTornPasse(torn,()=>{
+   if(gaUi.postal===s&&s.ordre===ordre&&!s.album)gpAccio(id,torn);
+  });
+ }
+ if(s.album){
+  if(id==='gp-close')gaUi.postal=null;
+  if(n)s.record=gpAmics[n-1][1];
+  if(id==='gp-prev'&&ls[i+1])gpObre(ls[i+1],true);
+  if(id==='gp-next'&&ls[i-1])gpObre(ls[i-1],true);
+ }else if(i>=0){gpObre(s.lap,true);bibGastaClau()}
+ else if(g.lap===s.lap&&granAventuraTotesCompletadesLap(s.lap,g)){
+  if(id==='gp-redraw'&&s.ordre.length<7)s.ordre='';
+  if(n&&!s.ordre.includes(n))s.ordre+=n;
+  if((n||id==='gp-retry')&&s.ordre.length===7){
+   const existent=gpOrdre(s.lap);
+   if(existent)s.ordre=existent;
+   s.error=existent||bibDesaDistintius('ga-cel-L'+s.lap+'-'+s.ordre)?'':'NO S’HA POGUT DESAR EL DIBUIX.';
+   if(!bibPasseVigent(intent))return;
+  }
+  if(id==='gp-claim'&&s.ordre.length===7&&gpOrdre(s.lap)){
+   const r=gaPasseRecull(s.lap);
+   if(!bibPasseVigent(intent))return;
+   if(!r.ok){s.error='NO S’HA POGUT CONFIRMAR. TORNA A TOCAR «RECULL LA POSTAL».';render();return}
+   bibGastaClau();gpObre(s.lap,true);
+  }
+ }
+ render();
+ if(n&&!s.album)app.querySelector('.gp-star:not(:disabled),[data-action="gp-claim"],[data-action="gp-retry"]')?.focus({preventScroll:true});
+}

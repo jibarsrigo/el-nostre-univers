@@ -221,7 +221,7 @@ function jocsPuzleTap(i){
 function jocsMenuScene(){return f2Scene('LA CAPSA DE JOCS','<div class="jocs-menu">'+[['jocs-search','🌲 EL BOSC AMAGAT'],['jocs-count','🔢 COMPTEM JUNTS']].map(([a,t])=>`<button type="button" class="f2-btn jocs-menu-btn" data-action="${a}">${t}</button>`).join('')+'</div>','<p>TRIA UN JOC!</p>',f2back(),'taller','jocs-hub')}
 function jocsEnteredViaChestHub(){return !!(jocs.puzle.viaChestHub||state.history.includes('libraryChestHub'))}
 function jocsChestPuzleThumbHtml(){const img='pipa-portada.webp';const grid=[0,1,2,3].map(o=>{const row=Math.floor(o/2),col=o%2;return `<span class="jocs-puzle-piece jocs-chest-puzle-mini" style="background-image:url('${img}');background-size:200% 200%;background-position:${col?'100%':'0%'} ${row?'100%':'0%'}" aria-hidden="true"></span>`}).join('');return `<span class="jocs-lupa-card-thumb jocs-chest-puzle-thumb" aria-hidden="true"><span class="jocs-puzle-grid jocs-chest-puzle-grid" style="--n:2">${grid}</span></span>`}
-function libraryChestHubScene(){const menu=`<div class="jocs-lupa-menu">${jocsLupaCard('jocs-chest-puzle','PUZZLE DE PORTADA',jocsChestPuzleThumbHtml())}${typeof marPipa!=='undefined'?jocsLupaCard('mar-pipa','LA MAR DE NA PIPA',marPipa.thumb()):''}</div>`;return f2Scene('EL COFRE DE JOCS',menu,'<p>TRIA UN JOC DEL COFRE!</p>','','biblioteca','jocs-lupa jocs-chest-hub')}
+function libraryChestHubScene(){const menu=`<div class="jocs-lupa-menu">${jocsLupaCard('jocs-chest-puzle','PUZZLE DE PORTADA',jocsChestPuzleThumbHtml())}${typeof marPipa!=='undefined'?jocsLupaCard('mar-pipa','LA MAR DE NA PIPA',marPipa.thumb()):''}${bibPasseCard()}</div>`;return f2Scene('EL COFRE DE JOCS',menu,'<p>TRIA UN JOC DEL COFRE!</p>','','biblioteca','jocs-lupa jocs-chest-hub')}
 const JOCS_LUPA_OMBRES_WALL='imagenes/jocs-ombres/jocs-ombres-paret.webp';
 const JOCS_LUPA_OMBRES_SHADOWS=[{src:'imagenes/jocs-ombres/jocs-ombres-silueta-GAT.webp',x:26,y:36,w:20},{src:'imagenes/jocs-ombres/jocs-ombres-silueta-DRAC.webp',x:66,y:54,w:24},{src:'imagenes/jocs-ombres/jocs-ombres-silueta-CONILL.webp',x:46,y:70,w:18}];
 const JOCS_LUPA_DIF_BASE='imagenes/jocs-diferencies/jocs-diferencies-torre-base.webp';
@@ -408,7 +408,7 @@ action=function(id){switch(id){
 case'jocs-search':go('search');return;
 case'jocs-count':go('jocsCount');return;
 case'jocs-puzle':jocs.puzle.viaChestHub=false;jocs.puzle.pick=true;go('jocsPuzle');return;
-case'mar-pipa':if(state.place==='libraryChestHub'&&state.unlocked['library-chest'])marPipa.intro();return;
+case'mar-pipa':if(state.place==='libraryChestHub'&&bibCofreObert())marPipa.intro();return;
 case'mar-play':if(state.place==='marPipa')marPipa.begin();return;
 case'mar-exit':if(state.place==='marPipa')marPipa.exit();return;
 case'jocs-chest-puzle':jocs.puzle.viaChestHub=true;jocs.puzle.pick=true;go('jocsPuzle');return;
