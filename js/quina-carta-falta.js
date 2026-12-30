@@ -264,7 +264,7 @@ function qcfMesaStageHtml(){
   const cards=qcfCardsRowHtml(order,canTap);
   const stageCls=['qcf-mesa-stage',q.lanternBlackout?'qcf-mesa-stage--blackout':'',q.lanternReward?'qcf-mesa-stage--lantern-reward':''].filter(Boolean).join(' ');
   const n=order.length;
-  const rowCls=['f2-cards','qcf-cards','qcf-cards--row',n===5?'qcf-cards--row5':''].filter(Boolean).join(' ');
+  const rowCls=['f2-cards','qcf-cards','qcf-cards--row','qcf-entremaliades',n===5?'qcf-cards--row5':''].filter(Boolean).join(' ');
   const matCls=['qcf-mat',q.peeking?'qcf-mat--peek':''].filter(Boolean).join(' ');
   const hint=strip(qcfHintLine());
   const hintHtml=hint?`<p class="qcf-ui-hint" role="status" aria-live="polite">${hint}</p>`:'';
@@ -301,13 +301,55 @@ function qcfOnReady(){
   },950);
 }
 
+// Només Les cartes entremaliades. Conservam la taula i les cares ja carregades.
+function qcfPaintTurn(){
+  const q=jocs.quinaCarta;
+  const row=app.querySelector('.qcf-entremaliades');
+  const cards=row&&Array.from(row.children);
+  const stage=row?.closest('.qcf-mesa-stage');
+  const hint=stage?.querySelector('.qcf-ui-hint');
+  const wood=stage?.querySelector('.qcf-ui-wood');
+  if(!hint||!wood||cards.length!==q.ordreActual.length)return render();
+  const pair=q.swapFlash;
+  if(pair){
+    const [a,b]=pair,lo=Math.min(a,b),hi=Math.max(a,b);
+    const after=cards[hi].nextSibling;
+    row.insertBefore(cards[hi],cards[lo]);
+    row.insertBefore(cards[lo],after);
+    for(const i of pair){
+      const el=cards[i];
+      el.dataset.qcfCami=i===a?'alt':'baix';
+      el.style.setProperty('--passos',2*i-a-b);
+      el.classList.add('qcf-card--flash');
+      el.classList.toggle('qcf-short',hi-lo===1);
+    }
+  }
+  cards.forEach((el,i)=>{
+    const picked=i===q.selected;
+    el.classList.toggle('qcf-card--picked',picked);
+    el.setAttribute('aria-pressed',String(picked));
+    if(pair){
+      el.disabled=true;
+      el.removeAttribute('data-qcf-slot');
+    }else if(el.disabled){
+      el.disabled=false;
+      el.dataset.qcfSlot=i;
+      el.classList.remove('qcf-card--flash','qcf-short');
+      delete el.dataset.qcfCami;
+      el.style.removeProperty('--passos');
+    }
+  });
+  stage.classList.toggle('qcf-in-flight',!!pair);
+  hint.textContent=qcfHintLine();
+}
+
 function qcfOnSlotTap(slot){
   const q=jocs.quinaCarta;
   if(q.phase!=='play'||q.blockInput||q.peeking||q.roundWon)return;
   const idx=Number(slot);
   if(!Number.isInteger(idx)||idx<0||idx>=q.ordreActual.length)return;
-  if(q.selected==null){q.selected=idx;render();return}
-  if(q.selected===idx){q.selected=null;render();return}
+  if(q.selected==null){q.selected=idx;qcfPaintTurn();return}
+  if(q.selected===idx){q.selected=null;qcfPaintTurn();return}
   const a=q.selected,b=idx;
   const trial=qcfSwapOrder(q.ordreActual,a,b);
   if(qcfOrdersEqual(trial,q.ordreInicial)){
@@ -315,7 +357,7 @@ function qcfOnSlotTap(slot){
     q.swapFlash=[a,b];
     q.ordreActual=trial;
     q.selected=null;
-    render();
+    qcfPaintTurn();
     qcfLater(()=>{
       q.swapFlash=null;
       q.roundWon=true;lcWin(q);
@@ -330,12 +372,12 @@ function qcfOnSlotTap(slot){
   q.swapFlash=[a,b];
   q.ordreActual=trial;
   q.selected=null;
-  render();
+  qcfPaintTurn();
   qcfLater(()=>{
     q.swapFlash=null;
 
     q.blockInput=false;
-    render();
+    qcfPaintTurn();
   },QCF_ANIM_MS);
 }
 
