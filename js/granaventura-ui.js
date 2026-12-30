@@ -23,7 +23,7 @@ function gaSky(av,st){
  const cta=finished?'TORNA A JUGAR':'CAPÍTOL SEGÜENT ›';
  return gaPanel(`<div class="g7label">LA GRAN AVENTURA　·　${i+1} / ${all.length}</div>
  <h2>${finished?'HAS COMPLETAT LA GRAN AVENTURA!':av.titol}</h2>
- <div class="g7sky">${route}</div>
+ <div class="g7sky" role="img" aria-label="${all.filter(d=>granAventuraUiClauEstat(d).st.estat==='completada').length} de 7 estrelles">${route}</div>
  <p>${done?av.final:av.intro}</p>
  <div class="g7cards">${cards}</div>
  ${done?`<button class="g7gold" data-action="ga-nova-aventura">${cta}</button>`:universNavGuide('TRIA UN AMIC I OBRE LA SEVA CARTA!')}`,'map-go');
@@ -31,14 +31,75 @@ function gaSky(av,st){
 function gaPanel(body,exit){
  return `<div class="ga7" style="${universVidreSceneBg('mapa')}"><section class="g7panel">${universVidreCloseBtn(exit)}${body}</section></div>`;
 }
+// Una llavor ja existent permet recuperar la mateixa baralla sense desar res.
+// La carta de na Pipa del capítol 1 ja està resolta quan arriben les portades i el Monstret.
+function gaBaralla(items,tag,lap){
+ const id=granAventuraDies()[0].slots[0].instanciaId;
+ const seed=progresLoad().missions.registre[granAventuraRegistreMissioId(id,lap)]?.completacions?.[0]?.sessionId||lap;
+ let n=2166136261;
+ for(const c of tag+'|'+seed)n=Math.imul(n^c.charCodeAt(0),16777619);
+ const out=items.slice();
+ for(let i=out.length-1;i>0;i--){
+  n=(Math.imul(n,1664525)+1013904223)>>>0;
+  const j=Math.floor(n/4294967296*(i+1));
+  [out[i],out[j]]=[out[j],out[i]];
+ }
+ return out;
+}
+function gaDiaIndex(){
+ return granAventuraDies().findIndex(d=>d.id===f2.granMissio?.aventuraId);
+}
+function gaAmicsCartes(){
+ const ids=['pipa','bruna','troc','boira','bosc','conill','nus','cervol','guineu','moix','monstret','buho'];
+ const start=(gaDiaIndex()/2+granAventuraBloc().lap-1)%3*4;
+ return jocsShuffle(ids.slice(start,start+4));
+}
+function gaPortades(ids,n){
+ const lap=granAventuraBloc().lap;
+ const torn=[1,2,4,6].indexOf(n);
+ const tots=gaBaralla(ids,'contes',lap);
+ // Dues tandes de sis. A la segona canvien els companys de cada grup.
+ const ordre=torn<2?tots:[tots[1],tots[4],tots[0],tots[5],tots[2],tots[3]];
+ const start=torn%2*3;
+ return ordre.slice(start,start+3);
+}
+function gaPreguntes(pool){
+ const lap=granAventuraBloc().lap,inici=lap-(lap-1)%2;
+ // 24 preguntes en sis grups de quatre. Separam les dues preguntes de cada resposta repetida.
+ const grups=new Map();
+ for(const d of gaBaralla(pool,'monstret',inici)){
+  if(!grups.has(d.correcte))grups.set(d.correcte,[]);
+  grups.get(d.correcte).push(d);
+ }
+ const i=[1,3,5].indexOf(gaDiaIndex()),volta=lap-inici;
+ // Un mot i una pista de l'escena, i dues sorpreses. Les cartes no depenen de l'ordre dels sobres.
+ const mot=['mapa','tassa','fulla'];
+ const pistes=[['barca','vela'],['olla','fum'],['lluna','coet']];
+ const tema=gaBaralla(pistes[i],'pista'+i,inici)[volta];
+ const lliures=[...grups].filter(([id])=>!mot.includes(id)&&!pistes.flat().includes(id));
+ const dobles=lliures.filter(([,a])=>a.length===2);
+ const simples=lliures.filter(([,a])=>a.length===1);
+ const tria=[grups.get(mot[i])?.[volta],grups.get(tema)?.[0],
+   dobles[(i+volta)%3]?.[1][volta],simples[i+3*volta]?.[1][0]];
+ return tria.every(Boolean)?tria:[];
+}
+// Quatre missions de tres ombres. Reservam les tres primeres per al dia 1,
+// quan encara no hi ha cap identificador de victòria que serveixi de llavor.
+function gaOmbres(ids){
+ const lap=granAventuraBloc().lap,offset=((lap-1)%ids.length)*3%ids.length;
+ const grup=ids.slice(offset).concat(ids.slice(0,offset));
+ const dia=gaDiaIndex()/2;
+ if(!dia)return jocsShuffle(grup.slice(0,3));
+ return gaBaralla(grup.slice(3),'ombres',lap).slice(3*dia-3,3*dia);
+}
 function gaMiniStart(act){
  const books=act==='portades';
  const ids=['pipa','bruna','troc','boira','nus','bosc'];
- const heroes=jocsShuffle(ids).slice(0,3);
+ const n=gaDiaIndex();
+ const heroes=books?gaPortades(ids,n):[ids[0]];
  const rounds=heroes.map(id=>({id,choices:jocsShuffle([id,...jocsShuffle(ids.filter(x=>x!==id)).slice(0,2)])}));
  gaUi.mini={books,rounds,pos:0,wrong:false,path:[],show:!books};
  if(!books){
-  const n=granAventuraDies().findIndex(a=>a.id===f2.granMissio.aventuraId);
   gaUi.mini.path=jocsShuffle([0,1,2,3,4]).slice(0,2+Math.floor(n/2));
  }
  render();
@@ -46,15 +107,15 @@ function gaMiniStart(act){
 function gaMiniView(m){
  const {id,choices}=m.rounds[m.books?m.pos:0],em=granAventuraUiEmissorMeta(id);
  const progress=m.books?m.pos+'/3':m.pos+'/'+m.path.length;
- const prompt=m.books?'DE QUIN CONTE SOM?':m.show?'MIRA EL CAMÍ I RECORDA ELS NÚMEROS.':'TOCA ELS ESTELS EN EL MATEIX ORDRE.';
+ const prompt=m.books?'ON ÉS EL MEU CONTE?':m.show?'MIRA EL CAMÍ I RECORDA ELS NÚMEROS.':'TOCA ELS ESTELS EN EL MATEIX ORDRE.';
  const options=m.books?choices.map((key,i)=>`<button data-action="ga-pick-${i}"><img src="${key}-portada.webp" alt="${SHELF.find(s=>s[0]===key)[1]}"></button>`).join(''):
  [0,1,2,3,4].map(i=>{
   const k=m.path.indexOf(i),lit=k>=0&&(m.show||k<m.pos);
-  return `<button class="${lit?'lit':''}" aria-label="Estel ${i+1}" data-action="ga-pick-${i}" ${m.show?'disabled':''}>${lit?k+1:'✦'}</button>`;
+  return `<button class="${lit?'lit':''}" aria-label="Estel ${i+1}${lit?', pas '+(k+1):''}" data-action="ga-pick-${i}" ${m.show||lit?'disabled':''}>${lit?k+1:'✦'}</button>`;
  }).join('');
  return gaPanel(`<div class="g7label">LA GRAN AVENTURA · ${progress}</div>
  <h2>${m.books?'CADA AMIC AL SEU CONTE':'EL CAMÍ DELS ESTELS'}</h2>
- ${m.books?`<img class="g7hero" src="${em.img}" alt="${em.label}">`:''}
+ ${m.books?`<figure class="g7friend"><img class="g7hero" src="${em.img}" alt=""><figcaption>${strip(em.label.toUpperCase())}</figcaption></figure>`:''}
  <p aria-live="polite">${m.wrong?'TORNA-HO A PROVAR! ':''}${prompt}</p>
  <div class="${m.books?'g7books':'g7path'}">${options}</div>
  ${m.books?'':`<button class="g7gold" data-action="ga-reveal">${m.show?'JA HO SÉ!':'TORNA A MIRAR'}</button>`}`,'ga-mini-exit');
@@ -62,6 +123,7 @@ function gaMiniView(m){
 function gaMiniTap(i){
  const m=gaUi.mini,g=f2.granMissio;
  if(!m||m.show||!g||state.place!=='granAventura')return;
+ if(!m.books&&m.path.slice(0,m.pos).includes(i))return;
  const r=m.rounds[m.pos];
  m.wrong=m.books?r.choices[i]!==r.id:m.path[m.pos]!==i;
  if(!m.wrong&&++m.pos===(m.books?3:m.path.length)){
@@ -215,6 +277,7 @@ function granAventuraUiIniciaMissio(instanciaId){
   if(act==='portades'||act==='constellacio')return gaMiniStart(act);
   if(act==='cartes'){
     ensurePersonatges(()=>{
+      if(f2.granMissio?.sessionId!==sid)return;
       jocsCartesEnsureAdventure();
       f2.pairsLevel=0;
       f2.flipped=[];
@@ -229,12 +292,12 @@ function granAventuraUiIniciaMissio(instanciaId){
     return;
   }
   if(act==='ombres'){
-    ensureOmbres(()=>{ombresStartLevel(0,sid);go('jocsOmbres')});
+    ensureOmbres(()=>{if(f2.granMissio?.sessionId!==sid)return;ombresStartLevel(0,sid);go('jocsOmbres')});
     return;
   }
   if(act==='diferencies'){
-    ensureDiferencies(()=>{
-      if(typeof difDiferenciesStartMission==='function')difDiferenciesStartMission({missioId:instanciaId,sceneId:'biblioteca',roundsGoal:1,returnPlace:'granAventura',sessionId:sid});
+    ensureDiferencies(()=>{if(f2.granMissio?.sessionId!==sid)return;
+      if(typeof difDiferenciesStartMission==='function')difDiferenciesStartMission({missioId:instanciaId,sceneId:granAventuraInstanciaSlot(instanciaId).slot.escenaId||'biblioteca',roundsGoal:1,returnPlace:'granAventura',sessionId:sid});
       resetDiferencies();
       jocs.diferencies.sessionId=sid;
       go('jocsDiferencies');
@@ -242,7 +305,7 @@ function granAventuraUiIniciaMissio(instanciaId){
     return;
   }
   if(act==='monstre-menja'){
-    ensureMonstreMenja(()=>{
+    ensureMonstreMenja(()=>{if(f2.granMissio?.sessionId!==sid)return;
       if(typeof mmStartMission==='function')mmStartMission({missioId:instanciaId,returnPlace:'granAventura',sessionId:sid,objectiuEncerts:4});
       go('jocsMonstreMenja');
     });
@@ -331,7 +394,7 @@ action=function(id){
   switch(id){
     case'open-gran-aventura':if(typeof bibHasGaPass==='function'&&!bibHasGaPass()){notify('PRIMER HAS DE TROBAR EL PASSE DEL COFRE DE LA BIBLIOTECA!');return}gaUi.cartaSlot=null;granAventuraUiCartaPortalClear();granAventuraUiEnsure(()=>go('granAventura'));return;
     case'open-quest':goF2('quest');return;
-    case'ga-missio-start':if(gaUi.cartaSlot)granAventuraUiIniciaMissio(gaUi.cartaSlot.instanciaId);return;
+    case'ga-missio-start':if(gaUi.cartaSlot&&!f2.granMissio)granAventuraUiIniciaMissio(gaUi.cartaSlot.instanciaId);return;
     case'ga-carta-tanca':gaUi.cartaSlot=null;granAventuraUiCartaPortalClear();render();return;
     case'ga-return-hub':granAventuraUiReturnHub();return;
     case'ga-nova-aventura':gaUi.cartaSlot=null;granAventuraUiCartaPortalClear();granAventuraUiClearMissio();{const r=granAventuraTotesCompletadesLap(granAventuraBloc().lap)?granAventuraNovaLap():granAventuraIniciaPropera();if(!r.ok){notify('NO PUC COMENÇAR UNA NOVA AVENTURA ARA.');return}render();return}
@@ -361,6 +424,19 @@ render=function(){
   }
   if(gaUi.mini&&state.place!=='granAventura'){gaUi.mini=null;granAventuraUiAbandonMissio()}
   const out=renderGaUi();
+  // En tàctil, el clic del dit que ha trobat l'ombra pot arribar al botó acabat de crear.
+  if(f2.granMissio?.activitatId==='ombres'&&jocs.ombres.phase==='found'){
+    app.querySelectorAll('.ombres-pop [data-action]').forEach(btn=>{
+      let iniciat=false;
+      btn.addEventListener('pointerdown',()=>{iniciat=true});
+      btn.addEventListener('pointercancel',()=>{iniciat=false});
+      btn.addEventListener('click',e=>{
+        if(!iniciat&&(e.pointerType||e.detail))e.stopImmediatePropagation();
+        iniciat=false;
+      },true);
+    });
+  }
+
   if(f2.granMissio)app.querySelectorAll('[data-action="end-jocs-ombres"],[data-action="end-jocs-diferencies"]').forEach(btn=>{
     if(!btn.textContent.includes('TORRE'))return;
     btn.textContent="TORNA A L’AVENTURA";

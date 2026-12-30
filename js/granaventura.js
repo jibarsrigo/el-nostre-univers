@@ -1,6 +1,6 @@
 'use strict';
 /* Etapa 5a — motor d’instàncies LA GRAN AVENTURA (sense UI). */
-const GRAN_AVENTURA_DIES_URL='data/gran-aventura-dies-v1.json?v=estels1';
+const GRAN_AVENTURA_DIES_URL='data/gran-aventura-dies-v1.json?v=estels1-set01';
 const GRAN_AVENTURA_V=1;
 const granAventuraCat={list:null,ready:false,failed:false};
 

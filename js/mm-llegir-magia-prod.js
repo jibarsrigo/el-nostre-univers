@@ -277,7 +277,7 @@ function pickDemanda() {
     return d?{...d,text:MM_PARTY_TEXT[i],pista:MM_PARTY_HINT[i]}:null;
   }
   const lvl = mmLmState.gaMode ? (mmLmState.protoGa?.nivellForcat || 1) : mmLmState.level + 1;
-  const pool = demandesNivell(lvl).filter(d=>!mmLmState.gaMode||!d.id.startsWith("R2-"));
+  const pool = demandesNivell(lvl);
   const qaFix = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('qaDemanda') : '';
   if (qaFix) {
     const fix = pool.find((d) => d.id === qaFix);
@@ -297,6 +297,12 @@ function pickDemanda() {
     const pick=choices[Math.floor(Math.random()*choices.length)];
     if(pick){deck.ids.push(pick.id);deck.words.push(pick.correcte);mmLmState.freeRecentWords=[...mmLmState.freeRecentWords.slice(-2),pick.correcte];}
     return pick;
+  }
+  if(typeof gaPreguntes==='function' && f2.granMissio?.activitatId==='monstre-menja'){
+    const ga=f2.granMissio;
+    ga.preguntes??=jocsShuffle(gaPreguntes(pool));
+    const pick=ga.preguntes[mmLmState.gaEncerts];
+    if(pick)return pick;
   }
   let cand = pool.filter((d) => !mmLmState.usedDemandes.includes(d.id));
   if (!cand.length) {

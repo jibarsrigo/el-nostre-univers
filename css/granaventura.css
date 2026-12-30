@@ -128,3 +128,9 @@
 .ga7 .g7ticket span{padding:4vh 3vw}
 /* Un avís d'inici de missió ha de quedar per damunt de la carta oberta. */
 body:has(#ga-carta-portal) > .notice{z-index:9002;pointer-events:none}
+
+/* Les set estrelles · la figura i el nom identifiquen qui cerca el seu conte. */
+.ga7 .g7friend{margin:0;display:flex;align-items:center;gap:1em;color:#ffe6a4;font-weight:bold}
+.ga7 .g7friend .g7hero{height:16vh;max-width:25vw;object-fit:contain}
+.ga7 .g7path button.lit:disabled{opacity:1;cursor:default}
+.ga7 .g7cards button:focus-visible,.ga7 .g7books button:focus-visible,.ga7 .g7path button:focus-visible{outline:4px solid white;outline-offset:4px}
