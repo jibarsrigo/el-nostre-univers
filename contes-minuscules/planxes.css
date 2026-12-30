@@ -1,0 +1,158 @@
+.conte-cover:not(.muntat) > img,.conte-full:not(.muntat) > img,:not(.muntat) > .planxa{visibility:hidden}
+.mostra{position:absolute;left:50%;top:12px;transform:translateX(-50%);font:400 clamp(13px,1.55vw,18px)/1.3 Lletra,sans-serif;color:#fae7bf;letter-spacing:.035em;white-space:pre;text-shadow:0 1px 4px #12071a}
+.planxa{position:absolute;top:50%;left:50%;transform-origin:0 0;pointer-events:none;user-select:text;isolation:isolate;text-align:left;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.coberta{width:600px;height:625px}
+.interior{width:1200px;height:800px}
+.art{position:absolute;background-repeat:no-repeat}
+.actors{background-image:var(--actors)}
+.audience{background-image:var(--audience)}
+.enquadernacio{position:absolute;inset:0;clip-path:path('M 116 45 Q 116 30 133 30 L 515 30 Q 536 30 536 52 L 536 79 L 548 79 L 548 484 L 536 484 L 536 530 Q 536 551 516 551 L 134 551 Q 116 551 116 532 Z');background:#180f25}
+.tapadibuix{left:116px;top:29px;width:420px;height:523px;background-size:200% 100%;box-shadow:inset 0 0 8px 1px #301303, inset 0 0 0 2px #edb74b}
+.fulls{position:absolute;inset:0;clip-path:path('M 63 73 Q 63 46 88 42 C 182 13 256 5 303 10 C 435 6 561 22 597 63 C 638 18 751 2 851 9 Q 1009 10 1057 33 C 1071 39 1136 24 1134 62 L 1149 686 Q 1149 716 1115 714 C 1000 708 800 688 655 726 Q 614 734 598 754 C 565 715 402 689 134 717 Q 47 719 50 675 Z');background:radial-gradient(ellipse 58% 88% at 48% 42%,#fffae9 50%,#f9e7be 85%,#dda456)}
+.fulls::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 46.2%,#4d1d0015 48.65%,#3a100062 49.6%,#1a0800ad 49.72%,#ffffff15 49.92%,#37130030 50.25%,transparent 53%),linear-gradient(90deg,#5b2d0640 4%,transparent 8%,transparent 92%,#5b2d063f 96%),linear-gradient(0deg,#a35c072d 8%,transparent 16%,transparent 94%,#aa69062a)}
+.text{position:absolute;font:400 32px/1.28 Lletra,sans-serif;letter-spacing:-.32px;color:#361b1c;white-space:normal;word-break:normal;hyphens:none}
+.text p{margin:0; padding:0}
+.text.esquerra{left:98px;width:462px}
+.text.dreta{left:637px;width:467px}
+.enquadernacio::after{content:"";position:absolute;left:534px;top:79px;width:14px;height:405px;background:linear-gradient(90deg,#a65616,#fbaf28 17%,#ffe26a 28%,#e9840d 46%,#852104 57%,#8b3009 69%,#de7221 91%,#91310d)}
+.canvi{pointer-events:auto;position:absolute;top:0;left:50%;transform:translateX(-50%);border:0;padding:10px 15px;min-height:44px;background:transparent;color:#ffefcf;text-shadow:0 2px 4px #16071f;white-space:pre;font:400 clamp(14px,1.6vw,20px)/1.2 Lletra, sans-serif}
+.canvi:hover{text-decoration:underline}
+.mar .art{background-image:var(--actors)}
+.sucre .art{background-image:var(--audience)}
+.mar.fulls{background:radial-gradient(ellipse at 53% 48%,#fffdf4 42%,#f1e9d5 83%,#e2c896)}
+.sucre.fulls{background:radial-gradient(ellipse at 53% 48%,#fff8dd 30%,#ffefc7 84%,#e1ab64)}
+.motiu{background-position:0 100%;background-size:201% 210%;top:3px;width:561px;height:753px}
+.cala,.plat{background-position:100% 100%}
+.sucre .motiu{background-size:201% 207.2%}
+.esquerre{left:36px}
+.dret{left:597px}
+.enquadernacio .motiu{top:28px;left:115px;width:422px;height:524px}
+.enquadernacio.mar .motiu{height:450px;top:106px}
+.enquadernacio.mar{background:#0b1d3f}
+.enquadernacio.mar .motiu{mask-image:linear-gradient(transparent,#000 14%)}
+.enquadernacio.sucre .motiu{top:169px;height:471px}
+.enquadernacio.sucre{background:#b82517}
+.enquadernacio.sucre .motiu{mask-image:linear-gradient(transparent,#000 6%)}
+.nom{position:absolute;left:117px;width:418px;text-align:center}
+.mar .nom{top:46px;font:700 57px/1.01 Gesto,serif;color:#fff1ca;letter-spacing:-1.5px;transform:rotate(-4deg)}
+.sucre .nom{top:48px;font:700 52px/1.03 Titol,serif;letter-spacing:-2px;color:#fff0bb;transform:rotate(-3deg)}
+.mar .text{font:400 33.5px/1.3 Liter,serif;color:#172944;letter-spacing:-.5px}
+.text{top:83px;text-wrap:pretty}
+.text p+p{margin-top:19px}
+.mar .remor{font:700 40px/1.12 Gesto,serif;letter-spacing:4px;color:#264c79}
+.mar.segon .esquerra{top:106px}
+.mar.segon .escull{margin-top:117px}
+.mar .text.mut{top:302px;color:#f7efd8;font-size:39px;text-align:center}
+.sucre .text{font:400 35px/1.3 Lletra,sans-serif;color:#41182a;letter-spacing:-.58px}
+.sucre.primer .text{top:95px}
+.sucre b,.sucre .corre{font:700 42px/1.14 Negreta,sans-serif;color:#9b2415}
+.sucre.primer .estira{margin-top:75px}
+.sucre.segon .text{top:69px;font-size:33.5px;line-height:1.26}
+.sucre.segon .text p+p{margin-top:13px}
+.tot .camp{left:41px;width:1118px;background-position:top center}
+.tot.mar .camp{top:49px;height:683px;background-size:100% 193%;mask-image:linear-gradient(transparent,#000 10%)}
+.tot.sucre .camp{top:139px;height:614px;background-size:100% 195%;mask-image:linear-gradient(transparent,#000 13%)}
+.fulls.tot{background-color:#fff4dd;background-image:linear-gradient(170deg,#fcedd6,#fff6e9)}
+.tot .text{top:58px;font-size:32.7px;line-height:1.22}
+.tot .text p+p{margin-top:12px}
+.tot.mar .dreta{font-size:32px}
+.tot.sucre .dreta{top:82px;color:#60202c;font:700 38px/1.2 Negreta,sans-serif;text-wrap:balance}
+@media(max-width:700px){.canvi{font-size:12px;white-space:normal;max-width:54vw}}
+.mar.segon.fulls{background:#0c1b38}
+.mar.segon .cala{width:733px;height:942px;left:423px;top:-139px;background-size:201% 210%;mask-image:linear-gradient(90deg,transparent 0%,#000 37%)}
+.mar.segon .text{color:#fff3d8}
+.mar.segon .text.esquerra{top:109px;line-height:1.4}
+.mar.segon .text.mut{top:274px;left:701px;font-family:Gesto,serif;font-weight:700;font-size:43px}
+.mar.segon .escull{margin-top:103px}
+.mar.segon .text.esquerra p:nth-child(3){color:#ffce93}
+.mar .text{letter-spacing:-.34px}
+.sucre.tot .camp{top:114px;height:647px;background-size:100% 195%;mask-image:linear-gradient(transparent,#000 19%)}
+.sucre.tot .cases{left:224px;width:1036px}
+.sucre.tot .vora{left:26px;width:200px;background-size:8060px 195%;background-position:left top}
+.sucre.tot.fulls{background:#ffeed8}
+.sucre.tot .dreta{top:77px}
+.sucre.tot .esquerra{font-size:32.4px}
+.sucre.segon .text{line-height:1.24}
+.mar.tot .text{letter-spacing:-.45px}
+.mar.tot .text.esquerra p+p{font:700 37px/1.12 Gesto,serif}
+.mar .text.esquerra p{ text-wrap:pretty }
+.mar.tot .camp{height:712px;top:37px;background-size:100% 193%}
+.mar.segon .cala{top:-61px;height:868px;width:712px;left:447px}
+.mar.segon .text.mut{top:306px;left:693px}
+.sucre.primer .text{top:74px;font-size:34px}
+.sucre.primer .text p+p{margin-top:15px}
+.sucre.primer .text p.estira{margin-top:53px}
+.sucre.primer .text .ampla{color:#8c291f;font:700 36px/1.24 Negreta,sans-serif}
+.sucre.tot .vora{background:none;width:196px;left:28px;overflow:hidden}
+.sucre.tot .vora i{position:absolute;top:0;bottom:0;width:33px;background-image:var(--audience);background-size:1036px 195%;background-position:0 0;background-repeat:no-repeat}
+.sucre.tot .vora i:nth-child(odd){transform:scaleX(-1)}
+.sucre.tot .vora::after{content:"";position:absolute;inset:0;bottom:23%;background-image:var(--audience);background-position:0% 0%;background-size:1036px 1262px;mask-image:linear-gradient(to bottom,black 0%,transparent 46%),linear-gradient(to right,black 42%,transparent 97%);mask-composite:intersect}
+.sucre.tot .cases{left:223px}
+.sucre.tot .text.dreta{font-size:36px}
+.mar.tot .camp{top:5px;height:750px;background-size:100% 193.5%}
+.mar.tot .text.esquerra{width:464px}
+.mar.tot .text.esquerra p+p{font-size:35px}
+.mar .text .remor{letter-spacing:3px;font-family:Titol;font-size:36px}
+.planxa .art{box-shadow:none;aspect-ratio:auto}
+.planxa .art:not(.vora)::after{display:none}
+.sucre.tot .vora i{width:34.7px}
+.sucre.tot .vora{width:198px}
+.sucre.tot .vora::after{background-image:var(--audience);mask-image:linear-gradient(to bottom,#000 0%,#000 35%,transparent 52%),linear-gradient(to right,#000 40%,transparent 99%);mask-composite:intersect}
+.mar.segon .cala{mask-image:linear-gradient(90deg,transparent 0%,#000 35%)}
+.mar.tot .camp{height:750px;top:5px;background-size:100% 193.5%}
+.tapa{position:absolute;inset:0}
+.tapa .camps{position:absolute;background-image:var(--portades);background-size:200% 100%;background-repeat:no-repeat}
+.tapa.sucre .camps{left:111px;top:23px;width:431px;height:536px;background-position:100% 0;clip-path:inset(0 round 21px)}
+.tapa.mar .camps{left:129px;top:23px;width:413px;height:540px;background-position:0 0;clip-path:path('M12 14 Q200 -1 370 6 Q402 6 405 36 L412 506 Q412 534 383 534 L3 538 Z')}
+.tapa.sucre::before{content:"";position:absolute;left:534px;top:104px;width:15px;height:362px;background:linear-gradient(90deg,#f5be39,#d46f08,#841c0a,#c14e10);border-radius:3px}
+.tapa svg{position:absolute;inset:0;font-family:Titol,serif;font-weight:700;fill:#411313;letter-spacing:-1.8px}
+.tapa.mar svg{fill:#122945;top:-3px}
+.mar.primer .text{top:63px;font-size:32.5px;line-height:1.24}
+.mar.primer .text p+p{margin-top:14px}
+.assaig .text{top:96px;bottom:129px;display:flex;flex-direction:column;justify-content:center;font-size:35px;line-height:1.33;text-wrap:pretty}
+.assaig.mar .text{font-size:34px}
+.assaig .text p{flex:none}
+.assaig .text p+p{margin-top:21px}
+.assaig .veu{font:700 37px/1.22 Titol,serif;color:#8a2a19}
+.assaig.mar .veu{color:#204e78;font-family:Gesto,serif;font-size:39px}
+.assaig.mar.p16 .veu{font-size:51px}
+.assaig.mar.p16 .dreta .veu:last-child{padding-top:85px}
+.assaig.sucre.p18 .dreta{bottom:325px}
+.record{position:absolute;left:729px;top:423px;width:244px;height:216px;background-image:var(--audience);background-size:1271px 1694px;background-position:-983px -1258px;mask-image:radial-gradient(ellipse 50% 50%,#000 75%,transparent 98%)}
+:where(.mar).escena .paint,:where(.mar).escena .tinta{position:absolute;left:42px;top:0;width:1116px;height:750px;background-size:100% 100%;background-repeat:no-repeat}
+:where(.mar).escena .tinta{inset:0;width:auto;height:auto}
+:where(.mar).escena .text{color:#112843;letter-spacing:-.46px;text-wrap:pretty;overflow-wrap:normal;hyphens:none;font-kerning:normal}
+:where(.mar).escena .text p+p{margin-top:var(--gap)}
+:where(.mar).escena .text p{orphans:2;widows:2}
+:where(.mar).escena.nit{background:#081e3a}
+:where(.mar).escena.nit .text,:where(.mar).escena .text.invers{color:#fff5dc}
+:where(.mar).escena .text.paper{color:#112843}
+:where(.mar).escena .text .cant{font:700 1.08em/1.17 Gesto, Liter, serif;color:#214f81}
+:where(.mar).escena.nit .text .cant,:where(.mar).escena .text.invers .cant{color:#ffcf90}
+:where(.mar).escena .text .gran{font:700 1.27em/1.13 Gesto, Liter, serif}
+:where(.mar).escena .text .petit{font:700 1.04em/1.16 Gesto, Liter, serif}
+:where(.mar).escena .text .ambre{color:#ffcf90}
+:where(.mar).escena .text .indigo{color:#214f81}
+:where(.mar).escena .text .entra{padding-left:45px}
+:where(.mar).escena .text .aire{margin-top:34px}
+:where(.mar).escena .text .centre{text-align:center}
+:where(.mar).escena .text .final{text-align:right}
+:where(.mar).escena .text .pes{font-family:Titol,serif;font-weight:700}
+.mar.segon .text.mut{left:745px;width:363px}
+:where(.mar).escena.e14.fulls{background:#423349}
+:where(.sucre).escena .paint,:where(.sucre).escena .tinta{position:absolute;left:42px;top:0;width:1116px;height:750px;background-size:100% 100%;background-repeat:no-repeat}
+:where(.sucre).escena.fulls{background:#ffebd0}
+:where(.sucre).escena .tinta{inset:0;width:auto;height:auto}
+:where(.sucre).escena .text{font-family:Lletra,sans-serif;color:#41162e;letter-spacing:-.56px;text-wrap:pretty;overflow-wrap:normal;hyphens:none;font-kerning:normal}
+:where(.sucre).escena .text p+p{margin-top:var(--gap)}
+:where(.sucre).escena .text p{orphans:2;widows:2}
+:where(.sucre).escena .text .cant{font:700 1.048em/1.15 Negreta,Lletra,sans-serif;color:#8a251b}
+:where(.sucre).escena .text .gran{font:700 1.28em/1.12 Negreta,Lletra,sans-serif;color:#8f210d}
+:where(.sucre).escena .text .petit{font:700 1.04em/1.16 Negreta,Lletra,sans-serif}
+:where(.sucre).escena .text .sua{color:#005148}
+:where(.sucre).escena .text .entra{padding-left:45px}
+:where(.sucre).escena .text .aire{margin-top:34px}
+:where(.sucre).escena .text .centre{text-align:center}
+:where(.sucre).escena .text .final{text-align:right}
+:where(.sucre).escena .text .pes{font-family:Negreta,sans-serif;font-weight:700}
+:where(.sucre).escena .ruta::before{content:"";float:left;width:150px;height:312px;shape-outside:polygon(0% 39%,95% 65%,100% 100%,0 100%)}

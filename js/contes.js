@@ -405,10 +405,93 @@ const renderContesPrev=render;
 render=function(){
  if(state.place==='contes'||state.place==='lector'){document.body?.classList.toggle('welcome-open',false);renderContes();return}
  renderContesPrev();
- if(state.place==='library'){const foot=app.querySelector('.footer');if(foot)foot.textContent='🦊 LLEGIM! · CONTES A DAMUNT · LLIBRES MOSSEGATS AL TERRA'}
+ if(state.place==='library'){muntaContesMinuscules();const foot=app.querySelector('.footer');if(foot)foot.textContent='🦊 LLEGIM! · CONTES A DAMUNT · LLIBRES MOSSEGATS AL TERRA'}
 };
 document.addEventListener('keydown',e=>{
  if(state.place!=='lector')return;
  if(e.key==='ArrowRight'){e.preventDefault();turnPage(1)}
  else if(e.key==='ArrowLeft'){e.preventDefault();turnPage(-1)}
 });
+
+// Entrada independent. Manté l’estat de Llegim i el lector de Contes Vius.
+function muntaContesMinuscules(){
+ const layer=app.querySelector('.world > .art > svg.hit-layer');
+ if(!layer||layer.querySelector('#contes-minuscules'))return;
+ const entry=document.createElementNS(layer.namespaceURI,'g');
+ entry.id='contes-minuscules';
+ entry.setAttribute('role','button');
+ entry.setAttribute('tabindex','0');
+ entry.setAttribute('aria-label','Contes en minúscules');
+ entry.setAttribute('aria-haspopup','dialog');
+ entry.innerHTML=`<title>Contes en minúscules</title>
+  <image href="contes-minuscules/art/senyal.webp" x="909" y="346" width="203" height="135" pointer-events="none" style="filter:drop-shadow(0 0 8px #ffcf3f)"/>
+  <g class="firefly" pointer-events="none" aria-hidden="true"><circle cx="1010" cy="361" r="12"/><circle cx="1010" cy="361" r="6"/></g>
+  <rect x="909" y="346" width="203" height="135" rx="16" fill="transparent" pointer-events="all" cursor="pointer"/>`;
+ const art=entry.querySelector('image');
+ art.addEventListener('error',()=>{
+  // Encara es pot entrar quan falla la imatge del senyal.
+  art.remove();
+  entry.insertAdjacentHTML('afterbegin','<rect x="920" y="355" width="180" height="112" rx="16" fill="#ffedc6" stroke="#ab652a" stroke-width="5"/><text x="1010" y="436" text-anchor="middle" fill="#432043" font-size="78" font-weight="bold">a b</text>');
+ },{once:true});
+ layer.append(entry);
+ entry.addEventListener('click',e=>open(e.detail>0));
+ entry.addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)open()}
+ });
+ function open(touch=false){
+  if(!entry.isConnected||state.place!=='library'||app.inert||document.querySelector('dialog[open]'))return;
+  const dialog=document.createElement('dialog');
+  dialog.setAttribute('aria-label','Contes en minúscules');
+  dialog.style.cssText='position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;margin:0;border:0;background:#211734;color:#ffe9af;overflow:hidden;text-align:center';
+  dialog.innerHTML=`<section style="margin:36vh auto 0"><p role="status"></p>
+   <button type="button" class="pill">← Llegim!</button>
+   <button type="button" class="pill" hidden>Torna-ho a provar</button></section>`;
+  const info=dialog.querySelector('section'),[back,retry]=info.querySelectorAll('button');
+  let frame,timer;
+  // Si 0A7 bloqueja el joc des d’una altra pestanya, l’avís té prioritat.
+  const avis=document.getElementById('restauracio');
+  const bloquejat=()=>avis?.hidden===false;
+  const watch=new MutationObserver(()=>{if(!entry.isConnected||bloquejat())leave()});
+  function leave(home=false){
+   if(!dialog.isConnected)return;
+   watch.disconnect();clearTimeout(timer);
+   dialog.close();dialog.remove();
+   if(bloquejat())return;
+   app.inert=false;
+   if(!entry.isConnected)return;
+   if(home)action('home');else entry.focus({preventScroll:true});
+  }
+  function load(){
+   clearTimeout(timer);frame?.remove();
+   const next=document.createElement('iframe');
+   frame=next;next.title='Contes en minúscules';next.hidden=true;
+   next.style.cssText='width:100%;height:100%;border:0;vertical-align:top';
+   info.firstElementChild.textContent='Obrim la biblioteca…';retry.hidden=true;back.focus();
+   function error(){
+    if(!next.isConnected)return;
+    clearTimeout(timer);next.remove();
+    info.firstElementChild.textContent='No s’ha pogut obrir la biblioteca.';
+    retry.hidden=false;retry.focus();
+   }
+   next.onload=()=>{
+    if(!next.isConnected)return;
+    const doc=next.contentDocument;
+    if(doc?.documentElement.dataset.minuscules!=='llest'||[...doc.querySelectorAll('link[rel=stylesheet]')].some(l=>!l.sheet))return error();
+    clearTimeout(timer);
+    doc.addEventListener('tanca-minuscules',e=>leave(e.detail==='inici'),{once:true});
+    info.hidden=true;next.hidden=false;next.contentWindow.focus();
+    doc.dispatchEvent(new CustomEvent('mostra-minuscules',{detail:touch?'tacte':'teclat'}));
+   };
+   next.onerror=error;
+   timer=setTimeout(error,16000);
+   next.src='contes-minuscules/index.html';
+   dialog.append(next);
+  }
+  retry.onclick=load;back.onclick=()=>leave();
+  dialog.oncancel=e=>{e.preventDefault();leave()};
+  document.body.append(dialog);dialog.showModal();app.inert=true;
+  watch.observe(app,{childList:true,subtree:true});
+  if(avis)watch.observe(avis,{attributes:true,attributeFilter:['hidden']});
+  load();
+ }
+}
