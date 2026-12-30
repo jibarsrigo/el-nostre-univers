@@ -27,3 +27,10 @@
 .raco-parcial footer{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:1.1em}
 .raco-parcial button.f2-btn{min-height:48px;font-size:1em;padding:.6em 1.15em}
 .raco-parcial button[value=cancel]{background:#4b3568;color:#fff3dc;border-color:#ac91c7;box-shadow:none}
+
+#app[inert]:has(+ #restauracio:not([hidden])){visibility:hidden}
+#restauracio:not([hidden]){position:fixed;inset:0;z-index:2147483647;background:radial-gradient(ellipse at top,#563779,#140f2d);color:#fff;display:grid;place-items:center;text-align:center;padding:1rem;overflow:auto;font-size:clamp(16px,2.3vw,24px);line-height:1.4}
+#restauracio>div{max-width:33em;background:#251838;border:2px solid #efcc84;border-radius:1.2em;padding:1.4em;box-shadow:0 .5em 2em #150e27}
+#restauracio h1{color:#ffe09a;font-size:1.25em;margin:0}
+#restauracio button{background:#ffd980;color:#24173a;font:inherit;font-weight:800;border:none;min-height:48px;cursor:pointer;border-radius:1em;margin:.35em;padding:.55em 1.1em}
+#restauracio #restauracio-rescat{background:#503771;color:white;font-size:.8em}
