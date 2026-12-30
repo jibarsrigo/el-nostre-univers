@@ -32,7 +32,11 @@ window.Accio = (() => {
   const arc = x => 4 * x * (1 - x);
   const seed = i => { const x = sin(17.3 * i + .5) * 317; return x - Math.floor(x); };
 
-  function play(layer, {kind, actor, art, fx, reduce, done}) {
+  function plus(items,friend){
+    return [...items.flatMap(k=>props[k]),'obj-hat',...(friend?[friend+'-normal',friend+'-sorpresa']:[])];
+  }
+  function play(layer, {kind, actor, art, fx, reduce, done, mixers,partner,paused,offer,preview=false,whole=false,showIndex=()=>{}}) {
+    const length=mixers.length===3?5.61:mixers.length===2?4.46:2.19;
     const bun = actor === 'bunyol', height = bun ? 460 : 550;
     const canvas = document.createElement('canvas');
     const scale = Math.min(1, Math.max(.5, layer.clientWidth * devicePixelRatio / 1600));
@@ -44,7 +48,7 @@ window.Accio = (() => {
     c.scale(canvas.width / 1600, canvas.height / 1000);
     const images = {};
     let cancel = false, frame = 0, t = 0, last = 0, sounded = false;
-    const decode = assets(kind, actor).map(key => {
+    const decode = [...new Set([...assets(kind, actor),...plus(mixers,partner)])].map(key => {
       const img = images[key] = new Image();
       img.src = art(key);
       return img.decode();
@@ -89,7 +93,7 @@ window.Accio = (() => {
       const id = pose || 'sorpresa';
       draw(actor + '-' + id, x + sin(turn)*h/2, foot - cos(turn)*h/2, h, turn, flip);
       const head = h * (bun ? .79 : .85);
-      return [x + sin(turn) * head + (bun ? 27 : 8), foot - cos(turn) * head];
+      return face=[x + sin(turn) * head + (bun ? 27 : 8), foot - cos(turn) * head];
     }
     function star(x, y, r, angle, color = '#ffdb55') {
       c.save(); c.translate(x,y); c.rotate(angle); c.beginPath();
@@ -282,7 +286,7 @@ window.Accio = (() => {
       const gx = 1404 - 517*float - 123*chase, gy = 460+44*sin(5*t)-3*float;
       const size = 51 + 327*float + 207*chase;
       const flare = .72 + .24*sin(t*8);
-      c.fillStyle = 'rgba(27,14,55,'+ .49*float +')'; c.fillRect(0,0,1600,1000);
+      c.fillStyle = 'rgba(27,14,55,'+ (partner?.26:.49)*float +')'; c.fillRect(0,0,1600,1000);
       glow(gx,gy,598,'#62ffff83');
       for (let i=4; i>=1; i--) {
         draw('trampa-ghost',gx+i*66,gy + 72*sin(4*t+i*.91),size*(1-i*.119),.13*i,true,(.26-i*.047)*float);
@@ -374,16 +378,119 @@ window.Accio = (() => {
       dizzy(x, (bun ? 405:251) - (bun ? 138:113)*closer,t-1.72);
     }
 
+
+    let choose=!!partner&&!preview, awaiting=false, backToFirst=false;
+    let face=[576,450], destination=[1232,480], chimed=false, finalChime=false;
+    // El segon lladre veu la primera broma. Recula quan li arriba el rebot.
+    function friend(){
+      if(!partner)return;
+      const delayHit=backToFirst?(mixers[2]?1.38:9):0;const big=partner==='llamp', high=big?465:398;
+      const peek=arc(p(.3,1.64)),realise=s(1.8,2.51), impact=arc(p(3.06+delayHit,3.82+delayHit));
+      const byBalloon=!backToFirst&&mixers[1]==='bubble'?s(3.12,4.15):0;
+      const angle=-.116*peek-.09*realise+.32*impact;
+      const h=high+62*realise-35*arc(p(2.27,2.63));
+      const y=817-108*impact-106*byBalloon+12*sin(t*6)*byBalloon;
+      const x=1232+sin(angle)*h*.5;
+      shade(1232,170-impact*40,823);
+      draw(partner+(t>2.84+delayHit?'-sorpresa':'-normal'),x,y-h*.5*cos(angle),h,angle,true);
+      destination=[1232+sin(angle)*h*.83-(big?8:27),y-h*(big?.85:.79)*cos(angle)];
+    }
+    function decorate(k,u,x,y,h,wave,first){
+      const hi=arc(clamp(u*2)),left=first?-1:1;
+      if(k==='bubble'){
+        for(let i=0;i<6;i++)orb(x+sin(i*2.25)*155*wave,y-18+i*21-wave*112,12+i*5,wave);
+        orb(x,y+42,162+44*hi,.95);
+      }else if(k==='cake'){
+        scatter('cream',x,y,u,31);
+        const cream=images['trampa-cake'];
+        const mustache=first&&kind==='ghost'?-26:0;
+        const lipX=x+mustache,lipY=y+(first?30:21);
+        for(let j=-2;j<=2;j++){
+          const d=10+wave*(37+14*sin(j*19)),xx=lipX+j*20,yy=lipY+3*j*j;
+          if(j%2===0){
+            const g=c.createLinearGradient(xx-9,yy,xx+9,yy);
+            g.addColorStop(0,'#ae5b5b');g.addColorStop(.4,'#fff6de');g.addColorStop(1,'#ed9788');
+            ellipse(xx,yy+.48*d,8,d*.58,g);
+          }
+          c.save();c.translate(xx,yy);c.rotate(j*.34);
+          c.beginPath();c.ellipse(0,0,26,15,0,0,tau);c.clip();
+          c.drawImage(cream,121+17*seed(j),173,101,69,-28,-18,56,36);c.restore();
+        }
+        c.save();c.translate(lipX+43*left,lipY-106-40*hi);
+        c.beginPath();c.moveTo(-23,-19);c.lineTo(17,-19);c.lineTo(17,-44);c.lineTo(41,-44);
+        c.lineTo(41,16);c.lineTo(-23,16);c.closePath();c.clip();
+        c.drawImage(cream,361,301,115,106,-23,-44,64,60);c.restore();
+      }else if(k==='noise'){
+        const pop=32*hi;
+        for(let j=0;j<6;j++)glow(x+left*92+left*j*46,y+59-pop-j*18+20*sin(6*t+j),80*wave,'#dcffa15f');
+        draw('trampa-noise',x+left*(kind==='ghost'?-176:157),y+98-pop,117-51*hi,.53*left,left<0);
+      }else if(k==='pillows'){
+        scatter('feather',x,y,u,21);
+        draw('trampa-pillows',x+left*103,y+(kind==='ghost'?228:158)-39*hi,176,left*.51-.6*hi);
+      }else if(k==='hatspider'){
+        const x1=x+left*(112+44*sin(8*u)),y1=y+63*wave-64*hi;
+        line(x,y-80,x1,y1,'#fff7d7',4);
+        draw('obj-hat',x,y-91-25*hi,109,.25*left);
+        draw('trampa-aranya',x1,y1,111,.25*sin(8*u));
+      }else if(k==='duckflight'){
+        const dx=x+left*7,dy=y-128-52*hi;
+        draw('obj-duck',dx,dy,128,.25*sin(8*u),left>0);
+        for(const j of [-1,0,1])line(dx-left*74,dy-4,dx-left*(97+hi*18),dy+20*j,'#ffe679',5);
+      }else if(k==='ghost'){
+        const x1=x+left*185,y1=y-8+sin(t*8)*22;
+        glow(x1,y1,181,'#72d7ff78');
+        draw('trampa-ghost',x1,y1,189+48*hi,.23*sin(8*u),left>0);
+        if(wave>.01)draw('obj-hat',x1,y1-91,80*wave,.24*left);
+      }else if(k==='foot'){
+        draw('trampa-foot',x-20,y-106-58*hi,133,.2*left+.18*hi,left>0);
+        scatter('star',x,y-96,u,13);
+      }
+    }
+    function relay(k,start,end,back){
+      if(!k||t<start)return;
+      const b=p(start,end), curve=arc(b), returnToActor=!partner||(back?!backToFirst:backToFirst);
+      const from=back?(partner?(backToFirst?face:destination):[1114,533]):[
+        {cake:606,ghost:787,bubble:828,pillows:899,noise:576,duckflight:777,hatspider:928,foot:987}[kind],
+        {cake:409,ghost:471,bubble:377,pillows:653,noise:774,duckflight:616,hatspider:396,foot:660}[kind]];
+      const target=returnToActor?face:destination;
+      const x=target[0],y=Math.max(175,target[1]),side=returnToActor?-1:1;
+      const bx=mix(from[0],x,b)+curve*(returnToActor&&!back?258:side*44);
+      const by=mix(from[1],y,b)-Math.min(205,Math.min(from[1],y)*.5)*curve;
+      const h=(111+68*b)*s(start,start+.18),age=t-end;
+      if(age<0){
+        if(kind==='bubble'&&!back)orb(bx,by,h*.87,1);
+        glow(bx,by,h*.77,'#ffe48993');
+        if(k==='bubble')orb(bx,by,h*.55,1);
+        else draw(Pla.trucs[k].a[0],bx,by,h,side*b*(k==='duckflight'?1:6.29),!returnToActor);
+        if(kind==='cake'&&!back)for(let j=0;j<4;j++)
+          ellipse(bx+(j-1.5)*.16*h,by-.35*h+6*sin(j),.11*h,.091*h,'#fff7dc');
+      }else{
+        if(back?!finalChime:!chimed){
+          if(back)finalChime=true;else chimed=true;
+          if(!reduce)fx(({cake:'cake',ghost:'ghost',pillows:'pillows',foot:'foot',duckflight:'duck',bubble:'bubble',hatspider:'spider',noise:'user-pet'})[k],.78);
+        }
+        flash(x,y,age);
+        decorate(k,age,x,y,h,s(end,end+.38),returnToActor);
+      }
+    }
+
     const render = {cake,bubble,pillows,hatspider,ghost,noise,duckflight,foot}[kind];
-    const closeUp = bun && still[kind];
+    const closeUp = null;
     const vignette = c.createRadialGradient(700,491,318,700,491,985);
     vignette.addColorStop(0,'#1b102500'); vignette.addColorStop(1,'#1b102596');
+    let shown=-1;
+    if(preview&&!whole&&!reduce)t=mixers.length===3?3.36:mixers.length===2?2.12:0;
     function paint() {
+      const current=t>=3.52&&mixers[2]?2:t>=2.2&&mixers[1]?1:0;
+      if(shown!==current){shown=current;showIndex(current)}
       c.clearRect(0,0,1600,1000);
       c.save(); c.globalAlpha = .79*s(0,.61); c.fillStyle = vignette;
       c.fillRect(0,0,1600,1000); c.restore();
       const cut = closeUp && images[closeUp].naturalWidth ? s(2.06,2.36) : 0;
-      if (cut < 1) render();
+      friend();
+      render();
+      relay(mixers[1],2.20,3.13,false);
+      relay(mixers[2],3.52,4.51,true);
       if (cut) {
         draw(closeUp,800,500,1000+37*s(2.13,3.06),0,false,cut);
         if (kind === 'pillows') scatter('feather',1135,343,t-2.18,13);
@@ -398,14 +505,23 @@ window.Accio = (() => {
     // El moviment reduït conserva el desenllaç. Cap temporitzador avança el relat.
     function tick(now) {
       if (cancel) return;
+      if(paused()||awaiting){last=now;frame=requestAnimationFrame(tick);return}
       if (!last) last = now;
-      t = Math.min(3.12, t + Math.min(.13, (now-last)/1000));
+      t = Math.min(length, t + Math.min(.13, (now-last)/1000));
       last = now;
+      if(choose&&(reduce||t>=2.2)){
+        t=2.2;paint();choose=false;awaiting=true;
+        offer(face[0],destination[0],target=>{
+          if(cancel||!awaiting)return;
+          backToFirst=target==='same';awaiting=false;last=0;
+        });
+        frame=requestAnimationFrame(tick);return;
+      }
       if (reduce) {
         const elapsed = t;
-        if (!sounded) { t = 3.12; paint(); t = elapsed; }
+        t=length; paint(); t=elapsed;
       } else paint();
-      if (t < (reduce ? .5 : 3.12)) frame = requestAnimationFrame(tick);
+      if (t < (reduce ? .5 : length)) frame = requestAnimationFrame(tick);
       else done();
     }
     Promise.allSettled(decode).then(() => {
@@ -415,5 +531,5 @@ window.Accio = (() => {
     });
     return clean;
   }
-  return {assets, play};
+  return {assets, play, plus};
 })();
