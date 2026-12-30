@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ca" translate="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="google" content="notranslate"><link rel="icon" href="data:,">
+<title>EL MEU CIRCUIT · LES CANIQUES MÀGIQUES</title>
+<link rel="stylesheet" href="taller.css?v=taller01"></head>
+<body><main id="frame" aria-label="El meu circuit">
+<canvas id="stage" width="1600" height="900" aria-label="MOU LES PECES O ARROSSEGA EL FONS. TOCA UNA CANICA PER FER LA PROVA."></canvas>
+<header>
+ <div class="group"><button id="back" data-i="back">TORNAR</button><button class="round" id="settings" data-i="tools" aria-label="OPCIONS DE LA TAULA"></button><button class="round" id="follow" aria-label="SEGUEIX LA CANICA" data-i="aim" hidden></button><button class="round" data-i="sound" id="sound" aria-label="LLEVA EL SO"></button><button class="round" id="out" data-i="zoomOut" aria-label="ALLUNYA"></button><button class="round" id="in" data-i="zoomIn" aria-label="ACOSTA"></button></div>
+ <h1 id="nameBox"><canvas width="716" height="82" id="mini" aria-label="TOCA EL MAPA PER ANAR-HI" hidden></canvas><img src="../../assets/ui-icon-engranatge.webp" alt=""><span><small>EL MEU CIRCUIT</small><span id="title">EL BERENAR D’EN TINET</span></span><img src="../../assets/ui-icon-engranatge.webp" alt=""></h1>
+ <div class="group"><button class="round" id="whole" data-i="fit" aria-label="TOTA LA TAULA"></button><button class="round" id="mat" aria-label="TRIA UNA CANICA"></button><button id="save" data-i="save">DESA</button><button id="hint"><img src="../../assets/ui-icon-bombeta.svg" alt="">PISTA</button></div>
+</header>
+<footer>
+ <div class="group">
+ <button id="tools" data-i="tools">PECES</button>
+ <button class="round" id="undo" data-i="undo" aria-label="DESFÉS"></button>
+ <button class="round" id="slower" data-i="snail" aria-pressed="false" aria-label="A POC A POC"></button>
+ </div>
+ <button id="emptyTable" data-i="plus" hidden>TAULA BUIDA</button><div id="msg" aria-live="polite"></div><div id="actions" class="group" hidden></div>
+ <div class="group">
+ <button id="stop" class="round" data-i="reset" aria-label="TORNA A PREPARAR LA MÀQUINA"></button>
+ <button id="start" class="main" data-i="play">PROVA</button>
+ </div>
+</footer>
+<div id="tray" hidden><nav id="calaixos"></nav><button id="prv" class="round" data-i="back" aria-label="ANTERIOR"></button><div id="choices"></div><button id="nxt" class="round" data-i="east" aria-label="SEGÜENT"></button><button id="defaultSize" class="round" data-i="size" aria-label="MIDA DE LES PECES NOVES"></button><button id="shut" class="round" data-i="x" aria-label="TANCA"></button></div>
+<section id="home" hidden>
+<button id="leaveTaller" data-i="back">TORNAR</button>
+<div class="hg"><button id="legacy" hidden>INVENTS ANTERIORS</button><button id="homeAudio" class="round" data-i="sound" aria-label="SO"></button><button id="homeFull" class="round" data-i="full" aria-label="PANTALLA COMPLETA"></button></div>
+<h1><img src="../../assets/ui-icon-engranatge.webp" alt=""><span><small>LES CANIQUES MÀGIQUES</small>EL MEU CIRCUIT</span><img src="../../assets/ui-icon-engranatge.webp" alt=""></h1>
+<img id="mascotL" class="host" alt="EN TINET"><img id="mascotR" class="host" alt="NA MELI">
+<div class="starts">
+<button class="poster" id="blank"><span class="picture" id="one"></span><strong>TAULA BUIDA</strong></button>
+<button class="poster" id="finish"><span class="picture" id="two"></span><strong>ACABA LA MÀQUINA</strong></button>
+<button class="poster" id="transform"><span class="picture" id="three"></span><strong>TRANSFORMA UN CIRCUIT</strong></button>
+</div>
+<div class="group" id="homeBtns"><button id="shelf" data-i="shelf">ELS MEUS INVENTS</button><button id="continue" class="main" data-i="play">CONTINUA</button><button id="ideas"><img src="../../assets/ui-icon-bombeta.svg" alt="">IDEES</button></div>
+</section>
+<div id="shade" hidden><article role="dialog" aria-modal="true" aria-labelledby="modalName">
+<button id="close" class="round" data-i="x" aria-label="TANCA"></button><h2 id="modalName"></h2><div id="inside"></div></article></div>
+<section id="theOriginal" hidden><iframe title="CIRCUIT ORIGINAL" id="copy"></iframe><div class="group"><button id="leaveOriginal" data-i="back">TORNAR</button><button class="main" id="take" data-i="tools">AL TALLER</button></div></section>
+<div id="loading">EL MEU CIRCUIT</div>
+</main>
+<script src="../experiments-v2/sons.js"></script>
+<script src="originals.js?v=taller01"></script>
+<script src="taller.js?v=taller01"></script>
+</body></html>

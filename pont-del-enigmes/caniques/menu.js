@@ -45,7 +45,19 @@ function mark(card){
  star.style.cssText='position:absolute;top:3%;right:2%;width:17%;aspect-ratio:1;border:0;background:none;pointer-events:none;filter:drop-shadow(0 2px 3px #402041)';
  card.append(star);
 }
-let lastRun=restore(),theatre=null,observer;
+let lastRun=restore(),theatre=null,observer,parkedWorkshop=null;
+const workshopKey='pont04-circuit-ampliat-1-';
+const attemptsHere=new Map();
+function remember(n,cfg){
+ if(!cfg||JSON.stringify(attemptsHere.get(n))===JSON.stringify(cfg))return;
+ attemptsHere.set(n,structuredClone(cfg));
+ try{localStorage.setItem(workshopKey+'origin-'+n,JSON.stringify(cfg))}catch{}
+}
+function v2(n,r){
+ if(n===13)return {height:r.height,piece:r.piece};
+ if(n===24)return {height:r.height,wedge:r.wedge,rope:r.rope,open:r.open};
+ return Array.isArray(r.active)?{v:r.active.slice()}:null;
+}
 function connect(card,n){
  if(!$('invent')||typeof layout!=='function')return;
  const win=card.contentWindow,doc=card.contentDocument,stage=doc.getElementById('stage');
@@ -53,6 +65,11 @@ function connect(card,n){
  function capture(){
   if(current!==card)return;
   const r=win.report();
+  if(n>12){
+   // La màquina nova i les còpies antigues tenen formats diferents.
+   if(r.shots>0&&(r.phase==='playing'||r.phase==='result'))remember(n,v2(n,r));
+   return;
+  }
   if(n===6){
    if(r.phase!=='roll')return;
   }else{
@@ -62,14 +79,21 @@ function connect(card,n){
   }
   const cfg=layout(n,r.cfg??r);
   if(!cfg)return;
-  lastRun={n,cfg};
+  remember(n,cfg);lastRun={n,cfg};
   try{localStorage.setItem(lastKey,JSON.stringify(lastRun))}catch{}
  }
  if(n===4){
   // La granota pot deixar el tir en cua fins que acaba de pujar la rampa.
   observer=new MutationObserver(capture);
   observer.observe(stage,{attributes:true,attributeFilter:['data-phase']});
- }else if(n<=12)stage.addEventListener('pointerup',capture); // Les còpies antigues empren desviaments binaris.
+ }else if(n<=12)stage.addEventListener('pointerup',capture);
+ else{
+  // Després del gest, i també quan el resultat obre un camí nou.
+  const readAttempt=()=>queueMicrotask(capture);
+  for(const name of ['pointerup','click','keydown'])win.addEventListener(name,readAttempt);
+  observer=new MutationObserver(capture);
+  observer.observe(doc.querySelector('footer'),{attributes:true,attributeFilter:['class']});
+ }
  if((n===12||n===18||n===24)&&win.pausaTeatre&&doc.getElementById('invent')){
   const button=doc.getElementById('invent');
   button.hidden=false;
@@ -133,7 +157,14 @@ function menu(focus=false){
  observer?.disconnect();observer=null;
  current?.remove();current=null;
  $('load').hidden=true;
+ if(parkedWorkshop){
+  current=parkedWorkshop;parkedWorkshop=null;current.hidden=false;
+  current.contentWindow.resumeWorkshop?.();
+  current.contentDocument.getElementById('legacy')?.focus({preventScroll:true});
+  return;
+ }
  const invent=window.obreInvent;
+ attemptsHere.clear();
  delete window.obreInvent;
  if(theatre){
   current=theatre;theatre=null;current.hidden=false;
@@ -150,7 +181,7 @@ function mount(path,title,tag=''){
  const frame=current=document.createElement('iframe');
  frame.title=title;frame.allow='autoplay';
  frame.style.visibility='hidden';
- const audible=Number(path)>=13?experimentsSound:sound;
+ const audible=Number(path)>=13||window.obreInvent?experimentsSound:sound;
  frame.src=path+'/index.html?so='+(audible?'1':'0')+tag;
  loader=setTimeout(()=>menu(true),25000);
  document.body.append(frame);
@@ -161,14 +192,21 @@ function open(i){
  mount(number(i),names[i],i>=12?'&v=caniquesv2':i===5?'&v=segona':i>=11?'&v=llargs1':'');
 }
 function workshop(){
- window.obreInvent={last:structuredClone(lastRun),theatre:!!theatre&&lastCard<12};
- mount('lliure','EL MEU CIRCUIT','&v=gran1');
+ window.obreInvent={last:structuredClone(lastRun),theatre:false,
+  fromGame:theatre?lastCard+1:0,attempts:structuredClone([...attemptsHere])};
+ mount('taller','EL MEU CIRCUIT','&v=taller01');
 }
 addEventListener('message',e=>{
  if(e.origin!==location.origin||!current||e.source!==current.contentWindow||e.data?.joc!=='caniques')return;
  switch(e.data.action){
+  case 'antics':
+   if(window.obreInvent&&!parkedWorkshop){
+    parkedWorkshop=current;current.hidden=true;current=null;
+    mount('lliure','INVENTS ANTERIORS','&v=gran1');
+   }
+   break;
   case 'so':
-   if(!window.obreInvent&&lastCard>=12&&typeof e.data.actiu==='boolean')experimentsSound=e.data.actiu;
+   if((window.obreInvent||lastCard>=12)&&typeof e.data.actiu==='boolean')experimentsSound=e.data.actiu;
    break;
   case 'fet':
    if(!window.obreInvent&&lastCard>=12){
