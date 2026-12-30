@@ -4,6 +4,16 @@
   const origin = location.origin;
   let active = null;
   const TIMEOUT = 25000;
+  const recovery = document.getElementById('restauracio');
+  const recoveryBlocked = () => (recovery && !recovery.hidden) ||
+    (typeof Restauracio !== 'undefined' && !Restauracio.disponible());
+
+  function focusRecovery() {
+    if (!recovery || recovery.hidden) return;
+    // Deixam el focus a l’avís. Intro només confirma si s’ha triat el botó.
+    recovery.tabIndex = -1;
+    recovery.focus({preventScroll:true});
+  }
   // Android pot canviar l’altura visible en mostrar la barra del navegador.
   // Ajustam només aquest overlay, sense recrear l’iframe ni demanar fullscreen.
   function watchViewport(s) {
@@ -35,10 +45,17 @@
     active = null;
     clearTimeout(s.timer);
     s.stopViewport?.();
+    s.stopRecovery?.();
     s.overlay.remove();
+    // La recuperació conserva el bloqueig i el control de la reobertura.
+    if (recoveryBlocked()) {
+      s.app.inert = true;
+      if (!s.pageHiding) focusRecovery();
+      return true;
+    }
     s.app.inert = s.priorInert;
     const restoreFocus = () => {
-      if (!active && s.trigger?.isConnected) s.trigger.focus({preventScroll:true});
+      if (!active && !recoveryBlocked() && s.trigger?.isConnected) s.trigger.focus({preventScroll:true});
     };
     restoreFocus();
     // Removing a focused child frame can reset parent focus after the message handler.
@@ -54,7 +71,7 @@
   }
   function open(trigger = document.activeElement, options = {}) {
     const app = document.getElementById('app');
-    if (active || !app || app.inert || !/^https?:$/.test(location.protocol)) return false;
+    if (active || !app || app.inert || recoveryBlocked() || !/^https?:$/.test(location.protocol)) return false;
     const overlay = document.createElement('section');
     // Both cards pass through the same workshop adapter. Never accept a URL from the DOM.
     const mitjanit = trigger?.dataset?.np === 'mitjanit';
@@ -84,10 +101,18 @@
       s.app.dispatchEvent(new CustomEvent('nostre-nadal-unavailable',{detail:reason}));
     };
     frame.addEventListener('error',()=>s.fail('load'));
-    frame.src=mitjanit ? 'nadal/mitjanit/index.html?nostre=1&v=mitjanit01' : 'nadal/index.html?nostre=1&v=toniet-fix04';
+    frame.src=mitjanit ? 'nadal/mitjanit/index.html?nostre=1&v=mitjanit01-r6-esternut' : 'nadal/index.html?nostre=1&v=toniet-fix04';
     overlay.append(frame,loading);
     (document.fullscreenElement || document.body).append(overlay);
     s.stopViewport=watchViewport(s);
+    if (recovery) {
+      // L’avís pot obrir-se mentre el teclat encara és dins l’iframe.
+      const observer = new MutationObserver(() => {
+        if (active === s && !recovery.hidden) close();
+      });
+      observer.observe(recovery, {attributes:true, attributeFilter:['hidden']});
+      s.stopRecovery = () => observer.disconnect();
+    }
     s.timer=setTimeout(()=>s.fail('timeout'),TIMEOUT);
     back.focus({preventScroll:true});
     return true;
