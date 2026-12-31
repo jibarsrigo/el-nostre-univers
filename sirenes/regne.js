@@ -30,6 +30,7 @@ function soundIcon(){
  $('#mute').setAttribute('d',voice?'M17 9q3 3 0 6M20 6q6 6 0 12':'M17 10l5 5m0-5-5 5');
 }
 function prime(){
+ port.retry?.();
  if(!voice || document.hidden || signal.aborted)return;
  try{
   ac??=new AudioContext();
@@ -40,11 +41,11 @@ soundIcon();
 document.addEventListener('pointerdown',prime,{capture:true,signal});
 $('#sound').onclick=()=>{
  voice=!voice;
- if(voice){prime();pop()}else ac?.suspend().catch(()=>{});
+ if(voice){prime()}else ac?.suspend().catch(()=>{});
  soundIcon();port.soundChanged(voice);
 };
 function pop(v=1,level=1){
- if(!voice||!ac||ac.state!=='running')return;
+ if(!voice||port.singing||!ac||ac.state!=='running')return;
  let n=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.frequency.value=310*v;o.frequency.exponentialRampToValueAtTime(790*v,n+.074);g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.055*level,n+.009);g.gain.exponentialRampToValueAtTime(.0001,n+.115);o.connect(g);g.connect(ac.destination);o.start();o.stop(n+.12)
 }
 
@@ -3012,7 +3013,19 @@ Promise.all(Object.entries(raw).map(async([name,src])=>{
   }
  }
  ink();size();$('#direct img').src=art.llar.src;transition('river');
- paint();started=true;port.ready();
- if(!signal.aborted&&!document.hidden)raf=requestAnimationFrame(frame);
+ // Mateixa fase de repòs de la captura D. El rellotge no avança durant el film.
+ t=2.96;paint();
+ function launch(){
+   if(signal.aborted||started)return;
+   started=true;size();paint();
+   if(!document.hidden)raf=requestAnimationFrame(frame)
+ }
+ function setVoice(on){
+   if(signal.aborted || voice===on)return;
+   voice=on;soundIcon();
+   if(!voice)ac?.suspend().catch(()=>{});
+   else if(!document.hidden)ac?.resume().catch(()=>{});
+ }
+ port.ready(launch,setVoice);
 }).catch(()=>{if(!signal.aborted)port.failed()});
 })();
