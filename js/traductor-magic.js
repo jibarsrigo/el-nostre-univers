@@ -496,21 +496,226 @@
       }
     }
 
+    // El llibre es fa un embolic. Tot el gest es pot interrompre.
+    let cancelOops, lastMiss;
+    const portrait = new Image();
+    portrait.src = resolveAsset(BOOK_SRC.neutral);
+    function clearMiss() {
+      if (lastMiss) lastMiss.classList.remove("tm-shake");
+      lastMiss = null;
+    }
+    function stopOops() {
+      clearMiss();
+      if (cancelOops) { cancelOops(); cancelOops = null; }
+    }
+
+    function oops(btn) {
+      clearTimeout(state.expressionTimer);
+      const quiet = global.matchMedia("(prefers-reduced-motion: reduce)");
+      // Si torna a provar mentre el llibre reacciona, respon només la fitxa.
+      if (cancelOops && !quiet.matches) {
+        if (lastMiss !== btn) clearMiss();
+        lastMiss = btn;
+        btn.classList.add("tm-shake");
+        for (const anim of btn.getAnimations()) {
+          if (anim.animationName === "tm-tile-shake") anim.currentTime = 0;
+        }
+        return;
+      }
+      stopOops();
+      const layer = document.createElement("canvas");
+      const c = !quiet.matches && layer.getContext("2d");
+      if (!c || !portrait.complete || portrait.naturalWidth !== 900) {
+        setBookState("fallida");
+        state.expressionTimer = setTimeout(() => {
+          if (root.isConnected && !state.inputLocked && screen === "p3") setBookState("neutral");
+        }, quiet.matches ? 200 : 600);
+        return;
+      }
+      if (bookWrap.classList.contains("is-curios") || bookWrap.classList.contains("is-fallida")) setBookState("neutral");
+      const k = Math.min(.86, Math.max(.5, bookWrap.clientWidth * Math.max(1.65,devicePixelRatio)/900));
+      layer.width = Math.round(960*k);
+      layer.height = Math.round(800*k);
+      layer.setAttribute("aria-hidden","true");
+      layer.style.cssText="position:absolute;pointer-events:none;left:-3.333333%;top:16.363636%;width:106.666667%;height:72.727273%";
+      const skin = document.createElement("canvas");
+      skin.width=900; skin.height=600;
+      const q=skin.getContext("2d");
+      q.translate(0,-330);
+      q.drawImage(portrait,0,0);
+      // Extreure la cara del paper sense perdre les vores del llom.
+      // Continuar les dues vores del llom sota la muntura quan gira.
+      q.drawImage(portrait,351,626,61,44,351,462,61,153);
+      q.drawImage(portrait,478,626,62,44,478,462,62,153);
+      q.drawImage(portrait,412,460,66,18,412,477,66,198);
+      const {sin,cos,PI,min,max}=Math;
+      function ease(x){x=max(0,min(1,x));return x*x*(3-2*x)}
+      function keys(t,a) {
+        let i=0;
+        while(i+2<a.length && t>a[i+2])i+=2;
+        return i+2>=a.length?a[i+1]:a[i+1]+(a[i+3]-a[i+1])*ease((t-a[i])/(a[i+2]-a[i]));
+      }
+      function oval(x,y,w,h,fill){
+        c.beginPath(); c.ellipse(x,y,w,h,0,0,2*PI);c.fillStyle=fill;c.fill();
+      }
+      function ink(path,fill,edge,width) {
+        const shape=new Path2D(path);
+        if(fill){c.fillStyle=fill;c.fill(shape)}
+        if(edge){c.strokeStyle=edge;c.lineWidth=width;c.stroke(shape)}
+      }
+      const gaze = (Number(btn.dataset.idx)-1)*15;
+      // Mira la resposta, ensuma, esternuda i intenta tornar a posar-se el monòcul.
+      const beat=[0,0,.16,.13,.31,.055,.50,.37,.615,1.065,.82,.36,1.01,.55,1.32,.21,1.56,.14,1.83,.28,1.97,.07,2.11,.48,2.31,.08,2.42,.15,2.68,0];
+      const glass=[0,0,.49,0,.56,-.11,.81,2.89,1.07,1.84,1.30,2.48,1.53,2.18,1.78,2.33,1.95,2.58,2.16,-.12,2.26,.115,2.36,-.04,2.47,0];
+      const coil=new Path2D();
+      for(let i=0;i<=72;i++){
+        const a=i*.159,r=2+i*.47;
+        coil.lineTo(r*cos(a),r*sin(a));
+      }
+      const brow=new Path2D("M-26 -4 Q-24 -14 -9 -12 Q19 -11 29 20 Q30 26 23 19 Q2 0 -17 1 Q-25 1 -26 -4");
+      // L'ull es queda al llom. Només gira la muntura, subjecta pel passador.
+      const ring=new Path2D();
+      ring.arc(0,0,65,0,2*PI);
+      ring.moveTo(49,0);ring.arc(0,0,49,0,2*PI);
+      const rim=new Path2D();rim.arc(0,0,58,0,2*PI);
+      const glint=new Path2D("M-42 1 Q-42 -34 -11 -42 Q-32 -25 -42 1 M32 28 Q42 12 42 2 Q46 20 32 28");
+      const band=new Path2D("M-43 5L-2 -44Q6 -46 17 -42L-38 21Z M-34 27L24 -39L28 -36L-31 31Z");
+      const lens=c.createLinearGradient(-32,-30,23,48);
+      lens.addColorStop(0,"#6299d293");lens.addColorStop(.58,"#a6dbee34");lens.addColorStop(1,"#426ea595");
+      const glow=c.createRadialGradient(0,3,47,0,4,77);
+      glow.addColorStop(0,"#60233177");glow.addColorStop(1,"#60233100");
+      function paint(t) {
+        const pose=a=>keys(t,a);
+        const lean=pose([0,0,.17,14,.34,-9,.51,-49,.636,57,.85,-58,1.08,24,1.33,-14,1.52,-3,1.75,-76,1.92,-57,2.12,39,2.31,-10,2.53,12,2.73,0]);
+        const bend=pose([0,1,.18,.94,.32,.99,.49,1.115,.62,.765,.83,1.055,1.01,.97,1.24,1,1.53,1,1.76,.968,1.96,.855,2.114,1.065,2.29,.94,2.46,1.021,2.68,1]);
+        const dizzy=pose([0,0,.65,0,.77,1,1.178,1,1.285,0]);
+        const blink=pose([0,0,.14,.52,.25,.26,.46,.93,.51,.83,.59,1,.67,1,.786,0,1.15,0,1.262,1,1.37,0,1.85,0,2.03,1,2.17,1,2.34,0,2.53,.14,2.72,0]);
+        const surprise=pose([0,0,.17,.28,.47,1,.66,.43,.824,.91,1.26,.53,1.46,1,1.69,.86,1.98,.27,2.19,.64,2.7,0]);
+        const look=pose([0,0,1.24,0,1.37,1,1.8,1,2.04,0]);
+        const wind=pose([0,0,.19,.32,.28,.20,.485,1,.577,0]);
+        const flick=pose([0,0,1.77,0,1.965,1,2.17,0]);
+        const tilt=pose(glass);
+        c.setTransform(layer.width/960,0,0,layer.height/800,layer.width/32,-layer.height*.225);
+        c.clearRect(-30,180,960,800);
+        c.lineJoin=c.lineCap="round";
+        const lift=keys(t,beat);
+        if(lift>.01) {
+          c.save();c.translate(444,901);c.scale(396-151*lift,25);
+          const shade=c.createRadialGradient(0,0,0,0,0,1);
+          shade.addColorStop(0,"#421132be");shade.addColorStop(1,"#42113200");
+          c.globalAlpha=min(1,lift);c.fillStyle=shade;c.fillRect(-1,-1,2,2);c.restore();
+        }
+        c.save();c.translate(450,906);c.transform(1,0,-lean/530,bend,0,0);c.translate(-450,-906);
+        // La tapa esquerra acompanya la mirada i fa la darrera empenta.
+        for(const s of [-1,1]){
+          const angle=keys(t-(s===1 ? .038 : 0),beat)+(s<0 ? .25*look+.32*pose([0,0,1.96,0,2.09,1,2.26,0]) : 0);
+          const hinge=s<0?402:489;
+          const x=s<0?0:hinge,w=s<0?hinge:900-hinge;
+          c.save();c.translate(hinge,0);c.transform(cos(angle),-s*.43*sin(angle),0,1,0,0);c.translate(-hinge,0);
+          c.drawImage(skin,x,0,w,600,x,330,w,600);
+          c.restore();
+        }
+        c.drawImage(skin,400,0,91,600,400,330,91,600);
+        // Agafa aire amb la boca petita, es queda bocabadat i fa un somriure tímid.
+        const open=pose([0,1,.17,.13,.32,.36,.50,1.18,.62,.86,.79,1.11,1.2,.83,1.32,.21,1.43,.74,1.75,.57,1.98,.12,2.12,.08,2.32,.4,2.53,.97,2.74,1]);
+        const round=pose([0,0,.18,.85,.32,.44,.49,.97,.63,.17,.82,.24,1.2,.15,1.36,.95,1.76,.84,1.97,.21,2.24,.06,2.61,0]);
+        const mouthW=30-14*round+5*dizzy,mouthH=5+open*20;
+        c.save();c.translate(445-7*look,645+3*wind-8*flick);c.rotate(.15*wind-.23*look);
+        c.scale(mouthW/30,mouthH/25);
+        const mouth=new Path2D();
+        mouth.moveTo(-30,-20+20*round);
+        mouth.bezierCurveTo(-15,-12-23*round,15,-12-23*round,30,-22+22*round);
+        mouth.bezierCurveTo(27,8,15,24,0,24);
+        mouth.bezierCurveTo(-15,24,-27,7,-30,-20+20*round);
+        c.fillStyle="#43101a";c.fill(mouth);c.lineWidth=4;c.strokeStyle="#722125";c.stroke(mouth);
+        c.clip(mouth);oval(0,22,20,16,"#ef674a");oval(-6,11,7,2,"#ffad79");c.restore();
+        const tongue=pose([0,0,.58,0,.76,1.02,1.07,.78,1.24,0]);
+        if(tongue>.02){
+          c.save();c.translate(446,649);c.scale(tongue,tongue);
+          c.rotate(.48*sin((t-.70)*14)-.38);
+          const coral=c.createLinearGradient(0,0,0,53);coral.addColorStop(0,"#bc3128");coral.addColorStop(1,"#ff9872");
+          ink("M-17 4Q-9 -10 16 0C17 13 33 26 23 42C16 55 -3 53 -7 39Q-10 16 -17 4",coral,"#77202a",3);
+          ink("M0 4Q7 12 6 25",null,"#aa372d",2.6);c.restore();
+        }
+        const zoom=pose([0,1,.17,1.19,.31,1.13,.49,1.32,.63,1.18,.815,1.38,1.13,1.27,1.28,1.19,1.42,1.42,1.76,1.33,2.01,1.14,2.17,1.27,2.38,1.18,2.73,1]);
+        c.save();c.translate(450-6*look,546-21*surprise+6*blink);c.scale(zoom,zoom);
+        oval(0,4,76,77,glow);
+        const white=c.createRadialGradient(-8,-5,2,0,0,51);
+        white.addColorStop(0,"#fffefa");white.addColorStop(.73,"#fff6e8");white.addColorStop(1,"#edc9ac");
+        c.save();
+        const lid=1-.98*blink*blink;
+        c.scale(1,lid);
+        if(blink>.73)c.globalAlpha=1-ease((blink-.73)/.24);
+        oval(0,0,50,50,white);
+        c.strokeStyle="#5e191c";c.lineWidth=5+4*blink;c.stroke();c.clip();
+        if(blink<.92) {
+          if(dizzy>.04){
+            c.rotate(PI*1.6*ease((t-.68)/.56));
+            c.strokeStyle="#52231b";c.lineWidth=7;c.stroke(coil);
+          } else {
+            const xx=pose([0,19,.105,26,.28,19,.48,2,.59,0,1.25,0,1.38,7,1.49,-22,1.63,-26,1.755,-14,1.86,-24,2.01,0,2.18,0,2.31,4,2.445,26,2.73,19]);
+            const yy=pose([0,-6,.105,gaze,.21,gaze,.45,-20,.64,0,1.25,0,1.44,4,1.56,16,1.755,-3,1.87,14,2.18,0,2.32,-6,2.48,8,2.73,-6]);
+            c.save();c.translate(xx,yy);
+            c.beginPath();c.ellipse(0,0,24.7,26,0,0,2*PI);c.clip();
+            c.drawImage(portrait,443,514,52,54,-26,-26,52,54);c.restore();
+          }
+        }
+        c.restore();
+        if(blink>.73){
+          c.save();c.globalAlpha=ease((blink-.73)/.18);
+          ink("M-41 6Q-3 -19 42 7 M-37 5L-48 -6 M37 5L47 -5",null,"#531e18",9);c.restore();
+        }
+        // El petit rebló daurat i la vora són del retrat. El vidre deixa veure la pàgina.
+        c.save();c.translate(-69,-11);c.rotate(tilt);c.translate(69,11);
+        c.save();c.translate(1,5);c.lineWidth=17;c.strokeStyle="#52112b46";c.stroke(rim);c.restore();
+        c.save();c.clip(ring,"evenodd");c.drawImage(portrait,382,478,136,136,-68,-68,136,136);c.restore();
+        const loose=ease(tilt/.8);
+        if(loose>.01){
+          c.globalAlpha=loose;
+          c.rotate(-tilt*.81);
+          oval(0,0,49,49,lens);
+          c.fillStyle="#ffffffa8";c.fill(band);
+          c.fillStyle="#fffffff0";c.fill(glint);
+        }
+        c.restore();
+        c.save();c.beginPath();c.arc(-69,-11,15.6,0,2*PI);c.clip();
+        c.drawImage(portrait,364,518,34,34,-86,-28,34,34);c.restore();
+        c.restore();
+        for(const s of [-1,1]){
+          c.save();c.translate(446+s*(81+25*surprise),481-57*surprise+s*(13*dizzy-20*look)+10*blink+12*flick);
+          c.scale(s,1);c.rotate(-.66*dizzy+.4*blink+.39*s*look-.24*wind);
+          c.fillStyle="#552017";c.fill(brow);c.strokeStyle="#3f1112";c.lineWidth=1.7;c.stroke(brow);
+          c.restore();
+        }
+        c.restore();
+      }
+      const started=performance.now();
+      let frame;
+      function oopsFrame(now){
+        const t=max(0,(now-started)/1000);
+        if (t>=2.76 || state.inputLocked || screen!=="p3" || !root.isConnected || quiet.matches) {
+          stopOops();return;
+        }
+        paint(t);
+        frame=requestAnimationFrame(oopsFrame);
+      }
+      cancelOops=()=>{
+        cancelAnimationFrame(frame);layer.remove();
+        bookImg.style.removeProperty("opacity");
+      };
+      paint(0);bookWrap.appendChild(layer);
+      bookImg.style.opacity="0";lastMiss=btn;btn.classList.add("tm-shake");
+      frame=requestAnimationFrame(oopsFrame);
+    }
+
     function handleError(btn) {
       state.roundErrors++;
-      setBookState("fallida");
-      btn.classList.add("tm-shake");
-      setTimeout(() => btn.classList.remove("tm-shake"), 500);
+      oops(btn);
       clearTrace();
       state.origenSelected = false;
       origenBtn.classList.remove("is-selected");
       setTraceReady(false);
 
-      const dur = reducedMotion() ? 200 : 600;
-      clearTimeout(state.expressionTimer);
-      state.expressionTimer = setTimeout(() => {
-        if (!state.inputLocked && screen === "p3") setBookState("neutral");
-      }, dur);
       resetIdleTimer();
     }
 
@@ -932,6 +1137,7 @@
     }
 
     function stopReading() {
+      stopOops();
       clearTimeout(state.expressionTimer);
       state.reading = false;
       endFlight();
@@ -982,6 +1188,7 @@
     }
 
     function setBookState(name) {
+      stopOops();
       bookImg.src = resolveAsset(BOOK_SRC[name] || BOOK_SRC.neutral);
       bookWrap.classList.remove("is-content", "is-fallida", "is-curios");
       if (name === "content") bookWrap.classList.add("is-content");
