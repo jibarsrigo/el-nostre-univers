@@ -185,7 +185,7 @@ function openExperimentsBook(){
    panel.close();
   },true);
  };
- frame.src='experiments/index.html?v=experiments01-r3';
+ frame.src='experiments/index.html?v=experiments01-r3-ombres-calc-p2';
  back.onclick=()=>panel.close();
  panel.onkeydown=e=>{if(e.key==='Escape'&&!e.repeat){e.preventDefault();panel.close()}};
  panel.onclose=()=>{

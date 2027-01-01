@@ -98,7 +98,9 @@
     bird.volume=.12;
     bird.play().catch(()=>{});
   }
+  let endTrail;
   function stop(){
+    endTrail?.();endTrail=null;
     cancelAnimationFrame(frame);
     stopAudio();
     field=null;
@@ -127,7 +129,7 @@
   function start(n){
     task=n;focus=null;hint='';result=null;clock=0;
     world={sun:false,rain:false,cold:false,wind:false,night:false,deep:false,wet:false,lights:false,ball:false,eggs:0,jumpUntil:0,fishUntil:0,
-      bubbles:[],fish:pondFish.map(fish=>({...fish,lift:0,riseUntil:0}))};
+      bubbles:[],pearls:[],line:[],fish:pondFish.map(fish=>({...fish,lift:0,riseUntil:0}))};
     show('field');
   }
   function show(next){page=next;render()}
@@ -190,6 +192,7 @@
     if(el){el.textContent=message;el.hidden=!message}
   }
   function giveHint(){
+    if(world.deep && !reduced)return guide('FES UN CAMÍ LLARG PER REUNIR ELS TRES PEIXOS!');
     if(world.deep)return guide('TOCA L’AIGUA PER FER BOMBOLLES O PITJA FOTO.');
     guide(tasks[task]?.[2] || secretHint());
     const target=tasks[task]?.[0] || secrets.find((s,i)=>!secretPhotos.has(i))?.[0];
@@ -338,9 +341,145 @@
       bearing:cos(phase)
     };
   }
+  // Joc lliure. Els punts del dit i la fotografia comparteixen coordenades.
+  function trailControls(canvas){
+    canvas.style.touchAction='none';
+    const pond=world;
+    let finger=null, first, moved=false, afterDrag=0;
+    // Alguns navegadors descarten el primer clic després de dibuixar.
+    const game=canvas.closest('.mmg-game');
+    game.addEventListener('touchend',e=>{
+      if(field!==canvas || afterDrag<performance.now() || !e.cancelable || e.touches.length)return;
+      const btn=e.target.closest('button[data-action]');
+      if(!btn)return;
+      const t=e.changedTouches[0];
+      afterDrag=0;
+      e.preventDefault();
+      if(btn.contains(document.elementFromPoint(t.clientX,t.clientY)))btn.click();
+    },{passive:false});
+    function local(e){
+      const r=canvas.getBoundingClientRect();
+      return {x:(e.clientX-r.left)*1280/r.width,y:(e.clientY-r.top)*720/r.height};
+    }
+    function invite(f){
+      if(f.guide)return;
+      const a=fishPosition(f,clock);
+      f.guide={...a,vx:a.bearing*f.travel*f.speed,vy:0,pitch:0,face:a.bearing<0?-1:1};
+    }
+    function bead(p){
+      const line=world.line;
+      const last=line.at(-1);
+      if(last && Math.hypot(last.x-p.x,last.y-p.y)<19)return;
+      const point={x:Math.max(66,Math.min(1214,p.x)),y:Math.max(375,Math.min(665,p.y)),at:clock};
+      if(last){
+        const dx=point.x-last.x;
+        world.course=world.course*.79+dx;
+        if(Math.abs(world.course)>34)world.sense=Math.sign(world.course);
+        world.travel+=Math.hypot(point.x-last.x,point.y-last.y);
+        if(!world.group && world.travel>=390){
+          world.group=true;
+          world.fish.forEach(invite);
+        }
+      }
+      line.push(point);
+      if(line.length>22)line.shift();
+      world.pearls.push(point);
+      if(world.pearls.length>48)world.pearls.shift();
+      world.until=clock+(world.group?3.45:1.9);
+    }
+    function move(e){
+      if(finger!==e.pointerId || field!==canvas)return;
+      const p=local(e);
+      if(!moved){
+        if(Math.hypot(p.x-first.x,p.y-first.y)<14)return;
+        moved=true;
+        world.line=[];world.group=false;world.travel=0;world.course=0;world.sense=p.x>=first.x?1:-1;
+        const dist=f=>{
+          const pos=f.guide||fishPosition(f,clock);
+          return Math.hypot(pos.x-first.x,pos.y-first.y);
+        };
+        const chosen=world.fish.reduce((a,b)=>dist(a)<dist(b)?a:b);
+        world.lead=chosen;
+        invite(chosen);
+        bead(first);
+      }
+      bead(p);
+    }
+    function cancel(){
+      finger=null;pond.line=[];pond.until=-1;pond.pearls=[];
+    }
+    canvas.addEventListener('pointerdown',e=>{
+      if(!ready||finger!==null||!e.isPrimary||e.button!==0)return;
+      first=local(e);
+      if(first.y<320)return;
+      finger=e.pointerId;moved=false;
+      canvas.setPointerCapture(finger);
+    });
+    canvas.addEventListener('pointermove',move);
+    canvas.addEventListener('pointerup',e=>{
+      if(e.pointerId!==finger)return;
+      move(e);finger=null;afterDrag=moved?performance.now()+550:0;
+      if(!moved){releaseBubbles(first.x,first.y);draw()}
+    });
+    for(const type of ['lostpointercapture','pointercancel'])canvas.addEventListener(type,e=>{
+      if(e.pointerId===finger)cancel();
+    });
+    const blur=()=>{if(document.hidden)cancel()};
+    document.addEventListener('visibilitychange',blur);
+    return ()=>{
+      document.removeEventListener('visibilitychange',blur);
+      cancel();
+    };
+  }
+  function swimAfter(f,dt){
+    const g=f.guide;
+    if(!g)return;
+    const home=fishPosition(f,clock);
+    const following=(world.group || world.lead===f) && clock<world.until;
+    const partner=following && f!==world.lead;
+    const q=world.line;
+    if(following && !partner)while(q.length>1 && (Math.hypot(q[0].x-g.x,q[0].y-g.y)<56 || clock-q[0].at>.52))q.shift();
+    let target=following?q[0]:home;
+    const last=q.at(-1);
+    let direction=0;
+    if(following && world.group){
+      // Al final del traç deixen un espai per a la darrera bombolla.
+      const cx=Math.max(203,Math.min(1077,last.x)),cy=Math.max(454,Math.min(558,last.y));
+      const slot=world.fish.indexOf(f);
+      const end={x:cx+world.sense*[-113,109,43][slot],y:cy+[9,53,-67][slot]};
+      const phase=Math.min(1,Math.max(0,(clock-last.at-.1)/.48));
+      const mix=phase*phase*(3-2*phase);
+      if(partner){
+        const from=world.lead.guide;
+        const sign=(slot===0?-1:1)*world.sense;
+        target={x:from.x+sign*130,y:from.y+(slot===2?-78:70)};
+      }
+      target={x:target.x*(1-mix)+end.x*mix,y:target.y*(1-mix)+(end.y+6*Math.sin(clock*3+f.phase))*mix};
+      if(mix===1)direction=slot===0?world.sense:-world.sense;
+    }
+    const dx=target.x-g.x,dy=target.y-g.y,d=Math.hypot(dx,dy);
+    const speed=Math.min(following?480:252,d*(following?6:4));
+    const k=1-Math.exp(-dt*(following?10:5));
+    g.vx+=((following?0:home.bearing*f.travel*f.speed)+speed*dx/(d||1)-g.vx)*k;
+    g.vy+=(speed*dy/(d||1)-g.vy)*k;
+    g.x=Math.max(65,Math.min(1215,g.x+g.vx*dt));
+    g.y=Math.max(373,Math.min(667,g.y+g.vy*dt));
+    if(direction && d<55)g.face=direction;
+    else if(Math.abs(g.vx)>38)g.face=Math.sign(g.vx);
+    g.bearing+=(g.face-g.bearing)*(1-Math.exp(-dt*7));
+    g.pitch+=(Math.atan2(g.vy,Math.abs(g.vx)+110)*.67*g.bearing-g.pitch)*k;
+    if(!following && Math.hypot(g.x-home.x,g.y-home.y)<9 && g.face*home.bearing>.24){
+      const blend=Math.min(1,dt*9);
+      g.pitch+=(-.16*Math.sin(clock*f.speed+f.phase)-g.pitch)*blend;
+      if(Math.hypot(g.x-home.x,g.y-home.y)<6)f.guide=null;
+    }
+  }
+
   function updateFish(dt){
+    world.pearls=world.pearls.filter(b=>clock-b.at<2.1);
     for(const fish of world.fish){
       const target=clock<fish.riseUntil ? fish.rise : 0;
+      swimAfter(fish,dt);
       fish.lift+=(target-fish.lift)*(1-Math.exp(-(target?2.45:1.55)*dt));
     }
     world.bubbles=world.bubbles.filter(bubble=>clock-bubble.time<2.8);
@@ -375,15 +514,15 @@
   }
   function swim(t){
     for(const fish of world.fish){
-      const {x,y,bearing}=fishPosition(fish,t);
+      const {x,y,bearing}=fish.guide||fishPosition(fish,t);
       const phase=t*fish.speed+fish.phase;
       const bank=Math.max(0,1-Math.abs(bearing)*3);
-      const right=Math.max(0,Math.min(1,.5+bearing*4));
-      const opacity=fish.size<100?.77:.95;
+      const right=fish.guide ? Number(bearing>=0) : Math.max(0,Math.min(1,.5+bearing*4));
+      const opacity=fish.guide ? .96 : fish.size<100?.77:.95;
       ctx.save();
       ctx.translate(x,y);
-      ctx.rotate(-.16*Math.sin(phase)-fish.lift*.0013*Math.sign(bearing));
-      ctx.scale(1-.12*bank,1-.16*bank);
+      ctx.rotate(fish.guide?fish.guide.pitch:-.16*Math.sin(phase)-fish.lift*.0013*Math.sign(bearing));
+      ctx.scale(fish.guide ? .5+.5*Math.min(1,Math.abs(bearing)*1.55) : 1-.12*bank,fish.guide ? 1-.04*bank : 1-.16*bank);
       ctx.filter=fish.tint;
       if(right>0){ctx.globalAlpha=opacity*right;fishSide(fish,t,1)}
       if(right<1){ctx.globalAlpha=opacity*(1-right);fishSide(fish,t,-1)}
@@ -415,6 +554,18 @@
       ctx.fillStyle=light;
       ctx.beginPath();ctx.moveTo(x,322);ctx.lineTo(x-178,716);
       ctx.lineTo(x-93,716);ctx.lineTo(x+23,322);ctx.closePath();ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    for(const b of world.pearls){
+      const age=clock-b.at;
+      bubble(b.x+6*sin(age*5+b.x)*age,b.y-24*age*age,5+3*sin(b.x)+age*2,.95*(1-age/2.1));
+    }
+    if(world.group && world.line.length && clock<world.until){
+      const last=world.line.at(-1);
+      const age=clock-last.at;
+      const x=Math.max(203,Math.min(1077,last.x)),y=Math.max(454,Math.min(558,last.y));
+      const at=Math.min(1,age*2);
+      bubble(last.x+(x-last.x)*at,last.y+(y-last.y)*at-6*sin(age*3),10+12*at,.9*Math.min(1,(world.until-clock)*3));
     }
     ctx.globalAlpha=1;
     swim(t);
@@ -599,7 +750,8 @@
     const canvas=field;
     ready=false;
     ctx=field.getContext('2d');
-    field.addEventListener('click',touch);
+    if(world.deep && !reduced)endTrail=trailControls(canvas);
+    else field.addEventListener('click',touch);
     preload().then(()=>{
       if(field!==canvas)return;
       ready=true;frameTarget();draw();guide(hint || (!focus && task===0?'TOCA LA GRANOTA PER ENFOCAR-LA.':task<0 && !focus?'TOCA EL BOSC I FES FOTOS. PITJA PISTA PER DESCOBRIR SECRETS!':''));
@@ -664,7 +816,7 @@
         if(!ready || task>=0)return;
         world.deep=!world.deep;
         focus=null;
-        hint=world.deep?'TOCA L’AIGUA PER FER BOMBOLLES.':'';
+        hint=world.deep?(reduced?'TOCA L’AIGUA PER FER BOMBOLLES.':'DIBUIXA UN CAMÍ DE BOMBOLLES AMB EL DIT!'):'';
         return show('field');
       case 'hint':return giveHint();
       case 'sound':

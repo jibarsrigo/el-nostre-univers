@@ -123,7 +123,7 @@ function drawRabbit(){
 function clearEffects(){ $('floating').replaceChildren();$('hint-layer').replaceChildren();$('effects').replaceChildren();rabbit.classList.remove('petting','nibbling','curious');show($('ripples'),false);show($('pour'),false);show($('hay-art'),false);$('hay-art').style.opacity='1'}
 const timeouts=new Set();function later(fn,ms){const id=setTimeout(()=>{timeouts.delete(id);if(!S.disposed)fn()},ms);timeouts.add(id);return id}
 function cancelMove(){S.token++;if(S.raf)cancelAnimationFrame(S.raf);S.raf=0;S.moving=false;$('hop').removeAttribute('transform');}
-function cancelActions(){stopPass();if(S.idleSniff){S.idleSniff=false;S.pose='seu';drawRabbit()}cancelMove();for(const t of timeouts)clearTimeout(t);timeouts.clear();clearEffects();}
+function cancelActions(){aturaCerca();stopPass();if(S.idleSniff){S.idleSniff=false;S.pose='seu';drawRabbit()}cancelMove();for(const t of timeouts)clearTimeout(t);timeouts.clear();clearEffects();}
 function transformPoint(e){const p=world.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const m=world.getScreenCTM();return m?p.matrixTransform(m.inverse()):{x:1250,y:1100}}
 function clamp(v,min,max){return Math.max(min,Math.min(max,v))}
 function safe(x,y,kind='rabbit'){
@@ -283,7 +283,143 @@ function ballChase(x0=S.bx,y0=S.by){
  if(retreat&&S.face!==face){S.face=face;set($('rabbit-direction'),{transform:'scale('+face+' 1)'})}
 }
 
-function toyInspect(kind='drawing'){if(kind==='drawing'&&!S.toy||kind==='extra'&&!S.extra)return;makeFree();met();const [x,y]=kind==='extra'?[S.ex,S.ey]:[S.tx,S.ty];const [nx,ny]=noseOffset();const direction=x>1200?-1:1;const [tx,ty]=safe(x-nx*direction,y-ny+12);goto(tx,ty,()=>{S.pose='ensuma';S.face=direction;drawRabbit();if(kind==='drawing')remember('dibuix');noteKindness();say('QUINA JUGUETA MÉS GUAPA!');spark(x,y-90);later(()=>{S.pose='seu';drawRabbit()},1800)})}
+// La nina amaga la seva jugueta. La pista només dura durant aquest joc.
+const caus = {
+ bench:{x:1548,y:720,rx:207,ry:100,feet:[1390,920],landing:[1285,985]},
+ tunnel:{x:2062,y:775,rx:215,ry:135,feet:[1770,960],landing:[1625,945]},
+ box:{x:2104,y:522,rx:191,ry:108,feet:[1770,960],landing:[1610,950]}
+};
+let cerca=null;
+let darrerCau=null; // Només per a aquesta visita. El primer amagatall és el que recorda.
+const pistes=svg('g',{'pointer-events':'none'});
+world.insertBefore(pistes,$('peek-layer'));
+function marcaCaus(id){
+ pistes.replaceChildren();
+ for(const [key,c] of Object.entries(caus)){
+  const triat=id===key;
+  svg('ellipse',{cx:c.x+26,cy:c.y-46,rx:key==='bench'?138:78,ry:65,
+   fill:'#ffe888','fill-opacity':triat?.32:.065,stroke:triat?'#fffbd9':'#ffdb93',
+   'stroke-width':triat?8:5,'stroke-dasharray':triat?'none':'13 14'},pistes);
+ }
+}
+function cauProp(x,y){
+ let dist=1,tria=null;
+ for(const [key,c] of Object.entries(caus)){
+  const spot=SPOTS.find(p=>p.id===key);
+  const d=Math.hypot((x-spot.cx)/c.rx,(y-spot.cy)/c.ry);
+  if(d<dist){dist=d;tria=key}
+ }
+ return tria;
+}
+function mouJugueta(x,y,scale=1,angle=0){
+ S.tx=x;S.ty=y;
+ set($('drawing-toy'),{transform:'translate('+x+' '+y+') scale('+scale+') rotate('+angle+')'});
+}
+function animaCerca(ms,pinta,fi){
+ const joc=cerca,inici=performance.now();
+ function pas(ara){
+  if(!joc||joc!==cerca)return;
+  const t=reduced.matches?1:clamp((ara-inici)/ms,0,1);
+  pinta(t);
+  if(t<1)joc.raf=requestAnimationFrame(pas);
+  else{joc.raf=0;fi()}
+ }
+ pas(inici);
+}
+function aturaCerca(){
+ pistes.replaceChildren();
+ if(!cerca)return;
+ const joc=cerca;cerca=null;
+ cancelAnimationFrame(joc.raf);
+ $('drawing-toy').querySelector('.hit').removeAttribute('transform');
+ show($('peek-layer'),false);
+ $('peek-art').removeAttribute('transform');
+ $('drawing-toy').firstElementChild.style.opacity='';
+ [S.tx,S.ty]=caus[joc.lloc].landing;toyPos();
+ S.pose='seu';drawRabbit();
+}
+function cercaJugueta(lloc,primera=lloc){
+ makeFree();met();
+ const c=caus[lloc];
+ cerca={lloc,raf:0};
+ $('drawing-toy').firstElementChild.style.opacity='0';
+ mouJugueta(c.x,c.y,.67,-13);
+ $('drawing-toy').querySelector('.hit').setAttribute('transform','scale(1.35 1.55)');
+ S.face=S.x<caus[primera].feet[0]?-1:1;drawRabbit();
+ rabbit.classList.add('curious');
+ say('ON ÉS LA MEVA JUGUETA?');
+ later(()=>visitaCau(primera),600);
+}
+function visitaCau(id){
+ const c=caus[id],h=HIDE[id];
+ rabbit.classList.remove('curious');
+ goto(...c.feet,()=>{
+  S.face=-1;S.pose='ensuma';drawRabbit();rabbit.classList.add('nibbling');
+  later(()=>{
+   rabbit.classList.remove('nibbling');
+   show(rabbit,false,true);show($('peek-layer'),true);
+   set($('peek-clip'),{'clip-path':'url(#'+h.clip+')'});
+   const cap=$('peek-art');
+   set(cap,{href:pathArt('cap'),x:h.x,y:h.y,width:h.w,height:h.h});
+   animaCerca(470,t=>cap.setAttribute('y',h.y+h.delta*(1-t)**2),()=>{
+    if(cerca.lloc!==id){
+     say('UI! ERA AQUÍ…');
+     animaCerca(1290,t=>{
+      const angle=13*Math.sin(2*Math.PI*t);
+      cap.setAttribute('transform','rotate('+angle+' '+(h.x+h.w/2)+' '+(h.y+h.h)+')');
+     },()=>{
+      cap.removeAttribute('transform');
+      show($('peek-layer'),false);S.pose='seu';S.face=cerca.lloc==='bench'?1:-1;drawRabbit();
+      rabbit.classList.add('curious');
+      later(()=>visitaCau(cerca.lloc),640);
+     });
+    }else{
+     // La punta del dibuix surt un poc abans de la resta.
+     animaCerca(480,u=>mouJugueta(c.x-18*u,c.y+11*u,.67,-13+12*Math.sin(u*Math.PI)),()=>treuJugueta(c));
+    }
+   });
+  },450);
+ });
+}
+function treuJugueta(c){
+ const [x,y]=c.landing;
+ const cap=$('peek-art');
+ const impuls=+cap.getAttribute('y');
+ const [dx,dy]=noseOffset();
+ const nas=x-dx+35;
+ say('L’HE TROBADA!');
+ // El cap empeny el dibuix pel caire. El conill l’espera a baix.
+ animaCerca(870,t=>{
+  cap.setAttribute('y',impuls+18*Math.sin(Math.PI*Math.min(1,t*4))+104*t*t);
+  mouJugueta(c.x-18+(x-c.x+18)*t,c.y+11+(y-c.y-11)*t*t-34*Math.sin(t*Math.PI),.67+.33*t,27*t-13);
+  if(t>.57){
+   show($('peek-layer'),false);
+   if(S.pose!=='seu'){S.face=1;S.pose='seu';drawRabbit()}
+   const sortida=(t-.57)/.43;
+   setPos(c.feet[0]+(nas-c.feet[0])*sortida,c.feet[1]+(y-dy-c.feet[1])*sortida);
+   $('hop').setAttribute('transform','translate(0 '+(-40*Math.sin(Math.PI*sortida))+')');
+  }
+ },()=>{
+  $('hop').removeAttribute('transform');
+  $('drawing-toy').querySelector('.hit').removeAttribute('transform');
+  $('drawing-toy').firstElementChild.style.opacity='';
+  S.face=1;S.pose='ensuma';setPos(nas,y-dy);drawRabbit();
+  rabbit.classList.add('nibbling');
+  later(()=>{
+   rabbit.classList.remove('nibbling');
+   animaCerca(820,t=>{
+    const u=1-(1-t)**2;
+    setPos(nas-31*Math.sin(Math.PI*Math.min(1,t*2)),y-dy);
+    mouJugueta(x-325*u,y+154*u-78*Math.abs(Math.sin(t*2*Math.PI))*(1-t),1,14*(1-u)-25*Math.sin(t*Math.PI));
+   },()=>{
+    darrerCau=cerca.lloc;cerca=null;S.pose='seu';S.face=1;drawRabbit();
+    spark(x-325,y+46,'heart',2);say('ON L’AMAGARÀS ARA?');
+   });
+  },580);
+ });
+}
+
+function toyInspect(kind='drawing'){if(kind==='drawing'&&!S.toy||kind==='extra'&&!S.extra)return;makeFree();met();const [x,y]=kind==='extra'?[S.ex,S.ey]:[S.tx,S.ty];const [nx,ny]=noseOffset();const direction=x>1200?-1:1;const [tx,ty]=safe(x-nx*direction,y-ny+12);goto(tx,ty,()=>{S.pose='ensuma';S.face=direction;drawRabbit();if(kind==='drawing')remember('dibuix');noteKindness();say(kind==='drawing'?'AMAGA-LA A LA CAIXA, AL TÚNEL O DAVALL EL BANC!':'QUINA JUGUETA MÉS GUAPA!');spark(x,y-90);later(()=>{S.pose='seu';drawRabbit()},1800)})}
 function dance(){makeFree();met();say('UN, DOS, TRES… BOT!');const x=clamp(S.x,1040,1510),y=clamp(S.y,1020,1160);goto(x,y,()=>pathMove([[x-110,y],[x+110,y],[x,y-75],[x,y],[x+135,y-45],[x-135,y-45],[x,y+65],[x,y]],()=>{remember('ball');noteKindness();spark(x,y-240,'star',6);say('VISCA! HEM BALLAT JUNTS!')}))}
 function gift(){if(!S.gift||S.trail)return;if(!remember('flor')){say('NO S’HA DESAT LA FLOR. TORNA-LA A TOCAR.');return}S.gift=false;show($('gift'),false,true);spark(S.gx,S.gy-50);say('UNA FLOR PER A TU! LA POTS VEURE A L’ÀLBUM.')}
 const IDEAS=[['rabbit','FES-LI UNA CARÍCIA!'],['hay','TOCA EL FENC. NYAM, NYAM!'],['water','TOCA EL BOL D’AIGUA!'],['tunnel','TOCA EL TÚNEL!'],['pillow','TOCA EL COIXÍ PER DESCANSAR.'],['basket','OBRI EL CISTELL DE LES SORPRESES!'],['window','MIRA PER LA FINESTRA!'],['book','OBRI EL NOSTRE ÀLBUM!']];
@@ -297,7 +433,7 @@ function hint(){const layer=$('hint-layer');layer.replaceChildren();let p;const 
 // A child chooses three different footprints; the rabbit follows each one.
 // No timer, score, sequence penalty, or mandatory reading.
 const TRAIL_POINTS=[[925,1100],[1330,1190],[1670,1030]];
-function resetGestures(){const p=S.pet,d=S.drag;S.pet=null;S.drag=null;if(p&&rabbit.hasPointerCapture(p.id))rabbit.releasePointerCapture(p.id);if(d){const el=$(d.kind==='ball'?'ball':d.kind==='extra'?'extra-toy':'drawing-toy');if(el.hasPointerCapture(d.id))el.releasePointerCapture(d.id);if(d.kind==='ball')[S.bx,S.by]=d.old;else if(d.kind==='extra')[S.ex,S.ey]=d.old;else [S.tx,S.ty]=d.old;toyPos()}}
+function resetGestures(){pistes.replaceChildren();const p=S.pet,d=S.drag;S.pet=null;S.drag=null;if(p&&rabbit.hasPointerCapture(p.id))rabbit.releasePointerCapture(p.id);if(d){const el=$(d.kind==='ball'?'ball':d.kind==='extra'?'extra-toy':'drawing-toy');if(el.hasPointerCapture(d.id))el.releasePointerCapture(d.id);if(d.kind==='ball')[S.bx,S.by]=d.old;else if(d.kind==='extra')[S.ex,S.ey]=d.old;else [S.tx,S.ty]=d.old;toyPos()}}
 function endTrail(){if(!S.trail)return;S.trail=null;cancelActions();$('trail-layer').replaceChildren();$('trail-layer').setAttribute('visibility','hidden');$('trail-btn').setAttribute('aria-pressed','false');toyPos();show($('gift'),S.gift,true);updateGuide()}
 function startTrail(){if(S.trail){endTrail();say(hello());return}makeFree();met();S.trail={done:new Set(),busy:false};toyPos();show($('gift'),false,true);$('trail-btn').setAttribute('aria-pressed','true');set($('trail-layer'),{visibility:'visible'});renderTrail();say('TOCA UNA PETJADA! EL CONILL HI FARÀ UN BOT.');}
 function renderTrail(){const layer=$('trail-layer');layer.replaceChildren();if(!S.trail)return;TRAIL_POINTS.forEach(([x,y],i)=>{const done=S.trail.done.has(i);const g=svg('g',{transform:`translate(${x} ${y})`,'data-trail':i,role:'button',tabindex:done||S.trail.busy?'-1':'0','aria-label':done?'Petjada visitada':`Petjada ${i+1}`,'aria-disabled':String(done||S.trail.busy),class:`trail-pad${done?' visited':''}${S.trail.busy?' busy':''}`},layer);svg('ellipse',{rx:98,ry:77,class:'pad-halo'},g);if(done){svg('path',{d:'M-24 0L-5 20 33-20',class:'pad-check'},g)}else{for(const [a,b] of [[-25,-20],[0,-30],[25,-20]])svg('ellipse',{cx:a,cy:b,rx:11,ry:15,fill:'#fff1c0'},g);svg('ellipse',{cy:13,rx:28,ry:23,fill:'#fff1c0'},g)}})}
@@ -503,11 +639,11 @@ function modalAction(e){const btn=e.target.closest('button');if(!btn)return;
     btn.textContent='TORNA-HO A PROVAR';
     return;
    }
-   S.toy=true;S.tx=1250;S.ty=1070;toyPos();modal.close();toyInspect();break;
+   darrerCau=null;S.toy=true;S.tx=1250;S.ty=1070;toyPos();modal.close();toyInspect();break;
   }
  }
 }
-function act(id,e){if(!S.ready||S.disposed||modal.open||S.pet||S.drag)return;if(S.trail&&id==='floor'){say('TRIA UNA PETJADA QUE ENCARA BRILLA!');return}if(S.trail)endTrail();if(S.mode==='hidden'&&find(id))return;if(S.mode==='peek'&&id===S.spot){come();return}
+function act(id,e){if(!S.ready||S.disposed||modal.open||S.pet||S.drag)return;if(cerca&&caus[id])return cercaJugueta(cerca.lloc,id);if(S.trail&&id==='floor'){say('TRIA UNA PETJADA QUE ENCARA BRILLA!');return}if(S.trail)endTrail();if(S.mode==='hidden'&&find(id))return;if(S.mode==='peek'&&id===S.spot){come();return}
  switch(id){case 'floor':{const p=e&&Number.isFinite(e.clientX)?transformPoint(e):{x:1250,y:1100};come(p.x,p.y);break}case 'pillow':sleep();break;case 'hay':feed();break;case 'water':water();break;case 'jug':refill();break;case 'box':shelter('box');break;case 'tunnel':tunnel();break;case 'bench':shelter('bench');break;case 'lamp':lamp();break;case 'window':windowAct();break;case 'basket':openModal('hats');break;case 'book':openModal('album');break;}
 }
 function cmd(id){if(!S.ready||S.disposed||modal.open)return;resetGestures();switch(id){case 'come':come();break;case 'hide':startHide();break;case 'ball':ballToggle();break;case 'draw':openModal('draw');break;case 'dance':dance();break;case 'trail':startTrail();break;case 'craft':makeFree();met();post('craft');spark(S.x,S.y-200,'star',8);say('UNA MICA DE MÀGIA PER AL CONILL!');break}}
@@ -515,9 +651,34 @@ function bind(){for(const p of SPOTS){const g=svg('g',{class:'touchzone','data-d
  world.addEventListener('click',e=>{const pad=e.target.closest('[data-trail]');if(pad){trailTap(Number(pad.dataset.trail));return}const el=e.target.closest('[data-do]');if(el)act(el.dataset.do,e)});
  world.addEventListener('keydown',e=>{if(!['Enter',' '].includes(e.key))return;e.preventDefault();const pad=e.target.closest('[data-trail]');if(pad){trailTap(Number(pad.dataset.trail));return}const el=e.target.closest('[data-do]');if(el){act(el.dataset.do);return}switch(e.target.id){case 'rabbit':pet();break;case 'ball':ballChase();break;case 'drawing-toy':toyInspect();break;case 'extra-toy':toyInspect('extra');break;case 'gift':gift();break;case 'butterfly':butterflyMove();break}});
  rabbit.addEventListener('pointerdown',e=>{if(!S.ready||S.mode!=='free'||S.pet||S.drag||S.trail||e.button!==0||modal.open)return;e.preventDefault();cancelActions();rabbit.setPointerCapture(e.pointerId);S.pet={id:e.pointerId,x:e.clientX,y:e.clientY,d:0};});rabbit.addEventListener('pointermove',e=>{if(S.pet?.id!==e.pointerId)return;const a=S.pet;a.d+=Math.hypot(e.clientX-a.x,e.clientY-a.y);a.x=e.clientX;a.y=e.clientY;if(a.d>25&&performance.now()-S.petLast>180){a.d=0;S.petLast=performance.now();spark(S.x,S.y-235,'heart',2);rabbit.classList.add('petting');say('LI AGRADEN LES CARÍCIES!')}});rabbit.addEventListener('pointerup',e=>{if(S.pet?.id!==e.pointerId)return;S.pet=null;pet()});for(const ev of ['pointercancel','lostpointercapture'])rabbit.addEventListener(ev,e=>{if(S.pet?.id===e.pointerId)S.pet=null});
- function dragStart(e,kind){if(!S.ready||S.drag||S.pet||S.trail||e.button!==0||modal.open)return;e.preventDefault();const el=kind==='ball'?$('ball'):kind==='extra'?$('extra-toy'):$('drawing-toy');el.setPointerCapture(e.pointerId);if(kind==='ball')stopPass(true);const pos=kind==='ball'?[S.bx,S.by]:kind==='extra'?[S.ex,S.ey]:[S.tx,S.ty];S.drag={id:e.pointerId,kind,old:pos,startX:e.clientX,startY:e.clientY,moved:false};cancelActions()}
- function dragMove(e){const a=S.drag;if(!a||e.pointerId!==a.id)return;const p=transformPoint(e),[x,y]=safe(p.x,p.y,a.kind);if(Math.hypot(e.clientX-a.startX,e.clientY-a.startY)>5)a.moved=true;if(a.kind==='ball'){a.vx=x-S.bx;a.vy=y-S.by;S.bx=x;S.by=y}else if(a.kind==='extra'){S.ex=x;S.ey=y}else{S.tx=x;S.ty=y}toyPos()}
- function dragEnd(e,cancel=false){const a=S.drag;if(!a||e.pointerId!==a.id)return;S.drag=null;if(cancel){if(a.kind==='ball')[S.bx,S.by]=a.old;else if(a.kind==='extra')[S.ex,S.ey]=a.old;else [S.tx,S.ty]=a.old;toyPos();return}if(a.kind==='ball'){const from=[S.bx,S.by];if(!a.moved){[S.bx,S.by]=safe(S.bx+(S.bx>1320?-130:130),S.by,'ball');toyPos()}else{[S.bx,S.by]=safe(S.bx+clamp((a.vx||0)*2,-90,90),S.by+clamp((a.vy||0)*2,-60,60),'ball');toyPos()}ballChase(...from)}else toyInspect(a.kind)}
+ function dragStart(e,kind){if(!S.ready||S.drag||S.pet||S.trail||e.button!==0||modal.open)return;e.preventDefault();const el=kind==='ball'?$('ball'):kind==='extra'?$('extra-toy'):$('drawing-toy');el.setPointerCapture(e.pointerId);if(kind==='ball')stopPass(true);const pos=kind==='ball'?[S.bx,S.by]:kind==='extra'?[S.ex,S.ey]:[S.tx,S.ty];S.drag={id:e.pointerId,kind,old:pos,startX:e.clientX,startY:e.clientY,moved:false};
+  const a=S.drag;
+  a.anterior=cerca?.lloc;
+  cancelActions();
+  if(kind==='drawing'){
+   if(a.anterior){
+    a.old=[S.tx,S.ty];
+    const p=transformPoint(e);mouJugueta(p.x,p.y);
+   }
+   marcaCaus(null);
+  }
+ }
+ function dragMove(e){const a=S.drag;if(!a||e.pointerId!==a.id)return;const p=transformPoint(e),[x,y]=safe(p.x,p.y,a.kind);if(Math.hypot(e.clientX-a.startX,e.clientY-a.startY)>5)a.moved=true;if(a.kind==='drawing'&&a.moved){
+   const id=cauProp(p.x,p.y);
+   marcaCaus(id);
+   if(p.y<820||id){
+    mouJugueta(clamp(p.x,78,2322),clamp(p.y,56,1250),1.05,-8);return;
+   }
+  }
+  if(a.kind==='ball'){a.vx=x-S.bx;a.vy=y-S.by;S.bx=x;S.by=y}else if(a.kind==='extra'){S.ex=x;S.ey=y}else{S.tx=x;S.ty=y}toyPos()}
+ function dragEnd(e,cancel=false){const a=S.drag;if(!a||e.pointerId!==a.id)return;S.drag=null;
+  pistes.replaceChildren();
+  if(!cancel&&a.kind==='drawing'){
+   const p=transformPoint(e),id=a.moved?cauProp(p.x,p.y):a.anterior;
+   if(id)return cercaJugueta(id,a.anterior||darrerCau||id);
+   [S.tx,S.ty]=safe(S.tx,S.ty,'drawing');toyPos();
+  }
+  if(cancel){if(a.kind==='ball')[S.bx,S.by]=a.old;else if(a.kind==='extra')[S.ex,S.ey]=a.old;else [S.tx,S.ty]=a.old;toyPos();return}if(a.kind==='ball'){const from=[S.bx,S.by];if(!a.moved){[S.bx,S.by]=safe(S.bx+(S.bx>1320?-130:130),S.by,'ball');toyPos()}else{[S.bx,S.by]=safe(S.bx+clamp((a.vx||0)*2,-90,90),S.by+clamp((a.vy||0)*2,-60,60),'ball');toyPos()}ballChase(...from)}else toyInspect(a.kind)}
  for(const [id,kind] of [['ball','ball'],['drawing-toy','drawing'],['extra-toy','extra']]){const e=$(id);e.addEventListener('pointerdown',v=>dragStart(v,kind));e.addEventListener('pointermove',dragMove);e.addEventListener('pointerup',v=>dragEnd(v));e.addEventListener('pointercancel',v=>dragEnd(v,true));e.addEventListener('lostpointercapture',v=>dragEnd(v,true))}
  $('gift').addEventListener('click',gift);$('butterfly').addEventListener('click',butterflyMove);
  document.querySelectorAll('[data-cmd]').forEach(b=>b.addEventListener('click',()=>cmd(b.dataset.cmd)));$('profile').addEventListener('click',()=>{if(S.ready)openModal('profile')});$('help').addEventListener('click',()=>{if(S.ready)hint()});$('guide').addEventListener('click',()=>{if(S.ready){if(S.mode==='peek')come();else hint()}});
