@@ -23,7 +23,7 @@
     const life = new AbortController(), {signal} = life;
     const listen = (target,event,fn) => target.addEventListener(event,fn,{signal});
     const frame = document.createElement('iframe');
-    const entry = new URL('sirenes/index.html?v=sm02',document.baseURI);
+    const entry = new URL('sirenes/index.html?v=sm43',document.baseURI);
     frame.title = 'El Regne de les Sirenes';
     frame.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:4000;background:#0a2b3c;visibility:hidden';
     const host = document.createElement('div');
