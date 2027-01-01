@@ -80,6 +80,13 @@ h2.running{top:357px;font-size:24px;letter-spacing:2px}
 #album .listen[hidden]{display:none}
 #album:has(.listen:not([hidden])) button:not(#close){display:inline-flex;vertical-align:middle}
 #album:has(.listen:not([hidden])) #bigRow>div{text-align:center}
+#traceTools{position:absolute;right:1px;top:-15px;display:flex;gap:14px}
+#traceTools[hidden]{display:none}
+#tools.tracing #hint{width:218px;text-wrap:balance;line-height:1.05;text-align:center;font-size:26px;transform:translateY(-10px)}
+#traceTools button{font-size:24px;padding:0 17px;gap:10px}
+#traceTools #stamp{width:293px;white-space:nowrap;padding:0 8px}
+#traceTools #erase{width:84px}
+#erase:not(:disabled){background:linear-gradient(#268985,#11494b)}
 </style>
 </head>
 <body>
@@ -103,6 +110,10 @@ h2.running{top:357px;font-size:24px;letter-spacing:2px}
 </section>
 <section id="tools" aria-labelledby="hint">
 <h2 id="hint"></h2>
+<div id="traceTools" hidden>
+<button class="ink" id="stamp"><svg aria-hidden="true" viewBox="0 0 36 36"><path d="M3 29l2-8L23 3q2-2 7 3t2 5L14 29l-10 3zM6 21l8 8M21 6l8 8M20 32h12"/></svg><span>CALCA L’OMBRA</span></button>
+<button class="ink" id="erase" aria-label="Esborra el calc" disabled><svg aria-hidden="true" viewBox="0 0 36 36"><path d="M12 31L3 22 21 4l12 12-15 15H12zm1-19 12 12M13 31h20"/></svg></button>
+</div>
 <div id="stage">
 <canvas id="art" width="1284" height="1284" aria-hidden="true"></canvas>
 <div id="touch"></div>
@@ -287,6 +298,42 @@ function moveLight(s,what,x,y){
  if(f)s.fx=clamp(x,max(204,center-swing),min(438,center+swing));
  else s.lx=clamp(x,max(107,center-swing),min(535,center+swing))
 }
+// One transparent tracing on the theatre screen, independent of the notebook.
+let tracing=null;
+function traceShadow(z){
+ const tile=sheet(642),g=tile.getContext('2d');
+ g.translate(321,321);g.scale(2,2);
+ function ink(r,color){
+  for(let i=0;i<32;i++){
+   const a=i*Math.PI/16;
+   picture(g,sil,r*Math.cos(a),r*Math.sin(a),z.h,0)
+  }
+  g.globalCompositeOperation='source-in';g.fillStyle=color;g.fillRect(-161,-161,322,322);
+  g.globalCompositeOperation='source-over'
+ }
+ ink(6.7,'#fff8d9');
+ const rim=sheet(642),r=rim.getContext('2d');r.drawImage(tile,0,0);
+ g.clearRect(-161,-161,322,322);
+ ink(4.3,'#087578');
+ g.globalCompositeOperation='destination-out';g.globalAlpha=.86;
+ picture(g,sil,0,0,z.h,0);
+ r.globalCompositeOperation='destination-out';r.scale(2,2);picture(r,sil,160.5,160.5,z.h,0);
+ r.globalCompositeOperation='source-over';r.drawImage(tile,0,0,321,321);
+ return {rim,x:z.x,y:z.y}
+}
+function setTrace(value){
+ tracing=value;
+ $('stamp').lastElementChild.textContent=value?'CANVIA EL CALC':'CALCA L’OMBRA';
+ $('erase').disabled=!value
+}
+$('stamp').onclick=()=>{
+ if(page!==1||session||popup.open)return;
+ setTrace(traceShadow(project(current())));draw();say('MOU EL LLUM O EL CONILL. EL CALC QUEDA AQUÍ!',1)
+};
+$('erase').onclick=()=>{
+ if(page!==1||session||popup.open)return;
+ setTrace(null);draw();say('HE ESBORRAT EL CALC!');$('stamp').focus({preventScroll:true})
+};
 function shadowScene(c,s,marks=true) {
  c.save();under(c,1.2);c.drawImage(theater,0,0,642,642);c.restore();
  const z=project(s),x=s.lx,y=s.ly;
@@ -294,8 +341,10 @@ function shadowScene(c,s,marks=true) {
  c.save();c.beginPath();c.moveTo(x,y);c.lineTo(z.x-z.m*49,SY);c.lineTo(z.x+z.m*49,SY);c.closePath();c.fillStyle=cone;c.fill();c.restore();
  for(const i of [-1,1]){line(c,[x,y,z.x+i*z.m*34,SY],'#fffecca3',2.2)}
  c.save();c.beginPath();c.rect(61,58,520,298);c.clip();
- light(c,z.x,z.y,182,'#fffddb9c');c.globalAlpha=.9;
+ light(c,z.x,z.y,182,'#fffddb9c');
+ c.globalAlpha=.9;
  picture(c,sil,z.x,z.y,z.h,0);
+ if(marks&&tracing)picture(c,tracing.rim,tracing.x,tracing.y,321,0);
  c.restore();
  oval(c,s.fx,s.fy+42,52,10,'#10203991','#ffe195af',2);
  picture(c,parts[4],s.fx,s.fy,96,1.05);
@@ -491,6 +540,8 @@ function lightResult(before){
 function showPage(){
  if(session)cancel();settle();
  const p=pages[page];$('title').textContent=p.title;$('hint').textContent=p.hint;
+ $('traceTools').hidden=page!==1;
+ $('tools').classList.toggle('tracing',page===1);
  lab.tabs();
  targets();draw();updateNotes();say(words[page],page?0:1);
  $('tools').classList.remove('turn');void $('tools').offsetWidth;$('tools').classList.add('turn')
@@ -521,7 +572,7 @@ function compare(){
  if(page>1)lab.pause();
  $('spread').inert=true;popup.show();$('close').focus({preventScroll:true});
 }
-function reset(){cancel();settle();if(page>1)lab.stop();states[page]=initial(page);say(pages[page].prompt,page?0:1);draw()}
+function reset(){cancel();settle();if(page===1)setTrace(null);if(page>1)lab.stop();states[page]=initial(page);say(pages[page].prompt,page?0:1);draw()}
 function tapDestination(id){
  const s=current();
  if(page)return id==='bunny'?{x:s.fx>=321?244:398,y:s.fy}:{x:s.lx,y:s.ly>535?448:550};
